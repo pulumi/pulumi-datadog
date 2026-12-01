@@ -16,6 +16,7 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardV2WidgetApmQuery? ApmQuery;
         /// <summary>
         /// Whether to show absolute or relative change. Valid values are `Absolute`, `Relative`.
@@ -36,6 +37,7 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardV2WidgetLogQuery? LogQuery;
         /// <summary>
         /// What to order by. Valid values are `Change`, `Name`, `Present`, `Past`.
@@ -48,10 +50,12 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// The process query to use in the widget. The structure of this block is described below. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardV2WidgetChangeDefinitionRequestProcessQuery? ProcessQuery;
         /// <summary>
         /// The metric query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly string? Q;
         /// <summary>
         /// A list of queries to use in the widget.
@@ -60,10 +64,12 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardV2WidgetRumQuery? RumQuery;
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardV2WidgetSecurityQuery? SecurityQuery;
         /// <summary>
         /// If set to `True`, displays the current value.
@@ -100,19 +106,31 @@ namespace Pulumi.Datadog.Outputs
 
             bool? showPresent)
         {
+#pragma warning disable CS0618
             ApmQuery = apmQuery;
+#pragma warning restore CS0618
             ChangeType = changeType;
             CompareTo = compareTo;
             Formulas = formulas;
             IncreaseGood = increaseGood;
+#pragma warning disable CS0618
             LogQuery = logQuery;
+#pragma warning restore CS0618
             OrderBy = orderBy;
             OrderDir = orderDir;
+#pragma warning disable CS0618
             ProcessQuery = processQuery;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             Q = q;
+#pragma warning restore CS0618
             Queries = queries;
+#pragma warning disable CS0618
             RumQuery = rumQuery;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             SecurityQuery = securityQuery;
+#pragma warning restore CS0618
             ShowPresent = showPresent;
         }
     }

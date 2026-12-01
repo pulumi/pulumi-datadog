@@ -20,10 +20,12 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardV2WidgetLogQuery? LogQuery;
         /// <summary>
         /// The metric query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly string? Q;
         /// <summary>
         /// List of queries that can be returned directly or used in formulas.
@@ -32,6 +34,7 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardV2WidgetRumQuery? RumQuery;
 
         [OutputConstructor]
@@ -47,10 +50,16 @@ namespace Pulumi.Datadog.Outputs
             Outputs.DashboardV2WidgetRumQuery? rumQuery)
         {
             Formulas = formulas;
+#pragma warning disable CS0618
             LogQuery = logQuery;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             Q = q;
+#pragma warning restore CS0618
             Queries = queries;
+#pragma warning disable CS0618
             RumQuery = rumQuery;
+#pragma warning restore CS0618
         }
     }
 }

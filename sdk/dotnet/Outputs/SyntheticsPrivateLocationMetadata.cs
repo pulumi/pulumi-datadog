@@ -16,12 +16,15 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// A set of role identifiers pulled from the Roles API to restrict read and write access. **Deprecated.** This field is no longer supported by the Datadog API. Please use `datadog.RestrictionPolicy` instead.
         /// </summary>
+        [Obsolete(@"This field is no longer supported by the Datadog API. Please use `datadog.RestrictionPolicy` instead.")]
         public readonly ImmutableArray<string> RestrictedRoles;
 
         [OutputConstructor]
         private SyntheticsPrivateLocationMetadata(ImmutableArray<string> restrictedRoles)
         {
+#pragma warning disable CS0618
             RestrictedRoles = restrictedRoles;
+#pragma warning restore CS0618
         }
     }
 }

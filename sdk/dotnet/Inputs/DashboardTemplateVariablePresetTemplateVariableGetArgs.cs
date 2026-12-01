@@ -22,6 +22,7 @@ namespace Pulumi.Datadog.Inputs
         /// The value that should be assumed by the template variable in this preset. Cannot be used in conjunction with `Values`. **Deprecated.** Use `Values` instead.
         /// </summary>
         [Input("value")]
+        [Obsolete(@"Use `Values` instead.")]
         public Input<string>? Value { get; set; }
 
         [Input("values")]

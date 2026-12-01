@@ -28,12 +28,14 @@ namespace Pulumi.Datadog.Inputs
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("logQuery")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<Inputs.PowerpackV2WidgetLogQueryGetArgs>? LogQuery { get; set; }
 
         /// <summary>
         /// The metric query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("q")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<string>? Q { get; set; }
 
         [Input("queries")]
@@ -52,6 +54,7 @@ namespace Pulumi.Datadog.Inputs
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("rumQuery")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<Inputs.PowerpackV2WidgetRumQueryGetArgs>? RumQuery { get; set; }
 
         public PowerpackV2WidgetGeomapDefinitionRequestGetArgs()

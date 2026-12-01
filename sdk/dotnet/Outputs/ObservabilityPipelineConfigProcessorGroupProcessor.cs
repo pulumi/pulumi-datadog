@@ -61,6 +61,7 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// The `GenerateDatadogMetrics` processor creates custom metrics from logs. Metrics can be counters, gauges, or distributions and optionally grouped by log fields.
         /// </summary>
+        [Obsolete(@"This processor is deprecated, use `GenerateMetrics` instead.")]
         public readonly Outputs.ObservabilityPipelineConfigProcessorGroupProcessorGenerateDatadogMetrics? GenerateDatadogMetrics;
         /// <summary>
         /// The `GenerateMetrics` processor creates custom metrics from logs. Metrics can be counters, gauges, or distributions and optionally grouped by log fields. There must be a destination whose `Inputs` reference this processor with the `&lt;processor-id&gt;.metrics` suffix to route the generated metrics. All destination types normally supported for `Metrics` pipelines are also supported as metrics destinations in `Logs` pipelines.
@@ -223,7 +224,9 @@ namespace Pulumi.Datadog.Outputs
             Enabled = enabled;
             EnrichmentTable = enrichmentTable;
             Filter = filter;
+#pragma warning disable CS0618
             GenerateDatadogMetrics = generateDatadogMetrics;
+#pragma warning restore CS0618
             GenerateMetrics = generateMetrics;
             Id = id;
             Include = include;

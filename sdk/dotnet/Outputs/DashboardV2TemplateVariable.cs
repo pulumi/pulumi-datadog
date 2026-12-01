@@ -20,6 +20,7 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// The default value for the template variable on dashboard load. Cannot be used in conjunction with `Defaults`. **Deprecated.** Use `Defaults` instead.
         /// </summary>
+        [Obsolete(@"Use `Defaults` instead.")]
         public readonly string? Default;
         /// <summary>
         /// One or many default values for template variables on load. If more than one default is specified, they will be unioned together with `OR`. Cannot be used in conjunction with `Default`.
@@ -53,7 +54,9 @@ namespace Pulumi.Datadog.Outputs
             string? type)
         {
             AvailableValues = availableValues;
+#pragma warning disable CS0618
             Default = @default;
+#pragma warning restore CS0618
             Defaults = defaults;
             Name = name;
             Prefix = prefix;

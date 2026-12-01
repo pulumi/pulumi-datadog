@@ -28,6 +28,7 @@ namespace Pulumi.Datadog.Inputs
         /// Whether to apply the query only if the key doesn't exist.
         /// </summary>
         [Input("ifNotExists")]
+        [Obsolete(@"Use `IfTagExists` instead. This field will be removed in a future release.")]
         public Input<bool>? IfNotExists { get; set; }
 
         /// <summary>

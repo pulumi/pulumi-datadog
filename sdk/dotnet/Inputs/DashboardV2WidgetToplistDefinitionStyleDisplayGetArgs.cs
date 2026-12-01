@@ -28,6 +28,7 @@ namespace Pulumi.Datadog.Inputs
         /// Legacy display type for the widget. Valid values are `Stacked`, `Flat`. **Deprecated.** Use the `Stacked` or `Flat` block instead.
         /// </summary>
         [Input("type")]
+        [Obsolete(@"Use the `Stacked` or `Flat` block instead.")]
         public Input<string>? Type { get; set; }
 
         public DashboardV2WidgetToplistDefinitionStyleDisplayGetArgs()

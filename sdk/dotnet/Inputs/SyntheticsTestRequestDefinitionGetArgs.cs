@@ -88,6 +88,7 @@ namespace Pulumi.Datadog.Inputs
         /// HTTP version to use for an HTTP request in an API test or step. **Deprecated.** Use `HttpVersion` in the `OptionsList` field instead.
         /// </summary>
         [Input("httpVersion")]
+        [Obsolete(@"Use `HttpVersion` in the `OptionsList` field instead.")]
         public Input<string>? HttpVersion { get; set; }
 
         /// <summary>
@@ -154,6 +155,7 @@ namespace Pulumi.Datadog.Inputs
         /// A protobuf JSON descriptor. **Deprecated.** Use `PlainProtoFile` instead.
         /// </summary>
         [Input("protoJsonDescriptor")]
+        [Obsolete(@"Use `PlainProtoFile` instead.")]
         public Input<string>? ProtoJsonDescriptor { get; set; }
 
         /// <summary>

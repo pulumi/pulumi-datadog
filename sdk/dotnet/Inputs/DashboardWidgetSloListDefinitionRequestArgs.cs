@@ -16,6 +16,7 @@ namespace Pulumi.Datadog.Inputs
         /// This field has no effect and is not sent to the Datadog API. **Deprecated.** This field has no effect and will be removed in a future release.
         /// </summary>
         [Input("description")]
+        [Obsolete(@"This field has no effect and will be removed in a future release.")]
         public Input<string>? Description { get; set; }
 
         /// <summary>

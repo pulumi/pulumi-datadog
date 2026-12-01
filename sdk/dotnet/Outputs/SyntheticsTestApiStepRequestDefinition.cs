@@ -120,6 +120,7 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// A protobuf JSON descriptor. **Deprecated.** Use `PlainProtoFile` instead.
         /// </summary>
+        [Obsolete(@"Use `PlainProtoFile` instead.")]
         public readonly string? ProtoJsonDescriptor;
         /// <summary>
         /// For SSL tests, it specifies on which server you want to initiate the TLS handshake, allowing the server to present one of multiple possible certificates on the same IP address and TCP port number.
@@ -264,7 +265,9 @@ namespace Pulumi.Datadog.Outputs
             PersistCookies = persistCookies;
             PlainProtoFile = plainProtoFile;
             Port = port;
+#pragma warning disable CS0618
             ProtoJsonDescriptor = protoJsonDescriptor;
+#pragma warning restore CS0618
             Servername = servername;
             Service = service;
             ShouldTrackHops = shouldTrackHops;

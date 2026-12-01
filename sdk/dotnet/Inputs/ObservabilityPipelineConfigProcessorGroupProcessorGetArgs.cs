@@ -85,6 +85,7 @@ namespace Pulumi.Datadog.Inputs
         /// The `GenerateDatadogMetrics` processor creates custom metrics from logs. Metrics can be counters, gauges, or distributions and optionally grouped by log fields.
         /// </summary>
         [Input("generateDatadogMetrics")]
+        [Obsolete(@"This processor is deprecated, use `GenerateMetrics` instead.")]
         public Input<Inputs.ObservabilityPipelineConfigProcessorGroupProcessorGenerateDatadogMetricsGetArgs>? GenerateDatadogMetrics { get; set; }
 
         /// <summary>

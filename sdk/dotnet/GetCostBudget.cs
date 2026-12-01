@@ -124,6 +124,7 @@ namespace Pulumi.Datadog
         /// <summary>
         /// The flat list of budget entries (deprecated - use BudgetLine instead).
         /// </summary>
+        [Obsolete(@"Use BudgetLine instead. The entries block will be removed in a future version.")]
         public readonly ImmutableArray<Outputs.GetCostBudgetEntryResult> Entries;
         /// <summary>
         /// The ID of the budget.
@@ -166,7 +167,9 @@ namespace Pulumi.Datadog
         {
             BudgetLines = budgetLines;
             EndMonth = endMonth;
+#pragma warning disable CS0618
             Entries = entries;
+#pragma warning restore CS0618
             Id = id;
             MetricsQuery = metricsQuery;
             Name = name;

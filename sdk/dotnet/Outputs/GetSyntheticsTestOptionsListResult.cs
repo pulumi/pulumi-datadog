@@ -100,6 +100,7 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// A list of role identifiers pulled from the Roles API to restrict read and write access. Included for parity with the `datadog.SyntheticsTest` resource.
         /// </summary>
+        [Obsolete(@"This field is no longer supported by the Datadog API. Please use `datadog.RestrictionPolicy` instead.")]
         public readonly ImmutableArray<string> RestrictedRoles;
         /// <summary>
         /// Object describing the retry strategy to apply to a Synthetic test.
@@ -193,7 +194,9 @@ namespace Pulumi.Datadog.Outputs
             MonitorOptions = monitorOptions;
             MonitorPriority = monitorPriority;
             NoScreenshot = noScreenshot;
+#pragma warning disable CS0618
             RestrictedRoles = restrictedRoles;
+#pragma warning restore CS0618
             Retries = retries;
             RumSettings = rumSettings;
             Schedulings = schedulings;

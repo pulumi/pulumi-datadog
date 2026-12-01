@@ -20,6 +20,7 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardWidgetApmQuery? ApmQuery;
         /// <summary>
         /// A list of formulas to use in the widget.
@@ -28,14 +29,17 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardWidgetLogQuery? LogQuery;
         /// <summary>
         /// The process query to use in the widget. The structure of this block is described below. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardWidgetScatterplotDefinitionRequestYProcessQuery? ProcessQuery;
         /// <summary>
         /// The metric query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly string? Q;
         /// <summary>
         /// A list of queries to use in the widget.
@@ -44,10 +48,12 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardWidgetRumQuery? RumQuery;
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardWidgetSecurityQuery? SecurityQuery;
 
         [OutputConstructor]
@@ -71,14 +77,26 @@ namespace Pulumi.Datadog.Outputs
             Outputs.DashboardWidgetSecurityQuery? securityQuery)
         {
             Aggregator = aggregator;
+#pragma warning disable CS0618
             ApmQuery = apmQuery;
+#pragma warning restore CS0618
             Formulas = formulas;
+#pragma warning disable CS0618
             LogQuery = logQuery;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             ProcessQuery = processQuery;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             Q = q;
+#pragma warning restore CS0618
             Queries = queries;
+#pragma warning disable CS0618
             RumQuery = rumQuery;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             SecurityQuery = securityQuery;
+#pragma warning restore CS0618
         }
     }
 }

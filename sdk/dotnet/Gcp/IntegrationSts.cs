@@ -45,6 +45,7 @@ namespace Pulumi.Datadog.Gcp
         /// List of filters to limit the Cloud Run revisions that are pulled into Datadog by using tags. Only Cloud Run revision resources that apply to specified filters are imported into Datadog.
         /// </summary>
         [Output("cloudRunRevisionFilters")]
+        [Obsolete(@"**Note:** This field is deprecated. Instead, use `MonitoredResourceConfigs` with `type=cloud_run_revision`")]
         public Output<ImmutableArray<string>> CloudRunRevisionFilters { get; private set; } = null!;
 
         /// <summary>
@@ -57,6 +58,7 @@ namespace Pulumi.Datadog.Gcp
         /// List of filters to limit the VM instances that are pulled into Datadog by using tags. Only VM instance resources that apply to specified filters are imported into Datadog.
         /// </summary>
         [Output("hostFilters")]
+        [Obsolete(@"**Note:** This field is deprecated. Instead, use `MonitoredResourceConfigs` with `type=gce_instance`")]
         public Output<ImmutableArray<string>> HostFilters { get; private set; } = null!;
 
         /// <summary>

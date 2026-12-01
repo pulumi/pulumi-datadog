@@ -77,6 +77,7 @@ namespace Pulumi.Datadog.Inputs
         /// The target field to aggregate over when using the `Sum`, `Max`, or `GeoData` aggregations.
         /// </summary>
         [Input("metric")]
+        [Obsolete(@"Configure `Metrics` instead. This attribute will be removed in the next major version of the provider.")]
         public Input<string>? Metric { get; set; }
 
         [Input("metrics")]

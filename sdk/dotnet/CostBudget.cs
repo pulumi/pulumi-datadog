@@ -245,6 +245,7 @@ namespace Pulumi.Datadog
         /// The entries of the budget. **Note:** You must provide entries for all months in the budget period. For hierarchical budgets, each unique tag combination must have entries for all months.
         /// </summary>
         [Output("entries")]
+        [Obsolete(@"Use BudgetLine instead. This field will be removed in a future version.")]
         public Output<ImmutableArray<Outputs.CostBudgetEntry>> Entries { get; private set; } = null!;
 
         /// <summary>

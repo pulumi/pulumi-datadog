@@ -16,12 +16,14 @@ namespace Pulumi.Datadog.Inputs
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("apmQuery")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<Inputs.DashboardWidgetApmQueryArgs>? ApmQuery { get; set; }
 
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("auditQuery")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<Inputs.DashboardWidgetSunburstDefinitionRequestAuditQueryArgs>? AuditQuery { get; set; }
 
         [Input("formulas")]
@@ -40,24 +42,28 @@ namespace Pulumi.Datadog.Inputs
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("logQuery")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<Inputs.DashboardWidgetLogQueryArgs>? LogQuery { get; set; }
 
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("networkQuery")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<Inputs.DashboardWidgetSunburstDefinitionRequestNetworkQueryArgs>? NetworkQuery { get; set; }
 
         /// <summary>
         /// The process query to use in the widget. The structure of this block is described below. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("processQuery")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<Inputs.DashboardWidgetSunburstDefinitionRequestProcessQueryArgs>? ProcessQuery { get; set; }
 
         /// <summary>
         /// The metric query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("q")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<string>? Q { get; set; }
 
         [Input("queries")]
@@ -76,12 +82,14 @@ namespace Pulumi.Datadog.Inputs
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("rumQuery")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<Inputs.DashboardWidgetRumQueryArgs>? RumQuery { get; set; }
 
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("securityQuery")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<Inputs.DashboardWidgetSecurityQueryArgs>? SecurityQuery { get; set; }
 
         /// <summary>

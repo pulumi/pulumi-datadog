@@ -16,10 +16,12 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardV2WidgetApmQuery? ApmQuery;
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardV2WidgetSunburstDefinitionRequestAuditQuery? AuditQuery;
         /// <summary>
         /// A list of formulas to use in the widget.
@@ -28,18 +30,22 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardV2WidgetLogQuery? LogQuery;
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardV2WidgetSunburstDefinitionRequestNetworkQuery? NetworkQuery;
         /// <summary>
         /// The process query to use in the widget. The structure of this block is described below. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardV2WidgetSunburstDefinitionRequestProcessQuery? ProcessQuery;
         /// <summary>
         /// The metric query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly string? Q;
         /// <summary>
         /// A list of queries to use in the widget.
@@ -48,10 +54,12 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardV2WidgetRumQuery? RumQuery;
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardV2WidgetSecurityQuery? SecurityQuery;
         /// <summary>
         /// The controls for sorting the widget. Only applicable for formula-style requests.
@@ -88,16 +96,32 @@ namespace Pulumi.Datadog.Outputs
 
             Outputs.DashboardV2WidgetSunburstDefinitionRequestStyle? style)
         {
+#pragma warning disable CS0618
             ApmQuery = apmQuery;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             AuditQuery = auditQuery;
+#pragma warning restore CS0618
             Formulas = formulas;
+#pragma warning disable CS0618
             LogQuery = logQuery;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             NetworkQuery = networkQuery;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             ProcessQuery = processQuery;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             Q = q;
+#pragma warning restore CS0618
             Queries = queries;
+#pragma warning disable CS0618
             RumQuery = rumQuery;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             SecurityQuery = securityQuery;
+#pragma warning restore CS0618
             Sort = sort;
             Style = style;
         }

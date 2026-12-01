@@ -28,12 +28,14 @@ namespace Pulumi.Datadog.Inputs
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("apmQuery")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<Inputs.DashboardV2WidgetApmQueryArgs>? ApmQuery { get; set; }
 
         /// <summary>
         /// The APM stats query for table and distribution widgets. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("apmStatsQuery")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<Inputs.DashboardV2WidgetQueryTableDefinitionRequestApmStatsQueryArgs>? ApmStatsQuery { get; set; }
 
         [Input("cellDisplayModes")]
@@ -82,6 +84,7 @@ namespace Pulumi.Datadog.Inputs
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("logQuery")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<Inputs.DashboardV2WidgetLogQueryArgs>? LogQuery { get; set; }
 
         /// <summary>
@@ -94,12 +97,14 @@ namespace Pulumi.Datadog.Inputs
         /// The process query to use in the widget. The structure of this block is described below. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("processQuery")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<Inputs.DashboardV2WidgetQueryTableDefinitionRequestProcessQueryArgs>? ProcessQuery { get; set; }
 
         /// <summary>
         /// The metric query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("q")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<string>? Q { get; set; }
 
         [Input("queries")]
@@ -118,12 +123,14 @@ namespace Pulumi.Datadog.Inputs
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("rumQuery")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<Inputs.DashboardV2WidgetRumQueryArgs>? RumQuery { get; set; }
 
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("securityQuery")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<Inputs.DashboardV2WidgetSecurityQueryArgs>? SecurityQuery { get; set; }
 
         /// <summary>

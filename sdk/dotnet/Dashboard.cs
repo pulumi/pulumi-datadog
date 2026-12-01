@@ -254,6 +254,7 @@ namespace Pulumi.Datadog
         /// Whether this dashboard is read-only. **Deprecated.** This field is deprecated and non-functional. Use `RestrictedRoles` instead to define which roles are required to edit the dashboard. Defaults to `False`.
         /// </summary>
         [Output("isReadOnly")]
+        [Obsolete(@"This field is deprecated and non-functional. Use `RestrictedRoles` instead to define which roles are required to edit the dashboard.")]
         public Output<bool?> IsReadOnly { get; private set; } = null!;
 
         /// <summary>
@@ -414,6 +415,7 @@ namespace Pulumi.Datadog
         /// Whether this dashboard is read-only. **Deprecated.** This field is deprecated and non-functional. Use `RestrictedRoles` instead to define which roles are required to edit the dashboard. Defaults to `False`.
         /// </summary>
         [Input("isReadOnly")]
+        [Obsolete(@"This field is deprecated and non-functional. Use `RestrictedRoles` instead to define which roles are required to edit the dashboard.")]
         public Input<bool>? IsReadOnly { get; set; }
 
         /// <summary>
@@ -578,6 +580,7 @@ namespace Pulumi.Datadog
         /// Whether this dashboard is read-only. **Deprecated.** This field is deprecated and non-functional. Use `RestrictedRoles` instead to define which roles are required to edit the dashboard. Defaults to `False`.
         /// </summary>
         [Input("isReadOnly")]
+        [Obsolete(@"This field is deprecated and non-functional. Use `RestrictedRoles` instead to define which roles are required to edit the dashboard.")]
         public Input<bool>? IsReadOnly { get; set; }
 
         /// <summary>

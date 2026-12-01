@@ -31,8 +31,7 @@ namespace Pulumi.Datadog
         ///     var lpo = new Datadog.LogsPipelineOrder("lpo", new()
         ///     {
         ///         Name = "lpo",
-        ///         Pipelines = .Select(pipeline =&gt; 
-        ///         {
+        ///         Pipelines = .Select(pipeline =&gt; {
         ///             return pipeline.Id;
         ///         }).ToList(),
         ///     });
@@ -63,8 +62,7 @@ namespace Pulumi.Datadog
         ///     var lpo = new Datadog.LogsPipelineOrder("lpo", new()
         ///     {
         ///         Name = "lpo",
-        ///         Pipelines = .Select(pipeline =&gt; 
-        ///         {
+        ///         Pipelines = .Select(pipeline =&gt; {
         ///             return pipeline.Id;
         ///         }).ToList(),
         ///     });
@@ -95,8 +93,7 @@ namespace Pulumi.Datadog
         ///     var lpo = new Datadog.LogsPipelineOrder("lpo", new()
         ///     {
         ///         Name = "lpo",
-        ///         Pipelines = .Select(pipeline =&gt; 
-        ///         {
+        ///         Pipelines = .Select(pipeline =&gt; {
         ///             return pipeline.Id;
         ///         }).ToList(),
         ///     });
