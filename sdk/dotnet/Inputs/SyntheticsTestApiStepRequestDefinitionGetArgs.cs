@@ -184,6 +184,7 @@ namespace Pulumi.Datadog.Inputs
         /// A protobuf JSON descriptor. **Deprecated.** Use `PlainProtoFile` instead.
         /// </summary>
         [Input("protoJsonDescriptor")]
+        [Obsolete(@"Use `PlainProtoFile` instead.")]
         public Input<string>? ProtoJsonDescriptor { get; set; }
 
         /// <summary>

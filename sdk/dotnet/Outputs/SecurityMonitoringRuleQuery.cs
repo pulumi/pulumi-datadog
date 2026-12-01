@@ -16,6 +16,7 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// **Deprecated**. It won't be applied anymore.
         /// </summary>
+        [Obsolete(@"`AgentRule` has been deprecated in favor of new Agent Rule resource.")]
         public readonly ImmutableArray<Outputs.SecurityMonitoringRuleQueryAgentRule> AgentRules;
         /// <summary>
         /// The aggregation type. For Signal Correlation rules, it must be event_count. Valid values are `Count`, `Cardinality`, `Sum`, `Max`, `NewValue`, `GeoData`, `EventCount`, `None`. Defaults to `"count"`.
@@ -44,6 +45,7 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// The target field to aggregate over when using the `Sum`, `Max`, or `GeoData` aggregations.
         /// </summary>
+        [Obsolete(@"Configure `Metrics` instead. This attribute will be removed in the next major version of the provider.")]
         public readonly string? Metric;
         /// <summary>
         /// Group of target fields to aggregate over when using the `Sum`, `Max`, `GeoData`, or `NewValue` aggregations. The `Sum`, `Max`, and `GeoData` aggregations only accept one value in this list, whereas the `NewValue` aggregation accepts up to five values.
@@ -82,14 +84,18 @@ namespace Pulumi.Datadog.Outputs
 
             string query)
         {
+#pragma warning disable CS0618
             AgentRules = agentRules;
+#pragma warning restore CS0618
             Aggregation = aggregation;
             DataSource = dataSource;
             DistinctFields = distinctFields;
             GroupByFields = groupByFields;
             HasOptionalGroupByFields = hasOptionalGroupByFields;
             Indexes = indexes;
+#pragma warning disable CS0618
             Metric = metric;
+#pragma warning restore CS0618
             Metrics = metrics;
             Name = name;
             Query = query;

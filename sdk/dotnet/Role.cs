@@ -80,6 +80,7 @@ namespace Pulumi.Datadog
         /// Number of users that have this role. **Deprecated.** This field is no longer set and will be removed in a future release.
         /// </summary>
         [Output("userCount")]
+        [Obsolete(@"This field is no longer set and will be removed in a future release.")]
         public Output<int> UserCount { get; private set; } = null!;
 
         /// <summary>
@@ -200,6 +201,7 @@ namespace Pulumi.Datadog
         /// Number of users that have this role. **Deprecated.** This field is no longer set and will be removed in a future release.
         /// </summary>
         [Input("userCount")]
+        [Obsolete(@"This field is no longer set and will be removed in a future release.")]
         public Input<int>? UserCount { get; set; }
 
         /// <summary>

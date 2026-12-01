@@ -48,6 +48,7 @@ namespace Pulumi.Datadog.Aws.Outputs
         /// <summary>
         /// AWS Metrics Collection tag filters list. The array of custom AWS resource tags (in the form `key:value`) defines a filter that Datadog uses when collecting metrics from a specified service. Wildcards, such as `?` (match a single character) and `*` (match multiple characters), and exclusion using `!` before the tag are supported. For EC2, only hosts that match one of the defined tags will be imported into Datadog. The rest will be ignored. For example, `env:production,instance-type:c?.*,!region:us-east-1`.
         /// </summary>
+        [Obsolete(@"Deprecated in favor of `ResourceTypeTagFilters`. The two fields are mutually exclusive on an account.")]
         public readonly ImmutableArray<Outputs.IntegrationAccountMetricsConfigTagFilter> TagFilters;
 
         [OutputConstructor]
@@ -78,7 +79,9 @@ namespace Pulumi.Datadog.Aws.Outputs
             MetricNameFilters = metricNameFilters;
             NamespaceFilters = namespaceFilters;
             ResourceTypeTagFilters = resourceTypeTagFilters;
+#pragma warning disable CS0618
             TagFilters = tagFilters;
+#pragma warning restore CS0618
         }
     }
 }

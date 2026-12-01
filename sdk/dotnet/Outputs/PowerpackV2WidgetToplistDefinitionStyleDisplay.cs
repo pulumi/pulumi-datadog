@@ -24,6 +24,7 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// Legacy display type for the widget. Valid values are `Stacked`, `Flat`. **Deprecated.** Use the `Stacked` or `Flat` block instead.
         /// </summary>
+        [Obsolete(@"Use the `Stacked` or `Flat` block instead.")]
         public readonly string? Type;
 
         [OutputConstructor]
@@ -36,7 +37,9 @@ namespace Pulumi.Datadog.Outputs
         {
             Flat = flat;
             Stacked = stacked;
+#pragma warning disable CS0618
             Type = type;
+#pragma warning restore CS0618
         }
     }
 }

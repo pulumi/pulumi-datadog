@@ -16,10 +16,12 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardWidgetApmQuery? ApmQuery;
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardWidgetTimeseriesDefinitionRequestAuditQuery? AuditQuery;
         /// <summary>
         /// How to display the marker lines. Valid values are `Area`, `Bars`, `Line`, `Overlay`.
@@ -28,6 +30,7 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardWidgetTimeseriesDefinitionRequestEventQuery? EventQuery;
         /// <summary>
         /// List of formulas that operate on queries.
@@ -36,6 +39,7 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardWidgetLogQuery? LogQuery;
         /// <summary>
         /// Used to define expression aliases. Multiple `Metadata` blocks are allowed using the structure below.
@@ -44,6 +48,7 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardWidgetTimeseriesDefinitionRequestNetworkQuery? NetworkQuery;
         /// <summary>
         /// A Boolean indicating whether the request uses the right or left Y-Axis.
@@ -56,10 +61,12 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardWidgetTimeseriesDefinitionRequestProfileMetricsQuery? ProfileMetricsQuery;
         /// <summary>
         /// The metric query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly string? Q;
         /// <summary>
         /// List of queries that can be returned directly or used in formulas.
@@ -68,10 +75,12 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardWidgetRumQuery? RumQuery;
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.DashboardWidgetSecurityQuery? SecurityQuery;
         /// <summary>
         /// The style of the widget graph. Exactly one `Style` block is allowed using the structure below.
@@ -112,21 +121,39 @@ namespace Pulumi.Datadog.Outputs
 
             Outputs.DashboardWidgetTimeseriesDefinitionRequestStyle? style)
         {
+#pragma warning disable CS0618
             ApmQuery = apmQuery;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             AuditQuery = auditQuery;
+#pragma warning restore CS0618
             DisplayType = displayType;
+#pragma warning disable CS0618
             EventQuery = eventQuery;
+#pragma warning restore CS0618
             Formulas = formulas;
+#pragma warning disable CS0618
             LogQuery = logQuery;
+#pragma warning restore CS0618
             Metadatas = metadatas;
+#pragma warning disable CS0618
             NetworkQuery = networkQuery;
+#pragma warning restore CS0618
             OnRightYaxis = onRightYaxis;
             ProcessQuery = processQuery;
+#pragma warning disable CS0618
             ProfileMetricsQuery = profileMetricsQuery;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             Q = q;
+#pragma warning restore CS0618
             Queries = queries;
+#pragma warning disable CS0618
             RumQuery = rumQuery;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             SecurityQuery = securityQuery;
+#pragma warning restore CS0618
             Style = style;
         }
     }

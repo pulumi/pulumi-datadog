@@ -16,12 +16,14 @@ namespace Pulumi.Datadog.Inputs
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("apmQuery")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<Inputs.DashboardWidgetApmQueryGetArgs>? ApmQuery { get; set; }
 
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("auditQuery")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<Inputs.DashboardWidgetTimeseriesDefinitionRequestAuditQueryGetArgs>? AuditQuery { get; set; }
 
         /// <summary>
@@ -34,6 +36,7 @@ namespace Pulumi.Datadog.Inputs
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("eventQuery")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<Inputs.DashboardWidgetTimeseriesDefinitionRequestEventQueryGetArgs>? EventQuery { get; set; }
 
         [Input("formulas")]
@@ -52,6 +55,7 @@ namespace Pulumi.Datadog.Inputs
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("logQuery")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<Inputs.DashboardWidgetLogQueryGetArgs>? LogQuery { get; set; }
 
         [Input("metadatas")]
@@ -70,6 +74,7 @@ namespace Pulumi.Datadog.Inputs
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("networkQuery")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<Inputs.DashboardWidgetTimeseriesDefinitionRequestNetworkQueryGetArgs>? NetworkQuery { get; set; }
 
         /// <summary>
@@ -88,12 +93,14 @@ namespace Pulumi.Datadog.Inputs
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("profileMetricsQuery")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<Inputs.DashboardWidgetTimeseriesDefinitionRequestProfileMetricsQueryGetArgs>? ProfileMetricsQuery { get; set; }
 
         /// <summary>
         /// The metric query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("q")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<string>? Q { get; set; }
 
         [Input("queries")]
@@ -112,12 +119,14 @@ namespace Pulumi.Datadog.Inputs
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("rumQuery")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<Inputs.DashboardWidgetRumQueryGetArgs>? RumQuery { get; set; }
 
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
         [Input("securityQuery")]
+        [Obsolete(@"Use queries and formulas instead.")]
         public Input<Inputs.DashboardWidgetSecurityQueryGetArgs>? SecurityQuery { get; set; }
 
         /// <summary>

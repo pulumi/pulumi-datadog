@@ -56,12 +56,13 @@ namespace Pulumi.Datadog
     ///         {
     ///             Input = new[]
     ///             {
-    ///                 .Where(rf =&gt; Std.Startswith.Invoke(new()
-    ///                 {
-    ///                     Input = rf.Id,
-    ///                     Prefix = "default",
-    ///                 }).Result).Select(rf =&gt; 
-    ///                 {
+    ///                 .Where(rf =&gt; {
+    ///                     return Std.Startswith.Invoke(new()
+    ///                     {
+    ///                         Input = rf.Id,
+    ///                         Prefix = "default",
+    ///                     }).Result;
+    ///                 }).Select(rf =&gt; {
     ///                     return rf.Id;
     ///                 }).ToList(),
     ///                 new[]
@@ -72,12 +73,13 @@ namespace Pulumi.Datadog
     ///                 {
     ///                     var myRetentionFilters = values.Item1;
     ///                     var id = values.Item2;
-    ///                     return .Where(rf =&gt; !Std.Startswith.Invoke(new()
-    ///                     {
-    ///                         Input = rf.Id,
-    ///                         Prefix = "default",
-    ///                     }).Result &amp;&amp; rf.Id != id).Select(rf =&gt; 
-    ///                     {
+    ///                     return .Where(rf =&gt; {
+    ///                         return !Std.Startswith.Invoke(new()
+    ///                         {
+    ///                             Input = rf.Id,
+    ///                             Prefix = "default",
+    ///                         }).Result &amp;&amp; rf.Id != id;
+    ///                     }).Select(rf =&gt; {
     ///                         return rf.Id;
     ///                     }).ToList();
     ///                 }),

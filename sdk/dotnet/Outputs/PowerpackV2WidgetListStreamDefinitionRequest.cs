@@ -20,6 +20,7 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// This field has no effect and is not sent to the Datadog API. **Deprecated.** This field has no effect and will be removed in a future release.
         /// </summary>
+        [Obsolete(@"This field has no effect and will be removed in a future release.")]
         public readonly string? Description;
         /// <summary>
         /// Updated list stream widget.
@@ -41,7 +42,9 @@ namespace Pulumi.Datadog.Outputs
             string responseFormat)
         {
             Columns = columns;
+#pragma warning disable CS0618
             Description = description;
+#pragma warning restore CS0618
             Query = query;
             ResponseFormat = responseFormat;
         }

@@ -24,6 +24,7 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// Whether to apply the reference table only if the key doesn't exist.
         /// </summary>
+        [Obsolete(@"Use `IfTagExists` instead. This field will be removed in a future release.")]
         public readonly bool? IfNotExists;
         /// <summary>
         /// Behavior when the tag already exists. Valid values: `Append` (append to the existing tag value), `Replace` (replace existing tag value), `DoNotApply` (never apply if tag already exists). Valid values are `Append`, `Replace`, `DoNotApply`.
@@ -54,7 +55,9 @@ namespace Pulumi.Datadog.Outputs
         {
             CaseInsensitivity = caseInsensitivity;
             FieldPairs = fieldPairs;
+#pragma warning disable CS0618
             IfNotExists = ifNotExists;
+#pragma warning restore CS0618
             IfTagExists = ifTagExists;
             SourceKeys = sourceKeys;
             TableName = tableName;

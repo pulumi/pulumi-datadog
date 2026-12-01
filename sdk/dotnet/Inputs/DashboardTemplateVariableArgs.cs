@@ -28,6 +28,7 @@ namespace Pulumi.Datadog.Inputs
         /// The default value for the template variable on dashboard load. Cannot be used in conjunction with `Defaults`. **Deprecated.** Use `Defaults` instead.
         /// </summary>
         [Input("default")]
+        [Obsolete(@"Use `Defaults` instead.")]
         public Input<string>? Default { get; set; }
 
         [Input("defaults")]

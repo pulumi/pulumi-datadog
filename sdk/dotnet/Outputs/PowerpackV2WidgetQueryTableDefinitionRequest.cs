@@ -24,10 +24,12 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.PowerpackV2WidgetApmQuery? ApmQuery;
         /// <summary>
         /// The APM stats query for table and distribution widgets. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.PowerpackV2WidgetQueryTableDefinitionRequestApmStatsQuery? ApmStatsQuery;
         /// <summary>
         /// A list of display modes for each table cell. Valid values are `Number`, `Bar`.
@@ -48,6 +50,7 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.PowerpackV2WidgetLogQuery? LogQuery;
         /// <summary>
         /// The sort order for the rows. Valid values are `Asc`, `Desc`.
@@ -56,10 +59,12 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// The process query to use in the widget. The structure of this block is described below. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.PowerpackV2WidgetQueryTableDefinitionRequestProcessQuery? ProcessQuery;
         /// <summary>
         /// The metric query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly string? Q;
         /// <summary>
         /// A list of queries to use in the widget.
@@ -68,10 +73,12 @@ namespace Pulumi.Datadog.Outputs
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.PowerpackV2WidgetRumQuery? RumQuery;
         /// <summary>
         /// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
         /// </summary>
+        [Obsolete(@"Use queries and formulas instead.")]
         public readonly Outputs.PowerpackV2WidgetSecurityQuery? SecurityQuery;
         /// <summary>
         /// The controls for sorting the widget request.
@@ -120,19 +127,33 @@ namespace Pulumi.Datadog.Outputs
         {
             Aggregator = aggregator;
             Alias = alias;
+#pragma warning disable CS0618
             ApmQuery = apmQuery;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             ApmStatsQuery = apmStatsQuery;
+#pragma warning restore CS0618
             CellDisplayModes = cellDisplayModes;
             ConditionalFormats = conditionalFormats;
             Formulas = formulas;
             Limit = limit;
+#pragma warning disable CS0618
             LogQuery = logQuery;
+#pragma warning restore CS0618
             Order = order;
+#pragma warning disable CS0618
             ProcessQuery = processQuery;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             Q = q;
+#pragma warning restore CS0618
             Queries = queries;
+#pragma warning disable CS0618
             RumQuery = rumQuery;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             SecurityQuery = securityQuery;
+#pragma warning restore CS0618
             Sort = sort;
             TextFormats = textFormats;
         }

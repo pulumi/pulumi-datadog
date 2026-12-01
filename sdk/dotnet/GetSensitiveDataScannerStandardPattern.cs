@@ -152,6 +152,7 @@ namespace Pulumi.Datadog
         /// <summary>
         /// Regex to match, optionally documented for older standard rules.  **Deprecated.** Refer to the description field to understand what the rule does.
         /// </summary>
+        [Obsolete(@"Refer to the description field to understand what the rule does.")]
         public readonly string Pattern;
         /// <summary>
         /// Stable ID of the Datadog standard pattern to retrieve. This can be set directly to avoid Terraform configs breaking when Datadog renames a standard pattern.
@@ -185,7 +186,9 @@ namespace Pulumi.Datadog
             Id = id;
             IncludedKeywords = includedKeywords;
             Name = name;
+#pragma warning disable CS0618
             Pattern = pattern;
+#pragma warning restore CS0618
             StandardPatternId = standardPatternId;
             Tags = tags;
         }
