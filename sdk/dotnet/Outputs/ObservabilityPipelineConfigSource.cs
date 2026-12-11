@@ -22,6 +22,10 @@ namespace Pulumi.Datadog.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.ObservabilityPipelineConfigSourceAmazonS3> AmazonS3s;
         /// <summary>
+        /// The `CrowdstrikeFdr` source ingests CrowdStrike Falcon Data Replicator (FDR) data. It reads file notifications from the CrowdStrike-managed SQS queue for your FDR feed and downloads the referenced objects from the CrowdStrike-managed S3 bucket.
+        /// </summary>
+        public readonly Outputs.ObservabilityPipelineConfigSourceCrowdstrikeFdr? CrowdstrikeFdr;
+        /// <summary>
         /// The `DatadogAgent` source collects logs from the Datadog Agent.
         /// </summary>
         public readonly ImmutableArray<Outputs.ObservabilityPipelineConfigSourceDatadogAgent> DatadogAgents;
@@ -100,6 +104,8 @@ namespace Pulumi.Datadog.Outputs
 
             ImmutableArray<Outputs.ObservabilityPipelineConfigSourceAmazonS3> amazonS3s,
 
+            Outputs.ObservabilityPipelineConfigSourceCrowdstrikeFdr? crowdstrikeFdr,
+
             ImmutableArray<Outputs.ObservabilityPipelineConfigSourceDatadogAgent> datadogAgents,
 
             ImmutableArray<Outputs.ObservabilityPipelineConfigSourceFluentBit> fluentBits,
@@ -138,6 +144,7 @@ namespace Pulumi.Datadog.Outputs
         {
             AmazonDataFirehoses = amazonDataFirehoses;
             AmazonS3s = amazonS3s;
+            CrowdstrikeFdr = crowdstrikeFdr;
             DatadogAgents = datadogAgents;
             FluentBits = fluentBits;
             Fluentds = fluentds;

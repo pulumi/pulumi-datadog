@@ -13,13 +13,13 @@ namespace Pulumi.Datadog.Inputs
     public sealed class SyntheticsTestApiStepRetryGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Number of retries needed to consider a location as failed before sending a notification alert. Maximum value: `3` for `Api` tests, `2` for `Browser` and `Mobile` tests. Defaults to `0`.
+        /// Number of times to retry the step if it fails. Maximum value: `5`. Defaults to `0`.
         /// </summary>
         [Input("count")]
         public Input<int>? Count { get; set; }
 
         /// <summary>
-        /// Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+        /// Interval between a failed step and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
         /// </summary>
         [Input("interval")]
         public Input<int>? Interval { get; set; }

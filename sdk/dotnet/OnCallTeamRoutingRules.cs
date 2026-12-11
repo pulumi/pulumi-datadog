@@ -40,6 +40,9 @@ namespace Pulumi.Datadog
     ///                             {
     ///                                 { "workspace", "workspace" },
     ///                                 { "channel", "channel" },
+    ///                                 { "includeDescription", true },
+    ///                                 { "includeSource", true },
+    ///                                 { "mirrorReplies", true },
     ///                             },
     ///                         },
     ///                     },

@@ -4,6 +4,7 @@
 package com.pulumi.datadog.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.datadog.outputs.ObservabilityPipelineConfigAnomalyDetection;
 import com.pulumi.datadog.outputs.ObservabilityPipelineConfigDestination;
 import com.pulumi.datadog.outputs.ObservabilityPipelineConfigProcessorGroup;
 import com.pulumi.datadog.outputs.ObservabilityPipelineConfigSource;
@@ -16,6 +17,11 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class ObservabilityPipelineConfig {
+    /**
+     * @return Anomaly detection settings for the pipeline. Only applies to `logs` pipelines.
+     * 
+     */
+    private @Nullable ObservabilityPipelineConfigAnomalyDetection anomalyDetection;
     /**
      * @return List of destinations.
      * 
@@ -43,6 +49,13 @@ public final class ObservabilityPipelineConfig {
     private @Nullable Boolean useLegacySearchSyntax;
 
     private ObservabilityPipelineConfig() {}
+    /**
+     * @return Anomaly detection settings for the pipeline. Only applies to `logs` pipelines.
+     * 
+     */
+    public Optional<ObservabilityPipelineConfigAnomalyDetection> anomalyDetection() {
+        return Optional.ofNullable(this.anomalyDetection);
+    }
     /**
      * @return List of destinations.
      * 
@@ -88,6 +101,7 @@ public final class ObservabilityPipelineConfig {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable ObservabilityPipelineConfigAnomalyDetection anomalyDetection;
         private @Nullable List<ObservabilityPipelineConfigDestination> destinations;
         private @Nullable String pipelineType;
         private @Nullable List<ObservabilityPipelineConfigProcessorGroup> processorGroups;
@@ -96,6 +110,7 @@ public final class ObservabilityPipelineConfig {
         public Builder() {}
         public Builder(ObservabilityPipelineConfig defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.anomalyDetection = defaults.anomalyDetection;
     	      this.destinations = defaults.destinations;
     	      this.pipelineType = defaults.pipelineType;
     	      this.processorGroups = defaults.processorGroups;
@@ -103,6 +118,12 @@ public final class ObservabilityPipelineConfig {
     	      this.useLegacySearchSyntax = defaults.useLegacySearchSyntax;
         }
 
+        @CustomType.Setter
+        public Builder anomalyDetection(@Nullable ObservabilityPipelineConfigAnomalyDetection anomalyDetection) {
+
+            this.anomalyDetection = anomalyDetection;
+            return this;
+        }
         @CustomType.Setter
         public Builder destinations(@Nullable List<ObservabilityPipelineConfigDestination> destinations) {
 
@@ -144,6 +165,7 @@ public final class ObservabilityPipelineConfig {
         }
         public ObservabilityPipelineConfig build() {
             final var _resultValue = new ObservabilityPipelineConfig();
+            _resultValue.anomalyDetection = anomalyDetection;
             _resultValue.destinations = destinations;
             _resultValue.pipelineType = pipelineType;
             _resultValue.processorGroups = processorGroups;

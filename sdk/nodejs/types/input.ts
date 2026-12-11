@@ -1971,6 +1971,14 @@ export interface CsmThreatsAgentRuleAction {
      */
     hash?: pulumi.Input<inputs.CsmThreatsAgentRuleActionHash | undefined>;
     /**
+     * Kill action configuration. Kills the process that triggered the rule.
+     */
+    kill?: pulumi.Input<inputs.CsmThreatsAgentRuleActionKill | undefined>;
+    /**
+     * Network filter (network isolation) action configuration. Drops or allows the network traffic that matches a BPF filter.
+     */
+    networkFilter?: pulumi.Input<inputs.CsmThreatsAgentRuleActionNetworkFilter | undefined>;
+    /**
      * Set action configuration
      */
     set?: pulumi.Input<inputs.CsmThreatsAgentRuleActionSet | undefined>;
@@ -1981,6 +1989,40 @@ export interface CsmThreatsAgentRuleActionHash {
      * The field to hash
      */
     field?: pulumi.Input<string | undefined>;
+}
+
+export interface CsmThreatsAgentRuleActionKill {
+    /**
+     * Whether to disable the container disarmer, which stops the kill action when too many distinct containers trigger it.
+     */
+    disableContainerDisarmer?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether to disable the executable disarmer, which stops the kill action when too many distinct executables trigger it.
+     */
+    disableExecutableDisarmer?: pulumi.Input<boolean | undefined>;
+    /**
+     * The scope of the kill action. Valid values are `process`, `cgroup`.
+     */
+    scope?: pulumi.Input<string | undefined>;
+    /**
+     * The signal to send to the process, for example SIGKILL or SIGTERM. Required in a kill action.
+     */
+    signal?: pulumi.Input<string | undefined>;
+}
+
+export interface CsmThreatsAgentRuleActionNetworkFilter {
+    /**
+     * The BPF filter expression that selects the network traffic, for example `tcp port 4444`. Required in a networkFilter action.
+     */
+    filter?: pulumi.Input<string | undefined>;
+    /**
+     * The policy to apply to the matching network traffic. Valid values are `drop`, `allow`.
+     */
+    policy?: pulumi.Input<string | undefined>;
+    /**
+     * The scope of the network filter action. Valid values are `process`, `cgroup`.
+     */
+    scope?: pulumi.Input<string | undefined>;
 }
 
 export interface CsmThreatsAgentRuleActionSet {
@@ -56420,6 +56462,21 @@ export interface FleetScheduleRule {
     timezone: pulumi.Input<string>;
 }
 
+export interface GcpUcConfigCudMetadataConfig {
+    /**
+     * The BigQuery dataset ID of the CUD metadata export.
+     */
+    datasetId: pulumi.Input<string>;
+    /**
+     * The Google Cloud project ID of the CUD metadata export.
+     */
+    projectId: pulumi.Input<string>;
+    /**
+     * The BigQuery table ID of the CUD metadata export. Google Cloud names it `cudSubscriptionsExport`. Valid values are `cudSubscriptionsExport`.
+     */
+    tableId: pulumi.Input<string>;
+}
+
 export interface GetActionConnectionAnthropic {
     /**
      * Configuration for Anthropic API key authentication
@@ -63966,6 +64023,10 @@ export interface MonitorVariablesMetricQuery {
 
 export interface ObservabilityPipelineConfig {
     /**
+     * Anomaly detection settings for the pipeline. Only applies to `logs` pipelines.
+     */
+    anomalyDetection?: pulumi.Input<inputs.ObservabilityPipelineConfigAnomalyDetection | undefined>;
+    /**
      * List of destinations.
      */
     destinations?: pulumi.Input<pulumi.Input<inputs.ObservabilityPipelineConfigDestination>[] | undefined>;
@@ -63985,6 +64046,13 @@ export interface ObservabilityPipelineConfig {
      * Set to `true` to continue using the legacy search syntax while migrating filter queries. After migrating all queries to the new syntax, set to `false`. The legacy syntax is deprecated and will eventually be removed. Requires Observability Pipelines Worker 2.11 or later. Only applies to `logs` pipelines. This field is ignored for `metrics` pipelines. See https://docs.datadoghq.com/observability*pipelines/guide/upgrade*your*filter*queries*to*the*new*search_syntax/ for more information.
      */
     useLegacySearchSyntax?: pulumi.Input<boolean | undefined>;
+}
+
+export interface ObservabilityPipelineConfigAnomalyDetection {
+    /**
+     * Whether anomaly detection is enabled for the pipeline.
+     */
+    enabled: pulumi.Input<boolean>;
 }
 
 export interface ObservabilityPipelineConfigDestination {
@@ -68371,6 +68439,10 @@ export interface ObservabilityPipelineConfigSource {
      */
     amazonS3s?: pulumi.Input<pulumi.Input<inputs.ObservabilityPipelineConfigSourceAmazonS3>[] | undefined>;
     /**
+     * The `crowdstrikeFdr` source ingests CrowdStrike Falcon Data Replicator (FDR) data. It reads file notifications from the CrowdStrike-managed SQS queue for your FDR feed and downloads the referenced objects from the CrowdStrike-managed S3 bucket.
+     */
+    crowdstrikeFdr?: pulumi.Input<inputs.ObservabilityPipelineConfigSourceCrowdstrikeFdr | undefined>;
+    /**
      * The `datadogAgent` source collects logs from the Datadog Agent.
      */
     datadogAgents?: pulumi.Input<pulumi.Input<inputs.ObservabilityPipelineConfigSourceDatadogAgent>[] | undefined>;
@@ -68532,6 +68604,60 @@ export interface ObservabilityPipelineConfigSourceAmazonS3Auth {
 }
 
 export interface ObservabilityPipelineConfigSourceAmazonS3Tls {
+    /**
+     * Path to the Certificate Authority (CA) file used to validate the server's TLS certificate.
+     */
+    caFile?: pulumi.Input<string | undefined>;
+    /**
+     * Path to the TLS client certificate file used to authenticate the pipeline component with upstream or downstream services.
+     */
+    crtFile: pulumi.Input<string>;
+    /**
+     * Path to the private key file associated with the TLS client certificate. Used for mutual TLS authentication.
+     */
+    keyFile?: pulumi.Input<string | undefined>;
+    /**
+     * Name of the environment variable or secret that holds the passphrase for the private key file.
+     */
+    keyPassKey?: pulumi.Input<string | undefined>;
+}
+
+export interface ObservabilityPipelineConfigSourceCrowdstrikeFdr {
+    /**
+     * Name of the environment variable or secret that holds the AWS access key ID that CrowdStrike generated for the FDR feed.
+     */
+    accessKeyIdKey?: pulumi.Input<string | undefined>;
+    /**
+     * Number of concurrent tasks polling the SQS queue. Defaults to the number of Worker threads.
+     */
+    clientConcurrency?: pulumi.Input<number | undefined>;
+    /**
+     * Maximum number of SQS messages to receive per poll. Each message can reference multiple files. Defaults to 1.
+     */
+    maxNumberOfMessages?: pulumi.Input<number | undefined>;
+    /**
+     * AWS region of the FDR feed's SQS queue and S3 bucket.
+     */
+    region: pulumi.Input<string>;
+    /**
+     * Name of the environment variable or secret that holds the AWS secret access key that CrowdStrike generated for the FDR feed.
+     */
+    secretAccessKeyKey?: pulumi.Input<string | undefined>;
+    /**
+     * Configuration for enabling TLS encryption between the pipeline component and external services.
+     */
+    tls?: pulumi.Input<inputs.ObservabilityPipelineConfigSourceCrowdstrikeFdrTls | undefined>;
+    /**
+     * Name of the environment variable or secret that holds the URL of the FDR feed's SQS queue.
+     */
+    urlKey?: pulumi.Input<string | undefined>;
+    /**
+     * Number of seconds a received SQS message is hidden from other consumers. Set it higher than the time needed to download and process the largest FDR file. `0` makes a message visible to other consumers right away, which can cause duplicate logs. Defaults to `600` (10 minutes) for Worker version 2.27.0 and later, and `300` (5 minutes) for earlier supported versions.
+     */
+    visibilityTimeoutSecs?: pulumi.Input<number | undefined>;
+}
+
+export interface ObservabilityPipelineConfigSourceCrowdstrikeFdrTls {
     /**
      * Path to the Certificate Authority (CA) file used to validate the server's TLS certificate.
      */
@@ -69389,6 +69515,51 @@ export interface ObservabilityPipelineConfigSourceWebsocketTls {
     mode: pulumi.Input<string>;
 }
 
+export interface OidcIdentityMappingClaimMatcher {
+    /**
+     * Name of the token claim.
+     */
+    claim: pulumi.Input<string>;
+    /**
+     * Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+     */
+    mode?: pulumi.Input<string | undefined>;
+    /**
+     * Accepted values for this claim.
+     */
+    values: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface OidcIntakeMappingClaimMatcher {
+    /**
+     * Name of the token claim.
+     */
+    claim: pulumi.Input<string>;
+    /**
+     * Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+     */
+    mode?: pulumi.Input<string | undefined>;
+    /**
+     * Accepted values for this claim.
+     */
+    values: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface OidcProviderRequiredClaim {
+    /**
+     * Name of the token claim.
+     */
+    claim: pulumi.Input<string>;
+    /**
+     * Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+     */
+    mode?: pulumi.Input<string | undefined>;
+    /**
+     * Accepted values for this claim.
+     */
+    values: pulumi.Input<pulumi.Input<string>[]>;
+}
+
 export interface OnCallEscalationPolicyStep {
     /**
      * Specifies how this escalation step will assign targets. Can be `default` (page all targets at once) or `round-robin`. Valid values are `default`, `round-robin`. Defaults to `"default"`.
@@ -69592,6 +69763,18 @@ export interface OnCallTeamRoutingRulesRuleActionSendSlackMessage {
      * Slack channel ID.
      */
     channel?: pulumi.Input<string | undefined>;
+    /**
+     * Whether to include the page description in the Slack message. Defaults to `false`.
+     */
+    includeDescription?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether to include the page source in the Slack message. Defaults to `false`.
+     */
+    includeSource?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether to mirror replies in the Slack thread to the page timeline. Defaults to `false`.
+     */
+    mirrorReplies?: pulumi.Input<boolean | undefined>;
     /**
      * Slack workspace ID.
      */
@@ -102179,11 +102362,11 @@ export interface SyntheticsTestApiStepRequestProxy {
 
 export interface SyntheticsTestApiStepRetry {
     /**
-     * Number of retries needed to consider a location as failed before sending a notification alert. Maximum value: `3` for `api` tests, `2` for `browser` and `mobile` tests. Defaults to `0`.
+     * Number of times to retry the step if it fails. Maximum value: `5`. Defaults to `0`.
      */
     count?: pulumi.Input<number | undefined>;
     /**
-     * Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+     * Interval between a failed step and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
      */
     interval?: pulumi.Input<number | undefined>;
 }
@@ -102646,7 +102829,7 @@ export interface SyntheticsTestMobileOptionsListRetry {
      */
     count?: pulumi.Input<number | undefined>;
     /**
-     * Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+     * Interval between a failed test and the next retry in milliseconds. Maximum value: `900000`. Defaults to `300`.
      */
     interval?: pulumi.Input<number | undefined>;
 }
@@ -102939,7 +103122,7 @@ export interface SyntheticsTestOptionsListRetry {
      */
     count?: pulumi.Input<number | undefined>;
     /**
-     * Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+     * Interval between a failed test and the next retry in milliseconds. Maximum value: `900000`. Defaults to `300`.
      */
     interval?: pulumi.Input<number | undefined>;
 }
@@ -105052,6 +105235,7 @@ export namespace slack {
          */
         tags?: pulumi.Input<boolean | undefined>;
     }
+
 }
 
 export namespace snowflake {

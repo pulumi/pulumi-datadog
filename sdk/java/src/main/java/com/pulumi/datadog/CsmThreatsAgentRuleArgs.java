@@ -20,14 +20,14 @@ public final class CsmThreatsAgentRuleArgs extends com.pulumi.resources.Resource
     public static final CsmThreatsAgentRuleArgs Empty = new CsmThreatsAgentRuleArgs();
 
     /**
-     * The list of actions the rule can perform
+     * The list of actions the rule can perform. Each block holds one action type: set, hash, kill or network_filter.
      * 
      */
     @Import(name="actions")
     private @Nullable Output<List<CsmThreatsAgentRuleActionArgs>> actions;
 
     /**
-     * @return The list of actions the rule can perform
+     * @return The list of actions the rule can perform. Each block holds one action type: set, hash, kill or network_filter.
      * 
      */
     public Optional<Output<List<CsmThreatsAgentRuleActionArgs>>> actions() {
@@ -171,7 +171,7 @@ public final class CsmThreatsAgentRuleArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param actions The list of actions the rule can perform
+         * @param actions The list of actions the rule can perform. Each block holds one action type: set, hash, kill or network_filter.
          * 
          * @return builder
          * 
@@ -182,7 +182,7 @@ public final class CsmThreatsAgentRuleArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param actions The list of actions the rule can perform
+         * @param actions The list of actions the rule can perform. Each block holds one action type: set, hash, kill or network_filter.
          * 
          * @return builder
          * 
@@ -192,7 +192,7 @@ public final class CsmThreatsAgentRuleArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param actions The list of actions the rule can perform
+         * @param actions The list of actions the rule can perform. Each block holds one action type: set, hash, kill or network_filter.
          * 
          * @return builder
          * 

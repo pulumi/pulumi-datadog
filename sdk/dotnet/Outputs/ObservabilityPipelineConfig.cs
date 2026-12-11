@@ -14,6 +14,10 @@ namespace Pulumi.Datadog.Outputs
     public sealed class ObservabilityPipelineConfig
     {
         /// <summary>
+        /// Anomaly detection settings for the pipeline. Only applies to `Logs` pipelines.
+        /// </summary>
+        public readonly Outputs.ObservabilityPipelineConfigAnomalyDetection? AnomalyDetection;
+        /// <summary>
         /// List of destinations.
         /// </summary>
         public readonly ImmutableArray<Outputs.ObservabilityPipelineConfigDestination> Destinations;
@@ -36,6 +40,8 @@ namespace Pulumi.Datadog.Outputs
 
         [OutputConstructor]
         private ObservabilityPipelineConfig(
+            Outputs.ObservabilityPipelineConfigAnomalyDetection? anomalyDetection,
+
             ImmutableArray<Outputs.ObservabilityPipelineConfigDestination> destinations,
 
             string? pipelineType,
@@ -46,6 +52,7 @@ namespace Pulumi.Datadog.Outputs
 
             bool? useLegacySearchSyntax)
         {
+            AnomalyDetection = anomalyDetection;
             Destinations = destinations;
             PipelineType = pipelineType;
             ProcessorGroups = processorGroups;

@@ -13,6 +13,305 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuery struct {
+	// Data source for the Product Analytics event query. Valid values are `productAnalytics`.
+	DataSource string `pulumi:"dataSource"`
+	// Search configuration for the Product Analytics event query.
+	Search DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearch `pulumi:"search"`
+}
+
+// DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryInput is an input type that accepts DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryArgs and DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutput values.
+// You can construct a concrete instance of `DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryInput` via:
+//
+//	DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryArgs{...}
+type DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryInput interface {
+	pulumi.Input
+
+	ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutput() DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutput
+	ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutputWithContext(context.Context) DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutput
+}
+
+type DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryArgs struct {
+	// Data source for the Product Analytics event query. Valid values are `productAnalytics`.
+	DataSource pulumi.StringInput `pulumi:"dataSource"`
+	// Search configuration for the Product Analytics event query.
+	Search DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchInput `pulumi:"search"`
+}
+
+func (DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuery)(nil)).Elem()
+}
+
+func (i DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryArgs) ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutput() DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutput {
+	return i.ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutputWithContext(context.Background())
+}
+
+func (i DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryArgs) ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutputWithContext(ctx context.Context) DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutput)
+}
+
+func (i DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryArgs) ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput() DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput {
+	return i.ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutputWithContext(context.Background())
+}
+
+func (i DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryArgs) ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutputWithContext(ctx context.Context) DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutput).ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutputWithContext(ctx)
+}
+
+// DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrInput is an input type that accepts DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryArgs, DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtr and DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput values.
+// You can construct a concrete instance of `DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrInput` via:
+//
+//	        DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryArgs{...}
+//
+//	or:
+//
+//	        nil
+type DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrInput interface {
+	pulumi.Input
+
+	ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput() DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput
+	ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutputWithContext(context.Context) DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput
+}
+
+type dashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrType DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryArgs
+
+func DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtr(v *DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryArgs) DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrInput {
+	return (*dashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrType)(v)
+}
+
+func (*dashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuery)(nil)).Elem()
+}
+
+func (i *dashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrType) ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput() DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput {
+	return i.ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutputWithContext(context.Background())
+}
+
+func (i *dashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrType) ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutputWithContext(ctx context.Context) DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput)
+}
+
+type DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutput struct{ *pulumi.OutputState }
+
+func (DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuery)(nil)).Elem()
+}
+
+func (o DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutput) ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutput() DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutput {
+	return o
+}
+
+func (o DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutput) ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutputWithContext(ctx context.Context) DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutput {
+	return o
+}
+
+func (o DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutput) ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput() DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput {
+	return o.ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutputWithContext(context.Background())
+}
+
+func (o DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutput) ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutputWithContext(ctx context.Context) DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuery) *DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuery {
+		return &v
+	}).(DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput)
+}
+
+// Data source for the Product Analytics event query. Valid values are `productAnalytics`.
+func (o DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutput) DataSource() pulumi.StringOutput {
+	return o.ApplyT(func(v DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuery) string {
+		return v.DataSource
+	}).(pulumi.StringOutput)
+}
+
+// Search configuration for the Product Analytics event query.
+func (o DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutput) Search() DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutput {
+	return o.ApplyT(func(v DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuery) DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearch {
+		return v.Search
+	}).(DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutput)
+}
+
+type DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput struct{ *pulumi.OutputState }
+
+func (DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuery)(nil)).Elem()
+}
+
+func (o DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput) ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput() DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput {
+	return o
+}
+
+func (o DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput) ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutputWithContext(ctx context.Context) DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput {
+	return o
+}
+
+func (o DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput) Elem() DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutput {
+	return o.ApplyT(func(v *DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuery) DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuery {
+		if v != nil {
+			return *v
+		}
+		var ret DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuery
+		return ret
+	}).(DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutput)
+}
+
+// Data source for the Product Analytics event query. Valid values are `productAnalytics`.
+func (o DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput) DataSource() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.DataSource
+	}).(pulumi.StringPtrOutput)
+}
+
+// Search configuration for the Product Analytics event query.
+func (o DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput) Search() DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput {
+	return o.ApplyT(func(v *DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuery) *DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearch {
+		if v == nil {
+			return nil
+		}
+		return &v.Search
+	}).(DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput)
+}
+
+type DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearch struct {
+	// Product Analytics event search query used to filter views or actions.
+	Query string `pulumi:"query"`
+}
+
+// DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchInput is an input type that accepts DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchArgs and DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutput values.
+// You can construct a concrete instance of `DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchInput` via:
+//
+//	DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchArgs{...}
+type DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchInput interface {
+	pulumi.Input
+
+	ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutput() DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutput
+	ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutputWithContext(context.Context) DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutput
+}
+
+type DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchArgs struct {
+	// Product Analytics event search query used to filter views or actions.
+	Query pulumi.StringInput `pulumi:"query"`
+}
+
+func (DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearch)(nil)).Elem()
+}
+
+func (i DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchArgs) ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutput() DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutput {
+	return i.ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutputWithContext(context.Background())
+}
+
+func (i DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchArgs) ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutputWithContext(ctx context.Context) DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutput)
+}
+
+func (i DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchArgs) ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput() DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput {
+	return i.ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutputWithContext(context.Background())
+}
+
+func (i DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchArgs) ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutputWithContext(ctx context.Context) DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutput).ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutputWithContext(ctx)
+}
+
+// DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrInput is an input type that accepts DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchArgs, DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtr and DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput values.
+// You can construct a concrete instance of `DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrInput` via:
+//
+//	        DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchArgs{...}
+//
+//	or:
+//
+//	        nil
+type DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrInput interface {
+	pulumi.Input
+
+	ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput() DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput
+	ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutputWithContext(context.Context) DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput
+}
+
+type dashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrType DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchArgs
+
+func DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtr(v *DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchArgs) DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrInput {
+	return (*dashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrType)(v)
+}
+
+func (*dashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearch)(nil)).Elem()
+}
+
+func (i *dashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrType) ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput() DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput {
+	return i.ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutputWithContext(context.Background())
+}
+
+func (i *dashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrType) ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutputWithContext(ctx context.Context) DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput)
+}
+
+type DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutput struct{ *pulumi.OutputState }
+
+func (DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearch)(nil)).Elem()
+}
+
+func (o DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutput) ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutput() DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutput {
+	return o
+}
+
+func (o DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutput) ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutputWithContext(ctx context.Context) DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutput {
+	return o
+}
+
+func (o DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutput) ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput() DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput {
+	return o.ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutputWithContext(context.Background())
+}
+
+func (o DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutput) ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutputWithContext(ctx context.Context) DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearch) *DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearch {
+		return &v
+	}).(DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput)
+}
+
+// Product Analytics event search query used to filter views or actions.
+func (o DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutput) Query() pulumi.StringOutput {
+	return o.ApplyT(func(v DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearch) string {
+		return v.Query
+	}).(pulumi.StringOutput)
+}
+
+type DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput struct{ *pulumi.OutputState }
+
+func (DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearch)(nil)).Elem()
+}
+
+func (o DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput) ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput() DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput {
+	return o
+}
+
+func (o DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput) ToDashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutputWithContext(ctx context.Context) DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput {
+	return o
+}
+
+func (o DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput) Elem() DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutput {
+	return o.ApplyT(func(v *DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearch) DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearch {
+		if v != nil {
+			return *v
+		}
+		var ret DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearch
+		return ret
+	}).(DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutput)
+}
+
+// Product Analytics event search query used to filter views or actions.
+func (o DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput) Query() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearch) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Query
+	}).(pulumi.StringPtrOutput)
+}
+
 type DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaTimeInterval struct {
 	// Type of return interval. Valid values are `fixed`.
 	Type string `pulumi:"type"`
@@ -6319,6 +6618,181 @@ func (o FleetScheduleRulePtrOutput) Timezone() pulumi.StringPtrOutput {
 			return nil
 		}
 		return &v.Timezone
+	}).(pulumi.StringPtrOutput)
+}
+
+type GcpUcConfigCudMetadataConfig struct {
+	// The BigQuery dataset ID of the CUD metadata export.
+	DatasetId string `pulumi:"datasetId"`
+	// The Google Cloud project ID of the CUD metadata export.
+	ProjectId string `pulumi:"projectId"`
+	// The BigQuery table ID of the CUD metadata export. Google Cloud names it `cudSubscriptionsExport`. Valid values are `cudSubscriptionsExport`.
+	TableId string `pulumi:"tableId"`
+}
+
+// GcpUcConfigCudMetadataConfigInput is an input type that accepts GcpUcConfigCudMetadataConfigArgs and GcpUcConfigCudMetadataConfigOutput values.
+// You can construct a concrete instance of `GcpUcConfigCudMetadataConfigInput` via:
+//
+//	GcpUcConfigCudMetadataConfigArgs{...}
+type GcpUcConfigCudMetadataConfigInput interface {
+	pulumi.Input
+
+	ToGcpUcConfigCudMetadataConfigOutput() GcpUcConfigCudMetadataConfigOutput
+	ToGcpUcConfigCudMetadataConfigOutputWithContext(context.Context) GcpUcConfigCudMetadataConfigOutput
+}
+
+type GcpUcConfigCudMetadataConfigArgs struct {
+	// The BigQuery dataset ID of the CUD metadata export.
+	DatasetId pulumi.StringInput `pulumi:"datasetId"`
+	// The Google Cloud project ID of the CUD metadata export.
+	ProjectId pulumi.StringInput `pulumi:"projectId"`
+	// The BigQuery table ID of the CUD metadata export. Google Cloud names it `cudSubscriptionsExport`. Valid values are `cudSubscriptionsExport`.
+	TableId pulumi.StringInput `pulumi:"tableId"`
+}
+
+func (GcpUcConfigCudMetadataConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GcpUcConfigCudMetadataConfig)(nil)).Elem()
+}
+
+func (i GcpUcConfigCudMetadataConfigArgs) ToGcpUcConfigCudMetadataConfigOutput() GcpUcConfigCudMetadataConfigOutput {
+	return i.ToGcpUcConfigCudMetadataConfigOutputWithContext(context.Background())
+}
+
+func (i GcpUcConfigCudMetadataConfigArgs) ToGcpUcConfigCudMetadataConfigOutputWithContext(ctx context.Context) GcpUcConfigCudMetadataConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GcpUcConfigCudMetadataConfigOutput)
+}
+
+func (i GcpUcConfigCudMetadataConfigArgs) ToGcpUcConfigCudMetadataConfigPtrOutput() GcpUcConfigCudMetadataConfigPtrOutput {
+	return i.ToGcpUcConfigCudMetadataConfigPtrOutputWithContext(context.Background())
+}
+
+func (i GcpUcConfigCudMetadataConfigArgs) ToGcpUcConfigCudMetadataConfigPtrOutputWithContext(ctx context.Context) GcpUcConfigCudMetadataConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GcpUcConfigCudMetadataConfigOutput).ToGcpUcConfigCudMetadataConfigPtrOutputWithContext(ctx)
+}
+
+// GcpUcConfigCudMetadataConfigPtrInput is an input type that accepts GcpUcConfigCudMetadataConfigArgs, GcpUcConfigCudMetadataConfigPtr and GcpUcConfigCudMetadataConfigPtrOutput values.
+// You can construct a concrete instance of `GcpUcConfigCudMetadataConfigPtrInput` via:
+//
+//	        GcpUcConfigCudMetadataConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type GcpUcConfigCudMetadataConfigPtrInput interface {
+	pulumi.Input
+
+	ToGcpUcConfigCudMetadataConfigPtrOutput() GcpUcConfigCudMetadataConfigPtrOutput
+	ToGcpUcConfigCudMetadataConfigPtrOutputWithContext(context.Context) GcpUcConfigCudMetadataConfigPtrOutput
+}
+
+type gcpUcConfigCudMetadataConfigPtrType GcpUcConfigCudMetadataConfigArgs
+
+func GcpUcConfigCudMetadataConfigPtr(v *GcpUcConfigCudMetadataConfigArgs) GcpUcConfigCudMetadataConfigPtrInput {
+	return (*gcpUcConfigCudMetadataConfigPtrType)(v)
+}
+
+func (*gcpUcConfigCudMetadataConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GcpUcConfigCudMetadataConfig)(nil)).Elem()
+}
+
+func (i *gcpUcConfigCudMetadataConfigPtrType) ToGcpUcConfigCudMetadataConfigPtrOutput() GcpUcConfigCudMetadataConfigPtrOutput {
+	return i.ToGcpUcConfigCudMetadataConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *gcpUcConfigCudMetadataConfigPtrType) ToGcpUcConfigCudMetadataConfigPtrOutputWithContext(ctx context.Context) GcpUcConfigCudMetadataConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GcpUcConfigCudMetadataConfigPtrOutput)
+}
+
+type GcpUcConfigCudMetadataConfigOutput struct{ *pulumi.OutputState }
+
+func (GcpUcConfigCudMetadataConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GcpUcConfigCudMetadataConfig)(nil)).Elem()
+}
+
+func (o GcpUcConfigCudMetadataConfigOutput) ToGcpUcConfigCudMetadataConfigOutput() GcpUcConfigCudMetadataConfigOutput {
+	return o
+}
+
+func (o GcpUcConfigCudMetadataConfigOutput) ToGcpUcConfigCudMetadataConfigOutputWithContext(ctx context.Context) GcpUcConfigCudMetadataConfigOutput {
+	return o
+}
+
+func (o GcpUcConfigCudMetadataConfigOutput) ToGcpUcConfigCudMetadataConfigPtrOutput() GcpUcConfigCudMetadataConfigPtrOutput {
+	return o.ToGcpUcConfigCudMetadataConfigPtrOutputWithContext(context.Background())
+}
+
+func (o GcpUcConfigCudMetadataConfigOutput) ToGcpUcConfigCudMetadataConfigPtrOutputWithContext(ctx context.Context) GcpUcConfigCudMetadataConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GcpUcConfigCudMetadataConfig) *GcpUcConfigCudMetadataConfig {
+		return &v
+	}).(GcpUcConfigCudMetadataConfigPtrOutput)
+}
+
+// The BigQuery dataset ID of the CUD metadata export.
+func (o GcpUcConfigCudMetadataConfigOutput) DatasetId() pulumi.StringOutput {
+	return o.ApplyT(func(v GcpUcConfigCudMetadataConfig) string { return v.DatasetId }).(pulumi.StringOutput)
+}
+
+// The Google Cloud project ID of the CUD metadata export.
+func (o GcpUcConfigCudMetadataConfigOutput) ProjectId() pulumi.StringOutput {
+	return o.ApplyT(func(v GcpUcConfigCudMetadataConfig) string { return v.ProjectId }).(pulumi.StringOutput)
+}
+
+// The BigQuery table ID of the CUD metadata export. Google Cloud names it `cudSubscriptionsExport`. Valid values are `cudSubscriptionsExport`.
+func (o GcpUcConfigCudMetadataConfigOutput) TableId() pulumi.StringOutput {
+	return o.ApplyT(func(v GcpUcConfigCudMetadataConfig) string { return v.TableId }).(pulumi.StringOutput)
+}
+
+type GcpUcConfigCudMetadataConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (GcpUcConfigCudMetadataConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GcpUcConfigCudMetadataConfig)(nil)).Elem()
+}
+
+func (o GcpUcConfigCudMetadataConfigPtrOutput) ToGcpUcConfigCudMetadataConfigPtrOutput() GcpUcConfigCudMetadataConfigPtrOutput {
+	return o
+}
+
+func (o GcpUcConfigCudMetadataConfigPtrOutput) ToGcpUcConfigCudMetadataConfigPtrOutputWithContext(ctx context.Context) GcpUcConfigCudMetadataConfigPtrOutput {
+	return o
+}
+
+func (o GcpUcConfigCudMetadataConfigPtrOutput) Elem() GcpUcConfigCudMetadataConfigOutput {
+	return o.ApplyT(func(v *GcpUcConfigCudMetadataConfig) GcpUcConfigCudMetadataConfig {
+		if v != nil {
+			return *v
+		}
+		var ret GcpUcConfigCudMetadataConfig
+		return ret
+	}).(GcpUcConfigCudMetadataConfigOutput)
+}
+
+// The BigQuery dataset ID of the CUD metadata export.
+func (o GcpUcConfigCudMetadataConfigPtrOutput) DatasetId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GcpUcConfigCudMetadataConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.DatasetId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The Google Cloud project ID of the CUD metadata export.
+func (o GcpUcConfigCudMetadataConfigPtrOutput) ProjectId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GcpUcConfigCudMetadataConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ProjectId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The BigQuery table ID of the CUD metadata export. Google Cloud names it `cudSubscriptionsExport`. Valid values are `cudSubscriptionsExport`.
+func (o GcpUcConfigCudMetadataConfigPtrOutput) TableId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GcpUcConfigCudMetadataConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.TableId
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -38852,6 +39326,8 @@ func (o MonitorVariablesMetricQueryArrayOutput) Index(i pulumi.IntInput) Monitor
 }
 
 type ObservabilityPipelineConfig struct {
+	// Anomaly detection settings for the pipeline. Only applies to `logs` pipelines.
+	AnomalyDetection *ObservabilityPipelineConfigAnomalyDetection `pulumi:"anomalyDetection"`
 	// List of destinations.
 	Destinations []ObservabilityPipelineConfigDestination `pulumi:"destinations"`
 	// The type of data being ingested. Defaults to `logs` if not specified. Valid values are `logs`, `metrics`, `traces`.
@@ -38876,6 +39352,8 @@ type ObservabilityPipelineConfigInput interface {
 }
 
 type ObservabilityPipelineConfigArgs struct {
+	// Anomaly detection settings for the pipeline. Only applies to `logs` pipelines.
+	AnomalyDetection ObservabilityPipelineConfigAnomalyDetectionPtrInput `pulumi:"anomalyDetection"`
 	// List of destinations.
 	Destinations ObservabilityPipelineConfigDestinationArrayInput `pulumi:"destinations"`
 	// The type of data being ingested. Defaults to `logs` if not specified. Valid values are `logs`, `metrics`, `traces`.
@@ -38965,6 +39443,13 @@ func (o ObservabilityPipelineConfigOutput) ToObservabilityPipelineConfigPtrOutpu
 	}).(ObservabilityPipelineConfigPtrOutput)
 }
 
+// Anomaly detection settings for the pipeline. Only applies to `logs` pipelines.
+func (o ObservabilityPipelineConfigOutput) AnomalyDetection() ObservabilityPipelineConfigAnomalyDetectionPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfig) *ObservabilityPipelineConfigAnomalyDetection {
+		return v.AnomalyDetection
+	}).(ObservabilityPipelineConfigAnomalyDetectionPtrOutput)
+}
+
 // List of destinations.
 func (o ObservabilityPipelineConfigOutput) Destinations() ObservabilityPipelineConfigDestinationArrayOutput {
 	return o.ApplyT(func(v ObservabilityPipelineConfig) []ObservabilityPipelineConfigDestination { return v.Destinations }).(ObservabilityPipelineConfigDestinationArrayOutput)
@@ -39016,6 +39501,16 @@ func (o ObservabilityPipelineConfigPtrOutput) Elem() ObservabilityPipelineConfig
 	}).(ObservabilityPipelineConfigOutput)
 }
 
+// Anomaly detection settings for the pipeline. Only applies to `logs` pipelines.
+func (o ObservabilityPipelineConfigPtrOutput) AnomalyDetection() ObservabilityPipelineConfigAnomalyDetectionPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfig) *ObservabilityPipelineConfigAnomalyDetection {
+		if v == nil {
+			return nil
+		}
+		return v.AnomalyDetection
+	}).(ObservabilityPipelineConfigAnomalyDetectionPtrOutput)
+}
+
 // List of destinations.
 func (o ObservabilityPipelineConfigPtrOutput) Destinations() ObservabilityPipelineConfigDestinationArrayOutput {
 	return o.ApplyT(func(v *ObservabilityPipelineConfig) []ObservabilityPipelineConfigDestination {
@@ -39063,6 +39558,143 @@ func (o ObservabilityPipelineConfigPtrOutput) UseLegacySearchSyntax() pulumi.Boo
 			return nil
 		}
 		return v.UseLegacySearchSyntax
+	}).(pulumi.BoolPtrOutput)
+}
+
+type ObservabilityPipelineConfigAnomalyDetection struct {
+	// Whether anomaly detection is enabled for the pipeline.
+	Enabled bool `pulumi:"enabled"`
+}
+
+// ObservabilityPipelineConfigAnomalyDetectionInput is an input type that accepts ObservabilityPipelineConfigAnomalyDetectionArgs and ObservabilityPipelineConfigAnomalyDetectionOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigAnomalyDetectionInput` via:
+//
+//	ObservabilityPipelineConfigAnomalyDetectionArgs{...}
+type ObservabilityPipelineConfigAnomalyDetectionInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigAnomalyDetectionOutput() ObservabilityPipelineConfigAnomalyDetectionOutput
+	ToObservabilityPipelineConfigAnomalyDetectionOutputWithContext(context.Context) ObservabilityPipelineConfigAnomalyDetectionOutput
+}
+
+type ObservabilityPipelineConfigAnomalyDetectionArgs struct {
+	// Whether anomaly detection is enabled for the pipeline.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+}
+
+func (ObservabilityPipelineConfigAnomalyDetectionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigAnomalyDetection)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigAnomalyDetectionArgs) ToObservabilityPipelineConfigAnomalyDetectionOutput() ObservabilityPipelineConfigAnomalyDetectionOutput {
+	return i.ToObservabilityPipelineConfigAnomalyDetectionOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigAnomalyDetectionArgs) ToObservabilityPipelineConfigAnomalyDetectionOutputWithContext(ctx context.Context) ObservabilityPipelineConfigAnomalyDetectionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigAnomalyDetectionOutput)
+}
+
+func (i ObservabilityPipelineConfigAnomalyDetectionArgs) ToObservabilityPipelineConfigAnomalyDetectionPtrOutput() ObservabilityPipelineConfigAnomalyDetectionPtrOutput {
+	return i.ToObservabilityPipelineConfigAnomalyDetectionPtrOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigAnomalyDetectionArgs) ToObservabilityPipelineConfigAnomalyDetectionPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigAnomalyDetectionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigAnomalyDetectionOutput).ToObservabilityPipelineConfigAnomalyDetectionPtrOutputWithContext(ctx)
+}
+
+// ObservabilityPipelineConfigAnomalyDetectionPtrInput is an input type that accepts ObservabilityPipelineConfigAnomalyDetectionArgs, ObservabilityPipelineConfigAnomalyDetectionPtr and ObservabilityPipelineConfigAnomalyDetectionPtrOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigAnomalyDetectionPtrInput` via:
+//
+//	        ObservabilityPipelineConfigAnomalyDetectionArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObservabilityPipelineConfigAnomalyDetectionPtrInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigAnomalyDetectionPtrOutput() ObservabilityPipelineConfigAnomalyDetectionPtrOutput
+	ToObservabilityPipelineConfigAnomalyDetectionPtrOutputWithContext(context.Context) ObservabilityPipelineConfigAnomalyDetectionPtrOutput
+}
+
+type observabilityPipelineConfigAnomalyDetectionPtrType ObservabilityPipelineConfigAnomalyDetectionArgs
+
+func ObservabilityPipelineConfigAnomalyDetectionPtr(v *ObservabilityPipelineConfigAnomalyDetectionArgs) ObservabilityPipelineConfigAnomalyDetectionPtrInput {
+	return (*observabilityPipelineConfigAnomalyDetectionPtrType)(v)
+}
+
+func (*observabilityPipelineConfigAnomalyDetectionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigAnomalyDetection)(nil)).Elem()
+}
+
+func (i *observabilityPipelineConfigAnomalyDetectionPtrType) ToObservabilityPipelineConfigAnomalyDetectionPtrOutput() ObservabilityPipelineConfigAnomalyDetectionPtrOutput {
+	return i.ToObservabilityPipelineConfigAnomalyDetectionPtrOutputWithContext(context.Background())
+}
+
+func (i *observabilityPipelineConfigAnomalyDetectionPtrType) ToObservabilityPipelineConfigAnomalyDetectionPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigAnomalyDetectionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigAnomalyDetectionPtrOutput)
+}
+
+type ObservabilityPipelineConfigAnomalyDetectionOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigAnomalyDetectionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigAnomalyDetection)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigAnomalyDetectionOutput) ToObservabilityPipelineConfigAnomalyDetectionOutput() ObservabilityPipelineConfigAnomalyDetectionOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigAnomalyDetectionOutput) ToObservabilityPipelineConfigAnomalyDetectionOutputWithContext(ctx context.Context) ObservabilityPipelineConfigAnomalyDetectionOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigAnomalyDetectionOutput) ToObservabilityPipelineConfigAnomalyDetectionPtrOutput() ObservabilityPipelineConfigAnomalyDetectionPtrOutput {
+	return o.ToObservabilityPipelineConfigAnomalyDetectionPtrOutputWithContext(context.Background())
+}
+
+func (o ObservabilityPipelineConfigAnomalyDetectionOutput) ToObservabilityPipelineConfigAnomalyDetectionPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigAnomalyDetectionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigAnomalyDetection) *ObservabilityPipelineConfigAnomalyDetection {
+		return &v
+	}).(ObservabilityPipelineConfigAnomalyDetectionPtrOutput)
+}
+
+// Whether anomaly detection is enabled for the pipeline.
+func (o ObservabilityPipelineConfigAnomalyDetectionOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigAnomalyDetection) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+type ObservabilityPipelineConfigAnomalyDetectionPtrOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigAnomalyDetectionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigAnomalyDetection)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigAnomalyDetectionPtrOutput) ToObservabilityPipelineConfigAnomalyDetectionPtrOutput() ObservabilityPipelineConfigAnomalyDetectionPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigAnomalyDetectionPtrOutput) ToObservabilityPipelineConfigAnomalyDetectionPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigAnomalyDetectionPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigAnomalyDetectionPtrOutput) Elem() ObservabilityPipelineConfigAnomalyDetectionOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigAnomalyDetection) ObservabilityPipelineConfigAnomalyDetection {
+		if v != nil {
+			return *v
+		}
+		var ret ObservabilityPipelineConfigAnomalyDetection
+		return ret
+	}).(ObservabilityPipelineConfigAnomalyDetectionOutput)
+}
+
+// Whether anomaly detection is enabled for the pipeline.
+func (o ObservabilityPipelineConfigAnomalyDetectionPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigAnomalyDetection) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enabled
 	}).(pulumi.BoolPtrOutput)
 }
 
@@ -82564,577 +83196,11 @@ func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput) A
 	}).(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput)
 }
 
-type ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray struct {
-	// The path to the array field to split.
-	Field string `pulumi:"field"`
-	// A Datadog search query used to determine which logs this array split operation targets.
-	Include string `pulumi:"include"`
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray and ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray{ ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs{...} }
-type ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArgs struct {
-	// The path to the array field to split.
-	Field pulumi.StringInput `pulumi:"field"`
-	// A Datadog search query used to determine which logs this array split operation targets.
-	Include pulumi.StringInput `pulumi:"include"`
-}
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput)
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArray and ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArray{ ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArgs{...} }
-type ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArray []ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayInput
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArray) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArray) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput {
-	return o
-}
-
-// The path to the array field to split.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput) Field() pulumi.StringOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray) string { return v.Field }).(pulumi.StringOutput)
-}
-
-// A Datadog search query used to determine which logs this array split operation targets.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput) Include() pulumi.StringOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray) string { return v.Include }).(pulumi.StringOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput) Index(i pulumi.IntInput) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray {
-		return vs[0].([]ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray)[vs[1].(int)]
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit struct {
-	// The default action to take when the cardinality limit is exceeded. One of `dropTag`, `dropEvent`. Valid values are `dropTag`, `dropEvent`.
-	LimitExceededAction string `pulumi:"limitExceededAction"`
-	// Per-metric cardinality overrides that take precedence over the default `valueLimit`.
-	PerMetricLimits []ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit `pulumi:"perMetricLimits"`
-	// Controls whether the processor uses exact or probabilistic tag tracking.
-	TrackingMode ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitTrackingMode `pulumi:"trackingMode"`
-	// The default maximum number of distinct tag value combinations allowed per metric. Between 0 and 1000000. Value must be between 0 and 1000000.
-	ValueLimit int `pulumi:"valueLimit"`
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs and ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs{...}
-type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs struct {
-	// The default action to take when the cardinality limit is exceeded. One of `dropTag`, `dropEvent`. Valid values are `dropTag`, `dropEvent`.
-	LimitExceededAction pulumi.StringInput `pulumi:"limitExceededAction"`
-	// Per-metric cardinality overrides that take precedence over the default `valueLimit`.
-	PerMetricLimits ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayInput `pulumi:"perMetricLimits"`
-	// Controls whether the processor uses exact or probabilistic tag tracking.
-	TrackingMode ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitTrackingModeInput `pulumi:"trackingMode"`
-	// The default maximum number of distinct tag value combinations allowed per metric. Between 0 and 1000000. Value must be between 0 and 1000000.
-	ValueLimit pulumi.IntInput `pulumi:"valueLimit"`
-}
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput)
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput).ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutputWithContext(ctx)
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs, ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtr and ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrInput` via:
-//
-//	        ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs{...}
-//
-//	or:
-//
-//	        nil
-type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput
-}
-
-type observabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrType ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs
-
-func ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtr(v *ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrInput {
-	return (*observabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrType)(v)
-}
-
-func (*observabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit)(nil)).Elem()
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutputWithContext(context.Background())
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput {
-	return o.ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutputWithContext(context.Background())
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit) *ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit {
-		return &v
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput)
-}
-
-// The default action to take when the cardinality limit is exceeded. One of `dropTag`, `dropEvent`. Valid values are `dropTag`, `dropEvent`.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput) LimitExceededAction() pulumi.StringOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit) string {
-		return v.LimitExceededAction
-	}).(pulumi.StringOutput)
-}
-
-// Per-metric cardinality overrides that take precedence over the default `valueLimit`.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput) PerMetricLimits() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit) []ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit {
-		return v.PerMetricLimits
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput)
-}
-
-// Controls whether the processor uses exact or probabilistic tag tracking.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput) TrackingMode() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitTrackingModeOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitTrackingMode {
-		return v.TrackingMode
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitTrackingModeOutput)
-}
-
-// The default maximum number of distinct tag value combinations allowed per metric. Between 0 and 1000000. Value must be between 0 and 1000000.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput) ValueLimit() pulumi.IntOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit) int { return v.ValueLimit }).(pulumi.IntOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit {
-		if v != nil {
-			return *v
-		}
-		var ret ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit
-		return ret
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput)
-}
-
-// The default action to take when the cardinality limit is exceeded. One of `dropTag`, `dropEvent`. Valid values are `dropTag`, `dropEvent`.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput) LimitExceededAction() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.LimitExceededAction
-	}).(pulumi.StringPtrOutput)
-}
-
-// Per-metric cardinality overrides that take precedence over the default `valueLimit`.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput) PerMetricLimits() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit) []ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit {
-		if v == nil {
-			return nil
-		}
-		return v.PerMetricLimits
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput)
-}
-
-// Controls whether the processor uses exact or probabilistic tag tracking.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput) TrackingMode() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitTrackingModePtrOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit) *ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitTrackingMode {
-		if v == nil {
-			return nil
-		}
-		return &v.TrackingMode
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitTrackingModePtrOutput)
-}
-
-// The default maximum number of distinct tag value combinations allowed per metric. Between 0 and 1000000. Value must be between 0 and 1000000.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput) ValueLimit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit) *int {
-		if v == nil {
-			return nil
-		}
-		return &v.ValueLimit
-	}).(pulumi.IntPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit struct {
-	// The action to take on this metric when the limit is exceeded. Required when `overrideType` is `limitOverride`; must be omitted when `overrideType` is `excluded`. Valid values are `dropTag`, `dropEvent`.
-	LimitExceededAction *string `pulumi:"limitExceededAction"`
-	// The metric name this override applies to.
-	MetricName string `pulumi:"metricName"`
-	// How the per-metric override is applied. One of `limitOverride`, `excluded`. Valid values are `limitOverride`, `excluded`.
-	OverrideType string `pulumi:"overrideType"`
-	// Per-tag cardinality overrides that apply within this metric. Must be omitted when `overrideType` is `excluded`.
-	PerTagLimits []ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimit `pulumi:"perTagLimits"`
-	// The cardinality cap for this metric. Required when `overrideType` is `limitOverride`; must be omitted when `overrideType` is `excluded`. Value must be between 0 and 1000000.
-	ValueLimit *int `pulumi:"valueLimit"`
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArgs and ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArgs{...}
-type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArgs struct {
-	// The action to take on this metric when the limit is exceeded. Required when `overrideType` is `limitOverride`; must be omitted when `overrideType` is `excluded`. Valid values are `dropTag`, `dropEvent`.
-	LimitExceededAction pulumi.StringPtrInput `pulumi:"limitExceededAction"`
-	// The metric name this override applies to.
-	MetricName pulumi.StringInput `pulumi:"metricName"`
-	// How the per-metric override is applied. One of `limitOverride`, `excluded`. Valid values are `limitOverride`, `excluded`.
-	OverrideType pulumi.StringInput `pulumi:"overrideType"`
-	// Per-tag cardinality overrides that apply within this metric. Must be omitted when `overrideType` is `excluded`.
-	PerTagLimits ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayInput `pulumi:"perTagLimits"`
-	// The cardinality cap for this metric. Required when `overrideType` is `limitOverride`; must be omitted when `overrideType` is `excluded`. Value must be between 0 and 1000000.
-	ValueLimit pulumi.IntPtrInput `pulumi:"valueLimit"`
-}
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArgs) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArgs) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput)
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArray and ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArray{ ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArgs{...} }
-type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArray []ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitInput
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArray) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArray) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput {
-	return o
-}
-
-// The action to take on this metric when the limit is exceeded. Required when `overrideType` is `limitOverride`; must be omitted when `overrideType` is `excluded`. Valid values are `dropTag`, `dropEvent`.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput) LimitExceededAction() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit) *string {
-		return v.LimitExceededAction
-	}).(pulumi.StringPtrOutput)
-}
-
-// The metric name this override applies to.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput) MetricName() pulumi.StringOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit) string {
-		return v.MetricName
-	}).(pulumi.StringOutput)
-}
-
-// How the per-metric override is applied. One of `limitOverride`, `excluded`. Valid values are `limitOverride`, `excluded`.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput) OverrideType() pulumi.StringOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit) string {
-		return v.OverrideType
-	}).(pulumi.StringOutput)
-}
-
-// Per-tag cardinality overrides that apply within this metric. Must be omitted when `overrideType` is `excluded`.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput) PerTagLimits() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit) []ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimit {
-		return v.PerTagLimits
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput)
-}
-
-// The cardinality cap for this metric. Required when `overrideType` is `limitOverride`; must be omitted when `overrideType` is `excluded`. Value must be between 0 and 1000000.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput) ValueLimit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit) *int {
-		return v.ValueLimit
-	}).(pulumi.IntPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput) Index(i pulumi.IntInput) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit {
-		return vs[0].([]ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit)[vs[1].(int)]
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimit struct {
-	// How the per-tag override is applied. One of `limitOverride`, `excluded`. Valid values are `limitOverride`, `excluded`.
-	OverrideType string `pulumi:"overrideType"`
-	// The tag key this override applies to.
-	TagKey string `pulumi:"tagKey"`
-	// The cardinality cap for this tag. Required when `overrideType` is `limitOverride`; must be omitted when `overrideType` is `excluded`. Value must be between 0 and 1000000.
-	ValueLimit *int `pulumi:"valueLimit"`
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArgs and ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArgs{...}
-type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArgs struct {
-	// How the per-tag override is applied. One of `limitOverride`, `excluded`. Valid values are `limitOverride`, `excluded`.
-	OverrideType pulumi.StringInput `pulumi:"overrideType"`
-	// The tag key this override applies to.
-	TagKey pulumi.StringInput `pulumi:"tagKey"`
-	// The cardinality cap for this tag. Required when `overrideType` is `limitOverride`; must be omitted when `overrideType` is `excluded`. Value must be between 0 and 1000000.
-	ValueLimit pulumi.IntPtrInput `pulumi:"valueLimit"`
-}
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimit)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArgs) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArgs) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput)
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArray and ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArray{ ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArgs{...} }
-type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArray []ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitInput
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimit)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArray) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArray) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimit)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput {
-	return o
-}
-
-// How the per-tag override is applied. One of `limitOverride`, `excluded`. Valid values are `limitOverride`, `excluded`.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput) OverrideType() pulumi.StringOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimit) string {
-		return v.OverrideType
-	}).(pulumi.StringOutput)
-}
-
-// The tag key this override applies to.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput) TagKey() pulumi.StringOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimit) string {
-		return v.TagKey
-	}).(pulumi.StringOutput)
-}
-
-// The cardinality cap for this tag. Required when `overrideType` is `limitOverride`; must be omitted when `overrideType` is `excluded`. Value must be between 0 and 1000000.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput) ValueLimit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimit) *int {
-		return v.ValueLimit
-	}).(pulumi.IntPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimit)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput) Index(i pulumi.IntInput) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimit {
-		return vs[0].([]ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimit)[vs[1].(int)]
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput)
-}
-
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryInput)(nil)).Elem(), DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrInput)(nil)).Elem(), DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchInput)(nil)).Elem(), DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrInput)(nil)).Elem(), DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaTimeIntervalInput)(nil)).Elem(), DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaTimeIntervalArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaTimeIntervalPtrInput)(nil)).Elem(), DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaTimeIntervalArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetWildcardDefinitionRequestTreemapRequestQuerySloQueryInput)(nil)).Elem(), DashboardWidgetWildcardDefinitionRequestTreemapRequestQuerySloQueryArgs{})
@@ -83211,6 +83277,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DowntimeScheduleRecurringScheduleRecurrenceArrayInput)(nil)).Elem(), DowntimeScheduleRecurringScheduleRecurrenceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FleetScheduleRuleInput)(nil)).Elem(), FleetScheduleRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FleetScheduleRulePtrInput)(nil)).Elem(), FleetScheduleRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GcpUcConfigCudMetadataConfigInput)(nil)).Elem(), GcpUcConfigCudMetadataConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GcpUcConfigCudMetadataConfigPtrInput)(nil)).Elem(), GcpUcConfigCudMetadataConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GithubOidcIdentityMappingClaimMatchersInput)(nil)).Elem(), GithubOidcIdentityMappingClaimMatchersArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GithubOidcIdentityMappingClaimMatchersPtrInput)(nil)).Elem(), GithubOidcIdentityMappingClaimMatchersArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GithubOidcIntakeMappingClaimMatchersInput)(nil)).Elem(), GithubOidcIntakeMappingClaimMatchersArgs{})
@@ -83583,6 +83651,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*MonitorVariablesMetricQueryArrayInput)(nil)).Elem(), MonitorVariablesMetricQueryArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigInput)(nil)).Elem(), ObservabilityPipelineConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigPtrInput)(nil)).Elem(), ObservabilityPipelineConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigAnomalyDetectionInput)(nil)).Elem(), ObservabilityPipelineConfigAnomalyDetectionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigAnomalyDetectionPtrInput)(nil)).Elem(), ObservabilityPipelineConfigAnomalyDetectionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigDestinationInput)(nil)).Elem(), ObservabilityPipelineConfigDestinationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigDestinationArrayInput)(nil)).Elem(), ObservabilityPipelineConfigDestinationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigDestinationAmazonOpensearchInput)(nil)).Elem(), ObservabilityPipelineConfigDestinationAmazonOpensearchArgs{})
@@ -84109,14 +84179,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArray{})
+	pulumi.RegisterOutputType(DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutput{})
+	pulumi.RegisterOutputType(DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput{})
+	pulumi.RegisterOutputType(DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutput{})
+	pulumi.RegisterOutputType(DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchPtrOutput{})
 	pulumi.RegisterOutputType(DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaTimeIntervalOutput{})
 	pulumi.RegisterOutputType(DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaTimeIntervalPtrOutput{})
 	pulumi.RegisterOutputType(DashboardWidgetWildcardDefinitionRequestTreemapRequestQuerySloQueryOutput{})
@@ -84193,6 +84259,8 @@ func init() {
 	pulumi.RegisterOutputType(DowntimeScheduleRecurringScheduleRecurrenceArrayOutput{})
 	pulumi.RegisterOutputType(FleetScheduleRuleOutput{})
 	pulumi.RegisterOutputType(FleetScheduleRulePtrOutput{})
+	pulumi.RegisterOutputType(GcpUcConfigCudMetadataConfigOutput{})
+	pulumi.RegisterOutputType(GcpUcConfigCudMetadataConfigPtrOutput{})
 	pulumi.RegisterOutputType(GithubOidcIdentityMappingClaimMatchersOutput{})
 	pulumi.RegisterOutputType(GithubOidcIdentityMappingClaimMatchersPtrOutput{})
 	pulumi.RegisterOutputType(GithubOidcIntakeMappingClaimMatchersOutput{})
@@ -84565,6 +84633,8 @@ func init() {
 	pulumi.RegisterOutputType(MonitorVariablesMetricQueryArrayOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigPtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigAnomalyDetectionOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigAnomalyDetectionPtrOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigDestinationOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigDestinationArrayOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigDestinationAmazonOpensearchOutput{})
@@ -85091,12 +85161,4 @@ func init() {
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput{})
 }

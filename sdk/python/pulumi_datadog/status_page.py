@@ -48,7 +48,7 @@ class StatusPageArgs:
         :param pulumi.Input[_builtins.bool] rss_feed_enabled: Whether the RSS feed is enabled for the status page.
         :param pulumi.Input[_builtins.str] slack_app_icon: The icon used for the status page's Slack app integration.
         :param pulumi.Input[_builtins.bool] slack_subscriptions_enabled: Whether Slack subscriber notifications are enabled for the status page.
-        :param pulumi.Input[_builtins.bool] subscriptions_enabled: Whether subscriber notifications are enabled for the status page.
+        :param pulumi.Input[_builtins.bool] subscriptions_enabled: Whether the email subscription option is shown on the status page.
         :param pulumi.Input[_builtins.str] visualization_layout: The layout of components on the status page. Defaults to `list`. `grid` requires `visualization_type` to be `component_name_only`; changing `visualization_type` to any other value resets the layout to `list`. Valid values are `list`, `grid`.
         """
         pulumi.set(__self__, "domain_prefix", domain_prefix)
@@ -224,7 +224,7 @@ class StatusPageArgs:
     @pulumi.getter(name="subscriptionsEnabled")
     def subscriptions_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether subscriber notifications are enabled for the status page.
+        Whether the email subscription option is shown on the status page.
         """
         return pulumi.get(self, "subscriptions_enabled")
 
@@ -287,7 +287,7 @@ class _StatusPageState:
         :param pulumi.Input[_builtins.bool] rss_feed_enabled: Whether the RSS feed is enabled for the status page.
         :param pulumi.Input[_builtins.str] slack_app_icon: The icon used for the status page's Slack app integration.
         :param pulumi.Input[_builtins.bool] slack_subscriptions_enabled: Whether Slack subscriber notifications are enabled for the status page.
-        :param pulumi.Input[_builtins.bool] subscriptions_enabled: Whether subscriber notifications are enabled for the status page.
+        :param pulumi.Input[_builtins.bool] subscriptions_enabled: Whether the email subscription option is shown on the status page.
         :param pulumi.Input[_builtins.str] type: The type of the status page. Valid values are: public, internal, private. Private pages are only accessible to users allowed by the page's email access policies, managed with `StatusPageEmailAccessPolicy`.
         :param pulumi.Input[_builtins.str] visualization_layout: The layout of components on the status page. Defaults to `list`. `grid` requires `visualization_type` to be `component_name_only`; changing `visualization_type` to any other value resets the layout to `list`. Valid values are `list`, `grid`.
         :param pulumi.Input[_builtins.str] visualization_type: How component statuses are visualized on the page. Valid values are: bars*and*uptime*percentage, bars*only, component*name*only.
@@ -529,7 +529,7 @@ class _StatusPageState:
     @pulumi.getter(name="subscriptionsEnabled")
     def subscriptions_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether subscriber notifications are enabled for the status page.
+        Whether the email subscription option is shown on the status page.
         """
         return pulumi.get(self, "subscriptions_enabled")
 
@@ -635,7 +635,7 @@ class StatusPage(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] rss_feed_enabled: Whether the RSS feed is enabled for the status page.
         :param pulumi.Input[_builtins.str] slack_app_icon: The icon used for the status page's Slack app integration.
         :param pulumi.Input[_builtins.bool] slack_subscriptions_enabled: Whether Slack subscriber notifications are enabled for the status page.
-        :param pulumi.Input[_builtins.bool] subscriptions_enabled: Whether subscriber notifications are enabled for the status page.
+        :param pulumi.Input[_builtins.bool] subscriptions_enabled: Whether the email subscription option is shown on the status page.
         :param pulumi.Input[_builtins.str] type: The type of the status page. Valid values are: public, internal, private. Private pages are only accessible to users allowed by the page's email access policies, managed with `StatusPageEmailAccessPolicy`.
         :param pulumi.Input[_builtins.str] visualization_layout: The layout of components on the status page. Defaults to `list`. `grid` requires `visualization_type` to be `component_name_only`; changing `visualization_type` to any other value resets the layout to `list`. Valid values are `list`, `grid`.
         :param pulumi.Input[_builtins.str] visualization_type: How component statuses are visualized on the page. Valid values are: bars*and*uptime*percentage, bars*only, component*name*only.
@@ -793,7 +793,7 @@ class StatusPage(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] rss_feed_enabled: Whether the RSS feed is enabled for the status page.
         :param pulumi.Input[_builtins.str] slack_app_icon: The icon used for the status page's Slack app integration.
         :param pulumi.Input[_builtins.bool] slack_subscriptions_enabled: Whether Slack subscriber notifications are enabled for the status page.
-        :param pulumi.Input[_builtins.bool] subscriptions_enabled: Whether subscriber notifications are enabled for the status page.
+        :param pulumi.Input[_builtins.bool] subscriptions_enabled: Whether the email subscription option is shown on the status page.
         :param pulumi.Input[_builtins.str] type: The type of the status page. Valid values are: public, internal, private. Private pages are only accessible to users allowed by the page's email access policies, managed with `StatusPageEmailAccessPolicy`.
         :param pulumi.Input[_builtins.str] visualization_layout: The layout of components on the status page. Defaults to `list`. `grid` requires `visualization_type` to be `component_name_only`; changing `visualization_type` to any other value resets the layout to `list`. Valid values are `list`, `grid`.
         :param pulumi.Input[_builtins.str] visualization_type: How component statuses are visualized on the page. Valid values are: bars*and*uptime*percentage, bars*only, component*name*only.
@@ -1002,7 +1002,7 @@ class StatusPage(pulumi.CustomResource):
     @pulumi.getter(name="subscriptionsEnabled")
     def subscriptions_enabled(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether subscriber notifications are enabled for the status page.
+        Whether the email subscription option is shown on the status page.
         """
         return pulumi.get(self, "subscriptions_enabled")
 

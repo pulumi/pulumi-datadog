@@ -6,6 +6,7 @@ package com.pulumi.datadog.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.datadog.outputs.ObservabilityPipelineConfigSourceAmazonDataFirehose;
 import com.pulumi.datadog.outputs.ObservabilityPipelineConfigSourceAmazonS3;
+import com.pulumi.datadog.outputs.ObservabilityPipelineConfigSourceCrowdstrikeFdr;
 import com.pulumi.datadog.outputs.ObservabilityPipelineConfigSourceDatadogAgent;
 import com.pulumi.datadog.outputs.ObservabilityPipelineConfigSourceFluentBit;
 import com.pulumi.datadog.outputs.ObservabilityPipelineConfigSourceFluentd;
@@ -42,6 +43,11 @@ public final class ObservabilityPipelineConfigSource {
      * 
      */
     private @Nullable List<ObservabilityPipelineConfigSourceAmazonS3> amazonS3s;
+    /**
+     * @return The `crowdstrikeFdr` source ingests CrowdStrike Falcon Data Replicator (FDR) data. It reads file notifications from the CrowdStrike-managed SQS queue for your FDR feed and downloads the referenced objects from the CrowdStrike-managed S3 bucket.
+     * 
+     */
+    private @Nullable ObservabilityPipelineConfigSourceCrowdstrikeFdr crowdstrikeFdr;
     /**
      * @return The `datadogAgent` source collects logs from the Datadog Agent.
      * 
@@ -147,6 +153,13 @@ public final class ObservabilityPipelineConfigSource {
      */
     public List<ObservabilityPipelineConfigSourceAmazonS3> amazonS3s() {
         return this.amazonS3s == null ? List.of() : this.amazonS3s;
+    }
+    /**
+     * @return The `crowdstrikeFdr` source ingests CrowdStrike Falcon Data Replicator (FDR) data. It reads file notifications from the CrowdStrike-managed SQS queue for your FDR feed and downloads the referenced objects from the CrowdStrike-managed S3 bucket.
+     * 
+     */
+    public Optional<ObservabilityPipelineConfigSourceCrowdstrikeFdr> crowdstrikeFdr() {
+        return Optional.ofNullable(this.crowdstrikeFdr);
     }
     /**
      * @return The `datadogAgent` source collects logs from the Datadog Agent.
@@ -286,6 +299,7 @@ public final class ObservabilityPipelineConfigSource {
     public static final class Builder {
         private @Nullable List<ObservabilityPipelineConfigSourceAmazonDataFirehose> amazonDataFirehoses;
         private @Nullable List<ObservabilityPipelineConfigSourceAmazonS3> amazonS3s;
+        private @Nullable ObservabilityPipelineConfigSourceCrowdstrikeFdr crowdstrikeFdr;
         private @Nullable List<ObservabilityPipelineConfigSourceDatadogAgent> datadogAgents;
         private @Nullable List<ObservabilityPipelineConfigSourceFluentBit> fluentBits;
         private @Nullable List<ObservabilityPipelineConfigSourceFluentd> fluentds;
@@ -309,6 +323,7 @@ public final class ObservabilityPipelineConfigSource {
     	      Objects.requireNonNull(defaults);
     	      this.amazonDataFirehoses = defaults.amazonDataFirehoses;
     	      this.amazonS3s = defaults.amazonS3s;
+    	      this.crowdstrikeFdr = defaults.crowdstrikeFdr;
     	      this.datadogAgents = defaults.datadogAgents;
     	      this.fluentBits = defaults.fluentBits;
     	      this.fluentds = defaults.fluentds;
@@ -346,6 +361,12 @@ public final class ObservabilityPipelineConfigSource {
         }
         public Builder amazonS3s(ObservabilityPipelineConfigSourceAmazonS3... amazonS3s) {
             return amazonS3s(List.of(amazonS3s));
+        }
+        @CustomType.Setter
+        public Builder crowdstrikeFdr(@Nullable ObservabilityPipelineConfigSourceCrowdstrikeFdr crowdstrikeFdr) {
+
+            this.crowdstrikeFdr = crowdstrikeFdr;
+            return this;
         }
         @CustomType.Setter
         public Builder datadogAgents(@Nullable List<ObservabilityPipelineConfigSourceDatadogAgent> datadogAgents) {
@@ -503,6 +524,7 @@ public final class ObservabilityPipelineConfigSource {
             final var _resultValue = new ObservabilityPipelineConfigSource();
             _resultValue.amazonDataFirehoses = amazonDataFirehoses;
             _resultValue.amazonS3s = amazonS3s;
+            _resultValue.crowdstrikeFdr = crowdstrikeFdr;
             _resultValue.datadogAgents = datadogAgents;
             _resultValue.fluentBits = fluentBits;
             _resultValue.fluentds = fluentds;

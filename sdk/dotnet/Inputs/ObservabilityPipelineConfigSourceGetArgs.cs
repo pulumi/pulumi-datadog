@@ -36,6 +36,12 @@ namespace Pulumi.Datadog.Inputs
             set => _amazonS3s = value;
         }
 
+        /// <summary>
+        /// The `CrowdstrikeFdr` source ingests CrowdStrike Falcon Data Replicator (FDR) data. It reads file notifications from the CrowdStrike-managed SQS queue for your FDR feed and downloads the referenced objects from the CrowdStrike-managed S3 bucket.
+        /// </summary>
+        [Input("crowdstrikeFdr")]
+        public Input<Inputs.ObservabilityPipelineConfigSourceCrowdstrikeFdrGetArgs>? CrowdstrikeFdr { get; set; }
+
         [Input("datadogAgents")]
         private InputList<Inputs.ObservabilityPipelineConfigSourceDatadogAgentGetArgs>? _datadogAgents;
 

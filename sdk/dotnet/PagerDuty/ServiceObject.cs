@@ -34,6 +34,15 @@ namespace Pulumi.Datadog.PagerDuty
     ///         ServiceKey = "54321098765432109876",
     ///     });
     /// 
+    ///     // With Pulumi 1.11 or later, use the write-only attribute to keep the service key out of the state.
+    ///     // Change service_key_wo_version to send a new service_key_wo value.
+    ///     var testingBaz = new Datadog.PagerDuty.ServiceObject("testing_baz", new()
+    ///     {
+    ///         ServiceName = "testing_baz",
+    ///         ServiceKeyWo = pagerdutyServiceKey,
+    ///         ServiceKeyWoVersion = "1",
+    ///     });
+    /// 
     /// });
     /// ```
     /// 
@@ -43,6 +52,7 @@ namespace Pulumi.Datadog.PagerDuty
     /// 
     /// ```sh
     /// # Pagerduty service object can be imported using the service_name, while the service_key should be passed by setting the environment variable SERVICE_KEY
+    /// # When the configuration uses service_key_wo, omit SERVICE_KEY so the key is not written to the state
     /// SERVICE_KEY=${service_key} terraform import datadog_integration_pagerduty_service_object.foo ${service_name}
     /// ```
     /// </summary>
@@ -50,10 +60,23 @@ namespace Pulumi.Datadog.PagerDuty
     public partial class ServiceObject : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Your Service name associated service key in PagerDuty. This key may also be referred to as an Integration Key or Routing Key in the Pagerduty Integration [documentation](https://www.pagerduty.com/docs/guides/datadog-integration-guide/), UI, and within the Pagerduty Provider for Terraform Note: Since the Datadog API never returns service keys, it is impossible to detect drifts. The best way to solve a drift is to manually mark the Service Object resource with terraform taint to have it destroyed and recreated.
+        /// Your Service name associated service key in PagerDuty. This key may also be referred to as an Integration Key or Routing Key in the Pagerduty Integration [documentation](https://www.pagerduty.com/docs/guides/datadog-integration-guide/), UI, and within the [Pagerduty Provider for Terraform](https://registry.terraform.io/providers/PagerDuty/pagerduty/latest/docs/resources/service_integration#integration_key) Note: Since the Datadog API never returns service keys, it is impossible to detect [drifts](https://www.hashicorp.com/blog/detecting-and-managing-drift-with-terraform). The best way to solve a drift is to manually mark the Service Object resource with [terraform taint](https://www.terraform.io/docs/commands/taint.html) to have it destroyed and recreated. Exactly one of `ServiceKey` or `ServiceKeyWo` must be set.
         /// </summary>
         [Output("serviceKey")]
-        public Output<string> ServiceKey { get; private set; } = null!;
+        public Output<string?> ServiceKey { get; private set; } = null!;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only service key for the PagerDuty service. The value is not stored in the Terraform state. Exactly one of `ServiceKey` or `ServiceKeyWo` must be set. Must be used with `ServiceKeyWoVersion`.
+        /// </summary>
+        [Output("serviceKeyWo")]
+        public Output<string?> ServiceKeyWo { get; private set; } = null!;
+
+        /// <summary>
+        /// Version for `ServiceKeyWo` rotation. Changing this triggers an update.
+        /// </summary>
+        [Output("serviceKeyWoVersion")]
+        public Output<string?> ServiceKeyWoVersion { get; private set; } = null!;
 
         /// <summary>
         /// Your Service name in PagerDuty.
@@ -87,6 +110,7 @@ namespace Pulumi.Datadog.PagerDuty
                 AdditionalSecretOutputs =
                 {
                     "serviceKey",
+                    "serviceKeyWo",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -111,11 +135,11 @@ namespace Pulumi.Datadog.PagerDuty
 
     public sealed class ServiceObjectArgs : global::Pulumi.ResourceArgs
     {
-        [Input("serviceKey", required: true)]
+        [Input("serviceKey")]
         private Input<string>? _serviceKey;
 
         /// <summary>
-        /// Your Service name associated service key in PagerDuty. This key may also be referred to as an Integration Key or Routing Key in the Pagerduty Integration [documentation](https://www.pagerduty.com/docs/guides/datadog-integration-guide/), UI, and within the Pagerduty Provider for Terraform Note: Since the Datadog API never returns service keys, it is impossible to detect drifts. The best way to solve a drift is to manually mark the Service Object resource with terraform taint to have it destroyed and recreated.
+        /// Your Service name associated service key in PagerDuty. This key may also be referred to as an Integration Key or Routing Key in the Pagerduty Integration [documentation](https://www.pagerduty.com/docs/guides/datadog-integration-guide/), UI, and within the [Pagerduty Provider for Terraform](https://registry.terraform.io/providers/PagerDuty/pagerduty/latest/docs/resources/service_integration#integration_key) Note: Since the Datadog API never returns service keys, it is impossible to detect [drifts](https://www.hashicorp.com/blog/detecting-and-managing-drift-with-terraform). The best way to solve a drift is to manually mark the Service Object resource with [terraform taint](https://www.terraform.io/docs/commands/taint.html) to have it destroyed and recreated. Exactly one of `ServiceKey` or `ServiceKeyWo` must be set.
         /// </summary>
         public Input<string>? ServiceKey
         {
@@ -126,6 +150,29 @@ namespace Pulumi.Datadog.PagerDuty
                 _serviceKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("serviceKeyWo")]
+        private Input<string>? _serviceKeyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only service key for the PagerDuty service. The value is not stored in the Terraform state. Exactly one of `ServiceKey` or `ServiceKeyWo` must be set. Must be used with `ServiceKeyWoVersion`.
+        /// </summary>
+        public Input<string>? ServiceKeyWo
+        {
+            get => _serviceKeyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _serviceKeyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Version for `ServiceKeyWo` rotation. Changing this triggers an update.
+        /// </summary>
+        [Input("serviceKeyWoVersion")]
+        public Input<string>? ServiceKeyWoVersion { get; set; }
 
         /// <summary>
         /// Your Service name in PagerDuty.
@@ -145,7 +192,7 @@ namespace Pulumi.Datadog.PagerDuty
         private Input<string>? _serviceKey;
 
         /// <summary>
-        /// Your Service name associated service key in PagerDuty. This key may also be referred to as an Integration Key or Routing Key in the Pagerduty Integration [documentation](https://www.pagerduty.com/docs/guides/datadog-integration-guide/), UI, and within the Pagerduty Provider for Terraform Note: Since the Datadog API never returns service keys, it is impossible to detect drifts. The best way to solve a drift is to manually mark the Service Object resource with terraform taint to have it destroyed and recreated.
+        /// Your Service name associated service key in PagerDuty. This key may also be referred to as an Integration Key or Routing Key in the Pagerduty Integration [documentation](https://www.pagerduty.com/docs/guides/datadog-integration-guide/), UI, and within the [Pagerduty Provider for Terraform](https://registry.terraform.io/providers/PagerDuty/pagerduty/latest/docs/resources/service_integration#integration_key) Note: Since the Datadog API never returns service keys, it is impossible to detect [drifts](https://www.hashicorp.com/blog/detecting-and-managing-drift-with-terraform). The best way to solve a drift is to manually mark the Service Object resource with [terraform taint](https://www.terraform.io/docs/commands/taint.html) to have it destroyed and recreated. Exactly one of `ServiceKey` or `ServiceKeyWo` must be set.
         /// </summary>
         public Input<string>? ServiceKey
         {
@@ -156,6 +203,29 @@ namespace Pulumi.Datadog.PagerDuty
                 _serviceKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("serviceKeyWo")]
+        private Input<string>? _serviceKeyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only service key for the PagerDuty service. The value is not stored in the Terraform state. Exactly one of `ServiceKey` or `ServiceKeyWo` must be set. Must be used with `ServiceKeyWoVersion`.
+        /// </summary>
+        public Input<string>? ServiceKeyWo
+        {
+            get => _serviceKeyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _serviceKeyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Version for `ServiceKeyWo` rotation. Changing this triggers an update.
+        /// </summary>
+        [Input("serviceKeyWoVersion")]
+        public Input<string>? ServiceKeyWoVersion { get; set; }
 
         /// <summary>
         /// Your Service name in PagerDuty.

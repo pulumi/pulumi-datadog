@@ -36,6 +36,11 @@ import (
 //				ExportPrefix:      pulumi.String("datadog_cloud_cost_detailed_usage_export"),
 //				ExportProjectName: pulumi.String("my-gcp-project"),
 //				ServiceAccount:    pulumi.String("datadog-cost-management@my-gcp-project.iam.gserviceaccount.com"),
+//				CudMetadataConfig: &datadog.GcpUcConfigCudMetadataConfigArgs{
+//					Project_id: "my-gcp-project",
+//					Dataset_id: "cud_export",
+//					Table_id:   "cud_subscriptions_export",
+//				},
 //			})
 //			if err != nil {
 //				return err
@@ -62,6 +67,14 @@ type GcpUcConfig struct {
 	BucketName pulumi.StringOutput `pulumi:"bucketName"`
 	// The timestamp when the GCP UC configuration was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
+	// The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Adding, changing, or removing it updates the account in place. Removing it turns the CUD metadata export off. A CUD metadata config set outside Terraform (for example in the Datadog UI) is ignored until it is declared here or the resource is imported. When the account is replaced, a CUD metadata config set outside Terraform is dropped unless it is declared here. Not available on the Government sites (US1-FED and US2-FED).
+	CudMetadataConfig GcpUcConfigCudMetadataConfigPtrOutput `pulumi:"cudMetadataConfig"`
+	// The error codes reported for the CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+	CudMetadataErrorCodes pulumi.IntArrayOutput `pulumi:"cudMetadataErrorCodes"`
+	// The state of the CUD metadata export, for example `pending`, `ok`, or `error`. Not available on the Government sites (US1-FED and US2-FED).
+	CudMetadataState pulumi.StringOutput `pulumi:"cudMetadataState"`
+	// The timestamp when the CUD metadata export state was last updated. Not available on the Government sites (US1-FED and US2-FED).
+	CudMetadataStatusUpdatedAt pulumi.StringOutput `pulumi:"cudMetadataStatusUpdatedAt"`
 	// The dataset name used for the GCP Usage Cost export.
 	Dataset pulumi.StringOutput `pulumi:"dataset"`
 	// List of error messages if the GCP UC configuration encountered any issues during setup or data processing.
@@ -135,6 +148,14 @@ type gcpUcConfigState struct {
 	BucketName *string `pulumi:"bucketName"`
 	// The timestamp when the GCP UC configuration was created.
 	CreatedAt *string `pulumi:"createdAt"`
+	// The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Adding, changing, or removing it updates the account in place. Removing it turns the CUD metadata export off. A CUD metadata config set outside Terraform (for example in the Datadog UI) is ignored until it is declared here or the resource is imported. When the account is replaced, a CUD metadata config set outside Terraform is dropped unless it is declared here. Not available on the Government sites (US1-FED and US2-FED).
+	CudMetadataConfig *GcpUcConfigCudMetadataConfig `pulumi:"cudMetadataConfig"`
+	// The error codes reported for the CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+	CudMetadataErrorCodes []int `pulumi:"cudMetadataErrorCodes"`
+	// The state of the CUD metadata export, for example `pending`, `ok`, or `error`. Not available on the Government sites (US1-FED and US2-FED).
+	CudMetadataState *string `pulumi:"cudMetadataState"`
+	// The timestamp when the CUD metadata export state was last updated. Not available on the Government sites (US1-FED and US2-FED).
+	CudMetadataStatusUpdatedAt *string `pulumi:"cudMetadataStatusUpdatedAt"`
 	// The dataset name used for the GCP Usage Cost export.
 	Dataset *string `pulumi:"dataset"`
 	// List of error messages if the GCP UC configuration encountered any issues during setup or data processing.
@@ -164,6 +185,14 @@ type GcpUcConfigState struct {
 	BucketName pulumi.StringPtrInput
 	// The timestamp when the GCP UC configuration was created.
 	CreatedAt pulumi.StringPtrInput
+	// The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Adding, changing, or removing it updates the account in place. Removing it turns the CUD metadata export off. A CUD metadata config set outside Terraform (for example in the Datadog UI) is ignored until it is declared here or the resource is imported. When the account is replaced, a CUD metadata config set outside Terraform is dropped unless it is declared here. Not available on the Government sites (US1-FED and US2-FED).
+	CudMetadataConfig GcpUcConfigCudMetadataConfigPtrInput
+	// The error codes reported for the CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+	CudMetadataErrorCodes pulumi.IntArrayInput
+	// The state of the CUD metadata export, for example `pending`, `ok`, or `error`. Not available on the Government sites (US1-FED and US2-FED).
+	CudMetadataState pulumi.StringPtrInput
+	// The timestamp when the CUD metadata export state was last updated. Not available on the Government sites (US1-FED and US2-FED).
+	CudMetadataStatusUpdatedAt pulumi.StringPtrInput
 	// The dataset name used for the GCP Usage Cost export.
 	Dataset pulumi.StringPtrInput
 	// List of error messages if the GCP UC configuration encountered any issues during setup or data processing.
@@ -201,6 +230,8 @@ type gcpUcConfigArgs struct {
 	BillingAccountId string `pulumi:"billingAccountId"`
 	// The Google Cloud bucket name used to store the Usage Cost export.
 	BucketName string `pulumi:"bucketName"`
+	// The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Adding, changing, or removing it updates the account in place. Removing it turns the CUD metadata export off. A CUD metadata config set outside Terraform (for example in the Datadog UI) is ignored until it is declared here or the resource is imported. When the account is replaced, a CUD metadata config set outside Terraform is dropped unless it is declared here. Not available on the Government sites (US1-FED and US2-FED).
+	CudMetadataConfig *GcpUcConfigCudMetadataConfig `pulumi:"cudMetadataConfig"`
 	// The export dataset name used for the Google Cloud Usage Cost report.
 	ExportDatasetName string `pulumi:"exportDatasetName"`
 	// The export prefix used for the Google Cloud Usage Cost report.
@@ -217,6 +248,8 @@ type GcpUcConfigArgs struct {
 	BillingAccountId pulumi.StringInput
 	// The Google Cloud bucket name used to store the Usage Cost export.
 	BucketName pulumi.StringInput
+	// The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Adding, changing, or removing it updates the account in place. Removing it turns the CUD metadata export off. A CUD metadata config set outside Terraform (for example in the Datadog UI) is ignored until it is declared here or the resource is imported. When the account is replaced, a CUD metadata config set outside Terraform is dropped unless it is declared here. Not available on the Government sites (US1-FED and US2-FED).
+	CudMetadataConfig GcpUcConfigCudMetadataConfigPtrInput
 	// The export dataset name used for the Google Cloud Usage Cost report.
 	ExportDatasetName pulumi.StringInput
 	// The export prefix used for the Google Cloud Usage Cost report.
@@ -327,6 +360,26 @@ func (o GcpUcConfigOutput) BucketName() pulumi.StringOutput {
 // The timestamp when the GCP UC configuration was created.
 func (o GcpUcConfigOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *GcpUcConfig) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+// The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Adding, changing, or removing it updates the account in place. Removing it turns the CUD metadata export off. A CUD metadata config set outside Terraform (for example in the Datadog UI) is ignored until it is declared here or the resource is imported. When the account is replaced, a CUD metadata config set outside Terraform is dropped unless it is declared here. Not available on the Government sites (US1-FED and US2-FED).
+func (o GcpUcConfigOutput) CudMetadataConfig() GcpUcConfigCudMetadataConfigPtrOutput {
+	return o.ApplyT(func(v *GcpUcConfig) GcpUcConfigCudMetadataConfigPtrOutput { return v.CudMetadataConfig }).(GcpUcConfigCudMetadataConfigPtrOutput)
+}
+
+// The error codes reported for the CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+func (o GcpUcConfigOutput) CudMetadataErrorCodes() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v *GcpUcConfig) pulumi.IntArrayOutput { return v.CudMetadataErrorCodes }).(pulumi.IntArrayOutput)
+}
+
+// The state of the CUD metadata export, for example `pending`, `ok`, or `error`. Not available on the Government sites (US1-FED and US2-FED).
+func (o GcpUcConfigOutput) CudMetadataState() pulumi.StringOutput {
+	return o.ApplyT(func(v *GcpUcConfig) pulumi.StringOutput { return v.CudMetadataState }).(pulumi.StringOutput)
+}
+
+// The timestamp when the CUD metadata export state was last updated. Not available on the Government sites (US1-FED and US2-FED).
+func (o GcpUcConfigOutput) CudMetadataStatusUpdatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v *GcpUcConfig) pulumi.StringOutput { return v.CudMetadataStatusUpdatedAt }).(pulumi.StringOutput)
 }
 
 // The dataset name used for the GCP Usage Cost export.

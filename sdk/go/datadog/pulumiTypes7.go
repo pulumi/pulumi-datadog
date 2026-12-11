@@ -13,6 +13,576 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray struct {
+	// The path to the array field to split.
+	Field string `pulumi:"field"`
+	// A Datadog search query used to determine which logs this array split operation targets.
+	Include string `pulumi:"include"`
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray and ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray{ ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs{...} }
+type ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArgs struct {
+	// The path to the array field to split.
+	Field pulumi.StringInput `pulumi:"field"`
+	// A Datadog search query used to determine which logs this array split operation targets.
+	Include pulumi.StringInput `pulumi:"include"`
+}
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput)
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArray and ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArray{ ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArgs{...} }
+type ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArray []ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayInput
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArray) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArray) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput {
+	return o
+}
+
+// The path to the array field to split.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput) Field() pulumi.StringOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray) string { return v.Field }).(pulumi.StringOutput)
+}
+
+// A Datadog search query used to determine which logs this array split operation targets.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput) Include() pulumi.StringOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray) string { return v.Include }).(pulumi.StringOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput) Index(i pulumi.IntInput) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray {
+		return vs[0].([]ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray)[vs[1].(int)]
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit struct {
+	// The default action to take when the cardinality limit is exceeded. One of `dropTag`, `dropEvent`. Valid values are `dropTag`, `dropEvent`.
+	LimitExceededAction string `pulumi:"limitExceededAction"`
+	// Per-metric cardinality overrides that take precedence over the default `valueLimit`.
+	PerMetricLimits []ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit `pulumi:"perMetricLimits"`
+	// Controls whether the processor uses exact or probabilistic tag tracking.
+	TrackingMode ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitTrackingMode `pulumi:"trackingMode"`
+	// The default maximum number of distinct tag value combinations allowed per metric. Between 0 and 1000000. Value must be between 0 and 1000000.
+	ValueLimit int `pulumi:"valueLimit"`
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs and ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs{...}
+type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs struct {
+	// The default action to take when the cardinality limit is exceeded. One of `dropTag`, `dropEvent`. Valid values are `dropTag`, `dropEvent`.
+	LimitExceededAction pulumi.StringInput `pulumi:"limitExceededAction"`
+	// Per-metric cardinality overrides that take precedence over the default `valueLimit`.
+	PerMetricLimits ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayInput `pulumi:"perMetricLimits"`
+	// Controls whether the processor uses exact or probabilistic tag tracking.
+	TrackingMode ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitTrackingModeInput `pulumi:"trackingMode"`
+	// The default maximum number of distinct tag value combinations allowed per metric. Between 0 and 1000000. Value must be between 0 and 1000000.
+	ValueLimit pulumi.IntInput `pulumi:"valueLimit"`
+}
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput)
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput).ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutputWithContext(ctx)
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs, ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtr and ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrInput` via:
+//
+//	        ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput
+}
+
+type observabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrType ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs
+
+func ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtr(v *ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrInput {
+	return (*observabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrType)(v)
+}
+
+func (*observabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit)(nil)).Elem()
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutputWithContext(context.Background())
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput {
+	return o.ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutputWithContext(context.Background())
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit) *ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit {
+		return &v
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput)
+}
+
+// The default action to take when the cardinality limit is exceeded. One of `dropTag`, `dropEvent`. Valid values are `dropTag`, `dropEvent`.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput) LimitExceededAction() pulumi.StringOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit) string {
+		return v.LimitExceededAction
+	}).(pulumi.StringOutput)
+}
+
+// Per-metric cardinality overrides that take precedence over the default `valueLimit`.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput) PerMetricLimits() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit) []ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit {
+		return v.PerMetricLimits
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput)
+}
+
+// Controls whether the processor uses exact or probabilistic tag tracking.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput) TrackingMode() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitTrackingModeOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitTrackingMode {
+		return v.TrackingMode
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitTrackingModeOutput)
+}
+
+// The default maximum number of distinct tag value combinations allowed per metric. Between 0 and 1000000. Value must be between 0 and 1000000.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput) ValueLimit() pulumi.IntOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit) int { return v.ValueLimit }).(pulumi.IntOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit {
+		if v != nil {
+			return *v
+		}
+		var ret ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit
+		return ret
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput)
+}
+
+// The default action to take when the cardinality limit is exceeded. One of `dropTag`, `dropEvent`. Valid values are `dropTag`, `dropEvent`.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput) LimitExceededAction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.LimitExceededAction
+	}).(pulumi.StringPtrOutput)
+}
+
+// Per-metric cardinality overrides that take precedence over the default `valueLimit`.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput) PerMetricLimits() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit) []ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit {
+		if v == nil {
+			return nil
+		}
+		return v.PerMetricLimits
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput)
+}
+
+// Controls whether the processor uses exact or probabilistic tag tracking.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput) TrackingMode() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitTrackingModePtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit) *ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitTrackingMode {
+		if v == nil {
+			return nil
+		}
+		return &v.TrackingMode
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitTrackingModePtrOutput)
+}
+
+// The default maximum number of distinct tag value combinations allowed per metric. Between 0 and 1000000. Value must be between 0 and 1000000.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput) ValueLimit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimit) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.ValueLimit
+	}).(pulumi.IntPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit struct {
+	// The action to take on this metric when the limit is exceeded. Required when `overrideType` is `limitOverride`; must be omitted when `overrideType` is `excluded`. Valid values are `dropTag`, `dropEvent`.
+	LimitExceededAction *string `pulumi:"limitExceededAction"`
+	// The metric name this override applies to.
+	MetricName string `pulumi:"metricName"`
+	// How the per-metric override is applied. One of `limitOverride`, `excluded`. Valid values are `limitOverride`, `excluded`.
+	OverrideType string `pulumi:"overrideType"`
+	// Per-tag cardinality overrides that apply within this metric. Must be omitted when `overrideType` is `excluded`.
+	PerTagLimits []ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimit `pulumi:"perTagLimits"`
+	// The cardinality cap for this metric. Required when `overrideType` is `limitOverride`; must be omitted when `overrideType` is `excluded`. Value must be between 0 and 1000000.
+	ValueLimit *int `pulumi:"valueLimit"`
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArgs and ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArgs{...}
+type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArgs struct {
+	// The action to take on this metric when the limit is exceeded. Required when `overrideType` is `limitOverride`; must be omitted when `overrideType` is `excluded`. Valid values are `dropTag`, `dropEvent`.
+	LimitExceededAction pulumi.StringPtrInput `pulumi:"limitExceededAction"`
+	// The metric name this override applies to.
+	MetricName pulumi.StringInput `pulumi:"metricName"`
+	// How the per-metric override is applied. One of `limitOverride`, `excluded`. Valid values are `limitOverride`, `excluded`.
+	OverrideType pulumi.StringInput `pulumi:"overrideType"`
+	// Per-tag cardinality overrides that apply within this metric. Must be omitted when `overrideType` is `excluded`.
+	PerTagLimits ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayInput `pulumi:"perTagLimits"`
+	// The cardinality cap for this metric. Required when `overrideType` is `limitOverride`; must be omitted when `overrideType` is `excluded`. Value must be between 0 and 1000000.
+	ValueLimit pulumi.IntPtrInput `pulumi:"valueLimit"`
+}
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArgs) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArgs) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput)
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArray and ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArray{ ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArgs{...} }
+type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArray []ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitInput
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArray) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArray) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput {
+	return o
+}
+
+// The action to take on this metric when the limit is exceeded. Required when `overrideType` is `limitOverride`; must be omitted when `overrideType` is `excluded`. Valid values are `dropTag`, `dropEvent`.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput) LimitExceededAction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit) *string {
+		return v.LimitExceededAction
+	}).(pulumi.StringPtrOutput)
+}
+
+// The metric name this override applies to.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput) MetricName() pulumi.StringOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit) string {
+		return v.MetricName
+	}).(pulumi.StringOutput)
+}
+
+// How the per-metric override is applied. One of `limitOverride`, `excluded`. Valid values are `limitOverride`, `excluded`.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput) OverrideType() pulumi.StringOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit) string {
+		return v.OverrideType
+	}).(pulumi.StringOutput)
+}
+
+// Per-tag cardinality overrides that apply within this metric. Must be omitted when `overrideType` is `excluded`.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput) PerTagLimits() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit) []ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimit {
+		return v.PerTagLimits
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput)
+}
+
+// The cardinality cap for this metric. Required when `overrideType` is `limitOverride`; must be omitted when `overrideType` is `excluded`. Value must be between 0 and 1000000.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput) ValueLimit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit) *int {
+		return v.ValueLimit
+	}).(pulumi.IntPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput) Index(i pulumi.IntInput) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit {
+		return vs[0].([]ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimit)[vs[1].(int)]
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimit struct {
+	// How the per-tag override is applied. One of `limitOverride`, `excluded`. Valid values are `limitOverride`, `excluded`.
+	OverrideType string `pulumi:"overrideType"`
+	// The tag key this override applies to.
+	TagKey string `pulumi:"tagKey"`
+	// The cardinality cap for this tag. Required when `overrideType` is `limitOverride`; must be omitted when `overrideType` is `excluded`. Value must be between 0 and 1000000.
+	ValueLimit *int `pulumi:"valueLimit"`
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArgs and ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArgs{...}
+type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArgs struct {
+	// How the per-tag override is applied. One of `limitOverride`, `excluded`. Valid values are `limitOverride`, `excluded`.
+	OverrideType pulumi.StringInput `pulumi:"overrideType"`
+	// The tag key this override applies to.
+	TagKey pulumi.StringInput `pulumi:"tagKey"`
+	// The cardinality cap for this tag. Required when `overrideType` is `limitOverride`; must be omitted when `overrideType` is `excluded`. Value must be between 0 and 1000000.
+	ValueLimit pulumi.IntPtrInput `pulumi:"valueLimit"`
+}
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimit)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArgs) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArgs) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput)
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArray and ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArray{ ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArgs{...} }
+type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArray []ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitInput
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimit)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArray) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArray) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimit)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput {
+	return o
+}
+
+// How the per-tag override is applied. One of `limitOverride`, `excluded`. Valid values are `limitOverride`, `excluded`.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput) OverrideType() pulumi.StringOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimit) string {
+		return v.OverrideType
+	}).(pulumi.StringOutput)
+}
+
+// The tag key this override applies to.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput) TagKey() pulumi.StringOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimit) string {
+		return v.TagKey
+	}).(pulumi.StringOutput)
+}
+
+// The cardinality cap for this tag. Required when `overrideType` is `limitOverride`; must be omitted when `overrideType` is `excluded`. Value must be between 0 and 1000000.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput) ValueLimit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimit) *int {
+		return v.ValueLimit
+	}).(pulumi.IntPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimit)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput) Index(i pulumi.IntInput) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimit {
+		return vs[0].([]ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimit)[vs[1].(int)]
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput)
+}
+
 type ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitTrackingMode struct {
 	// The cardinality tracking algorithm to use. One of `exactFingerprint`, `probabilistic`. Valid values are `exactFingerprint`, `probabilistic`.
 	Mode string `pulumi:"mode"`
@@ -332,6 +902,8 @@ type ObservabilityPipelineConfigSource struct {
 	AmazonDataFirehoses []ObservabilityPipelineConfigSourceAmazonDataFirehose `pulumi:"amazonDataFirehoses"`
 	// The `amazonS3` source ingests logs from an Amazon S3 bucket. It supports AWS authentication, TLS encryption, and configurable compression.
 	AmazonS3s []ObservabilityPipelineConfigSourceAmazonS3 `pulumi:"amazonS3s"`
+	// The `crowdstrikeFdr` source ingests CrowdStrike Falcon Data Replicator (FDR) data. It reads file notifications from the CrowdStrike-managed SQS queue for your FDR feed and downloads the referenced objects from the CrowdStrike-managed S3 bucket.
+	CrowdstrikeFdr *ObservabilityPipelineConfigSourceCrowdstrikeFdr `pulumi:"crowdstrikeFdr"`
 	// The `datadogAgent` source collects logs from the Datadog Agent.
 	DatadogAgents []ObservabilityPipelineConfigSourceDatadogAgent `pulumi:"datadogAgents"`
 	// The `fluentBit` source ingests logs from Fluent Bit.
@@ -386,6 +958,8 @@ type ObservabilityPipelineConfigSourceArgs struct {
 	AmazonDataFirehoses ObservabilityPipelineConfigSourceAmazonDataFirehoseArrayInput `pulumi:"amazonDataFirehoses"`
 	// The `amazonS3` source ingests logs from an Amazon S3 bucket. It supports AWS authentication, TLS encryption, and configurable compression.
 	AmazonS3s ObservabilityPipelineConfigSourceAmazonS3ArrayInput `pulumi:"amazonS3s"`
+	// The `crowdstrikeFdr` source ingests CrowdStrike Falcon Data Replicator (FDR) data. It reads file notifications from the CrowdStrike-managed SQS queue for your FDR feed and downloads the referenced objects from the CrowdStrike-managed S3 bucket.
+	CrowdstrikeFdr ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrInput `pulumi:"crowdstrikeFdr"`
 	// The `datadogAgent` source collects logs from the Datadog Agent.
 	DatadogAgents ObservabilityPipelineConfigSourceDatadogAgentArrayInput `pulumi:"datadogAgents"`
 	// The `fluentBit` source ingests logs from Fluent Bit.
@@ -487,6 +1061,13 @@ func (o ObservabilityPipelineConfigSourceOutput) AmazonS3s() ObservabilityPipeli
 	return o.ApplyT(func(v ObservabilityPipelineConfigSource) []ObservabilityPipelineConfigSourceAmazonS3 {
 		return v.AmazonS3s
 	}).(ObservabilityPipelineConfigSourceAmazonS3ArrayOutput)
+}
+
+// The `crowdstrikeFdr` source ingests CrowdStrike Falcon Data Replicator (FDR) data. It reads file notifications from the CrowdStrike-managed SQS queue for your FDR feed and downloads the referenced objects from the CrowdStrike-managed S3 bucket.
+func (o ObservabilityPipelineConfigSourceOutput) CrowdstrikeFdr() ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSource) *ObservabilityPipelineConfigSourceCrowdstrikeFdr {
+		return v.CrowdstrikeFdr
+	}).(ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput)
 }
 
 // The `datadogAgent` source collects logs from the Datadog Agent.
@@ -1616,6 +2197,472 @@ func (o ObservabilityPipelineConfigSourceAmazonS3TlsPtrOutput) KeyFile() pulumi.
 // Name of the environment variable or secret that holds the passphrase for the private key file.
 func (o ObservabilityPipelineConfigSourceAmazonS3TlsPtrOutput) KeyPassKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceAmazonS3Tls) *string {
+		if v == nil {
+			return nil
+		}
+		return v.KeyPassKey
+	}).(pulumi.StringPtrOutput)
+}
+
+type ObservabilityPipelineConfigSourceCrowdstrikeFdr struct {
+	// Name of the environment variable or secret that holds the AWS access key ID that CrowdStrike generated for the FDR feed.
+	AccessKeyIdKey *string `pulumi:"accessKeyIdKey"`
+	// Number of concurrent tasks polling the SQS queue. Defaults to the number of Worker threads.
+	ClientConcurrency *int `pulumi:"clientConcurrency"`
+	// Maximum number of SQS messages to receive per poll. Each message can reference multiple files. Defaults to 1.
+	MaxNumberOfMessages *int `pulumi:"maxNumberOfMessages"`
+	// AWS region of the FDR feed's SQS queue and S3 bucket.
+	Region string `pulumi:"region"`
+	// Name of the environment variable or secret that holds the AWS secret access key that CrowdStrike generated for the FDR feed.
+	SecretAccessKeyKey *string `pulumi:"secretAccessKeyKey"`
+	// Configuration for enabling TLS encryption between the pipeline component and external services.
+	Tls *ObservabilityPipelineConfigSourceCrowdstrikeFdrTls `pulumi:"tls"`
+	// Name of the environment variable or secret that holds the URL of the FDR feed's SQS queue.
+	UrlKey *string `pulumi:"urlKey"`
+	// Number of seconds a received SQS message is hidden from other consumers. Set it higher than the time needed to download and process the largest FDR file. `0` makes a message visible to other consumers right away, which can cause duplicate logs. Defaults to `600` (10 minutes) for Worker version 2.27.0 and later, and `300` (5 minutes) for earlier supported versions.
+	VisibilityTimeoutSecs *int `pulumi:"visibilityTimeoutSecs"`
+}
+
+// ObservabilityPipelineConfigSourceCrowdstrikeFdrInput is an input type that accepts ObservabilityPipelineConfigSourceCrowdstrikeFdrArgs and ObservabilityPipelineConfigSourceCrowdstrikeFdrOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceCrowdstrikeFdrInput` via:
+//
+//	ObservabilityPipelineConfigSourceCrowdstrikeFdrArgs{...}
+type ObservabilityPipelineConfigSourceCrowdstrikeFdrInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceCrowdstrikeFdrOutput() ObservabilityPipelineConfigSourceCrowdstrikeFdrOutput
+	ToObservabilityPipelineConfigSourceCrowdstrikeFdrOutputWithContext(context.Context) ObservabilityPipelineConfigSourceCrowdstrikeFdrOutput
+}
+
+type ObservabilityPipelineConfigSourceCrowdstrikeFdrArgs struct {
+	// Name of the environment variable or secret that holds the AWS access key ID that CrowdStrike generated for the FDR feed.
+	AccessKeyIdKey pulumi.StringPtrInput `pulumi:"accessKeyIdKey"`
+	// Number of concurrent tasks polling the SQS queue. Defaults to the number of Worker threads.
+	ClientConcurrency pulumi.IntPtrInput `pulumi:"clientConcurrency"`
+	// Maximum number of SQS messages to receive per poll. Each message can reference multiple files. Defaults to 1.
+	MaxNumberOfMessages pulumi.IntPtrInput `pulumi:"maxNumberOfMessages"`
+	// AWS region of the FDR feed's SQS queue and S3 bucket.
+	Region pulumi.StringInput `pulumi:"region"`
+	// Name of the environment variable or secret that holds the AWS secret access key that CrowdStrike generated for the FDR feed.
+	SecretAccessKeyKey pulumi.StringPtrInput `pulumi:"secretAccessKeyKey"`
+	// Configuration for enabling TLS encryption between the pipeline component and external services.
+	Tls ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrInput `pulumi:"tls"`
+	// Name of the environment variable or secret that holds the URL of the FDR feed's SQS queue.
+	UrlKey pulumi.StringPtrInput `pulumi:"urlKey"`
+	// Number of seconds a received SQS message is hidden from other consumers. Set it higher than the time needed to download and process the largest FDR file. `0` makes a message visible to other consumers right away, which can cause duplicate logs. Defaults to `600` (10 minutes) for Worker version 2.27.0 and later, and `300` (5 minutes) for earlier supported versions.
+	VisibilityTimeoutSecs pulumi.IntPtrInput `pulumi:"visibilityTimeoutSecs"`
+}
+
+func (ObservabilityPipelineConfigSourceCrowdstrikeFdrArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceCrowdstrikeFdr)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigSourceCrowdstrikeFdrArgs) ToObservabilityPipelineConfigSourceCrowdstrikeFdrOutput() ObservabilityPipelineConfigSourceCrowdstrikeFdrOutput {
+	return i.ToObservabilityPipelineConfigSourceCrowdstrikeFdrOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceCrowdstrikeFdrArgs) ToObservabilityPipelineConfigSourceCrowdstrikeFdrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceCrowdstrikeFdrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceCrowdstrikeFdrOutput)
+}
+
+func (i ObservabilityPipelineConfigSourceCrowdstrikeFdrArgs) ToObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput() ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput {
+	return i.ToObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceCrowdstrikeFdrArgs) ToObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceCrowdstrikeFdrOutput).ToObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutputWithContext(ctx)
+}
+
+// ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrInput is an input type that accepts ObservabilityPipelineConfigSourceCrowdstrikeFdrArgs, ObservabilityPipelineConfigSourceCrowdstrikeFdrPtr and ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrInput` via:
+//
+//	        ObservabilityPipelineConfigSourceCrowdstrikeFdrArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput() ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput
+	ToObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutputWithContext(context.Context) ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput
+}
+
+type observabilityPipelineConfigSourceCrowdstrikeFdrPtrType ObservabilityPipelineConfigSourceCrowdstrikeFdrArgs
+
+func ObservabilityPipelineConfigSourceCrowdstrikeFdrPtr(v *ObservabilityPipelineConfigSourceCrowdstrikeFdrArgs) ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrInput {
+	return (*observabilityPipelineConfigSourceCrowdstrikeFdrPtrType)(v)
+}
+
+func (*observabilityPipelineConfigSourceCrowdstrikeFdrPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigSourceCrowdstrikeFdr)(nil)).Elem()
+}
+
+func (i *observabilityPipelineConfigSourceCrowdstrikeFdrPtrType) ToObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput() ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput {
+	return i.ToObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutputWithContext(context.Background())
+}
+
+func (i *observabilityPipelineConfigSourceCrowdstrikeFdrPtrType) ToObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput)
+}
+
+type ObservabilityPipelineConfigSourceCrowdstrikeFdrOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceCrowdstrikeFdrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceCrowdstrikeFdr)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrOutput) ToObservabilityPipelineConfigSourceCrowdstrikeFdrOutput() ObservabilityPipelineConfigSourceCrowdstrikeFdrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrOutput) ToObservabilityPipelineConfigSourceCrowdstrikeFdrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceCrowdstrikeFdrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrOutput) ToObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput() ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput {
+	return o.ToObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutputWithContext(context.Background())
+}
+
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrOutput) ToObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigSourceCrowdstrikeFdr) *ObservabilityPipelineConfigSourceCrowdstrikeFdr {
+		return &v
+	}).(ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput)
+}
+
+// Name of the environment variable or secret that holds the AWS access key ID that CrowdStrike generated for the FDR feed.
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrOutput) AccessKeyIdKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceCrowdstrikeFdr) *string { return v.AccessKeyIdKey }).(pulumi.StringPtrOutput)
+}
+
+// Number of concurrent tasks polling the SQS queue. Defaults to the number of Worker threads.
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrOutput) ClientConcurrency() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceCrowdstrikeFdr) *int { return v.ClientConcurrency }).(pulumi.IntPtrOutput)
+}
+
+// Maximum number of SQS messages to receive per poll. Each message can reference multiple files. Defaults to 1.
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrOutput) MaxNumberOfMessages() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceCrowdstrikeFdr) *int { return v.MaxNumberOfMessages }).(pulumi.IntPtrOutput)
+}
+
+// AWS region of the FDR feed's SQS queue and S3 bucket.
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceCrowdstrikeFdr) string { return v.Region }).(pulumi.StringOutput)
+}
+
+// Name of the environment variable or secret that holds the AWS secret access key that CrowdStrike generated for the FDR feed.
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrOutput) SecretAccessKeyKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceCrowdstrikeFdr) *string { return v.SecretAccessKeyKey }).(pulumi.StringPtrOutput)
+}
+
+// Configuration for enabling TLS encryption between the pipeline component and external services.
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrOutput) Tls() ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceCrowdstrikeFdr) *ObservabilityPipelineConfigSourceCrowdstrikeFdrTls {
+		return v.Tls
+	}).(ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput)
+}
+
+// Name of the environment variable or secret that holds the URL of the FDR feed's SQS queue.
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrOutput) UrlKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceCrowdstrikeFdr) *string { return v.UrlKey }).(pulumi.StringPtrOutput)
+}
+
+// Number of seconds a received SQS message is hidden from other consumers. Set it higher than the time needed to download and process the largest FDR file. `0` makes a message visible to other consumers right away, which can cause duplicate logs. Defaults to `600` (10 minutes) for Worker version 2.27.0 and later, and `300` (5 minutes) for earlier supported versions.
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrOutput) VisibilityTimeoutSecs() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceCrowdstrikeFdr) *int { return v.VisibilityTimeoutSecs }).(pulumi.IntPtrOutput)
+}
+
+type ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigSourceCrowdstrikeFdr)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput) ToObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput() ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput) ToObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput) Elem() ObservabilityPipelineConfigSourceCrowdstrikeFdrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceCrowdstrikeFdr) ObservabilityPipelineConfigSourceCrowdstrikeFdr {
+		if v != nil {
+			return *v
+		}
+		var ret ObservabilityPipelineConfigSourceCrowdstrikeFdr
+		return ret
+	}).(ObservabilityPipelineConfigSourceCrowdstrikeFdrOutput)
+}
+
+// Name of the environment variable or secret that holds the AWS access key ID that CrowdStrike generated for the FDR feed.
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput) AccessKeyIdKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceCrowdstrikeFdr) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AccessKeyIdKey
+	}).(pulumi.StringPtrOutput)
+}
+
+// Number of concurrent tasks polling the SQS queue. Defaults to the number of Worker threads.
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput) ClientConcurrency() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceCrowdstrikeFdr) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ClientConcurrency
+	}).(pulumi.IntPtrOutput)
+}
+
+// Maximum number of SQS messages to receive per poll. Each message can reference multiple files. Defaults to 1.
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput) MaxNumberOfMessages() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceCrowdstrikeFdr) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MaxNumberOfMessages
+	}).(pulumi.IntPtrOutput)
+}
+
+// AWS region of the FDR feed's SQS queue and S3 bucket.
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput) Region() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceCrowdstrikeFdr) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Region
+	}).(pulumi.StringPtrOutput)
+}
+
+// Name of the environment variable or secret that holds the AWS secret access key that CrowdStrike generated for the FDR feed.
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput) SecretAccessKeyKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceCrowdstrikeFdr) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SecretAccessKeyKey
+	}).(pulumi.StringPtrOutput)
+}
+
+// Configuration for enabling TLS encryption between the pipeline component and external services.
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput) Tls() ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceCrowdstrikeFdr) *ObservabilityPipelineConfigSourceCrowdstrikeFdrTls {
+		if v == nil {
+			return nil
+		}
+		return v.Tls
+	}).(ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput)
+}
+
+// Name of the environment variable or secret that holds the URL of the FDR feed's SQS queue.
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput) UrlKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceCrowdstrikeFdr) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UrlKey
+	}).(pulumi.StringPtrOutput)
+}
+
+// Number of seconds a received SQS message is hidden from other consumers. Set it higher than the time needed to download and process the largest FDR file. `0` makes a message visible to other consumers right away, which can cause duplicate logs. Defaults to `600` (10 minutes) for Worker version 2.27.0 and later, and `300` (5 minutes) for earlier supported versions.
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput) VisibilityTimeoutSecs() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceCrowdstrikeFdr) *int {
+		if v == nil {
+			return nil
+		}
+		return v.VisibilityTimeoutSecs
+	}).(pulumi.IntPtrOutput)
+}
+
+type ObservabilityPipelineConfigSourceCrowdstrikeFdrTls struct {
+	// Path to the Certificate Authority (CA) file used to validate the server's TLS certificate.
+	CaFile *string `pulumi:"caFile"`
+	// Path to the TLS client certificate file used to authenticate the pipeline component with upstream or downstream services.
+	CrtFile string `pulumi:"crtFile"`
+	// Path to the private key file associated with the TLS client certificate. Used for mutual TLS authentication.
+	KeyFile *string `pulumi:"keyFile"`
+	// Name of the environment variable or secret that holds the passphrase for the private key file.
+	KeyPassKey *string `pulumi:"keyPassKey"`
+}
+
+// ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsInput is an input type that accepts ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsArgs and ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsInput` via:
+//
+//	ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsArgs{...}
+type ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutput() ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutput
+	ToObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutputWithContext(context.Context) ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutput
+}
+
+type ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsArgs struct {
+	// Path to the Certificate Authority (CA) file used to validate the server's TLS certificate.
+	CaFile pulumi.StringPtrInput `pulumi:"caFile"`
+	// Path to the TLS client certificate file used to authenticate the pipeline component with upstream or downstream services.
+	CrtFile pulumi.StringInput `pulumi:"crtFile"`
+	// Path to the private key file associated with the TLS client certificate. Used for mutual TLS authentication.
+	KeyFile pulumi.StringPtrInput `pulumi:"keyFile"`
+	// Name of the environment variable or secret that holds the passphrase for the private key file.
+	KeyPassKey pulumi.StringPtrInput `pulumi:"keyPassKey"`
+}
+
+func (ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceCrowdstrikeFdrTls)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsArgs) ToObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutput() ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutput {
+	return i.ToObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsArgs) ToObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutput)
+}
+
+func (i ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsArgs) ToObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput() ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput {
+	return i.ToObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsArgs) ToObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutput).ToObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutputWithContext(ctx)
+}
+
+// ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrInput is an input type that accepts ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsArgs, ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtr and ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrInput` via:
+//
+//	        ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput() ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput
+	ToObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutputWithContext(context.Context) ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput
+}
+
+type observabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrType ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsArgs
+
+func ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtr(v *ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsArgs) ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrInput {
+	return (*observabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrType)(v)
+}
+
+func (*observabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigSourceCrowdstrikeFdrTls)(nil)).Elem()
+}
+
+func (i *observabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrType) ToObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput() ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput {
+	return i.ToObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutputWithContext(context.Background())
+}
+
+func (i *observabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrType) ToObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput)
+}
+
+type ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceCrowdstrikeFdrTls)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutput) ToObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutput() ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutput) ToObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutput) ToObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput() ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput {
+	return o.ToObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutputWithContext(context.Background())
+}
+
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutput) ToObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigSourceCrowdstrikeFdrTls) *ObservabilityPipelineConfigSourceCrowdstrikeFdrTls {
+		return &v
+	}).(ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput)
+}
+
+// Path to the Certificate Authority (CA) file used to validate the server's TLS certificate.
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutput) CaFile() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceCrowdstrikeFdrTls) *string { return v.CaFile }).(pulumi.StringPtrOutput)
+}
+
+// Path to the TLS client certificate file used to authenticate the pipeline component with upstream or downstream services.
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutput) CrtFile() pulumi.StringOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceCrowdstrikeFdrTls) string { return v.CrtFile }).(pulumi.StringOutput)
+}
+
+// Path to the private key file associated with the TLS client certificate. Used for mutual TLS authentication.
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutput) KeyFile() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceCrowdstrikeFdrTls) *string { return v.KeyFile }).(pulumi.StringPtrOutput)
+}
+
+// Name of the environment variable or secret that holds the passphrase for the private key file.
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutput) KeyPassKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceCrowdstrikeFdrTls) *string { return v.KeyPassKey }).(pulumi.StringPtrOutput)
+}
+
+type ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigSourceCrowdstrikeFdrTls)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput) ToObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput() ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput) ToObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput) Elem() ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceCrowdstrikeFdrTls) ObservabilityPipelineConfigSourceCrowdstrikeFdrTls {
+		if v != nil {
+			return *v
+		}
+		var ret ObservabilityPipelineConfigSourceCrowdstrikeFdrTls
+		return ret
+	}).(ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutput)
+}
+
+// Path to the Certificate Authority (CA) file used to validate the server's TLS certificate.
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput) CaFile() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceCrowdstrikeFdrTls) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CaFile
+	}).(pulumi.StringPtrOutput)
+}
+
+// Path to the TLS client certificate file used to authenticate the pipeline component with upstream or downstream services.
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput) CrtFile() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceCrowdstrikeFdrTls) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.CrtFile
+	}).(pulumi.StringPtrOutput)
+}
+
+// Path to the private key file associated with the TLS client certificate. Used for mutual TLS authentication.
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput) KeyFile() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceCrowdstrikeFdrTls) *string {
+		if v == nil {
+			return nil
+		}
+		return v.KeyFile
+	}).(pulumi.StringPtrOutput)
+}
+
+// Name of the environment variable or secret that holds the passphrase for the private key file.
+func (o ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput) KeyPassKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceCrowdstrikeFdrTls) *string {
 		if v == nil {
 			return nil
 		}
@@ -9042,6 +10089,351 @@ func (o ObservabilityPipelineConfigSourceWebsocketTlsPtrOutput) Mode() pulumi.St
 	}).(pulumi.StringPtrOutput)
 }
 
+type OidcIdentityMappingClaimMatcher struct {
+	// Name of the token claim.
+	Claim string `pulumi:"claim"`
+	// Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+	Mode *string `pulumi:"mode"`
+	// Accepted values for this claim.
+	Values []string `pulumi:"values"`
+}
+
+// OidcIdentityMappingClaimMatcherInput is an input type that accepts OidcIdentityMappingClaimMatcherArgs and OidcIdentityMappingClaimMatcherOutput values.
+// You can construct a concrete instance of `OidcIdentityMappingClaimMatcherInput` via:
+//
+//	OidcIdentityMappingClaimMatcherArgs{...}
+type OidcIdentityMappingClaimMatcherInput interface {
+	pulumi.Input
+
+	ToOidcIdentityMappingClaimMatcherOutput() OidcIdentityMappingClaimMatcherOutput
+	ToOidcIdentityMappingClaimMatcherOutputWithContext(context.Context) OidcIdentityMappingClaimMatcherOutput
+}
+
+type OidcIdentityMappingClaimMatcherArgs struct {
+	// Name of the token claim.
+	Claim pulumi.StringInput `pulumi:"claim"`
+	// Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+	Mode pulumi.StringPtrInput `pulumi:"mode"`
+	// Accepted values for this claim.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (OidcIdentityMappingClaimMatcherArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OidcIdentityMappingClaimMatcher)(nil)).Elem()
+}
+
+func (i OidcIdentityMappingClaimMatcherArgs) ToOidcIdentityMappingClaimMatcherOutput() OidcIdentityMappingClaimMatcherOutput {
+	return i.ToOidcIdentityMappingClaimMatcherOutputWithContext(context.Background())
+}
+
+func (i OidcIdentityMappingClaimMatcherArgs) ToOidcIdentityMappingClaimMatcherOutputWithContext(ctx context.Context) OidcIdentityMappingClaimMatcherOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OidcIdentityMappingClaimMatcherOutput)
+}
+
+// OidcIdentityMappingClaimMatcherArrayInput is an input type that accepts OidcIdentityMappingClaimMatcherArray and OidcIdentityMappingClaimMatcherArrayOutput values.
+// You can construct a concrete instance of `OidcIdentityMappingClaimMatcherArrayInput` via:
+//
+//	OidcIdentityMappingClaimMatcherArray{ OidcIdentityMappingClaimMatcherArgs{...} }
+type OidcIdentityMappingClaimMatcherArrayInput interface {
+	pulumi.Input
+
+	ToOidcIdentityMappingClaimMatcherArrayOutput() OidcIdentityMappingClaimMatcherArrayOutput
+	ToOidcIdentityMappingClaimMatcherArrayOutputWithContext(context.Context) OidcIdentityMappingClaimMatcherArrayOutput
+}
+
+type OidcIdentityMappingClaimMatcherArray []OidcIdentityMappingClaimMatcherInput
+
+func (OidcIdentityMappingClaimMatcherArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OidcIdentityMappingClaimMatcher)(nil)).Elem()
+}
+
+func (i OidcIdentityMappingClaimMatcherArray) ToOidcIdentityMappingClaimMatcherArrayOutput() OidcIdentityMappingClaimMatcherArrayOutput {
+	return i.ToOidcIdentityMappingClaimMatcherArrayOutputWithContext(context.Background())
+}
+
+func (i OidcIdentityMappingClaimMatcherArray) ToOidcIdentityMappingClaimMatcherArrayOutputWithContext(ctx context.Context) OidcIdentityMappingClaimMatcherArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OidcIdentityMappingClaimMatcherArrayOutput)
+}
+
+type OidcIdentityMappingClaimMatcherOutput struct{ *pulumi.OutputState }
+
+func (OidcIdentityMappingClaimMatcherOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OidcIdentityMappingClaimMatcher)(nil)).Elem()
+}
+
+func (o OidcIdentityMappingClaimMatcherOutput) ToOidcIdentityMappingClaimMatcherOutput() OidcIdentityMappingClaimMatcherOutput {
+	return o
+}
+
+func (o OidcIdentityMappingClaimMatcherOutput) ToOidcIdentityMappingClaimMatcherOutputWithContext(ctx context.Context) OidcIdentityMappingClaimMatcherOutput {
+	return o
+}
+
+// Name of the token claim.
+func (o OidcIdentityMappingClaimMatcherOutput) Claim() pulumi.StringOutput {
+	return o.ApplyT(func(v OidcIdentityMappingClaimMatcher) string { return v.Claim }).(pulumi.StringOutput)
+}
+
+// Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+func (o OidcIdentityMappingClaimMatcherOutput) Mode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OidcIdentityMappingClaimMatcher) *string { return v.Mode }).(pulumi.StringPtrOutput)
+}
+
+// Accepted values for this claim.
+func (o OidcIdentityMappingClaimMatcherOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v OidcIdentityMappingClaimMatcher) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type OidcIdentityMappingClaimMatcherArrayOutput struct{ *pulumi.OutputState }
+
+func (OidcIdentityMappingClaimMatcherArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OidcIdentityMappingClaimMatcher)(nil)).Elem()
+}
+
+func (o OidcIdentityMappingClaimMatcherArrayOutput) ToOidcIdentityMappingClaimMatcherArrayOutput() OidcIdentityMappingClaimMatcherArrayOutput {
+	return o
+}
+
+func (o OidcIdentityMappingClaimMatcherArrayOutput) ToOidcIdentityMappingClaimMatcherArrayOutputWithContext(ctx context.Context) OidcIdentityMappingClaimMatcherArrayOutput {
+	return o
+}
+
+func (o OidcIdentityMappingClaimMatcherArrayOutput) Index(i pulumi.IntInput) OidcIdentityMappingClaimMatcherOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OidcIdentityMappingClaimMatcher {
+		return vs[0].([]OidcIdentityMappingClaimMatcher)[vs[1].(int)]
+	}).(OidcIdentityMappingClaimMatcherOutput)
+}
+
+type OidcIntakeMappingClaimMatcher struct {
+	// Name of the token claim.
+	Claim string `pulumi:"claim"`
+	// Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+	Mode *string `pulumi:"mode"`
+	// Accepted values for this claim.
+	Values []string `pulumi:"values"`
+}
+
+// OidcIntakeMappingClaimMatcherInput is an input type that accepts OidcIntakeMappingClaimMatcherArgs and OidcIntakeMappingClaimMatcherOutput values.
+// You can construct a concrete instance of `OidcIntakeMappingClaimMatcherInput` via:
+//
+//	OidcIntakeMappingClaimMatcherArgs{...}
+type OidcIntakeMappingClaimMatcherInput interface {
+	pulumi.Input
+
+	ToOidcIntakeMappingClaimMatcherOutput() OidcIntakeMappingClaimMatcherOutput
+	ToOidcIntakeMappingClaimMatcherOutputWithContext(context.Context) OidcIntakeMappingClaimMatcherOutput
+}
+
+type OidcIntakeMappingClaimMatcherArgs struct {
+	// Name of the token claim.
+	Claim pulumi.StringInput `pulumi:"claim"`
+	// Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+	Mode pulumi.StringPtrInput `pulumi:"mode"`
+	// Accepted values for this claim.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (OidcIntakeMappingClaimMatcherArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OidcIntakeMappingClaimMatcher)(nil)).Elem()
+}
+
+func (i OidcIntakeMappingClaimMatcherArgs) ToOidcIntakeMappingClaimMatcherOutput() OidcIntakeMappingClaimMatcherOutput {
+	return i.ToOidcIntakeMappingClaimMatcherOutputWithContext(context.Background())
+}
+
+func (i OidcIntakeMappingClaimMatcherArgs) ToOidcIntakeMappingClaimMatcherOutputWithContext(ctx context.Context) OidcIntakeMappingClaimMatcherOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OidcIntakeMappingClaimMatcherOutput)
+}
+
+// OidcIntakeMappingClaimMatcherArrayInput is an input type that accepts OidcIntakeMappingClaimMatcherArray and OidcIntakeMappingClaimMatcherArrayOutput values.
+// You can construct a concrete instance of `OidcIntakeMappingClaimMatcherArrayInput` via:
+//
+//	OidcIntakeMappingClaimMatcherArray{ OidcIntakeMappingClaimMatcherArgs{...} }
+type OidcIntakeMappingClaimMatcherArrayInput interface {
+	pulumi.Input
+
+	ToOidcIntakeMappingClaimMatcherArrayOutput() OidcIntakeMappingClaimMatcherArrayOutput
+	ToOidcIntakeMappingClaimMatcherArrayOutputWithContext(context.Context) OidcIntakeMappingClaimMatcherArrayOutput
+}
+
+type OidcIntakeMappingClaimMatcherArray []OidcIntakeMappingClaimMatcherInput
+
+func (OidcIntakeMappingClaimMatcherArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OidcIntakeMappingClaimMatcher)(nil)).Elem()
+}
+
+func (i OidcIntakeMappingClaimMatcherArray) ToOidcIntakeMappingClaimMatcherArrayOutput() OidcIntakeMappingClaimMatcherArrayOutput {
+	return i.ToOidcIntakeMappingClaimMatcherArrayOutputWithContext(context.Background())
+}
+
+func (i OidcIntakeMappingClaimMatcherArray) ToOidcIntakeMappingClaimMatcherArrayOutputWithContext(ctx context.Context) OidcIntakeMappingClaimMatcherArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OidcIntakeMappingClaimMatcherArrayOutput)
+}
+
+type OidcIntakeMappingClaimMatcherOutput struct{ *pulumi.OutputState }
+
+func (OidcIntakeMappingClaimMatcherOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OidcIntakeMappingClaimMatcher)(nil)).Elem()
+}
+
+func (o OidcIntakeMappingClaimMatcherOutput) ToOidcIntakeMappingClaimMatcherOutput() OidcIntakeMappingClaimMatcherOutput {
+	return o
+}
+
+func (o OidcIntakeMappingClaimMatcherOutput) ToOidcIntakeMappingClaimMatcherOutputWithContext(ctx context.Context) OidcIntakeMappingClaimMatcherOutput {
+	return o
+}
+
+// Name of the token claim.
+func (o OidcIntakeMappingClaimMatcherOutput) Claim() pulumi.StringOutput {
+	return o.ApplyT(func(v OidcIntakeMappingClaimMatcher) string { return v.Claim }).(pulumi.StringOutput)
+}
+
+// Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+func (o OidcIntakeMappingClaimMatcherOutput) Mode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OidcIntakeMappingClaimMatcher) *string { return v.Mode }).(pulumi.StringPtrOutput)
+}
+
+// Accepted values for this claim.
+func (o OidcIntakeMappingClaimMatcherOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v OidcIntakeMappingClaimMatcher) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type OidcIntakeMappingClaimMatcherArrayOutput struct{ *pulumi.OutputState }
+
+func (OidcIntakeMappingClaimMatcherArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OidcIntakeMappingClaimMatcher)(nil)).Elem()
+}
+
+func (o OidcIntakeMappingClaimMatcherArrayOutput) ToOidcIntakeMappingClaimMatcherArrayOutput() OidcIntakeMappingClaimMatcherArrayOutput {
+	return o
+}
+
+func (o OidcIntakeMappingClaimMatcherArrayOutput) ToOidcIntakeMappingClaimMatcherArrayOutputWithContext(ctx context.Context) OidcIntakeMappingClaimMatcherArrayOutput {
+	return o
+}
+
+func (o OidcIntakeMappingClaimMatcherArrayOutput) Index(i pulumi.IntInput) OidcIntakeMappingClaimMatcherOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OidcIntakeMappingClaimMatcher {
+		return vs[0].([]OidcIntakeMappingClaimMatcher)[vs[1].(int)]
+	}).(OidcIntakeMappingClaimMatcherOutput)
+}
+
+type OidcProviderRequiredClaim struct {
+	// Name of the token claim.
+	Claim string `pulumi:"claim"`
+	// Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+	Mode *string `pulumi:"mode"`
+	// Accepted values for this claim.
+	Values []string `pulumi:"values"`
+}
+
+// OidcProviderRequiredClaimInput is an input type that accepts OidcProviderRequiredClaimArgs and OidcProviderRequiredClaimOutput values.
+// You can construct a concrete instance of `OidcProviderRequiredClaimInput` via:
+//
+//	OidcProviderRequiredClaimArgs{...}
+type OidcProviderRequiredClaimInput interface {
+	pulumi.Input
+
+	ToOidcProviderRequiredClaimOutput() OidcProviderRequiredClaimOutput
+	ToOidcProviderRequiredClaimOutputWithContext(context.Context) OidcProviderRequiredClaimOutput
+}
+
+type OidcProviderRequiredClaimArgs struct {
+	// Name of the token claim.
+	Claim pulumi.StringInput `pulumi:"claim"`
+	// Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+	Mode pulumi.StringPtrInput `pulumi:"mode"`
+	// Accepted values for this claim.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (OidcProviderRequiredClaimArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OidcProviderRequiredClaim)(nil)).Elem()
+}
+
+func (i OidcProviderRequiredClaimArgs) ToOidcProviderRequiredClaimOutput() OidcProviderRequiredClaimOutput {
+	return i.ToOidcProviderRequiredClaimOutputWithContext(context.Background())
+}
+
+func (i OidcProviderRequiredClaimArgs) ToOidcProviderRequiredClaimOutputWithContext(ctx context.Context) OidcProviderRequiredClaimOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OidcProviderRequiredClaimOutput)
+}
+
+// OidcProviderRequiredClaimArrayInput is an input type that accepts OidcProviderRequiredClaimArray and OidcProviderRequiredClaimArrayOutput values.
+// You can construct a concrete instance of `OidcProviderRequiredClaimArrayInput` via:
+//
+//	OidcProviderRequiredClaimArray{ OidcProviderRequiredClaimArgs{...} }
+type OidcProviderRequiredClaimArrayInput interface {
+	pulumi.Input
+
+	ToOidcProviderRequiredClaimArrayOutput() OidcProviderRequiredClaimArrayOutput
+	ToOidcProviderRequiredClaimArrayOutputWithContext(context.Context) OidcProviderRequiredClaimArrayOutput
+}
+
+type OidcProviderRequiredClaimArray []OidcProviderRequiredClaimInput
+
+func (OidcProviderRequiredClaimArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OidcProviderRequiredClaim)(nil)).Elem()
+}
+
+func (i OidcProviderRequiredClaimArray) ToOidcProviderRequiredClaimArrayOutput() OidcProviderRequiredClaimArrayOutput {
+	return i.ToOidcProviderRequiredClaimArrayOutputWithContext(context.Background())
+}
+
+func (i OidcProviderRequiredClaimArray) ToOidcProviderRequiredClaimArrayOutputWithContext(ctx context.Context) OidcProviderRequiredClaimArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OidcProviderRequiredClaimArrayOutput)
+}
+
+type OidcProviderRequiredClaimOutput struct{ *pulumi.OutputState }
+
+func (OidcProviderRequiredClaimOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OidcProviderRequiredClaim)(nil)).Elem()
+}
+
+func (o OidcProviderRequiredClaimOutput) ToOidcProviderRequiredClaimOutput() OidcProviderRequiredClaimOutput {
+	return o
+}
+
+func (o OidcProviderRequiredClaimOutput) ToOidcProviderRequiredClaimOutputWithContext(ctx context.Context) OidcProviderRequiredClaimOutput {
+	return o
+}
+
+// Name of the token claim.
+func (o OidcProviderRequiredClaimOutput) Claim() pulumi.StringOutput {
+	return o.ApplyT(func(v OidcProviderRequiredClaim) string { return v.Claim }).(pulumi.StringOutput)
+}
+
+// Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+func (o OidcProviderRequiredClaimOutput) Mode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OidcProviderRequiredClaim) *string { return v.Mode }).(pulumi.StringPtrOutput)
+}
+
+// Accepted values for this claim.
+func (o OidcProviderRequiredClaimOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v OidcProviderRequiredClaim) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type OidcProviderRequiredClaimArrayOutput struct{ *pulumi.OutputState }
+
+func (OidcProviderRequiredClaimArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OidcProviderRequiredClaim)(nil)).Elem()
+}
+
+func (o OidcProviderRequiredClaimArrayOutput) ToOidcProviderRequiredClaimArrayOutput() OidcProviderRequiredClaimArrayOutput {
+	return o
+}
+
+func (o OidcProviderRequiredClaimArrayOutput) ToOidcProviderRequiredClaimArrayOutputWithContext(ctx context.Context) OidcProviderRequiredClaimArrayOutput {
+	return o
+}
+
+func (o OidcProviderRequiredClaimArrayOutput) Index(i pulumi.IntInput) OidcProviderRequiredClaimOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OidcProviderRequiredClaim {
+		return vs[0].([]OidcProviderRequiredClaim)[vs[1].(int)]
+	}).(OidcProviderRequiredClaimOutput)
+}
+
 type OnCallEscalationPolicyStep struct {
 	// Specifies how this escalation step will assign targets. Can be `default` (page all targets at once) or `round-robin`. Valid values are `default`, `round-robin`. Defaults to `"default"`.
 	Assignment *string `pulumi:"assignment"`
@@ -10636,6 +12028,12 @@ func (o OnCallTeamRoutingRulesRuleActionRerouteToTeamPtrOutput) DestinationTeamI
 type OnCallTeamRoutingRulesRuleActionSendSlackMessage struct {
 	// Slack channel ID.
 	Channel *string `pulumi:"channel"`
+	// Whether to include the page description in the Slack message. Defaults to `false`.
+	IncludeDescription *bool `pulumi:"includeDescription"`
+	// Whether to include the page source in the Slack message. Defaults to `false`.
+	IncludeSource *bool `pulumi:"includeSource"`
+	// Whether to mirror replies in the Slack thread to the page timeline. Defaults to `false`.
+	MirrorReplies *bool `pulumi:"mirrorReplies"`
 	// Slack workspace ID.
 	Workspace *string `pulumi:"workspace"`
 }
@@ -10654,6 +12052,12 @@ type OnCallTeamRoutingRulesRuleActionSendSlackMessageInput interface {
 type OnCallTeamRoutingRulesRuleActionSendSlackMessageArgs struct {
 	// Slack channel ID.
 	Channel pulumi.StringPtrInput `pulumi:"channel"`
+	// Whether to include the page description in the Slack message. Defaults to `false`.
+	IncludeDescription pulumi.BoolPtrInput `pulumi:"includeDescription"`
+	// Whether to include the page source in the Slack message. Defaults to `false`.
+	IncludeSource pulumi.BoolPtrInput `pulumi:"includeSource"`
+	// Whether to mirror replies in the Slack thread to the page timeline. Defaults to `false`.
+	MirrorReplies pulumi.BoolPtrInput `pulumi:"mirrorReplies"`
 	// Slack workspace ID.
 	Workspace pulumi.StringPtrInput `pulumi:"workspace"`
 }
@@ -10740,6 +12144,21 @@ func (o OnCallTeamRoutingRulesRuleActionSendSlackMessageOutput) Channel() pulumi
 	return o.ApplyT(func(v OnCallTeamRoutingRulesRuleActionSendSlackMessage) *string { return v.Channel }).(pulumi.StringPtrOutput)
 }
 
+// Whether to include the page description in the Slack message. Defaults to `false`.
+func (o OnCallTeamRoutingRulesRuleActionSendSlackMessageOutput) IncludeDescription() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v OnCallTeamRoutingRulesRuleActionSendSlackMessage) *bool { return v.IncludeDescription }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to include the page source in the Slack message. Defaults to `false`.
+func (o OnCallTeamRoutingRulesRuleActionSendSlackMessageOutput) IncludeSource() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v OnCallTeamRoutingRulesRuleActionSendSlackMessage) *bool { return v.IncludeSource }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to mirror replies in the Slack thread to the page timeline. Defaults to `false`.
+func (o OnCallTeamRoutingRulesRuleActionSendSlackMessageOutput) MirrorReplies() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v OnCallTeamRoutingRulesRuleActionSendSlackMessage) *bool { return v.MirrorReplies }).(pulumi.BoolPtrOutput)
+}
+
 // Slack workspace ID.
 func (o OnCallTeamRoutingRulesRuleActionSendSlackMessageOutput) Workspace() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OnCallTeamRoutingRulesRuleActionSendSlackMessage) *string { return v.Workspace }).(pulumi.StringPtrOutput)
@@ -10777,6 +12196,36 @@ func (o OnCallTeamRoutingRulesRuleActionSendSlackMessagePtrOutput) Channel() pul
 		}
 		return v.Channel
 	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to include the page description in the Slack message. Defaults to `false`.
+func (o OnCallTeamRoutingRulesRuleActionSendSlackMessagePtrOutput) IncludeDescription() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *OnCallTeamRoutingRulesRuleActionSendSlackMessage) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IncludeDescription
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to include the page source in the Slack message. Defaults to `false`.
+func (o OnCallTeamRoutingRulesRuleActionSendSlackMessagePtrOutput) IncludeSource() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *OnCallTeamRoutingRulesRuleActionSendSlackMessage) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IncludeSource
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to mirror replies in the Slack thread to the page timeline. Defaults to `false`.
+func (o OnCallTeamRoutingRulesRuleActionSendSlackMessagePtrOutput) MirrorReplies() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *OnCallTeamRoutingRulesRuleActionSendSlackMessage) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.MirrorReplies
+	}).(pulumi.BoolPtrOutput)
 }
 
 // Slack workspace ID.
@@ -85997,1354 +87446,15 @@ func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySort
 	}).(pulumi.StringPtrOutput)
 }
 
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget struct {
-	// End node of the target range.
-	End *string `pulumi:"end"`
-	// Start node of the target range.
-	Start *string `pulumi:"start"`
-	// Target type.
-	Type string `pulumi:"type"`
-	// Target node value.
-	Value *string `pulumi:"value"`
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs{...}
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs struct {
-	// End node of the target range.
-	End pulumi.StringPtrInput `pulumi:"end"`
-	// Start node of the target range.
-	Start pulumi.StringPtrInput `pulumi:"start"`
-	// Target type.
-	Type pulumi.StringInput `pulumi:"type"`
-	// Target node value.
-	Value pulumi.StringPtrInput `pulumi:"value"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput)
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput).ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs, PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtr and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrInput` via:
-//
-//	        PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput
-}
-
-type powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrType PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs
-
-func PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtr(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrInput {
-	return (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrType)(v)
-}
-
-func (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput {
-	return o.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget {
-		return &v
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput)
-}
-
-// End node of the target range.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput) End() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget) *string {
-		return v.End
-	}).(pulumi.StringPtrOutput)
-}
-
-// Start node of the target range.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput) Start() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget) *string {
-		return v.Start
-	}).(pulumi.StringPtrOutput)
-}
-
-// Target type.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput) Type() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget) string {
-		return v.Type
-	}).(pulumi.StringOutput)
-}
-
-// Target node value.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput) Value() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget) *string {
-		return v.Value
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput) Elem() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget
-		return ret
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput)
-}
-
-// End node of the target range.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput) End() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget) *string {
-		if v == nil {
-			return nil
-		}
-		return v.End
-	}).(pulumi.StringPtrOutput)
-}
-
-// Start node of the target range.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput) Start() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Start
-	}).(pulumi.StringPtrOutput)
-}
-
-// Target type.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput) Type() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Type
-	}).(pulumi.StringPtrOutput)
-}
-
-// Target node value.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput) Value() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Value
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearch struct {
-	// Expression describing the journey between nodes.
-	Expression string `pulumi:"expression"`
-	// Filters for the user journey search.
-	Filters *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters `pulumi:"filters"`
-	// Join keys for the user journey query.
-	JoinKeys *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchJoinKeys `pulumi:"joinKeys"`
-	// JSON object mapping journey node names to Product Analytics base queries.
-	NodeObjects string `pulumi:"nodeObjects"`
-	// JSON object mapping journey step names to display aliases.
-	StepAliases *string `pulumi:"stepAliases"`
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchArgs{...}
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchArgs struct {
-	// Expression describing the journey between nodes.
-	Expression pulumi.StringInput `pulumi:"expression"`
-	// Filters for the user journey search.
-	Filters PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrInput `pulumi:"filters"`
-	// Join keys for the user journey query.
-	JoinKeys PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchJoinKeysPtrInput `pulumi:"joinKeys"`
-	// JSON object mapping journey node names to Product Analytics base queries.
-	NodeObjects pulumi.StringInput `pulumi:"nodeObjects"`
-	// JSON object mapping journey step names to display aliases.
-	StepAliases pulumi.StringPtrInput `pulumi:"stepAliases"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearch)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearch)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput {
-	return o
-}
-
-// Expression describing the journey between nodes.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput) Expression() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearch) string {
-		return v.Expression
-	}).(pulumi.StringOutput)
-}
-
-// Filters for the user journey search.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput) Filters() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearch) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters {
-		return v.Filters
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput)
-}
-
-// Join keys for the user journey query.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput) JoinKeys() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchJoinKeysPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearch) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchJoinKeys {
-		return v.JoinKeys
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchJoinKeysPtrOutput)
-}
-
-// JSON object mapping journey node names to Product Analytics base queries.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput) NodeObjects() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearch) string {
-		return v.NodeObjects
-	}).(pulumi.StringOutput)
-}
-
-// JSON object mapping journey step names to display aliases.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput) StepAliases() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearch) *string {
-		return v.StepAliases
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters struct {
-	// Product Analytics audience filters.
-	AudienceFilters *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters `pulumi:"audienceFilters"`
-	// Graph filters for the user journey search.
-	GraphFilters []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter `pulumi:"graphFilters"`
-	// String filter for the user journey search.
-	StringFilter *string `pulumi:"stringFilter"`
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs{...}
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs struct {
-	// Product Analytics audience filters.
-	AudienceFilters PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrInput `pulumi:"audienceFilters"`
-	// Graph filters for the user journey search.
-	GraphFilters PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayInput `pulumi:"graphFilters"`
-	// String filter for the user journey search.
-	StringFilter pulumi.StringPtrInput `pulumi:"stringFilter"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput)
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput).ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs, PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtr and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrInput` via:
-//
-//	        PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput
-}
-
-type powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrType PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs
-
-func PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtr(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrInput {
-	return (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrType)(v)
-}
-
-func (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput {
-	return o.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters {
-		return &v
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput)
-}
-
-// Product Analytics audience filters.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput) AudienceFilters() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters {
-		return v.AudienceFilters
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput)
-}
-
-// Graph filters for the user journey search.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput) GraphFilters() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters) []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter {
-		return v.GraphFilters
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput)
-}
-
-// String filter for the user journey search.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput) StringFilter() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters) *string {
-		return v.StringFilter
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput) Elem() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters
-		return ret
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput)
-}
-
-// Product Analytics audience filters.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput) AudienceFilters() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters {
-		if v == nil {
-			return nil
-		}
-		return v.AudienceFilters
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput)
-}
-
-// Graph filters for the user journey search.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput) GraphFilters() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters) []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter {
-		if v == nil {
-			return nil
-		}
-		return v.GraphFilters
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput)
-}
-
-// String filter for the user journey search.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput) StringFilter() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters) *string {
-		if v == nil {
-			return nil
-		}
-		return v.StringFilter
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters struct {
-	// Product Analytics audience account subqueries.
-	Accounts []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccount `pulumi:"accounts"`
-	// An optional filter condition applied to the audience subquery.
-	FilterCondition *string `pulumi:"filterCondition"`
-	// Product Analytics audience segment subqueries.
-	Segments []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegment `pulumi:"segments"`
-	// Product Analytics audience user subqueries.
-	Users []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUser `pulumi:"users"`
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs{...}
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs struct {
-	// Product Analytics audience account subqueries.
-	Accounts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayInput `pulumi:"accounts"`
-	// An optional filter condition applied to the audience subquery.
-	FilterCondition pulumi.StringPtrInput `pulumi:"filterCondition"`
-	// Product Analytics audience segment subqueries.
-	Segments PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayInput `pulumi:"segments"`
-	// Product Analytics audience user subqueries.
-	Users PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayInput `pulumi:"users"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput)
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput).ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs, PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtr and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrInput` via:
-//
-//	        PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput
-}
-
-type powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrType PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs
-
-func PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtr(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrInput {
-	return (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrType)(v)
-}
-
-func (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput {
-	return o.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters {
-		return &v
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput)
-}
-
-// Product Analytics audience account subqueries.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput) Accounts() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters) []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccount {
-		return v.Accounts
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput)
-}
-
-// An optional filter condition applied to the audience subquery.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput) FilterCondition() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters) *string {
-		return v.FilterCondition
-	}).(pulumi.StringPtrOutput)
-}
-
-// Product Analytics audience segment subqueries.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput) Segments() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters) []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegment {
-		return v.Segments
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput)
-}
-
-// Product Analytics audience user subqueries.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput) Users() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters) []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUser {
-		return v.Users
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput) Elem() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters
-		return ret
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput)
-}
-
-// Product Analytics audience account subqueries.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput) Accounts() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters) []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccount {
-		if v == nil {
-			return nil
-		}
-		return v.Accounts
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput)
-}
-
-// An optional filter condition applied to the audience subquery.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput) FilterCondition() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters) *string {
-		if v == nil {
-			return nil
-		}
-		return v.FilterCondition
-	}).(pulumi.StringPtrOutput)
-}
-
-// Product Analytics audience segment subqueries.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput) Segments() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters) []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegment {
-		if v == nil {
-			return nil
-		}
-		return v.Segments
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput)
-}
-
-// Product Analytics audience user subqueries.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput) Users() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters) []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUser {
-		if v == nil {
-			return nil
-		}
-		return v.Users
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccount struct {
-	// The name of the account subquery.
-	Name *string `pulumi:"name"`
-	// The query string for the account subquery.
-	Query *string `pulumi:"query"`
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArgs{...}
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArgs struct {
-	// The name of the account subquery.
-	Name pulumi.StringPtrInput `pulumi:"name"`
-	// The query string for the account subquery.
-	Query pulumi.StringPtrInput `pulumi:"query"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccount)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput)
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArray and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArray{ PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArgs{...} }
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArray []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountInput
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccount)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArray) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArray) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccount)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput {
-	return o
-}
-
-// The name of the account subquery.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccount) *string {
-		return v.Name
-	}).(pulumi.StringPtrOutput)
-}
-
-// The query string for the account subquery.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput) Query() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccount) *string {
-		return v.Query
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccount)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccount {
-		return vs[0].([]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccount)[vs[1].(int)]
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegment struct {
-	// The name of the segment subquery.
-	Name *string `pulumi:"name"`
-	// The unique identifier of the segment.
-	SegmentId *string `pulumi:"segmentId"`
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArgs{...}
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArgs struct {
-	// The name of the segment subquery.
-	Name pulumi.StringPtrInput `pulumi:"name"`
-	// The unique identifier of the segment.
-	SegmentId pulumi.StringPtrInput `pulumi:"segmentId"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegment)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput)
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArray and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArray{ PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArgs{...} }
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArray []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentInput
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegment)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArray) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArray) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegment)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput {
-	return o
-}
-
-// The name of the segment subquery.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegment) *string {
-		return v.Name
-	}).(pulumi.StringPtrOutput)
-}
-
-// The unique identifier of the segment.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput) SegmentId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegment) *string {
-		return v.SegmentId
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegment)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegment {
-		return vs[0].([]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegment)[vs[1].(int)]
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUser struct {
-	// The name of the user subquery.
-	Name *string `pulumi:"name"`
-	// The query string for the user subquery.
-	Query *string `pulumi:"query"`
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArgs{...}
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArgs struct {
-	// The name of the user subquery.
-	Name pulumi.StringPtrInput `pulumi:"name"`
-	// The query string for the user subquery.
-	Query pulumi.StringPtrInput `pulumi:"query"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUser)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput)
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArray and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArray{ PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArgs{...} }
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArray []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserInput
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUser)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArray) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArray) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUser)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput {
-	return o
-}
-
-// The name of the user subquery.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUser) *string {
-		return v.Name
-	}).(pulumi.StringPtrOutput)
-}
-
-// The query string for the user subquery.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput) Query() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUser) *string {
-		return v.Query
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUser)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUser {
-		return vs[0].([]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUser)[vs[1].(int)]
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter struct {
-	// Graph filter name.
-	Name *string `pulumi:"name"`
-	// Graph filter operator.
-	Operator *string `pulumi:"operator"`
-	// Target for the graph filter.
-	Target *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget `pulumi:"target"`
-	// Graph filter value.
-	Value *int `pulumi:"value"`
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArgs{...}
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArgs struct {
-	// Graph filter name.
-	Name pulumi.StringPtrInput `pulumi:"name"`
-	// Graph filter operator.
-	Operator pulumi.StringPtrInput `pulumi:"operator"`
-	// Target for the graph filter.
-	Target PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrInput `pulumi:"target"`
-	// Graph filter value.
-	Value pulumi.IntPtrInput `pulumi:"value"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput)
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArray and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArray{ PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArgs{...} }
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArray []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterInput
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArray) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArray) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput {
-	return o
-}
-
-// Graph filter name.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter) *string {
-		return v.Name
-	}).(pulumi.StringPtrOutput)
-}
-
-// Graph filter operator.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput) Operator() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter) *string {
-		return v.Operator
-	}).(pulumi.StringPtrOutput)
-}
-
-// Target for the graph filter.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput) Target() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget {
-		return v.Target
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput)
-}
-
-// Graph filter value.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput) Value() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter) *int {
-		return v.Value
-	}).(pulumi.IntPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter {
-		return vs[0].([]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter)[vs[1].(int)]
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget struct {
-	// End node of the target range.
-	End *string `pulumi:"end"`
-	// Start node of the target range.
-	Start *string `pulumi:"start"`
-	// Target type.
-	Type string `pulumi:"type"`
-	// Target node value.
-	Value *string `pulumi:"value"`
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs{...}
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs struct {
-	// End node of the target range.
-	End pulumi.StringPtrInput `pulumi:"end"`
-	// Start node of the target range.
-	Start pulumi.StringPtrInput `pulumi:"start"`
-	// Target type.
-	Type pulumi.StringInput `pulumi:"type"`
-	// Target node value.
-	Value pulumi.StringPtrInput `pulumi:"value"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput)
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput).ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs, PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtr and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrInput` via:
-//
-//	        PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput
-}
-
-type powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrType PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs
-
-func PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtr(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrInput {
-	return (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrType)(v)
-}
-
-func (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput {
-	return o.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget {
-		return &v
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput)
-}
-
-// End node of the target range.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput) End() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget) *string {
-		return v.End
-	}).(pulumi.StringPtrOutput)
-}
-
-// Start node of the target range.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput) Start() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget) *string {
-		return v.Start
-	}).(pulumi.StringPtrOutput)
-}
-
-// Target type.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput) Type() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget) string {
-		return v.Type
-	}).(pulumi.StringOutput)
-}
-
-// Target node value.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput) Value() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget) *string {
-		return v.Value
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput) Elem() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget
-		return ret
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput)
-}
-
-// End node of the target range.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput) End() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget) *string {
-		if v == nil {
-			return nil
-		}
-		return v.End
-	}).(pulumi.StringPtrOutput)
-}
-
-// Start node of the target range.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput) Start() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Start
-	}).(pulumi.StringPtrOutput)
-}
-
-// Target type.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput) Type() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Type
-	}).(pulumi.StringPtrOutput)
-}
-
-// Target node value.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput) Value() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Value
-	}).(pulumi.StringPtrOutput)
-}
-
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitTrackingModeInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitTrackingModeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitTrackingModePtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitTrackingModeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorThrottleInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorThrottleArgs{})
@@ -87363,6 +87473,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceAmazonS3AuthPtrInput)(nil)).Elem(), ObservabilityPipelineConfigSourceAmazonS3AuthArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceAmazonS3TlsInput)(nil)).Elem(), ObservabilityPipelineConfigSourceAmazonS3TlsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceAmazonS3TlsPtrInput)(nil)).Elem(), ObservabilityPipelineConfigSourceAmazonS3TlsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceCrowdstrikeFdrInput)(nil)).Elem(), ObservabilityPipelineConfigSourceCrowdstrikeFdrArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrInput)(nil)).Elem(), ObservabilityPipelineConfigSourceCrowdstrikeFdrArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsInput)(nil)).Elem(), ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrInput)(nil)).Elem(), ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceDatadogAgentInput)(nil)).Elem(), ObservabilityPipelineConfigSourceDatadogAgentArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceDatadogAgentArrayInput)(nil)).Elem(), ObservabilityPipelineConfigSourceDatadogAgentArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceDatadogAgentTlsInput)(nil)).Elem(), ObservabilityPipelineConfigSourceDatadogAgentTlsArgs{})
@@ -87452,6 +87566,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceWebsocketPtrInput)(nil)).Elem(), ObservabilityPipelineConfigSourceWebsocketArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceWebsocketTlsInput)(nil)).Elem(), ObservabilityPipelineConfigSourceWebsocketTlsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceWebsocketTlsPtrInput)(nil)).Elem(), ObservabilityPipelineConfigSourceWebsocketTlsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OidcIdentityMappingClaimMatcherInput)(nil)).Elem(), OidcIdentityMappingClaimMatcherArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OidcIdentityMappingClaimMatcherArrayInput)(nil)).Elem(), OidcIdentityMappingClaimMatcherArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OidcIntakeMappingClaimMatcherInput)(nil)).Elem(), OidcIntakeMappingClaimMatcherArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OidcIntakeMappingClaimMatcherArrayInput)(nil)).Elem(), OidcIntakeMappingClaimMatcherArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OidcProviderRequiredClaimInput)(nil)).Elem(), OidcProviderRequiredClaimArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OidcProviderRequiredClaimArrayInput)(nil)).Elem(), OidcProviderRequiredClaimArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OnCallEscalationPolicyStepInput)(nil)).Elem(), OnCallEscalationPolicyStepArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OnCallEscalationPolicyStepArrayInput)(nil)).Elem(), OnCallEscalationPolicyStepArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OnCallEscalationPolicyStepTargetInput)(nil)).Elem(), OnCallEscalationPolicyStepTargetArgs{})
@@ -88314,23 +88434,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitArrayOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitPerMetricLimitPerTagLimitArrayOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitTrackingModeOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitTrackingModePtrOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorThrottleOutput{})
@@ -88349,6 +88460,10 @@ func init() {
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceAmazonS3AuthPtrOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceAmazonS3TlsOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceAmazonS3TlsPtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceCrowdstrikeFdrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceCrowdstrikeFdrPtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsPtrOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceDatadogAgentOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceDatadogAgentArrayOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceDatadogAgentTlsOutput{})
@@ -88438,6 +88553,12 @@ func init() {
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceWebsocketPtrOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceWebsocketTlsOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceWebsocketTlsPtrOutput{})
+	pulumi.RegisterOutputType(OidcIdentityMappingClaimMatcherOutput{})
+	pulumi.RegisterOutputType(OidcIdentityMappingClaimMatcherArrayOutput{})
+	pulumi.RegisterOutputType(OidcIntakeMappingClaimMatcherOutput{})
+	pulumi.RegisterOutputType(OidcIntakeMappingClaimMatcherArrayOutput{})
+	pulumi.RegisterOutputType(OidcProviderRequiredClaimOutput{})
+	pulumi.RegisterOutputType(OidcProviderRequiredClaimArrayOutput{})
 	pulumi.RegisterOutputType(OnCallEscalationPolicyStepOutput{})
 	pulumi.RegisterOutputType(OnCallEscalationPolicyStepArrayOutput{})
 	pulumi.RegisterOutputType(OnCallEscalationPolicyStepTargetOutput{})
@@ -89300,21 +89421,4 @@ func init() {
 	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput{})
 	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutput{})
 	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput{})
 }

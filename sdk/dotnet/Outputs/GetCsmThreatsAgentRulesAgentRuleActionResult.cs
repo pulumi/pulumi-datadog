@@ -14,15 +14,23 @@ namespace Pulumi.Datadog.Outputs
     public sealed class GetCsmThreatsAgentRulesAgentRuleActionResult
     {
         public readonly Outputs.GetCsmThreatsAgentRulesAgentRuleActionHashResult Hash;
+        public readonly Outputs.GetCsmThreatsAgentRulesAgentRuleActionKillResult Kill;
+        public readonly Outputs.GetCsmThreatsAgentRulesAgentRuleActionNetworkFilterResult NetworkFilter;
         public readonly Outputs.GetCsmThreatsAgentRulesAgentRuleActionSetResult Set;
 
         [OutputConstructor]
         private GetCsmThreatsAgentRulesAgentRuleActionResult(
             Outputs.GetCsmThreatsAgentRulesAgentRuleActionHashResult hash,
 
+            Outputs.GetCsmThreatsAgentRulesAgentRuleActionKillResult kill,
+
+            Outputs.GetCsmThreatsAgentRulesAgentRuleActionNetworkFilterResult networkFilter,
+
             Outputs.GetCsmThreatsAgentRulesAgentRuleActionSetResult set)
         {
             Hash = hash;
+            Kill = kill;
+            NetworkFilter = networkFilter;
             Set = set;
         }
     }

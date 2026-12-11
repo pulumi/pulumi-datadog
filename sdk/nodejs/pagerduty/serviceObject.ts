@@ -21,6 +21,13 @@ import * as utilities from "../utilities";
  *     serviceName: "testing_bar",
  *     serviceKey: "54321098765432109876",
  * });
+ * // With Pulumi 1.11 or later, use the write-only attribute to keep the service key out of the state.
+ * // Change service_key_wo_version to send a new service_key_wo value.
+ * const testingBaz = new datadog.pagerduty.ServiceObject("testing_baz", {
+ *     serviceName: "testing_baz",
+ *     serviceKeyWo: pagerdutyServiceKey,
+ *     serviceKeyWoVersion: "1",
+ * });
  * ```
  *
  * ## Import
@@ -29,6 +36,7 @@ import * as utilities from "../utilities";
  *
  * ```sh
  * # Pagerduty service object can be imported using the service_name, while the service_key should be passed by setting the environment variable SERVICE_KEY
+ * # When the configuration uses service_key_wo, omit SERVICE_KEY so the key is not written to the state
  * SERVICE_KEY=${service_key} terraform import datadog_integration_pagerduty_service_object.foo ${service_name}
  * ```
  */
@@ -72,9 +80,18 @@ export class ServiceObject extends pulumi.CustomResource {
     }
 
     /**
-     * Your Service name associated service key in PagerDuty. This key may also be referred to as an Integration Key or Routing Key in the Pagerduty Integration [documentation](https://www.pagerduty.com/docs/guides/datadog-integration-guide/), UI, and within the Pagerduty Provider for Terraform Note: Since the Datadog API never returns service keys, it is impossible to detect drifts. The best way to solve a drift is to manually mark the Service Object resource with terraform taint to have it destroyed and recreated.
+     * Your Service name associated service key in PagerDuty. This key may also be referred to as an Integration Key or Routing Key in the Pagerduty Integration [documentation](https://www.pagerduty.com/docs/guides/datadog-integration-guide/), UI, and within the [Pagerduty Provider for Terraform](https://registry.terraform.io/providers/PagerDuty/pagerduty/latest/docs/resources/service_integration#integration_key) Note: Since the Datadog API never returns service keys, it is impossible to detect [drifts](https://www.hashicorp.com/blog/detecting-and-managing-drift-with-terraform). The best way to solve a drift is to manually mark the Service Object resource with [terraform taint](https://www.terraform.io/docs/commands/taint.html) to have it destroyed and recreated. Exactly one of `serviceKey` or `serviceKeyWo` must be set.
      */
-    declare public readonly serviceKey: pulumi.Output<string>;
+    declare public readonly serviceKey: pulumi.Output<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only service key for the PagerDuty service. The value is not stored in the Terraform state. Exactly one of `serviceKey` or `serviceKeyWo` must be set. Must be used with `serviceKeyWoVersion`.
+     */
+    declare public readonly serviceKeyWo: pulumi.Output<string | undefined>;
+    /**
+     * Version for `serviceKeyWo` rotation. Changing this triggers an update.
+     */
+    declare public readonly serviceKeyWoVersion: pulumi.Output<string | undefined>;
     /**
      * Your Service name in PagerDuty.
      */
@@ -94,20 +111,21 @@ export class ServiceObject extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as ServiceObjectState | undefined;
             resourceInputs["serviceKey"] = state?.serviceKey;
+            resourceInputs["serviceKeyWo"] = state?.serviceKeyWo;
+            resourceInputs["serviceKeyWoVersion"] = state?.serviceKeyWoVersion;
             resourceInputs["serviceName"] = state?.serviceName;
         } else {
             const args = argsOrState as ServiceObjectArgs | undefined;
-            if (args?.serviceKey === undefined && !opts.urn) {
-                throw new Error("Missing required property 'serviceKey'");
-            }
             if (args?.serviceName === undefined && !opts.urn) {
                 throw new Error("Missing required property 'serviceName'");
             }
             resourceInputs["serviceKey"] = args?.serviceKey ? pulumi.secret(args.serviceKey) : undefined;
+            resourceInputs["serviceKeyWo"] = args?.serviceKeyWo ? pulumi.secret(args.serviceKeyWo) : undefined;
+            resourceInputs["serviceKeyWoVersion"] = args?.serviceKeyWoVersion;
             resourceInputs["serviceName"] = args?.serviceName;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["serviceKey"] };
+        const secretOpts = { additionalSecretOutputs: ["serviceKey", "serviceKeyWo"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(ServiceObject.__pulumiType, name, resourceInputs, opts);
     }
@@ -118,9 +136,18 @@ export class ServiceObject extends pulumi.CustomResource {
  */
 export interface ServiceObjectState {
     /**
-     * Your Service name associated service key in PagerDuty. This key may also be referred to as an Integration Key or Routing Key in the Pagerduty Integration [documentation](https://www.pagerduty.com/docs/guides/datadog-integration-guide/), UI, and within the Pagerduty Provider for Terraform Note: Since the Datadog API never returns service keys, it is impossible to detect drifts. The best way to solve a drift is to manually mark the Service Object resource with terraform taint to have it destroyed and recreated.
+     * Your Service name associated service key in PagerDuty. This key may also be referred to as an Integration Key or Routing Key in the Pagerduty Integration [documentation](https://www.pagerduty.com/docs/guides/datadog-integration-guide/), UI, and within the [Pagerduty Provider for Terraform](https://registry.terraform.io/providers/PagerDuty/pagerduty/latest/docs/resources/service_integration#integration_key) Note: Since the Datadog API never returns service keys, it is impossible to detect [drifts](https://www.hashicorp.com/blog/detecting-and-managing-drift-with-terraform). The best way to solve a drift is to manually mark the Service Object resource with [terraform taint](https://www.terraform.io/docs/commands/taint.html) to have it destroyed and recreated. Exactly one of `serviceKey` or `serviceKeyWo` must be set.
      */
     serviceKey?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only service key for the PagerDuty service. The value is not stored in the Terraform state. Exactly one of `serviceKey` or `serviceKeyWo` must be set. Must be used with `serviceKeyWoVersion`.
+     */
+    serviceKeyWo?: pulumi.Input<string | undefined>;
+    /**
+     * Version for `serviceKeyWo` rotation. Changing this triggers an update.
+     */
+    serviceKeyWoVersion?: pulumi.Input<string | undefined>;
     /**
      * Your Service name in PagerDuty.
      */
@@ -132,9 +159,18 @@ export interface ServiceObjectState {
  */
 export interface ServiceObjectArgs {
     /**
-     * Your Service name associated service key in PagerDuty. This key may also be referred to as an Integration Key or Routing Key in the Pagerduty Integration [documentation](https://www.pagerduty.com/docs/guides/datadog-integration-guide/), UI, and within the Pagerduty Provider for Terraform Note: Since the Datadog API never returns service keys, it is impossible to detect drifts. The best way to solve a drift is to manually mark the Service Object resource with terraform taint to have it destroyed and recreated.
+     * Your Service name associated service key in PagerDuty. This key may also be referred to as an Integration Key or Routing Key in the Pagerduty Integration [documentation](https://www.pagerduty.com/docs/guides/datadog-integration-guide/), UI, and within the [Pagerduty Provider for Terraform](https://registry.terraform.io/providers/PagerDuty/pagerduty/latest/docs/resources/service_integration#integration_key) Note: Since the Datadog API never returns service keys, it is impossible to detect [drifts](https://www.hashicorp.com/blog/detecting-and-managing-drift-with-terraform). The best way to solve a drift is to manually mark the Service Object resource with [terraform taint](https://www.terraform.io/docs/commands/taint.html) to have it destroyed and recreated. Exactly one of `serviceKey` or `serviceKeyWo` must be set.
      */
-    serviceKey: pulumi.Input<string>;
+    serviceKey?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only service key for the PagerDuty service. The value is not stored in the Terraform state. Exactly one of `serviceKey` or `serviceKeyWo` must be set. Must be used with `serviceKeyWoVersion`.
+     */
+    serviceKeyWo?: pulumi.Input<string | undefined>;
+    /**
+     * Version for `serviceKeyWo` rotation. Changing this triggers an update.
+     */
+    serviceKeyWoVersion?: pulumi.Input<string | undefined>;
     /**
      * Your Service name in PagerDuty.
      */

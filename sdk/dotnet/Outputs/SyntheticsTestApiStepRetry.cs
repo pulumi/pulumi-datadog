@@ -14,11 +14,11 @@ namespace Pulumi.Datadog.Outputs
     public sealed class SyntheticsTestApiStepRetry
     {
         /// <summary>
-        /// Number of retries needed to consider a location as failed before sending a notification alert. Maximum value: `3` for `Api` tests, `2` for `Browser` and `Mobile` tests. Defaults to `0`.
+        /// Number of times to retry the step if it fails. Maximum value: `5`. Defaults to `0`.
         /// </summary>
         public readonly int? Count;
         /// <summary>
-        /// Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+        /// Interval between a failed step and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
         /// </summary>
         public readonly int? Interval;
 

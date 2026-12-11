@@ -34,7 +34,7 @@ class CsmThreatsAgentRuleArgs:
 
         :param pulumi.Input[_builtins.str] expression: The SECL expression of the Agent rule
         :param pulumi.Input[_builtins.str] name: The name of the Agent rule.
-        :param pulumi.Input[Sequence[pulumi.Input['CsmThreatsAgentRuleActionArgs']]] actions: The list of actions the rule can perform
+        :param pulumi.Input[Sequence[pulumi.Input['CsmThreatsAgentRuleActionArgs']]] actions: The list of actions the rule can perform. Each block holds one action type: set, hash, kill or network_filter.
         :param pulumi.Input[_builtins.str] description: A description for the Agent rule.
         :param pulumi.Input[_builtins.bool] enabled: Indicates whether the Agent rule is enabled. Must not be used without policy_id.
         :param pulumi.Input[_builtins.str] policy_id: The ID of the agent policy in which the rule is saved
@@ -84,7 +84,7 @@ class CsmThreatsAgentRuleArgs:
     @pulumi.getter
     def actions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['CsmThreatsAgentRuleActionArgs']]]]:
         """
-        The list of actions the rule can perform
+        The list of actions the rule can perform. Each block holds one action type: set, hash, kill or network_filter.
         """
         return pulumi.get(self, "actions")
 
@@ -167,7 +167,7 @@ class _CsmThreatsAgentRuleState:
         """
         Input properties used for looking up and filtering CsmThreatsAgentRule resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input['CsmThreatsAgentRuleActionArgs']]] actions: The list of actions the rule can perform
+        :param pulumi.Input[Sequence[pulumi.Input['CsmThreatsAgentRuleActionArgs']]] actions: The list of actions the rule can perform. Each block holds one action type: set, hash, kill or network_filter.
         :param pulumi.Input[_builtins.str] description: A description for the Agent rule.
         :param pulumi.Input[_builtins.bool] enabled: Indicates whether the Agent rule is enabled. Must not be used without policy_id.
         :param pulumi.Input[_builtins.str] expression: The SECL expression of the Agent rule
@@ -197,7 +197,7 @@ class _CsmThreatsAgentRuleState:
     @pulumi.getter
     def actions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['CsmThreatsAgentRuleActionArgs']]]]:
         """
-        The list of actions the rule can perform
+        The list of actions the rule can perform. Each block holds one action type: set, hash, kill or network_filter.
         """
         return pulumi.get(self, "actions")
 
@@ -314,22 +314,43 @@ class CsmThreatsAgentRule(pulumi.CustomResource):
         import pulumi
         import pulumi_datadog as datadog
 
+        # Warning: the kill action terminates every process that matches the expression.
+        # This example uses a dedicated test file and starts disabled. Review the expression before you enable it.
         my_agent_rule = datadog.CsmThreatsAgentRule("my_agent_rule",
-            actions=[{
-                "hash": [{}],
-                "set": [{
-                    "name": "updated_security_actions",
-                    "field": "exec.file.path",
-                    "append": False,
-                    "scope": "process",
-                }],
-            }],
             name="my_agent_rule",
-            enabled=True,
+            enabled=False,
             description="This is a rule",
-            expression="open.file.name == \\"etc/shadow/password\\"",
+            expression="open.file.path == \\"/tmp/terraform-kill-test\\"",
             policy_id="jm4-lwh-8cs",
-            product_tags=["compliance_framework:PCI-DSS"])
+            product_tags=["compliance_framework:PCI-DSS"],
+            actions=[
+                {
+                    "set": [{
+                        "name": "updated_security_actions",
+                        "field": "exec.file.path",
+                        "append": False,
+                        "scope": "process",
+                    }],
+                },
+                {
+                    "hash": [{
+                        "field": "open.file",
+                    }],
+                },
+                {
+                    "kill": [{
+                        "signal": "SIGKILL",
+                        "scope": "process",
+                    }],
+                },
+                {
+                    "network_filter": [{
+                        "filter": "tcp port 4444",
+                        "policy": "drop",
+                        "scope": "cgroup",
+                    }],
+                },
+            ])
         ```
 
         ## Import
@@ -351,7 +372,7 @@ class CsmThreatsAgentRule(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['CsmThreatsAgentRuleActionArgs', 'CsmThreatsAgentRuleActionArgsDict', 'outputs.CsmThreatsAgentRuleAction']]]] actions: The list of actions the rule can perform
+        :param pulumi.Input[Sequence[pulumi.Input[Union['CsmThreatsAgentRuleActionArgs', 'CsmThreatsAgentRuleActionArgsDict', 'outputs.CsmThreatsAgentRuleAction']]]] actions: The list of actions the rule can perform. Each block holds one action type: set, hash, kill or network_filter.
         :param pulumi.Input[_builtins.str] description: A description for the Agent rule.
         :param pulumi.Input[_builtins.bool] enabled: Indicates whether the Agent rule is enabled. Must not be used without policy_id.
         :param pulumi.Input[_builtins.str] expression: The SECL expression of the Agent rule
@@ -375,22 +396,43 @@ class CsmThreatsAgentRule(pulumi.CustomResource):
         import pulumi
         import pulumi_datadog as datadog
 
+        # Warning: the kill action terminates every process that matches the expression.
+        # This example uses a dedicated test file and starts disabled. Review the expression before you enable it.
         my_agent_rule = datadog.CsmThreatsAgentRule("my_agent_rule",
-            actions=[{
-                "hash": [{}],
-                "set": [{
-                    "name": "updated_security_actions",
-                    "field": "exec.file.path",
-                    "append": False,
-                    "scope": "process",
-                }],
-            }],
             name="my_agent_rule",
-            enabled=True,
+            enabled=False,
             description="This is a rule",
-            expression="open.file.name == \\"etc/shadow/password\\"",
+            expression="open.file.path == \\"/tmp/terraform-kill-test\\"",
             policy_id="jm4-lwh-8cs",
-            product_tags=["compliance_framework:PCI-DSS"])
+            product_tags=["compliance_framework:PCI-DSS"],
+            actions=[
+                {
+                    "set": [{
+                        "name": "updated_security_actions",
+                        "field": "exec.file.path",
+                        "append": False,
+                        "scope": "process",
+                    }],
+                },
+                {
+                    "hash": [{
+                        "field": "open.file",
+                    }],
+                },
+                {
+                    "kill": [{
+                        "signal": "SIGKILL",
+                        "scope": "process",
+                    }],
+                },
+                {
+                    "network_filter": [{
+                        "filter": "tcp port 4444",
+                        "policy": "drop",
+                        "scope": "cgroup",
+                    }],
+                },
+            ])
         ```
 
         ## Import
@@ -479,7 +521,7 @@ class CsmThreatsAgentRule(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['CsmThreatsAgentRuleActionArgs', 'CsmThreatsAgentRuleActionArgsDict', 'outputs.CsmThreatsAgentRuleAction']]]] actions: The list of actions the rule can perform
+        :param pulumi.Input[Sequence[pulumi.Input[Union['CsmThreatsAgentRuleActionArgs', 'CsmThreatsAgentRuleActionArgsDict', 'outputs.CsmThreatsAgentRuleAction']]]] actions: The list of actions the rule can perform. Each block holds one action type: set, hash, kill or network_filter.
         :param pulumi.Input[_builtins.str] description: A description for the Agent rule.
         :param pulumi.Input[_builtins.bool] enabled: Indicates whether the Agent rule is enabled. Must not be used without policy_id.
         :param pulumi.Input[_builtins.str] expression: The SECL expression of the Agent rule
@@ -528,7 +570,7 @@ class CsmThreatsAgentRule(pulumi.CustomResource):
     @pulumi.getter
     def actions(self) -> pulumi.Output[Optional[Sequence['outputs.CsmThreatsAgentRuleAction']]]:
         """
-        The list of actions the rule can perform
+        The list of actions the rule can perform. Each block holds one action type: set, hash, kill or network_filter.
         """
         return pulumi.get(self, "actions")
 

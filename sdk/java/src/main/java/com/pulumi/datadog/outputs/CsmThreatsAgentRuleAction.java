@@ -5,6 +5,8 @@ package com.pulumi.datadog.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.datadog.outputs.CsmThreatsAgentRuleActionHash;
+import com.pulumi.datadog.outputs.CsmThreatsAgentRuleActionKill;
+import com.pulumi.datadog.outputs.CsmThreatsAgentRuleActionNetworkFilter;
 import com.pulumi.datadog.outputs.CsmThreatsAgentRuleActionSet;
 import java.util.Objects;
 import java.util.Optional;
@@ -18,6 +20,16 @@ public final class CsmThreatsAgentRuleAction {
      */
     private @Nullable CsmThreatsAgentRuleActionHash hash;
     /**
+     * @return Kill action configuration. Kills the process that triggered the rule.
+     * 
+     */
+    private @Nullable CsmThreatsAgentRuleActionKill kill;
+    /**
+     * @return Network filter (network isolation) action configuration. Drops or allows the network traffic that matches a BPF filter.
+     * 
+     */
+    private @Nullable CsmThreatsAgentRuleActionNetworkFilter networkFilter;
+    /**
      * @return Set action configuration
      * 
      */
@@ -30,6 +42,20 @@ public final class CsmThreatsAgentRuleAction {
      */
     public Optional<CsmThreatsAgentRuleActionHash> hash() {
         return Optional.ofNullable(this.hash);
+    }
+    /**
+     * @return Kill action configuration. Kills the process that triggered the rule.
+     * 
+     */
+    public Optional<CsmThreatsAgentRuleActionKill> kill() {
+        return Optional.ofNullable(this.kill);
+    }
+    /**
+     * @return Network filter (network isolation) action configuration. Drops or allows the network traffic that matches a BPF filter.
+     * 
+     */
+    public Optional<CsmThreatsAgentRuleActionNetworkFilter> networkFilter() {
+        return Optional.ofNullable(this.networkFilter);
     }
     /**
      * @return Set action configuration
@@ -49,11 +75,15 @@ public final class CsmThreatsAgentRuleAction {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable CsmThreatsAgentRuleActionHash hash;
+        private @Nullable CsmThreatsAgentRuleActionKill kill;
+        private @Nullable CsmThreatsAgentRuleActionNetworkFilter networkFilter;
         private @Nullable CsmThreatsAgentRuleActionSet set;
         public Builder() {}
         public Builder(CsmThreatsAgentRuleAction defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.hash = defaults.hash;
+    	      this.kill = defaults.kill;
+    	      this.networkFilter = defaults.networkFilter;
     	      this.set = defaults.set;
         }
 
@@ -61,6 +91,18 @@ public final class CsmThreatsAgentRuleAction {
         public Builder hash(@Nullable CsmThreatsAgentRuleActionHash hash) {
 
             this.hash = hash;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder kill(@Nullable CsmThreatsAgentRuleActionKill kill) {
+
+            this.kill = kill;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder networkFilter(@Nullable CsmThreatsAgentRuleActionNetworkFilter networkFilter) {
+
+            this.networkFilter = networkFilter;
             return this;
         }
         @CustomType.Setter
@@ -72,6 +114,8 @@ public final class CsmThreatsAgentRuleAction {
         public CsmThreatsAgentRuleAction build() {
             final var _resultValue = new CsmThreatsAgentRuleAction();
             _resultValue.hash = hash;
+            _resultValue.kill = kill;
+            _resultValue.networkFilter = networkFilter;
             _resultValue.set = set;
             return _resultValue;
         }

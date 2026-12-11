@@ -144,7 +144,7 @@ namespace Pulumi.Datadog
         public Output<bool> SlackSubscriptionsEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// Whether subscriber notifications are enabled for the status page.
+        /// Whether the email subscription option is shown on the status page.
         /// </summary>
         [Output("subscriptionsEnabled")]
         public Output<bool> SubscriptionsEnabled { get; private set; } = null!;
@@ -274,7 +274,7 @@ namespace Pulumi.Datadog
         public Input<bool>? SlackSubscriptionsEnabled { get; set; }
 
         /// <summary>
-        /// Whether subscriber notifications are enabled for the status page.
+        /// Whether the email subscription option is shown on the status page.
         /// </summary>
         [Input("subscriptionsEnabled")]
         public Input<bool>? SubscriptionsEnabled { get; set; }
@@ -402,7 +402,7 @@ namespace Pulumi.Datadog
         public Input<bool>? SlackSubscriptionsEnabled { get; set; }
 
         /// <summary>
-        /// Whether subscriber notifications are enabled for the status page.
+        /// Whether the email subscription option is shown on the status page.
         /// </summary>
         [Input("subscriptionsEnabled")]
         public Input<bool>? SubscriptionsEnabled { get; set; }

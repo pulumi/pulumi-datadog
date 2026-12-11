@@ -5,6 +5,7 @@ package com.pulumi.datadog;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.datadog.inputs.GcpUcConfigCudMetadataConfigArgs;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
@@ -44,6 +45,21 @@ public final class GcpUcConfigArgs extends com.pulumi.resources.ResourceArgs {
      */
     public Output<String> bucketName() {
         return this.bucketName;
+    }
+
+    /**
+     * The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Adding, changing, or removing it updates the account in place. Removing it turns the CUD metadata export off. A CUD metadata config set outside Terraform (for example in the Datadog UI) is ignored until it is declared here or the resource is imported. When the account is replaced, a CUD metadata config set outside Terraform is dropped unless it is declared here. Not available on the Government sites (US1-FED and US2-FED).
+     * 
+     */
+    @Import(name="cudMetadataConfig")
+    private @Nullable Output<GcpUcConfigCudMetadataConfigArgs> cudMetadataConfig;
+
+    /**
+     * @return The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Adding, changing, or removing it updates the account in place. Removing it turns the CUD metadata export off. A CUD metadata config set outside Terraform (for example in the Datadog UI) is ignored until it is declared here or the resource is imported. When the account is replaced, a CUD metadata config set outside Terraform is dropped unless it is declared here. Not available on the Government sites (US1-FED and US2-FED).
+     * 
+     */
+    public Optional<Output<GcpUcConfigCudMetadataConfigArgs>> cudMetadataConfig() {
+        return Optional.ofNullable(this.cudMetadataConfig);
     }
 
     /**
@@ -111,6 +127,7 @@ public final class GcpUcConfigArgs extends com.pulumi.resources.ResourceArgs {
     private GcpUcConfigArgs(GcpUcConfigArgs $) {
         this.billingAccountId = $.billingAccountId;
         this.bucketName = $.bucketName;
+        this.cudMetadataConfig = $.cudMetadataConfig;
         this.exportDatasetName = $.exportDatasetName;
         this.exportPrefix = $.exportPrefix;
         this.exportProjectName = $.exportProjectName;
@@ -175,6 +192,27 @@ public final class GcpUcConfigArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder bucketName(String bucketName) {
             return bucketName(Output.of(bucketName));
+        }
+
+        /**
+         * @param cudMetadataConfig The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Adding, changing, or removing it updates the account in place. Removing it turns the CUD metadata export off. A CUD metadata config set outside Terraform (for example in the Datadog UI) is ignored until it is declared here or the resource is imported. When the account is replaced, a CUD metadata config set outside Terraform is dropped unless it is declared here. Not available on the Government sites (US1-FED and US2-FED).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cudMetadataConfig(@Nullable Output<GcpUcConfigCudMetadataConfigArgs> cudMetadataConfig) {
+            $.cudMetadataConfig = cudMetadataConfig;
+            return this;
+        }
+
+        /**
+         * @param cudMetadataConfig The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Adding, changing, or removing it updates the account in place. Removing it turns the CUD metadata export off. A CUD metadata config set outside Terraform (for example in the Datadog UI) is ignored until it is declared here or the resource is imported. When the account is replaced, a CUD metadata config set outside Terraform is dropped unless it is declared here. Not available on the Government sites (US1-FED and US2-FED).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cudMetadataConfig(GcpUcConfigCudMetadataConfigArgs cudMetadataConfig) {
+            return cudMetadataConfig(Output.of(cudMetadataConfig));
         }
 
         /**

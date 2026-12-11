@@ -13,6 +13,282 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustom struct {
+	// Unit label
+	Label string `pulumi:"label"`
+}
+
+// DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomInput is an input type that accepts DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs and DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput values.
+// You can construct a concrete instance of `DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomInput` via:
+//
+//	DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs{...}
+type DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomInput interface {
+	pulumi.Input
+
+	ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput
+	ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutputWithContext(context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput
+}
+
+type DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs struct {
+	// Unit label
+	Label pulumi.StringInput `pulumi:"label"`
+}
+
+func (DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustom)(nil)).Elem()
+}
+
+func (i DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput {
+	return i.ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutputWithContext(context.Background())
+}
+
+func (i DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutputWithContext(ctx context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput)
+}
+
+func (i DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput {
+	return i.ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(context.Background())
+}
+
+func (i DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(ctx context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput).ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(ctx)
+}
+
+// DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrInput is an input type that accepts DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs, DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtr and DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput values.
+// You can construct a concrete instance of `DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrInput` via:
+//
+//	        DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs{...}
+//
+//	or:
+//
+//	        nil
+type DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrInput interface {
+	pulumi.Input
+
+	ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput
+	ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput
+}
+
+type dashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrType DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs
+
+func DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtr(v *DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrInput {
+	return (*dashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrType)(v)
+}
+
+func (*dashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustom)(nil)).Elem()
+}
+
+func (i *dashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrType) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput {
+	return i.ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(context.Background())
+}
+
+func (i *dashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrType) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(ctx context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput)
+}
+
+type DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput struct{ *pulumi.OutputState }
+
+func (DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustom)(nil)).Elem()
+}
+
+func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput {
+	return o
+}
+
+func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutputWithContext(ctx context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput {
+	return o
+}
+
+func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput {
+	return o.ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(context.Background())
+}
+
+func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(ctx context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustom) *DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustom {
+		return &v
+	}).(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput)
+}
+
+// Unit label
+func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustom) string { return v.Label }).(pulumi.StringOutput)
+}
+
+type DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput struct{ *pulumi.OutputState }
+
+func (DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustom)(nil)).Elem()
+}
+
+func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput {
+	return o
+}
+
+func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(ctx context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput {
+	return o
+}
+
+func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput) Elem() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput {
+	return o.ApplyT(func(v *DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustom) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustom {
+		if v != nil {
+			return *v
+		}
+		var ret DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustom
+		return ret
+	}).(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput)
+}
+
+// Unit label
+func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput) Label() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustom) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Label
+	}).(pulumi.StringPtrOutput)
+}
+
+type DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScale struct {
+	// The name of the unit.
+	UnitName string `pulumi:"unitName"`
+}
+
+// DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleInput is an input type that accepts DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs and DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput values.
+// You can construct a concrete instance of `DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleInput` via:
+//
+//	DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs{...}
+type DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleInput interface {
+	pulumi.Input
+
+	ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput
+	ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutputWithContext(context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput
+}
+
+type DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs struct {
+	// The name of the unit.
+	UnitName pulumi.StringInput `pulumi:"unitName"`
+}
+
+func (DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScale)(nil)).Elem()
+}
+
+func (i DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput {
+	return i.ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutputWithContext(context.Background())
+}
+
+func (i DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutputWithContext(ctx context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput)
+}
+
+func (i DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput {
+	return i.ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutputWithContext(context.Background())
+}
+
+func (i DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutputWithContext(ctx context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput).ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutputWithContext(ctx)
+}
+
+// DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrInput is an input type that accepts DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs, DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtr and DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput values.
+// You can construct a concrete instance of `DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrInput` via:
+//
+//	        DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs{...}
+//
+//	or:
+//
+//	        nil
+type DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrInput interface {
+	pulumi.Input
+
+	ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput
+	ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutputWithContext(context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput
+}
+
+type dashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrType DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs
+
+func DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtr(v *DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrInput {
+	return (*dashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrType)(v)
+}
+
+func (*dashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScale)(nil)).Elem()
+}
+
+func (i *dashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrType) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput {
+	return i.ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutputWithContext(context.Background())
+}
+
+func (i *dashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrType) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutputWithContext(ctx context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput)
+}
+
+type DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput struct{ *pulumi.OutputState }
+
+func (DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScale)(nil)).Elem()
+}
+
+func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput {
+	return o
+}
+
+func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutputWithContext(ctx context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput {
+	return o
+}
+
+func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput {
+	return o.ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutputWithContext(context.Background())
+}
+
+func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutputWithContext(ctx context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScale) *DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScale {
+		return &v
+	}).(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput)
+}
+
+// The name of the unit.
+func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput) UnitName() pulumi.StringOutput {
+	return o.ApplyT(func(v DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScale) string {
+		return v.UnitName
+	}).(pulumi.StringOutput)
+}
+
+type DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput struct{ *pulumi.OutputState }
+
+func (DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScale)(nil)).Elem()
+}
+
+func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput {
+	return o
+}
+
+func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutputWithContext(ctx context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput {
+	return o
+}
+
+func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput) Elem() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput {
+	return o.ApplyT(func(v *DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScale) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScale {
+		if v != nil {
+			return *v
+		}
+		var ret DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScale
+		return ret
+	}).(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput)
+}
+
+// The name of the unit.
+func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput) UnitName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScale) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.UnitName
+	}).(pulumi.StringPtrOutput)
+}
+
 type DashboardWidgetQueryTableDefinitionRequestFormulaStyle struct {
 	// The color palette used to display the formula. A guide to the available color palettes can be found at https://docs.datadoghq.com/dashboards/guide/widget_colors.
 	Palette *string `pulumi:"palette"`
@@ -87952,301 +88228,11 @@ func (o DashboardWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutpu
 	}).(DashboardWidgetSunburstDefinitionRequestQueryEventQueryComputeOutput)
 }
 
-type DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupBy struct {
-	// The event facet.
-	Facet string `pulumi:"facet"`
-	// The number of groups to return.
-	Limit *int `pulumi:"limit"`
-	// The options for sorting group by results.
-	Sort *DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupBySort `pulumi:"sort"`
-}
-
-// DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByInput is an input type that accepts DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArgs and DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput values.
-// You can construct a concrete instance of `DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByInput` via:
-//
-//	DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArgs{...}
-type DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByInput interface {
-	pulumi.Input
-
-	ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput() DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput
-	ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutputWithContext(context.Context) DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput
-}
-
-type DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArgs struct {
-	// The event facet.
-	Facet pulumi.StringInput `pulumi:"facet"`
-	// The number of groups to return.
-	Limit pulumi.IntPtrInput `pulumi:"limit"`
-	// The options for sorting group by results.
-	Sort DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrInput `pulumi:"sort"`
-}
-
-func (DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupBy)(nil)).Elem()
-}
-
-func (i DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArgs) ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput() DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput {
-	return i.ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutputWithContext(context.Background())
-}
-
-func (i DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArgs) ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutputWithContext(ctx context.Context) DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput)
-}
-
-// DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayInput is an input type that accepts DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArray and DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput values.
-// You can construct a concrete instance of `DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayInput` via:
-//
-//	DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArray{ DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArgs{...} }
-type DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayInput interface {
-	pulumi.Input
-
-	ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput() DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput
-	ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutputWithContext(context.Context) DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput
-}
-
-type DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArray []DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByInput
-
-func (DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupBy)(nil)).Elem()
-}
-
-func (i DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArray) ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput() DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput {
-	return i.ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutputWithContext(context.Background())
-}
-
-func (i DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArray) ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutputWithContext(ctx context.Context) DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput)
-}
-
-type DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput struct{ *pulumi.OutputState }
-
-func (DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupBy)(nil)).Elem()
-}
-
-func (o DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput) ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput() DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput {
-	return o
-}
-
-func (o DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput) ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutputWithContext(ctx context.Context) DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput {
-	return o
-}
-
-// The event facet.
-func (o DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput) Facet() pulumi.StringOutput {
-	return o.ApplyT(func(v DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupBy) string { return v.Facet }).(pulumi.StringOutput)
-}
-
-// The number of groups to return.
-func (o DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput) Limit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupBy) *int { return v.Limit }).(pulumi.IntPtrOutput)
-}
-
-// The options for sorting group by results.
-func (o DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput) Sort() DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput {
-	return o.ApplyT(func(v DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupBy) *DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupBySort {
-		return v.Sort
-	}).(DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput)
-}
-
-type DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput struct{ *pulumi.OutputState }
-
-func (DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupBy)(nil)).Elem()
-}
-
-func (o DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput) ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput() DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput {
-	return o
-}
-
-func (o DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput) ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutputWithContext(ctx context.Context) DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput {
-	return o
-}
-
-func (o DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput) Index(i pulumi.IntInput) DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupBy {
-		return vs[0].([]DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupBy)[vs[1].(int)]
-	}).(DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput)
-}
-
-type DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields struct {
-	// List of event facets to group by.
-	Fields []string `pulumi:"fields"`
-	// The number of groups to return.
-	Limit *int `pulumi:"limit"`
-	// The options for sorting group by results.
-	Sort *DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSort `pulumi:"sort"`
-}
-
-// DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsInput is an input type that accepts DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs and DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput values.
-// You can construct a concrete instance of `DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsInput` via:
-//
-//	DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs{...}
-type DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsInput interface {
-	pulumi.Input
-
-	ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput() DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput
-	ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutputWithContext(context.Context) DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput
-}
-
-type DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs struct {
-	// List of event facets to group by.
-	Fields pulumi.StringArrayInput `pulumi:"fields"`
-	// The number of groups to return.
-	Limit pulumi.IntPtrInput `pulumi:"limit"`
-	// The options for sorting group by results.
-	Sort DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrInput `pulumi:"sort"`
-}
-
-func (DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields)(nil)).Elem()
-}
-
-func (i DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs) ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput() DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput {
-	return i.ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutputWithContext(context.Background())
-}
-
-func (i DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs) ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutputWithContext(ctx context.Context) DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput)
-}
-
-func (i DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs) ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput() DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return i.ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(context.Background())
-}
-
-func (i DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs) ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(ctx context.Context) DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput).ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(ctx)
-}
-
-// DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrInput is an input type that accepts DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs, DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtr and DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput values.
-// You can construct a concrete instance of `DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrInput` via:
-//
-//	        DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs{...}
-//
-//	or:
-//
-//	        nil
-type DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrInput interface {
-	pulumi.Input
-
-	ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput() DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput
-	ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(context.Context) DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput
-}
-
-type dashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrType DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs
-
-func DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtr(v *DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs) DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrInput {
-	return (*dashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrType)(v)
-}
-
-func (*dashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields)(nil)).Elem()
-}
-
-func (i *dashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrType) ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput() DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return i.ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(context.Background())
-}
-
-func (i *dashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrType) ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(ctx context.Context) DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput)
-}
-
-type DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput struct{ *pulumi.OutputState }
-
-func (DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields)(nil)).Elem()
-}
-
-func (o DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput) ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput() DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput {
-	return o
-}
-
-func (o DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput) ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutputWithContext(ctx context.Context) DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput {
-	return o
-}
-
-func (o DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput) ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput() DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return o.ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(context.Background())
-}
-
-func (o DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput) ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(ctx context.Context) DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields) *DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields {
-		return &v
-	}).(DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput)
-}
-
-// List of event facets to group by.
-func (o DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput) Fields() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields) []string { return v.Fields }).(pulumi.StringArrayOutput)
-}
-
-// The number of groups to return.
-func (o DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput) Limit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields) *int { return v.Limit }).(pulumi.IntPtrOutput)
-}
-
-// The options for sorting group by results.
-func (o DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput) Sort() DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput {
-	return o.ApplyT(func(v DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields) *DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSort {
-		return v.Sort
-	}).(DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput)
-}
-
-type DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput struct{ *pulumi.OutputState }
-
-func (DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields)(nil)).Elem()
-}
-
-func (o DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput) ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput() DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return o
-}
-
-func (o DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput) ToDashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(ctx context.Context) DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return o
-}
-
-func (o DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput) Elem() DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput {
-	return o.ApplyT(func(v *DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields) DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields {
-		if v != nil {
-			return *v
-		}
-		var ret DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields
-		return ret
-	}).(DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput)
-}
-
-// List of event facets to group by.
-func (o DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput) Fields() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields) []string {
-		if v == nil {
-			return nil
-		}
-		return v.Fields
-	}).(pulumi.StringArrayOutput)
-}
-
-// The number of groups to return.
-func (o DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput) Limit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields) *int {
-		if v == nil {
-			return nil
-		}
-		return v.Limit
-	}).(pulumi.IntPtrOutput)
-}
-
-// The options for sorting group by results.
-func (o DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput) Sort() DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput {
-	return o.ApplyT(func(v *DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields) *DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSort {
-		if v == nil {
-			return nil
-		}
-		return v.Sort
-	}).(DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput)
-}
-
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomInput)(nil)).Elem(), DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrInput)(nil)).Elem(), DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleInput)(nil)).Elem(), DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrInput)(nil)).Elem(), DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetQueryTableDefinitionRequestFormulaStyleInput)(nil)).Elem(), DashboardWidgetQueryTableDefinitionRequestFormulaStyleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetQueryTableDefinitionRequestFormulaStylePtrInput)(nil)).Elem(), DashboardWidgetQueryTableDefinitionRequestFormulaStyleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetQueryTableDefinitionRequestProcessQueryInput)(nil)).Elem(), DashboardWidgetQueryTableDefinitionRequestProcessQueryArgs{})
@@ -89234,10 +89220,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetSunburstDefinitionRequestQueryEventQueryPtrInput)(nil)).Elem(), DashboardWidgetSunburstDefinitionRequestQueryEventQueryArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetSunburstDefinitionRequestQueryEventQueryComputeInput)(nil)).Elem(), DashboardWidgetSunburstDefinitionRequestQueryEventQueryComputeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayInput)(nil)).Elem(), DashboardWidgetSunburstDefinitionRequestQueryEventQueryComputeArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByInput)(nil)).Elem(), DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayInput)(nil)).Elem(), DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsInput)(nil)).Elem(), DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrInput)(nil)).Elem(), DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs{})
+	pulumi.RegisterOutputType(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput{})
+	pulumi.RegisterOutputType(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput{})
+	pulumi.RegisterOutputType(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput{})
+	pulumi.RegisterOutputType(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput{})
 	pulumi.RegisterOutputType(DashboardWidgetQueryTableDefinitionRequestFormulaStyleOutput{})
 	pulumi.RegisterOutputType(DashboardWidgetQueryTableDefinitionRequestFormulaStylePtrOutput{})
 	pulumi.RegisterOutputType(DashboardWidgetQueryTableDefinitionRequestProcessQueryOutput{})
@@ -90225,8 +90211,4 @@ func init() {
 	pulumi.RegisterOutputType(DashboardWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput{})
 	pulumi.RegisterOutputType(DashboardWidgetSunburstDefinitionRequestQueryEventQueryComputeOutput{})
 	pulumi.RegisterOutputType(DashboardWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutput{})
-	pulumi.RegisterOutputType(DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput{})
-	pulumi.RegisterOutputType(DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput{})
-	pulumi.RegisterOutputType(DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput{})
-	pulumi.RegisterOutputType(DashboardWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput{})
 }

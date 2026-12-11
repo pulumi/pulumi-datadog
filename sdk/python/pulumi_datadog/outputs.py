@@ -160,6 +160,8 @@ __all__ = [
     'CostCustomForecastEntryTagFilter',
     'CsmThreatsAgentRuleAction',
     'CsmThreatsAgentRuleActionHash',
+    'CsmThreatsAgentRuleActionKill',
+    'CsmThreatsAgentRuleActionNetworkFilter',
     'CsmThreatsAgentRuleActionSet',
     'CustomAllocationRuleCostsToAllocate',
     'CustomAllocationRuleStrategy',
@@ -3054,6 +3056,7 @@ __all__ = [
     'DowntimeScheduleRecurringSchedule',
     'DowntimeScheduleRecurringScheduleRecurrence',
     'FleetScheduleRule',
+    'GcpUcConfigCudMetadataConfig',
     'GithubOidcIdentityMappingClaimMatchers',
     'GithubOidcIntakeMappingClaimMatchers',
     'GovernanceControlNotificationSetting',
@@ -3245,6 +3248,7 @@ __all__ = [
     'MonitorVariablesEventQuerySearch',
     'MonitorVariablesMetricQuery',
     'ObservabilityPipelineConfig',
+    'ObservabilityPipelineConfigAnomalyDetection',
     'ObservabilityPipelineConfigDestination',
     'ObservabilityPipelineConfigDestinationAmazonOpensearch',
     'ObservabilityPipelineConfigDestinationAmazonOpensearchAuth',
@@ -3525,6 +3529,8 @@ __all__ = [
     'ObservabilityPipelineConfigSourceAmazonS3',
     'ObservabilityPipelineConfigSourceAmazonS3Auth',
     'ObservabilityPipelineConfigSourceAmazonS3Tls',
+    'ObservabilityPipelineConfigSourceCrowdstrikeFdr',
+    'ObservabilityPipelineConfigSourceCrowdstrikeFdrTls',
     'ObservabilityPipelineConfigSourceDatadogAgent',
     'ObservabilityPipelineConfigSourceDatadogAgentTls',
     'ObservabilityPipelineConfigSourceFluentBit',
@@ -3570,6 +3576,9 @@ __all__ = [
     'ObservabilityPipelineConfigSourceSyslogNgTls',
     'ObservabilityPipelineConfigSourceWebsocket',
     'ObservabilityPipelineConfigSourceWebsocketTls',
+    'OidcIdentityMappingClaimMatcher',
+    'OidcIntakeMappingClaimMatcher',
+    'OidcProviderRequiredClaim',
     'OnCallEscalationPolicyStep',
     'OnCallEscalationPolicyStepTarget',
     'OnCallScheduleLayer',
@@ -5420,6 +5429,8 @@ __all__ = [
     'GetCsmThreatsAgentRulesAgentRuleResult',
     'GetCsmThreatsAgentRulesAgentRuleActionResult',
     'GetCsmThreatsAgentRulesAgentRuleActionHashResult',
+    'GetCsmThreatsAgentRulesAgentRuleActionKillResult',
+    'GetCsmThreatsAgentRulesAgentRuleActionNetworkFilterResult',
     'GetCsmThreatsAgentRulesAgentRuleActionSetResult',
     'GetCsmThreatsPoliciesPolicyResult',
     'GetCustomAllocationRuleCostsToAllocateResult',
@@ -5435,6 +5446,7 @@ __all__ = [
     'GetFleetSchedulesScheduleResult',
     'GetFleetSchedulesScheduleNotificationRuleResult',
     'GetFleetSchedulesScheduleRuleResult',
+    'GetGcpUcConfigCudMetadataConfigResult',
     'GetHostsHostListResult',
     'GetHostsHostListMetaResult',
     'GetHostsHostListMetricsResult',
@@ -5458,6 +5470,15 @@ __all__ = [
     'GetMonitorSchedulingOptionCustomScheduleRecurrenceResult',
     'GetMonitorSchedulingOptionEvaluationWindowResult',
     'GetMonitorsMonitorResult',
+    'GetOidcIdentityMappingClaimMatcherResult',
+    'GetOidcIdentityMappingsOidcIdentityMappingResult',
+    'GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherResult',
+    'GetOidcIntakeMappingClaimMatcherResult',
+    'GetOidcIntakeMappingsOidcIntakeMappingResult',
+    'GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherResult',
+    'GetOidcProviderRequiredClaimResult',
+    'GetOidcProvidersOidcProviderResult',
+    'GetOidcProvidersOidcProviderRequiredClaimResult',
     'GetOrgGroupMembershipsMembershipResult',
     'GetOrgGroupPoliciesPolicyResult',
     'GetOrgGroupPolicyOverridesOverrideResult',
@@ -13428,15 +13449,40 @@ class CostCustomForecastEntryTagFilter(dict):
 
 @pulumi.output_type
 class CsmThreatsAgentRuleAction(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "networkFilter":
+            suggest = "network_filter"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CsmThreatsAgentRuleAction. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CsmThreatsAgentRuleAction.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CsmThreatsAgentRuleAction.__key_warning(key)
+        return super().get(key, default)
+
     def __init__(__self__, *,
                  hash: Optional['outputs.CsmThreatsAgentRuleActionHash'] = None,
+                 kill: Optional['outputs.CsmThreatsAgentRuleActionKill'] = None,
+                 network_filter: Optional['outputs.CsmThreatsAgentRuleActionNetworkFilter'] = None,
                  set: Optional['outputs.CsmThreatsAgentRuleActionSet'] = None):
         """
         :param 'CsmThreatsAgentRuleActionHashArgs' hash: Hash action configuration
+        :param 'CsmThreatsAgentRuleActionKillArgs' kill: Kill action configuration. Kills the process that triggered the rule.
+        :param 'CsmThreatsAgentRuleActionNetworkFilterArgs' network_filter: Network filter (network isolation) action configuration. Drops or allows the network traffic that matches a BPF filter.
         :param 'CsmThreatsAgentRuleActionSetArgs' set: Set action configuration
         """
         if hash is not None:
             pulumi.set(__self__, "hash", hash)
+        if kill is not None:
+            pulumi.set(__self__, "kill", kill)
+        if network_filter is not None:
+            pulumi.set(__self__, "network_filter", network_filter)
         if set is not None:
             pulumi.set(__self__, "set", set)
 
@@ -13447,6 +13493,22 @@ class CsmThreatsAgentRuleAction(dict):
         Hash action configuration
         """
         return pulumi.get(self, "hash")
+
+    @_builtins.property
+    @pulumi.getter
+    def kill(self) -> Optional['outputs.CsmThreatsAgentRuleActionKill']:
+        """
+        Kill action configuration. Kills the process that triggered the rule.
+        """
+        return pulumi.get(self, "kill")
+
+    @_builtins.property
+    @pulumi.getter(name="networkFilter")
+    def network_filter(self) -> Optional['outputs.CsmThreatsAgentRuleActionNetworkFilter']:
+        """
+        Network filter (network isolation) action configuration. Drops or allows the network traffic that matches a BPF filter.
+        """
+        return pulumi.get(self, "network_filter")
 
     @_builtins.property
     @pulumi.getter
@@ -13474,6 +13536,123 @@ class CsmThreatsAgentRuleActionHash(dict):
         The field to hash
         """
         return pulumi.get(self, "field")
+
+
+@pulumi.output_type
+class CsmThreatsAgentRuleActionKill(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "disableContainerDisarmer":
+            suggest = "disable_container_disarmer"
+        elif key == "disableExecutableDisarmer":
+            suggest = "disable_executable_disarmer"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CsmThreatsAgentRuleActionKill. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CsmThreatsAgentRuleActionKill.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CsmThreatsAgentRuleActionKill.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 disable_container_disarmer: Optional[_builtins.bool] = None,
+                 disable_executable_disarmer: Optional[_builtins.bool] = None,
+                 scope: Optional[_builtins.str] = None,
+                 signal: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool disable_container_disarmer: Whether to disable the container disarmer, which stops the kill action when too many distinct containers trigger it.
+        :param _builtins.bool disable_executable_disarmer: Whether to disable the executable disarmer, which stops the kill action when too many distinct executables trigger it.
+        :param _builtins.str scope: The scope of the kill action. Valid values are `process`, `cgroup`.
+        :param _builtins.str signal: The signal to send to the process, for example SIGKILL or SIGTERM. Required in a kill action.
+        """
+        if disable_container_disarmer is not None:
+            pulumi.set(__self__, "disable_container_disarmer", disable_container_disarmer)
+        if disable_executable_disarmer is not None:
+            pulumi.set(__self__, "disable_executable_disarmer", disable_executable_disarmer)
+        if scope is not None:
+            pulumi.set(__self__, "scope", scope)
+        if signal is not None:
+            pulumi.set(__self__, "signal", signal)
+
+    @_builtins.property
+    @pulumi.getter(name="disableContainerDisarmer")
+    def disable_container_disarmer(self) -> Optional[_builtins.bool]:
+        """
+        Whether to disable the container disarmer, which stops the kill action when too many distinct containers trigger it.
+        """
+        return pulumi.get(self, "disable_container_disarmer")
+
+    @_builtins.property
+    @pulumi.getter(name="disableExecutableDisarmer")
+    def disable_executable_disarmer(self) -> Optional[_builtins.bool]:
+        """
+        Whether to disable the executable disarmer, which stops the kill action when too many distinct executables trigger it.
+        """
+        return pulumi.get(self, "disable_executable_disarmer")
+
+    @_builtins.property
+    @pulumi.getter
+    def scope(self) -> Optional[_builtins.str]:
+        """
+        The scope of the kill action. Valid values are `process`, `cgroup`.
+        """
+        return pulumi.get(self, "scope")
+
+    @_builtins.property
+    @pulumi.getter
+    def signal(self) -> Optional[_builtins.str]:
+        """
+        The signal to send to the process, for example SIGKILL or SIGTERM. Required in a kill action.
+        """
+        return pulumi.get(self, "signal")
+
+
+@pulumi.output_type
+class CsmThreatsAgentRuleActionNetworkFilter(dict):
+    def __init__(__self__, *,
+                 filter: Optional[_builtins.str] = None,
+                 policy: Optional[_builtins.str] = None,
+                 scope: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str filter: The BPF filter expression that selects the network traffic, for example `tcp port 4444`. Required in a network_filter action.
+        :param _builtins.str policy: The policy to apply to the matching network traffic. Valid values are `drop`, `allow`.
+        :param _builtins.str scope: The scope of the network filter action. Valid values are `process`, `cgroup`.
+        """
+        if filter is not None:
+            pulumi.set(__self__, "filter", filter)
+        if policy is not None:
+            pulumi.set(__self__, "policy", policy)
+        if scope is not None:
+            pulumi.set(__self__, "scope", scope)
+
+    @_builtins.property
+    @pulumi.getter
+    def filter(self) -> Optional[_builtins.str]:
+        """
+        The BPF filter expression that selects the network traffic, for example `tcp port 4444`. Required in a network_filter action.
+        """
+        return pulumi.get(self, "filter")
+
+    @_builtins.property
+    @pulumi.getter
+    def policy(self) -> Optional[_builtins.str]:
+        """
+        The policy to apply to the matching network traffic. Valid values are `drop`, `allow`.
+        """
+        return pulumi.get(self, "policy")
+
+    @_builtins.property
+    @pulumi.getter
+    def scope(self) -> Optional[_builtins.str]:
+        """
+        The scope of the network filter action. Valid values are `process`, `cgroup`.
+        """
+        return pulumi.get(self, "scope")
 
 
 @pulumi.output_type
@@ -199414,6 +199593,67 @@ class FleetScheduleRule(dict):
 
 
 @pulumi.output_type
+class GcpUcConfigCudMetadataConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "datasetId":
+            suggest = "dataset_id"
+        elif key == "projectId":
+            suggest = "project_id"
+        elif key == "tableId":
+            suggest = "table_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GcpUcConfigCudMetadataConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GcpUcConfigCudMetadataConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GcpUcConfigCudMetadataConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 dataset_id: _builtins.str,
+                 project_id: _builtins.str,
+                 table_id: _builtins.str):
+        """
+        :param _builtins.str dataset_id: The BigQuery dataset ID of the CUD metadata export.
+        :param _builtins.str project_id: The Google Cloud project ID of the CUD metadata export.
+        :param _builtins.str table_id: The BigQuery table ID of the CUD metadata export. Google Cloud names it `cud_subscriptions_export`. Valid values are `cud_subscriptions_export`.
+        """
+        pulumi.set(__self__, "dataset_id", dataset_id)
+        pulumi.set(__self__, "project_id", project_id)
+        pulumi.set(__self__, "table_id", table_id)
+
+    @_builtins.property
+    @pulumi.getter(name="datasetId")
+    def dataset_id(self) -> _builtins.str:
+        """
+        The BigQuery dataset ID of the CUD metadata export.
+        """
+        return pulumi.get(self, "dataset_id")
+
+    @_builtins.property
+    @pulumi.getter(name="projectId")
+    def project_id(self) -> _builtins.str:
+        """
+        The Google Cloud project ID of the CUD metadata export.
+        """
+        return pulumi.get(self, "project_id")
+
+    @_builtins.property
+    @pulumi.getter(name="tableId")
+    def table_id(self) -> _builtins.str:
+        """
+        The BigQuery table ID of the CUD metadata export. Google Cloud names it `cud_subscriptions_export`. Valid values are `cud_subscriptions_export`.
+        """
+        return pulumi.get(self, "table_id")
+
+
+@pulumi.output_type
 class GithubOidcIdentityMappingClaimMatchers(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -212092,7 +212332,9 @@ class ObservabilityPipelineConfig(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "pipelineType":
+        if key == "anomalyDetection":
+            suggest = "anomaly_detection"
+        elif key == "pipelineType":
             suggest = "pipeline_type"
         elif key == "processorGroups":
             suggest = "processor_groups"
@@ -212111,18 +212353,22 @@ class ObservabilityPipelineConfig(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 anomaly_detection: Optional['outputs.ObservabilityPipelineConfigAnomalyDetection'] = None,
                  destinations: Optional[Sequence['outputs.ObservabilityPipelineConfigDestination']] = None,
                  pipeline_type: Optional[_builtins.str] = None,
                  processor_groups: Optional[Sequence['outputs.ObservabilityPipelineConfigProcessorGroup']] = None,
                  sources: Optional[Sequence['outputs.ObservabilityPipelineConfigSource']] = None,
                  use_legacy_search_syntax: Optional[_builtins.bool] = None):
         """
+        :param 'ObservabilityPipelineConfigAnomalyDetectionArgs' anomaly_detection: Anomaly detection settings for the pipeline. Only applies to `logs` pipelines.
         :param Sequence['ObservabilityPipelineConfigDestinationArgs'] destinations: List of destinations.
         :param _builtins.str pipeline_type: The type of data being ingested. Defaults to `logs` if not specified. Valid values are `logs`, `metrics`, `traces`.
         :param Sequence['ObservabilityPipelineConfigProcessorGroupArgs'] processor_groups: A processor group containing common configuration and nested processors.
         :param Sequence['ObservabilityPipelineConfigSourceArgs'] sources: List of sources.
         :param _builtins.bool use_legacy_search_syntax: Set to `true` to continue using the legacy search syntax while migrating filter queries. After migrating all queries to the new syntax, set to `false`. The legacy syntax is deprecated and will eventually be removed. Requires Observability Pipelines Worker 2.11 or later. Only applies to `logs` pipelines. This field is ignored for `metrics` pipelines. See https://docs.datadoghq.com/observability*pipelines/guide/upgrade*your*filter*queries*to*the*new*search_syntax/ for more information.
         """
+        if anomaly_detection is not None:
+            pulumi.set(__self__, "anomaly_detection", anomaly_detection)
         if destinations is not None:
             pulumi.set(__self__, "destinations", destinations)
         if pipeline_type is not None:
@@ -212133,6 +212379,14 @@ class ObservabilityPipelineConfig(dict):
             pulumi.set(__self__, "sources", sources)
         if use_legacy_search_syntax is not None:
             pulumi.set(__self__, "use_legacy_search_syntax", use_legacy_search_syntax)
+
+    @_builtins.property
+    @pulumi.getter(name="anomalyDetection")
+    def anomaly_detection(self) -> Optional['outputs.ObservabilityPipelineConfigAnomalyDetection']:
+        """
+        Anomaly detection settings for the pipeline. Only applies to `logs` pipelines.
+        """
+        return pulumi.get(self, "anomaly_detection")
 
     @_builtins.property
     @pulumi.getter
@@ -212173,6 +212427,24 @@ class ObservabilityPipelineConfig(dict):
         Set to `true` to continue using the legacy search syntax while migrating filter queries. After migrating all queries to the new syntax, set to `false`. The legacy syntax is deprecated and will eventually be removed. Requires Observability Pipelines Worker 2.11 or later. Only applies to `logs` pipelines. This field is ignored for `metrics` pipelines. See https://docs.datadoghq.com/observability*pipelines/guide/upgrade*your*filter*queries*to*the*new*search_syntax/ for more information.
         """
         return pulumi.get(self, "use_legacy_search_syntax")
+
+
+@pulumi.output_type
+class ObservabilityPipelineConfigAnomalyDetection(dict):
+    def __init__(__self__, *,
+                 enabled: _builtins.bool):
+        """
+        :param _builtins.bool enabled: Whether anomaly detection is enabled for the pipeline.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether anomaly detection is enabled for the pipeline.
+        """
+        return pulumi.get(self, "enabled")
 
 
 @pulumi.output_type
@@ -228051,6 +228323,8 @@ class ObservabilityPipelineConfigSource(dict):
             suggest = "amazon_data_firehoses"
         elif key == "amazonS3s":
             suggest = "amazon_s3s"
+        elif key == "crowdstrikeFdr":
+            suggest = "crowdstrike_fdr"
         elif key == "datadogAgents":
             suggest = "datadog_agents"
         elif key == "fluentBits":
@@ -228087,6 +228361,7 @@ class ObservabilityPipelineConfigSource(dict):
                  id: _builtins.str,
                  amazon_data_firehoses: Optional[Sequence['outputs.ObservabilityPipelineConfigSourceAmazonDataFirehose']] = None,
                  amazon_s3s: Optional[Sequence['outputs.ObservabilityPipelineConfigSourceAmazonS3']] = None,
+                 crowdstrike_fdr: Optional['outputs.ObservabilityPipelineConfigSourceCrowdstrikeFdr'] = None,
                  datadog_agents: Optional[Sequence['outputs.ObservabilityPipelineConfigSourceDatadogAgent']] = None,
                  fluent_bits: Optional[Sequence['outputs.ObservabilityPipelineConfigSourceFluentBit']] = None,
                  fluentds: Optional[Sequence['outputs.ObservabilityPipelineConfigSourceFluentd']] = None,
@@ -228108,6 +228383,7 @@ class ObservabilityPipelineConfigSource(dict):
         :param _builtins.str id: The unique identifier for this source.
         :param Sequence['ObservabilityPipelineConfigSourceAmazonDataFirehoseArgs'] amazon_data_firehoses: The `amazon_data_firehose` source ingests logs from AWS Data Firehose.
         :param Sequence['ObservabilityPipelineConfigSourceAmazonS3Args'] amazon_s3s: The `amazon_s3` source ingests logs from an Amazon S3 bucket. It supports AWS authentication, TLS encryption, and configurable compression.
+        :param 'ObservabilityPipelineConfigSourceCrowdstrikeFdrArgs' crowdstrike_fdr: The `crowdstrike_fdr` source ingests CrowdStrike Falcon Data Replicator (FDR) data. It reads file notifications from the CrowdStrike-managed SQS queue for your FDR feed and downloads the referenced objects from the CrowdStrike-managed S3 bucket.
         :param Sequence['ObservabilityPipelineConfigSourceDatadogAgentArgs'] datadog_agents: The `datadog_agent` source collects logs from the Datadog Agent.
         :param Sequence['ObservabilityPipelineConfigSourceFluentBitArgs'] fluent_bits: The `fluent_bit` source ingests logs from Fluent Bit.
         :param Sequence['ObservabilityPipelineConfigSourceFluentdArgs'] fluentds: The `fluentd` source ingests logs from a Fluentd-compatible service.
@@ -228131,6 +228407,8 @@ class ObservabilityPipelineConfigSource(dict):
             pulumi.set(__self__, "amazon_data_firehoses", amazon_data_firehoses)
         if amazon_s3s is not None:
             pulumi.set(__self__, "amazon_s3s", amazon_s3s)
+        if crowdstrike_fdr is not None:
+            pulumi.set(__self__, "crowdstrike_fdr", crowdstrike_fdr)
         if datadog_agents is not None:
             pulumi.set(__self__, "datadog_agents", datadog_agents)
         if fluent_bits is not None:
@@ -228189,6 +228467,14 @@ class ObservabilityPipelineConfigSource(dict):
         The `amazon_s3` source ingests logs from an Amazon S3 bucket. It supports AWS authentication, TLS encryption, and configurable compression.
         """
         return pulumi.get(self, "amazon_s3s")
+
+    @_builtins.property
+    @pulumi.getter(name="crowdstrikeFdr")
+    def crowdstrike_fdr(self) -> Optional['outputs.ObservabilityPipelineConfigSourceCrowdstrikeFdr']:
+        """
+        The `crowdstrike_fdr` source ingests CrowdStrike Falcon Data Replicator (FDR) data. It reads file notifications from the CrowdStrike-managed SQS queue for your FDR feed and downloads the referenced objects from the CrowdStrike-managed S3 bucket.
+        """
+        return pulumi.get(self, "crowdstrike_fdr")
 
     @_builtins.property
     @pulumi.getter(name="datadogAgents")
@@ -228698,6 +228984,212 @@ class ObservabilityPipelineConfigSourceAmazonS3Tls(dict):
 
     def get(self, key: str, default = None) -> Any:
         ObservabilityPipelineConfigSourceAmazonS3Tls.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 crt_file: _builtins.str,
+                 ca_file: Optional[_builtins.str] = None,
+                 key_file: Optional[_builtins.str] = None,
+                 key_pass_key: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str crt_file: Path to the TLS client certificate file used to authenticate the pipeline component with upstream or downstream services.
+        :param _builtins.str ca_file: Path to the Certificate Authority (CA) file used to validate the server's TLS certificate.
+        :param _builtins.str key_file: Path to the private key file associated with the TLS client certificate. Used for mutual TLS authentication.
+        :param _builtins.str key_pass_key: Name of the environment variable or secret that holds the passphrase for the private key file.
+        """
+        pulumi.set(__self__, "crt_file", crt_file)
+        if ca_file is not None:
+            pulumi.set(__self__, "ca_file", ca_file)
+        if key_file is not None:
+            pulumi.set(__self__, "key_file", key_file)
+        if key_pass_key is not None:
+            pulumi.set(__self__, "key_pass_key", key_pass_key)
+
+    @_builtins.property
+    @pulumi.getter(name="crtFile")
+    def crt_file(self) -> _builtins.str:
+        """
+        Path to the TLS client certificate file used to authenticate the pipeline component with upstream or downstream services.
+        """
+        return pulumi.get(self, "crt_file")
+
+    @_builtins.property
+    @pulumi.getter(name="caFile")
+    def ca_file(self) -> Optional[_builtins.str]:
+        """
+        Path to the Certificate Authority (CA) file used to validate the server's TLS certificate.
+        """
+        return pulumi.get(self, "ca_file")
+
+    @_builtins.property
+    @pulumi.getter(name="keyFile")
+    def key_file(self) -> Optional[_builtins.str]:
+        """
+        Path to the private key file associated with the TLS client certificate. Used for mutual TLS authentication.
+        """
+        return pulumi.get(self, "key_file")
+
+    @_builtins.property
+    @pulumi.getter(name="keyPassKey")
+    def key_pass_key(self) -> Optional[_builtins.str]:
+        """
+        Name of the environment variable or secret that holds the passphrase for the private key file.
+        """
+        return pulumi.get(self, "key_pass_key")
+
+
+@pulumi.output_type
+class ObservabilityPipelineConfigSourceCrowdstrikeFdr(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "accessKeyIdKey":
+            suggest = "access_key_id_key"
+        elif key == "clientConcurrency":
+            suggest = "client_concurrency"
+        elif key == "maxNumberOfMessages":
+            suggest = "max_number_of_messages"
+        elif key == "secretAccessKeyKey":
+            suggest = "secret_access_key_key"
+        elif key == "urlKey":
+            suggest = "url_key"
+        elif key == "visibilityTimeoutSecs":
+            suggest = "visibility_timeout_secs"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ObservabilityPipelineConfigSourceCrowdstrikeFdr. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ObservabilityPipelineConfigSourceCrowdstrikeFdr.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ObservabilityPipelineConfigSourceCrowdstrikeFdr.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 region: _builtins.str,
+                 access_key_id_key: Optional[_builtins.str] = None,
+                 client_concurrency: Optional[_builtins.int] = None,
+                 max_number_of_messages: Optional[_builtins.int] = None,
+                 secret_access_key_key: Optional[_builtins.str] = None,
+                 tls: Optional['outputs.ObservabilityPipelineConfigSourceCrowdstrikeFdrTls'] = None,
+                 url_key: Optional[_builtins.str] = None,
+                 visibility_timeout_secs: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str region: AWS region of the FDR feed's SQS queue and S3 bucket.
+        :param _builtins.str access_key_id_key: Name of the environment variable or secret that holds the AWS access key ID that CrowdStrike generated for the FDR feed.
+        :param _builtins.int client_concurrency: Number of concurrent tasks polling the SQS queue. Defaults to the number of Worker threads.
+        :param _builtins.int max_number_of_messages: Maximum number of SQS messages to receive per poll. Each message can reference multiple files. Defaults to 1.
+        :param _builtins.str secret_access_key_key: Name of the environment variable or secret that holds the AWS secret access key that CrowdStrike generated for the FDR feed.
+        :param 'ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsArgs' tls: Configuration for enabling TLS encryption between the pipeline component and external services.
+        :param _builtins.str url_key: Name of the environment variable or secret that holds the URL of the FDR feed's SQS queue.
+        :param _builtins.int visibility_timeout_secs: Number of seconds a received SQS message is hidden from other consumers. Set it higher than the time needed to download and process the largest FDR file. `0` makes a message visible to other consumers right away, which can cause duplicate logs. Defaults to `600` (10 minutes) for Worker version 2.27.0 and later, and `300` (5 minutes) for earlier supported versions.
+        """
+        pulumi.set(__self__, "region", region)
+        if access_key_id_key is not None:
+            pulumi.set(__self__, "access_key_id_key", access_key_id_key)
+        if client_concurrency is not None:
+            pulumi.set(__self__, "client_concurrency", client_concurrency)
+        if max_number_of_messages is not None:
+            pulumi.set(__self__, "max_number_of_messages", max_number_of_messages)
+        if secret_access_key_key is not None:
+            pulumi.set(__self__, "secret_access_key_key", secret_access_key_key)
+        if tls is not None:
+            pulumi.set(__self__, "tls", tls)
+        if url_key is not None:
+            pulumi.set(__self__, "url_key", url_key)
+        if visibility_timeout_secs is not None:
+            pulumi.set(__self__, "visibility_timeout_secs", visibility_timeout_secs)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        """
+        AWS region of the FDR feed's SQS queue and S3 bucket.
+        """
+        return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter(name="accessKeyIdKey")
+    def access_key_id_key(self) -> Optional[_builtins.str]:
+        """
+        Name of the environment variable or secret that holds the AWS access key ID that CrowdStrike generated for the FDR feed.
+        """
+        return pulumi.get(self, "access_key_id_key")
+
+    @_builtins.property
+    @pulumi.getter(name="clientConcurrency")
+    def client_concurrency(self) -> Optional[_builtins.int]:
+        """
+        Number of concurrent tasks polling the SQS queue. Defaults to the number of Worker threads.
+        """
+        return pulumi.get(self, "client_concurrency")
+
+    @_builtins.property
+    @pulumi.getter(name="maxNumberOfMessages")
+    def max_number_of_messages(self) -> Optional[_builtins.int]:
+        """
+        Maximum number of SQS messages to receive per poll. Each message can reference multiple files. Defaults to 1.
+        """
+        return pulumi.get(self, "max_number_of_messages")
+
+    @_builtins.property
+    @pulumi.getter(name="secretAccessKeyKey")
+    def secret_access_key_key(self) -> Optional[_builtins.str]:
+        """
+        Name of the environment variable or secret that holds the AWS secret access key that CrowdStrike generated for the FDR feed.
+        """
+        return pulumi.get(self, "secret_access_key_key")
+
+    @_builtins.property
+    @pulumi.getter
+    def tls(self) -> Optional['outputs.ObservabilityPipelineConfigSourceCrowdstrikeFdrTls']:
+        """
+        Configuration for enabling TLS encryption between the pipeline component and external services.
+        """
+        return pulumi.get(self, "tls")
+
+    @_builtins.property
+    @pulumi.getter(name="urlKey")
+    def url_key(self) -> Optional[_builtins.str]:
+        """
+        Name of the environment variable or secret that holds the URL of the FDR feed's SQS queue.
+        """
+        return pulumi.get(self, "url_key")
+
+    @_builtins.property
+    @pulumi.getter(name="visibilityTimeoutSecs")
+    def visibility_timeout_secs(self) -> Optional[_builtins.int]:
+        """
+        Number of seconds a received SQS message is hidden from other consumers. Set it higher than the time needed to download and process the largest FDR file. `0` makes a message visible to other consumers right away, which can cause duplicate logs. Defaults to `600` (10 minutes) for Worker version 2.27.0 and later, and `300` (5 minutes) for earlier supported versions.
+        """
+        return pulumi.get(self, "visibility_timeout_secs")
+
+
+@pulumi.output_type
+class ObservabilityPipelineConfigSourceCrowdstrikeFdrTls(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "crtFile":
+            suggest = "crt_file"
+        elif key == "caFile":
+            suggest = "ca_file"
+        elif key == "keyFile":
+            suggest = "key_file"
+        elif key == "keyPassKey":
+            suggest = "key_pass_key"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ObservabilityPipelineConfigSourceCrowdstrikeFdrTls. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ObservabilityPipelineConfigSourceCrowdstrikeFdrTls.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ObservabilityPipelineConfigSourceCrowdstrikeFdrTls.__key_warning(key)
         return super().get(key, default)
 
     def __init__(__self__, *,
@@ -231965,6 +232457,129 @@ class ObservabilityPipelineConfigSourceWebsocketTls(dict):
 
 
 @pulumi.output_type
+class OidcIdentityMappingClaimMatcher(dict):
+    def __init__(__self__, *,
+                 claim: _builtins.str,
+                 values: Sequence[_builtins.str],
+                 mode: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str claim: Name of the token claim.
+        :param Sequence[_builtins.str] values: Accepted values for this claim.
+        :param _builtins.str mode: Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+        """
+        pulumi.set(__self__, "claim", claim)
+        pulumi.set(__self__, "values", values)
+        if mode is not None:
+            pulumi.set(__self__, "mode", mode)
+
+    @_builtins.property
+    @pulumi.getter
+    def claim(self) -> _builtins.str:
+        """
+        Name of the token claim.
+        """
+        return pulumi.get(self, "claim")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        Accepted values for this claim.
+        """
+        return pulumi.get(self, "values")
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> Optional[_builtins.str]:
+        """
+        Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+        """
+        return pulumi.get(self, "mode")
+
+
+@pulumi.output_type
+class OidcIntakeMappingClaimMatcher(dict):
+    def __init__(__self__, *,
+                 claim: _builtins.str,
+                 values: Sequence[_builtins.str],
+                 mode: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str claim: Name of the token claim.
+        :param Sequence[_builtins.str] values: Accepted values for this claim.
+        :param _builtins.str mode: Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+        """
+        pulumi.set(__self__, "claim", claim)
+        pulumi.set(__self__, "values", values)
+        if mode is not None:
+            pulumi.set(__self__, "mode", mode)
+
+    @_builtins.property
+    @pulumi.getter
+    def claim(self) -> _builtins.str:
+        """
+        Name of the token claim.
+        """
+        return pulumi.get(self, "claim")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        Accepted values for this claim.
+        """
+        return pulumi.get(self, "values")
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> Optional[_builtins.str]:
+        """
+        Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+        """
+        return pulumi.get(self, "mode")
+
+
+@pulumi.output_type
+class OidcProviderRequiredClaim(dict):
+    def __init__(__self__, *,
+                 claim: _builtins.str,
+                 values: Sequence[_builtins.str],
+                 mode: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str claim: Name of the token claim.
+        :param Sequence[_builtins.str] values: Accepted values for this claim.
+        :param _builtins.str mode: Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+        """
+        pulumi.set(__self__, "claim", claim)
+        pulumi.set(__self__, "values", values)
+        if mode is not None:
+            pulumi.set(__self__, "mode", mode)
+
+    @_builtins.property
+    @pulumi.getter
+    def claim(self) -> _builtins.str:
+        """
+        Name of the token claim.
+        """
+        return pulumi.get(self, "claim")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        Accepted values for this claim.
+        """
+        return pulumi.get(self, "values")
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> Optional[_builtins.str]:
+        """
+        Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+        """
+        return pulumi.get(self, "mode")
+
+
+@pulumi.output_type
 class OnCallEscalationPolicyStep(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -232738,15 +233353,48 @@ class OnCallTeamRoutingRulesRuleActionRerouteToTeam(dict):
 
 @pulumi.output_type
 class OnCallTeamRoutingRulesRuleActionSendSlackMessage(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "includeDescription":
+            suggest = "include_description"
+        elif key == "includeSource":
+            suggest = "include_source"
+        elif key == "mirrorReplies":
+            suggest = "mirror_replies"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OnCallTeamRoutingRulesRuleActionSendSlackMessage. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OnCallTeamRoutingRulesRuleActionSendSlackMessage.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OnCallTeamRoutingRulesRuleActionSendSlackMessage.__key_warning(key)
+        return super().get(key, default)
+
     def __init__(__self__, *,
                  channel: Optional[_builtins.str] = None,
+                 include_description: Optional[_builtins.bool] = None,
+                 include_source: Optional[_builtins.bool] = None,
+                 mirror_replies: Optional[_builtins.bool] = None,
                  workspace: Optional[_builtins.str] = None):
         """
         :param _builtins.str channel: Slack channel ID.
+        :param _builtins.bool include_description: Whether to include the page description in the Slack message. Defaults to `false`.
+        :param _builtins.bool include_source: Whether to include the page source in the Slack message. Defaults to `false`.
+        :param _builtins.bool mirror_replies: Whether to mirror replies in the Slack thread to the page timeline. Defaults to `false`.
         :param _builtins.str workspace: Slack workspace ID.
         """
         if channel is not None:
             pulumi.set(__self__, "channel", channel)
+        if include_description is not None:
+            pulumi.set(__self__, "include_description", include_description)
+        if include_source is not None:
+            pulumi.set(__self__, "include_source", include_source)
+        if mirror_replies is not None:
+            pulumi.set(__self__, "mirror_replies", mirror_replies)
         if workspace is not None:
             pulumi.set(__self__, "workspace", workspace)
 
@@ -232757,6 +233405,30 @@ class OnCallTeamRoutingRulesRuleActionSendSlackMessage(dict):
         Slack channel ID.
         """
         return pulumi.get(self, "channel")
+
+    @_builtins.property
+    @pulumi.getter(name="includeDescription")
+    def include_description(self) -> Optional[_builtins.bool]:
+        """
+        Whether to include the page description in the Slack message. Defaults to `false`.
+        """
+        return pulumi.get(self, "include_description")
+
+    @_builtins.property
+    @pulumi.getter(name="includeSource")
+    def include_source(self) -> Optional[_builtins.bool]:
+        """
+        Whether to include the page source in the Slack message. Defaults to `false`.
+        """
+        return pulumi.get(self, "include_source")
+
+    @_builtins.property
+    @pulumi.getter(name="mirrorReplies")
+    def mirror_replies(self) -> Optional[_builtins.bool]:
+        """
+        Whether to mirror replies in the Slack thread to the page timeline. Defaults to `false`.
+        """
+        return pulumi.get(self, "mirror_replies")
 
     @_builtins.property
     @pulumi.getter
@@ -344810,8 +345482,8 @@ class SyntheticsTestApiStepRetry(dict):
                  count: Optional[_builtins.int] = None,
                  interval: Optional[_builtins.int] = None):
         """
-        :param _builtins.int count: Number of retries needed to consider a location as failed before sending a notification alert. Maximum value: `3` for `api` tests, `2` for `browser` and `mobile` tests. Defaults to `0`.
-        :param _builtins.int interval: Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+        :param _builtins.int count: Number of times to retry the step if it fails. Maximum value: `5`. Defaults to `0`.
+        :param _builtins.int interval: Interval between a failed step and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
         """
         if count is not None:
             pulumi.set(__self__, "count", count)
@@ -344822,7 +345494,7 @@ class SyntheticsTestApiStepRetry(dict):
     @pulumi.getter
     def count(self) -> Optional[_builtins.int]:
         """
-        Number of retries needed to consider a location as failed before sending a notification alert. Maximum value: `3` for `api` tests, `2` for `browser` and `mobile` tests. Defaults to `0`.
+        Number of times to retry the step if it fails. Maximum value: `5`. Defaults to `0`.
         """
         return pulumi.get(self, "count")
 
@@ -344830,7 +345502,7 @@ class SyntheticsTestApiStepRetry(dict):
     @pulumi.getter
     def interval(self) -> Optional[_builtins.int]:
         """
-        Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+        Interval between a failed step and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
         """
         return pulumi.get(self, "interval")
 
@@ -346398,7 +347070,7 @@ class SyntheticsTestMobileOptionsListRetry(dict):
                  interval: Optional[_builtins.int] = None):
         """
         :param _builtins.int count: Number of retries needed to consider a location as failed before sending a notification alert. Maximum value: `3` for `api` tests, `2` for `browser` and `mobile` tests. Defaults to `0`.
-        :param _builtins.int interval: Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+        :param _builtins.int interval: Interval between a failed test and the next retry in milliseconds. Maximum value: `900000`. Defaults to `300`.
         """
         if count is not None:
             pulumi.set(__self__, "count", count)
@@ -346417,7 +347089,7 @@ class SyntheticsTestMobileOptionsListRetry(dict):
     @pulumi.getter
     def interval(self) -> Optional[_builtins.int]:
         """
-        Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+        Interval between a failed test and the next retry in milliseconds. Maximum value: `900000`. Defaults to `300`.
         """
         return pulumi.get(self, "interval")
 
@@ -347543,7 +348215,7 @@ class SyntheticsTestOptionsListRetry(dict):
                  interval: Optional[_builtins.int] = None):
         """
         :param _builtins.int count: Number of retries needed to consider a location as failed before sending a notification alert. Maximum value: `3` for `api` tests, `2` for `browser` and `mobile` tests. Defaults to `0`.
-        :param _builtins.int interval: Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+        :param _builtins.int interval: Interval between a failed test and the next retry in milliseconds. Maximum value: `900000`. Defaults to `300`.
         """
         if count is not None:
             pulumi.set(__self__, "count", count)
@@ -347562,7 +348234,7 @@ class SyntheticsTestOptionsListRetry(dict):
     @pulumi.getter
     def interval(self) -> Optional[_builtins.int]:
         """
-        Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+        Interval between a failed test and the next retry in milliseconds. Maximum value: `900000`. Defaults to `300`.
         """
         return pulumi.get(self, "interval")
 
@@ -353598,14 +354270,28 @@ class GetCsmThreatsAgentRulesAgentRuleResult(dict):
 class GetCsmThreatsAgentRulesAgentRuleActionResult(dict):
     def __init__(__self__, *,
                  hash: 'outputs.GetCsmThreatsAgentRulesAgentRuleActionHashResult',
+                 kill: 'outputs.GetCsmThreatsAgentRulesAgentRuleActionKillResult',
+                 network_filter: 'outputs.GetCsmThreatsAgentRulesAgentRuleActionNetworkFilterResult',
                  set: 'outputs.GetCsmThreatsAgentRulesAgentRuleActionSetResult'):
         pulumi.set(__self__, "hash", hash)
+        pulumi.set(__self__, "kill", kill)
+        pulumi.set(__self__, "network_filter", network_filter)
         pulumi.set(__self__, "set", set)
 
     @_builtins.property
     @pulumi.getter
     def hash(self) -> 'outputs.GetCsmThreatsAgentRulesAgentRuleActionHashResult':
         return pulumi.get(self, "hash")
+
+    @_builtins.property
+    @pulumi.getter
+    def kill(self) -> 'outputs.GetCsmThreatsAgentRulesAgentRuleActionKillResult':
+        return pulumi.get(self, "kill")
+
+    @_builtins.property
+    @pulumi.getter(name="networkFilter")
+    def network_filter(self) -> 'outputs.GetCsmThreatsAgentRulesAgentRuleActionNetworkFilterResult':
+        return pulumi.get(self, "network_filter")
 
     @_builtins.property
     @pulumi.getter
@@ -353623,6 +354309,65 @@ class GetCsmThreatsAgentRulesAgentRuleActionHashResult(dict):
     @pulumi.getter
     def field(self) -> _builtins.str:
         return pulumi.get(self, "field")
+
+
+@pulumi.output_type
+class GetCsmThreatsAgentRulesAgentRuleActionKillResult(dict):
+    def __init__(__self__, *,
+                 disable_container_disarmer: _builtins.bool,
+                 disable_executable_disarmer: _builtins.bool,
+                 scope: _builtins.str,
+                 signal: _builtins.str):
+        pulumi.set(__self__, "disable_container_disarmer", disable_container_disarmer)
+        pulumi.set(__self__, "disable_executable_disarmer", disable_executable_disarmer)
+        pulumi.set(__self__, "scope", scope)
+        pulumi.set(__self__, "signal", signal)
+
+    @_builtins.property
+    @pulumi.getter(name="disableContainerDisarmer")
+    def disable_container_disarmer(self) -> _builtins.bool:
+        return pulumi.get(self, "disable_container_disarmer")
+
+    @_builtins.property
+    @pulumi.getter(name="disableExecutableDisarmer")
+    def disable_executable_disarmer(self) -> _builtins.bool:
+        return pulumi.get(self, "disable_executable_disarmer")
+
+    @_builtins.property
+    @pulumi.getter
+    def scope(self) -> _builtins.str:
+        return pulumi.get(self, "scope")
+
+    @_builtins.property
+    @pulumi.getter
+    def signal(self) -> _builtins.str:
+        return pulumi.get(self, "signal")
+
+
+@pulumi.output_type
+class GetCsmThreatsAgentRulesAgentRuleActionNetworkFilterResult(dict):
+    def __init__(__self__, *,
+                 filter: _builtins.str,
+                 policy: _builtins.str,
+                 scope: _builtins.str):
+        pulumi.set(__self__, "filter", filter)
+        pulumi.set(__self__, "policy", policy)
+        pulumi.set(__self__, "scope", scope)
+
+    @_builtins.property
+    @pulumi.getter
+    def filter(self) -> _builtins.str:
+        return pulumi.get(self, "filter")
+
+    @_builtins.property
+    @pulumi.getter
+    def policy(self) -> _builtins.str:
+        return pulumi.get(self, "policy")
+
+    @_builtins.property
+    @pulumi.getter
+    def scope(self) -> _builtins.str:
+        return pulumi.get(self, "scope")
 
 
 @pulumi.output_type
@@ -354445,6 +355190,46 @@ class GetFleetSchedulesScheduleRuleResult(dict):
         IANA time zone used to interpret the maintenance window.
         """
         return pulumi.get(self, "timezone")
+
+
+@pulumi.output_type
+class GetGcpUcConfigCudMetadataConfigResult(dict):
+    def __init__(__self__, *,
+                 dataset_id: _builtins.str,
+                 project_id: _builtins.str,
+                 table_id: _builtins.str):
+        """
+        :param _builtins.str dataset_id: The BigQuery dataset ID of the CUD metadata export.
+        :param _builtins.str project_id: The Google Cloud project ID of the CUD metadata export.
+        :param _builtins.str table_id: The BigQuery table ID of the CUD metadata export.
+        """
+        pulumi.set(__self__, "dataset_id", dataset_id)
+        pulumi.set(__self__, "project_id", project_id)
+        pulumi.set(__self__, "table_id", table_id)
+
+    @_builtins.property
+    @pulumi.getter(name="datasetId")
+    def dataset_id(self) -> _builtins.str:
+        """
+        The BigQuery dataset ID of the CUD metadata export.
+        """
+        return pulumi.get(self, "dataset_id")
+
+    @_builtins.property
+    @pulumi.getter(name="projectId")
+    def project_id(self) -> _builtins.str:
+        """
+        The Google Cloud project ID of the CUD metadata export.
+        """
+        return pulumi.get(self, "project_id")
+
+    @_builtins.property
+    @pulumi.getter(name="tableId")
+    def table_id(self) -> _builtins.str:
+        """
+        The BigQuery table ID of the CUD metadata export.
+        """
+        return pulumi.get(self, "table_id")
 
 
 @pulumi.output_type
@@ -355481,6 +356266,489 @@ class GetMonitorsMonitorResult(dict):
         Type of the monitor.
         """
         return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetOidcIdentityMappingClaimMatcherResult(dict):
+    def __init__(__self__, *,
+                 claim: _builtins.str,
+                 mode: _builtins.str,
+                 values: Sequence[_builtins.str]):
+        """
+        :param _builtins.str claim: Name of the token claim.
+        :param _builtins.str mode: Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
+        :param Sequence[_builtins.str] values: Accepted values for this claim.
+        """
+        pulumi.set(__self__, "claim", claim)
+        pulumi.set(__self__, "mode", mode)
+        pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def claim(self) -> _builtins.str:
+        """
+        Name of the token claim.
+        """
+        return pulumi.get(self, "claim")
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> _builtins.str:
+        """
+        Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
+        """
+        return pulumi.get(self, "mode")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        Accepted values for this claim.
+        """
+        return pulumi.get(self, "values")
+
+
+@pulumi.output_type
+class GetOidcIdentityMappingsOidcIdentityMappingResult(dict):
+    def __init__(__self__, *,
+                 account_identifier: _builtins.str,
+                 account_uuid: _builtins.str,
+                 claim_matchers: Sequence['outputs.GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherResult'],
+                 id: _builtins.str,
+                 identity_pattern: _builtins.str,
+                 provider_id: _builtins.str):
+        """
+        :param _builtins.str account_identifier: Handle resolved when the mapping was created; not updated if the account handle changes.
+        :param _builtins.str account_uuid: UUID of the Datadog user or service account to authenticate as.
+        :param Sequence['GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArgs'] claim_matchers: Every claim condition must match. Supply claim*matchers or identity*pattern, but not both.
+        :param _builtins.str id: Unique resource identifier.
+        :param _builtins.str identity_pattern: Legacy glob pattern matched against the provider identity claim. Supply this or claim*matchers, but not both. Prefer claim*matchers with exact mode for a single Kubernetes service account.
+        :param _builtins.str provider_id: UUID of the registered Custom OIDC provider.
+        """
+        pulumi.set(__self__, "account_identifier", account_identifier)
+        pulumi.set(__self__, "account_uuid", account_uuid)
+        pulumi.set(__self__, "claim_matchers", claim_matchers)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "identity_pattern", identity_pattern)
+        pulumi.set(__self__, "provider_id", provider_id)
+
+    @_builtins.property
+    @pulumi.getter(name="accountIdentifier")
+    def account_identifier(self) -> _builtins.str:
+        """
+        Handle resolved when the mapping was created; not updated if the account handle changes.
+        """
+        return pulumi.get(self, "account_identifier")
+
+    @_builtins.property
+    @pulumi.getter(name="accountUuid")
+    def account_uuid(self) -> _builtins.str:
+        """
+        UUID of the Datadog user or service account to authenticate as.
+        """
+        return pulumi.get(self, "account_uuid")
+
+    @_builtins.property
+    @pulumi.getter(name="claimMatchers")
+    def claim_matchers(self) -> Sequence['outputs.GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherResult']:
+        """
+        Every claim condition must match. Supply claim*matchers or identity*pattern, but not both.
+        """
+        return pulumi.get(self, "claim_matchers")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        Unique resource identifier.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="identityPattern")
+    def identity_pattern(self) -> _builtins.str:
+        """
+        Legacy glob pattern matched against the provider identity claim. Supply this or claim*matchers, but not both. Prefer claim*matchers with exact mode for a single Kubernetes service account.
+        """
+        return pulumi.get(self, "identity_pattern")
+
+    @_builtins.property
+    @pulumi.getter(name="providerId")
+    def provider_id(self) -> _builtins.str:
+        """
+        UUID of the registered Custom OIDC provider.
+        """
+        return pulumi.get(self, "provider_id")
+
+
+@pulumi.output_type
+class GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherResult(dict):
+    def __init__(__self__, *,
+                 claim: _builtins.str,
+                 mode: _builtins.str,
+                 values: Sequence[_builtins.str]):
+        """
+        :param _builtins.str claim: Name of the token claim.
+        :param _builtins.str mode: Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
+        :param Sequence[_builtins.str] values: Accepted values for this claim.
+        """
+        pulumi.set(__self__, "claim", claim)
+        pulumi.set(__self__, "mode", mode)
+        pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def claim(self) -> _builtins.str:
+        """
+        Name of the token claim.
+        """
+        return pulumi.get(self, "claim")
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> _builtins.str:
+        """
+        Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
+        """
+        return pulumi.get(self, "mode")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        Accepted values for this claim.
+        """
+        return pulumi.get(self, "values")
+
+
+@pulumi.output_type
+class GetOidcIntakeMappingClaimMatcherResult(dict):
+    def __init__(__self__, *,
+                 claim: _builtins.str,
+                 mode: _builtins.str,
+                 values: Sequence[_builtins.str]):
+        """
+        :param _builtins.str claim: Name of the token claim.
+        :param _builtins.str mode: Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
+        :param Sequence[_builtins.str] values: Accepted values for this claim.
+        """
+        pulumi.set(__self__, "claim", claim)
+        pulumi.set(__self__, "mode", mode)
+        pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def claim(self) -> _builtins.str:
+        """
+        Name of the token claim.
+        """
+        return pulumi.get(self, "claim")
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> _builtins.str:
+        """
+        Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
+        """
+        return pulumi.get(self, "mode")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        Accepted values for this claim.
+        """
+        return pulumi.get(self, "values")
+
+
+@pulumi.output_type
+class GetOidcIntakeMappingsOidcIntakeMappingResult(dict):
+    def __init__(__self__, *,
+                 claim_matchers: Sequence['outputs.GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherResult'],
+                 id: _builtins.str,
+                 identity_pattern: _builtins.str,
+                 provider_id: _builtins.str):
+        """
+        :param Sequence['GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArgs'] claim_matchers: Claim conditions that a token must match. A mapping uses either `claim_matchers` or `identity_pattern`.
+        :param _builtins.str id: Unique resource identifier.
+        :param _builtins.str identity_pattern: Legacy glob pattern matched against the provider identity claim. A mapping uses either
+               `identity_pattern` or `claim_matchers`.
+        :param _builtins.str provider_id: UUID of the registered Custom OIDC provider.
+        """
+        pulumi.set(__self__, "claim_matchers", claim_matchers)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "identity_pattern", identity_pattern)
+        pulumi.set(__self__, "provider_id", provider_id)
+
+    @_builtins.property
+    @pulumi.getter(name="claimMatchers")
+    def claim_matchers(self) -> Sequence['outputs.GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherResult']:
+        """
+        Claim conditions that a token must match. A mapping uses either `claim_matchers` or `identity_pattern`.
+        """
+        return pulumi.get(self, "claim_matchers")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        Unique resource identifier.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="identityPattern")
+    def identity_pattern(self) -> _builtins.str:
+        """
+        Legacy glob pattern matched against the provider identity claim. A mapping uses either
+        `identity_pattern` or `claim_matchers`.
+        """
+        return pulumi.get(self, "identity_pattern")
+
+    @_builtins.property
+    @pulumi.getter(name="providerId")
+    def provider_id(self) -> _builtins.str:
+        """
+        UUID of the registered Custom OIDC provider.
+        """
+        return pulumi.get(self, "provider_id")
+
+
+@pulumi.output_type
+class GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherResult(dict):
+    def __init__(__self__, *,
+                 claim: _builtins.str,
+                 mode: _builtins.str,
+                 values: Sequence[_builtins.str]):
+        """
+        :param _builtins.str claim: Name of the token claim.
+        :param _builtins.str mode: Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
+        :param Sequence[_builtins.str] values: Accepted values for this claim.
+        """
+        pulumi.set(__self__, "claim", claim)
+        pulumi.set(__self__, "mode", mode)
+        pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def claim(self) -> _builtins.str:
+        """
+        Name of the token claim.
+        """
+        return pulumi.get(self, "claim")
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> _builtins.str:
+        """
+        Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
+        """
+        return pulumi.get(self, "mode")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        Accepted values for this claim.
+        """
+        return pulumi.get(self, "values")
+
+
+@pulumi.output_type
+class GetOidcProviderRequiredClaimResult(dict):
+    def __init__(__self__, *,
+                 claim: _builtins.str,
+                 mode: _builtins.str,
+                 values: Sequence[_builtins.str]):
+        """
+        :param _builtins.str claim: Name of the token claim.
+        :param _builtins.str mode: Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
+        :param Sequence[_builtins.str] values: Accepted values for this claim.
+        """
+        pulumi.set(__self__, "claim", claim)
+        pulumi.set(__self__, "mode", mode)
+        pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def claim(self) -> _builtins.str:
+        """
+        Name of the token claim.
+        """
+        return pulumi.get(self, "claim")
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> _builtins.str:
+        """
+        Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
+        """
+        return pulumi.get(self, "mode")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        Accepted values for this claim.
+        """
+        return pulumi.get(self, "values")
+
+
+@pulumi.output_type
+class GetOidcProvidersOidcProviderResult(dict):
+    def __init__(__self__, *,
+                 audiences: Sequence[_builtins.str],
+                 discovery_type: _builtins.str,
+                 id: _builtins.str,
+                 identity_claim_name: _builtins.str,
+                 issuer_url: _builtins.str,
+                 jwks_url: _builtins.str,
+                 org_uuid_claim_name: _builtins.str,
+                 org_uuid_source: _builtins.str,
+                 provider_name: _builtins.str,
+                 required_claims: Sequence['outputs.GetOidcProvidersOidcProviderRequiredClaimResult']):
+        """
+        :param Sequence[_builtins.str] audiences: Expected token audiences. At least one audience is required. When `org_uuid_source` is `aud`, include datadog/{org_uuid} for the organization creating the provider.
+        :param _builtins.str discovery_type: How the signing keys are discovered.
+        :param _builtins.str id: Unique resource identifier.
+        :param _builtins.str identity_claim_name: Claim used by legacy identity_pattern mappings and in identity logs.
+        :param _builtins.str issuer_url: HTTPS issuer URL that must match the token issuer. For oidc_discovery, signing keys are located through the issuer discovery document.
+        :param _builtins.str jwks_url: HTTPS JSON Web Key Set URL. Required when `discovery_type` is `direct_jwks`.
+        :param _builtins.str org_uuid_claim_name: Optional name of the token claim containing the Datadog organization UUID.
+        :param _builtins.str org_uuid_source: Source of the organization UUID in the signed token. The `aud` source accepts a datadog/{org_uuid} audience.
+        :param _builtins.str provider_name: Name identifying the provider within the organization.
+        :param Sequence['GetOidcProvidersOidcProviderRequiredClaimArgs'] required_claims: Claim matchers required for every token from this provider, in addition to the persona mapping matchers. Shared issuers can require an exact tenant claim.
+        """
+        pulumi.set(__self__, "audiences", audiences)
+        pulumi.set(__self__, "discovery_type", discovery_type)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "identity_claim_name", identity_claim_name)
+        pulumi.set(__self__, "issuer_url", issuer_url)
+        pulumi.set(__self__, "jwks_url", jwks_url)
+        pulumi.set(__self__, "org_uuid_claim_name", org_uuid_claim_name)
+        pulumi.set(__self__, "org_uuid_source", org_uuid_source)
+        pulumi.set(__self__, "provider_name", provider_name)
+        pulumi.set(__self__, "required_claims", required_claims)
+
+    @_builtins.property
+    @pulumi.getter
+    def audiences(self) -> Sequence[_builtins.str]:
+        """
+        Expected token audiences. At least one audience is required. When `org_uuid_source` is `aud`, include datadog/{org_uuid} for the organization creating the provider.
+        """
+        return pulumi.get(self, "audiences")
+
+    @_builtins.property
+    @pulumi.getter(name="discoveryType")
+    def discovery_type(self) -> _builtins.str:
+        """
+        How the signing keys are discovered.
+        """
+        return pulumi.get(self, "discovery_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        Unique resource identifier.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="identityClaimName")
+    def identity_claim_name(self) -> _builtins.str:
+        """
+        Claim used by legacy identity_pattern mappings and in identity logs.
+        """
+        return pulumi.get(self, "identity_claim_name")
+
+    @_builtins.property
+    @pulumi.getter(name="issuerUrl")
+    def issuer_url(self) -> _builtins.str:
+        """
+        HTTPS issuer URL that must match the token issuer. For oidc_discovery, signing keys are located through the issuer discovery document.
+        """
+        return pulumi.get(self, "issuer_url")
+
+    @_builtins.property
+    @pulumi.getter(name="jwksUrl")
+    def jwks_url(self) -> _builtins.str:
+        """
+        HTTPS JSON Web Key Set URL. Required when `discovery_type` is `direct_jwks`.
+        """
+        return pulumi.get(self, "jwks_url")
+
+    @_builtins.property
+    @pulumi.getter(name="orgUuidClaimName")
+    def org_uuid_claim_name(self) -> _builtins.str:
+        """
+        Optional name of the token claim containing the Datadog organization UUID.
+        """
+        return pulumi.get(self, "org_uuid_claim_name")
+
+    @_builtins.property
+    @pulumi.getter(name="orgUuidSource")
+    def org_uuid_source(self) -> _builtins.str:
+        """
+        Source of the organization UUID in the signed token. The `aud` source accepts a datadog/{org_uuid} audience.
+        """
+        return pulumi.get(self, "org_uuid_source")
+
+    @_builtins.property
+    @pulumi.getter(name="providerName")
+    def provider_name(self) -> _builtins.str:
+        """
+        Name identifying the provider within the organization.
+        """
+        return pulumi.get(self, "provider_name")
+
+    @_builtins.property
+    @pulumi.getter(name="requiredClaims")
+    def required_claims(self) -> Sequence['outputs.GetOidcProvidersOidcProviderRequiredClaimResult']:
+        """
+        Claim matchers required for every token from this provider, in addition to the persona mapping matchers. Shared issuers can require an exact tenant claim.
+        """
+        return pulumi.get(self, "required_claims")
+
+
+@pulumi.output_type
+class GetOidcProvidersOidcProviderRequiredClaimResult(dict):
+    def __init__(__self__, *,
+                 claim: _builtins.str,
+                 mode: _builtins.str,
+                 values: Sequence[_builtins.str]):
+        """
+        :param _builtins.str claim: Name of the token claim.
+        :param _builtins.str mode: Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
+        :param Sequence[_builtins.str] values: Accepted values for this claim.
+        """
+        pulumi.set(__self__, "claim", claim)
+        pulumi.set(__self__, "mode", mode)
+        pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def claim(self) -> _builtins.str:
+        """
+        Name of the token claim.
+        """
+        return pulumi.get(self, "claim")
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> _builtins.str:
+        """
+        Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
+        """
+        return pulumi.get(self, "mode")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        Accepted values for this claim.
+        """
+        return pulumi.get(self, "values")
 
 
 @pulumi.output_type

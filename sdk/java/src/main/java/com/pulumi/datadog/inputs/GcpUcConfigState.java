@@ -5,6 +5,7 @@ package com.pulumi.datadog.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.datadog.inputs.GcpUcConfigCudMetadataConfigArgs;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
@@ -60,6 +61,66 @@ public final class GcpUcConfigState extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<String>> createdAt() {
         return Optional.ofNullable(this.createdAt);
+    }
+
+    /**
+     * The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Adding, changing, or removing it updates the account in place. Removing it turns the CUD metadata export off. A CUD metadata config set outside Terraform (for example in the Datadog UI) is ignored until it is declared here or the resource is imported. When the account is replaced, a CUD metadata config set outside Terraform is dropped unless it is declared here. Not available on the Government sites (US1-FED and US2-FED).
+     * 
+     */
+    @Import(name="cudMetadataConfig")
+    private @Nullable Output<GcpUcConfigCudMetadataConfigArgs> cudMetadataConfig;
+
+    /**
+     * @return The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Adding, changing, or removing it updates the account in place. Removing it turns the CUD metadata export off. A CUD metadata config set outside Terraform (for example in the Datadog UI) is ignored until it is declared here or the resource is imported. When the account is replaced, a CUD metadata config set outside Terraform is dropped unless it is declared here. Not available on the Government sites (US1-FED and US2-FED).
+     * 
+     */
+    public Optional<Output<GcpUcConfigCudMetadataConfigArgs>> cudMetadataConfig() {
+        return Optional.ofNullable(this.cudMetadataConfig);
+    }
+
+    /**
+     * The error codes reported for the CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+     * 
+     */
+    @Import(name="cudMetadataErrorCodes")
+    private @Nullable Output<List<Integer>> cudMetadataErrorCodes;
+
+    /**
+     * @return The error codes reported for the CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+     * 
+     */
+    public Optional<Output<List<Integer>>> cudMetadataErrorCodes() {
+        return Optional.ofNullable(this.cudMetadataErrorCodes);
+    }
+
+    /**
+     * The state of the CUD metadata export, for example `pending`, `ok`, or `error`. Not available on the Government sites (US1-FED and US2-FED).
+     * 
+     */
+    @Import(name="cudMetadataState")
+    private @Nullable Output<String> cudMetadataState;
+
+    /**
+     * @return The state of the CUD metadata export, for example `pending`, `ok`, or `error`. Not available on the Government sites (US1-FED and US2-FED).
+     * 
+     */
+    public Optional<Output<String>> cudMetadataState() {
+        return Optional.ofNullable(this.cudMetadataState);
+    }
+
+    /**
+     * The timestamp when the CUD metadata export state was last updated. Not available on the Government sites (US1-FED and US2-FED).
+     * 
+     */
+    @Import(name="cudMetadataStatusUpdatedAt")
+    private @Nullable Output<String> cudMetadataStatusUpdatedAt;
+
+    /**
+     * @return The timestamp when the CUD metadata export state was last updated. Not available on the Government sites (US1-FED and US2-FED).
+     * 
+     */
+    public Optional<Output<String>> cudMetadataStatusUpdatedAt() {
+        return Optional.ofNullable(this.cudMetadataStatusUpdatedAt);
     }
 
     /**
@@ -218,6 +279,10 @@ public final class GcpUcConfigState extends com.pulumi.resources.ResourceArgs {
         this.billingAccountId = $.billingAccountId;
         this.bucketName = $.bucketName;
         this.createdAt = $.createdAt;
+        this.cudMetadataConfig = $.cudMetadataConfig;
+        this.cudMetadataErrorCodes = $.cudMetadataErrorCodes;
+        this.cudMetadataState = $.cudMetadataState;
+        this.cudMetadataStatusUpdatedAt = $.cudMetadataStatusUpdatedAt;
         this.dataset = $.dataset;
         this.errorMessages = $.errorMessages;
         this.exportDatasetName = $.exportDatasetName;
@@ -309,6 +374,100 @@ public final class GcpUcConfigState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder createdAt(String createdAt) {
             return createdAt(Output.of(createdAt));
+        }
+
+        /**
+         * @param cudMetadataConfig The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Adding, changing, or removing it updates the account in place. Removing it turns the CUD metadata export off. A CUD metadata config set outside Terraform (for example in the Datadog UI) is ignored until it is declared here or the resource is imported. When the account is replaced, a CUD metadata config set outside Terraform is dropped unless it is declared here. Not available on the Government sites (US1-FED and US2-FED).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cudMetadataConfig(@Nullable Output<GcpUcConfigCudMetadataConfigArgs> cudMetadataConfig) {
+            $.cudMetadataConfig = cudMetadataConfig;
+            return this;
+        }
+
+        /**
+         * @param cudMetadataConfig The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Adding, changing, or removing it updates the account in place. Removing it turns the CUD metadata export off. A CUD metadata config set outside Terraform (for example in the Datadog UI) is ignored until it is declared here or the resource is imported. When the account is replaced, a CUD metadata config set outside Terraform is dropped unless it is declared here. Not available on the Government sites (US1-FED and US2-FED).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cudMetadataConfig(GcpUcConfigCudMetadataConfigArgs cudMetadataConfig) {
+            return cudMetadataConfig(Output.of(cudMetadataConfig));
+        }
+
+        /**
+         * @param cudMetadataErrorCodes The error codes reported for the CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cudMetadataErrorCodes(@Nullable Output<List<Integer>> cudMetadataErrorCodes) {
+            $.cudMetadataErrorCodes = cudMetadataErrorCodes;
+            return this;
+        }
+
+        /**
+         * @param cudMetadataErrorCodes The error codes reported for the CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cudMetadataErrorCodes(List<Integer> cudMetadataErrorCodes) {
+            return cudMetadataErrorCodes(Output.of(cudMetadataErrorCodes));
+        }
+
+        /**
+         * @param cudMetadataErrorCodes The error codes reported for the CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cudMetadataErrorCodes(Integer... cudMetadataErrorCodes) {
+            return cudMetadataErrorCodes(List.of(cudMetadataErrorCodes));
+        }
+
+        /**
+         * @param cudMetadataState The state of the CUD metadata export, for example `pending`, `ok`, or `error`. Not available on the Government sites (US1-FED and US2-FED).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cudMetadataState(@Nullable Output<String> cudMetadataState) {
+            $.cudMetadataState = cudMetadataState;
+            return this;
+        }
+
+        /**
+         * @param cudMetadataState The state of the CUD metadata export, for example `pending`, `ok`, or `error`. Not available on the Government sites (US1-FED and US2-FED).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cudMetadataState(String cudMetadataState) {
+            return cudMetadataState(Output.of(cudMetadataState));
+        }
+
+        /**
+         * @param cudMetadataStatusUpdatedAt The timestamp when the CUD metadata export state was last updated. Not available on the Government sites (US1-FED and US2-FED).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cudMetadataStatusUpdatedAt(@Nullable Output<String> cudMetadataStatusUpdatedAt) {
+            $.cudMetadataStatusUpdatedAt = cudMetadataStatusUpdatedAt;
+            return this;
+        }
+
+        /**
+         * @param cudMetadataStatusUpdatedAt The timestamp when the CUD metadata export state was last updated. Not available on the Government sites (US1-FED and US2-FED).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cudMetadataStatusUpdatedAt(String cudMetadataStatusUpdatedAt) {
+            return cudMetadataStatusUpdatedAt(Output.of(cudMetadataStatusUpdatedAt));
         }
 
         /**

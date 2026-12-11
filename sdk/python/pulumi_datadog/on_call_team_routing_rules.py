@@ -126,6 +126,9 @@ class OnCallTeamRoutingRules(pulumi.CustomResource):
                         "send_slack_message": [{
                             "workspace": "workspace",
                             "channel": "channel",
+                            "includeDescription": True,
+                            "includeSource": True,
+                            "mirrorReplies": True,
                         }],
                     }],
                     "time_restrictions": [{
@@ -246,6 +249,9 @@ class OnCallTeamRoutingRules(pulumi.CustomResource):
                         "send_slack_message": [{
                             "workspace": "workspace",
                             "channel": "channel",
+                            "includeDescription": True,
+                            "includeSource": True,
+                            "mirrorReplies": True,
                         }],
                     }],
                     "time_restrictions": [{

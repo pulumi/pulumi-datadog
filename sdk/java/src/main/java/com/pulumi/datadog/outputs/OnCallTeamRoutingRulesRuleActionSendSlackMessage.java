@@ -4,6 +4,7 @@
 package com.pulumi.datadog.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -17,6 +18,21 @@ public final class OnCallTeamRoutingRulesRuleActionSendSlackMessage {
      */
     private @Nullable String channel;
     /**
+     * @return Whether to include the page description in the Slack message. Defaults to `false`.
+     * 
+     */
+    private @Nullable Boolean includeDescription;
+    /**
+     * @return Whether to include the page source in the Slack message. Defaults to `false`.
+     * 
+     */
+    private @Nullable Boolean includeSource;
+    /**
+     * @return Whether to mirror replies in the Slack thread to the page timeline. Defaults to `false`.
+     * 
+     */
+    private @Nullable Boolean mirrorReplies;
+    /**
      * @return Slack workspace ID.
      * 
      */
@@ -29,6 +45,27 @@ public final class OnCallTeamRoutingRulesRuleActionSendSlackMessage {
      */
     public Optional<String> channel() {
         return Optional.ofNullable(this.channel);
+    }
+    /**
+     * @return Whether to include the page description in the Slack message. Defaults to `false`.
+     * 
+     */
+    public Optional<Boolean> includeDescription() {
+        return Optional.ofNullable(this.includeDescription);
+    }
+    /**
+     * @return Whether to include the page source in the Slack message. Defaults to `false`.
+     * 
+     */
+    public Optional<Boolean> includeSource() {
+        return Optional.ofNullable(this.includeSource);
+    }
+    /**
+     * @return Whether to mirror replies in the Slack thread to the page timeline. Defaults to `false`.
+     * 
+     */
+    public Optional<Boolean> mirrorReplies() {
+        return Optional.ofNullable(this.mirrorReplies);
     }
     /**
      * @return Slack workspace ID.
@@ -48,11 +85,17 @@ public final class OnCallTeamRoutingRulesRuleActionSendSlackMessage {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String channel;
+        private @Nullable Boolean includeDescription;
+        private @Nullable Boolean includeSource;
+        private @Nullable Boolean mirrorReplies;
         private @Nullable String workspace;
         public Builder() {}
         public Builder(OnCallTeamRoutingRulesRuleActionSendSlackMessage defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.channel = defaults.channel;
+    	      this.includeDescription = defaults.includeDescription;
+    	      this.includeSource = defaults.includeSource;
+    	      this.mirrorReplies = defaults.mirrorReplies;
     	      this.workspace = defaults.workspace;
         }
 
@@ -60,6 +103,24 @@ public final class OnCallTeamRoutingRulesRuleActionSendSlackMessage {
         public Builder channel(@Nullable String channel) {
 
             this.channel = channel;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder includeDescription(@Nullable Boolean includeDescription) {
+
+            this.includeDescription = includeDescription;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder includeSource(@Nullable Boolean includeSource) {
+
+            this.includeSource = includeSource;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder mirrorReplies(@Nullable Boolean mirrorReplies) {
+
+            this.mirrorReplies = mirrorReplies;
             return this;
         }
         @CustomType.Setter
@@ -71,6 +132,9 @@ public final class OnCallTeamRoutingRulesRuleActionSendSlackMessage {
         public OnCallTeamRoutingRulesRuleActionSendSlackMessage build() {
             final var _resultValue = new OnCallTeamRoutingRulesRuleActionSendSlackMessage();
             _resultValue.channel = channel;
+            _resultValue.includeDescription = includeDescription;
+            _resultValue.includeSource = includeSource;
+            _resultValue.mirrorReplies = mirrorReplies;
             _resultValue.workspace = workspace;
             return _resultValue;
         }

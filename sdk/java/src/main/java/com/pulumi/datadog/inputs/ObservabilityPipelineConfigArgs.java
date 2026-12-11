@@ -5,6 +5,7 @@ package com.pulumi.datadog.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.datadog.inputs.ObservabilityPipelineConfigAnomalyDetectionArgs;
 import com.pulumi.datadog.inputs.ObservabilityPipelineConfigDestinationArgs;
 import com.pulumi.datadog.inputs.ObservabilityPipelineConfigProcessorGroupArgs;
 import com.pulumi.datadog.inputs.ObservabilityPipelineConfigSourceArgs;
@@ -19,6 +20,21 @@ import javax.annotation.Nullable;
 public final class ObservabilityPipelineConfigArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final ObservabilityPipelineConfigArgs Empty = new ObservabilityPipelineConfigArgs();
+
+    /**
+     * Anomaly detection settings for the pipeline. Only applies to `logs` pipelines.
+     * 
+     */
+    @Import(name="anomalyDetection")
+    private @Nullable Output<ObservabilityPipelineConfigAnomalyDetectionArgs> anomalyDetection;
+
+    /**
+     * @return Anomaly detection settings for the pipeline. Only applies to `logs` pipelines.
+     * 
+     */
+    public Optional<Output<ObservabilityPipelineConfigAnomalyDetectionArgs>> anomalyDetection() {
+        return Optional.ofNullable(this.anomalyDetection);
+    }
 
     /**
      * List of destinations.
@@ -98,6 +114,7 @@ public final class ObservabilityPipelineConfigArgs extends com.pulumi.resources.
     private ObservabilityPipelineConfigArgs() {}
 
     private ObservabilityPipelineConfigArgs(ObservabilityPipelineConfigArgs $) {
+        this.anomalyDetection = $.anomalyDetection;
         this.destinations = $.destinations;
         this.pipelineType = $.pipelineType;
         this.processorGroups = $.processorGroups;
@@ -121,6 +138,27 @@ public final class ObservabilityPipelineConfigArgs extends com.pulumi.resources.
 
         public Builder(ObservabilityPipelineConfigArgs defaults) {
             $ = new ObservabilityPipelineConfigArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param anomalyDetection Anomaly detection settings for the pipeline. Only applies to `logs` pipelines.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder anomalyDetection(@Nullable Output<ObservabilityPipelineConfigAnomalyDetectionArgs> anomalyDetection) {
+            $.anomalyDetection = anomalyDetection;
+            return this;
+        }
+
+        /**
+         * @param anomalyDetection Anomaly detection settings for the pipeline. Only applies to `logs` pipelines.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder anomalyDetection(ObservabilityPipelineConfigAnomalyDetectionArgs anomalyDetection) {
+            return anomalyDetection(Output.of(anomalyDetection));
         }
 
         /**

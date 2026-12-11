@@ -13,6 +13,240 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryCompute struct {
+	// The aggregation methods for event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
+	Aggregation string `pulumi:"aggregation"`
+	// A time interval in milliseconds.
+	Interval *int `pulumi:"interval"`
+	// The measurable attribute to compute.
+	Metric *string `pulumi:"metric"`
+}
+
+// DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeInput is an input type that accepts DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArgs and DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput values.
+// You can construct a concrete instance of `DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeInput` via:
+//
+//	DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArgs{...}
+type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeInput interface {
+	pulumi.Input
+
+	ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput() DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput
+	ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutputWithContext(context.Context) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput
+}
+
+type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArgs struct {
+	// The aggregation methods for event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
+	Aggregation pulumi.StringInput `pulumi:"aggregation"`
+	// A time interval in milliseconds.
+	Interval pulumi.IntPtrInput `pulumi:"interval"`
+	// The measurable attribute to compute.
+	Metric pulumi.StringPtrInput `pulumi:"metric"`
+}
+
+func (DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryCompute)(nil)).Elem()
+}
+
+func (i DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArgs) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput() DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput {
+	return i.ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutputWithContext(context.Background())
+}
+
+func (i DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArgs) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutputWithContext(ctx context.Context) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput)
+}
+
+// DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayInput is an input type that accepts DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArray and DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput values.
+// You can construct a concrete instance of `DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayInput` via:
+//
+//	DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArray{ DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArgs{...} }
+type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayInput interface {
+	pulumi.Input
+
+	ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput() DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput
+	ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutputWithContext(context.Context) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput
+}
+
+type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArray []DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeInput
+
+func (DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryCompute)(nil)).Elem()
+}
+
+func (i DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArray) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput() DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput {
+	return i.ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutputWithContext(context.Background())
+}
+
+func (i DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArray) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutputWithContext(ctx context.Context) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput)
+}
+
+type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput struct{ *pulumi.OutputState }
+
+func (DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryCompute)(nil)).Elem()
+}
+
+func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput() DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput {
+	return o
+}
+
+func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutputWithContext(ctx context.Context) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput {
+	return o
+}
+
+// The aggregation methods for event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
+func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput) Aggregation() pulumi.StringOutput {
+	return o.ApplyT(func(v DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryCompute) string {
+		return v.Aggregation
+	}).(pulumi.StringOutput)
+}
+
+// A time interval in milliseconds.
+func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput) Interval() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryCompute) *int { return v.Interval }).(pulumi.IntPtrOutput)
+}
+
+// The measurable attribute to compute.
+func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput) Metric() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryCompute) *string { return v.Metric }).(pulumi.StringPtrOutput)
+}
+
+type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput struct{ *pulumi.OutputState }
+
+func (DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryCompute)(nil)).Elem()
+}
+
+func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput() DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput {
+	return o
+}
+
+func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutputWithContext(ctx context.Context) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput {
+	return o
+}
+
+func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput) Index(i pulumi.IntInput) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryCompute {
+		return vs[0].([]DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryCompute)[vs[1].(int)]
+	}).(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput)
+}
+
+type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBy struct {
+	// The event facet.
+	Facet string `pulumi:"facet"`
+	// The number of groups to return.
+	Limit *int `pulumi:"limit"`
+	// The options for sorting group by results.
+	Sort *DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBySort `pulumi:"sort"`
+}
+
+// DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByInput is an input type that accepts DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArgs and DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput values.
+// You can construct a concrete instance of `DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByInput` via:
+//
+//	DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArgs{...}
+type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByInput interface {
+	pulumi.Input
+
+	ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput() DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput
+	ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutputWithContext(context.Context) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput
+}
+
+type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArgs struct {
+	// The event facet.
+	Facet pulumi.StringInput `pulumi:"facet"`
+	// The number of groups to return.
+	Limit pulumi.IntPtrInput `pulumi:"limit"`
+	// The options for sorting group by results.
+	Sort DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBySortPtrInput `pulumi:"sort"`
+}
+
+func (DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBy)(nil)).Elem()
+}
+
+func (i DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArgs) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput() DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput {
+	return i.ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutputWithContext(context.Background())
+}
+
+func (i DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArgs) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutputWithContext(ctx context.Context) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput)
+}
+
+// DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayInput is an input type that accepts DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArray and DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput values.
+// You can construct a concrete instance of `DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayInput` via:
+//
+//	DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArray{ DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArgs{...} }
+type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayInput interface {
+	pulumi.Input
+
+	ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput() DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput
+	ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutputWithContext(context.Context) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput
+}
+
+type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArray []DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByInput
+
+func (DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBy)(nil)).Elem()
+}
+
+func (i DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArray) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput() DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput {
+	return i.ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutputWithContext(context.Background())
+}
+
+func (i DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArray) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutputWithContext(ctx context.Context) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput)
+}
+
+type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput struct{ *pulumi.OutputState }
+
+func (DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBy)(nil)).Elem()
+}
+
+func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput() DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput {
+	return o
+}
+
+func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutputWithContext(ctx context.Context) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput {
+	return o
+}
+
+// The event facet.
+func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput) Facet() pulumi.StringOutput {
+	return o.ApplyT(func(v DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBy) string { return v.Facet }).(pulumi.StringOutput)
+}
+
+// The number of groups to return.
+func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput) Limit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBy) *int { return v.Limit }).(pulumi.IntPtrOutput)
+}
+
+// The options for sorting group by results.
+func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput) Sort() DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBySortPtrOutput {
+	return o.ApplyT(func(v DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBy) *DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBySort {
+		return v.Sort
+	}).(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBySortPtrOutput)
+}
+
+type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput struct{ *pulumi.OutputState }
+
+func (DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBy)(nil)).Elem()
+}
+
+func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput() DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput {
+	return o
+}
+
+func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutputWithContext(ctx context.Context) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput {
+	return o
+}
+
+func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput) Index(i pulumi.IntInput) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBy {
+		return vs[0].([]DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBy)[vs[1].(int)]
+	}).(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput)
+}
+
 type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByFields struct {
 	// List of event facets to group by.
 	Fields []string `pulumi:"fields"`
@@ -85512,304 +85746,11 @@ func (o DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitPtrOutpu
 	}).(DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput)
 }
 
-type DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonical struct {
-	// per unit name. If you want to represent megabytes/s, you set 'unit*name' = 'megabyte' and 'per*unit_name = 'second'
-	PerUnitName *string `pulumi:"perUnitName"`
-	// Unit name. It should be in singular form ('megabyte' and not 'megabytes')
-	UnitName *string `pulumi:"unitName"`
-}
-
-// DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalInput is an input type that accepts DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalArgs and DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutput values.
-// You can construct a concrete instance of `DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalInput` via:
-//
-//	DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalArgs{...}
-type DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalInput interface {
-	pulumi.Input
-
-	ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutput() DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutput
-	ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutputWithContext(context.Context) DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutput
-}
-
-type DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalArgs struct {
-	// per unit name. If you want to represent megabytes/s, you set 'unit*name' = 'megabyte' and 'per*unit_name = 'second'
-	PerUnitName pulumi.StringPtrInput `pulumi:"perUnitName"`
-	// Unit name. It should be in singular form ('megabyte' and not 'megabytes')
-	UnitName pulumi.StringPtrInput `pulumi:"unitName"`
-}
-
-func (DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonical)(nil)).Elem()
-}
-
-func (i DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalArgs) ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutput() DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutput {
-	return i.ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutputWithContext(context.Background())
-}
-
-func (i DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalArgs) ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutputWithContext(ctx context.Context) DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutput)
-}
-
-func (i DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalArgs) ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput() DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput {
-	return i.ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutputWithContext(context.Background())
-}
-
-func (i DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalArgs) ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutputWithContext(ctx context.Context) DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutput).ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutputWithContext(ctx)
-}
-
-// DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrInput is an input type that accepts DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalArgs, DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtr and DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput values.
-// You can construct a concrete instance of `DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrInput` via:
-//
-//	        DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalArgs{...}
-//
-//	or:
-//
-//	        nil
-type DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrInput interface {
-	pulumi.Input
-
-	ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput() DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput
-	ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutputWithContext(context.Context) DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput
-}
-
-type dashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrType DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalArgs
-
-func DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtr(v *DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalArgs) DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrInput {
-	return (*dashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrType)(v)
-}
-
-func (*dashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonical)(nil)).Elem()
-}
-
-func (i *dashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrType) ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput() DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput {
-	return i.ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutputWithContext(context.Background())
-}
-
-func (i *dashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrType) ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutputWithContext(ctx context.Context) DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput)
-}
-
-type DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutput struct{ *pulumi.OutputState }
-
-func (DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonical)(nil)).Elem()
-}
-
-func (o DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutput) ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutput() DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutput {
-	return o
-}
-
-func (o DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutput) ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutputWithContext(ctx context.Context) DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutput {
-	return o
-}
-
-func (o DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutput) ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput() DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput {
-	return o.ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutputWithContext(context.Background())
-}
-
-func (o DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutput) ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutputWithContext(ctx context.Context) DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonical) *DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonical {
-		return &v
-	}).(DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput)
-}
-
-// per unit name. If you want to represent megabytes/s, you set 'unit*name' = 'megabyte' and 'per*unit_name = 'second'
-func (o DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutput) PerUnitName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonical) *string {
-		return v.PerUnitName
-	}).(pulumi.StringPtrOutput)
-}
-
-// Unit name. It should be in singular form ('megabyte' and not 'megabytes')
-func (o DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutput) UnitName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonical) *string {
-		return v.UnitName
-	}).(pulumi.StringPtrOutput)
-}
-
-type DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput struct{ *pulumi.OutputState }
-
-func (DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonical)(nil)).Elem()
-}
-
-func (o DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput) ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput() DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput {
-	return o
-}
-
-func (o DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput) ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutputWithContext(ctx context.Context) DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput {
-	return o
-}
-
-func (o DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput) Elem() DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutput {
-	return o.ApplyT(func(v *DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonical) DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonical {
-		if v != nil {
-			return *v
-		}
-		var ret DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonical
-		return ret
-	}).(DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutput)
-}
-
-// per unit name. If you want to represent megabytes/s, you set 'unit*name' = 'megabyte' and 'per*unit_name = 'second'
-func (o DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput) PerUnitName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonical) *string {
-		if v == nil {
-			return nil
-		}
-		return v.PerUnitName
-	}).(pulumi.StringPtrOutput)
-}
-
-// Unit name. It should be in singular form ('megabyte' and not 'megabytes')
-func (o DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput) UnitName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonical) *string {
-		if v == nil {
-			return nil
-		}
-		return v.UnitName
-	}).(pulumi.StringPtrOutput)
-}
-
-type DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustom struct {
-	// Unit label
-	Label string `pulumi:"label"`
-}
-
-// DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomInput is an input type that accepts DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomArgs and DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomOutput values.
-// You can construct a concrete instance of `DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomInput` via:
-//
-//	DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomArgs{...}
-type DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomInput interface {
-	pulumi.Input
-
-	ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomOutput() DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomOutput
-	ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomOutputWithContext(context.Context) DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomOutput
-}
-
-type DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomArgs struct {
-	// Unit label
-	Label pulumi.StringInput `pulumi:"label"`
-}
-
-func (DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustom)(nil)).Elem()
-}
-
-func (i DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomArgs) ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomOutput() DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomOutput {
-	return i.ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomOutputWithContext(context.Background())
-}
-
-func (i DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomArgs) ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomOutputWithContext(ctx context.Context) DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomOutput)
-}
-
-func (i DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomArgs) ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput() DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return i.ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(context.Background())
-}
-
-func (i DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomArgs) ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(ctx context.Context) DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomOutput).ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(ctx)
-}
-
-// DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrInput is an input type that accepts DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomArgs, DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtr and DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput values.
-// You can construct a concrete instance of `DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrInput` via:
-//
-//	        DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomArgs{...}
-//
-//	or:
-//
-//	        nil
-type DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrInput interface {
-	pulumi.Input
-
-	ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput() DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput
-	ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(context.Context) DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput
-}
-
-type dashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrType DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomArgs
-
-func DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtr(v *DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomArgs) DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrInput {
-	return (*dashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrType)(v)
-}
-
-func (*dashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustom)(nil)).Elem()
-}
-
-func (i *dashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrType) ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput() DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return i.ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(context.Background())
-}
-
-func (i *dashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrType) ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(ctx context.Context) DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput)
-}
-
-type DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomOutput struct{ *pulumi.OutputState }
-
-func (DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustom)(nil)).Elem()
-}
-
-func (o DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomOutput) ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomOutput() DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomOutput {
-	return o
-}
-
-func (o DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomOutput) ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomOutputWithContext(ctx context.Context) DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomOutput {
-	return o
-}
-
-func (o DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomOutput) ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput() DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return o.ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(context.Background())
-}
-
-func (o DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomOutput) ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(ctx context.Context) DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustom) *DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustom {
-		return &v
-	}).(DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput)
-}
-
-// Unit label
-func (o DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomOutput) Label() pulumi.StringOutput {
-	return o.ApplyT(func(v DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustom) string { return v.Label }).(pulumi.StringOutput)
-}
-
-type DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput struct{ *pulumi.OutputState }
-
-func (DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustom)(nil)).Elem()
-}
-
-func (o DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput) ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput() DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return o
-}
-
-func (o DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput) ToDashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(ctx context.Context) DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return o
-}
-
-func (o DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput) Elem() DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomOutput {
-	return o.ApplyT(func(v *DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustom) DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustom {
-		if v != nil {
-			return *v
-		}
-		var ret DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustom
-		return ret
-	}).(DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomOutput)
-}
-
-// Unit label
-func (o DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput) Label() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustom) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Label
-	}).(pulumi.StringPtrOutput)
-}
-
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeInput)(nil)).Elem(), DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayInput)(nil)).Elem(), DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByInput)(nil)).Elem(), DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayInput)(nil)).Elem(), DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByFieldsInput)(nil)).Elem(), DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByFieldsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByFieldsPtrInput)(nil)).Elem(), DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByFieldsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByFieldsSortInput)(nil)).Elem(), DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByFieldsSortArgs{})
@@ -86791,10 +86732,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatPtrInput)(nil)).Elem(), DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitInput)(nil)).Elem(), DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitPtrInput)(nil)).Elem(), DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalInput)(nil)).Elem(), DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrInput)(nil)).Elem(), DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomInput)(nil)).Elem(), DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrInput)(nil)).Elem(), DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomArgs{})
+	pulumi.RegisterOutputType(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput{})
+	pulumi.RegisterOutputType(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput{})
+	pulumi.RegisterOutputType(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput{})
+	pulumi.RegisterOutputType(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput{})
 	pulumi.RegisterOutputType(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByFieldsOutput{})
 	pulumi.RegisterOutputType(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByFieldsPtrOutput{})
 	pulumi.RegisterOutputType(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByFieldsSortOutput{})
@@ -87776,8 +87717,4 @@ func init() {
 	pulumi.RegisterOutputType(DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatPtrOutput{})
 	pulumi.RegisterOutputType(DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitOutput{})
 	pulumi.RegisterOutputType(DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitPtrOutput{})
-	pulumi.RegisterOutputType(DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalOutput{})
-	pulumi.RegisterOutputType(DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput{})
-	pulumi.RegisterOutputType(DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomOutput{})
-	pulumi.RegisterOutputType(DashboardV2WidgetTreemapDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput{})
 }

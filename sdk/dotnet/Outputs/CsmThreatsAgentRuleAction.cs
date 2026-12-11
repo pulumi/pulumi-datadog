@@ -18,6 +18,14 @@ namespace Pulumi.Datadog.Outputs
         /// </summary>
         public readonly Outputs.CsmThreatsAgentRuleActionHash? Hash;
         /// <summary>
+        /// Kill action configuration. Kills the process that triggered the rule.
+        /// </summary>
+        public readonly Outputs.CsmThreatsAgentRuleActionKill? Kill;
+        /// <summary>
+        /// Network filter (network isolation) action configuration. Drops or allows the network traffic that matches a BPF filter.
+        /// </summary>
+        public readonly Outputs.CsmThreatsAgentRuleActionNetworkFilter? NetworkFilter;
+        /// <summary>
         /// Set action configuration
         /// </summary>
         public readonly Outputs.CsmThreatsAgentRuleActionSet? Set;
@@ -26,9 +34,15 @@ namespace Pulumi.Datadog.Outputs
         private CsmThreatsAgentRuleAction(
             Outputs.CsmThreatsAgentRuleActionHash? hash,
 
+            Outputs.CsmThreatsAgentRuleActionKill? kill,
+
+            Outputs.CsmThreatsAgentRuleActionNetworkFilter? networkFilter,
+
             Outputs.CsmThreatsAgentRuleActionSet? set)
         {
             Hash = hash;
+            Kill = kill;
+            NetworkFilter = networkFilter;
             Set = set;
         }
     }

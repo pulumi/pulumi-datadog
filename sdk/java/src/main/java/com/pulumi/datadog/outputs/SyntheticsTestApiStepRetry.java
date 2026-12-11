@@ -12,26 +12,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class SyntheticsTestApiStepRetry {
     /**
-     * @return Number of retries needed to consider a location as failed before sending a notification alert. Maximum value: `3` for `api` tests, `2` for `browser` and `mobile` tests. Defaults to `0`.
+     * @return Number of times to retry the step if it fails. Maximum value: `5`. Defaults to `0`.
      * 
      */
     private @Nullable Integer count;
     /**
-     * @return Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+     * @return Interval between a failed step and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
      * 
      */
     private @Nullable Integer interval;
 
     private SyntheticsTestApiStepRetry() {}
     /**
-     * @return Number of retries needed to consider a location as failed before sending a notification alert. Maximum value: `3` for `api` tests, `2` for `browser` and `mobile` tests. Defaults to `0`.
+     * @return Number of times to retry the step if it fails. Maximum value: `5`. Defaults to `0`.
      * 
      */
     public Optional<Integer> count() {
         return Optional.ofNullable(this.count);
     }
     /**
-     * @return Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+     * @return Interval between a failed step and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
      * 
      */
     public Optional<Integer> interval() {

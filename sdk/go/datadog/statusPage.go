@@ -88,7 +88,7 @@ type StatusPage struct {
 	SlackAppIcon pulumi.StringOutput `pulumi:"slackAppIcon"`
 	// Whether Slack subscriber notifications are enabled for the status page.
 	SlackSubscriptionsEnabled pulumi.BoolOutput `pulumi:"slackSubscriptionsEnabled"`
-	// Whether subscriber notifications are enabled for the status page.
+	// Whether the email subscription option is shown on the status page.
 	SubscriptionsEnabled pulumi.BoolOutput `pulumi:"subscriptionsEnabled"`
 	// The type of the status page. Valid values are: public, internal, private. Private pages are only accessible to users allowed by the page's email access policies, managed with `StatusPageEmailAccessPolicy`.
 	Type pulumi.StringOutput `pulumi:"type"`
@@ -172,7 +172,7 @@ type statusPageState struct {
 	SlackAppIcon *string `pulumi:"slackAppIcon"`
 	// Whether Slack subscriber notifications are enabled for the status page.
 	SlackSubscriptionsEnabled *bool `pulumi:"slackSubscriptionsEnabled"`
-	// Whether subscriber notifications are enabled for the status page.
+	// Whether the email subscription option is shown on the status page.
 	SubscriptionsEnabled *bool `pulumi:"subscriptionsEnabled"`
 	// The type of the status page. Valid values are: public, internal, private. Private pages are only accessible to users allowed by the page's email access policies, managed with `StatusPageEmailAccessPolicy`.
 	Type *string `pulumi:"type"`
@@ -215,7 +215,7 @@ type StatusPageState struct {
 	SlackAppIcon pulumi.StringPtrInput
 	// Whether Slack subscriber notifications are enabled for the status page.
 	SlackSubscriptionsEnabled pulumi.BoolPtrInput
-	// Whether subscriber notifications are enabled for the status page.
+	// Whether the email subscription option is shown on the status page.
 	SubscriptionsEnabled pulumi.BoolPtrInput
 	// The type of the status page. Valid values are: public, internal, private. Private pages are only accessible to users allowed by the page's email access policies, managed with `StatusPageEmailAccessPolicy`.
 	Type pulumi.StringPtrInput
@@ -256,7 +256,7 @@ type statusPageArgs struct {
 	SlackAppIcon *string `pulumi:"slackAppIcon"`
 	// Whether Slack subscriber notifications are enabled for the status page.
 	SlackSubscriptionsEnabled *bool `pulumi:"slackSubscriptionsEnabled"`
-	// Whether subscriber notifications are enabled for the status page.
+	// Whether the email subscription option is shown on the status page.
 	SubscriptionsEnabled *bool `pulumi:"subscriptionsEnabled"`
 	// The type of the status page. Valid values are: public, internal, private. Private pages are only accessible to users allowed by the page's email access policies, managed with `StatusPageEmailAccessPolicy`.
 	Type string `pulumi:"type"`
@@ -288,7 +288,7 @@ type StatusPageArgs struct {
 	SlackAppIcon pulumi.StringPtrInput
 	// Whether Slack subscriber notifications are enabled for the status page.
 	SlackSubscriptionsEnabled pulumi.BoolPtrInput
-	// Whether subscriber notifications are enabled for the status page.
+	// Whether the email subscription option is shown on the status page.
 	SubscriptionsEnabled pulumi.BoolPtrInput
 	// The type of the status page. Valid values are: public, internal, private. Private pages are only accessible to users allowed by the page's email access policies, managed with `StatusPageEmailAccessPolicy`.
 	Type pulumi.StringInput
@@ -465,7 +465,7 @@ func (o StatusPageOutput) SlackSubscriptionsEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.BoolOutput { return v.SlackSubscriptionsEnabled }).(pulumi.BoolOutput)
 }
 
-// Whether subscriber notifications are enabled for the status page.
+// Whether the email subscription option is shown on the status page.
 func (o StatusPageOutput) SubscriptionsEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.BoolOutput { return v.SubscriptionsEnabled }).(pulumi.BoolOutput)
 }

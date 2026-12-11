@@ -2,6 +2,8 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
@@ -21,6 +23,11 @@ import * as utilities from "./utilities";
  *     exportPrefix: "datadog_cloud_cost_detailed_usage_export",
  *     exportProjectName: "my-gcp-project",
  *     serviceAccount: "datadog-cost-management@my-gcp-project.iam.gserviceaccount.com",
+ *     cudMetadataConfig: {
+ *         project_id: "my-gcp-project",
+ *         dataset_id: "cud_export",
+ *         table_id: "cud_subscriptions_export",
+ *     },
  * });
  * ```
  *
@@ -84,6 +91,22 @@ export class GcpUcConfig extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
     /**
+     * The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Adding, changing, or removing it updates the account in place. Removing it turns the CUD metadata export off. A CUD metadata config set outside Terraform (for example in the Datadog UI) is ignored until it is declared here or the resource is imported. When the account is replaced, a CUD metadata config set outside Terraform is dropped unless it is declared here. Not available on the Government sites (US1-FED and US2-FED).
+     */
+    declare public readonly cudMetadataConfig: pulumi.Output<outputs.GcpUcConfigCudMetadataConfig | undefined>;
+    /**
+     * The error codes reported for the CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+     */
+    declare public /*out*/ readonly cudMetadataErrorCodes: pulumi.Output<number[]>;
+    /**
+     * The state of the CUD metadata export, for example `pending`, `ok`, or `error`. Not available on the Government sites (US1-FED and US2-FED).
+     */
+    declare public /*out*/ readonly cudMetadataState: pulumi.Output<string>;
+    /**
+     * The timestamp when the CUD metadata export state was last updated. Not available on the Government sites (US1-FED and US2-FED).
+     */
+    declare public /*out*/ readonly cudMetadataStatusUpdatedAt: pulumi.Output<string>;
+    /**
      * The dataset name used for the GCP Usage Cost export.
      */
     declare public /*out*/ readonly dataset: pulumi.Output<string>;
@@ -140,6 +163,10 @@ export class GcpUcConfig extends pulumi.CustomResource {
             resourceInputs["billingAccountId"] = state?.billingAccountId;
             resourceInputs["bucketName"] = state?.bucketName;
             resourceInputs["createdAt"] = state?.createdAt;
+            resourceInputs["cudMetadataConfig"] = state?.cudMetadataConfig;
+            resourceInputs["cudMetadataErrorCodes"] = state?.cudMetadataErrorCodes;
+            resourceInputs["cudMetadataState"] = state?.cudMetadataState;
+            resourceInputs["cudMetadataStatusUpdatedAt"] = state?.cudMetadataStatusUpdatedAt;
             resourceInputs["dataset"] = state?.dataset;
             resourceInputs["errorMessages"] = state?.errorMessages;
             resourceInputs["exportDatasetName"] = state?.exportDatasetName;
@@ -169,11 +196,15 @@ export class GcpUcConfig extends pulumi.CustomResource {
             }
             resourceInputs["billingAccountId"] = args?.billingAccountId;
             resourceInputs["bucketName"] = args?.bucketName;
+            resourceInputs["cudMetadataConfig"] = args?.cudMetadataConfig;
             resourceInputs["exportDatasetName"] = args?.exportDatasetName;
             resourceInputs["exportPrefix"] = args?.exportPrefix;
             resourceInputs["exportProjectName"] = args?.exportProjectName;
             resourceInputs["serviceAccount"] = args?.serviceAccount;
             resourceInputs["createdAt"] = undefined /*out*/;
+            resourceInputs["cudMetadataErrorCodes"] = undefined /*out*/;
+            resourceInputs["cudMetadataState"] = undefined /*out*/;
+            resourceInputs["cudMetadataStatusUpdatedAt"] = undefined /*out*/;
             resourceInputs["dataset"] = undefined /*out*/;
             resourceInputs["errorMessages"] = undefined /*out*/;
             resourceInputs["months"] = undefined /*out*/;
@@ -202,6 +233,22 @@ export interface GcpUcConfigState {
      * The timestamp when the GCP UC configuration was created.
      */
     createdAt?: pulumi.Input<string | undefined>;
+    /**
+     * The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Adding, changing, or removing it updates the account in place. Removing it turns the CUD metadata export off. A CUD metadata config set outside Terraform (for example in the Datadog UI) is ignored until it is declared here or the resource is imported. When the account is replaced, a CUD metadata config set outside Terraform is dropped unless it is declared here. Not available on the Government sites (US1-FED and US2-FED).
+     */
+    cudMetadataConfig?: pulumi.Input<inputs.GcpUcConfigCudMetadataConfig | undefined>;
+    /**
+     * The error codes reported for the CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+     */
+    cudMetadataErrorCodes?: pulumi.Input<pulumi.Input<number>[] | undefined>;
+    /**
+     * The state of the CUD metadata export, for example `pending`, `ok`, or `error`. Not available on the Government sites (US1-FED and US2-FED).
+     */
+    cudMetadataState?: pulumi.Input<string | undefined>;
+    /**
+     * The timestamp when the CUD metadata export state was last updated. Not available on the Government sites (US1-FED and US2-FED).
+     */
+    cudMetadataStatusUpdatedAt?: pulumi.Input<string | undefined>;
     /**
      * The dataset name used for the GCP Usage Cost export.
      */
@@ -256,6 +303,10 @@ export interface GcpUcConfigArgs {
      * The Google Cloud bucket name used to store the Usage Cost export.
      */
     bucketName: pulumi.Input<string>;
+    /**
+     * The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Adding, changing, or removing it updates the account in place. Removing it turns the CUD metadata export off. A CUD metadata config set outside Terraform (for example in the Datadog UI) is ignored until it is declared here or the resource is imported. When the account is replaced, a CUD metadata config set outside Terraform is dropped unless it is declared here. Not available on the Government sites (US1-FED and US2-FED).
+     */
+    cudMetadataConfig?: pulumi.Input<inputs.GcpUcConfigCudMetadataConfig | undefined>;
     /**
      * The export dataset name used for the Google Cloud Usage Cost report.
      */

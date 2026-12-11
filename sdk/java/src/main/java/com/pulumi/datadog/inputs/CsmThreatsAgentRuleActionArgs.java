@@ -6,6 +6,8 @@ package com.pulumi.datadog.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.datadog.inputs.CsmThreatsAgentRuleActionHashArgs;
+import com.pulumi.datadog.inputs.CsmThreatsAgentRuleActionKillArgs;
+import com.pulumi.datadog.inputs.CsmThreatsAgentRuleActionNetworkFilterArgs;
 import com.pulumi.datadog.inputs.CsmThreatsAgentRuleActionSetArgs;
 import java.util.Objects;
 import java.util.Optional;
@@ -32,6 +34,36 @@ public final class CsmThreatsAgentRuleActionArgs extends com.pulumi.resources.Re
     }
 
     /**
+     * Kill action configuration. Kills the process that triggered the rule.
+     * 
+     */
+    @Import(name="kill")
+    private @Nullable Output<CsmThreatsAgentRuleActionKillArgs> kill;
+
+    /**
+     * @return Kill action configuration. Kills the process that triggered the rule.
+     * 
+     */
+    public Optional<Output<CsmThreatsAgentRuleActionKillArgs>> kill() {
+        return Optional.ofNullable(this.kill);
+    }
+
+    /**
+     * Network filter (network isolation) action configuration. Drops or allows the network traffic that matches a BPF filter.
+     * 
+     */
+    @Import(name="networkFilter")
+    private @Nullable Output<CsmThreatsAgentRuleActionNetworkFilterArgs> networkFilter;
+
+    /**
+     * @return Network filter (network isolation) action configuration. Drops or allows the network traffic that matches a BPF filter.
+     * 
+     */
+    public Optional<Output<CsmThreatsAgentRuleActionNetworkFilterArgs>> networkFilter() {
+        return Optional.ofNullable(this.networkFilter);
+    }
+
+    /**
      * Set action configuration
      * 
      */
@@ -50,6 +82,8 @@ public final class CsmThreatsAgentRuleActionArgs extends com.pulumi.resources.Re
 
     private CsmThreatsAgentRuleActionArgs(CsmThreatsAgentRuleActionArgs $) {
         this.hash = $.hash;
+        this.kill = $.kill;
+        this.networkFilter = $.networkFilter;
         this.set = $.set;
     }
 
@@ -90,6 +124,48 @@ public final class CsmThreatsAgentRuleActionArgs extends com.pulumi.resources.Re
          */
         public Builder hash(CsmThreatsAgentRuleActionHashArgs hash) {
             return hash(Output.of(hash));
+        }
+
+        /**
+         * @param kill Kill action configuration. Kills the process that triggered the rule.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder kill(@Nullable Output<CsmThreatsAgentRuleActionKillArgs> kill) {
+            $.kill = kill;
+            return this;
+        }
+
+        /**
+         * @param kill Kill action configuration. Kills the process that triggered the rule.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder kill(CsmThreatsAgentRuleActionKillArgs kill) {
+            return kill(Output.of(kill));
+        }
+
+        /**
+         * @param networkFilter Network filter (network isolation) action configuration. Drops or allows the network traffic that matches a BPF filter.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder networkFilter(@Nullable Output<CsmThreatsAgentRuleActionNetworkFilterArgs> networkFilter) {
+            $.networkFilter = networkFilter;
+            return this;
+        }
+
+        /**
+         * @param networkFilter Network filter (network isolation) action configuration. Drops or allows the network traffic that matches a BPF filter.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder networkFilter(CsmThreatsAgentRuleActionNetworkFilterArgs networkFilter) {
+            return networkFilter(Output.of(networkFilter));
         }
 
         /**

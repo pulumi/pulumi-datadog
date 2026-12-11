@@ -38,6 +38,14 @@ type LookupGcpUcConfigResult struct {
 	CloudAccountId int `pulumi:"cloudAccountId"`
 	// The timestamp when the GCP Usage Cost configuration was created.
 	CreatedAt string `pulumi:"createdAt"`
+	// The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Null when the account has no CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+	CudMetadataConfig GetGcpUcConfigCudMetadataConfig `pulumi:"cudMetadataConfig"`
+	// The error codes reported for the CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+	CudMetadataErrorCodes []int `pulumi:"cudMetadataErrorCodes"`
+	// The state of the CUD metadata export, for example `pending`, `ok`, or `error`. Not available on the Government sites (US1-FED and US2-FED).
+	CudMetadataState string `pulumi:"cudMetadataState"`
+	// The timestamp when the CUD metadata export state was last updated. Not available on the Government sites (US1-FED and US2-FED).
+	CudMetadataStatusUpdatedAt string `pulumi:"cudMetadataStatusUpdatedAt"`
 	// The resolved BigQuery dataset name used for the Usage Cost export.
 	Dataset string `pulumi:"dataset"`
 	// List of error messages if the GCP Usage Cost configuration encountered any issues during setup or data processing.
@@ -108,6 +116,26 @@ func (o LookupGcpUcConfigResultOutput) CloudAccountId() pulumi.IntOutput {
 // The timestamp when the GCP Usage Cost configuration was created.
 func (o LookupGcpUcConfigResultOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupGcpUcConfigResult) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+// The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Null when the account has no CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+func (o LookupGcpUcConfigResultOutput) CudMetadataConfig() GetGcpUcConfigCudMetadataConfigOutput {
+	return o.ApplyT(func(v LookupGcpUcConfigResult) GetGcpUcConfigCudMetadataConfig { return v.CudMetadataConfig }).(GetGcpUcConfigCudMetadataConfigOutput)
+}
+
+// The error codes reported for the CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+func (o LookupGcpUcConfigResultOutput) CudMetadataErrorCodes() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v LookupGcpUcConfigResult) []int { return v.CudMetadataErrorCodes }).(pulumi.IntArrayOutput)
+}
+
+// The state of the CUD metadata export, for example `pending`, `ok`, or `error`. Not available on the Government sites (US1-FED and US2-FED).
+func (o LookupGcpUcConfigResultOutput) CudMetadataState() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupGcpUcConfigResult) string { return v.CudMetadataState }).(pulumi.StringOutput)
+}
+
+// The timestamp when the CUD metadata export state was last updated. Not available on the Government sites (US1-FED and US2-FED).
+func (o LookupGcpUcConfigResultOutput) CudMetadataStatusUpdatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupGcpUcConfigResult) string { return v.CudMetadataStatusUpdatedAt }).(pulumi.StringOutput)
 }
 
 // The resolved BigQuery dataset name used for the Usage Cost export.

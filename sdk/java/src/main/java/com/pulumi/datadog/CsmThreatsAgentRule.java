@@ -45,23 +45,42 @@ import javax.annotation.Nullable;
  *     }}{@code
  * 
  *     public static void stack(Context ctx) }{{@code
+ *         // Warning: the kill action terminates every process that matches the expression.
+ *         // This example uses a dedicated test file and starts disabled. Review the expression before you enable it.
  *         var myAgentRule = new CsmThreatsAgentRule("myAgentRule", CsmThreatsAgentRuleArgs.builder()
- *             .actions(CsmThreatsAgentRuleActionArgs.builder()
- *                 .hash(com.pulumi.datadog.inputs.CsmThreatsAgentRuleActionHashArgs.builder()
- *                     .build())
- *                 .set(com.pulumi.datadog.inputs.CsmThreatsAgentRuleActionSetArgs.builder()
- *                     .name("updated_security_actions")
- *                     .field("exec.file.path")
- *                     .append(false)
- *                     .scope("process")
- *                     .build())
- *                 .build())
  *             .name("my_agent_rule")
- *             .enabled(true)
+ *             .enabled(false)
  *             .description("This is a rule")
- *             .expression("open.file.name == }&#92;{@code "etc/shadow/password}&#92;{@code "")
+ *             .expression("open.file.path == }&#92;{@code "/tmp/terraform-kill-test}&#92;{@code "")
  *             .policyId("jm4-lwh-8cs")
  *             .productTags("compliance_framework:PCI-DSS")
+ *             .actions(            
+ *                 CsmThreatsAgentRuleActionArgs.builder()
+ *                     .set(com.pulumi.datadog.inputs.CsmThreatsAgentRuleActionSetArgs.builder()
+ *                         .name("updated_security_actions")
+ *                         .field("exec.file.path")
+ *                         .append(false)
+ *                         .scope("process")
+ *                         .build())
+ *                     .build(),
+ *                 CsmThreatsAgentRuleActionArgs.builder()
+ *                     .hash(com.pulumi.datadog.inputs.CsmThreatsAgentRuleActionHashArgs.builder()
+ *                         .field("open.file")
+ *                         .build())
+ *                     .build(),
+ *                 CsmThreatsAgentRuleActionArgs.builder()
+ *                     .kill(com.pulumi.datadog.inputs.CsmThreatsAgentRuleActionKillArgs.builder()
+ *                         .signal("SIGKILL")
+ *                         .scope("process")
+ *                         .build())
+ *                     .build(),
+ *                 CsmThreatsAgentRuleActionArgs.builder()
+ *                     .networkFilter(com.pulumi.datadog.inputs.CsmThreatsAgentRuleActionNetworkFilterArgs.builder()
+ *                         .filter("tcp port 4444")
+ *                         .policy("drop")
+ *                         .scope("cgroup")
+ *                         .build())
+ *                     .build())
  *             .build());
  * 
  *     }}{@code
@@ -89,14 +108,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="datadog:index/csmThreatsAgentRule:CsmThreatsAgentRule")
 public class CsmThreatsAgentRule extends com.pulumi.resources.CustomResource {
     /**
-     * The list of actions the rule can perform
+     * The list of actions the rule can perform. Each block holds one action type: set, hash, kill or network_filter.
      * 
      */
     @Export(name="actions", refs={List.class,CsmThreatsAgentRuleAction.class}, tree="[0,1]")
     private Output</* @Nullable */ List<CsmThreatsAgentRuleAction>> actions;
 
     /**
-     * @return The list of actions the rule can perform
+     * @return The list of actions the rule can perform. Each block holds one action type: set, hash, kill or network_filter.
      * 
      */
     public Output<Optional<List<CsmThreatsAgentRuleAction>>> actions() {

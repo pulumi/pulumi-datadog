@@ -17,7 +17,7 @@ public final class SyntheticsTestMobileOptionsListRetry {
      */
     private @Nullable Integer count;
     /**
-     * @return Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+     * @return Interval between a failed test and the next retry in milliseconds. Maximum value: `900000`. Defaults to `300`.
      * 
      */
     private @Nullable Integer interval;
@@ -31,7 +31,7 @@ public final class SyntheticsTestMobileOptionsListRetry {
         return Optional.ofNullable(this.count);
     }
     /**
-     * @return Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+     * @return Interval between a failed test and the next retry in milliseconds. Maximum value: `900000`. Defaults to `300`.
      * 
      */
     public Optional<Integer> interval() {

@@ -10,6 +10,11 @@ export type Channel = import("./channel").Channel;
 export const Channel: typeof import("./channel").Channel = null as any;
 utilities.lazyLoad(exports, ["Channel"], () => require("./channel"));
 
+export { GetIntegrationChannelsArgs, GetIntegrationChannelsResult, GetIntegrationChannelsOutputArgs } from "./getIntegrationChannels";
+export const getIntegrationChannels: typeof import("./getIntegrationChannels").getIntegrationChannels = null as any;
+export const getIntegrationChannelsOutput: typeof import("./getIntegrationChannels").getIntegrationChannelsOutput = null as any;
+utilities.lazyLoad(exports, ["getIntegrationChannels","getIntegrationChannelsOutput"], () => require("./getIntegrationChannels"));
+
 
 const _module = {
     version: utilities.getVersion(),

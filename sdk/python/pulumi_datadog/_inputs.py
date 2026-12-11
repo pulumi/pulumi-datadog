@@ -303,6 +303,10 @@ __all__ = [
     'CsmThreatsAgentRuleActionArgsDict',
     'CsmThreatsAgentRuleActionHashArgs',
     'CsmThreatsAgentRuleActionHashArgsDict',
+    'CsmThreatsAgentRuleActionKillArgs',
+    'CsmThreatsAgentRuleActionKillArgsDict',
+    'CsmThreatsAgentRuleActionNetworkFilterArgs',
+    'CsmThreatsAgentRuleActionNetworkFilterArgsDict',
     'CsmThreatsAgentRuleActionSetArgs',
     'CsmThreatsAgentRuleActionSetArgsDict',
     'CustomAllocationRuleCostsToAllocateArgs',
@@ -6091,6 +6095,8 @@ __all__ = [
     'DowntimeScheduleRecurringScheduleRecurrenceArgsDict',
     'FleetScheduleRuleArgs',
     'FleetScheduleRuleArgsDict',
+    'GcpUcConfigCudMetadataConfigArgs',
+    'GcpUcConfigCudMetadataConfigArgsDict',
     'GithubOidcIdentityMappingClaimMatchersArgs',
     'GithubOidcIdentityMappingClaimMatchersArgsDict',
     'GithubOidcIntakeMappingClaimMatchersArgs',
@@ -6473,6 +6479,8 @@ __all__ = [
     'MonitorVariablesMetricQueryArgsDict',
     'ObservabilityPipelineConfigArgs',
     'ObservabilityPipelineConfigArgsDict',
+    'ObservabilityPipelineConfigAnomalyDetectionArgs',
+    'ObservabilityPipelineConfigAnomalyDetectionArgsDict',
     'ObservabilityPipelineConfigDestinationArgs',
     'ObservabilityPipelineConfigDestinationArgsDict',
     'ObservabilityPipelineConfigDestinationAmazonOpensearchArgs',
@@ -7033,6 +7041,10 @@ __all__ = [
     'ObservabilityPipelineConfigSourceAmazonS3AuthArgsDict',
     'ObservabilityPipelineConfigSourceAmazonS3TlsArgs',
     'ObservabilityPipelineConfigSourceAmazonS3TlsArgsDict',
+    'ObservabilityPipelineConfigSourceCrowdstrikeFdrArgs',
+    'ObservabilityPipelineConfigSourceCrowdstrikeFdrArgsDict',
+    'ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsArgs',
+    'ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsArgsDict',
     'ObservabilityPipelineConfigSourceDatadogAgentArgs',
     'ObservabilityPipelineConfigSourceDatadogAgentArgsDict',
     'ObservabilityPipelineConfigSourceDatadogAgentTlsArgs',
@@ -7123,6 +7135,12 @@ __all__ = [
     'ObservabilityPipelineConfigSourceWebsocketArgsDict',
     'ObservabilityPipelineConfigSourceWebsocketTlsArgs',
     'ObservabilityPipelineConfigSourceWebsocketTlsArgsDict',
+    'OidcIdentityMappingClaimMatcherArgs',
+    'OidcIdentityMappingClaimMatcherArgsDict',
+    'OidcIntakeMappingClaimMatcherArgs',
+    'OidcIntakeMappingClaimMatcherArgsDict',
+    'OidcProviderRequiredClaimArgs',
+    'OidcProviderRequiredClaimArgsDict',
     'OnCallEscalationPolicyStepArgs',
     'OnCallEscalationPolicyStepArgsDict',
     'OnCallEscalationPolicyStepTargetArgs',
@@ -19879,6 +19897,14 @@ class CsmThreatsAgentRuleActionArgsDict(TypedDict):
     """
     Hash action configuration
     """
+    kill: NotRequired[pulumi.Input[Optional['CsmThreatsAgentRuleActionKillArgsDict']]]
+    """
+    Kill action configuration. Kills the process that triggered the rule.
+    """
+    network_filter: NotRequired[pulumi.Input[Optional['CsmThreatsAgentRuleActionNetworkFilterArgsDict']]]
+    """
+    Network filter (network isolation) action configuration. Drops or allows the network traffic that matches a BPF filter.
+    """
     set: NotRequired[pulumi.Input[Optional['CsmThreatsAgentRuleActionSetArgsDict']]]
     """
     Set action configuration
@@ -19888,13 +19914,21 @@ class CsmThreatsAgentRuleActionArgsDict(TypedDict):
 class CsmThreatsAgentRuleActionArgs:
     def __init__(__self__, *,
                  hash: pulumi.Input[Optional['CsmThreatsAgentRuleActionHashArgs']] = None,
+                 kill: pulumi.Input[Optional['CsmThreatsAgentRuleActionKillArgs']] = None,
+                 network_filter: pulumi.Input[Optional['CsmThreatsAgentRuleActionNetworkFilterArgs']] = None,
                  set: pulumi.Input[Optional['CsmThreatsAgentRuleActionSetArgs']] = None):
         """
         :param pulumi.Input['CsmThreatsAgentRuleActionHashArgs'] hash: Hash action configuration
+        :param pulumi.Input['CsmThreatsAgentRuleActionKillArgs'] kill: Kill action configuration. Kills the process that triggered the rule.
+        :param pulumi.Input['CsmThreatsAgentRuleActionNetworkFilterArgs'] network_filter: Network filter (network isolation) action configuration. Drops or allows the network traffic that matches a BPF filter.
         :param pulumi.Input['CsmThreatsAgentRuleActionSetArgs'] set: Set action configuration
         """
         if hash is not None:
             pulumi.set(__self__, "hash", hash)
+        if kill is not None:
+            pulumi.set(__self__, "kill", kill)
+        if network_filter is not None:
+            pulumi.set(__self__, "network_filter", network_filter)
         if set is not None:
             pulumi.set(__self__, "set", set)
 
@@ -19909,6 +19943,30 @@ class CsmThreatsAgentRuleActionArgs:
     @hash.setter
     def hash(self, value: pulumi.Input[Optional['CsmThreatsAgentRuleActionHashArgs']]):
         pulumi.set(self, "hash", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def kill(self) -> pulumi.Input[Optional['CsmThreatsAgentRuleActionKillArgs']]:
+        """
+        Kill action configuration. Kills the process that triggered the rule.
+        """
+        return pulumi.get(self, "kill")
+
+    @kill.setter
+    def kill(self, value: pulumi.Input[Optional['CsmThreatsAgentRuleActionKillArgs']]):
+        pulumi.set(self, "kill", value)
+
+    @_builtins.property
+    @pulumi.getter(name="networkFilter")
+    def network_filter(self) -> pulumi.Input[Optional['CsmThreatsAgentRuleActionNetworkFilterArgs']]:
+        """
+        Network filter (network isolation) action configuration. Drops or allows the network traffic that matches a BPF filter.
+        """
+        return pulumi.get(self, "network_filter")
+
+    @network_filter.setter
+    def network_filter(self, value: pulumi.Input[Optional['CsmThreatsAgentRuleActionNetworkFilterArgs']]):
+        pulumi.set(self, "network_filter", value)
 
     @_builtins.property
     @pulumi.getter
@@ -19950,6 +20008,164 @@ class CsmThreatsAgentRuleActionHashArgs:
     @field.setter
     def field(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "field", value)
+
+
+class CsmThreatsAgentRuleActionKillArgsDict(TypedDict):
+    disable_container_disarmer: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to disable the container disarmer, which stops the kill action when too many distinct containers trigger it.
+    """
+    disable_executable_disarmer: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to disable the executable disarmer, which stops the kill action when too many distinct executables trigger it.
+    """
+    scope: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The scope of the kill action. Valid values are `process`, `cgroup`.
+    """
+    signal: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The signal to send to the process, for example SIGKILL or SIGTERM. Required in a kill action.
+    """
+
+@pulumi.input_type
+class CsmThreatsAgentRuleActionKillArgs:
+    def __init__(__self__, *,
+                 disable_container_disarmer: pulumi.Input[Optional[_builtins.bool]] = None,
+                 disable_executable_disarmer: pulumi.Input[Optional[_builtins.bool]] = None,
+                 scope: pulumi.Input[Optional[_builtins.str]] = None,
+                 signal: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] disable_container_disarmer: Whether to disable the container disarmer, which stops the kill action when too many distinct containers trigger it.
+        :param pulumi.Input[_builtins.bool] disable_executable_disarmer: Whether to disable the executable disarmer, which stops the kill action when too many distinct executables trigger it.
+        :param pulumi.Input[_builtins.str] scope: The scope of the kill action. Valid values are `process`, `cgroup`.
+        :param pulumi.Input[_builtins.str] signal: The signal to send to the process, for example SIGKILL or SIGTERM. Required in a kill action.
+        """
+        if disable_container_disarmer is not None:
+            pulumi.set(__self__, "disable_container_disarmer", disable_container_disarmer)
+        if disable_executable_disarmer is not None:
+            pulumi.set(__self__, "disable_executable_disarmer", disable_executable_disarmer)
+        if scope is not None:
+            pulumi.set(__self__, "scope", scope)
+        if signal is not None:
+            pulumi.set(__self__, "signal", signal)
+
+    @_builtins.property
+    @pulumi.getter(name="disableContainerDisarmer")
+    def disable_container_disarmer(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to disable the container disarmer, which stops the kill action when too many distinct containers trigger it.
+        """
+        return pulumi.get(self, "disable_container_disarmer")
+
+    @disable_container_disarmer.setter
+    def disable_container_disarmer(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "disable_container_disarmer", value)
+
+    @_builtins.property
+    @pulumi.getter(name="disableExecutableDisarmer")
+    def disable_executable_disarmer(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to disable the executable disarmer, which stops the kill action when too many distinct executables trigger it.
+        """
+        return pulumi.get(self, "disable_executable_disarmer")
+
+    @disable_executable_disarmer.setter
+    def disable_executable_disarmer(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "disable_executable_disarmer", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scope(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The scope of the kill action. Valid values are `process`, `cgroup`.
+        """
+        return pulumi.get(self, "scope")
+
+    @scope.setter
+    def scope(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "scope", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def signal(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The signal to send to the process, for example SIGKILL or SIGTERM. Required in a kill action.
+        """
+        return pulumi.get(self, "signal")
+
+    @signal.setter
+    def signal(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "signal", value)
+
+
+class CsmThreatsAgentRuleActionNetworkFilterArgsDict(TypedDict):
+    filter: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The BPF filter expression that selects the network traffic, for example `tcp port 4444`. Required in a network_filter action.
+    """
+    policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The policy to apply to the matching network traffic. Valid values are `drop`, `allow`.
+    """
+    scope: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The scope of the network filter action. Valid values are `process`, `cgroup`.
+    """
+
+@pulumi.input_type
+class CsmThreatsAgentRuleActionNetworkFilterArgs:
+    def __init__(__self__, *,
+                 filter: pulumi.Input[Optional[_builtins.str]] = None,
+                 policy: pulumi.Input[Optional[_builtins.str]] = None,
+                 scope: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] filter: The BPF filter expression that selects the network traffic, for example `tcp port 4444`. Required in a network_filter action.
+        :param pulumi.Input[_builtins.str] policy: The policy to apply to the matching network traffic. Valid values are `drop`, `allow`.
+        :param pulumi.Input[_builtins.str] scope: The scope of the network filter action. Valid values are `process`, `cgroup`.
+        """
+        if filter is not None:
+            pulumi.set(__self__, "filter", filter)
+        if policy is not None:
+            pulumi.set(__self__, "policy", policy)
+        if scope is not None:
+            pulumi.set(__self__, "scope", scope)
+
+    @_builtins.property
+    @pulumi.getter
+    def filter(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The BPF filter expression that selects the network traffic, for example `tcp port 4444`. Required in a network_filter action.
+        """
+        return pulumi.get(self, "filter")
+
+    @filter.setter
+    def filter(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "filter", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The policy to apply to the matching network traffic. Valid values are `drop`, `allow`.
+        """
+        return pulumi.get(self, "policy")
+
+    @policy.setter
+    def policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "policy", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scope(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The scope of the network filter action. Valid values are `process`, `cgroup`.
+        """
+        return pulumi.get(self, "scope")
+
+    @scope.setter
+    def scope(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "scope", value)
 
 
 class CsmThreatsAgentRuleActionSetArgsDict(TypedDict):
@@ -270114,6 +270330,72 @@ class FleetScheduleRuleArgs:
         pulumi.set(self, "timezone", value)
 
 
+class GcpUcConfigCudMetadataConfigArgsDict(TypedDict):
+    dataset_id: pulumi.Input[_builtins.str]
+    """
+    The BigQuery dataset ID of the CUD metadata export.
+    """
+    project_id: pulumi.Input[_builtins.str]
+    """
+    The Google Cloud project ID of the CUD metadata export.
+    """
+    table_id: pulumi.Input[_builtins.str]
+    """
+    The BigQuery table ID of the CUD metadata export. Google Cloud names it `cud_subscriptions_export`. Valid values are `cud_subscriptions_export`.
+    """
+
+@pulumi.input_type
+class GcpUcConfigCudMetadataConfigArgs:
+    def __init__(__self__, *,
+                 dataset_id: pulumi.Input[_builtins.str],
+                 project_id: pulumi.Input[_builtins.str],
+                 table_id: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] dataset_id: The BigQuery dataset ID of the CUD metadata export.
+        :param pulumi.Input[_builtins.str] project_id: The Google Cloud project ID of the CUD metadata export.
+        :param pulumi.Input[_builtins.str] table_id: The BigQuery table ID of the CUD metadata export. Google Cloud names it `cud_subscriptions_export`. Valid values are `cud_subscriptions_export`.
+        """
+        pulumi.set(__self__, "dataset_id", dataset_id)
+        pulumi.set(__self__, "project_id", project_id)
+        pulumi.set(__self__, "table_id", table_id)
+
+    @_builtins.property
+    @pulumi.getter(name="datasetId")
+    def dataset_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The BigQuery dataset ID of the CUD metadata export.
+        """
+        return pulumi.get(self, "dataset_id")
+
+    @dataset_id.setter
+    def dataset_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "dataset_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="projectId")
+    def project_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The Google Cloud project ID of the CUD metadata export.
+        """
+        return pulumi.get(self, "project_id")
+
+    @project_id.setter
+    def project_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "project_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tableId")
+    def table_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The BigQuery table ID of the CUD metadata export. Google Cloud names it `cud_subscriptions_export`. Valid values are `cud_subscriptions_export`.
+        """
+        return pulumi.get(self, "table_id")
+
+    @table_id.setter
+    def table_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "table_id", value)
+
+
 class GithubOidcIdentityMappingClaimMatchersArgsDict(TypedDict):
     sub: pulumi.Input[_builtins.str]
     """
@@ -286662,6 +286944,10 @@ class MonitorVariablesMetricQueryArgs:
 
 
 class ObservabilityPipelineConfigArgsDict(TypedDict):
+    anomaly_detection: NotRequired[pulumi.Input[Optional['ObservabilityPipelineConfigAnomalyDetectionArgsDict']]]
+    """
+    Anomaly detection settings for the pipeline. Only applies to `logs` pipelines.
+    """
     destinations: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ObservabilityPipelineConfigDestinationArgsDict']]]]]
     """
     List of destinations.
@@ -286686,18 +286972,22 @@ class ObservabilityPipelineConfigArgsDict(TypedDict):
 @pulumi.input_type
 class ObservabilityPipelineConfigArgs:
     def __init__(__self__, *,
+                 anomaly_detection: pulumi.Input[Optional['ObservabilityPipelineConfigAnomalyDetectionArgs']] = None,
                  destinations: pulumi.Input[Optional[Sequence[pulumi.Input['ObservabilityPipelineConfigDestinationArgs']]]] = None,
                  pipeline_type: pulumi.Input[Optional[_builtins.str]] = None,
                  processor_groups: pulumi.Input[Optional[Sequence[pulumi.Input['ObservabilityPipelineConfigProcessorGroupArgs']]]] = None,
                  sources: pulumi.Input[Optional[Sequence[pulumi.Input['ObservabilityPipelineConfigSourceArgs']]]] = None,
                  use_legacy_search_syntax: pulumi.Input[Optional[_builtins.bool]] = None):
         """
+        :param pulumi.Input['ObservabilityPipelineConfigAnomalyDetectionArgs'] anomaly_detection: Anomaly detection settings for the pipeline. Only applies to `logs` pipelines.
         :param pulumi.Input[Sequence[pulumi.Input['ObservabilityPipelineConfigDestinationArgs']]] destinations: List of destinations.
         :param pulumi.Input[_builtins.str] pipeline_type: The type of data being ingested. Defaults to `logs` if not specified. Valid values are `logs`, `metrics`, `traces`.
         :param pulumi.Input[Sequence[pulumi.Input['ObservabilityPipelineConfigProcessorGroupArgs']]] processor_groups: A processor group containing common configuration and nested processors.
         :param pulumi.Input[Sequence[pulumi.Input['ObservabilityPipelineConfigSourceArgs']]] sources: List of sources.
         :param pulumi.Input[_builtins.bool] use_legacy_search_syntax: Set to `true` to continue using the legacy search syntax while migrating filter queries. After migrating all queries to the new syntax, set to `false`. The legacy syntax is deprecated and will eventually be removed. Requires Observability Pipelines Worker 2.11 or later. Only applies to `logs` pipelines. This field is ignored for `metrics` pipelines. See https://docs.datadoghq.com/observability*pipelines/guide/upgrade*your*filter*queries*to*the*new*search_syntax/ for more information.
         """
+        if anomaly_detection is not None:
+            pulumi.set(__self__, "anomaly_detection", anomaly_detection)
         if destinations is not None:
             pulumi.set(__self__, "destinations", destinations)
         if pipeline_type is not None:
@@ -286708,6 +286998,18 @@ class ObservabilityPipelineConfigArgs:
             pulumi.set(__self__, "sources", sources)
         if use_legacy_search_syntax is not None:
             pulumi.set(__self__, "use_legacy_search_syntax", use_legacy_search_syntax)
+
+    @_builtins.property
+    @pulumi.getter(name="anomalyDetection")
+    def anomaly_detection(self) -> pulumi.Input[Optional['ObservabilityPipelineConfigAnomalyDetectionArgs']]:
+        """
+        Anomaly detection settings for the pipeline. Only applies to `logs` pipelines.
+        """
+        return pulumi.get(self, "anomaly_detection")
+
+    @anomaly_detection.setter
+    def anomaly_detection(self, value: pulumi.Input[Optional['ObservabilityPipelineConfigAnomalyDetectionArgs']]):
+        pulumi.set(self, "anomaly_detection", value)
 
     @_builtins.property
     @pulumi.getter
@@ -286768,6 +287070,34 @@ class ObservabilityPipelineConfigArgs:
     @use_legacy_search_syntax.setter
     def use_legacy_search_syntax(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "use_legacy_search_syntax", value)
+
+
+class ObservabilityPipelineConfigAnomalyDetectionArgsDict(TypedDict):
+    enabled: pulumi.Input[_builtins.bool]
+    """
+    Whether anomaly detection is enabled for the pipeline.
+    """
+
+@pulumi.input_type
+class ObservabilityPipelineConfigAnomalyDetectionArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[_builtins.bool]):
+        """
+        :param pulumi.Input[_builtins.bool] enabled: Whether anomaly detection is enabled for the pipeline.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether anomaly detection is enabled for the pipeline.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "enabled", value)
 
 
 class ObservabilityPipelineConfigDestinationArgsDict(TypedDict):
@@ -306822,6 +307152,10 @@ class ObservabilityPipelineConfigSourceArgsDict(TypedDict):
     """
     The `amazon_s3` source ingests logs from an Amazon S3 bucket. It supports AWS authentication, TLS encryption, and configurable compression.
     """
+    crowdstrike_fdr: NotRequired[pulumi.Input[Optional['ObservabilityPipelineConfigSourceCrowdstrikeFdrArgsDict']]]
+    """
+    The `crowdstrike_fdr` source ingests CrowdStrike Falcon Data Replicator (FDR) data. It reads file notifications from the CrowdStrike-managed SQS queue for your FDR feed and downloads the referenced objects from the CrowdStrike-managed S3 bucket.
+    """
     datadog_agents: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ObservabilityPipelineConfigSourceDatadogAgentArgsDict']]]]]
     """
     The `datadog_agent` source collects logs from the Datadog Agent.
@@ -306897,6 +307231,7 @@ class ObservabilityPipelineConfigSourceArgs:
                  id: pulumi.Input[_builtins.str],
                  amazon_data_firehoses: pulumi.Input[Optional[Sequence[pulumi.Input['ObservabilityPipelineConfigSourceAmazonDataFirehoseArgs']]]] = None,
                  amazon_s3s: pulumi.Input[Optional[Sequence[pulumi.Input['ObservabilityPipelineConfigSourceAmazonS3Args']]]] = None,
+                 crowdstrike_fdr: pulumi.Input[Optional['ObservabilityPipelineConfigSourceCrowdstrikeFdrArgs']] = None,
                  datadog_agents: pulumi.Input[Optional[Sequence[pulumi.Input['ObservabilityPipelineConfigSourceDatadogAgentArgs']]]] = None,
                  fluent_bits: pulumi.Input[Optional[Sequence[pulumi.Input['ObservabilityPipelineConfigSourceFluentBitArgs']]]] = None,
                  fluentds: pulumi.Input[Optional[Sequence[pulumi.Input['ObservabilityPipelineConfigSourceFluentdArgs']]]] = None,
@@ -306918,6 +307253,7 @@ class ObservabilityPipelineConfigSourceArgs:
         :param pulumi.Input[_builtins.str] id: The unique identifier for this source.
         :param pulumi.Input[Sequence[pulumi.Input['ObservabilityPipelineConfigSourceAmazonDataFirehoseArgs']]] amazon_data_firehoses: The `amazon_data_firehose` source ingests logs from AWS Data Firehose.
         :param pulumi.Input[Sequence[pulumi.Input['ObservabilityPipelineConfigSourceAmazonS3Args']]] amazon_s3s: The `amazon_s3` source ingests logs from an Amazon S3 bucket. It supports AWS authentication, TLS encryption, and configurable compression.
+        :param pulumi.Input['ObservabilityPipelineConfigSourceCrowdstrikeFdrArgs'] crowdstrike_fdr: The `crowdstrike_fdr` source ingests CrowdStrike Falcon Data Replicator (FDR) data. It reads file notifications from the CrowdStrike-managed SQS queue for your FDR feed and downloads the referenced objects from the CrowdStrike-managed S3 bucket.
         :param pulumi.Input[Sequence[pulumi.Input['ObservabilityPipelineConfigSourceDatadogAgentArgs']]] datadog_agents: The `datadog_agent` source collects logs from the Datadog Agent.
         :param pulumi.Input[Sequence[pulumi.Input['ObservabilityPipelineConfigSourceFluentBitArgs']]] fluent_bits: The `fluent_bit` source ingests logs from Fluent Bit.
         :param pulumi.Input[Sequence[pulumi.Input['ObservabilityPipelineConfigSourceFluentdArgs']]] fluentds: The `fluentd` source ingests logs from a Fluentd-compatible service.
@@ -306941,6 +307277,8 @@ class ObservabilityPipelineConfigSourceArgs:
             pulumi.set(__self__, "amazon_data_firehoses", amazon_data_firehoses)
         if amazon_s3s is not None:
             pulumi.set(__self__, "amazon_s3s", amazon_s3s)
+        if crowdstrike_fdr is not None:
+            pulumi.set(__self__, "crowdstrike_fdr", crowdstrike_fdr)
         if datadog_agents is not None:
             pulumi.set(__self__, "datadog_agents", datadog_agents)
         if fluent_bits is not None:
@@ -307011,6 +307349,18 @@ class ObservabilityPipelineConfigSourceArgs:
     @amazon_s3s.setter
     def amazon_s3s(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ObservabilityPipelineConfigSourceAmazonS3Args']]]]):
         pulumi.set(self, "amazon_s3s", value)
+
+    @_builtins.property
+    @pulumi.getter(name="crowdstrikeFdr")
+    def crowdstrike_fdr(self) -> pulumi.Input[Optional['ObservabilityPipelineConfigSourceCrowdstrikeFdrArgs']]:
+        """
+        The `crowdstrike_fdr` source ingests CrowdStrike Falcon Data Replicator (FDR) data. It reads file notifications from the CrowdStrike-managed SQS queue for your FDR feed and downloads the referenced objects from the CrowdStrike-managed S3 bucket.
+        """
+        return pulumi.get(self, "crowdstrike_fdr")
+
+    @crowdstrike_fdr.setter
+    def crowdstrike_fdr(self, value: pulumi.Input[Optional['ObservabilityPipelineConfigSourceCrowdstrikeFdrArgs']]):
+        pulumi.set(self, "crowdstrike_fdr", value)
 
     @_builtins.property
     @pulumi.getter(name="datadogAgents")
@@ -307640,6 +307990,262 @@ class ObservabilityPipelineConfigSourceAmazonS3TlsArgsDict(TypedDict):
 
 @pulumi.input_type
 class ObservabilityPipelineConfigSourceAmazonS3TlsArgs:
+    def __init__(__self__, *,
+                 crt_file: pulumi.Input[_builtins.str],
+                 ca_file: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_file: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_pass_key: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] crt_file: Path to the TLS client certificate file used to authenticate the pipeline component with upstream or downstream services.
+        :param pulumi.Input[_builtins.str] ca_file: Path to the Certificate Authority (CA) file used to validate the server's TLS certificate.
+        :param pulumi.Input[_builtins.str] key_file: Path to the private key file associated with the TLS client certificate. Used for mutual TLS authentication.
+        :param pulumi.Input[_builtins.str] key_pass_key: Name of the environment variable or secret that holds the passphrase for the private key file.
+        """
+        pulumi.set(__self__, "crt_file", crt_file)
+        if ca_file is not None:
+            pulumi.set(__self__, "ca_file", ca_file)
+        if key_file is not None:
+            pulumi.set(__self__, "key_file", key_file)
+        if key_pass_key is not None:
+            pulumi.set(__self__, "key_pass_key", key_pass_key)
+
+    @_builtins.property
+    @pulumi.getter(name="crtFile")
+    def crt_file(self) -> pulumi.Input[_builtins.str]:
+        """
+        Path to the TLS client certificate file used to authenticate the pipeline component with upstream or downstream services.
+        """
+        return pulumi.get(self, "crt_file")
+
+    @crt_file.setter
+    def crt_file(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "crt_file", value)
+
+    @_builtins.property
+    @pulumi.getter(name="caFile")
+    def ca_file(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Path to the Certificate Authority (CA) file used to validate the server's TLS certificate.
+        """
+        return pulumi.get(self, "ca_file")
+
+    @ca_file.setter
+    def ca_file(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ca_file", value)
+
+    @_builtins.property
+    @pulumi.getter(name="keyFile")
+    def key_file(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Path to the private key file associated with the TLS client certificate. Used for mutual TLS authentication.
+        """
+        return pulumi.get(self, "key_file")
+
+    @key_file.setter
+    def key_file(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key_file", value)
+
+    @_builtins.property
+    @pulumi.getter(name="keyPassKey")
+    def key_pass_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Name of the environment variable or secret that holds the passphrase for the private key file.
+        """
+        return pulumi.get(self, "key_pass_key")
+
+    @key_pass_key.setter
+    def key_pass_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key_pass_key", value)
+
+
+class ObservabilityPipelineConfigSourceCrowdstrikeFdrArgsDict(TypedDict):
+    region: pulumi.Input[_builtins.str]
+    """
+    AWS region of the FDR feed's SQS queue and S3 bucket.
+    """
+    access_key_id_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Name of the environment variable or secret that holds the AWS access key ID that CrowdStrike generated for the FDR feed.
+    """
+    client_concurrency: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Number of concurrent tasks polling the SQS queue. Defaults to the number of Worker threads.
+    """
+    max_number_of_messages: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Maximum number of SQS messages to receive per poll. Each message can reference multiple files. Defaults to 1.
+    """
+    secret_access_key_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Name of the environment variable or secret that holds the AWS secret access key that CrowdStrike generated for the FDR feed.
+    """
+    tls: NotRequired[pulumi.Input[Optional['ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsArgsDict']]]
+    """
+    Configuration for enabling TLS encryption between the pipeline component and external services.
+    """
+    url_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Name of the environment variable or secret that holds the URL of the FDR feed's SQS queue.
+    """
+    visibility_timeout_secs: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Number of seconds a received SQS message is hidden from other consumers. Set it higher than the time needed to download and process the largest FDR file. `0` makes a message visible to other consumers right away, which can cause duplicate logs. Defaults to `600` (10 minutes) for Worker version 2.27.0 and later, and `300` (5 minutes) for earlier supported versions.
+    """
+
+@pulumi.input_type
+class ObservabilityPipelineConfigSourceCrowdstrikeFdrArgs:
+    def __init__(__self__, *,
+                 region: pulumi.Input[_builtins.str],
+                 access_key_id_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_concurrency: pulumi.Input[Optional[_builtins.int]] = None,
+                 max_number_of_messages: pulumi.Input[Optional[_builtins.int]] = None,
+                 secret_access_key_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 tls: pulumi.Input[Optional['ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsArgs']] = None,
+                 url_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 visibility_timeout_secs: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.str] region: AWS region of the FDR feed's SQS queue and S3 bucket.
+        :param pulumi.Input[_builtins.str] access_key_id_key: Name of the environment variable or secret that holds the AWS access key ID that CrowdStrike generated for the FDR feed.
+        :param pulumi.Input[_builtins.int] client_concurrency: Number of concurrent tasks polling the SQS queue. Defaults to the number of Worker threads.
+        :param pulumi.Input[_builtins.int] max_number_of_messages: Maximum number of SQS messages to receive per poll. Each message can reference multiple files. Defaults to 1.
+        :param pulumi.Input[_builtins.str] secret_access_key_key: Name of the environment variable or secret that holds the AWS secret access key that CrowdStrike generated for the FDR feed.
+        :param pulumi.Input['ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsArgs'] tls: Configuration for enabling TLS encryption between the pipeline component and external services.
+        :param pulumi.Input[_builtins.str] url_key: Name of the environment variable or secret that holds the URL of the FDR feed's SQS queue.
+        :param pulumi.Input[_builtins.int] visibility_timeout_secs: Number of seconds a received SQS message is hidden from other consumers. Set it higher than the time needed to download and process the largest FDR file. `0` makes a message visible to other consumers right away, which can cause duplicate logs. Defaults to `600` (10 minutes) for Worker version 2.27.0 and later, and `300` (5 minutes) for earlier supported versions.
+        """
+        pulumi.set(__self__, "region", region)
+        if access_key_id_key is not None:
+            pulumi.set(__self__, "access_key_id_key", access_key_id_key)
+        if client_concurrency is not None:
+            pulumi.set(__self__, "client_concurrency", client_concurrency)
+        if max_number_of_messages is not None:
+            pulumi.set(__self__, "max_number_of_messages", max_number_of_messages)
+        if secret_access_key_key is not None:
+            pulumi.set(__self__, "secret_access_key_key", secret_access_key_key)
+        if tls is not None:
+            pulumi.set(__self__, "tls", tls)
+        if url_key is not None:
+            pulumi.set(__self__, "url_key", url_key)
+        if visibility_timeout_secs is not None:
+            pulumi.set(__self__, "visibility_timeout_secs", visibility_timeout_secs)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[_builtins.str]:
+        """
+        AWS region of the FDR feed's SQS queue and S3 bucket.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "region", value)
+
+    @_builtins.property
+    @pulumi.getter(name="accessKeyIdKey")
+    def access_key_id_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Name of the environment variable or secret that holds the AWS access key ID that CrowdStrike generated for the FDR feed.
+        """
+        return pulumi.get(self, "access_key_id_key")
+
+    @access_key_id_key.setter
+    def access_key_id_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "access_key_id_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientConcurrency")
+    def client_concurrency(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Number of concurrent tasks polling the SQS queue. Defaults to the number of Worker threads.
+        """
+        return pulumi.get(self, "client_concurrency")
+
+    @client_concurrency.setter
+    def client_concurrency(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "client_concurrency", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxNumberOfMessages")
+    def max_number_of_messages(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum number of SQS messages to receive per poll. Each message can reference multiple files. Defaults to 1.
+        """
+        return pulumi.get(self, "max_number_of_messages")
+
+    @max_number_of_messages.setter
+    def max_number_of_messages(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_number_of_messages", value)
+
+    @_builtins.property
+    @pulumi.getter(name="secretAccessKeyKey")
+    def secret_access_key_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Name of the environment variable or secret that holds the AWS secret access key that CrowdStrike generated for the FDR feed.
+        """
+        return pulumi.get(self, "secret_access_key_key")
+
+    @secret_access_key_key.setter
+    def secret_access_key_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "secret_access_key_key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def tls(self) -> pulumi.Input[Optional['ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsArgs']]:
+        """
+        Configuration for enabling TLS encryption between the pipeline component and external services.
+        """
+        return pulumi.get(self, "tls")
+
+    @tls.setter
+    def tls(self, value: pulumi.Input[Optional['ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsArgs']]):
+        pulumi.set(self, "tls", value)
+
+    @_builtins.property
+    @pulumi.getter(name="urlKey")
+    def url_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Name of the environment variable or secret that holds the URL of the FDR feed's SQS queue.
+        """
+        return pulumi.get(self, "url_key")
+
+    @url_key.setter
+    def url_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "url_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="visibilityTimeoutSecs")
+    def visibility_timeout_secs(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Number of seconds a received SQS message is hidden from other consumers. Set it higher than the time needed to download and process the largest FDR file. `0` makes a message visible to other consumers right away, which can cause duplicate logs. Defaults to `600` (10 minutes) for Worker version 2.27.0 and later, and `300` (5 minutes) for earlier supported versions.
+        """
+        return pulumi.get(self, "visibility_timeout_secs")
+
+    @visibility_timeout_secs.setter
+    def visibility_timeout_secs(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "visibility_timeout_secs", value)
+
+
+class ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsArgsDict(TypedDict):
+    crt_file: pulumi.Input[_builtins.str]
+    """
+    Path to the TLS client certificate file used to authenticate the pipeline component with upstream or downstream services.
+    """
+    ca_file: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Path to the Certificate Authority (CA) file used to validate the server's TLS certificate.
+    """
+    key_file: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Path to the private key file associated with the TLS client certificate. Used for mutual TLS authentication.
+    """
+    key_pass_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Name of the environment variable or secret that holds the passphrase for the private key file.
+    """
+
+@pulumi.input_type
+class ObservabilityPipelineConfigSourceCrowdstrikeFdrTlsArgs:
     def __init__(__self__, *,
                  crt_file: pulumi.Input[_builtins.str],
                  ca_file: pulumi.Input[Optional[_builtins.str]] = None,
@@ -311590,6 +312196,207 @@ class ObservabilityPipelineConfigSourceWebsocketTlsArgs:
         pulumi.set(self, "key_pass_key", value)
 
 
+class OidcIdentityMappingClaimMatcherArgsDict(TypedDict):
+    claim: pulumi.Input[_builtins.str]
+    """
+    Name of the token claim.
+    """
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    Accepted values for this claim.
+    """
+    mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+    """
+
+@pulumi.input_type
+class OidcIdentityMappingClaimMatcherArgs:
+    def __init__(__self__, *,
+                 claim: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 mode: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] claim: Name of the token claim.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Accepted values for this claim.
+        :param pulumi.Input[_builtins.str] mode: Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+        """
+        pulumi.set(__self__, "claim", claim)
+        pulumi.set(__self__, "values", values)
+        if mode is not None:
+            pulumi.set(__self__, "mode", mode)
+
+    @_builtins.property
+    @pulumi.getter
+    def claim(self) -> pulumi.Input[_builtins.str]:
+        """
+        Name of the token claim.
+        """
+        return pulumi.get(self, "claim")
+
+    @claim.setter
+    def claim(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "claim", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        Accepted values for this claim.
+        """
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "values", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+        """
+        return pulumi.get(self, "mode")
+
+    @mode.setter
+    def mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mode", value)
+
+
+class OidcIntakeMappingClaimMatcherArgsDict(TypedDict):
+    claim: pulumi.Input[_builtins.str]
+    """
+    Name of the token claim.
+    """
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    Accepted values for this claim.
+    """
+    mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+    """
+
+@pulumi.input_type
+class OidcIntakeMappingClaimMatcherArgs:
+    def __init__(__self__, *,
+                 claim: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 mode: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] claim: Name of the token claim.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Accepted values for this claim.
+        :param pulumi.Input[_builtins.str] mode: Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+        """
+        pulumi.set(__self__, "claim", claim)
+        pulumi.set(__self__, "values", values)
+        if mode is not None:
+            pulumi.set(__self__, "mode", mode)
+
+    @_builtins.property
+    @pulumi.getter
+    def claim(self) -> pulumi.Input[_builtins.str]:
+        """
+        Name of the token claim.
+        """
+        return pulumi.get(self, "claim")
+
+    @claim.setter
+    def claim(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "claim", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        Accepted values for this claim.
+        """
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "values", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+        """
+        return pulumi.get(self, "mode")
+
+    @mode.setter
+    def mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mode", value)
+
+
+class OidcProviderRequiredClaimArgsDict(TypedDict):
+    claim: pulumi.Input[_builtins.str]
+    """
+    Name of the token claim.
+    """
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    Accepted values for this claim.
+    """
+    mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+    """
+
+@pulumi.input_type
+class OidcProviderRequiredClaimArgs:
+    def __init__(__self__, *,
+                 claim: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 mode: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] claim: Name of the token claim.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Accepted values for this claim.
+        :param pulumi.Input[_builtins.str] mode: Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+        """
+        pulumi.set(__self__, "claim", claim)
+        pulumi.set(__self__, "values", values)
+        if mode is not None:
+            pulumi.set(__self__, "mode", mode)
+
+    @_builtins.property
+    @pulumi.getter
+    def claim(self) -> pulumi.Input[_builtins.str]:
+        """
+        Name of the token claim.
+        """
+        return pulumi.get(self, "claim")
+
+    @claim.setter
+    def claim(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "claim", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        Accepted values for this claim.
+        """
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "values", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+        """
+        return pulumi.get(self, "mode")
+
+    @mode.setter
+    def mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mode", value)
+
+
 class OnCallEscalationPolicyStepArgsDict(TypedDict):
     escalate_after_seconds: pulumi.Input[_builtins.int]
     """
@@ -312549,6 +313356,18 @@ class OnCallTeamRoutingRulesRuleActionSendSlackMessageArgsDict(TypedDict):
     """
     Slack channel ID.
     """
+    include_description: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to include the page description in the Slack message. Defaults to `false`.
+    """
+    include_source: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to include the page source in the Slack message. Defaults to `false`.
+    """
+    mirror_replies: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to mirror replies in the Slack thread to the page timeline. Defaults to `false`.
+    """
     workspace: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Slack workspace ID.
@@ -312558,13 +313377,25 @@ class OnCallTeamRoutingRulesRuleActionSendSlackMessageArgsDict(TypedDict):
 class OnCallTeamRoutingRulesRuleActionSendSlackMessageArgs:
     def __init__(__self__, *,
                  channel: pulumi.Input[Optional[_builtins.str]] = None,
+                 include_description: pulumi.Input[Optional[_builtins.bool]] = None,
+                 include_source: pulumi.Input[Optional[_builtins.bool]] = None,
+                 mirror_replies: pulumi.Input[Optional[_builtins.bool]] = None,
                  workspace: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] channel: Slack channel ID.
+        :param pulumi.Input[_builtins.bool] include_description: Whether to include the page description in the Slack message. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] include_source: Whether to include the page source in the Slack message. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] mirror_replies: Whether to mirror replies in the Slack thread to the page timeline. Defaults to `false`.
         :param pulumi.Input[_builtins.str] workspace: Slack workspace ID.
         """
         if channel is not None:
             pulumi.set(__self__, "channel", channel)
+        if include_description is not None:
+            pulumi.set(__self__, "include_description", include_description)
+        if include_source is not None:
+            pulumi.set(__self__, "include_source", include_source)
+        if mirror_replies is not None:
+            pulumi.set(__self__, "mirror_replies", mirror_replies)
         if workspace is not None:
             pulumi.set(__self__, "workspace", workspace)
 
@@ -312579,6 +313410,42 @@ class OnCallTeamRoutingRulesRuleActionSendSlackMessageArgs:
     @channel.setter
     def channel(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "channel", value)
+
+    @_builtins.property
+    @pulumi.getter(name="includeDescription")
+    def include_description(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to include the page description in the Slack message. Defaults to `false`.
+        """
+        return pulumi.get(self, "include_description")
+
+    @include_description.setter
+    def include_description(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "include_description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="includeSource")
+    def include_source(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to include the page source in the Slack message. Defaults to `false`.
+        """
+        return pulumi.get(self, "include_source")
+
+    @include_source.setter
+    def include_source(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "include_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mirrorReplies")
+    def mirror_replies(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to mirror replies in the Slack thread to the page timeline. Defaults to `false`.
+        """
+        return pulumi.get(self, "mirror_replies")
+
+    @mirror_replies.setter
+    def mirror_replies(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "mirror_replies", value)
 
     @_builtins.property
     @pulumi.getter
@@ -463256,11 +464123,11 @@ class SyntheticsTestApiStepRequestProxyArgs:
 class SyntheticsTestApiStepRetryArgsDict(TypedDict):
     count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Number of retries needed to consider a location as failed before sending a notification alert. Maximum value: `3` for `api` tests, `2` for `browser` and `mobile` tests. Defaults to `0`.
+    Number of times to retry the step if it fails. Maximum value: `5`. Defaults to `0`.
     """
     interval: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+    Interval between a failed step and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
     """
 
 @pulumi.input_type
@@ -463269,8 +464136,8 @@ class SyntheticsTestApiStepRetryArgs:
                  count: pulumi.Input[Optional[_builtins.int]] = None,
                  interval: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.int] count: Number of retries needed to consider a location as failed before sending a notification alert. Maximum value: `3` for `api` tests, `2` for `browser` and `mobile` tests. Defaults to `0`.
-        :param pulumi.Input[_builtins.int] interval: Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+        :param pulumi.Input[_builtins.int] count: Number of times to retry the step if it fails. Maximum value: `5`. Defaults to `0`.
+        :param pulumi.Input[_builtins.int] interval: Interval between a failed step and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
         """
         if count is not None:
             pulumi.set(__self__, "count", count)
@@ -463281,7 +464148,7 @@ class SyntheticsTestApiStepRetryArgs:
     @pulumi.getter
     def count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Number of retries needed to consider a location as failed before sending a notification alert. Maximum value: `3` for `api` tests, `2` for `browser` and `mobile` tests. Defaults to `0`.
+        Number of times to retry the step if it fails. Maximum value: `5`. Defaults to `0`.
         """
         return pulumi.get(self, "count")
 
@@ -463293,7 +464160,7 @@ class SyntheticsTestApiStepRetryArgs:
     @pulumi.getter
     def interval(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+        Interval between a failed step and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
         """
         return pulumi.get(self, "interval")
 
@@ -465532,7 +466399,7 @@ class SyntheticsTestMobileOptionsListRetryArgsDict(TypedDict):
     """
     interval: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+    Interval between a failed test and the next retry in milliseconds. Maximum value: `900000`. Defaults to `300`.
     """
 
 @pulumi.input_type
@@ -465542,7 +466409,7 @@ class SyntheticsTestMobileOptionsListRetryArgs:
                  interval: pulumi.Input[Optional[_builtins.int]] = None):
         """
         :param pulumi.Input[_builtins.int] count: Number of retries needed to consider a location as failed before sending a notification alert. Maximum value: `3` for `api` tests, `2` for `browser` and `mobile` tests. Defaults to `0`.
-        :param pulumi.Input[_builtins.int] interval: Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+        :param pulumi.Input[_builtins.int] interval: Interval between a failed test and the next retry in milliseconds. Maximum value: `900000`. Defaults to `300`.
         """
         if count is not None:
             pulumi.set(__self__, "count", count)
@@ -465565,7 +466432,7 @@ class SyntheticsTestMobileOptionsListRetryArgs:
     @pulumi.getter
     def interval(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+        Interval between a failed test and the next retry in milliseconds. Maximum value: `900000`. Defaults to `300`.
         """
         return pulumi.get(self, "interval")
 
@@ -467059,7 +467926,7 @@ class SyntheticsTestOptionsListRetryArgsDict(TypedDict):
     """
     interval: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+    Interval between a failed test and the next retry in milliseconds. Maximum value: `900000`. Defaults to `300`.
     """
 
 @pulumi.input_type
@@ -467069,7 +467936,7 @@ class SyntheticsTestOptionsListRetryArgs:
                  interval: pulumi.Input[Optional[_builtins.int]] = None):
         """
         :param pulumi.Input[_builtins.int] count: Number of retries needed to consider a location as failed before sending a notification alert. Maximum value: `3` for `api` tests, `2` for `browser` and `mobile` tests. Defaults to `0`.
-        :param pulumi.Input[_builtins.int] interval: Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+        :param pulumi.Input[_builtins.int] interval: Interval between a failed test and the next retry in milliseconds. Maximum value: `900000`. Defaults to `300`.
         """
         if count is not None:
             pulumi.set(__self__, "count", count)
@@ -467092,7 +467959,7 @@ class SyntheticsTestOptionsListRetryArgs:
     @pulumi.getter
     def interval(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+        Interval between a failed test and the next retry in milliseconds. Maximum value: `900000`. Defaults to `300`.
         """
         return pulumi.get(self, "interval")
 

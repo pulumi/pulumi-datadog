@@ -22303,6 +22303,10 @@ func (o CostCustomForecastEntryTagFilterArrayOutput) Index(i pulumi.IntInput) Co
 type CsmThreatsAgentRuleAction struct {
 	// Hash action configuration
 	Hash *CsmThreatsAgentRuleActionHash `pulumi:"hash"`
+	// Kill action configuration. Kills the process that triggered the rule.
+	Kill *CsmThreatsAgentRuleActionKill `pulumi:"kill"`
+	// Network filter (network isolation) action configuration. Drops or allows the network traffic that matches a BPF filter.
+	NetworkFilter *CsmThreatsAgentRuleActionNetworkFilter `pulumi:"networkFilter"`
 	// Set action configuration
 	Set *CsmThreatsAgentRuleActionSet `pulumi:"set"`
 }
@@ -22321,6 +22325,10 @@ type CsmThreatsAgentRuleActionInput interface {
 type CsmThreatsAgentRuleActionArgs struct {
 	// Hash action configuration
 	Hash CsmThreatsAgentRuleActionHashPtrInput `pulumi:"hash"`
+	// Kill action configuration. Kills the process that triggered the rule.
+	Kill CsmThreatsAgentRuleActionKillPtrInput `pulumi:"kill"`
+	// Network filter (network isolation) action configuration. Drops or allows the network traffic that matches a BPF filter.
+	NetworkFilter CsmThreatsAgentRuleActionNetworkFilterPtrInput `pulumi:"networkFilter"`
 	// Set action configuration
 	Set CsmThreatsAgentRuleActionSetPtrInput `pulumi:"set"`
 }
@@ -22379,6 +22387,16 @@ func (o CsmThreatsAgentRuleActionOutput) ToCsmThreatsAgentRuleActionOutputWithCo
 // Hash action configuration
 func (o CsmThreatsAgentRuleActionOutput) Hash() CsmThreatsAgentRuleActionHashPtrOutput {
 	return o.ApplyT(func(v CsmThreatsAgentRuleAction) *CsmThreatsAgentRuleActionHash { return v.Hash }).(CsmThreatsAgentRuleActionHashPtrOutput)
+}
+
+// Kill action configuration. Kills the process that triggered the rule.
+func (o CsmThreatsAgentRuleActionOutput) Kill() CsmThreatsAgentRuleActionKillPtrOutput {
+	return o.ApplyT(func(v CsmThreatsAgentRuleAction) *CsmThreatsAgentRuleActionKill { return v.Kill }).(CsmThreatsAgentRuleActionKillPtrOutput)
+}
+
+// Network filter (network isolation) action configuration. Drops or allows the network traffic that matches a BPF filter.
+func (o CsmThreatsAgentRuleActionOutput) NetworkFilter() CsmThreatsAgentRuleActionNetworkFilterPtrOutput {
+	return o.ApplyT(func(v CsmThreatsAgentRuleAction) *CsmThreatsAgentRuleActionNetworkFilter { return v.NetworkFilter }).(CsmThreatsAgentRuleActionNetworkFilterPtrOutput)
 }
 
 // Set action configuration
@@ -22540,6 +22558,375 @@ func (o CsmThreatsAgentRuleActionHashPtrOutput) Field() pulumi.StringPtrOutput {
 			return nil
 		}
 		return v.Field
+	}).(pulumi.StringPtrOutput)
+}
+
+type CsmThreatsAgentRuleActionKill struct {
+	// Whether to disable the container disarmer, which stops the kill action when too many distinct containers trigger it.
+	DisableContainerDisarmer *bool `pulumi:"disableContainerDisarmer"`
+	// Whether to disable the executable disarmer, which stops the kill action when too many distinct executables trigger it.
+	DisableExecutableDisarmer *bool `pulumi:"disableExecutableDisarmer"`
+	// The scope of the kill action. Valid values are `process`, `cgroup`.
+	Scope *string `pulumi:"scope"`
+	// The signal to send to the process, for example SIGKILL or SIGTERM. Required in a kill action.
+	Signal *string `pulumi:"signal"`
+}
+
+// CsmThreatsAgentRuleActionKillInput is an input type that accepts CsmThreatsAgentRuleActionKillArgs and CsmThreatsAgentRuleActionKillOutput values.
+// You can construct a concrete instance of `CsmThreatsAgentRuleActionKillInput` via:
+//
+//	CsmThreatsAgentRuleActionKillArgs{...}
+type CsmThreatsAgentRuleActionKillInput interface {
+	pulumi.Input
+
+	ToCsmThreatsAgentRuleActionKillOutput() CsmThreatsAgentRuleActionKillOutput
+	ToCsmThreatsAgentRuleActionKillOutputWithContext(context.Context) CsmThreatsAgentRuleActionKillOutput
+}
+
+type CsmThreatsAgentRuleActionKillArgs struct {
+	// Whether to disable the container disarmer, which stops the kill action when too many distinct containers trigger it.
+	DisableContainerDisarmer pulumi.BoolPtrInput `pulumi:"disableContainerDisarmer"`
+	// Whether to disable the executable disarmer, which stops the kill action when too many distinct executables trigger it.
+	DisableExecutableDisarmer pulumi.BoolPtrInput `pulumi:"disableExecutableDisarmer"`
+	// The scope of the kill action. Valid values are `process`, `cgroup`.
+	Scope pulumi.StringPtrInput `pulumi:"scope"`
+	// The signal to send to the process, for example SIGKILL or SIGTERM. Required in a kill action.
+	Signal pulumi.StringPtrInput `pulumi:"signal"`
+}
+
+func (CsmThreatsAgentRuleActionKillArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CsmThreatsAgentRuleActionKill)(nil)).Elem()
+}
+
+func (i CsmThreatsAgentRuleActionKillArgs) ToCsmThreatsAgentRuleActionKillOutput() CsmThreatsAgentRuleActionKillOutput {
+	return i.ToCsmThreatsAgentRuleActionKillOutputWithContext(context.Background())
+}
+
+func (i CsmThreatsAgentRuleActionKillArgs) ToCsmThreatsAgentRuleActionKillOutputWithContext(ctx context.Context) CsmThreatsAgentRuleActionKillOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CsmThreatsAgentRuleActionKillOutput)
+}
+
+func (i CsmThreatsAgentRuleActionKillArgs) ToCsmThreatsAgentRuleActionKillPtrOutput() CsmThreatsAgentRuleActionKillPtrOutput {
+	return i.ToCsmThreatsAgentRuleActionKillPtrOutputWithContext(context.Background())
+}
+
+func (i CsmThreatsAgentRuleActionKillArgs) ToCsmThreatsAgentRuleActionKillPtrOutputWithContext(ctx context.Context) CsmThreatsAgentRuleActionKillPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CsmThreatsAgentRuleActionKillOutput).ToCsmThreatsAgentRuleActionKillPtrOutputWithContext(ctx)
+}
+
+// CsmThreatsAgentRuleActionKillPtrInput is an input type that accepts CsmThreatsAgentRuleActionKillArgs, CsmThreatsAgentRuleActionKillPtr and CsmThreatsAgentRuleActionKillPtrOutput values.
+// You can construct a concrete instance of `CsmThreatsAgentRuleActionKillPtrInput` via:
+//
+//	        CsmThreatsAgentRuleActionKillArgs{...}
+//
+//	or:
+//
+//	        nil
+type CsmThreatsAgentRuleActionKillPtrInput interface {
+	pulumi.Input
+
+	ToCsmThreatsAgentRuleActionKillPtrOutput() CsmThreatsAgentRuleActionKillPtrOutput
+	ToCsmThreatsAgentRuleActionKillPtrOutputWithContext(context.Context) CsmThreatsAgentRuleActionKillPtrOutput
+}
+
+type csmThreatsAgentRuleActionKillPtrType CsmThreatsAgentRuleActionKillArgs
+
+func CsmThreatsAgentRuleActionKillPtr(v *CsmThreatsAgentRuleActionKillArgs) CsmThreatsAgentRuleActionKillPtrInput {
+	return (*csmThreatsAgentRuleActionKillPtrType)(v)
+}
+
+func (*csmThreatsAgentRuleActionKillPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CsmThreatsAgentRuleActionKill)(nil)).Elem()
+}
+
+func (i *csmThreatsAgentRuleActionKillPtrType) ToCsmThreatsAgentRuleActionKillPtrOutput() CsmThreatsAgentRuleActionKillPtrOutput {
+	return i.ToCsmThreatsAgentRuleActionKillPtrOutputWithContext(context.Background())
+}
+
+func (i *csmThreatsAgentRuleActionKillPtrType) ToCsmThreatsAgentRuleActionKillPtrOutputWithContext(ctx context.Context) CsmThreatsAgentRuleActionKillPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CsmThreatsAgentRuleActionKillPtrOutput)
+}
+
+type CsmThreatsAgentRuleActionKillOutput struct{ *pulumi.OutputState }
+
+func (CsmThreatsAgentRuleActionKillOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CsmThreatsAgentRuleActionKill)(nil)).Elem()
+}
+
+func (o CsmThreatsAgentRuleActionKillOutput) ToCsmThreatsAgentRuleActionKillOutput() CsmThreatsAgentRuleActionKillOutput {
+	return o
+}
+
+func (o CsmThreatsAgentRuleActionKillOutput) ToCsmThreatsAgentRuleActionKillOutputWithContext(ctx context.Context) CsmThreatsAgentRuleActionKillOutput {
+	return o
+}
+
+func (o CsmThreatsAgentRuleActionKillOutput) ToCsmThreatsAgentRuleActionKillPtrOutput() CsmThreatsAgentRuleActionKillPtrOutput {
+	return o.ToCsmThreatsAgentRuleActionKillPtrOutputWithContext(context.Background())
+}
+
+func (o CsmThreatsAgentRuleActionKillOutput) ToCsmThreatsAgentRuleActionKillPtrOutputWithContext(ctx context.Context) CsmThreatsAgentRuleActionKillPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CsmThreatsAgentRuleActionKill) *CsmThreatsAgentRuleActionKill {
+		return &v
+	}).(CsmThreatsAgentRuleActionKillPtrOutput)
+}
+
+// Whether to disable the container disarmer, which stops the kill action when too many distinct containers trigger it.
+func (o CsmThreatsAgentRuleActionKillOutput) DisableContainerDisarmer() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v CsmThreatsAgentRuleActionKill) *bool { return v.DisableContainerDisarmer }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to disable the executable disarmer, which stops the kill action when too many distinct executables trigger it.
+func (o CsmThreatsAgentRuleActionKillOutput) DisableExecutableDisarmer() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v CsmThreatsAgentRuleActionKill) *bool { return v.DisableExecutableDisarmer }).(pulumi.BoolPtrOutput)
+}
+
+// The scope of the kill action. Valid values are `process`, `cgroup`.
+func (o CsmThreatsAgentRuleActionKillOutput) Scope() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CsmThreatsAgentRuleActionKill) *string { return v.Scope }).(pulumi.StringPtrOutput)
+}
+
+// The signal to send to the process, for example SIGKILL or SIGTERM. Required in a kill action.
+func (o CsmThreatsAgentRuleActionKillOutput) Signal() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CsmThreatsAgentRuleActionKill) *string { return v.Signal }).(pulumi.StringPtrOutput)
+}
+
+type CsmThreatsAgentRuleActionKillPtrOutput struct{ *pulumi.OutputState }
+
+func (CsmThreatsAgentRuleActionKillPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CsmThreatsAgentRuleActionKill)(nil)).Elem()
+}
+
+func (o CsmThreatsAgentRuleActionKillPtrOutput) ToCsmThreatsAgentRuleActionKillPtrOutput() CsmThreatsAgentRuleActionKillPtrOutput {
+	return o
+}
+
+func (o CsmThreatsAgentRuleActionKillPtrOutput) ToCsmThreatsAgentRuleActionKillPtrOutputWithContext(ctx context.Context) CsmThreatsAgentRuleActionKillPtrOutput {
+	return o
+}
+
+func (o CsmThreatsAgentRuleActionKillPtrOutput) Elem() CsmThreatsAgentRuleActionKillOutput {
+	return o.ApplyT(func(v *CsmThreatsAgentRuleActionKill) CsmThreatsAgentRuleActionKill {
+		if v != nil {
+			return *v
+		}
+		var ret CsmThreatsAgentRuleActionKill
+		return ret
+	}).(CsmThreatsAgentRuleActionKillOutput)
+}
+
+// Whether to disable the container disarmer, which stops the kill action when too many distinct containers trigger it.
+func (o CsmThreatsAgentRuleActionKillPtrOutput) DisableContainerDisarmer() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *CsmThreatsAgentRuleActionKill) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.DisableContainerDisarmer
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to disable the executable disarmer, which stops the kill action when too many distinct executables trigger it.
+func (o CsmThreatsAgentRuleActionKillPtrOutput) DisableExecutableDisarmer() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *CsmThreatsAgentRuleActionKill) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.DisableExecutableDisarmer
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The scope of the kill action. Valid values are `process`, `cgroup`.
+func (o CsmThreatsAgentRuleActionKillPtrOutput) Scope() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CsmThreatsAgentRuleActionKill) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Scope
+	}).(pulumi.StringPtrOutput)
+}
+
+// The signal to send to the process, for example SIGKILL or SIGTERM. Required in a kill action.
+func (o CsmThreatsAgentRuleActionKillPtrOutput) Signal() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CsmThreatsAgentRuleActionKill) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Signal
+	}).(pulumi.StringPtrOutput)
+}
+
+type CsmThreatsAgentRuleActionNetworkFilter struct {
+	// The BPF filter expression that selects the network traffic, for example `tcp port 4444`. Required in a networkFilter action.
+	Filter *string `pulumi:"filter"`
+	// The policy to apply to the matching network traffic. Valid values are `drop`, `allow`.
+	Policy *string `pulumi:"policy"`
+	// The scope of the network filter action. Valid values are `process`, `cgroup`.
+	Scope *string `pulumi:"scope"`
+}
+
+// CsmThreatsAgentRuleActionNetworkFilterInput is an input type that accepts CsmThreatsAgentRuleActionNetworkFilterArgs and CsmThreatsAgentRuleActionNetworkFilterOutput values.
+// You can construct a concrete instance of `CsmThreatsAgentRuleActionNetworkFilterInput` via:
+//
+//	CsmThreatsAgentRuleActionNetworkFilterArgs{...}
+type CsmThreatsAgentRuleActionNetworkFilterInput interface {
+	pulumi.Input
+
+	ToCsmThreatsAgentRuleActionNetworkFilterOutput() CsmThreatsAgentRuleActionNetworkFilterOutput
+	ToCsmThreatsAgentRuleActionNetworkFilterOutputWithContext(context.Context) CsmThreatsAgentRuleActionNetworkFilterOutput
+}
+
+type CsmThreatsAgentRuleActionNetworkFilterArgs struct {
+	// The BPF filter expression that selects the network traffic, for example `tcp port 4444`. Required in a networkFilter action.
+	Filter pulumi.StringPtrInput `pulumi:"filter"`
+	// The policy to apply to the matching network traffic. Valid values are `drop`, `allow`.
+	Policy pulumi.StringPtrInput `pulumi:"policy"`
+	// The scope of the network filter action. Valid values are `process`, `cgroup`.
+	Scope pulumi.StringPtrInput `pulumi:"scope"`
+}
+
+func (CsmThreatsAgentRuleActionNetworkFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CsmThreatsAgentRuleActionNetworkFilter)(nil)).Elem()
+}
+
+func (i CsmThreatsAgentRuleActionNetworkFilterArgs) ToCsmThreatsAgentRuleActionNetworkFilterOutput() CsmThreatsAgentRuleActionNetworkFilterOutput {
+	return i.ToCsmThreatsAgentRuleActionNetworkFilterOutputWithContext(context.Background())
+}
+
+func (i CsmThreatsAgentRuleActionNetworkFilterArgs) ToCsmThreatsAgentRuleActionNetworkFilterOutputWithContext(ctx context.Context) CsmThreatsAgentRuleActionNetworkFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CsmThreatsAgentRuleActionNetworkFilterOutput)
+}
+
+func (i CsmThreatsAgentRuleActionNetworkFilterArgs) ToCsmThreatsAgentRuleActionNetworkFilterPtrOutput() CsmThreatsAgentRuleActionNetworkFilterPtrOutput {
+	return i.ToCsmThreatsAgentRuleActionNetworkFilterPtrOutputWithContext(context.Background())
+}
+
+func (i CsmThreatsAgentRuleActionNetworkFilterArgs) ToCsmThreatsAgentRuleActionNetworkFilterPtrOutputWithContext(ctx context.Context) CsmThreatsAgentRuleActionNetworkFilterPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CsmThreatsAgentRuleActionNetworkFilterOutput).ToCsmThreatsAgentRuleActionNetworkFilterPtrOutputWithContext(ctx)
+}
+
+// CsmThreatsAgentRuleActionNetworkFilterPtrInput is an input type that accepts CsmThreatsAgentRuleActionNetworkFilterArgs, CsmThreatsAgentRuleActionNetworkFilterPtr and CsmThreatsAgentRuleActionNetworkFilterPtrOutput values.
+// You can construct a concrete instance of `CsmThreatsAgentRuleActionNetworkFilterPtrInput` via:
+//
+//	        CsmThreatsAgentRuleActionNetworkFilterArgs{...}
+//
+//	or:
+//
+//	        nil
+type CsmThreatsAgentRuleActionNetworkFilterPtrInput interface {
+	pulumi.Input
+
+	ToCsmThreatsAgentRuleActionNetworkFilterPtrOutput() CsmThreatsAgentRuleActionNetworkFilterPtrOutput
+	ToCsmThreatsAgentRuleActionNetworkFilterPtrOutputWithContext(context.Context) CsmThreatsAgentRuleActionNetworkFilterPtrOutput
+}
+
+type csmThreatsAgentRuleActionNetworkFilterPtrType CsmThreatsAgentRuleActionNetworkFilterArgs
+
+func CsmThreatsAgentRuleActionNetworkFilterPtr(v *CsmThreatsAgentRuleActionNetworkFilterArgs) CsmThreatsAgentRuleActionNetworkFilterPtrInput {
+	return (*csmThreatsAgentRuleActionNetworkFilterPtrType)(v)
+}
+
+func (*csmThreatsAgentRuleActionNetworkFilterPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CsmThreatsAgentRuleActionNetworkFilter)(nil)).Elem()
+}
+
+func (i *csmThreatsAgentRuleActionNetworkFilterPtrType) ToCsmThreatsAgentRuleActionNetworkFilterPtrOutput() CsmThreatsAgentRuleActionNetworkFilterPtrOutput {
+	return i.ToCsmThreatsAgentRuleActionNetworkFilterPtrOutputWithContext(context.Background())
+}
+
+func (i *csmThreatsAgentRuleActionNetworkFilterPtrType) ToCsmThreatsAgentRuleActionNetworkFilterPtrOutputWithContext(ctx context.Context) CsmThreatsAgentRuleActionNetworkFilterPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CsmThreatsAgentRuleActionNetworkFilterPtrOutput)
+}
+
+type CsmThreatsAgentRuleActionNetworkFilterOutput struct{ *pulumi.OutputState }
+
+func (CsmThreatsAgentRuleActionNetworkFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CsmThreatsAgentRuleActionNetworkFilter)(nil)).Elem()
+}
+
+func (o CsmThreatsAgentRuleActionNetworkFilterOutput) ToCsmThreatsAgentRuleActionNetworkFilterOutput() CsmThreatsAgentRuleActionNetworkFilterOutput {
+	return o
+}
+
+func (o CsmThreatsAgentRuleActionNetworkFilterOutput) ToCsmThreatsAgentRuleActionNetworkFilterOutputWithContext(ctx context.Context) CsmThreatsAgentRuleActionNetworkFilterOutput {
+	return o
+}
+
+func (o CsmThreatsAgentRuleActionNetworkFilterOutput) ToCsmThreatsAgentRuleActionNetworkFilterPtrOutput() CsmThreatsAgentRuleActionNetworkFilterPtrOutput {
+	return o.ToCsmThreatsAgentRuleActionNetworkFilterPtrOutputWithContext(context.Background())
+}
+
+func (o CsmThreatsAgentRuleActionNetworkFilterOutput) ToCsmThreatsAgentRuleActionNetworkFilterPtrOutputWithContext(ctx context.Context) CsmThreatsAgentRuleActionNetworkFilterPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CsmThreatsAgentRuleActionNetworkFilter) *CsmThreatsAgentRuleActionNetworkFilter {
+		return &v
+	}).(CsmThreatsAgentRuleActionNetworkFilterPtrOutput)
+}
+
+// The BPF filter expression that selects the network traffic, for example `tcp port 4444`. Required in a networkFilter action.
+func (o CsmThreatsAgentRuleActionNetworkFilterOutput) Filter() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CsmThreatsAgentRuleActionNetworkFilter) *string { return v.Filter }).(pulumi.StringPtrOutput)
+}
+
+// The policy to apply to the matching network traffic. Valid values are `drop`, `allow`.
+func (o CsmThreatsAgentRuleActionNetworkFilterOutput) Policy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CsmThreatsAgentRuleActionNetworkFilter) *string { return v.Policy }).(pulumi.StringPtrOutput)
+}
+
+// The scope of the network filter action. Valid values are `process`, `cgroup`.
+func (o CsmThreatsAgentRuleActionNetworkFilterOutput) Scope() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CsmThreatsAgentRuleActionNetworkFilter) *string { return v.Scope }).(pulumi.StringPtrOutput)
+}
+
+type CsmThreatsAgentRuleActionNetworkFilterPtrOutput struct{ *pulumi.OutputState }
+
+func (CsmThreatsAgentRuleActionNetworkFilterPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CsmThreatsAgentRuleActionNetworkFilter)(nil)).Elem()
+}
+
+func (o CsmThreatsAgentRuleActionNetworkFilterPtrOutput) ToCsmThreatsAgentRuleActionNetworkFilterPtrOutput() CsmThreatsAgentRuleActionNetworkFilterPtrOutput {
+	return o
+}
+
+func (o CsmThreatsAgentRuleActionNetworkFilterPtrOutput) ToCsmThreatsAgentRuleActionNetworkFilterPtrOutputWithContext(ctx context.Context) CsmThreatsAgentRuleActionNetworkFilterPtrOutput {
+	return o
+}
+
+func (o CsmThreatsAgentRuleActionNetworkFilterPtrOutput) Elem() CsmThreatsAgentRuleActionNetworkFilterOutput {
+	return o.ApplyT(func(v *CsmThreatsAgentRuleActionNetworkFilter) CsmThreatsAgentRuleActionNetworkFilter {
+		if v != nil {
+			return *v
+		}
+		var ret CsmThreatsAgentRuleActionNetworkFilter
+		return ret
+	}).(CsmThreatsAgentRuleActionNetworkFilterOutput)
+}
+
+// The BPF filter expression that selects the network traffic, for example `tcp port 4444`. Required in a networkFilter action.
+func (o CsmThreatsAgentRuleActionNetworkFilterPtrOutput) Filter() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CsmThreatsAgentRuleActionNetworkFilter) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Filter
+	}).(pulumi.StringPtrOutput)
+}
+
+// The policy to apply to the matching network traffic. Valid values are `drop`, `allow`.
+func (o CsmThreatsAgentRuleActionNetworkFilterPtrOutput) Policy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CsmThreatsAgentRuleActionNetworkFilter) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Policy
+	}).(pulumi.StringPtrOutput)
+}
+
+// The scope of the network filter action. Valid values are `process`, `cgroup`.
+func (o CsmThreatsAgentRuleActionNetworkFilterPtrOutput) Scope() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CsmThreatsAgentRuleActionNetworkFilter) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Scope
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -84849,240 +85236,6 @@ func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryPtrOutput) S
 	}).(pulumi.StringPtrOutput)
 }
 
-type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryCompute struct {
-	// The aggregation methods for event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-	Aggregation string `pulumi:"aggregation"`
-	// A time interval in milliseconds.
-	Interval *int `pulumi:"interval"`
-	// The measurable attribute to compute.
-	Metric *string `pulumi:"metric"`
-}
-
-// DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeInput is an input type that accepts DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArgs and DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput values.
-// You can construct a concrete instance of `DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeInput` via:
-//
-//	DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArgs{...}
-type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeInput interface {
-	pulumi.Input
-
-	ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput() DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput
-	ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutputWithContext(context.Context) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput
-}
-
-type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArgs struct {
-	// The aggregation methods for event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-	Aggregation pulumi.StringInput `pulumi:"aggregation"`
-	// A time interval in milliseconds.
-	Interval pulumi.IntPtrInput `pulumi:"interval"`
-	// The measurable attribute to compute.
-	Metric pulumi.StringPtrInput `pulumi:"metric"`
-}
-
-func (DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryCompute)(nil)).Elem()
-}
-
-func (i DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArgs) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput() DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput {
-	return i.ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutputWithContext(context.Background())
-}
-
-func (i DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArgs) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutputWithContext(ctx context.Context) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput)
-}
-
-// DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayInput is an input type that accepts DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArray and DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput values.
-// You can construct a concrete instance of `DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayInput` via:
-//
-//	DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArray{ DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArgs{...} }
-type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayInput interface {
-	pulumi.Input
-
-	ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput() DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput
-	ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutputWithContext(context.Context) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput
-}
-
-type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArray []DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeInput
-
-func (DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryCompute)(nil)).Elem()
-}
-
-func (i DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArray) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput() DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput {
-	return i.ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutputWithContext(context.Background())
-}
-
-func (i DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArray) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutputWithContext(ctx context.Context) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput)
-}
-
-type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput struct{ *pulumi.OutputState }
-
-func (DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryCompute)(nil)).Elem()
-}
-
-func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput() DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput {
-	return o
-}
-
-func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutputWithContext(ctx context.Context) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput {
-	return o
-}
-
-// The aggregation methods for event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput) Aggregation() pulumi.StringOutput {
-	return o.ApplyT(func(v DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryCompute) string {
-		return v.Aggregation
-	}).(pulumi.StringOutput)
-}
-
-// A time interval in milliseconds.
-func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput) Interval() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryCompute) *int { return v.Interval }).(pulumi.IntPtrOutput)
-}
-
-// The measurable attribute to compute.
-func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput) Metric() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryCompute) *string { return v.Metric }).(pulumi.StringPtrOutput)
-}
-
-type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput struct{ *pulumi.OutputState }
-
-func (DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryCompute)(nil)).Elem()
-}
-
-func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput() DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput {
-	return o
-}
-
-func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutputWithContext(ctx context.Context) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput {
-	return o
-}
-
-func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput) Index(i pulumi.IntInput) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryCompute {
-		return vs[0].([]DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryCompute)[vs[1].(int)]
-	}).(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput)
-}
-
-type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBy struct {
-	// The event facet.
-	Facet string `pulumi:"facet"`
-	// The number of groups to return.
-	Limit *int `pulumi:"limit"`
-	// The options for sorting group by results.
-	Sort *DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBySort `pulumi:"sort"`
-}
-
-// DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByInput is an input type that accepts DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArgs and DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput values.
-// You can construct a concrete instance of `DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByInput` via:
-//
-//	DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArgs{...}
-type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByInput interface {
-	pulumi.Input
-
-	ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput() DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput
-	ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutputWithContext(context.Context) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput
-}
-
-type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArgs struct {
-	// The event facet.
-	Facet pulumi.StringInput `pulumi:"facet"`
-	// The number of groups to return.
-	Limit pulumi.IntPtrInput `pulumi:"limit"`
-	// The options for sorting group by results.
-	Sort DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBySortPtrInput `pulumi:"sort"`
-}
-
-func (DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBy)(nil)).Elem()
-}
-
-func (i DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArgs) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput() DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput {
-	return i.ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutputWithContext(context.Background())
-}
-
-func (i DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArgs) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutputWithContext(ctx context.Context) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput)
-}
-
-// DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayInput is an input type that accepts DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArray and DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput values.
-// You can construct a concrete instance of `DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayInput` via:
-//
-//	DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArray{ DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArgs{...} }
-type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayInput interface {
-	pulumi.Input
-
-	ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput() DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput
-	ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutputWithContext(context.Context) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput
-}
-
-type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArray []DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByInput
-
-func (DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBy)(nil)).Elem()
-}
-
-func (i DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArray) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput() DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput {
-	return i.ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutputWithContext(context.Background())
-}
-
-func (i DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArray) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutputWithContext(ctx context.Context) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput)
-}
-
-type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput struct{ *pulumi.OutputState }
-
-func (DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBy)(nil)).Elem()
-}
-
-func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput() DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput {
-	return o
-}
-
-func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutputWithContext(ctx context.Context) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput {
-	return o
-}
-
-// The event facet.
-func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput) Facet() pulumi.StringOutput {
-	return o.ApplyT(func(v DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBy) string { return v.Facet }).(pulumi.StringOutput)
-}
-
-// The number of groups to return.
-func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput) Limit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBy) *int { return v.Limit }).(pulumi.IntPtrOutput)
-}
-
-// The options for sorting group by results.
-func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput) Sort() DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBySortPtrOutput {
-	return o.ApplyT(func(v DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBy) *DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBySort {
-		return v.Sort
-	}).(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBySortPtrOutput)
-}
-
-type DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput struct{ *pulumi.OutputState }
-
-func (DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBy)(nil)).Elem()
-}
-
-func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput() DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput {
-	return o
-}
-
-func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput) ToDashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutputWithContext(ctx context.Context) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput {
-	return o
-}
-
-func (o DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput) Index(i pulumi.IntInput) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBy {
-		return vs[0].([]DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupBy)[vs[1].(int)]
-	}).(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput)
-}
-
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ActionConnectionAnthropicInput)(nil)).Elem(), ActionConnectionAnthropicArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ActionConnectionAnthropicPtrInput)(nil)).Elem(), ActionConnectionAnthropicArgs{})
@@ -85372,6 +85525,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*CsmThreatsAgentRuleActionArrayInput)(nil)).Elem(), CsmThreatsAgentRuleActionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CsmThreatsAgentRuleActionHashInput)(nil)).Elem(), CsmThreatsAgentRuleActionHashArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CsmThreatsAgentRuleActionHashPtrInput)(nil)).Elem(), CsmThreatsAgentRuleActionHashArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CsmThreatsAgentRuleActionKillInput)(nil)).Elem(), CsmThreatsAgentRuleActionKillArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CsmThreatsAgentRuleActionKillPtrInput)(nil)).Elem(), CsmThreatsAgentRuleActionKillArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CsmThreatsAgentRuleActionNetworkFilterInput)(nil)).Elem(), CsmThreatsAgentRuleActionNetworkFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CsmThreatsAgentRuleActionNetworkFilterPtrInput)(nil)).Elem(), CsmThreatsAgentRuleActionNetworkFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CsmThreatsAgentRuleActionSetInput)(nil)).Elem(), CsmThreatsAgentRuleActionSetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CsmThreatsAgentRuleActionSetPtrInput)(nil)).Elem(), CsmThreatsAgentRuleActionSetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CustomAllocationRuleCostsToAllocateInput)(nil)).Elem(), CustomAllocationRuleCostsToAllocateArgs{})
@@ -86072,10 +86229,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardV2WidgetHostmapDefinitionRequestSizeQueryArrayInput)(nil)).Elem(), DashboardV2WidgetHostmapDefinitionRequestSizeQueryArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryInput)(nil)).Elem(), DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryPtrInput)(nil)).Elem(), DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeInput)(nil)).Elem(), DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayInput)(nil)).Elem(), DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByInput)(nil)).Elem(), DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayInput)(nil)).Elem(), DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArray{})
 	pulumi.RegisterOutputType(ActionConnectionAnthropicOutput{})
 	pulumi.RegisterOutputType(ActionConnectionAnthropicPtrOutput{})
 	pulumi.RegisterOutputType(ActionConnectionAnthropicApiKeyOutput{})
@@ -86364,6 +86517,10 @@ func init() {
 	pulumi.RegisterOutputType(CsmThreatsAgentRuleActionArrayOutput{})
 	pulumi.RegisterOutputType(CsmThreatsAgentRuleActionHashOutput{})
 	pulumi.RegisterOutputType(CsmThreatsAgentRuleActionHashPtrOutput{})
+	pulumi.RegisterOutputType(CsmThreatsAgentRuleActionKillOutput{})
+	pulumi.RegisterOutputType(CsmThreatsAgentRuleActionKillPtrOutput{})
+	pulumi.RegisterOutputType(CsmThreatsAgentRuleActionNetworkFilterOutput{})
+	pulumi.RegisterOutputType(CsmThreatsAgentRuleActionNetworkFilterPtrOutput{})
 	pulumi.RegisterOutputType(CsmThreatsAgentRuleActionSetOutput{})
 	pulumi.RegisterOutputType(CsmThreatsAgentRuleActionSetPtrOutput{})
 	pulumi.RegisterOutputType(CustomAllocationRuleCostsToAllocateOutput{})
@@ -87064,8 +87221,4 @@ func init() {
 	pulumi.RegisterOutputType(DashboardV2WidgetHostmapDefinitionRequestSizeQueryArrayOutput{})
 	pulumi.RegisterOutputType(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryOutput{})
 	pulumi.RegisterOutputType(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryPtrOutput{})
-	pulumi.RegisterOutputType(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeOutput{})
-	pulumi.RegisterOutputType(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryComputeArrayOutput{})
-	pulumi.RegisterOutputType(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByOutput{})
-	pulumi.RegisterOutputType(DashboardV2WidgetHostmapDefinitionRequestSizeQueryEventQueryGroupByArrayOutput{})
 }

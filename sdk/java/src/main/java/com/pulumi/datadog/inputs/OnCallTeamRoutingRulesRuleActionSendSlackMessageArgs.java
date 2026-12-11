@@ -5,6 +5,7 @@ package com.pulumi.datadog.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -31,6 +32,51 @@ public final class OnCallTeamRoutingRulesRuleActionSendSlackMessageArgs extends 
     }
 
     /**
+     * Whether to include the page description in the Slack message. Defaults to `false`.
+     * 
+     */
+    @Import(name="includeDescription")
+    private @Nullable Output<Boolean> includeDescription;
+
+    /**
+     * @return Whether to include the page description in the Slack message. Defaults to `false`.
+     * 
+     */
+    public Optional<Output<Boolean>> includeDescription() {
+        return Optional.ofNullable(this.includeDescription);
+    }
+
+    /**
+     * Whether to include the page source in the Slack message. Defaults to `false`.
+     * 
+     */
+    @Import(name="includeSource")
+    private @Nullable Output<Boolean> includeSource;
+
+    /**
+     * @return Whether to include the page source in the Slack message. Defaults to `false`.
+     * 
+     */
+    public Optional<Output<Boolean>> includeSource() {
+        return Optional.ofNullable(this.includeSource);
+    }
+
+    /**
+     * Whether to mirror replies in the Slack thread to the page timeline. Defaults to `false`.
+     * 
+     */
+    @Import(name="mirrorReplies")
+    private @Nullable Output<Boolean> mirrorReplies;
+
+    /**
+     * @return Whether to mirror replies in the Slack thread to the page timeline. Defaults to `false`.
+     * 
+     */
+    public Optional<Output<Boolean>> mirrorReplies() {
+        return Optional.ofNullable(this.mirrorReplies);
+    }
+
+    /**
      * Slack workspace ID.
      * 
      */
@@ -49,6 +95,9 @@ public final class OnCallTeamRoutingRulesRuleActionSendSlackMessageArgs extends 
 
     private OnCallTeamRoutingRulesRuleActionSendSlackMessageArgs(OnCallTeamRoutingRulesRuleActionSendSlackMessageArgs $) {
         this.channel = $.channel;
+        this.includeDescription = $.includeDescription;
+        this.includeSource = $.includeSource;
+        this.mirrorReplies = $.mirrorReplies;
         this.workspace = $.workspace;
     }
 
@@ -89,6 +138,69 @@ public final class OnCallTeamRoutingRulesRuleActionSendSlackMessageArgs extends 
          */
         public Builder channel(String channel) {
             return channel(Output.of(channel));
+        }
+
+        /**
+         * @param includeDescription Whether to include the page description in the Slack message. Defaults to `false`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder includeDescription(@Nullable Output<Boolean> includeDescription) {
+            $.includeDescription = includeDescription;
+            return this;
+        }
+
+        /**
+         * @param includeDescription Whether to include the page description in the Slack message. Defaults to `false`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder includeDescription(Boolean includeDescription) {
+            return includeDescription(Output.of(includeDescription));
+        }
+
+        /**
+         * @param includeSource Whether to include the page source in the Slack message. Defaults to `false`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder includeSource(@Nullable Output<Boolean> includeSource) {
+            $.includeSource = includeSource;
+            return this;
+        }
+
+        /**
+         * @param includeSource Whether to include the page source in the Slack message. Defaults to `false`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder includeSource(Boolean includeSource) {
+            return includeSource(Output.of(includeSource));
+        }
+
+        /**
+         * @param mirrorReplies Whether to mirror replies in the Slack thread to the page timeline. Defaults to `false`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder mirrorReplies(@Nullable Output<Boolean> mirrorReplies) {
+            $.mirrorReplies = mirrorReplies;
+            return this;
+        }
+
+        /**
+         * @param mirrorReplies Whether to mirror replies in the Slack thread to the page timeline. Defaults to `false`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder mirrorReplies(Boolean mirrorReplies) {
+            return mirrorReplies(Output.of(mirrorReplies));
         }
 
         /**

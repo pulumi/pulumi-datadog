@@ -186,7 +186,7 @@ namespace Pulumi.Datadog
         /// </summary>
         public readonly bool SlackSubscriptionsEnabled;
         /// <summary>
-        /// Whether subscriber notifications are enabled for the status page.
+        /// Whether the email subscription option is shown on the status page.
         /// </summary>
         public readonly bool SubscriptionsEnabled;
         /// <summary>

@@ -18,6 +18,18 @@ namespace Pulumi.Datadog.Outputs
         /// </summary>
         public readonly string? Channel;
         /// <summary>
+        /// Whether to include the page description in the Slack message. Defaults to `False`.
+        /// </summary>
+        public readonly bool? IncludeDescription;
+        /// <summary>
+        /// Whether to include the page source in the Slack message. Defaults to `False`.
+        /// </summary>
+        public readonly bool? IncludeSource;
+        /// <summary>
+        /// Whether to mirror replies in the Slack thread to the page timeline. Defaults to `False`.
+        /// </summary>
+        public readonly bool? MirrorReplies;
+        /// <summary>
         /// Slack workspace ID.
         /// </summary>
         public readonly string? Workspace;
@@ -26,9 +38,18 @@ namespace Pulumi.Datadog.Outputs
         private OnCallTeamRoutingRulesRuleActionSendSlackMessage(
             string? channel,
 
+            bool? includeDescription,
+
+            bool? includeSource,
+
+            bool? mirrorReplies,
+
             string? workspace)
         {
             Channel = channel;
+            IncludeDescription = includeDescription;
+            IncludeSource = includeSource;
+            MirrorReplies = mirrorReplies;
             Workspace = workspace;
         }
     }

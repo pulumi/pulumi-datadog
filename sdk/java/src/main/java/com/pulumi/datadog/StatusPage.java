@@ -292,14 +292,14 @@ public class StatusPage extends com.pulumi.resources.CustomResource {
         return this.slackSubscriptionsEnabled;
     }
     /**
-     * Whether subscriber notifications are enabled for the status page.
+     * Whether the email subscription option is shown on the status page.
      * 
      */
     @Export(name="subscriptionsEnabled", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> subscriptionsEnabled;
 
     /**
-     * @return Whether subscriber notifications are enabled for the status page.
+     * @return Whether the email subscription option is shown on the status page.
      * 
      */
     public Output<Boolean> subscriptionsEnabled() {

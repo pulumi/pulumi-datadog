@@ -450,6 +450,36 @@ export const getMonitors: typeof import("./getMonitors").getMonitors = null as a
 export const getMonitorsOutput: typeof import("./getMonitors").getMonitorsOutput = null as any;
 utilities.lazyLoad(exports, ["getMonitors","getMonitorsOutput"], () => require("./getMonitors"));
 
+export { GetOidcIdentityMappingArgs, GetOidcIdentityMappingResult, GetOidcIdentityMappingOutputArgs } from "./getOidcIdentityMapping";
+export const getOidcIdentityMapping: typeof import("./getOidcIdentityMapping").getOidcIdentityMapping = null as any;
+export const getOidcIdentityMappingOutput: typeof import("./getOidcIdentityMapping").getOidcIdentityMappingOutput = null as any;
+utilities.lazyLoad(exports, ["getOidcIdentityMapping","getOidcIdentityMappingOutput"], () => require("./getOidcIdentityMapping"));
+
+export { GetOidcIdentityMappingsResult } from "./getOidcIdentityMappings";
+export const getOidcIdentityMappings: typeof import("./getOidcIdentityMappings").getOidcIdentityMappings = null as any;
+export const getOidcIdentityMappingsOutput: typeof import("./getOidcIdentityMappings").getOidcIdentityMappingsOutput = null as any;
+utilities.lazyLoad(exports, ["getOidcIdentityMappings","getOidcIdentityMappingsOutput"], () => require("./getOidcIdentityMappings"));
+
+export { GetOidcIntakeMappingArgs, GetOidcIntakeMappingResult, GetOidcIntakeMappingOutputArgs } from "./getOidcIntakeMapping";
+export const getOidcIntakeMapping: typeof import("./getOidcIntakeMapping").getOidcIntakeMapping = null as any;
+export const getOidcIntakeMappingOutput: typeof import("./getOidcIntakeMapping").getOidcIntakeMappingOutput = null as any;
+utilities.lazyLoad(exports, ["getOidcIntakeMapping","getOidcIntakeMappingOutput"], () => require("./getOidcIntakeMapping"));
+
+export { GetOidcIntakeMappingsResult } from "./getOidcIntakeMappings";
+export const getOidcIntakeMappings: typeof import("./getOidcIntakeMappings").getOidcIntakeMappings = null as any;
+export const getOidcIntakeMappingsOutput: typeof import("./getOidcIntakeMappings").getOidcIntakeMappingsOutput = null as any;
+utilities.lazyLoad(exports, ["getOidcIntakeMappings","getOidcIntakeMappingsOutput"], () => require("./getOidcIntakeMappings"));
+
+export { GetOidcProviderArgs, GetOidcProviderResult, GetOidcProviderOutputArgs } from "./getOidcProvider";
+export const getOidcProvider: typeof import("./getOidcProvider").getOidcProvider = null as any;
+export const getOidcProviderOutput: typeof import("./getOidcProvider").getOidcProviderOutput = null as any;
+utilities.lazyLoad(exports, ["getOidcProvider","getOidcProviderOutput"], () => require("./getOidcProvider"));
+
+export { GetOidcProvidersResult } from "./getOidcProviders";
+export const getOidcProviders: typeof import("./getOidcProviders").getOidcProviders = null as any;
+export const getOidcProvidersOutput: typeof import("./getOidcProviders").getOidcProvidersOutput = null as any;
+utilities.lazyLoad(exports, ["getOidcProviders","getOidcProvidersOutput"], () => require("./getOidcProviders"));
+
 export { GetOrgGroupMembershipsArgs, GetOrgGroupMembershipsResult, GetOrgGroupMembershipsOutputArgs } from "./getOrgGroupMemberships";
 export const getOrgGroupMemberships: typeof import("./getOrgGroupMemberships").getOrgGroupMemberships = null as any;
 export const getOrgGroupMembershipsOutput: typeof import("./getOrgGroupMemberships").getOrgGroupMembershipsOutput = null as any;
@@ -700,6 +730,11 @@ export type GovernanceControl = import("./governanceControl").GovernanceControl;
 export const GovernanceControl: typeof import("./governanceControl").GovernanceControl = null as any;
 utilities.lazyLoad(exports, ["GovernanceControl"], () => require("./governanceControl"));
 
+export { HcpTerraformIdentityMappingArgs, HcpTerraformIdentityMappingState } from "./hcpTerraformIdentityMapping";
+export type HcpTerraformIdentityMapping = import("./hcpTerraformIdentityMapping").HcpTerraformIdentityMapping;
+export const HcpTerraformIdentityMapping: typeof import("./hcpTerraformIdentityMapping").HcpTerraformIdentityMapping = null as any;
+utilities.lazyLoad(exports, ["HcpTerraformIdentityMapping"], () => require("./hcpTerraformIdentityMapping"));
+
 export { IncidentNotificationRuleArgs, IncidentNotificationRuleState } from "./incidentNotificationRule";
 export type IncidentNotificationRule = import("./incidentNotificationRule").IncidentNotificationRule;
 export const IncidentNotificationRule: typeof import("./incidentNotificationRule").IncidentNotificationRule = null as any;
@@ -819,6 +854,21 @@ export { ObservabilityPipelineArgs, ObservabilityPipelineState } from "./observa
 export type ObservabilityPipeline = import("./observabilityPipeline").ObservabilityPipeline;
 export const ObservabilityPipeline: typeof import("./observabilityPipeline").ObservabilityPipeline = null as any;
 utilities.lazyLoad(exports, ["ObservabilityPipeline"], () => require("./observabilityPipeline"));
+
+export { OidcIdentityMappingArgs, OidcIdentityMappingState } from "./oidcIdentityMapping";
+export type OidcIdentityMapping = import("./oidcIdentityMapping").OidcIdentityMapping;
+export const OidcIdentityMapping: typeof import("./oidcIdentityMapping").OidcIdentityMapping = null as any;
+utilities.lazyLoad(exports, ["OidcIdentityMapping"], () => require("./oidcIdentityMapping"));
+
+export { OidcIntakeMappingArgs, OidcIntakeMappingState } from "./oidcIntakeMapping";
+export type OidcIntakeMapping = import("./oidcIntakeMapping").OidcIntakeMapping;
+export const OidcIntakeMapping: typeof import("./oidcIntakeMapping").OidcIntakeMapping = null as any;
+utilities.lazyLoad(exports, ["OidcIntakeMapping"], () => require("./oidcIntakeMapping"));
+
+export { OidcProviderArgs, OidcProviderState } from "./oidcProvider";
+export type OidcProvider = import("./oidcProvider").OidcProvider;
+export const OidcProvider: typeof import("./oidcProvider").OidcProvider = null as any;
+utilities.lazyLoad(exports, ["OidcProvider"], () => require("./oidcProvider"));
 
 export { OnCallEscalationPolicyArgs, OnCallEscalationPolicyState } from "./onCallEscalationPolicy";
 export type OnCallEscalationPolicy = import("./onCallEscalationPolicy").OnCallEscalationPolicy;
@@ -1424,6 +1474,8 @@ const _module = {
                 return new GithubOidcIntakeMapping(name, <any>undefined, { urn })
             case "datadog:index/governanceControl:GovernanceControl":
                 return new GovernanceControl(name, <any>undefined, { urn })
+            case "datadog:index/hcpTerraformIdentityMapping:HcpTerraformIdentityMapping":
+                return new HcpTerraformIdentityMapping(name, <any>undefined, { urn })
             case "datadog:index/incidentNotificationRule:IncidentNotificationRule":
                 return new IncidentNotificationRule(name, <any>undefined, { urn })
             case "datadog:index/incidentNotificationTemplate:IncidentNotificationTemplate":
@@ -1472,6 +1524,12 @@ const _module = {
                 return new MonitorNotificationRule(name, <any>undefined, { urn })
             case "datadog:index/observabilityPipeline:ObservabilityPipeline":
                 return new ObservabilityPipeline(name, <any>undefined, { urn })
+            case "datadog:index/oidcIdentityMapping:OidcIdentityMapping":
+                return new OidcIdentityMapping(name, <any>undefined, { urn })
+            case "datadog:index/oidcIntakeMapping:OidcIntakeMapping":
+                return new OidcIntakeMapping(name, <any>undefined, { urn })
+            case "datadog:index/oidcProvider:OidcProvider":
+                return new OidcProvider(name, <any>undefined, { urn })
             case "datadog:index/onCallEscalationPolicy:OnCallEscalationPolicy":
                 return new OnCallEscalationPolicy(name, <any>undefined, { urn })
             case "datadog:index/onCallSchedule:OnCallSchedule":
@@ -1706,6 +1764,7 @@ pulumi.runtime.registerResourceModule("datadog", "index/gcpUcConfig", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/githubOidcIdentityMapping", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/githubOidcIntakeMapping", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/governanceControl", _module)
+pulumi.runtime.registerResourceModule("datadog", "index/hcpTerraformIdentityMapping", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/incidentNotificationRule", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/incidentNotificationTemplate", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/incidentPostmortemTemplate", _module)
@@ -1730,6 +1789,9 @@ pulumi.runtime.registerResourceModule("datadog", "index/monitorConfigPolicy", _m
 pulumi.runtime.registerResourceModule("datadog", "index/monitorJson", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/monitorNotificationRule", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/observabilityPipeline", _module)
+pulumi.runtime.registerResourceModule("datadog", "index/oidcIdentityMapping", _module)
+pulumi.runtime.registerResourceModule("datadog", "index/oidcIntakeMapping", _module)
+pulumi.runtime.registerResourceModule("datadog", "index/oidcProvider", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/onCallEscalationPolicy", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/onCallSchedule", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/onCallTeamRoutingRules", _module)
