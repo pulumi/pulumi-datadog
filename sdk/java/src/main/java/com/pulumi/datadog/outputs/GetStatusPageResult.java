@@ -97,7 +97,7 @@ public final class GetStatusPageResult {
      */
     private Boolean slackSubscriptionsEnabled;
     /**
-     * @return Whether subscriber notifications are enabled for the status page.
+     * @return Whether the email subscription option is shown on the status page.
      * 
      */
     private Boolean subscriptionsEnabled;
@@ -238,7 +238,7 @@ public final class GetStatusPageResult {
         return this.slackSubscriptionsEnabled;
     }
     /**
-     * @return Whether subscriber notifications are enabled for the status page.
+     * @return Whether the email subscription option is shown on the status page.
      * 
      */
     public Boolean subscriptionsEnabled() {

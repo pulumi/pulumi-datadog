@@ -108,7 +108,7 @@ export interface GetStatusPageResult {
      */
     readonly slackSubscriptionsEnabled: boolean;
     /**
-     * Whether subscriber notifications are enabled for the status page.
+     * Whether the email subscription option is shown on the status page.
      */
     readonly subscriptionsEnabled: boolean;
     /**

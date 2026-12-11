@@ -22,16 +22,23 @@ namespace Pulumi.Datadog
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
+    ///     // Warning: the kill action terminates every process that matches the expression.
+    ///     // This example uses a dedicated test file and starts disabled. Review the expression before you enable it.
     ///     var myAgentRule = new Datadog.CsmThreatsAgentRule("my_agent_rule", new()
     ///     {
+    ///         Name = "my_agent_rule",
+    ///         Enabled = false,
+    ///         Description = "This is a rule",
+    ///         Expression = "open.file.path == \"/tmp/terraform-kill-test\"",
+    ///         PolicyId = "jm4-lwh-8cs",
+    ///         ProductTags = new[]
+    ///         {
+    ///             "compliance_framework:PCI-DSS",
+    ///         },
     ///         Actions = new[]
     ///         {
     ///             new Datadog.Inputs.CsmThreatsAgentRuleActionArgs
     ///             {
-    ///                 Hash = new[]
-    ///                 {
-    ///                     null,
-    ///                 },
     ///                 Set = new[]
     ///                 {
     ///                     
@@ -43,15 +50,39 @@ namespace Pulumi.Datadog
     ///                     },
     ///                 },
     ///             },
-    ///         },
-    ///         Name = "my_agent_rule",
-    ///         Enabled = true,
-    ///         Description = "This is a rule",
-    ///         Expression = "open.file.name == \"etc/shadow/password\"",
-    ///         PolicyId = "jm4-lwh-8cs",
-    ///         ProductTags = new[]
-    ///         {
-    ///             "compliance_framework:PCI-DSS",
+    ///             new Datadog.Inputs.CsmThreatsAgentRuleActionArgs
+    ///             {
+    ///                 Hash = new[]
+    ///                 {
+    ///                     
+    ///                     {
+    ///                         { "field", "open.file" },
+    ///                     },
+    ///                 },
+    ///             },
+    ///             new Datadog.Inputs.CsmThreatsAgentRuleActionArgs
+    ///             {
+    ///                 Kill = new[]
+    ///                 {
+    ///                     
+    ///                     {
+    ///                         { "signal", "SIGKILL" },
+    ///                         { "scope", "process" },
+    ///                     },
+    ///                 },
+    ///             },
+    ///             new Datadog.Inputs.CsmThreatsAgentRuleActionArgs
+    ///             {
+    ///                 NetworkFilter = new[]
+    ///                 {
+    ///                     
+    ///                     {
+    ///                         { "filter", "tcp port 4444" },
+    ///                         { "policy", "drop" },
+    ///                         { "scope", "cgroup" },
+    ///                     },
+    ///                 },
+    ///             },
     ///         },
     ///     });
     /// 
@@ -78,7 +109,7 @@ namespace Pulumi.Datadog
     public partial class CsmThreatsAgentRule : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The list of actions the rule can perform
+        /// The list of actions the rule can perform. Each block holds one action type: set, hash, kill or network_filter.
         /// </summary>
         [Output("actions")]
         public Output<ImmutableArray<Outputs.CsmThreatsAgentRuleAction>> Actions { get; private set; } = null!;
@@ -175,7 +206,7 @@ namespace Pulumi.Datadog
         private InputList<Inputs.CsmThreatsAgentRuleActionArgs>? _actions;
 
         /// <summary>
-        /// The list of actions the rule can perform
+        /// The list of actions the rule can perform. Each block holds one action type: set, hash, kill or network_filter.
         /// </summary>
         public InputList<Inputs.CsmThreatsAgentRuleActionArgs> Actions
         {
@@ -243,7 +274,7 @@ namespace Pulumi.Datadog
         private InputList<Inputs.CsmThreatsAgentRuleActionGetArgs>? _actions;
 
         /// <summary>
-        /// The list of actions the rule can perform
+        /// The list of actions the rule can perform. Each block holds one action type: set, hash, kill or network_filter.
         /// </summary>
         public InputList<Inputs.CsmThreatsAgentRuleActionGetArgs> Actions
         {

@@ -31,14 +31,14 @@ public final class SyntheticsTestOptionsListRetryArgs extends com.pulumi.resourc
     }
 
     /**
-     * Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+     * Interval between a failed test and the next retry in milliseconds. Maximum value: `900000`. Defaults to `300`.
      * 
      */
     @Import(name="interval")
     private @Nullable Output<Integer> interval;
 
     /**
-     * @return Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+     * @return Interval between a failed test and the next retry in milliseconds. Maximum value: `900000`. Defaults to `300`.
      * 
      */
     public Optional<Output<Integer>> interval() {
@@ -92,7 +92,7 @@ public final class SyntheticsTestOptionsListRetryArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param interval Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+         * @param interval Interval between a failed test and the next retry in milliseconds. Maximum value: `900000`. Defaults to `300`.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class SyntheticsTestOptionsListRetryArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param interval Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+         * @param interval Interval between a failed test and the next retry in milliseconds. Maximum value: `900000`. Defaults to `300`.
          * 
          * @return builder
          * 

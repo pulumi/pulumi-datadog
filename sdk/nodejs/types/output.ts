@@ -1971,6 +1971,14 @@ export interface CsmThreatsAgentRuleAction {
      */
     hash?: outputs.CsmThreatsAgentRuleActionHash;
     /**
+     * Kill action configuration. Kills the process that triggered the rule.
+     */
+    kill?: outputs.CsmThreatsAgentRuleActionKill;
+    /**
+     * Network filter (network isolation) action configuration. Drops or allows the network traffic that matches a BPF filter.
+     */
+    networkFilter?: outputs.CsmThreatsAgentRuleActionNetworkFilter;
+    /**
      * Set action configuration
      */
     set?: outputs.CsmThreatsAgentRuleActionSet;
@@ -1981,6 +1989,40 @@ export interface CsmThreatsAgentRuleActionHash {
      * The field to hash
      */
     field?: string;
+}
+
+export interface CsmThreatsAgentRuleActionKill {
+    /**
+     * Whether to disable the container disarmer, which stops the kill action when too many distinct containers trigger it.
+     */
+    disableContainerDisarmer: boolean;
+    /**
+     * Whether to disable the executable disarmer, which stops the kill action when too many distinct executables trigger it.
+     */
+    disableExecutableDisarmer: boolean;
+    /**
+     * The scope of the kill action. Valid values are `process`, `cgroup`.
+     */
+    scope: string;
+    /**
+     * The signal to send to the process, for example SIGKILL or SIGTERM. Required in a kill action.
+     */
+    signal?: string;
+}
+
+export interface CsmThreatsAgentRuleActionNetworkFilter {
+    /**
+     * The BPF filter expression that selects the network traffic, for example `tcp port 4444`. Required in a networkFilter action.
+     */
+    filter?: string;
+    /**
+     * The policy to apply to the matching network traffic. Valid values are `drop`, `allow`.
+     */
+    policy: string;
+    /**
+     * The scope of the network filter action. Valid values are `process`, `cgroup`.
+     */
+    scope: string;
 }
 
 export interface CsmThreatsAgentRuleActionSet {
@@ -56420,6 +56462,21 @@ export interface FleetScheduleRule {
     timezone: string;
 }
 
+export interface GcpUcConfigCudMetadataConfig {
+    /**
+     * The BigQuery dataset ID of the CUD metadata export.
+     */
+    datasetId: string;
+    /**
+     * The Google Cloud project ID of the CUD metadata export.
+     */
+    projectId: string;
+    /**
+     * The BigQuery table ID of the CUD metadata export. Google Cloud names it `cudSubscriptionsExport`. Valid values are `cudSubscriptionsExport`.
+     */
+    tableId: string;
+}
+
 export interface GetActionConnectionAnthropic {
     /**
      * Configuration for Anthropic API key authentication
@@ -57842,11 +57899,26 @@ export interface GetCsmThreatsAgentRulesAgentRule {
 
 export interface GetCsmThreatsAgentRulesAgentRuleAction {
     hash: outputs.GetCsmThreatsAgentRulesAgentRuleActionHash;
+    kill: outputs.GetCsmThreatsAgentRulesAgentRuleActionKill;
+    networkFilter: outputs.GetCsmThreatsAgentRulesAgentRuleActionNetworkFilter;
     set: outputs.GetCsmThreatsAgentRulesAgentRuleActionSet;
 }
 
 export interface GetCsmThreatsAgentRulesAgentRuleActionHash {
     field: string;
+}
+
+export interface GetCsmThreatsAgentRulesAgentRuleActionKill {
+    disableContainerDisarmer: boolean;
+    disableExecutableDisarmer: boolean;
+    scope: string;
+    signal: string;
+}
+
+export interface GetCsmThreatsAgentRulesAgentRuleActionNetworkFilter {
+    filter: string;
+    policy: string;
+    scope: string;
 }
 
 export interface GetCsmThreatsAgentRulesAgentRuleActionSet {
@@ -58118,6 +58190,21 @@ export interface GetFleetSchedulesScheduleRule {
      * IANA time zone used to interpret the maintenance window.
      */
     timezone: string;
+}
+
+export interface GetGcpUcConfigCudMetadataConfig {
+    /**
+     * The BigQuery dataset ID of the CUD metadata export.
+     */
+    datasetId: string;
+    /**
+     * The Google Cloud project ID of the CUD metadata export.
+     */
+    projectId: string;
+    /**
+     * The BigQuery table ID of the CUD metadata export.
+     */
+    tableId: string;
 }
 
 export interface GetHostsHostList {
@@ -58452,6 +58539,186 @@ export interface GetMonitorsMonitor {
      * Type of the monitor.
      */
     type: string;
+}
+
+export interface GetOidcIdentityMappingClaimMatcher {
+    /**
+     * Name of the token claim.
+     */
+    claim: string;
+    /**
+     * Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
+     */
+    mode: string;
+    /**
+     * Accepted values for this claim.
+     */
+    values: string[];
+}
+
+export interface GetOidcIdentityMappingsOidcIdentityMapping {
+    /**
+     * Handle resolved when the mapping was created; not updated if the account handle changes.
+     */
+    accountIdentifier: string;
+    /**
+     * UUID of the Datadog user or service account to authenticate as.
+     */
+    accountUuid: string;
+    /**
+     * Every claim condition must match. Supply claim*matchers or identity*pattern, but not both.
+     */
+    claimMatchers: outputs.GetOidcIdentityMappingsOidcIdentityMappingClaimMatcher[];
+    /**
+     * Unique resource identifier.
+     */
+    id: string;
+    /**
+     * Legacy glob pattern matched against the provider identity claim. Supply this or claim*matchers, but not both. Prefer claim*matchers with exact mode for a single Kubernetes service account.
+     */
+    identityPattern: string;
+    /**
+     * UUID of the registered Custom OIDC provider.
+     */
+    providerId: string;
+}
+
+export interface GetOidcIdentityMappingsOidcIdentityMappingClaimMatcher {
+    /**
+     * Name of the token claim.
+     */
+    claim: string;
+    /**
+     * Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
+     */
+    mode: string;
+    /**
+     * Accepted values for this claim.
+     */
+    values: string[];
+}
+
+export interface GetOidcIntakeMappingClaimMatcher {
+    /**
+     * Name of the token claim.
+     */
+    claim: string;
+    /**
+     * Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
+     */
+    mode: string;
+    /**
+     * Accepted values for this claim.
+     */
+    values: string[];
+}
+
+export interface GetOidcIntakeMappingsOidcIntakeMapping {
+    /**
+     * Claim conditions that a token must match. A mapping uses either `claimMatchers` or `identityPattern`.
+     */
+    claimMatchers: outputs.GetOidcIntakeMappingsOidcIntakeMappingClaimMatcher[];
+    /**
+     * Unique resource identifier.
+     */
+    id: string;
+    /**
+     * Legacy glob pattern matched against the provider identity claim. A mapping uses either
+     * `identityPattern` or `claimMatchers`.
+     */
+    identityPattern: string;
+    /**
+     * UUID of the registered Custom OIDC provider.
+     */
+    providerId: string;
+}
+
+export interface GetOidcIntakeMappingsOidcIntakeMappingClaimMatcher {
+    /**
+     * Name of the token claim.
+     */
+    claim: string;
+    /**
+     * Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
+     */
+    mode: string;
+    /**
+     * Accepted values for this claim.
+     */
+    values: string[];
+}
+
+export interface GetOidcProviderRequiredClaim {
+    /**
+     * Name of the token claim.
+     */
+    claim: string;
+    /**
+     * Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
+     */
+    mode: string;
+    /**
+     * Accepted values for this claim.
+     */
+    values: string[];
+}
+
+export interface GetOidcProvidersOidcProvider {
+    /**
+     * Expected token audiences. At least one audience is required. When `orgUuidSource` is `aud`, include datadog/{org_uuid} for the organization creating the provider.
+     */
+    audiences: string[];
+    /**
+     * How the signing keys are discovered.
+     */
+    discoveryType: string;
+    /**
+     * Unique resource identifier.
+     */
+    id: string;
+    /**
+     * Claim used by legacy identityPattern mappings and in identity logs.
+     */
+    identityClaimName: string;
+    /**
+     * HTTPS issuer URL that must match the token issuer. For oidc_discovery, signing keys are located through the issuer discovery document.
+     */
+    issuerUrl: string;
+    /**
+     * HTTPS JSON Web Key Set URL. Required when `discoveryType` is `directJwks`.
+     */
+    jwksUrl: string;
+    /**
+     * Optional name of the token claim containing the Datadog organization UUID.
+     */
+    orgUuidClaimName: string;
+    /**
+     * Source of the organization UUID in the signed token. The `aud` source accepts a datadog/{org_uuid} audience.
+     */
+    orgUuidSource: string;
+    /**
+     * Name identifying the provider within the organization.
+     */
+    providerName: string;
+    /**
+     * Claim matchers required for every token from this provider, in addition to the persona mapping matchers. Shared issuers can require an exact tenant claim.
+     */
+    requiredClaims: outputs.GetOidcProvidersOidcProviderRequiredClaim[];
+}
+
+export interface GetOidcProvidersOidcProviderRequiredClaim {
+    /**
+     * Name of the token claim.
+     */
+    claim: string;
+    /**
+     * Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
+     */
+    mode: string;
+    /**
+     * Accepted values for this claim.
+     */
+    values: string[];
 }
 
 export interface GetOrgGroupMembershipsMembership {
@@ -63601,6 +63868,10 @@ export interface MonitorVariablesMetricQuery {
 
 export interface ObservabilityPipelineConfig {
     /**
+     * Anomaly detection settings for the pipeline. Only applies to `logs` pipelines.
+     */
+    anomalyDetection?: outputs.ObservabilityPipelineConfigAnomalyDetection;
+    /**
      * List of destinations.
      */
     destinations?: outputs.ObservabilityPipelineConfigDestination[];
@@ -63620,6 +63891,13 @@ export interface ObservabilityPipelineConfig {
      * Set to `true` to continue using the legacy search syntax while migrating filter queries. After migrating all queries to the new syntax, set to `false`. The legacy syntax is deprecated and will eventually be removed. Requires Observability Pipelines Worker 2.11 or later. Only applies to `logs` pipelines. This field is ignored for `metrics` pipelines. See https://docs.datadoghq.com/observability*pipelines/guide/upgrade*your*filter*queries*to*the*new*search_syntax/ for more information.
      */
     useLegacySearchSyntax: boolean;
+}
+
+export interface ObservabilityPipelineConfigAnomalyDetection {
+    /**
+     * Whether anomaly detection is enabled for the pipeline.
+     */
+    enabled: boolean;
 }
 
 export interface ObservabilityPipelineConfigDestination {
@@ -68006,6 +68284,10 @@ export interface ObservabilityPipelineConfigSource {
      */
     amazonS3s?: outputs.ObservabilityPipelineConfigSourceAmazonS3[];
     /**
+     * The `crowdstrikeFdr` source ingests CrowdStrike Falcon Data Replicator (FDR) data. It reads file notifications from the CrowdStrike-managed SQS queue for your FDR feed and downloads the referenced objects from the CrowdStrike-managed S3 bucket.
+     */
+    crowdstrikeFdr?: outputs.ObservabilityPipelineConfigSourceCrowdstrikeFdr;
+    /**
      * The `datadogAgent` source collects logs from the Datadog Agent.
      */
     datadogAgents?: outputs.ObservabilityPipelineConfigSourceDatadogAgent[];
@@ -68167,6 +68449,60 @@ export interface ObservabilityPipelineConfigSourceAmazonS3Auth {
 }
 
 export interface ObservabilityPipelineConfigSourceAmazonS3Tls {
+    /**
+     * Path to the Certificate Authority (CA) file used to validate the server's TLS certificate.
+     */
+    caFile?: string;
+    /**
+     * Path to the TLS client certificate file used to authenticate the pipeline component with upstream or downstream services.
+     */
+    crtFile: string;
+    /**
+     * Path to the private key file associated with the TLS client certificate. Used for mutual TLS authentication.
+     */
+    keyFile?: string;
+    /**
+     * Name of the environment variable or secret that holds the passphrase for the private key file.
+     */
+    keyPassKey?: string;
+}
+
+export interface ObservabilityPipelineConfigSourceCrowdstrikeFdr {
+    /**
+     * Name of the environment variable or secret that holds the AWS access key ID that CrowdStrike generated for the FDR feed.
+     */
+    accessKeyIdKey?: string;
+    /**
+     * Number of concurrent tasks polling the SQS queue. Defaults to the number of Worker threads.
+     */
+    clientConcurrency?: number;
+    /**
+     * Maximum number of SQS messages to receive per poll. Each message can reference multiple files. Defaults to 1.
+     */
+    maxNumberOfMessages?: number;
+    /**
+     * AWS region of the FDR feed's SQS queue and S3 bucket.
+     */
+    region: string;
+    /**
+     * Name of the environment variable or secret that holds the AWS secret access key that CrowdStrike generated for the FDR feed.
+     */
+    secretAccessKeyKey?: string;
+    /**
+     * Configuration for enabling TLS encryption between the pipeline component and external services.
+     */
+    tls?: outputs.ObservabilityPipelineConfigSourceCrowdstrikeFdrTls;
+    /**
+     * Name of the environment variable or secret that holds the URL of the FDR feed's SQS queue.
+     */
+    urlKey?: string;
+    /**
+     * Number of seconds a received SQS message is hidden from other consumers. Set it higher than the time needed to download and process the largest FDR file. `0` makes a message visible to other consumers right away, which can cause duplicate logs. Defaults to `600` (10 minutes) for Worker version 2.27.0 and later, and `300` (5 minutes) for earlier supported versions.
+     */
+    visibilityTimeoutSecs?: number;
+}
+
+export interface ObservabilityPipelineConfigSourceCrowdstrikeFdrTls {
     /**
      * Path to the Certificate Authority (CA) file used to validate the server's TLS certificate.
      */
@@ -69024,6 +69360,51 @@ export interface ObservabilityPipelineConfigSourceWebsocketTls {
     mode: string;
 }
 
+export interface OidcIdentityMappingClaimMatcher {
+    /**
+     * Name of the token claim.
+     */
+    claim: string;
+    /**
+     * Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+     */
+    mode: string;
+    /**
+     * Accepted values for this claim.
+     */
+    values: string[];
+}
+
+export interface OidcIntakeMappingClaimMatcher {
+    /**
+     * Name of the token claim.
+     */
+    claim: string;
+    /**
+     * Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+     */
+    mode: string;
+    /**
+     * Accepted values for this claim.
+     */
+    values: string[];
+}
+
+export interface OidcProviderRequiredClaim {
+    /**
+     * Name of the token claim.
+     */
+    claim: string;
+    /**
+     * Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported. Valid values are `exact`, `glob`. Defaults to `"exact"`.
+     */
+    mode: string;
+    /**
+     * Accepted values for this claim.
+     */
+    values: string[];
+}
+
 export interface OnCallEscalationPolicyStep {
     /**
      * Specifies how this escalation step will assign targets. Can be `default` (page all targets at once) or `round-robin`. Valid values are `default`, `round-robin`. Defaults to `"default"`.
@@ -69227,6 +69608,18 @@ export interface OnCallTeamRoutingRulesRuleActionSendSlackMessage {
      * Slack channel ID.
      */
     channel?: string;
+    /**
+     * Whether to include the page description in the Slack message. Defaults to `false`.
+     */
+    includeDescription: boolean;
+    /**
+     * Whether to include the page source in the Slack message. Defaults to `false`.
+     */
+    includeSource: boolean;
+    /**
+     * Whether to mirror replies in the Slack thread to the page timeline. Defaults to `false`.
+     */
+    mirrorReplies: boolean;
     /**
      * Slack workspace ID.
      */
@@ -101807,11 +102200,11 @@ export interface SyntheticsTestApiStepRequestProxy {
 
 export interface SyntheticsTestApiStepRetry {
     /**
-     * Number of retries needed to consider a location as failed before sending a notification alert. Maximum value: `3` for `api` tests, `2` for `browser` and `mobile` tests. Defaults to `0`.
+     * Number of times to retry the step if it fails. Maximum value: `5`. Defaults to `0`.
      */
     count?: number;
     /**
-     * Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+     * Interval between a failed step and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
      */
     interval?: number;
 }
@@ -102274,7 +102667,7 @@ export interface SyntheticsTestMobileOptionsListRetry {
      */
     count?: number;
     /**
-     * Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+     * Interval between a failed test and the next retry in milliseconds. Maximum value: `900000`. Defaults to `300`.
      */
     interval?: number;
 }
@@ -102567,7 +102960,7 @@ export interface SyntheticsTestOptionsListRetry {
      */
     count?: number;
     /**
-     * Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+     * Interval between a failed test and the next retry in milliseconds. Maximum value: `900000`. Defaults to `300`.
      */
     interval?: number;
 }
@@ -104710,6 +105103,40 @@ export namespace slack {
          * Show the scopes on which the monitor alerted. Defaults to `true`.
          */
         tags?: boolean;
+    }
+
+    export interface GetIntegrationChannelsChannel {
+        /**
+         * Configuration options for what is shown in an alert event message.
+         */
+        display: outputs.slack.GetIntegrationChannelsChannelDisplay;
+        /**
+         * Slack channel name.
+         */
+        name: string;
+    }
+
+    export interface GetIntegrationChannelsChannelDisplay {
+        /**
+         * Show the main body of the alert event.
+         */
+        message: boolean;
+        /**
+         * Show interactive buttons to mute the alerting monitor.
+         */
+        muteButtons: boolean;
+        /**
+         * Show the list of @-handles in the alert event.
+         */
+        notified: boolean;
+        /**
+         * Show the alert event's snapshot image.
+         */
+        snapshot: boolean;
+        /**
+         * Show the scopes on which the monitor alerted.
+         */
+        tags: boolean;
     }
 
 }

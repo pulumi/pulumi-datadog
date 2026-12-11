@@ -4,6 +4,7 @@
 package com.pulumi.datadog.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.datadog.outputs.GetGcpUcConfigCudMetadataConfig;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.lang.String;
@@ -32,6 +33,26 @@ public final class GetGcpUcConfigResult {
      * 
      */
     private String createdAt;
+    /**
+     * @return The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Null when the account has no CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+     * 
+     */
+    private GetGcpUcConfigCudMetadataConfig cudMetadataConfig;
+    /**
+     * @return The error codes reported for the CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+     * 
+     */
+    private List<Integer> cudMetadataErrorCodes;
+    /**
+     * @return The state of the CUD metadata export, for example `pending`, `ok`, or `error`. Not available on the Government sites (US1-FED and US2-FED).
+     * 
+     */
+    private String cudMetadataState;
+    /**
+     * @return The timestamp when the CUD metadata export state was last updated. Not available on the Government sites (US1-FED and US2-FED).
+     * 
+     */
+    private String cudMetadataStatusUpdatedAt;
     /**
      * @return The resolved BigQuery dataset name used for the Usage Cost export.
      * 
@@ -111,6 +132,34 @@ public final class GetGcpUcConfigResult {
      */
     public String createdAt() {
         return this.createdAt;
+    }
+    /**
+     * @return The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Null when the account has no CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+     * 
+     */
+    public GetGcpUcConfigCudMetadataConfig cudMetadataConfig() {
+        return this.cudMetadataConfig;
+    }
+    /**
+     * @return The error codes reported for the CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+     * 
+     */
+    public List<Integer> cudMetadataErrorCodes() {
+        return this.cudMetadataErrorCodes;
+    }
+    /**
+     * @return The state of the CUD metadata export, for example `pending`, `ok`, or `error`. Not available on the Government sites (US1-FED and US2-FED).
+     * 
+     */
+    public String cudMetadataState() {
+        return this.cudMetadataState;
+    }
+    /**
+     * @return The timestamp when the CUD metadata export state was last updated. Not available on the Government sites (US1-FED and US2-FED).
+     * 
+     */
+    public String cudMetadataStatusUpdatedAt() {
+        return this.cudMetadataStatusUpdatedAt;
     }
     /**
      * @return The resolved BigQuery dataset name used for the Usage Cost export.
@@ -196,6 +245,10 @@ public final class GetGcpUcConfigResult {
         private String bucketName;
         private Integer cloudAccountId;
         private String createdAt;
+        private GetGcpUcConfigCudMetadataConfig cudMetadataConfig;
+        private List<Integer> cudMetadataErrorCodes;
+        private String cudMetadataState;
+        private String cudMetadataStatusUpdatedAt;
         private String dataset;
         private List<String> errorMessages;
         private String exportPrefix;
@@ -213,6 +266,10 @@ public final class GetGcpUcConfigResult {
     	      this.bucketName = defaults.bucketName;
     	      this.cloudAccountId = defaults.cloudAccountId;
     	      this.createdAt = defaults.createdAt;
+    	      this.cudMetadataConfig = defaults.cudMetadataConfig;
+    	      this.cudMetadataErrorCodes = defaults.cudMetadataErrorCodes;
+    	      this.cudMetadataState = defaults.cudMetadataState;
+    	      this.cudMetadataStatusUpdatedAt = defaults.cudMetadataStatusUpdatedAt;
     	      this.dataset = defaults.dataset;
     	      this.errorMessages = defaults.errorMessages;
     	      this.exportPrefix = defaults.exportPrefix;
@@ -255,6 +312,41 @@ public final class GetGcpUcConfigResult {
               throw new MissingRequiredPropertyException("GetGcpUcConfigResult", "createdAt");
             }
             this.createdAt = createdAt;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder cudMetadataConfig(GetGcpUcConfigCudMetadataConfig cudMetadataConfig) {
+            if (cudMetadataConfig == null) {
+              throw new MissingRequiredPropertyException("GetGcpUcConfigResult", "cudMetadataConfig");
+            }
+            this.cudMetadataConfig = cudMetadataConfig;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder cudMetadataErrorCodes(List<Integer> cudMetadataErrorCodes) {
+            if (cudMetadataErrorCodes == null) {
+              throw new MissingRequiredPropertyException("GetGcpUcConfigResult", "cudMetadataErrorCodes");
+            }
+            this.cudMetadataErrorCodes = cudMetadataErrorCodes;
+            return this;
+        }
+        public Builder cudMetadataErrorCodes(Integer... cudMetadataErrorCodes) {
+            return cudMetadataErrorCodes(List.of(cudMetadataErrorCodes));
+        }
+        @CustomType.Setter
+        public Builder cudMetadataState(String cudMetadataState) {
+            if (cudMetadataState == null) {
+              throw new MissingRequiredPropertyException("GetGcpUcConfigResult", "cudMetadataState");
+            }
+            this.cudMetadataState = cudMetadataState;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder cudMetadataStatusUpdatedAt(String cudMetadataStatusUpdatedAt) {
+            if (cudMetadataStatusUpdatedAt == null) {
+              throw new MissingRequiredPropertyException("GetGcpUcConfigResult", "cudMetadataStatusUpdatedAt");
+            }
+            this.cudMetadataStatusUpdatedAt = cudMetadataStatusUpdatedAt;
             return this;
         }
         @CustomType.Setter
@@ -346,6 +438,10 @@ public final class GetGcpUcConfigResult {
             _resultValue.bucketName = bucketName;
             _resultValue.cloudAccountId = cloudAccountId;
             _resultValue.createdAt = createdAt;
+            _resultValue.cudMetadataConfig = cudMetadataConfig;
+            _resultValue.cudMetadataErrorCodes = cudMetadataErrorCodes;
+            _resultValue.cudMetadataState = cudMetadataState;
+            _resultValue.cudMetadataStatusUpdatedAt = cudMetadataStatusUpdatedAt;
             _resultValue.dataset = dataset;
             _resultValue.errorMessages = errorMessages;
             _resultValue.exportPrefix = exportPrefix;

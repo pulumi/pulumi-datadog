@@ -10,6 +10,7 @@ import com.pulumi.core.internal.Codegen;
 import com.pulumi.datadog.GcpUcConfigArgs;
 import com.pulumi.datadog.Utilities;
 import com.pulumi.datadog.inputs.GcpUcConfigState;
+import com.pulumi.datadog.outputs.GcpUcConfigCudMetadataConfig;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
@@ -30,6 +31,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.datadog.GcpUcConfig;
  * import com.pulumi.datadog.GcpUcConfigArgs;
+ * import com.pulumi.datadog.inputs.GcpUcConfigCudMetadataConfigArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -51,6 +53,11 @@ import javax.annotation.Nullable;
  *             .exportPrefix("datadog_cloud_cost_detailed_usage_export")
  *             .exportProjectName("my-gcp-project")
  *             .serviceAccount("datadog-cost-management}{@literal @}{@code my-gcp-project.iam.gserviceaccount.com")
+ *             .cudMetadataConfig(GcpUcConfigCudMetadataConfigArgs.builder()
+ *                 .project_id("my-gcp-project")
+ *                 .dataset_id("cud_export")
+ *                 .table_id("cud_subscriptions_export")
+ *                 .build())
  *             .build());
  * 
  *     }}{@code
@@ -110,6 +117,62 @@ public class GcpUcConfig extends com.pulumi.resources.CustomResource {
      */
     public Output<String> createdAt() {
         return this.createdAt;
+    }
+    /**
+     * The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Adding, changing, or removing it updates the account in place. Removing it turns the CUD metadata export off. A CUD metadata config set outside Terraform (for example in the Datadog UI) is ignored until it is declared here or the resource is imported. When the account is replaced, a CUD metadata config set outside Terraform is dropped unless it is declared here. Not available on the Government sites (US1-FED and US2-FED).
+     * 
+     */
+    @Export(name="cudMetadataConfig", refs={GcpUcConfigCudMetadataConfig.class}, tree="[0]")
+    private Output</* @Nullable */ GcpUcConfigCudMetadataConfig> cudMetadataConfig;
+
+    /**
+     * @return The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Adding, changing, or removing it updates the account in place. Removing it turns the CUD metadata export off. A CUD metadata config set outside Terraform (for example in the Datadog UI) is ignored until it is declared here or the resource is imported. When the account is replaced, a CUD metadata config set outside Terraform is dropped unless it is declared here. Not available on the Government sites (US1-FED and US2-FED).
+     * 
+     */
+    public Output<Optional<GcpUcConfigCudMetadataConfig>> cudMetadataConfig() {
+        return Codegen.optional(this.cudMetadataConfig);
+    }
+    /**
+     * The error codes reported for the CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+     * 
+     */
+    @Export(name="cudMetadataErrorCodes", refs={List.class,Integer.class}, tree="[0,1]")
+    private Output<List<Integer>> cudMetadataErrorCodes;
+
+    /**
+     * @return The error codes reported for the CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+     * 
+     */
+    public Output<List<Integer>> cudMetadataErrorCodes() {
+        return this.cudMetadataErrorCodes;
+    }
+    /**
+     * The state of the CUD metadata export, for example `pending`, `ok`, or `error`. Not available on the Government sites (US1-FED and US2-FED).
+     * 
+     */
+    @Export(name="cudMetadataState", refs={String.class}, tree="[0]")
+    private Output<String> cudMetadataState;
+
+    /**
+     * @return The state of the CUD metadata export, for example `pending`, `ok`, or `error`. Not available on the Government sites (US1-FED and US2-FED).
+     * 
+     */
+    public Output<String> cudMetadataState() {
+        return this.cudMetadataState;
+    }
+    /**
+     * The timestamp when the CUD metadata export state was last updated. Not available on the Government sites (US1-FED and US2-FED).
+     * 
+     */
+    @Export(name="cudMetadataStatusUpdatedAt", refs={String.class}, tree="[0]")
+    private Output<String> cudMetadataStatusUpdatedAt;
+
+    /**
+     * @return The timestamp when the CUD metadata export state was last updated. Not available on the Government sites (US1-FED and US2-FED).
+     * 
+     */
+    public Output<String> cudMetadataStatusUpdatedAt() {
+        return this.cudMetadataStatusUpdatedAt;
     }
     /**
      * The dataset name used for the GCP Usage Cost export.

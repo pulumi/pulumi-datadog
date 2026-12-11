@@ -231,7 +231,7 @@ class GetStatusPageResult:
     @pulumi.getter(name="subscriptionsEnabled")
     def subscriptions_enabled(self) -> _builtins.bool:
         """
-        Whether subscriber notifications are enabled for the status page.
+        Whether the email subscription option is shown on the status page.
         """
         return pulumi.get(self, "subscriptions_enabled")
 

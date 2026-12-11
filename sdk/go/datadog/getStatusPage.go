@@ -90,7 +90,7 @@ type LookupStatusPageResult struct {
 	SlackAppIcon string `pulumi:"slackAppIcon"`
 	// Whether Slack subscriber notifications are enabled for the status page.
 	SlackSubscriptionsEnabled bool `pulumi:"slackSubscriptionsEnabled"`
-	// Whether subscriber notifications are enabled for the status page.
+	// Whether the email subscription option is shown on the status page.
 	SubscriptionsEnabled bool `pulumi:"subscriptionsEnabled"`
 	// The type of the status page.
 	Type string `pulumi:"type"`
@@ -215,7 +215,7 @@ func (o LookupStatusPageResultOutput) SlackSubscriptionsEnabled() pulumi.BoolOut
 	return o.ApplyT(func(v LookupStatusPageResult) bool { return v.SlackSubscriptionsEnabled }).(pulumi.BoolOutput)
 }
 
-// Whether subscriber notifications are enabled for the status page.
+// Whether the email subscription option is shown on the status page.
 func (o LookupStatusPageResultOutput) SubscriptionsEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupStatusPageResult) bool { return v.SubscriptionsEnabled }).(pulumi.BoolOutput)
 }

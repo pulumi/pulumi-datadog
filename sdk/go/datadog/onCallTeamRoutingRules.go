@@ -36,9 +36,12 @@ import (
 //						Actions: datadog.OnCallTeamRoutingRulesRuleActionArray{
 //							&datadog.OnCallTeamRoutingRulesRuleActionArgs{
 //								SendSlackMessage: datadog.OnCallTeamRoutingRulesRuleActionSendSlackMessageArgs{
-//									map[string]string{
-//										"workspace": "workspace",
-//										"channel":   "channel",
+//									map[string]interface{}{
+//										"workspace":          "workspace",
+//										"channel":            "channel",
+//										"includeDescription": true,
+//										"includeSource":      true,
+//										"mirrorReplies":      true,
 //									},
 //								},
 //							},

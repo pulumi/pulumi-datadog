@@ -80,6 +80,22 @@ namespace Pulumi.Datadog
         /// </summary>
         public readonly string CreatedAt;
         /// <summary>
+        /// The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Null when the account has no CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+        /// </summary>
+        public readonly Outputs.GetGcpUcConfigCudMetadataConfigResult CudMetadataConfig;
+        /// <summary>
+        /// The error codes reported for the CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+        /// </summary>
+        public readonly ImmutableArray<int> CudMetadataErrorCodes;
+        /// <summary>
+        /// The state of the CUD metadata export, for example `Pending`, `Ok`, or `Error`. Not available on the Government sites (US1-FED and US2-FED).
+        /// </summary>
+        public readonly string CudMetadataState;
+        /// <summary>
+        /// The timestamp when the CUD metadata export state was last updated. Not available on the Government sites (US1-FED and US2-FED).
+        /// </summary>
+        public readonly string CudMetadataStatusUpdatedAt;
+        /// <summary>
         /// The resolved BigQuery dataset name used for the Usage Cost export.
         /// </summary>
         public readonly string Dataset;
@@ -130,6 +146,14 @@ namespace Pulumi.Datadog
 
             string createdAt,
 
+            Outputs.GetGcpUcConfigCudMetadataConfigResult cudMetadataConfig,
+
+            ImmutableArray<int> cudMetadataErrorCodes,
+
+            string cudMetadataState,
+
+            string cudMetadataStatusUpdatedAt,
+
             string dataset,
 
             ImmutableArray<string> errorMessages,
@@ -154,6 +178,10 @@ namespace Pulumi.Datadog
             BucketName = bucketName;
             CloudAccountId = cloudAccountId;
             CreatedAt = createdAt;
+            CudMetadataConfig = cudMetadataConfig;
+            CudMetadataErrorCodes = cudMetadataErrorCodes;
+            CudMetadataState = cudMetadataState;
+            CudMetadataStatusUpdatedAt = cudMetadataStatusUpdatedAt;
             Dataset = dataset;
             ErrorMessages = errorMessages;
             ExportPrefix = exportPrefix;

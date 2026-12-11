@@ -18,7 +18,7 @@ namespace Pulumi.Datadog.Outputs
         /// </summary>
         public readonly int? Count;
         /// <summary>
-        /// Interval between a failed test and the next retry in milliseconds. Maximum value: `5000`. Defaults to `300`.
+        /// Interval between a failed test and the next retry in milliseconds. Maximum value: `900000`. Defaults to `300`.
         /// </summary>
         public readonly int? Interval;
 

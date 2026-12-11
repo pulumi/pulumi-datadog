@@ -226,9 +226,209 @@ func (o ChannelDisplayPtrOutput) Tags() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
+type GetIntegrationChannelsChannel struct {
+	// Configuration options for what is shown in an alert event message.
+	Display GetIntegrationChannelsChannelDisplay `pulumi:"display"`
+	// Slack channel name.
+	Name string `pulumi:"name"`
+}
+
+// GetIntegrationChannelsChannelInput is an input type that accepts GetIntegrationChannelsChannelArgs and GetIntegrationChannelsChannelOutput values.
+// You can construct a concrete instance of `GetIntegrationChannelsChannelInput` via:
+//
+//	GetIntegrationChannelsChannelArgs{...}
+type GetIntegrationChannelsChannelInput interface {
+	pulumi.Input
+
+	ToGetIntegrationChannelsChannelOutput() GetIntegrationChannelsChannelOutput
+	ToGetIntegrationChannelsChannelOutputWithContext(context.Context) GetIntegrationChannelsChannelOutput
+}
+
+type GetIntegrationChannelsChannelArgs struct {
+	// Configuration options for what is shown in an alert event message.
+	Display GetIntegrationChannelsChannelDisplayInput `pulumi:"display"`
+	// Slack channel name.
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (GetIntegrationChannelsChannelArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetIntegrationChannelsChannel)(nil)).Elem()
+}
+
+func (i GetIntegrationChannelsChannelArgs) ToGetIntegrationChannelsChannelOutput() GetIntegrationChannelsChannelOutput {
+	return i.ToGetIntegrationChannelsChannelOutputWithContext(context.Background())
+}
+
+func (i GetIntegrationChannelsChannelArgs) ToGetIntegrationChannelsChannelOutputWithContext(ctx context.Context) GetIntegrationChannelsChannelOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetIntegrationChannelsChannelOutput)
+}
+
+// GetIntegrationChannelsChannelArrayInput is an input type that accepts GetIntegrationChannelsChannelArray and GetIntegrationChannelsChannelArrayOutput values.
+// You can construct a concrete instance of `GetIntegrationChannelsChannelArrayInput` via:
+//
+//	GetIntegrationChannelsChannelArray{ GetIntegrationChannelsChannelArgs{...} }
+type GetIntegrationChannelsChannelArrayInput interface {
+	pulumi.Input
+
+	ToGetIntegrationChannelsChannelArrayOutput() GetIntegrationChannelsChannelArrayOutput
+	ToGetIntegrationChannelsChannelArrayOutputWithContext(context.Context) GetIntegrationChannelsChannelArrayOutput
+}
+
+type GetIntegrationChannelsChannelArray []GetIntegrationChannelsChannelInput
+
+func (GetIntegrationChannelsChannelArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetIntegrationChannelsChannel)(nil)).Elem()
+}
+
+func (i GetIntegrationChannelsChannelArray) ToGetIntegrationChannelsChannelArrayOutput() GetIntegrationChannelsChannelArrayOutput {
+	return i.ToGetIntegrationChannelsChannelArrayOutputWithContext(context.Background())
+}
+
+func (i GetIntegrationChannelsChannelArray) ToGetIntegrationChannelsChannelArrayOutputWithContext(ctx context.Context) GetIntegrationChannelsChannelArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetIntegrationChannelsChannelArrayOutput)
+}
+
+type GetIntegrationChannelsChannelOutput struct{ *pulumi.OutputState }
+
+func (GetIntegrationChannelsChannelOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetIntegrationChannelsChannel)(nil)).Elem()
+}
+
+func (o GetIntegrationChannelsChannelOutput) ToGetIntegrationChannelsChannelOutput() GetIntegrationChannelsChannelOutput {
+	return o
+}
+
+func (o GetIntegrationChannelsChannelOutput) ToGetIntegrationChannelsChannelOutputWithContext(ctx context.Context) GetIntegrationChannelsChannelOutput {
+	return o
+}
+
+// Configuration options for what is shown in an alert event message.
+func (o GetIntegrationChannelsChannelOutput) Display() GetIntegrationChannelsChannelDisplayOutput {
+	return o.ApplyT(func(v GetIntegrationChannelsChannel) GetIntegrationChannelsChannelDisplay { return v.Display }).(GetIntegrationChannelsChannelDisplayOutput)
+}
+
+// Slack channel name.
+func (o GetIntegrationChannelsChannelOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIntegrationChannelsChannel) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type GetIntegrationChannelsChannelArrayOutput struct{ *pulumi.OutputState }
+
+func (GetIntegrationChannelsChannelArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetIntegrationChannelsChannel)(nil)).Elem()
+}
+
+func (o GetIntegrationChannelsChannelArrayOutput) ToGetIntegrationChannelsChannelArrayOutput() GetIntegrationChannelsChannelArrayOutput {
+	return o
+}
+
+func (o GetIntegrationChannelsChannelArrayOutput) ToGetIntegrationChannelsChannelArrayOutputWithContext(ctx context.Context) GetIntegrationChannelsChannelArrayOutput {
+	return o
+}
+
+func (o GetIntegrationChannelsChannelArrayOutput) Index(i pulumi.IntInput) GetIntegrationChannelsChannelOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetIntegrationChannelsChannel {
+		return vs[0].([]GetIntegrationChannelsChannel)[vs[1].(int)]
+	}).(GetIntegrationChannelsChannelOutput)
+}
+
+type GetIntegrationChannelsChannelDisplay struct {
+	// Show the main body of the alert event.
+	Message bool `pulumi:"message"`
+	// Show interactive buttons to mute the alerting monitor.
+	MuteButtons bool `pulumi:"muteButtons"`
+	// Show the list of @-handles in the alert event.
+	Notified bool `pulumi:"notified"`
+	// Show the alert event's snapshot image.
+	Snapshot bool `pulumi:"snapshot"`
+	// Show the scopes on which the monitor alerted.
+	Tags bool `pulumi:"tags"`
+}
+
+// GetIntegrationChannelsChannelDisplayInput is an input type that accepts GetIntegrationChannelsChannelDisplayArgs and GetIntegrationChannelsChannelDisplayOutput values.
+// You can construct a concrete instance of `GetIntegrationChannelsChannelDisplayInput` via:
+//
+//	GetIntegrationChannelsChannelDisplayArgs{...}
+type GetIntegrationChannelsChannelDisplayInput interface {
+	pulumi.Input
+
+	ToGetIntegrationChannelsChannelDisplayOutput() GetIntegrationChannelsChannelDisplayOutput
+	ToGetIntegrationChannelsChannelDisplayOutputWithContext(context.Context) GetIntegrationChannelsChannelDisplayOutput
+}
+
+type GetIntegrationChannelsChannelDisplayArgs struct {
+	// Show the main body of the alert event.
+	Message pulumi.BoolInput `pulumi:"message"`
+	// Show interactive buttons to mute the alerting monitor.
+	MuteButtons pulumi.BoolInput `pulumi:"muteButtons"`
+	// Show the list of @-handles in the alert event.
+	Notified pulumi.BoolInput `pulumi:"notified"`
+	// Show the alert event's snapshot image.
+	Snapshot pulumi.BoolInput `pulumi:"snapshot"`
+	// Show the scopes on which the monitor alerted.
+	Tags pulumi.BoolInput `pulumi:"tags"`
+}
+
+func (GetIntegrationChannelsChannelDisplayArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetIntegrationChannelsChannelDisplay)(nil)).Elem()
+}
+
+func (i GetIntegrationChannelsChannelDisplayArgs) ToGetIntegrationChannelsChannelDisplayOutput() GetIntegrationChannelsChannelDisplayOutput {
+	return i.ToGetIntegrationChannelsChannelDisplayOutputWithContext(context.Background())
+}
+
+func (i GetIntegrationChannelsChannelDisplayArgs) ToGetIntegrationChannelsChannelDisplayOutputWithContext(ctx context.Context) GetIntegrationChannelsChannelDisplayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetIntegrationChannelsChannelDisplayOutput)
+}
+
+type GetIntegrationChannelsChannelDisplayOutput struct{ *pulumi.OutputState }
+
+func (GetIntegrationChannelsChannelDisplayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetIntegrationChannelsChannelDisplay)(nil)).Elem()
+}
+
+func (o GetIntegrationChannelsChannelDisplayOutput) ToGetIntegrationChannelsChannelDisplayOutput() GetIntegrationChannelsChannelDisplayOutput {
+	return o
+}
+
+func (o GetIntegrationChannelsChannelDisplayOutput) ToGetIntegrationChannelsChannelDisplayOutputWithContext(ctx context.Context) GetIntegrationChannelsChannelDisplayOutput {
+	return o
+}
+
+// Show the main body of the alert event.
+func (o GetIntegrationChannelsChannelDisplayOutput) Message() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetIntegrationChannelsChannelDisplay) bool { return v.Message }).(pulumi.BoolOutput)
+}
+
+// Show interactive buttons to mute the alerting monitor.
+func (o GetIntegrationChannelsChannelDisplayOutput) MuteButtons() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetIntegrationChannelsChannelDisplay) bool { return v.MuteButtons }).(pulumi.BoolOutput)
+}
+
+// Show the list of @-handles in the alert event.
+func (o GetIntegrationChannelsChannelDisplayOutput) Notified() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetIntegrationChannelsChannelDisplay) bool { return v.Notified }).(pulumi.BoolOutput)
+}
+
+// Show the alert event's snapshot image.
+func (o GetIntegrationChannelsChannelDisplayOutput) Snapshot() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetIntegrationChannelsChannelDisplay) bool { return v.Snapshot }).(pulumi.BoolOutput)
+}
+
+// Show the scopes on which the monitor alerted.
+func (o GetIntegrationChannelsChannelDisplayOutput) Tags() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetIntegrationChannelsChannelDisplay) bool { return v.Tags }).(pulumi.BoolOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ChannelDisplayInput)(nil)).Elem(), ChannelDisplayArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ChannelDisplayPtrInput)(nil)).Elem(), ChannelDisplayArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetIntegrationChannelsChannelInput)(nil)).Elem(), GetIntegrationChannelsChannelArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetIntegrationChannelsChannelArrayInput)(nil)).Elem(), GetIntegrationChannelsChannelArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetIntegrationChannelsChannelDisplayInput)(nil)).Elem(), GetIntegrationChannelsChannelDisplayArgs{})
 	pulumi.RegisterOutputType(ChannelDisplayOutput{})
 	pulumi.RegisterOutputType(ChannelDisplayPtrOutput{})
+	pulumi.RegisterOutputType(GetIntegrationChannelsChannelOutput{})
+	pulumi.RegisterOutputType(GetIntegrationChannelsChannelArrayOutput{})
+	pulumi.RegisterOutputType(GetIntegrationChannelsChannelDisplayOutput{})
 }

@@ -13,6 +13,8 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
+from ._inputs import *
 
 __all__ = ['GcpUcConfigArgs', 'GcpUcConfig']
 
@@ -24,6 +26,7 @@ class GcpUcConfigArgs:
                  export_dataset_name: pulumi.Input[_builtins.str],
                  export_project_name: pulumi.Input[_builtins.str],
                  service_account: pulumi.Input[_builtins.str],
+                 cud_metadata_config: pulumi.Input[Optional['GcpUcConfigCudMetadataConfigArgs']] = None,
                  export_prefix: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a GcpUcConfig resource.
@@ -33,6 +36,7 @@ class GcpUcConfigArgs:
         :param pulumi.Input[_builtins.str] export_dataset_name: The export dataset name used for the Google Cloud Usage Cost report.
         :param pulumi.Input[_builtins.str] export_project_name: The name of the Google Cloud Usage Cost report.
         :param pulumi.Input[_builtins.str] service_account: The unique Google Cloud service account email.
+        :param pulumi.Input['GcpUcConfigCudMetadataConfigArgs'] cud_metadata_config: The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Adding, changing, or removing it updates the account in place. Removing it turns the CUD metadata export off. A CUD metadata config set outside Terraform (for example in the Datadog UI) is ignored until it is declared here or the resource is imported. When the account is replaced, a CUD metadata config set outside Terraform is dropped unless it is declared here. Not available on the Government sites (US1-FED and US2-FED).
         :param pulumi.Input[_builtins.str] export_prefix: The export prefix used for the Google Cloud Usage Cost report.
         """
         pulumi.set(__self__, "billing_account_id", billing_account_id)
@@ -40,6 +44,8 @@ class GcpUcConfigArgs:
         pulumi.set(__self__, "export_dataset_name", export_dataset_name)
         pulumi.set(__self__, "export_project_name", export_project_name)
         pulumi.set(__self__, "service_account", service_account)
+        if cud_metadata_config is not None:
+            pulumi.set(__self__, "cud_metadata_config", cud_metadata_config)
         if export_prefix is not None:
             pulumi.set(__self__, "export_prefix", export_prefix)
 
@@ -104,6 +110,18 @@ class GcpUcConfigArgs:
         pulumi.set(self, "service_account", value)
 
     @_builtins.property
+    @pulumi.getter(name="cudMetadataConfig")
+    def cud_metadata_config(self) -> pulumi.Input[Optional['GcpUcConfigCudMetadataConfigArgs']]:
+        """
+        The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Adding, changing, or removing it updates the account in place. Removing it turns the CUD metadata export off. A CUD metadata config set outside Terraform (for example in the Datadog UI) is ignored until it is declared here or the resource is imported. When the account is replaced, a CUD metadata config set outside Terraform is dropped unless it is declared here. Not available on the Government sites (US1-FED and US2-FED).
+        """
+        return pulumi.get(self, "cud_metadata_config")
+
+    @cud_metadata_config.setter
+    def cud_metadata_config(self, value: pulumi.Input[Optional['GcpUcConfigCudMetadataConfigArgs']]):
+        pulumi.set(self, "cud_metadata_config", value)
+
+    @_builtins.property
     @pulumi.getter(name="exportPrefix")
     def export_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -122,6 +140,10 @@ class _GcpUcConfigState:
                  billing_account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  bucket_name: pulumi.Input[Optional[_builtins.str]] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 cud_metadata_config: pulumi.Input[Optional['GcpUcConfigCudMetadataConfigArgs']] = None,
+                 cud_metadata_error_codes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 cud_metadata_state: pulumi.Input[Optional[_builtins.str]] = None,
+                 cud_metadata_status_updated_at: pulumi.Input[Optional[_builtins.str]] = None,
                  dataset: pulumi.Input[Optional[_builtins.str]] = None,
                  error_messages: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  export_dataset_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -138,6 +160,10 @@ class _GcpUcConfigState:
         :param pulumi.Input[_builtins.str] billing_account_id: The Google Cloud account ID.
         :param pulumi.Input[_builtins.str] bucket_name: The Google Cloud bucket name used to store the Usage Cost export.
         :param pulumi.Input[_builtins.str] created_at: The timestamp when the GCP UC configuration was created.
+        :param pulumi.Input['GcpUcConfigCudMetadataConfigArgs'] cud_metadata_config: The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Adding, changing, or removing it updates the account in place. Removing it turns the CUD metadata export off. A CUD metadata config set outside Terraform (for example in the Datadog UI) is ignored until it is declared here or the resource is imported. When the account is replaced, a CUD metadata config set outside Terraform is dropped unless it is declared here. Not available on the Government sites (US1-FED and US2-FED).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] cud_metadata_error_codes: The error codes reported for the CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+        :param pulumi.Input[_builtins.str] cud_metadata_state: The state of the CUD metadata export, for example `pending`, `ok`, or `error`. Not available on the Government sites (US1-FED and US2-FED).
+        :param pulumi.Input[_builtins.str] cud_metadata_status_updated_at: The timestamp when the CUD metadata export state was last updated. Not available on the Government sites (US1-FED and US2-FED).
         :param pulumi.Input[_builtins.str] dataset: The dataset name used for the GCP Usage Cost export.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] error_messages: List of error messages if the GCP UC configuration encountered any issues during setup or data processing.
         :param pulumi.Input[_builtins.str] export_dataset_name: The export dataset name used for the Google Cloud Usage Cost report.
@@ -155,6 +181,14 @@ class _GcpUcConfigState:
             pulumi.set(__self__, "bucket_name", bucket_name)
         if created_at is not None:
             pulumi.set(__self__, "created_at", created_at)
+        if cud_metadata_config is not None:
+            pulumi.set(__self__, "cud_metadata_config", cud_metadata_config)
+        if cud_metadata_error_codes is not None:
+            pulumi.set(__self__, "cud_metadata_error_codes", cud_metadata_error_codes)
+        if cud_metadata_state is not None:
+            pulumi.set(__self__, "cud_metadata_state", cud_metadata_state)
+        if cud_metadata_status_updated_at is not None:
+            pulumi.set(__self__, "cud_metadata_status_updated_at", cud_metadata_status_updated_at)
         if dataset is not None:
             pulumi.set(__self__, "dataset", dataset)
         if error_messages is not None:
@@ -211,6 +245,54 @@ class _GcpUcConfigState:
     @created_at.setter
     def created_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "created_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cudMetadataConfig")
+    def cud_metadata_config(self) -> pulumi.Input[Optional['GcpUcConfigCudMetadataConfigArgs']]:
+        """
+        The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Adding, changing, or removing it updates the account in place. Removing it turns the CUD metadata export off. A CUD metadata config set outside Terraform (for example in the Datadog UI) is ignored until it is declared here or the resource is imported. When the account is replaced, a CUD metadata config set outside Terraform is dropped unless it is declared here. Not available on the Government sites (US1-FED and US2-FED).
+        """
+        return pulumi.get(self, "cud_metadata_config")
+
+    @cud_metadata_config.setter
+    def cud_metadata_config(self, value: pulumi.Input[Optional['GcpUcConfigCudMetadataConfigArgs']]):
+        pulumi.set(self, "cud_metadata_config", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cudMetadataErrorCodes")
+    def cud_metadata_error_codes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
+        """
+        The error codes reported for the CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+        """
+        return pulumi.get(self, "cud_metadata_error_codes")
+
+    @cud_metadata_error_codes.setter
+    def cud_metadata_error_codes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
+        pulumi.set(self, "cud_metadata_error_codes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cudMetadataState")
+    def cud_metadata_state(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The state of the CUD metadata export, for example `pending`, `ok`, or `error`. Not available on the Government sites (US1-FED and US2-FED).
+        """
+        return pulumi.get(self, "cud_metadata_state")
+
+    @cud_metadata_state.setter
+    def cud_metadata_state(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cud_metadata_state", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cudMetadataStatusUpdatedAt")
+    def cud_metadata_status_updated_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The timestamp when the CUD metadata export state was last updated. Not available on the Government sites (US1-FED and US2-FED).
+        """
+        return pulumi.get(self, "cud_metadata_status_updated_at")
+
+    @cud_metadata_status_updated_at.setter
+    def cud_metadata_status_updated_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cud_metadata_status_updated_at", value)
 
     @_builtins.property
     @pulumi.getter
@@ -341,6 +423,7 @@ class GcpUcConfig(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  billing_account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  bucket_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 cud_metadata_config: pulumi.Input[Optional[Union['GcpUcConfigCudMetadataConfigArgs', 'GcpUcConfigCudMetadataConfigArgsDict', 'outputs.GcpUcConfigCudMetadataConfig']]] = None,
                  export_dataset_name: pulumi.Input[Optional[_builtins.str]] = None,
                  export_prefix: pulumi.Input[Optional[_builtins.str]] = None,
                  export_project_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -362,7 +445,12 @@ class GcpUcConfig(pulumi.CustomResource):
             export_dataset_name="billing_export",
             export_prefix="datadog_cloud_cost_detailed_usage_export",
             export_project_name="my-gcp-project",
-            service_account="datadog-cost-management@my-gcp-project.iam.gserviceaccount.com")
+            service_account="datadog-cost-management@my-gcp-project.iam.gserviceaccount.com",
+            cud_metadata_config={
+                "project_id": "my-gcp-project",
+                "dataset_id": "cud_export",
+                "table_id": "cud_subscriptions_export",
+            })
         ```
 
         ## Import
@@ -378,6 +466,7 @@ class GcpUcConfig(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] billing_account_id: The Google Cloud account ID.
         :param pulumi.Input[_builtins.str] bucket_name: The Google Cloud bucket name used to store the Usage Cost export.
+        :param pulumi.Input[Union['GcpUcConfigCudMetadataConfigArgs', 'GcpUcConfigCudMetadataConfigArgsDict', 'outputs.GcpUcConfigCudMetadataConfig']] cud_metadata_config: The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Adding, changing, or removing it updates the account in place. Removing it turns the CUD metadata export off. A CUD metadata config set outside Terraform (for example in the Datadog UI) is ignored until it is declared here or the resource is imported. When the account is replaced, a CUD metadata config set outside Terraform is dropped unless it is declared here. Not available on the Government sites (US1-FED and US2-FED).
         :param pulumi.Input[_builtins.str] export_dataset_name: The export dataset name used for the Google Cloud Usage Cost report.
         :param pulumi.Input[_builtins.str] export_prefix: The export prefix used for the Google Cloud Usage Cost report.
         :param pulumi.Input[_builtins.str] export_project_name: The name of the Google Cloud Usage Cost report.
@@ -405,7 +494,12 @@ class GcpUcConfig(pulumi.CustomResource):
             export_dataset_name="billing_export",
             export_prefix="datadog_cloud_cost_detailed_usage_export",
             export_project_name="my-gcp-project",
-            service_account="datadog-cost-management@my-gcp-project.iam.gserviceaccount.com")
+            service_account="datadog-cost-management@my-gcp-project.iam.gserviceaccount.com",
+            cud_metadata_config={
+                "project_id": "my-gcp-project",
+                "dataset_id": "cud_export",
+                "table_id": "cud_subscriptions_export",
+            })
         ```
 
         ## Import
@@ -434,6 +528,7 @@ class GcpUcConfig(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  billing_account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  bucket_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 cud_metadata_config: pulumi.Input[Optional[Union['GcpUcConfigCudMetadataConfigArgs', 'GcpUcConfigCudMetadataConfigArgsDict', 'outputs.GcpUcConfigCudMetadataConfig']]] = None,
                  export_dataset_name: pulumi.Input[Optional[_builtins.str]] = None,
                  export_prefix: pulumi.Input[Optional[_builtins.str]] = None,
                  export_project_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -453,6 +548,7 @@ class GcpUcConfig(pulumi.CustomResource):
             if bucket_name is None and not opts.urn:
                 raise TypeError("Missing required property 'bucket_name'")
             __props__.__dict__["bucket_name"] = bucket_name
+            __props__.__dict__["cud_metadata_config"] = cud_metadata_config
             if export_dataset_name is None and not opts.urn:
                 raise TypeError("Missing required property 'export_dataset_name'")
             __props__.__dict__["export_dataset_name"] = export_dataset_name
@@ -464,6 +560,9 @@ class GcpUcConfig(pulumi.CustomResource):
                 raise TypeError("Missing required property 'service_account'")
             __props__.__dict__["service_account"] = service_account
             __props__.__dict__["created_at"] = None
+            __props__.__dict__["cud_metadata_error_codes"] = None
+            __props__.__dict__["cud_metadata_state"] = None
+            __props__.__dict__["cud_metadata_status_updated_at"] = None
             __props__.__dict__["dataset"] = None
             __props__.__dict__["error_messages"] = None
             __props__.__dict__["months"] = None
@@ -483,6 +582,10 @@ class GcpUcConfig(pulumi.CustomResource):
             billing_account_id: pulumi.Input[Optional[_builtins.str]] = None,
             bucket_name: pulumi.Input[Optional[_builtins.str]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            cud_metadata_config: pulumi.Input[Optional[Union['GcpUcConfigCudMetadataConfigArgs', 'GcpUcConfigCudMetadataConfigArgsDict', 'outputs.GcpUcConfigCudMetadataConfig']]] = None,
+            cud_metadata_error_codes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+            cud_metadata_state: pulumi.Input[Optional[_builtins.str]] = None,
+            cud_metadata_status_updated_at: pulumi.Input[Optional[_builtins.str]] = None,
             dataset: pulumi.Input[Optional[_builtins.str]] = None,
             error_messages: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             export_dataset_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -503,6 +606,10 @@ class GcpUcConfig(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] billing_account_id: The Google Cloud account ID.
         :param pulumi.Input[_builtins.str] bucket_name: The Google Cloud bucket name used to store the Usage Cost export.
         :param pulumi.Input[_builtins.str] created_at: The timestamp when the GCP UC configuration was created.
+        :param pulumi.Input[Union['GcpUcConfigCudMetadataConfigArgs', 'GcpUcConfigCudMetadataConfigArgsDict', 'outputs.GcpUcConfigCudMetadataConfig']] cud_metadata_config: The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Adding, changing, or removing it updates the account in place. Removing it turns the CUD metadata export off. A CUD metadata config set outside Terraform (for example in the Datadog UI) is ignored until it is declared here or the resource is imported. When the account is replaced, a CUD metadata config set outside Terraform is dropped unless it is declared here. Not available on the Government sites (US1-FED and US2-FED).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] cud_metadata_error_codes: The error codes reported for the CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+        :param pulumi.Input[_builtins.str] cud_metadata_state: The state of the CUD metadata export, for example `pending`, `ok`, or `error`. Not available on the Government sites (US1-FED and US2-FED).
+        :param pulumi.Input[_builtins.str] cud_metadata_status_updated_at: The timestamp when the CUD metadata export state was last updated. Not available on the Government sites (US1-FED and US2-FED).
         :param pulumi.Input[_builtins.str] dataset: The dataset name used for the GCP Usage Cost export.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] error_messages: List of error messages if the GCP UC configuration encountered any issues during setup or data processing.
         :param pulumi.Input[_builtins.str] export_dataset_name: The export dataset name used for the Google Cloud Usage Cost report.
@@ -521,6 +628,10 @@ class GcpUcConfig(pulumi.CustomResource):
         __props__.__dict__["billing_account_id"] = billing_account_id
         __props__.__dict__["bucket_name"] = bucket_name
         __props__.__dict__["created_at"] = created_at
+        __props__.__dict__["cud_metadata_config"] = cud_metadata_config
+        __props__.__dict__["cud_metadata_error_codes"] = cud_metadata_error_codes
+        __props__.__dict__["cud_metadata_state"] = cud_metadata_state
+        __props__.__dict__["cud_metadata_status_updated_at"] = cud_metadata_status_updated_at
         __props__.__dict__["dataset"] = dataset
         __props__.__dict__["error_messages"] = error_messages
         __props__.__dict__["export_dataset_name"] = export_dataset_name
@@ -539,6 +650,10 @@ class GcpUcConfig(pulumi.CustomResource):
             billing_account_id: pulumi.Input[Optional[_builtins.str]] = None,
             bucket_name: pulumi.Input[Optional[_builtins.str]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            cud_metadata_config: pulumi.Input[Optional[Union['GcpUcConfigCudMetadataConfigArgs', 'GcpUcConfigCudMetadataConfigArgsDict', 'outputs.GcpUcConfigCudMetadataConfig']]] = None,
+            cud_metadata_error_codes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+            cud_metadata_state: pulumi.Input[Optional[_builtins.str]] = None,
+            cud_metadata_status_updated_at: pulumi.Input[Optional[_builtins.str]] = None,
             dataset: pulumi.Input[Optional[_builtins.str]] = None,
             error_messages: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             export_dataset_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -553,6 +668,10 @@ class GcpUcConfig(pulumi.CustomResource):
         __props__["billingAccountId"] = billing_account_id
         __props__["bucketName"] = bucket_name
         __props__["createdAt"] = created_at
+        __props__["cudMetadataConfig"] = cud_metadata_config
+        __props__["cudMetadataErrorCodes"] = cud_metadata_error_codes
+        __props__["cudMetadataState"] = cud_metadata_state
+        __props__["cudMetadataStatusUpdatedAt"] = cud_metadata_status_updated_at
         __props__["dataset"] = dataset
         __props__["errorMessages"] = error_messages
         __props__["exportDatasetName"] = export_dataset_name
@@ -588,6 +707,38 @@ class GcpUcConfig(pulumi.CustomResource):
         The timestamp when the GCP UC configuration was created.
         """
         return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter(name="cudMetadataConfig")
+    def cud_metadata_config(self) -> pulumi.Output[Optional['outputs.GcpUcConfigCudMetadataConfig']]:
+        """
+        The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Adding, changing, or removing it updates the account in place. Removing it turns the CUD metadata export off. A CUD metadata config set outside Terraform (for example in the Datadog UI) is ignored until it is declared here or the resource is imported. When the account is replaced, a CUD metadata config set outside Terraform is dropped unless it is declared here. Not available on the Government sites (US1-FED and US2-FED).
+        """
+        return pulumi.get(self, "cud_metadata_config")
+
+    @_builtins.property
+    @pulumi.getter(name="cudMetadataErrorCodes")
+    def cud_metadata_error_codes(self) -> pulumi.Output[Sequence[_builtins.int]]:
+        """
+        The error codes reported for the CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+        """
+        return pulumi.get(self, "cud_metadata_error_codes")
+
+    @_builtins.property
+    @pulumi.getter(name="cudMetadataState")
+    def cud_metadata_state(self) -> pulumi.Output[_builtins.str]:
+        """
+        The state of the CUD metadata export, for example `pending`, `ok`, or `error`. Not available on the Government sites (US1-FED and US2-FED).
+        """
+        return pulumi.get(self, "cud_metadata_state")
+
+    @_builtins.property
+    @pulumi.getter(name="cudMetadataStatusUpdatedAt")
+    def cud_metadata_status_updated_at(self) -> pulumi.Output[_builtins.str]:
+        """
+        The timestamp when the CUD metadata export state was last updated. Not available on the Government sites (US1-FED and US2-FED).
+        """
+        return pulumi.get(self, "cud_metadata_status_updated_at")
 
     @_builtins.property
     @pulumi.getter

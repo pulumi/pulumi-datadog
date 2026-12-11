@@ -19,6 +19,24 @@ namespace Pulumi.Datadog.Inputs
         public Input<string>? Channel { get; set; }
 
         /// <summary>
+        /// Whether to include the page description in the Slack message. Defaults to `False`.
+        /// </summary>
+        [Input("includeDescription")]
+        public Input<bool>? IncludeDescription { get; set; }
+
+        /// <summary>
+        /// Whether to include the page source in the Slack message. Defaults to `False`.
+        /// </summary>
+        [Input("includeSource")]
+        public Input<bool>? IncludeSource { get; set; }
+
+        /// <summary>
+        /// Whether to mirror replies in the Slack thread to the page timeline. Defaults to `False`.
+        /// </summary>
+        [Input("mirrorReplies")]
+        public Input<bool>? MirrorReplies { get; set; }
+
+        /// <summary>
         /// Slack workspace ID.
         /// </summary>
         [Input("workspace")]

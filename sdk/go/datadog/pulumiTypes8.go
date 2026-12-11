@@ -13,6 +13,1353 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget struct {
+	// End node of the target range.
+	End *string `pulumi:"end"`
+	// Start node of the target range.
+	Start *string `pulumi:"start"`
+	// Target type.
+	Type string `pulumi:"type"`
+	// Target node value.
+	Value *string `pulumi:"value"`
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs{...}
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs struct {
+	// End node of the target range.
+	End pulumi.StringPtrInput `pulumi:"end"`
+	// Start node of the target range.
+	Start pulumi.StringPtrInput `pulumi:"start"`
+	// Target type.
+	Type pulumi.StringInput `pulumi:"type"`
+	// Target node value.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput)
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput).ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutputWithContext(ctx)
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs, PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtr and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrInput` via:
+//
+//	        PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput
+}
+
+type powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrType PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs
+
+func PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtr(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrInput {
+	return (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrType)(v)
+}
+
+func (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget)(nil)).Elem()
+}
+
+func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput {
+	return o.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget {
+		return &v
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput)
+}
+
+// End node of the target range.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput) End() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget) *string {
+		return v.End
+	}).(pulumi.StringPtrOutput)
+}
+
+// Start node of the target range.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput) Start() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget) *string {
+		return v.Start
+	}).(pulumi.StringPtrOutput)
+}
+
+// Target type.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget) string {
+		return v.Type
+	}).(pulumi.StringOutput)
+}
+
+// Target node value.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget) *string {
+		return v.Value
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput) Elem() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget
+		return ret
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput)
+}
+
+// End node of the target range.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput) End() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget) *string {
+		if v == nil {
+			return nil
+		}
+		return v.End
+	}).(pulumi.StringPtrOutput)
+}
+
+// Start node of the target range.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput) Start() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Start
+	}).(pulumi.StringPtrOutput)
+}
+
+// Target type.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+// Target node value.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Value
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearch struct {
+	// Expression describing the journey between nodes.
+	Expression string `pulumi:"expression"`
+	// Filters for the user journey search.
+	Filters *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters `pulumi:"filters"`
+	// Join keys for the user journey query.
+	JoinKeys *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchJoinKeys `pulumi:"joinKeys"`
+	// JSON object mapping journey node names to Product Analytics base queries.
+	NodeObjects string `pulumi:"nodeObjects"`
+	// JSON object mapping journey step names to display aliases.
+	StepAliases *string `pulumi:"stepAliases"`
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchArgs{...}
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchArgs struct {
+	// Expression describing the journey between nodes.
+	Expression pulumi.StringInput `pulumi:"expression"`
+	// Filters for the user journey search.
+	Filters PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrInput `pulumi:"filters"`
+	// Join keys for the user journey query.
+	JoinKeys PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchJoinKeysPtrInput `pulumi:"joinKeys"`
+	// JSON object mapping journey node names to Product Analytics base queries.
+	NodeObjects pulumi.StringInput `pulumi:"nodeObjects"`
+	// JSON object mapping journey step names to display aliases.
+	StepAliases pulumi.StringPtrInput `pulumi:"stepAliases"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearch)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearch)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput {
+	return o
+}
+
+// Expression describing the journey between nodes.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput) Expression() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearch) string {
+		return v.Expression
+	}).(pulumi.StringOutput)
+}
+
+// Filters for the user journey search.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput) Filters() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearch) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters {
+		return v.Filters
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput)
+}
+
+// Join keys for the user journey query.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput) JoinKeys() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchJoinKeysPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearch) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchJoinKeys {
+		return v.JoinKeys
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchJoinKeysPtrOutput)
+}
+
+// JSON object mapping journey node names to Product Analytics base queries.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput) NodeObjects() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearch) string {
+		return v.NodeObjects
+	}).(pulumi.StringOutput)
+}
+
+// JSON object mapping journey step names to display aliases.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput) StepAliases() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearch) *string {
+		return v.StepAliases
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters struct {
+	// Product Analytics audience filters.
+	AudienceFilters *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters `pulumi:"audienceFilters"`
+	// Graph filters for the user journey search.
+	GraphFilters []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter `pulumi:"graphFilters"`
+	// String filter for the user journey search.
+	StringFilter *string `pulumi:"stringFilter"`
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs{...}
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs struct {
+	// Product Analytics audience filters.
+	AudienceFilters PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrInput `pulumi:"audienceFilters"`
+	// Graph filters for the user journey search.
+	GraphFilters PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayInput `pulumi:"graphFilters"`
+	// String filter for the user journey search.
+	StringFilter pulumi.StringPtrInput `pulumi:"stringFilter"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput)
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput).ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutputWithContext(ctx)
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs, PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtr and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrInput` via:
+//
+//	        PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput
+}
+
+type powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrType PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs
+
+func PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtr(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrInput {
+	return (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrType)(v)
+}
+
+func (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters)(nil)).Elem()
+}
+
+func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput {
+	return o.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters {
+		return &v
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput)
+}
+
+// Product Analytics audience filters.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput) AudienceFilters() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters {
+		return v.AudienceFilters
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput)
+}
+
+// Graph filters for the user journey search.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput) GraphFilters() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters) []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter {
+		return v.GraphFilters
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput)
+}
+
+// String filter for the user journey search.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput) StringFilter() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters) *string {
+		return v.StringFilter
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput) Elem() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters
+		return ret
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput)
+}
+
+// Product Analytics audience filters.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput) AudienceFilters() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters {
+		if v == nil {
+			return nil
+		}
+		return v.AudienceFilters
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput)
+}
+
+// Graph filters for the user journey search.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput) GraphFilters() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters) []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter {
+		if v == nil {
+			return nil
+		}
+		return v.GraphFilters
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput)
+}
+
+// String filter for the user journey search.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput) StringFilter() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFilters) *string {
+		if v == nil {
+			return nil
+		}
+		return v.StringFilter
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters struct {
+	// Product Analytics audience account subqueries.
+	Accounts []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccount `pulumi:"accounts"`
+	// An optional filter condition applied to the audience subquery.
+	FilterCondition *string `pulumi:"filterCondition"`
+	// Product Analytics audience segment subqueries.
+	Segments []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegment `pulumi:"segments"`
+	// Product Analytics audience user subqueries.
+	Users []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUser `pulumi:"users"`
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs{...}
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs struct {
+	// Product Analytics audience account subqueries.
+	Accounts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayInput `pulumi:"accounts"`
+	// An optional filter condition applied to the audience subquery.
+	FilterCondition pulumi.StringPtrInput `pulumi:"filterCondition"`
+	// Product Analytics audience segment subqueries.
+	Segments PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayInput `pulumi:"segments"`
+	// Product Analytics audience user subqueries.
+	Users PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayInput `pulumi:"users"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput)
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput).ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutputWithContext(ctx)
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs, PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtr and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrInput` via:
+//
+//	        PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput
+}
+
+type powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrType PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs
+
+func PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtr(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrInput {
+	return (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrType)(v)
+}
+
+func (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters)(nil)).Elem()
+}
+
+func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput {
+	return o.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters {
+		return &v
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput)
+}
+
+// Product Analytics audience account subqueries.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput) Accounts() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters) []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccount {
+		return v.Accounts
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput)
+}
+
+// An optional filter condition applied to the audience subquery.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput) FilterCondition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters) *string {
+		return v.FilterCondition
+	}).(pulumi.StringPtrOutput)
+}
+
+// Product Analytics audience segment subqueries.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput) Segments() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters) []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegment {
+		return v.Segments
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput)
+}
+
+// Product Analytics audience user subqueries.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput) Users() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters) []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUser {
+		return v.Users
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput) Elem() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters
+		return ret
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput)
+}
+
+// Product Analytics audience account subqueries.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput) Accounts() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters) []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccount {
+		if v == nil {
+			return nil
+		}
+		return v.Accounts
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput)
+}
+
+// An optional filter condition applied to the audience subquery.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput) FilterCondition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters) *string {
+		if v == nil {
+			return nil
+		}
+		return v.FilterCondition
+	}).(pulumi.StringPtrOutput)
+}
+
+// Product Analytics audience segment subqueries.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput) Segments() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters) []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegment {
+		if v == nil {
+			return nil
+		}
+		return v.Segments
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput)
+}
+
+// Product Analytics audience user subqueries.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput) Users() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFilters) []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUser {
+		if v == nil {
+			return nil
+		}
+		return v.Users
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccount struct {
+	// The name of the account subquery.
+	Name *string `pulumi:"name"`
+	// The query string for the account subquery.
+	Query *string `pulumi:"query"`
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArgs{...}
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArgs struct {
+	// The name of the account subquery.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// The query string for the account subquery.
+	Query pulumi.StringPtrInput `pulumi:"query"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccount)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput)
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArray and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArray{ PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArgs{...} }
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArray []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountInput
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccount)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArray) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArray) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccount)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput {
+	return o
+}
+
+// The name of the account subquery.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccount) *string {
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// The query string for the account subquery.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput) Query() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccount) *string {
+		return v.Query
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccount)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccount {
+		return vs[0].([]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccount)[vs[1].(int)]
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegment struct {
+	// The name of the segment subquery.
+	Name *string `pulumi:"name"`
+	// The unique identifier of the segment.
+	SegmentId *string `pulumi:"segmentId"`
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArgs{...}
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArgs struct {
+	// The name of the segment subquery.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// The unique identifier of the segment.
+	SegmentId pulumi.StringPtrInput `pulumi:"segmentId"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegment)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput)
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArray and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArray{ PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArgs{...} }
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArray []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentInput
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegment)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArray) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArray) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegment)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput {
+	return o
+}
+
+// The name of the segment subquery.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegment) *string {
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// The unique identifier of the segment.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput) SegmentId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegment) *string {
+		return v.SegmentId
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegment)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegment {
+		return vs[0].([]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegment)[vs[1].(int)]
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUser struct {
+	// The name of the user subquery.
+	Name *string `pulumi:"name"`
+	// The query string for the user subquery.
+	Query *string `pulumi:"query"`
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArgs{...}
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArgs struct {
+	// The name of the user subquery.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// The query string for the user subquery.
+	Query pulumi.StringPtrInput `pulumi:"query"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUser)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput)
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArray and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArray{ PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArgs{...} }
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArray []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserInput
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUser)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArray) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArray) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUser)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput {
+	return o
+}
+
+// The name of the user subquery.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUser) *string {
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// The query string for the user subquery.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput) Query() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUser) *string {
+		return v.Query
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUser)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUser {
+		return vs[0].([]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUser)[vs[1].(int)]
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter struct {
+	// Graph filter name.
+	Name *string `pulumi:"name"`
+	// Graph filter operator.
+	Operator *string `pulumi:"operator"`
+	// Target for the graph filter.
+	Target *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget `pulumi:"target"`
+	// Graph filter value.
+	Value *int `pulumi:"value"`
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArgs{...}
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArgs struct {
+	// Graph filter name.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Graph filter operator.
+	Operator pulumi.StringPtrInput `pulumi:"operator"`
+	// Target for the graph filter.
+	Target PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrInput `pulumi:"target"`
+	// Graph filter value.
+	Value pulumi.IntPtrInput `pulumi:"value"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput)
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArray and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArray{ PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArgs{...} }
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArray []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterInput
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArray) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArray) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput {
+	return o
+}
+
+// Graph filter name.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter) *string {
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Graph filter operator.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput) Operator() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter) *string {
+		return v.Operator
+	}).(pulumi.StringPtrOutput)
+}
+
+// Target for the graph filter.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput) Target() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget {
+		return v.Target
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput)
+}
+
+// Graph filter value.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput) Value() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter) *int {
+		return v.Value
+	}).(pulumi.IntPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter {
+		return vs[0].([]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilter)[vs[1].(int)]
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget struct {
+	// End node of the target range.
+	End *string `pulumi:"end"`
+	// Start node of the target range.
+	Start *string `pulumi:"start"`
+	// Target type.
+	Type string `pulumi:"type"`
+	// Target node value.
+	Value *string `pulumi:"value"`
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs{...}
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs struct {
+	// End node of the target range.
+	End pulumi.StringPtrInput `pulumi:"end"`
+	// Start node of the target range.
+	Start pulumi.StringPtrInput `pulumi:"start"`
+	// Target type.
+	Type pulumi.StringInput `pulumi:"type"`
+	// Target node value.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput)
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput).ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutputWithContext(ctx)
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs, PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtr and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrInput` via:
+//
+//	        PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput
+}
+
+type powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrType PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs
+
+func PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtr(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrInput {
+	return (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrType)(v)
+}
+
+func (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget)(nil)).Elem()
+}
+
+func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput {
+	return o.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget {
+		return &v
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput)
+}
+
+// End node of the target range.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput) End() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget) *string {
+		return v.End
+	}).(pulumi.StringPtrOutput)
+}
+
+// Start node of the target range.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput) Start() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget) *string {
+		return v.Start
+	}).(pulumi.StringPtrOutput)
+}
+
+// Target type.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget) string {
+		return v.Type
+	}).(pulumi.StringOutput)
+}
+
+// Target node value.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget) *string {
+		return v.Value
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput) Elem() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget
+		return ret
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput)
+}
+
+// End node of the target range.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput) End() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget) *string {
+		if v == nil {
+			return nil
+		}
+		return v.End
+	}).(pulumi.StringPtrOutput)
+}
+
+// Start node of the target range.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput) Start() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Start
+	}).(pulumi.StringPtrOutput)
+}
+
+// Target type.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+// Target node value.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTarget) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Value
+	}).(pulumi.StringPtrOutput)
+}
+
 type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchJoinKeys struct {
 	// Primary join key.
 	Primary string `pulumi:"primary"`
@@ -84387,1603 +85734,24 @@ func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryG
 	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutput)
 }
 
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFields struct {
-	// List of event facets to group by.
-	Fields []string `pulumi:"fields"`
-	// The number of groups to return.
-	Limit *int `pulumi:"limit"`
-	// The options for sorting group by results.
-	Sort *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSort `pulumi:"sort"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsArgs and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsArgs struct {
-	// List of event facets to group by.
-	Fields pulumi.StringArrayInput `pulumi:"fields"`
-	// The number of groups to return.
-	Limit pulumi.IntPtrInput `pulumi:"limit"`
-	// The options for sorting group by results.
-	Sort PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrInput `pulumi:"sort"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFields)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsArgs, PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtr and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrType PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsArgs) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFields)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFields)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFields) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFields {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput)
-}
-
-// List of event facets to group by.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutput) Fields() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFields) []string {
-		return v.Fields
-	}).(pulumi.StringArrayOutput)
-}
-
-// The number of groups to return.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutput) Limit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFields) *int {
-		return v.Limit
-	}).(pulumi.IntPtrOutput)
-}
-
-// The options for sorting group by results.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutput) Sort() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFields) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSort {
-		return v.Sort
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFields)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFields) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFields {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFields
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutput)
-}
-
-// List of event facets to group by.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput) Fields() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFields) []string {
-		if v == nil {
-			return nil
-		}
-		return v.Fields
-	}).(pulumi.StringArrayOutput)
-}
-
-// The number of groups to return.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput) Limit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFields) *int {
-		if v == nil {
-			return nil
-		}
-		return v.Limit
-	}).(pulumi.IntPtrOutput)
-}
-
-// The options for sorting group by results.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput) Sort() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFields) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSort {
-		if v == nil {
-			return nil
-		}
-		return v.Sort
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSort struct {
-	// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-	Aggregation string `pulumi:"aggregation"`
-	// The metric used for sorting group by results.
-	Metric *string `pulumi:"metric"`
-	// Direction of sort. Valid values are `asc`, `desc`.
-	Order *string `pulumi:"order"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortArgs and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortArgs struct {
-	// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-	Aggregation pulumi.StringInput `pulumi:"aggregation"`
-	// The metric used for sorting group by results.
-	Metric pulumi.StringPtrInput `pulumi:"metric"`
-	// Direction of sort. Valid values are `asc`, `desc`.
-	Order pulumi.StringPtrInput `pulumi:"order"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSort)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortArgs, PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtr and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrType PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortArgs) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSort)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSort)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSort) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSort {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput)
-}
-
-// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutput) Aggregation() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSort) string {
-		return v.Aggregation
-	}).(pulumi.StringOutput)
-}
-
-// The metric used for sorting group by results.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutput) Metric() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSort) *string {
-		return v.Metric
-	}).(pulumi.StringPtrOutput)
-}
-
-// Direction of sort. Valid values are `asc`, `desc`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutput) Order() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSort) *string {
-		return v.Order
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSort)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSort) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSort {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSort
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutput)
-}
-
-// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput) Aggregation() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSort) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Aggregation
-	}).(pulumi.StringPtrOutput)
-}
-
-// The metric used for sorting group by results.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput) Metric() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSort) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Metric
-	}).(pulumi.StringPtrOutput)
-}
-
-// Direction of sort. Valid values are `asc`, `desc`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput) Order() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSort) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Order
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySort struct {
-	// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-	Aggregation string `pulumi:"aggregation"`
-	// The metric used for sorting group by results.
-	Metric *string `pulumi:"metric"`
-	// Direction of sort. Valid values are `asc`, `desc`.
-	Order *string `pulumi:"order"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortArgs and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortArgs struct {
-	// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-	Aggregation pulumi.StringInput `pulumi:"aggregation"`
-	// The metric used for sorting group by results.
-	Metric pulumi.StringPtrInput `pulumi:"metric"`
-	// Direction of sort. Valid values are `asc`, `desc`.
-	Order pulumi.StringPtrInput `pulumi:"order"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySort)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortArgs, PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtr and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrType PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortArgs) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySort)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySort)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySort) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySort {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput)
-}
-
-// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutput) Aggregation() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySort) string {
-		return v.Aggregation
-	}).(pulumi.StringOutput)
-}
-
-// The metric used for sorting group by results.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutput) Metric() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySort) *string {
-		return v.Metric
-	}).(pulumi.StringPtrOutput)
-}
-
-// Direction of sort. Valid values are `asc`, `desc`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutput) Order() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySort) *string {
-		return v.Order
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySort)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySort) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySort {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySort
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutput)
-}
-
-// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput) Aggregation() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySort) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Aggregation
-	}).(pulumi.StringPtrOutput)
-}
-
-// The metric used for sorting group by results.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput) Metric() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySort) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Metric
-	}).(pulumi.StringPtrOutput)
-}
-
-// Direction of sort. Valid values are `asc`, `desc`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput) Order() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySort) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Order
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearch struct {
-	// The events search string.
-	Query string `pulumi:"query"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchArgs and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchArgs struct {
-	// The events search string.
-	Query pulumi.StringInput `pulumi:"query"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearch)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchArgs, PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtr and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrType PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchArgs) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearch)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearch)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearch) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearch {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput)
-}
-
-// The events search string.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchOutput) Query() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearch) string {
-		return v.Query
-	}).(pulumi.StringOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearch)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearch) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearch {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearch
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchOutput)
-}
-
-// The events search string.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput) Query() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearch) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Query
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery struct {
-	// The aggregation methods available for metrics queries. Valid values are `avg`, `min`, `max`, `sum`, `last`, `area`, `l2norm`, `percentile`.
-	Aggregator *string `pulumi:"aggregator"`
-	// The source organization UUID for cross organization queries. Feature in Private Beta.
-	CrossOrgUuids *string `pulumi:"crossOrgUuids"`
-	// The data source for process queries. Valid values are `process`, `container`.
-	DataSource string `pulumi:"dataSource"`
-	// Whether to normalize the CPU percentages.
-	IsNormalizedCpu *bool `pulumi:"isNormalizedCpu"`
-	// The number of hits to return.
-	Limit *int `pulumi:"limit"`
-	// The process metric name.
-	Metric string `pulumi:"metric"`
-	// The name of query for use in formulas.
-	Name string `pulumi:"name"`
-	// The direction of the sort. Valid values are `asc`, `desc`. Defaults to `"desc"`.
-	Sort *string `pulumi:"sort"`
-	// An array of tags to filter by.
-	TagFilters []string `pulumi:"tagFilters"`
-	// The text to use as a filter.
-	TextFilter *string `pulumi:"textFilter"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryArgs and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryArgs struct {
-	// The aggregation methods available for metrics queries. Valid values are `avg`, `min`, `max`, `sum`, `last`, `area`, `l2norm`, `percentile`.
-	Aggregator pulumi.StringPtrInput `pulumi:"aggregator"`
-	// The source organization UUID for cross organization queries. Feature in Private Beta.
-	CrossOrgUuids pulumi.StringPtrInput `pulumi:"crossOrgUuids"`
-	// The data source for process queries. Valid values are `process`, `container`.
-	DataSource pulumi.StringInput `pulumi:"dataSource"`
-	// Whether to normalize the CPU percentages.
-	IsNormalizedCpu pulumi.BoolPtrInput `pulumi:"isNormalizedCpu"`
-	// The number of hits to return.
-	Limit pulumi.IntPtrInput `pulumi:"limit"`
-	// The process metric name.
-	Metric pulumi.StringInput `pulumi:"metric"`
-	// The name of query for use in formulas.
-	Name pulumi.StringInput `pulumi:"name"`
-	// The direction of the sort. Valid values are `asc`, `desc`. Defaults to `"desc"`.
-	Sort pulumi.StringPtrInput `pulumi:"sort"`
-	// An array of tags to filter by.
-	TagFilters pulumi.StringArrayInput `pulumi:"tagFilters"`
-	// The text to use as a filter.
-	TextFilter pulumi.StringPtrInput `pulumi:"textFilter"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryArgs, PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtr and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrType PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryArgs) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput)
-}
-
-// The aggregation methods available for metrics queries. Valid values are `avg`, `min`, `max`, `sum`, `last`, `area`, `l2norm`, `percentile`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput) Aggregator() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery) *string {
-		return v.Aggregator
-	}).(pulumi.StringPtrOutput)
-}
-
-// The source organization UUID for cross organization queries. Feature in Private Beta.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput) CrossOrgUuids() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery) *string {
-		return v.CrossOrgUuids
-	}).(pulumi.StringPtrOutput)
-}
-
-// The data source for process queries. Valid values are `process`, `container`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput) DataSource() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery) string {
-		return v.DataSource
-	}).(pulumi.StringOutput)
-}
-
-// Whether to normalize the CPU percentages.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput) IsNormalizedCpu() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery) *bool {
-		return v.IsNormalizedCpu
-	}).(pulumi.BoolPtrOutput)
-}
-
-// The number of hits to return.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput) Limit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery) *int { return v.Limit }).(pulumi.IntPtrOutput)
-}
-
-// The process metric name.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput) Metric() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery) string {
-		return v.Metric
-	}).(pulumi.StringOutput)
-}
-
-// The name of query for use in formulas.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery) string {
-		return v.Name
-	}).(pulumi.StringOutput)
-}
-
-// The direction of the sort. Valid values are `asc`, `desc`. Defaults to `"desc"`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput) Sort() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery) *string {
-		return v.Sort
-	}).(pulumi.StringPtrOutput)
-}
-
-// An array of tags to filter by.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput) TagFilters() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery) []string {
-		return v.TagFilters
-	}).(pulumi.StringArrayOutput)
-}
-
-// The text to use as a filter.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput) TextFilter() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery) *string {
-		return v.TextFilter
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput)
-}
-
-// The aggregation methods available for metrics queries. Valid values are `avg`, `min`, `max`, `sum`, `last`, `area`, `l2norm`, `percentile`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput) Aggregator() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Aggregator
-	}).(pulumi.StringPtrOutput)
-}
-
-// The source organization UUID for cross organization queries. Feature in Private Beta.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput) CrossOrgUuids() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return v.CrossOrgUuids
-	}).(pulumi.StringPtrOutput)
-}
-
-// The data source for process queries. Valid values are `process`, `container`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput) DataSource() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.DataSource
-	}).(pulumi.StringPtrOutput)
-}
-
-// Whether to normalize the CPU percentages.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput) IsNormalizedCpu() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.IsNormalizedCpu
-	}).(pulumi.BoolPtrOutput)
-}
-
-// The number of hits to return.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput) Limit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery) *int {
-		if v == nil {
-			return nil
-		}
-		return v.Limit
-	}).(pulumi.IntPtrOutput)
-}
-
-// The process metric name.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput) Metric() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Metric
-	}).(pulumi.StringPtrOutput)
-}
-
-// The name of query for use in formulas.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Name
-	}).(pulumi.StringPtrOutput)
-}
-
-// The direction of the sort. Valid values are `asc`, `desc`. Defaults to `"desc"`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput) Sort() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Sort
-	}).(pulumi.StringPtrOutput)
-}
-
-// An array of tags to filter by.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput) TagFilters() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery) []string {
-		if v == nil {
-			return nil
-		}
-		return v.TagFilters
-	}).(pulumi.StringArrayOutput)
-}
-
-// The text to use as a filter.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput) TextFilter() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return v.TextFilter
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSort struct {
-	// The number of items to limit the widget to.
-	Count *int `pulumi:"count"`
-	// The list of items to sort the widget by.
-	OrderBies []PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderBy `pulumi:"orderBies"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortArgs and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortArgs struct {
-	// The number of items to limit the widget to.
-	Count pulumi.IntPtrInput `pulumi:"count"`
-	// The list of items to sort the widget by.
-	OrderBies PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayInput `pulumi:"orderBies"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSort)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortArgs, PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtr and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrType PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortArgs) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSort)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSort)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSort) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSort {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput)
-}
-
-// The number of items to limit the widget to.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutput) Count() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSort) *int { return v.Count }).(pulumi.IntPtrOutput)
-}
-
-// The list of items to sort the widget by.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutput) OrderBies() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSort) []PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderBy {
-		return v.OrderBies
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSort)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSort) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSort {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSort
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutput)
-}
-
-// The number of items to limit the widget to.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput) Count() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSort) *int {
-		if v == nil {
-			return nil
-		}
-		return v.Count
-	}).(pulumi.IntPtrOutput)
-}
-
-// The list of items to sort the widget by.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput) OrderBies() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSort) []PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderBy {
-		if v == nil {
-			return nil
-		}
-		return v.OrderBies
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderBy struct {
-	// Sort by a formula value.
-	FormulaSort *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSort `pulumi:"formulaSort"`
-	// Sort by a group (tag) value.
-	GroupSort *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSort `pulumi:"groupSort"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArgs and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArgs struct {
-	// Sort by a formula value.
-	FormulaSort PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrInput `pulumi:"formulaSort"`
-	// Sort by a group (tag) value.
-	GroupSort PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrInput `pulumi:"groupSort"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderBy)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByOutput)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArray and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArray{ PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArgs{...} }
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArray []PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByInput
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderBy)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArray) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArray) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderBy)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByOutput {
-	return o
-}
-
-// Sort by a formula value.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByOutput) FormulaSort() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderBy) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSort {
-		return v.FormulaSort
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput)
-}
-
-// Sort by a group (tag) value.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByOutput) GroupSort() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderBy) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSort {
-		return v.GroupSort
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderBy)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderBy {
-		return vs[0].([]PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderBy)[vs[1].(int)]
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSort struct {
-	// The index of the formula to sort by.
-	Index int `pulumi:"index"`
-	// Widget sorting direction. Valid values are `asc`, `desc`.
-	Order string `pulumi:"order"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortArgs and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortArgs struct {
-	// The index of the formula to sort by.
-	Index pulumi.IntInput `pulumi:"index"`
-	// Widget sorting direction. Valid values are `asc`, `desc`.
-	Order pulumi.StringInput `pulumi:"order"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSort)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortArgs, PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtr and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrType PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortArgs) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSort)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSort)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSort) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSort {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput)
-}
-
-// The index of the formula to sort by.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutput) Index() pulumi.IntOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSort) int {
-		return v.Index
-	}).(pulumi.IntOutput)
-}
-
-// Widget sorting direction. Valid values are `asc`, `desc`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutput) Order() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSort) string {
-		return v.Order
-	}).(pulumi.StringOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSort)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSort) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSort {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSort
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutput)
-}
-
-// The index of the formula to sort by.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput) Index() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSort) *int {
-		if v == nil {
-			return nil
-		}
-		return &v.Index
-	}).(pulumi.IntPtrOutput)
-}
-
-// Widget sorting direction. Valid values are `asc`, `desc`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput) Order() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSort) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Order
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSort struct {
-	// The name of the group tag to sort by.
-	Name string `pulumi:"name"`
-	// Widget sorting direction. Valid values are `asc`, `desc`.
-	Order string `pulumi:"order"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortArgs and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortArgs struct {
-	// The name of the group tag to sort by.
-	Name pulumi.StringInput `pulumi:"name"`
-	// Widget sorting direction. Valid values are `asc`, `desc`.
-	Order pulumi.StringInput `pulumi:"order"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSort)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortArgs, PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtr and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrType PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortArgs) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSort)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSort)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSort) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSort {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput)
-}
-
-// The name of the group tag to sort by.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSort) string {
-		return v.Name
-	}).(pulumi.StringOutput)
-}
-
-// Widget sorting direction. Valid values are `asc`, `desc`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutput) Order() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSort) string {
-		return v.Order
-	}).(pulumi.StringOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSort)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSort) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSort {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSort
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutput)
-}
-
-// The name of the group tag to sort by.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSort) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Name
-	}).(pulumi.StringPtrOutput)
-}
-
-// Widget sorting direction. Valid values are `asc`, `desc`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput) Order() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSort) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Order
-	}).(pulumi.StringPtrOutput)
-}
-
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchJoinKeysInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchJoinKeysArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchJoinKeysPtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchJoinKeysArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionTimeInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionTimeArgs{})
@@ -86956,24 +86724,23 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortArgs{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersAccountArrayOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersSegmentArrayOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersAudienceFiltersUserArrayOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterArrayOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchFiltersGraphFilterTargetPtrOutput{})
 	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchJoinKeysOutput{})
 	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchJoinKeysPtrOutput{})
 	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionTimeOutput{})
@@ -87946,22 +87713,4 @@ func init() {
 	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayOutput{})
 	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutput{})
 	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByArrayOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByFormulaSortPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortOrderByGroupSortPtrOutput{})
 }

@@ -95,6 +95,12 @@ from .get_metrics import *
 from .get_monitor import *
 from .get_monitor_config_policies import *
 from .get_monitors import *
+from .get_oidc_identity_mapping import *
+from .get_oidc_identity_mappings import *
+from .get_oidc_intake_mapping import *
+from .get_oidc_intake_mappings import *
+from .get_oidc_provider import *
+from .get_oidc_providers import *
 from .get_org_group_memberships import *
 from .get_org_group_policies import *
 from .get_org_group_policy_overrides import *
@@ -145,6 +151,7 @@ from .get_workflow_automation import *
 from .github_oidc_identity_mapping import *
 from .github_oidc_intake_mapping import *
 from .governance_control import *
+from .hcp_terraform_identity_mapping import *
 from .incident_notification_rule import *
 from .incident_notification_template import *
 from .incident_postmortem_template import *
@@ -169,6 +176,9 @@ from .monitor_config_policy import *
 from .monitor_json import *
 from .monitor_notification_rule import *
 from .observability_pipeline import *
+from .oidc_identity_mapping import *
+from .oidc_intake_mapping import *
+from .oidc_provider import *
 from .on_call_escalation_policy import *
 from .on_call_schedule import *
 from .on_call_team_routing_rules import *
@@ -927,6 +937,14 @@ _utilities.register(
  },
  {
   "pkg": "datadog",
+  "mod": "index/hcpTerraformIdentityMapping",
+  "fqn": "pulumi_datadog",
+  "classes": {
+   "datadog:index/hcpTerraformIdentityMapping:HcpTerraformIdentityMapping": "HcpTerraformIdentityMapping"
+  }
+ },
+ {
+  "pkg": "datadog",
   "mod": "index/incidentNotificationRule",
   "fqn": "pulumi_datadog",
   "classes": {
@@ -1115,6 +1133,30 @@ _utilities.register(
   "fqn": "pulumi_datadog",
   "classes": {
    "datadog:index/observabilityPipeline:ObservabilityPipeline": "ObservabilityPipeline"
+  }
+ },
+ {
+  "pkg": "datadog",
+  "mod": "index/oidcIdentityMapping",
+  "fqn": "pulumi_datadog",
+  "classes": {
+   "datadog:index/oidcIdentityMapping:OidcIdentityMapping": "OidcIdentityMapping"
+  }
+ },
+ {
+  "pkg": "datadog",
+  "mod": "index/oidcIntakeMapping",
+  "fqn": "pulumi_datadog",
+  "classes": {
+   "datadog:index/oidcIntakeMapping:OidcIntakeMapping": "OidcIntakeMapping"
+  }
+ },
+ {
+  "pkg": "datadog",
+  "mod": "index/oidcProvider",
+  "fqn": "pulumi_datadog",
+  "classes": {
+   "datadog:index/oidcProvider:OidcProvider": "OidcProvider"
   }
  },
  {

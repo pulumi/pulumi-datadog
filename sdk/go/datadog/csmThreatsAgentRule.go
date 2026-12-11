@@ -28,12 +28,19 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
+//			// Warning: the kill action terminates every process that matches the expression.
+//			// This example uses a dedicated test file and starts disabled. Review the expression before you enable it.
 //			_, err := datadog.NewCsmThreatsAgentRule(ctx, "my_agent_rule", &datadog.CsmThreatsAgentRuleArgs{
+//				Name:        pulumi.String("my_agent_rule"),
+//				Enabled:     pulumi.Bool(false),
+//				Description: pulumi.String("This is a rule"),
+//				Expression:  pulumi.String("open.file.path == \"/tmp/terraform-kill-test\""),
+//				PolicyId:    pulumi.String("jm4-lwh-8cs"),
+//				ProductTags: pulumi.StringArray{
+//					pulumi.String("compliance_framework:PCI-DSS"),
+//				},
 //				Actions: datadog.CsmThreatsAgentRuleActionArray{
 //					&datadog.CsmThreatsAgentRuleActionArgs{
-//						Hash: datadog.CsmThreatsAgentRuleActionHashArgs{
-//							map[string]interface{}{},
-//						},
 //						Set: datadog.CsmThreatsAgentRuleActionSetArgs{
 //							map[string]interface{}{
 //								"name":   "updated_security_actions",
@@ -43,14 +50,30 @@ import (
 //							},
 //						},
 //					},
-//				},
-//				Name:        pulumi.String("my_agent_rule"),
-//				Enabled:     pulumi.Bool(true),
-//				Description: pulumi.String("This is a rule"),
-//				Expression:  pulumi.String("open.file.name == \"etc/shadow/password\""),
-//				PolicyId:    pulumi.String("jm4-lwh-8cs"),
-//				ProductTags: pulumi.StringArray{
-//					pulumi.String("compliance_framework:PCI-DSS"),
+//					&datadog.CsmThreatsAgentRuleActionArgs{
+//						Hash: datadog.CsmThreatsAgentRuleActionHashArgs{
+//							map[string]string{
+//								"field": "open.file",
+//							},
+//						},
+//					},
+//					&datadog.CsmThreatsAgentRuleActionArgs{
+//						Kill: datadog.CsmThreatsAgentRuleActionKillArgs{
+//							map[string]string{
+//								"signal": "SIGKILL",
+//								"scope":  "process",
+//							},
+//						},
+//					},
+//					&datadog.CsmThreatsAgentRuleActionArgs{
+//						NetworkFilter: datadog.CsmThreatsAgentRuleActionNetworkFilterArgs{
+//							map[string]string{
+//								"filter": "tcp port 4444",
+//								"policy": "drop",
+//								"scope":  "cgroup",
+//							},
+//						},
+//					},
 //				},
 //			})
 //			if err != nil {
@@ -80,7 +103,7 @@ import (
 type CsmThreatsAgentRule struct {
 	pulumi.CustomResourceState
 
-	// The list of actions the rule can perform
+	// The list of actions the rule can perform. Each block holds one action type: set, hash, kill or network_filter.
 	Actions CsmThreatsAgentRuleActionArrayOutput `pulumi:"actions"`
 	// A description for the Agent rule.
 	Description pulumi.StringOutput `pulumi:"description"`
@@ -134,7 +157,7 @@ func GetCsmThreatsAgentRule(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering CsmThreatsAgentRule resources.
 type csmThreatsAgentRuleState struct {
-	// The list of actions the rule can perform
+	// The list of actions the rule can perform. Each block holds one action type: set, hash, kill or network_filter.
 	Actions []CsmThreatsAgentRuleAction `pulumi:"actions"`
 	// A description for the Agent rule.
 	Description *string `pulumi:"description"`
@@ -153,7 +176,7 @@ type csmThreatsAgentRuleState struct {
 }
 
 type CsmThreatsAgentRuleState struct {
-	// The list of actions the rule can perform
+	// The list of actions the rule can perform. Each block holds one action type: set, hash, kill or network_filter.
 	Actions CsmThreatsAgentRuleActionArrayInput
 	// A description for the Agent rule.
 	Description pulumi.StringPtrInput
@@ -182,7 +205,7 @@ func CsmThreatsAgentRuleExists(ctx *pulumi.Context,
 }
 
 type csmThreatsAgentRuleArgs struct {
-	// The list of actions the rule can perform
+	// The list of actions the rule can perform. Each block holds one action type: set, hash, kill or network_filter.
 	Actions []CsmThreatsAgentRuleAction `pulumi:"actions"`
 	// A description for the Agent rule.
 	Description *string `pulumi:"description"`
@@ -202,7 +225,7 @@ type csmThreatsAgentRuleArgs struct {
 
 // The set of arguments for constructing a CsmThreatsAgentRule resource.
 type CsmThreatsAgentRuleArgs struct {
-	// The list of actions the rule can perform
+	// The list of actions the rule can perform. Each block holds one action type: set, hash, kill or network_filter.
 	Actions CsmThreatsAgentRuleActionArrayInput
 	// A description for the Agent rule.
 	Description pulumi.StringPtrInput
@@ -307,7 +330,7 @@ func (o CsmThreatsAgentRuleOutput) ToCsmThreatsAgentRuleOutputWithContext(ctx co
 	return o
 }
 
-// The list of actions the rule can perform
+// The list of actions the rule can perform. Each block holds one action type: set, hash, kill or network_filter.
 func (o CsmThreatsAgentRuleOutput) Actions() CsmThreatsAgentRuleActionArrayOutput {
 	return o.ApplyT(func(v *CsmThreatsAgentRule) CsmThreatsAgentRuleActionArrayOutput { return v.Actions }).(CsmThreatsAgentRuleActionArrayOutput)
 }

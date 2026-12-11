@@ -5,6 +5,8 @@ package com.pulumi.datadog.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.datadog.outputs.GetCsmThreatsAgentRulesAgentRuleActionHash;
+import com.pulumi.datadog.outputs.GetCsmThreatsAgentRulesAgentRuleActionKill;
+import com.pulumi.datadog.outputs.GetCsmThreatsAgentRulesAgentRuleActionNetworkFilter;
 import com.pulumi.datadog.outputs.GetCsmThreatsAgentRulesAgentRuleActionSet;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.util.Objects;
@@ -12,11 +14,19 @@ import java.util.Objects;
 @CustomType
 public final class GetCsmThreatsAgentRulesAgentRuleAction {
     private GetCsmThreatsAgentRulesAgentRuleActionHash hash;
+    private GetCsmThreatsAgentRulesAgentRuleActionKill kill;
+    private GetCsmThreatsAgentRulesAgentRuleActionNetworkFilter networkFilter;
     private GetCsmThreatsAgentRulesAgentRuleActionSet set;
 
     private GetCsmThreatsAgentRulesAgentRuleAction() {}
     public GetCsmThreatsAgentRulesAgentRuleActionHash hash() {
         return this.hash;
+    }
+    public GetCsmThreatsAgentRulesAgentRuleActionKill kill() {
+        return this.kill;
+    }
+    public GetCsmThreatsAgentRulesAgentRuleActionNetworkFilter networkFilter() {
+        return this.networkFilter;
     }
     public GetCsmThreatsAgentRulesAgentRuleActionSet set() {
         return this.set;
@@ -32,11 +42,15 @@ public final class GetCsmThreatsAgentRulesAgentRuleAction {
     @CustomType.Builder
     public static final class Builder {
         private GetCsmThreatsAgentRulesAgentRuleActionHash hash;
+        private GetCsmThreatsAgentRulesAgentRuleActionKill kill;
+        private GetCsmThreatsAgentRulesAgentRuleActionNetworkFilter networkFilter;
         private GetCsmThreatsAgentRulesAgentRuleActionSet set;
         public Builder() {}
         public Builder(GetCsmThreatsAgentRulesAgentRuleAction defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.hash = defaults.hash;
+    	      this.kill = defaults.kill;
+    	      this.networkFilter = defaults.networkFilter;
     	      this.set = defaults.set;
         }
 
@@ -46,6 +60,22 @@ public final class GetCsmThreatsAgentRulesAgentRuleAction {
               throw new MissingRequiredPropertyException("GetCsmThreatsAgentRulesAgentRuleAction", "hash");
             }
             this.hash = hash;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder kill(GetCsmThreatsAgentRulesAgentRuleActionKill kill) {
+            if (kill == null) {
+              throw new MissingRequiredPropertyException("GetCsmThreatsAgentRulesAgentRuleAction", "kill");
+            }
+            this.kill = kill;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder networkFilter(GetCsmThreatsAgentRulesAgentRuleActionNetworkFilter networkFilter) {
+            if (networkFilter == null) {
+              throw new MissingRequiredPropertyException("GetCsmThreatsAgentRulesAgentRuleAction", "networkFilter");
+            }
+            this.networkFilter = networkFilter;
             return this;
         }
         @CustomType.Setter
@@ -59,6 +89,8 @@ public final class GetCsmThreatsAgentRulesAgentRuleAction {
         public GetCsmThreatsAgentRulesAgentRuleAction build() {
             final var _resultValue = new GetCsmThreatsAgentRulesAgentRuleAction();
             _resultValue.hash = hash;
+            _resultValue.kill = kill;
+            _resultValue.networkFilter = networkFilter;
             _resultValue.set = set;
             return _resultValue;
         }

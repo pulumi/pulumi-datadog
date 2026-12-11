@@ -13,6 +13,343 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTarget struct {
+	// End node of the target range.
+	End *string `pulumi:"end"`
+	// Start node of the target range.
+	Start *string `pulumi:"start"`
+	// Target type.
+	Type string `pulumi:"type"`
+	// Target node value.
+	Value *string `pulumi:"value"`
+}
+
+// DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetInput is an input type that accepts DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetArgs and DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutput values.
+// You can construct a concrete instance of `DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetInput` via:
+//
+//	DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetArgs{...}
+type DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetInput interface {
+	pulumi.Input
+
+	ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutput() DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutput
+	ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutputWithContext(context.Context) DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutput
+}
+
+type DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetArgs struct {
+	// End node of the target range.
+	End pulumi.StringPtrInput `pulumi:"end"`
+	// Start node of the target range.
+	Start pulumi.StringPtrInput `pulumi:"start"`
+	// Target type.
+	Type pulumi.StringInput `pulumi:"type"`
+	// Target node value.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTarget)(nil)).Elem()
+}
+
+func (i DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetArgs) ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutput() DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutput {
+	return i.ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutputWithContext(context.Background())
+}
+
+func (i DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetArgs) ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutputWithContext(ctx context.Context) DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutput)
+}
+
+func (i DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetArgs) ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput() DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput {
+	return i.ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutputWithContext(context.Background())
+}
+
+func (i DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetArgs) ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutputWithContext(ctx context.Context) DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutput).ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutputWithContext(ctx)
+}
+
+// DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrInput is an input type that accepts DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetArgs, DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtr and DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput values.
+// You can construct a concrete instance of `DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrInput` via:
+//
+//	        DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetArgs{...}
+//
+//	or:
+//
+//	        nil
+type DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrInput interface {
+	pulumi.Input
+
+	ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput() DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput
+	ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutputWithContext(context.Context) DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput
+}
+
+type dashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrType DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetArgs
+
+func DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtr(v *DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetArgs) DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrInput {
+	return (*dashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrType)(v)
+}
+
+func (*dashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTarget)(nil)).Elem()
+}
+
+func (i *dashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrType) ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput() DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput {
+	return i.ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutputWithContext(context.Background())
+}
+
+func (i *dashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrType) ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutputWithContext(ctx context.Context) DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput)
+}
+
+type DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutput struct{ *pulumi.OutputState }
+
+func (DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTarget)(nil)).Elem()
+}
+
+func (o DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutput) ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutput() DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutput {
+	return o
+}
+
+func (o DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutput) ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutputWithContext(ctx context.Context) DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutput {
+	return o
+}
+
+func (o DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutput) ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput() DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput {
+	return o.ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutputWithContext(context.Background())
+}
+
+func (o DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutput) ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutputWithContext(ctx context.Context) DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTarget) *DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTarget {
+		return &v
+	}).(DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput)
+}
+
+// End node of the target range.
+func (o DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutput) End() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTarget) *string { return v.End }).(pulumi.StringPtrOutput)
+}
+
+// Start node of the target range.
+func (o DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutput) Start() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTarget) *string {
+		return v.Start
+	}).(pulumi.StringPtrOutput)
+}
+
+// Target type.
+func (o DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTarget) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// Target node value.
+func (o DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTarget) *string {
+		return v.Value
+	}).(pulumi.StringPtrOutput)
+}
+
+type DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput struct{ *pulumi.OutputState }
+
+func (DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTarget)(nil)).Elem()
+}
+
+func (o DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput) ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput() DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput {
+	return o
+}
+
+func (o DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput) ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutputWithContext(ctx context.Context) DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput {
+	return o
+}
+
+func (o DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput) Elem() DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutput {
+	return o.ApplyT(func(v *DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTarget) DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTarget {
+		if v != nil {
+			return *v
+		}
+		var ret DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTarget
+		return ret
+	}).(DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutput)
+}
+
+// End node of the target range.
+func (o DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput) End() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTarget) *string {
+		if v == nil {
+			return nil
+		}
+		return v.End
+	}).(pulumi.StringPtrOutput)
+}
+
+// Start node of the target range.
+func (o DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput) Start() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTarget) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Start
+	}).(pulumi.StringPtrOutput)
+}
+
+// Target type.
+func (o DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTarget) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+// Target node value.
+func (o DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTarget) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Value
+	}).(pulumi.StringPtrOutput)
+}
+
+type DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupBy struct {
+	// Facet name to group by.
+	Facet string `pulumi:"facet"`
+	// Maximum number of groups to return.
+	Limit *int `pulumi:"limit"`
+	// Whether to exclude events missing the group-by facet.
+	ShouldExcludeMissing *bool `pulumi:"shouldExcludeMissing"`
+	// Options for sorting group by results.
+	Sort *DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupBySort `pulumi:"sort"`
+	// Journey target to group.
+	Target *DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByTarget `pulumi:"target"`
+}
+
+// DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByInput is an input type that accepts DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArgs and DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutput values.
+// You can construct a concrete instance of `DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByInput` via:
+//
+//	DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArgs{...}
+type DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByInput interface {
+	pulumi.Input
+
+	ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutput() DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutput
+	ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutputWithContext(context.Context) DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutput
+}
+
+type DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArgs struct {
+	// Facet name to group by.
+	Facet pulumi.StringInput `pulumi:"facet"`
+	// Maximum number of groups to return.
+	Limit pulumi.IntPtrInput `pulumi:"limit"`
+	// Whether to exclude events missing the group-by facet.
+	ShouldExcludeMissing pulumi.BoolPtrInput `pulumi:"shouldExcludeMissing"`
+	// Options for sorting group by results.
+	Sort DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupBySortPtrInput `pulumi:"sort"`
+	// Journey target to group.
+	Target DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByTargetPtrInput `pulumi:"target"`
+}
+
+func (DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupBy)(nil)).Elem()
+}
+
+func (i DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArgs) ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutput() DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutput {
+	return i.ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutputWithContext(context.Background())
+}
+
+func (i DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArgs) ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutputWithContext(ctx context.Context) DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutput)
+}
+
+// DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArrayInput is an input type that accepts DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArray and DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArrayOutput values.
+// You can construct a concrete instance of `DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArrayInput` via:
+//
+//	DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArray{ DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArgs{...} }
+type DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArrayInput interface {
+	pulumi.Input
+
+	ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArrayOutput() DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArrayOutput
+	ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArrayOutputWithContext(context.Context) DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArrayOutput
+}
+
+type DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArray []DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByInput
+
+func (DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupBy)(nil)).Elem()
+}
+
+func (i DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArray) ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArrayOutput() DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArrayOutput {
+	return i.ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArrayOutputWithContext(context.Background())
+}
+
+func (i DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArray) ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArrayOutputWithContext(ctx context.Context) DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArrayOutput)
+}
+
+type DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutput struct{ *pulumi.OutputState }
+
+func (DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupBy)(nil)).Elem()
+}
+
+func (o DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutput) ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutput() DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutput {
+	return o
+}
+
+func (o DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutput) ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutputWithContext(ctx context.Context) DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutput {
+	return o
+}
+
+// Facet name to group by.
+func (o DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutput) Facet() pulumi.StringOutput {
+	return o.ApplyT(func(v DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupBy) string { return v.Facet }).(pulumi.StringOutput)
+}
+
+// Maximum number of groups to return.
+func (o DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutput) Limit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupBy) *int { return v.Limit }).(pulumi.IntPtrOutput)
+}
+
+// Whether to exclude events missing the group-by facet.
+func (o DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutput) ShouldExcludeMissing() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupBy) *bool {
+		return v.ShouldExcludeMissing
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Options for sorting group by results.
+func (o DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutput) Sort() DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupBySortPtrOutput {
+	return o.ApplyT(func(v DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupBy) *DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupBySort {
+		return v.Sort
+	}).(DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupBySortPtrOutput)
+}
+
+// Journey target to group.
+func (o DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutput) Target() DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByTargetPtrOutput {
+	return o.ApplyT(func(v DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupBy) *DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByTarget {
+		return v.Target
+	}).(DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByTargetPtrOutput)
+}
+
+type DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArrayOutput struct{ *pulumi.OutputState }
+
+func (DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupBy)(nil)).Elem()
+}
+
+func (o DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArrayOutput) ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArrayOutput() DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArrayOutput {
+	return o
+}
+
+func (o DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArrayOutput) ToDashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArrayOutputWithContext(ctx context.Context) DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArrayOutput {
+	return o
+}
+
+func (o DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArrayOutput) Index(i pulumi.IntInput) DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupBy {
+		return vs[0].([]DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupBy)[vs[1].(int)]
+	}).(DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutput)
+}
+
 type DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupBySort struct {
 	// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
 	Aggregation string `pulumi:"aggregation"`
@@ -89034,283 +89371,11 @@ func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCanonic
 	}).(pulumi.StringPtrOutput)
 }
 
-type DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustom struct {
-	// Unit label
-	Label string `pulumi:"label"`
-}
-
-// DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomInput is an input type that accepts DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs and DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput values.
-// You can construct a concrete instance of `DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomInput` via:
-//
-//	DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs{...}
-type DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomInput interface {
-	pulumi.Input
-
-	ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput
-	ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutputWithContext(context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput
-}
-
-type DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs struct {
-	// Unit label
-	Label pulumi.StringInput `pulumi:"label"`
-}
-
-func (DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustom)(nil)).Elem()
-}
-
-func (i DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput {
-	return i.ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutputWithContext(context.Background())
-}
-
-func (i DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutputWithContext(ctx context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput)
-}
-
-func (i DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return i.ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(context.Background())
-}
-
-func (i DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(ctx context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput).ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(ctx)
-}
-
-// DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrInput is an input type that accepts DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs, DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtr and DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput values.
-// You can construct a concrete instance of `DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrInput` via:
-//
-//	        DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs{...}
-//
-//	or:
-//
-//	        nil
-type DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrInput interface {
-	pulumi.Input
-
-	ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput
-	ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput
-}
-
-type dashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrType DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs
-
-func DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtr(v *DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrInput {
-	return (*dashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrType)(v)
-}
-
-func (*dashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustom)(nil)).Elem()
-}
-
-func (i *dashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrType) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return i.ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(context.Background())
-}
-
-func (i *dashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrType) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(ctx context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput)
-}
-
-type DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput struct{ *pulumi.OutputState }
-
-func (DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustom)(nil)).Elem()
-}
-
-func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput {
-	return o
-}
-
-func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutputWithContext(ctx context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput {
-	return o
-}
-
-func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return o.ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(context.Background())
-}
-
-func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(ctx context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustom) *DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustom {
-		return &v
-	}).(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput)
-}
-
-// Unit label
-func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput) Label() pulumi.StringOutput {
-	return o.ApplyT(func(v DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustom) string { return v.Label }).(pulumi.StringOutput)
-}
-
-type DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput struct{ *pulumi.OutputState }
-
-func (DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustom)(nil)).Elem()
-}
-
-func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return o
-}
-
-func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(ctx context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return o
-}
-
-func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput) Elem() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput {
-	return o.ApplyT(func(v *DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustom) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustom {
-		if v != nil {
-			return *v
-		}
-		var ret DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustom
-		return ret
-	}).(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput)
-}
-
-// Unit label
-func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput) Label() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustom) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Label
-	}).(pulumi.StringPtrOutput)
-}
-
-type DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScale struct {
-	// The name of the unit.
-	UnitName string `pulumi:"unitName"`
-}
-
-// DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleInput is an input type that accepts DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs and DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput values.
-// You can construct a concrete instance of `DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleInput` via:
-//
-//	DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs{...}
-type DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleInput interface {
-	pulumi.Input
-
-	ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput
-	ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutputWithContext(context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput
-}
-
-type DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs struct {
-	// The name of the unit.
-	UnitName pulumi.StringInput `pulumi:"unitName"`
-}
-
-func (DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScale)(nil)).Elem()
-}
-
-func (i DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput {
-	return i.ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutputWithContext(context.Background())
-}
-
-func (i DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutputWithContext(ctx context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput)
-}
-
-func (i DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput {
-	return i.ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutputWithContext(context.Background())
-}
-
-func (i DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutputWithContext(ctx context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput).ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutputWithContext(ctx)
-}
-
-// DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrInput is an input type that accepts DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs, DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtr and DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput values.
-// You can construct a concrete instance of `DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrInput` via:
-//
-//	        DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs{...}
-//
-//	or:
-//
-//	        nil
-type DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrInput interface {
-	pulumi.Input
-
-	ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput
-	ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutputWithContext(context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput
-}
-
-type dashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrType DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs
-
-func DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtr(v *DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrInput {
-	return (*dashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrType)(v)
-}
-
-func (*dashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScale)(nil)).Elem()
-}
-
-func (i *dashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrType) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput {
-	return i.ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutputWithContext(context.Background())
-}
-
-func (i *dashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrType) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutputWithContext(ctx context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput)
-}
-
-type DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput struct{ *pulumi.OutputState }
-
-func (DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScale)(nil)).Elem()
-}
-
-func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput {
-	return o
-}
-
-func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutputWithContext(ctx context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput {
-	return o
-}
-
-func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput {
-	return o.ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutputWithContext(context.Background())
-}
-
-func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutputWithContext(ctx context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScale) *DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScale {
-		return &v
-	}).(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput)
-}
-
-// The name of the unit.
-func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput) UnitName() pulumi.StringOutput {
-	return o.ApplyT(func(v DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScale) string {
-		return v.UnitName
-	}).(pulumi.StringOutput)
-}
-
-type DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput struct{ *pulumi.OutputState }
-
-func (DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScale)(nil)).Elem()
-}
-
-func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput {
-	return o
-}
-
-func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput) ToDashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutputWithContext(ctx context.Context) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput {
-	return o
-}
-
-func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput) Elem() DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput {
-	return o.ApplyT(func(v *DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScale) DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScale {
-		if v != nil {
-			return *v
-		}
-		var ret DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScale
-		return ret
-	}).(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput)
-}
-
-// The name of the unit.
-func (o DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput) UnitName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScale) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.UnitName
-	}).(pulumi.StringPtrOutput)
-}
-
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetInput)(nil)).Elem(), DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrInput)(nil)).Elem(), DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByInput)(nil)).Elem(), DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArrayInput)(nil)).Elem(), DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupBySortInput)(nil)).Elem(), DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupBySortArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupBySortPtrInput)(nil)).Elem(), DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupBySortArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByTargetInput)(nil)).Elem(), DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByTargetArgs{})
@@ -90302,10 +90367,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitPtrInput)(nil)).Elem(), DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCanonicalInput)(nil)).Elem(), DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCanonicalArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCanonicalPtrInput)(nil)).Elem(), DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCanonicalArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomInput)(nil)).Elem(), DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrInput)(nil)).Elem(), DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleInput)(nil)).Elem(), DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrInput)(nil)).Elem(), DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleArgs{})
+	pulumi.RegisterOutputType(DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetOutput{})
+	pulumi.RegisterOutputType(DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryComputeTargetPtrOutput{})
+	pulumi.RegisterOutputType(DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByOutput{})
+	pulumi.RegisterOutputType(DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByArrayOutput{})
 	pulumi.RegisterOutputType(DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupBySortOutput{})
 	pulumi.RegisterOutputType(DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupBySortPtrOutput{})
 	pulumi.RegisterOutputType(DashboardWidgetGeomapDefinitionRequestQueryUserJourneyQueryGroupByTargetOutput{})
@@ -91297,8 +91362,4 @@ func init() {
 	pulumi.RegisterOutputType(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitPtrOutput{})
 	pulumi.RegisterOutputType(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCanonicalOutput{})
 	pulumi.RegisterOutputType(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCanonicalPtrOutput{})
-	pulumi.RegisterOutputType(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomOutput{})
-	pulumi.RegisterOutputType(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitCustomPtrOutput{})
-	pulumi.RegisterOutputType(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScaleOutput{})
-	pulumi.RegisterOutputType(DashboardWidgetQueryTableDefinitionRequestFormulaNumberFormatUnitScalePtrOutput{})
 }

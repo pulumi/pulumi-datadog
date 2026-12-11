@@ -13,6 +13,7 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
 
 __all__ = [
     'GetGcpUcConfigResult',
@@ -26,7 +27,7 @@ class GetGcpUcConfigResult:
     """
     A collection of values returned by getGcpUcConfig.
     """
-    def __init__(__self__, account_id=None, bucket_name=None, cloud_account_id=None, created_at=None, dataset=None, error_messages=None, export_prefix=None, export_project_name=None, id=None, months=None, service_account=None, status=None, status_updated_at=None, updated_at=None):
+    def __init__(__self__, account_id=None, bucket_name=None, cloud_account_id=None, created_at=None, cud_metadata_config=None, cud_metadata_error_codes=None, cud_metadata_state=None, cud_metadata_status_updated_at=None, dataset=None, error_messages=None, export_prefix=None, export_project_name=None, id=None, months=None, service_account=None, status=None, status_updated_at=None, updated_at=None):
         if account_id and not isinstance(account_id, str):
             raise TypeError("Expected argument 'account_id' to be a str")
         pulumi.set(__self__, "account_id", account_id)
@@ -39,6 +40,18 @@ class GetGcpUcConfigResult:
         if created_at and not isinstance(created_at, str):
             raise TypeError("Expected argument 'created_at' to be a str")
         pulumi.set(__self__, "created_at", created_at)
+        if cud_metadata_config and not isinstance(cud_metadata_config, dict):
+            raise TypeError("Expected argument 'cud_metadata_config' to be a dict")
+        pulumi.set(__self__, "cud_metadata_config", cud_metadata_config)
+        if cud_metadata_error_codes and not isinstance(cud_metadata_error_codes, list):
+            raise TypeError("Expected argument 'cud_metadata_error_codes' to be a list")
+        pulumi.set(__self__, "cud_metadata_error_codes", cud_metadata_error_codes)
+        if cud_metadata_state and not isinstance(cud_metadata_state, str):
+            raise TypeError("Expected argument 'cud_metadata_state' to be a str")
+        pulumi.set(__self__, "cud_metadata_state", cud_metadata_state)
+        if cud_metadata_status_updated_at and not isinstance(cud_metadata_status_updated_at, str):
+            raise TypeError("Expected argument 'cud_metadata_status_updated_at' to be a str")
+        pulumi.set(__self__, "cud_metadata_status_updated_at", cud_metadata_status_updated_at)
         if dataset and not isinstance(dataset, str):
             raise TypeError("Expected argument 'dataset' to be a str")
         pulumi.set(__self__, "dataset", dataset)
@@ -101,6 +114,38 @@ class GetGcpUcConfigResult:
         The timestamp when the GCP Usage Cost configuration was created.
         """
         return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter(name="cudMetadataConfig")
+    def cud_metadata_config(self) -> 'outputs.GetGcpUcConfigCudMetadataConfigResult':
+        """
+        The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Null when the account has no CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+        """
+        return pulumi.get(self, "cud_metadata_config")
+
+    @_builtins.property
+    @pulumi.getter(name="cudMetadataErrorCodes")
+    def cud_metadata_error_codes(self) -> Sequence[_builtins.int]:
+        """
+        The error codes reported for the CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+        """
+        return pulumi.get(self, "cud_metadata_error_codes")
+
+    @_builtins.property
+    @pulumi.getter(name="cudMetadataState")
+    def cud_metadata_state(self) -> _builtins.str:
+        """
+        The state of the CUD metadata export, for example `pending`, `ok`, or `error`. Not available on the Government sites (US1-FED and US2-FED).
+        """
+        return pulumi.get(self, "cud_metadata_state")
+
+    @_builtins.property
+    @pulumi.getter(name="cudMetadataStatusUpdatedAt")
+    def cud_metadata_status_updated_at(self) -> _builtins.str:
+        """
+        The timestamp when the CUD metadata export state was last updated. Not available on the Government sites (US1-FED and US2-FED).
+        """
+        return pulumi.get(self, "cud_metadata_status_updated_at")
 
     @_builtins.property
     @pulumi.getter
@@ -193,6 +238,10 @@ class AwaitableGetGcpUcConfigResult(GetGcpUcConfigResult):
             bucket_name=self.bucket_name,
             cloud_account_id=self.cloud_account_id,
             created_at=self.created_at,
+            cud_metadata_config=self.cud_metadata_config,
+            cud_metadata_error_codes=self.cud_metadata_error_codes,
+            cud_metadata_state=self.cud_metadata_state,
+            cud_metadata_status_updated_at=self.cud_metadata_status_updated_at,
             dataset=self.dataset,
             error_messages=self.error_messages,
             export_prefix=self.export_prefix,
@@ -223,6 +272,10 @@ def get_gcp_uc_config(cloud_account_id: Optional[_builtins.int] = None,
         bucket_name=pulumi.get(__ret__, 'bucket_name'),
         cloud_account_id=pulumi.get(__ret__, 'cloud_account_id'),
         created_at=pulumi.get(__ret__, 'created_at'),
+        cud_metadata_config=pulumi.get(__ret__, 'cud_metadata_config'),
+        cud_metadata_error_codes=pulumi.get(__ret__, 'cud_metadata_error_codes'),
+        cud_metadata_state=pulumi.get(__ret__, 'cud_metadata_state'),
+        cud_metadata_status_updated_at=pulumi.get(__ret__, 'cud_metadata_status_updated_at'),
         dataset=pulumi.get(__ret__, 'dataset'),
         error_messages=pulumi.get(__ret__, 'error_messages'),
         export_prefix=pulumi.get(__ret__, 'export_prefix'),
@@ -250,6 +303,10 @@ def get_gcp_uc_config_output(cloud_account_id: pulumi.Input[Optional[_builtins.i
         bucket_name=pulumi.get(__response__, 'bucket_name'),
         cloud_account_id=pulumi.get(__response__, 'cloud_account_id'),
         created_at=pulumi.get(__response__, 'created_at'),
+        cud_metadata_config=pulumi.get(__response__, 'cud_metadata_config'),
+        cud_metadata_error_codes=pulumi.get(__response__, 'cud_metadata_error_codes'),
+        cud_metadata_state=pulumi.get(__response__, 'cud_metadata_state'),
+        cud_metadata_status_updated_at=pulumi.get(__response__, 'cud_metadata_status_updated_at'),
         dataset=pulumi.get(__response__, 'dataset'),
         error_messages=pulumi.get(__response__, 'error_messages'),
         export_prefix=pulumi.get(__response__, 'export_prefix'),

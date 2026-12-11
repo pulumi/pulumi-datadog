@@ -12,6 +12,7 @@ import com.pulumi.datadog.pagerduty.ServiceObjectArgs;
 import com.pulumi.datadog.pagerduty.inputs.ServiceObjectState;
 import java.lang.String;
 import java.util.List;
+import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
@@ -51,6 +52,14 @@ import javax.annotation.Nullable;
  *             .serviceKey("54321098765432109876")
  *             .build());
  * 
+ *         // With Pulumi 1.11 or later, use the write-only attribute to keep the service key out of the state.
+ *         // Change service_key_wo_version to send a new service_key_wo value.
+ *         var testingBaz = new ServiceObject("testingBaz", ServiceObjectArgs.builder()
+ *             .serviceName("testing_baz")
+ *             .serviceKeyWo(pagerdutyServiceKey)
+ *             .serviceKeyWoVersion("1")
+ *             .build());
+ * 
  *     }
  * }
  * }
@@ -62,6 +71,7 @@ import javax.annotation.Nullable;
  * 
  * ```sh
  * # Pagerduty service object can be imported using the service_name, while the service_key should be passed by setting the environment variable SERVICE_KEY
+ * # When the configuration uses service_key_wo, omit SERVICE_KEY so the key is not written to the state
  * SERVICE_KEY=${service_key} terraform import datadog_integration_pagerduty_service_object.foo ${service_name}
  * ```
  * 
@@ -69,18 +79,48 @@ import javax.annotation.Nullable;
 @ResourceType(type="datadog:pagerduty/serviceObject:ServiceObject")
 public class ServiceObject extends com.pulumi.resources.CustomResource {
     /**
-     * Your Service name associated service key in PagerDuty. This key may also be referred to as an Integration Key or Routing Key in the Pagerduty Integration [documentation](https://www.pagerduty.com/docs/guides/datadog-integration-guide/), UI, and within the Pagerduty Provider for Terraform Note: Since the Datadog API never returns service keys, it is impossible to detect drifts. The best way to solve a drift is to manually mark the Service Object resource with terraform taint to have it destroyed and recreated.
+     * Your Service name associated service key in PagerDuty. This key may also be referred to as an Integration Key or Routing Key in the Pagerduty Integration [documentation](https://www.pagerduty.com/docs/guides/datadog-integration-guide/), UI, and within the [Pagerduty Provider for Terraform](https://registry.terraform.io/providers/PagerDuty/pagerduty/latest/docs/resources/service_integration#integration_key) Note: Since the Datadog API never returns service keys, it is impossible to detect [drifts](https://www.hashicorp.com/blog/detecting-and-managing-drift-with-terraform). The best way to solve a drift is to manually mark the Service Object resource with [terraform taint](https://www.terraform.io/docs/commands/taint.html) to have it destroyed and recreated. Exactly one of `serviceKey` or `serviceKeyWo` must be set.
      * 
      */
     @Export(name="serviceKey", refs={String.class}, tree="[0]")
-    private Output<String> serviceKey;
+    private Output</* @Nullable */ String> serviceKey;
 
     /**
-     * @return Your Service name associated service key in PagerDuty. This key may also be referred to as an Integration Key or Routing Key in the Pagerduty Integration [documentation](https://www.pagerduty.com/docs/guides/datadog-integration-guide/), UI, and within the Pagerduty Provider for Terraform Note: Since the Datadog API never returns service keys, it is impossible to detect drifts. The best way to solve a drift is to manually mark the Service Object resource with terraform taint to have it destroyed and recreated.
+     * @return Your Service name associated service key in PagerDuty. This key may also be referred to as an Integration Key or Routing Key in the Pagerduty Integration [documentation](https://www.pagerduty.com/docs/guides/datadog-integration-guide/), UI, and within the [Pagerduty Provider for Terraform](https://registry.terraform.io/providers/PagerDuty/pagerduty/latest/docs/resources/service_integration#integration_key) Note: Since the Datadog API never returns service keys, it is impossible to detect [drifts](https://www.hashicorp.com/blog/detecting-and-managing-drift-with-terraform). The best way to solve a drift is to manually mark the Service Object resource with [terraform taint](https://www.terraform.io/docs/commands/taint.html) to have it destroyed and recreated. Exactly one of `serviceKey` or `serviceKeyWo` must be set.
      * 
      */
-    public Output<String> serviceKey() {
-        return this.serviceKey;
+    public Output<Optional<String>> serviceKey() {
+        return Codegen.optional(this.serviceKey);
+    }
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only service key for the PagerDuty service. The value is not stored in the Terraform state. Exactly one of `serviceKey` or `serviceKeyWo` must be set. Must be used with `serviceKeyWoVersion`.
+     * 
+     */
+    @Export(name="serviceKeyWo", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> serviceKeyWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only service key for the PagerDuty service. The value is not stored in the Terraform state. Exactly one of `serviceKey` or `serviceKeyWo` must be set. Must be used with `serviceKeyWoVersion`.
+     * 
+     */
+    public Output<Optional<String>> serviceKeyWo() {
+        return Codegen.optional(this.serviceKeyWo);
+    }
+    /**
+     * Version for `serviceKeyWo` rotation. Changing this triggers an update.
+     * 
+     */
+    @Export(name="serviceKeyWoVersion", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> serviceKeyWoVersion;
+
+    /**
+     * @return Version for `serviceKeyWo` rotation. Changing this triggers an update.
+     * 
+     */
+    public Output<Optional<String>> serviceKeyWoVersion() {
+        return Codegen.optional(this.serviceKeyWoVersion);
     }
     /**
      * Your Service name in PagerDuty.
@@ -137,7 +177,8 @@ public class ServiceObject extends com.pulumi.resources.CustomResource {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
             .additionalSecretOutputs(List.of(
-                "serviceKey"
+                "serviceKey",
+                "serviceKeyWo"
             ))
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);

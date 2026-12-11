@@ -257,14 +257,14 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether subscriber notifications are enabled for the status page.
+     * Whether the email subscription option is shown on the status page.
      * 
      */
     @Import(name="subscriptionsEnabled")
     private @Nullable Output<Boolean> subscriptionsEnabled;
 
     /**
-     * @return Whether subscriber notifications are enabled for the status page.
+     * @return Whether the email subscription option is shown on the status page.
      * 
      */
     public Optional<Output<Boolean>> subscriptionsEnabled() {
@@ -696,7 +696,7 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subscriptionsEnabled Whether subscriber notifications are enabled for the status page.
+         * @param subscriptionsEnabled Whether the email subscription option is shown on the status page.
          * 
          * @return builder
          * 
@@ -707,7 +707,7 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subscriptionsEnabled Whether subscriber notifications are enabled for the status page.
+         * @param subscriptionsEnabled Whether the email subscription option is shown on the status page.
          * 
          * @return builder
          * 

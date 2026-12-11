@@ -136,7 +136,7 @@ export class StatusPage extends pulumi.CustomResource {
      */
     declare public readonly slackSubscriptionsEnabled: pulumi.Output<boolean>;
     /**
-     * Whether subscriber notifications are enabled for the status page.
+     * Whether the email subscription option is shown on the status page.
      */
     declare public readonly subscriptionsEnabled: pulumi.Output<boolean>;
     /**
@@ -294,7 +294,7 @@ export interface StatusPageState {
      */
     slackSubscriptionsEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether subscriber notifications are enabled for the status page.
+     * Whether the email subscription option is shown on the status page.
      */
     subscriptionsEnabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -356,7 +356,7 @@ export interface StatusPageArgs {
      */
     slackSubscriptionsEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether subscriber notifications are enabled for the status page.
+     * Whether the email subscription option is shown on the status page.
      */
     subscriptionsEnabled?: pulumi.Input<boolean | undefined>;
     /**

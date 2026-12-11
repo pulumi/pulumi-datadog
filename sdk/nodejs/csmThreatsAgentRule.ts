@@ -15,22 +15,43 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as datadog from "@pulumi/datadog";
  *
+ * // Warning: the kill action terminates every process that matches the expression.
+ * // This example uses a dedicated test file and starts disabled. Review the expression before you enable it.
  * const myAgentRule = new datadog.CsmThreatsAgentRule("my_agent_rule", {
- *     actions: [{
- *         hash: [{}],
- *         set: [{
- *             name: "updated_security_actions",
- *             field: "exec.file.path",
- *             append: false,
- *             scope: "process",
- *         }],
- *     }],
  *     name: "my_agent_rule",
- *     enabled: true,
+ *     enabled: false,
  *     description: "This is a rule",
- *     expression: "open.file.name == \"etc/shadow/password\"",
+ *     expression: "open.file.path == \"/tmp/terraform-kill-test\"",
  *     policyId: "jm4-lwh-8cs",
  *     productTags: ["compliance_framework:PCI-DSS"],
+ *     actions: [
+ *         {
+ *             set: [{
+ *                 name: "updated_security_actions",
+ *                 field: "exec.file.path",
+ *                 append: false,
+ *                 scope: "process",
+ *             }],
+ *         },
+ *         {
+ *             hash: [{
+ *                 field: "open.file",
+ *             }],
+ *         },
+ *         {
+ *             kill: [{
+ *                 signal: "SIGKILL",
+ *                 scope: "process",
+ *             }],
+ *         },
+ *         {
+ *             networkFilter: [{
+ *                 filter: "tcp port 4444",
+ *                 policy: "drop",
+ *                 scope: "cgroup",
+ *             }],
+ *         },
+ *     ],
  * });
  * ```
  *
@@ -90,7 +111,7 @@ export class CsmThreatsAgentRule extends pulumi.CustomResource {
     }
 
     /**
-     * The list of actions the rule can perform
+     * The list of actions the rule can perform. Each block holds one action type: set, hash, kill or network_filter.
      */
     declare public readonly actions: pulumi.Output<outputs.CsmThreatsAgentRuleAction[] | undefined>;
     /**
@@ -170,7 +191,7 @@ export class CsmThreatsAgentRule extends pulumi.CustomResource {
  */
 export interface CsmThreatsAgentRuleState {
     /**
-     * The list of actions the rule can perform
+     * The list of actions the rule can perform. Each block holds one action type: set, hash, kill or network_filter.
      */
     actions?: pulumi.Input<pulumi.Input<inputs.CsmThreatsAgentRuleAction>[] | undefined>;
     /**
@@ -208,7 +229,7 @@ export interface CsmThreatsAgentRuleState {
  */
 export interface CsmThreatsAgentRuleArgs {
     /**
-     * The list of actions the rule can perform
+     * The list of actions the rule can perform. Each block holds one action type: set, hash, kill or network_filter.
      */
     actions?: pulumi.Input<pulumi.Input<inputs.CsmThreatsAgentRuleAction>[] | undefined>;
     /**

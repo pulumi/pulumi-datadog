@@ -12,6 +12,12 @@ namespace Pulumi.Datadog.Inputs
 
     public sealed class ObservabilityPipelineConfigGetArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Anomaly detection settings for the pipeline. Only applies to `Logs` pipelines.
+        /// </summary>
+        [Input("anomalyDetection")]
+        public Input<Inputs.ObservabilityPipelineConfigAnomalyDetectionGetArgs>? AnomalyDetection { get; set; }
+
         [Input("destinations")]
         private InputList<Inputs.ObservabilityPipelineConfigDestinationGetArgs>? _destinations;
 

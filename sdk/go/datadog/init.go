@@ -131,6 +131,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &GithubOidcIntakeMapping{}
 	case "datadog:index/governanceControl:GovernanceControl":
 		r = &GovernanceControl{}
+	case "datadog:index/hcpTerraformIdentityMapping:HcpTerraformIdentityMapping":
+		r = &HcpTerraformIdentityMapping{}
 	case "datadog:index/incidentNotificationRule:IncidentNotificationRule":
 		r = &IncidentNotificationRule{}
 	case "datadog:index/incidentNotificationTemplate:IncidentNotificationTemplate":
@@ -179,6 +181,12 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &MonitorNotificationRule{}
 	case "datadog:index/observabilityPipeline:ObservabilityPipeline":
 		r = &ObservabilityPipeline{}
+	case "datadog:index/oidcIdentityMapping:OidcIdentityMapping":
+		r = &OidcIdentityMapping{}
+	case "datadog:index/oidcIntakeMapping:OidcIntakeMapping":
+		r = &OidcIntakeMapping{}
+	case "datadog:index/oidcProvider:OidcProvider":
+		r = &OidcProvider{}
 	case "datadog:index/onCallEscalationPolicy:OnCallEscalationPolicy":
 		r = &OnCallEscalationPolicy{}
 	case "datadog:index/onCallSchedule:OnCallSchedule":
@@ -661,6 +669,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"datadog",
+		"index/hcpTerraformIdentityMapping",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"datadog",
 		"index/incidentNotificationRule",
 		&module{version},
 	)
@@ -777,6 +790,21 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"datadog",
 		"index/observabilityPipeline",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"datadog",
+		"index/oidcIdentityMapping",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"datadog",
+		"index/oidcIntakeMapping",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"datadog",
+		"index/oidcProvider",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

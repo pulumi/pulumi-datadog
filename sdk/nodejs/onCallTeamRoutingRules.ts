@@ -24,6 +24,9 @@ import * as utilities from "./utilities";
  *                 sendSlackMessage: [{
  *                     workspace: "workspace",
  *                     channel: "channel",
+ *                     includeDescription: true,
+ *                     includeSource: true,
+ *                     mirrorReplies: true,
  *                 }],
  *             }],
  *             timeRestrictions: [{

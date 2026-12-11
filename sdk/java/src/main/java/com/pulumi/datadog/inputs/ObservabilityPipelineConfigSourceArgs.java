@@ -7,6 +7,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.datadog.inputs.ObservabilityPipelineConfigSourceAmazonDataFirehoseArgs;
 import com.pulumi.datadog.inputs.ObservabilityPipelineConfigSourceAmazonS3Args;
+import com.pulumi.datadog.inputs.ObservabilityPipelineConfigSourceCrowdstrikeFdrArgs;
 import com.pulumi.datadog.inputs.ObservabilityPipelineConfigSourceDatadogAgentArgs;
 import com.pulumi.datadog.inputs.ObservabilityPipelineConfigSourceFluentBitArgs;
 import com.pulumi.datadog.inputs.ObservabilityPipelineConfigSourceFluentdArgs;
@@ -64,6 +65,21 @@ public final class ObservabilityPipelineConfigSourceArgs extends com.pulumi.reso
      */
     public Optional<Output<List<ObservabilityPipelineConfigSourceAmazonS3Args>>> amazonS3s() {
         return Optional.ofNullable(this.amazonS3s);
+    }
+
+    /**
+     * The `crowdstrikeFdr` source ingests CrowdStrike Falcon Data Replicator (FDR) data. It reads file notifications from the CrowdStrike-managed SQS queue for your FDR feed and downloads the referenced objects from the CrowdStrike-managed S3 bucket.
+     * 
+     */
+    @Import(name="crowdstrikeFdr")
+    private @Nullable Output<ObservabilityPipelineConfigSourceCrowdstrikeFdrArgs> crowdstrikeFdr;
+
+    /**
+     * @return The `crowdstrikeFdr` source ingests CrowdStrike Falcon Data Replicator (FDR) data. It reads file notifications from the CrowdStrike-managed SQS queue for your FDR feed and downloads the referenced objects from the CrowdStrike-managed S3 bucket.
+     * 
+     */
+    public Optional<Output<ObservabilityPipelineConfigSourceCrowdstrikeFdrArgs>> crowdstrikeFdr() {
+        return Optional.ofNullable(this.crowdstrikeFdr);
     }
 
     /**
@@ -341,6 +357,7 @@ public final class ObservabilityPipelineConfigSourceArgs extends com.pulumi.reso
     private ObservabilityPipelineConfigSourceArgs(ObservabilityPipelineConfigSourceArgs $) {
         this.amazonDataFirehoses = $.amazonDataFirehoses;
         this.amazonS3s = $.amazonS3s;
+        this.crowdstrikeFdr = $.crowdstrikeFdr;
         this.datadogAgents = $.datadogAgents;
         this.fluentBits = $.fluentBits;
         this.fluentds = $.fluentds;
@@ -439,6 +456,27 @@ public final class ObservabilityPipelineConfigSourceArgs extends com.pulumi.reso
          */
         public Builder amazonS3s(ObservabilityPipelineConfigSourceAmazonS3Args... amazonS3s) {
             return amazonS3s(List.of(amazonS3s));
+        }
+
+        /**
+         * @param crowdstrikeFdr The `crowdstrikeFdr` source ingests CrowdStrike Falcon Data Replicator (FDR) data. It reads file notifications from the CrowdStrike-managed SQS queue for your FDR feed and downloads the referenced objects from the CrowdStrike-managed S3 bucket.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder crowdstrikeFdr(@Nullable Output<ObservabilityPipelineConfigSourceCrowdstrikeFdrArgs> crowdstrikeFdr) {
+            $.crowdstrikeFdr = crowdstrikeFdr;
+            return this;
+        }
+
+        /**
+         * @param crowdstrikeFdr The `crowdstrikeFdr` source ingests CrowdStrike Falcon Data Replicator (FDR) data. It reads file notifications from the CrowdStrike-managed SQS queue for your FDR feed and downloads the referenced objects from the CrowdStrike-managed S3 bucket.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder crowdstrikeFdr(ObservabilityPipelineConfigSourceCrowdstrikeFdrArgs crowdstrikeFdr) {
+            return crowdstrikeFdr(Output.of(crowdstrikeFdr));
         }
 
         /**

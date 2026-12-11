@@ -19,6 +19,18 @@ namespace Pulumi.Datadog.Inputs
         public Input<Inputs.CsmThreatsAgentRuleActionHashGetArgs>? Hash { get; set; }
 
         /// <summary>
+        /// Kill action configuration. Kills the process that triggered the rule.
+        /// </summary>
+        [Input("kill")]
+        public Input<Inputs.CsmThreatsAgentRuleActionKillGetArgs>? Kill { get; set; }
+
+        /// <summary>
+        /// Network filter (network isolation) action configuration. Drops or allows the network traffic that matches a BPF filter.
+        /// </summary>
+        [Input("networkFilter")]
+        public Input<Inputs.CsmThreatsAgentRuleActionNetworkFilterGetArgs>? NetworkFilter { get; set; }
+
+        /// <summary>
         /// Set action configuration
         /// </summary>
         [Input("set")]

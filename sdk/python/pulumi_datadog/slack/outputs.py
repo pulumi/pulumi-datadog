@@ -13,9 +13,12 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
 
 __all__ = [
     'ChannelDisplay',
+    'GetIntegrationChannelsChannelResult',
+    'GetIntegrationChannelsChannelDisplayResult',
 ]
 
 @pulumi.output_type
@@ -98,6 +101,97 @@ class ChannelDisplay(dict):
     def tags(self) -> Optional[_builtins.bool]:
         """
         Show the scopes on which the monitor alerted. Defaults to `true`.
+        """
+        return pulumi.get(self, "tags")
+
+
+@pulumi.output_type
+class GetIntegrationChannelsChannelResult(dict):
+    def __init__(__self__, *,
+                 display: 'outputs.GetIntegrationChannelsChannelDisplayResult',
+                 name: _builtins.str):
+        """
+        :param 'GetIntegrationChannelsChannelDisplayArgs' display: Configuration options for what is shown in an alert event message.
+        :param _builtins.str name: Slack channel name.
+        """
+        pulumi.set(__self__, "display", display)
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def display(self) -> 'outputs.GetIntegrationChannelsChannelDisplayResult':
+        """
+        Configuration options for what is shown in an alert event message.
+        """
+        return pulumi.get(self, "display")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Slack channel name.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class GetIntegrationChannelsChannelDisplayResult(dict):
+    def __init__(__self__, *,
+                 message: _builtins.bool,
+                 mute_buttons: _builtins.bool,
+                 notified: _builtins.bool,
+                 snapshot: _builtins.bool,
+                 tags: _builtins.bool):
+        """
+        :param _builtins.bool message: Show the main body of the alert event.
+        :param _builtins.bool mute_buttons: Show interactive buttons to mute the alerting monitor.
+        :param _builtins.bool notified: Show the list of @-handles in the alert event.
+        :param _builtins.bool snapshot: Show the alert event's snapshot image.
+        :param _builtins.bool tags: Show the scopes on which the monitor alerted.
+        """
+        pulumi.set(__self__, "message", message)
+        pulumi.set(__self__, "mute_buttons", mute_buttons)
+        pulumi.set(__self__, "notified", notified)
+        pulumi.set(__self__, "snapshot", snapshot)
+        pulumi.set(__self__, "tags", tags)
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> _builtins.bool:
+        """
+        Show the main body of the alert event.
+        """
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter(name="muteButtons")
+    def mute_buttons(self) -> _builtins.bool:
+        """
+        Show interactive buttons to mute the alerting monitor.
+        """
+        return pulumi.get(self, "mute_buttons")
+
+    @_builtins.property
+    @pulumi.getter
+    def notified(self) -> _builtins.bool:
+        """
+        Show the list of @-handles in the alert event.
+        """
+        return pulumi.get(self, "notified")
+
+    @_builtins.property
+    @pulumi.getter
+    def snapshot(self) -> _builtins.bool:
+        """
+        Show the alert event's snapshot image.
+        """
+        return pulumi.get(self, "snapshot")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> _builtins.bool:
+        """
+        Show the scopes on which the monitor alerted.
         """
         return pulumi.get(self, "tags")
 

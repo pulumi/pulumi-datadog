@@ -13,6 +13,2914 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransition struct {
+	// Child step name.
+	Child string `pulumi:"child"`
+	// Maximum time allowed to transition from parent to child.
+	EvaluationWindow *int `pulumi:"evaluationWindow"`
+	// Parent step name.
+	Parent string `pulumi:"parent"`
+}
+
+// GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionInput is an input type that accepts GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArgs and GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionOutput values.
+// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionInput` via:
+//
+//	GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArgs{...}
+type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionInput interface {
+	pulumi.Input
+
+	ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionOutput
+	ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionOutput
+}
+
+type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArgs struct {
+	// Child step name.
+	Child pulumi.StringInput `pulumi:"child"`
+	// Maximum time allowed to transition from parent to child.
+	EvaluationWindow pulumi.IntPtrInput `pulumi:"evaluationWindow"`
+	// Parent step name.
+	Parent pulumi.StringInput `pulumi:"parent"`
+}
+
+func (GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransition)(nil)).Elem()
+}
+
+func (i GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArgs) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionOutput {
+	return i.ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionOutputWithContext(context.Background())
+}
+
+func (i GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArgs) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionOutput)
+}
+
+// GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayInput is an input type that accepts GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArray and GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutput values.
+// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayInput` via:
+//
+//	GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArray{ GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArgs{...} }
+type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayInput interface {
+	pulumi.Input
+
+	ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutput
+	ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutput
+}
+
+type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArray []GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionInput
+
+func (GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransition)(nil)).Elem()
+}
+
+func (i GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArray) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutput {
+	return i.ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutputWithContext(context.Background())
+}
+
+func (i GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArray) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutput)
+}
+
+type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionOutput struct{ *pulumi.OutputState }
+
+func (GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransition)(nil)).Elem()
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionOutput) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionOutput) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionOutput {
+	return o
+}
+
+// Child step name.
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionOutput) Child() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransition) string {
+		return v.Child
+	}).(pulumi.StringOutput)
+}
+
+// Maximum time allowed to transition from parent to child.
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionOutput) EvaluationWindow() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransition) *int {
+		return v.EvaluationWindow
+	}).(pulumi.IntPtrOutput)
+}
+
+// Parent step name.
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionOutput) Parent() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransition) string {
+		return v.Parent
+	}).(pulumi.StringOutput)
+}
+
+type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransition)(nil)).Elem()
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutput) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutput) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutput) Index(i pulumi.IntInput) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransition {
+		return vs[0].([]GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransition)[vs[1].(int)]
+	}).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionOutput)
+}
+
+type GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptions struct {
+	// Notification targets for the default rule case, when none of the third-party cases match.
+	DefaultNotifications []string `pulumi:"defaultNotifications"`
+	// Severity of the default rule case, when none of the third-party cases match.
+	DefaultStatus string `pulumi:"defaultStatus"`
+	// Queries to be combined with third-party case queries. Each of them can have different group by fields, to aggregate differently based on the type of alert.
+	RootQueries []GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQuery `pulumi:"rootQueries"`
+	// A template for the signal title; if omitted, the title is generated based on the case name.
+	SignalTitleTemplate *string `pulumi:"signalTitleTemplate"`
+}
+
+// GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsInput is an input type that accepts GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsArgs and GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutput values.
+// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsInput` via:
+//
+//	GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsArgs{...}
+type GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsInput interface {
+	pulumi.Input
+
+	ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutput() GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutput
+	ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutput
+}
+
+type GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsArgs struct {
+	// Notification targets for the default rule case, when none of the third-party cases match.
+	DefaultNotifications pulumi.StringArrayInput `pulumi:"defaultNotifications"`
+	// Severity of the default rule case, when none of the third-party cases match.
+	DefaultStatus pulumi.StringInput `pulumi:"defaultStatus"`
+	// Queries to be combined with third-party case queries. Each of them can have different group by fields, to aggregate differently based on the type of alert.
+	RootQueries GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayInput `pulumi:"rootQueries"`
+	// A template for the signal title; if omitted, the title is generated based on the case name.
+	SignalTitleTemplate pulumi.StringPtrInput `pulumi:"signalTitleTemplate"`
+}
+
+func (GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptions)(nil)).Elem()
+}
+
+func (i GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutput() GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutput {
+	return i.ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutputWithContext(context.Background())
+}
+
+func (i GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutput)
+}
+
+func (i GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput {
+	return i.ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutputWithContext(context.Background())
+}
+
+func (i GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutput).ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutputWithContext(ctx)
+}
+
+// GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrInput is an input type that accepts GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsArgs, GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtr and GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput values.
+// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrInput` via:
+//
+//	        GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrInput interface {
+	pulumi.Input
+
+	ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput
+	ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput
+}
+
+type getSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrType GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsArgs
+
+func GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtr(v *GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsArgs) GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrInput {
+	return (*getSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrType)(v)
+}
+
+func (*getSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptions)(nil)).Elem()
+}
+
+func (i *getSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrType) ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput {
+	return i.ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutputWithContext(context.Background())
+}
+
+func (i *getSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrType) ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput)
+}
+
+type GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutput struct{ *pulumi.OutputState }
+
+func (GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptions)(nil)).Elem()
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutput() GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput {
+	return o.ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutputWithContext(context.Background())
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptions) *GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptions {
+		return &v
+	}).(GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput)
+}
+
+// Notification targets for the default rule case, when none of the third-party cases match.
+func (o GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutput) DefaultNotifications() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptions) []string {
+		return v.DefaultNotifications
+	}).(pulumi.StringArrayOutput)
+}
+
+// Severity of the default rule case, when none of the third-party cases match.
+func (o GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutput) DefaultStatus() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptions) string { return v.DefaultStatus }).(pulumi.StringOutput)
+}
+
+// Queries to be combined with third-party case queries. Each of them can have different group by fields, to aggregate differently based on the type of alert.
+func (o GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutput) RootQueries() GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptions) []GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQuery {
+		return v.RootQueries
+	}).(GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayOutput)
+}
+
+// A template for the signal title; if omitted, the title is generated based on the case name.
+func (o GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutput) SignalTitleTemplate() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptions) *string {
+		return v.SignalTitleTemplate
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptions)(nil)).Elem()
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput) ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput) ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput) Elem() GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutput {
+	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptions) GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptions {
+		if v != nil {
+			return *v
+		}
+		var ret GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptions
+		return ret
+	}).(GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutput)
+}
+
+// Notification targets for the default rule case, when none of the third-party cases match.
+func (o GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput) DefaultNotifications() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptions) []string {
+		if v == nil {
+			return nil
+		}
+		return v.DefaultNotifications
+	}).(pulumi.StringArrayOutput)
+}
+
+// Severity of the default rule case, when none of the third-party cases match.
+func (o GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput) DefaultStatus() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptions) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.DefaultStatus
+	}).(pulumi.StringPtrOutput)
+}
+
+// Queries to be combined with third-party case queries. Each of them can have different group by fields, to aggregate differently based on the type of alert.
+func (o GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput) RootQueries() GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayOutput {
+	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptions) []GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQuery {
+		if v == nil {
+			return nil
+		}
+		return v.RootQueries
+	}).(GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayOutput)
+}
+
+// A template for the signal title; if omitted, the title is generated based on the case name.
+func (o GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput) SignalTitleTemplate() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptions) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SignalTitleTemplate
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQuery struct {
+	// Fields to group by. If empty, each log triggers a signal.
+	GroupByFields []string `pulumi:"groupByFields"`
+	// Query to filter logs.
+	Query string `pulumi:"query"`
+}
+
+// GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryInput is an input type that accepts GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArgs and GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryOutput values.
+// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryInput` via:
+//
+//	GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArgs{...}
+type GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryInput interface {
+	pulumi.Input
+
+	ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryOutput() GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryOutput
+	ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryOutput
+}
+
+type GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArgs struct {
+	// Fields to group by. If empty, each log triggers a signal.
+	GroupByFields pulumi.StringArrayInput `pulumi:"groupByFields"`
+	// Query to filter logs.
+	Query pulumi.StringInput `pulumi:"query"`
+}
+
+func (GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQuery)(nil)).Elem()
+}
+
+func (i GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArgs) ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryOutput() GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryOutput {
+	return i.ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryOutputWithContext(context.Background())
+}
+
+func (i GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArgs) ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryOutput)
+}
+
+// GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayInput is an input type that accepts GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArray and GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayOutput values.
+// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayInput` via:
+//
+//	GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArray{ GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArgs{...} }
+type GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayInput interface {
+	pulumi.Input
+
+	ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayOutput() GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayOutput
+	ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayOutput
+}
+
+type GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArray []GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryInput
+
+func (GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQuery)(nil)).Elem()
+}
+
+func (i GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArray) ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayOutput() GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayOutput {
+	return i.ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayOutputWithContext(context.Background())
+}
+
+func (i GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArray) ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayOutput)
+}
+
+type GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryOutput struct{ *pulumi.OutputState }
+
+func (GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQuery)(nil)).Elem()
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryOutput) ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryOutput() GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryOutput) ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryOutput {
+	return o
+}
+
+// Fields to group by. If empty, each log triggers a signal.
+func (o GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryOutput) GroupByFields() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQuery) []string {
+		return v.GroupByFields
+	}).(pulumi.StringArrayOutput)
+}
+
+// Query to filter logs.
+func (o GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryOutput) Query() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQuery) string { return v.Query }).(pulumi.StringOutput)
+}
+
+type GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQuery)(nil)).Elem()
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayOutput) ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayOutput() GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayOutput) ToGetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayOutput) Index(i pulumi.IntInput) GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQuery {
+		return vs[0].([]GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQuery)[vs[1].(int)]
+	}).(GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryOutput)
+}
+
+type GetSecurityMonitoringRulesRuleQuery struct {
+	// **Deprecated**. It won't be applied anymore.
+	//
+	// Deprecated: `agentRule` has been deprecated in favor of new Agent Rule resource.
+	AgentRules []GetSecurityMonitoringRulesRuleQueryAgentRule `pulumi:"agentRules"`
+	// The aggregation type. For Signal Correlation rules, it must be event_count.
+	Aggregation *string `pulumi:"aggregation"`
+	// Source of events.
+	DataSource *string `pulumi:"dataSource"`
+	// Field for which the cardinality is measured. Sent as an array.
+	DistinctFields []string `pulumi:"distinctFields"`
+	// Fields to group by.
+	GroupByFields []string `pulumi:"groupByFields"`
+	// When false, events without a group-by value are ignored by the rule. When true, events with missing group-by fields are processed with `N/A`, replacing the missing values.
+	HasOptionalGroupByFields *bool `pulumi:"hasOptionalGroupByFields"`
+	// List of indexes to run the query on when the data source is `logs`. Supports only one element. Used only for scheduled rules (in other words, when `schedulingOptions` is defined).
+	Indexes []string `pulumi:"indexes"`
+	// The target field to aggregate over when using the `sum`, `max`, or `geoData` aggregations.
+	//
+	// Deprecated: Configure `metrics` instead. This attribute will be removed in the next major version of the provider.
+	Metric *string `pulumi:"metric"`
+	// Group of target fields to aggregate over when using the `sum`, `max`, `geoData`, or `newValue` aggregations. The `sum`, `max`, and `geoData` aggregations only accept one value in this list, whereas the `newValue` aggregation accepts up to five values.
+	Metrics []string `pulumi:"metrics"`
+	// Name of the query. Not compatible with `newValue` aggregations.
+	Name *string `pulumi:"name"`
+	// Query to run on logs.
+	Query string `pulumi:"query"`
+}
+
+// GetSecurityMonitoringRulesRuleQueryInput is an input type that accepts GetSecurityMonitoringRulesRuleQueryArgs and GetSecurityMonitoringRulesRuleQueryOutput values.
+// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleQueryInput` via:
+//
+//	GetSecurityMonitoringRulesRuleQueryArgs{...}
+type GetSecurityMonitoringRulesRuleQueryInput interface {
+	pulumi.Input
+
+	ToGetSecurityMonitoringRulesRuleQueryOutput() GetSecurityMonitoringRulesRuleQueryOutput
+	ToGetSecurityMonitoringRulesRuleQueryOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleQueryOutput
+}
+
+type GetSecurityMonitoringRulesRuleQueryArgs struct {
+	// **Deprecated**. It won't be applied anymore.
+	//
+	// Deprecated: `agentRule` has been deprecated in favor of new Agent Rule resource.
+	AgentRules GetSecurityMonitoringRulesRuleQueryAgentRuleArrayInput `pulumi:"agentRules"`
+	// The aggregation type. For Signal Correlation rules, it must be event_count.
+	Aggregation pulumi.StringPtrInput `pulumi:"aggregation"`
+	// Source of events.
+	DataSource pulumi.StringPtrInput `pulumi:"dataSource"`
+	// Field for which the cardinality is measured. Sent as an array.
+	DistinctFields pulumi.StringArrayInput `pulumi:"distinctFields"`
+	// Fields to group by.
+	GroupByFields pulumi.StringArrayInput `pulumi:"groupByFields"`
+	// When false, events without a group-by value are ignored by the rule. When true, events with missing group-by fields are processed with `N/A`, replacing the missing values.
+	HasOptionalGroupByFields pulumi.BoolPtrInput `pulumi:"hasOptionalGroupByFields"`
+	// List of indexes to run the query on when the data source is `logs`. Supports only one element. Used only for scheduled rules (in other words, when `schedulingOptions` is defined).
+	Indexes pulumi.StringArrayInput `pulumi:"indexes"`
+	// The target field to aggregate over when using the `sum`, `max`, or `geoData` aggregations.
+	//
+	// Deprecated: Configure `metrics` instead. This attribute will be removed in the next major version of the provider.
+	Metric pulumi.StringPtrInput `pulumi:"metric"`
+	// Group of target fields to aggregate over when using the `sum`, `max`, `geoData`, or `newValue` aggregations. The `sum`, `max`, and `geoData` aggregations only accept one value in this list, whereas the `newValue` aggregation accepts up to five values.
+	Metrics pulumi.StringArrayInput `pulumi:"metrics"`
+	// Name of the query. Not compatible with `newValue` aggregations.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Query to run on logs.
+	Query pulumi.StringInput `pulumi:"query"`
+}
+
+func (GetSecurityMonitoringRulesRuleQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleQuery)(nil)).Elem()
+}
+
+func (i GetSecurityMonitoringRulesRuleQueryArgs) ToGetSecurityMonitoringRulesRuleQueryOutput() GetSecurityMonitoringRulesRuleQueryOutput {
+	return i.ToGetSecurityMonitoringRulesRuleQueryOutputWithContext(context.Background())
+}
+
+func (i GetSecurityMonitoringRulesRuleQueryArgs) ToGetSecurityMonitoringRulesRuleQueryOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleQueryOutput)
+}
+
+// GetSecurityMonitoringRulesRuleQueryArrayInput is an input type that accepts GetSecurityMonitoringRulesRuleQueryArray and GetSecurityMonitoringRulesRuleQueryArrayOutput values.
+// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleQueryArrayInput` via:
+//
+//	GetSecurityMonitoringRulesRuleQueryArray{ GetSecurityMonitoringRulesRuleQueryArgs{...} }
+type GetSecurityMonitoringRulesRuleQueryArrayInput interface {
+	pulumi.Input
+
+	ToGetSecurityMonitoringRulesRuleQueryArrayOutput() GetSecurityMonitoringRulesRuleQueryArrayOutput
+	ToGetSecurityMonitoringRulesRuleQueryArrayOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleQueryArrayOutput
+}
+
+type GetSecurityMonitoringRulesRuleQueryArray []GetSecurityMonitoringRulesRuleQueryInput
+
+func (GetSecurityMonitoringRulesRuleQueryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRuleQuery)(nil)).Elem()
+}
+
+func (i GetSecurityMonitoringRulesRuleQueryArray) ToGetSecurityMonitoringRulesRuleQueryArrayOutput() GetSecurityMonitoringRulesRuleQueryArrayOutput {
+	return i.ToGetSecurityMonitoringRulesRuleQueryArrayOutputWithContext(context.Background())
+}
+
+func (i GetSecurityMonitoringRulesRuleQueryArray) ToGetSecurityMonitoringRulesRuleQueryArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleQueryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleQueryArrayOutput)
+}
+
+type GetSecurityMonitoringRulesRuleQueryOutput struct{ *pulumi.OutputState }
+
+func (GetSecurityMonitoringRulesRuleQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleQuery)(nil)).Elem()
+}
+
+func (o GetSecurityMonitoringRulesRuleQueryOutput) ToGetSecurityMonitoringRulesRuleQueryOutput() GetSecurityMonitoringRulesRuleQueryOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleQueryOutput) ToGetSecurityMonitoringRulesRuleQueryOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleQueryOutput {
+	return o
+}
+
+// **Deprecated**. It won't be applied anymore.
+//
+// Deprecated: `agentRule` has been deprecated in favor of new Agent Rule resource.
+func (o GetSecurityMonitoringRulesRuleQueryOutput) AgentRules() GetSecurityMonitoringRulesRuleQueryAgentRuleArrayOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleQuery) []GetSecurityMonitoringRulesRuleQueryAgentRule {
+		return v.AgentRules
+	}).(GetSecurityMonitoringRulesRuleQueryAgentRuleArrayOutput)
+}
+
+// The aggregation type. For Signal Correlation rules, it must be event_count.
+func (o GetSecurityMonitoringRulesRuleQueryOutput) Aggregation() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleQuery) *string { return v.Aggregation }).(pulumi.StringPtrOutput)
+}
+
+// Source of events.
+func (o GetSecurityMonitoringRulesRuleQueryOutput) DataSource() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleQuery) *string { return v.DataSource }).(pulumi.StringPtrOutput)
+}
+
+// Field for which the cardinality is measured. Sent as an array.
+func (o GetSecurityMonitoringRulesRuleQueryOutput) DistinctFields() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleQuery) []string { return v.DistinctFields }).(pulumi.StringArrayOutput)
+}
+
+// Fields to group by.
+func (o GetSecurityMonitoringRulesRuleQueryOutput) GroupByFields() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleQuery) []string { return v.GroupByFields }).(pulumi.StringArrayOutput)
+}
+
+// When false, events without a group-by value are ignored by the rule. When true, events with missing group-by fields are processed with `N/A`, replacing the missing values.
+func (o GetSecurityMonitoringRulesRuleQueryOutput) HasOptionalGroupByFields() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleQuery) *bool { return v.HasOptionalGroupByFields }).(pulumi.BoolPtrOutput)
+}
+
+// List of indexes to run the query on when the data source is `logs`. Supports only one element. Used only for scheduled rules (in other words, when `schedulingOptions` is defined).
+func (o GetSecurityMonitoringRulesRuleQueryOutput) Indexes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleQuery) []string { return v.Indexes }).(pulumi.StringArrayOutput)
+}
+
+// The target field to aggregate over when using the `sum`, `max`, or `geoData` aggregations.
+//
+// Deprecated: Configure `metrics` instead. This attribute will be removed in the next major version of the provider.
+func (o GetSecurityMonitoringRulesRuleQueryOutput) Metric() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleQuery) *string { return v.Metric }).(pulumi.StringPtrOutput)
+}
+
+// Group of target fields to aggregate over when using the `sum`, `max`, `geoData`, or `newValue` aggregations. The `sum`, `max`, and `geoData` aggregations only accept one value in this list, whereas the `newValue` aggregation accepts up to five values.
+func (o GetSecurityMonitoringRulesRuleQueryOutput) Metrics() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleQuery) []string { return v.Metrics }).(pulumi.StringArrayOutput)
+}
+
+// Name of the query. Not compatible with `newValue` aggregations.
+func (o GetSecurityMonitoringRulesRuleQueryOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleQuery) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Query to run on logs.
+func (o GetSecurityMonitoringRulesRuleQueryOutput) Query() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleQuery) string { return v.Query }).(pulumi.StringOutput)
+}
+
+type GetSecurityMonitoringRulesRuleQueryArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSecurityMonitoringRulesRuleQueryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRuleQuery)(nil)).Elem()
+}
+
+func (o GetSecurityMonitoringRulesRuleQueryArrayOutput) ToGetSecurityMonitoringRulesRuleQueryArrayOutput() GetSecurityMonitoringRulesRuleQueryArrayOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleQueryArrayOutput) ToGetSecurityMonitoringRulesRuleQueryArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleQueryArrayOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleQueryArrayOutput) Index(i pulumi.IntInput) GetSecurityMonitoringRulesRuleQueryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecurityMonitoringRulesRuleQuery {
+		return vs[0].([]GetSecurityMonitoringRulesRuleQuery)[vs[1].(int)]
+	}).(GetSecurityMonitoringRulesRuleQueryOutput)
+}
+
+type GetSecurityMonitoringRulesRuleQueryAgentRule struct {
+	// **Deprecated**. It won't be applied anymore.
+	AgentRuleId string `pulumi:"agentRuleId"`
+	// **Deprecated**. It won't be applied anymore.
+	Expression string `pulumi:"expression"`
+}
+
+// GetSecurityMonitoringRulesRuleQueryAgentRuleInput is an input type that accepts GetSecurityMonitoringRulesRuleQueryAgentRuleArgs and GetSecurityMonitoringRulesRuleQueryAgentRuleOutput values.
+// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleQueryAgentRuleInput` via:
+//
+//	GetSecurityMonitoringRulesRuleQueryAgentRuleArgs{...}
+type GetSecurityMonitoringRulesRuleQueryAgentRuleInput interface {
+	pulumi.Input
+
+	ToGetSecurityMonitoringRulesRuleQueryAgentRuleOutput() GetSecurityMonitoringRulesRuleQueryAgentRuleOutput
+	ToGetSecurityMonitoringRulesRuleQueryAgentRuleOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleQueryAgentRuleOutput
+}
+
+type GetSecurityMonitoringRulesRuleQueryAgentRuleArgs struct {
+	// **Deprecated**. It won't be applied anymore.
+	AgentRuleId pulumi.StringInput `pulumi:"agentRuleId"`
+	// **Deprecated**. It won't be applied anymore.
+	Expression pulumi.StringInput `pulumi:"expression"`
+}
+
+func (GetSecurityMonitoringRulesRuleQueryAgentRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleQueryAgentRule)(nil)).Elem()
+}
+
+func (i GetSecurityMonitoringRulesRuleQueryAgentRuleArgs) ToGetSecurityMonitoringRulesRuleQueryAgentRuleOutput() GetSecurityMonitoringRulesRuleQueryAgentRuleOutput {
+	return i.ToGetSecurityMonitoringRulesRuleQueryAgentRuleOutputWithContext(context.Background())
+}
+
+func (i GetSecurityMonitoringRulesRuleQueryAgentRuleArgs) ToGetSecurityMonitoringRulesRuleQueryAgentRuleOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleQueryAgentRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleQueryAgentRuleOutput)
+}
+
+// GetSecurityMonitoringRulesRuleQueryAgentRuleArrayInput is an input type that accepts GetSecurityMonitoringRulesRuleQueryAgentRuleArray and GetSecurityMonitoringRulesRuleQueryAgentRuleArrayOutput values.
+// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleQueryAgentRuleArrayInput` via:
+//
+//	GetSecurityMonitoringRulesRuleQueryAgentRuleArray{ GetSecurityMonitoringRulesRuleQueryAgentRuleArgs{...} }
+type GetSecurityMonitoringRulesRuleQueryAgentRuleArrayInput interface {
+	pulumi.Input
+
+	ToGetSecurityMonitoringRulesRuleQueryAgentRuleArrayOutput() GetSecurityMonitoringRulesRuleQueryAgentRuleArrayOutput
+	ToGetSecurityMonitoringRulesRuleQueryAgentRuleArrayOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleQueryAgentRuleArrayOutput
+}
+
+type GetSecurityMonitoringRulesRuleQueryAgentRuleArray []GetSecurityMonitoringRulesRuleQueryAgentRuleInput
+
+func (GetSecurityMonitoringRulesRuleQueryAgentRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRuleQueryAgentRule)(nil)).Elem()
+}
+
+func (i GetSecurityMonitoringRulesRuleQueryAgentRuleArray) ToGetSecurityMonitoringRulesRuleQueryAgentRuleArrayOutput() GetSecurityMonitoringRulesRuleQueryAgentRuleArrayOutput {
+	return i.ToGetSecurityMonitoringRulesRuleQueryAgentRuleArrayOutputWithContext(context.Background())
+}
+
+func (i GetSecurityMonitoringRulesRuleQueryAgentRuleArray) ToGetSecurityMonitoringRulesRuleQueryAgentRuleArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleQueryAgentRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleQueryAgentRuleArrayOutput)
+}
+
+type GetSecurityMonitoringRulesRuleQueryAgentRuleOutput struct{ *pulumi.OutputState }
+
+func (GetSecurityMonitoringRulesRuleQueryAgentRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleQueryAgentRule)(nil)).Elem()
+}
+
+func (o GetSecurityMonitoringRulesRuleQueryAgentRuleOutput) ToGetSecurityMonitoringRulesRuleQueryAgentRuleOutput() GetSecurityMonitoringRulesRuleQueryAgentRuleOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleQueryAgentRuleOutput) ToGetSecurityMonitoringRulesRuleQueryAgentRuleOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleQueryAgentRuleOutput {
+	return o
+}
+
+// **Deprecated**. It won't be applied anymore.
+func (o GetSecurityMonitoringRulesRuleQueryAgentRuleOutput) AgentRuleId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleQueryAgentRule) string { return v.AgentRuleId }).(pulumi.StringOutput)
+}
+
+// **Deprecated**. It won't be applied anymore.
+func (o GetSecurityMonitoringRulesRuleQueryAgentRuleOutput) Expression() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleQueryAgentRule) string { return v.Expression }).(pulumi.StringOutput)
+}
+
+type GetSecurityMonitoringRulesRuleQueryAgentRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSecurityMonitoringRulesRuleQueryAgentRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRuleQueryAgentRule)(nil)).Elem()
+}
+
+func (o GetSecurityMonitoringRulesRuleQueryAgentRuleArrayOutput) ToGetSecurityMonitoringRulesRuleQueryAgentRuleArrayOutput() GetSecurityMonitoringRulesRuleQueryAgentRuleArrayOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleQueryAgentRuleArrayOutput) ToGetSecurityMonitoringRulesRuleQueryAgentRuleArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleQueryAgentRuleArrayOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleQueryAgentRuleArrayOutput) Index(i pulumi.IntInput) GetSecurityMonitoringRulesRuleQueryAgentRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecurityMonitoringRulesRuleQueryAgentRule {
+		return vs[0].([]GetSecurityMonitoringRulesRuleQueryAgentRule)[vs[1].(int)]
+	}).(GetSecurityMonitoringRulesRuleQueryAgentRuleOutput)
+}
+
+type GetSecurityMonitoringRulesRuleReferenceTable struct {
+	// Whether to include or exclude logs that match the reference table.
+	CheckPresence bool `pulumi:"checkPresence"`
+	// The name of the column in the reference table.
+	ColumnName string `pulumi:"columnName"`
+	// The field in the log that should be matched against the reference table.
+	LogFieldPath string `pulumi:"logFieldPath"`
+	// The name of the query to filter.
+	RuleQueryName string `pulumi:"ruleQueryName"`
+	// The name of the reference table.
+	TableName string `pulumi:"tableName"`
+}
+
+// GetSecurityMonitoringRulesRuleReferenceTableInput is an input type that accepts GetSecurityMonitoringRulesRuleReferenceTableArgs and GetSecurityMonitoringRulesRuleReferenceTableOutput values.
+// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleReferenceTableInput` via:
+//
+//	GetSecurityMonitoringRulesRuleReferenceTableArgs{...}
+type GetSecurityMonitoringRulesRuleReferenceTableInput interface {
+	pulumi.Input
+
+	ToGetSecurityMonitoringRulesRuleReferenceTableOutput() GetSecurityMonitoringRulesRuleReferenceTableOutput
+	ToGetSecurityMonitoringRulesRuleReferenceTableOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleReferenceTableOutput
+}
+
+type GetSecurityMonitoringRulesRuleReferenceTableArgs struct {
+	// Whether to include or exclude logs that match the reference table.
+	CheckPresence pulumi.BoolInput `pulumi:"checkPresence"`
+	// The name of the column in the reference table.
+	ColumnName pulumi.StringInput `pulumi:"columnName"`
+	// The field in the log that should be matched against the reference table.
+	LogFieldPath pulumi.StringInput `pulumi:"logFieldPath"`
+	// The name of the query to filter.
+	RuleQueryName pulumi.StringInput `pulumi:"ruleQueryName"`
+	// The name of the reference table.
+	TableName pulumi.StringInput `pulumi:"tableName"`
+}
+
+func (GetSecurityMonitoringRulesRuleReferenceTableArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleReferenceTable)(nil)).Elem()
+}
+
+func (i GetSecurityMonitoringRulesRuleReferenceTableArgs) ToGetSecurityMonitoringRulesRuleReferenceTableOutput() GetSecurityMonitoringRulesRuleReferenceTableOutput {
+	return i.ToGetSecurityMonitoringRulesRuleReferenceTableOutputWithContext(context.Background())
+}
+
+func (i GetSecurityMonitoringRulesRuleReferenceTableArgs) ToGetSecurityMonitoringRulesRuleReferenceTableOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleReferenceTableOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleReferenceTableOutput)
+}
+
+// GetSecurityMonitoringRulesRuleReferenceTableArrayInput is an input type that accepts GetSecurityMonitoringRulesRuleReferenceTableArray and GetSecurityMonitoringRulesRuleReferenceTableArrayOutput values.
+// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleReferenceTableArrayInput` via:
+//
+//	GetSecurityMonitoringRulesRuleReferenceTableArray{ GetSecurityMonitoringRulesRuleReferenceTableArgs{...} }
+type GetSecurityMonitoringRulesRuleReferenceTableArrayInput interface {
+	pulumi.Input
+
+	ToGetSecurityMonitoringRulesRuleReferenceTableArrayOutput() GetSecurityMonitoringRulesRuleReferenceTableArrayOutput
+	ToGetSecurityMonitoringRulesRuleReferenceTableArrayOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleReferenceTableArrayOutput
+}
+
+type GetSecurityMonitoringRulesRuleReferenceTableArray []GetSecurityMonitoringRulesRuleReferenceTableInput
+
+func (GetSecurityMonitoringRulesRuleReferenceTableArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRuleReferenceTable)(nil)).Elem()
+}
+
+func (i GetSecurityMonitoringRulesRuleReferenceTableArray) ToGetSecurityMonitoringRulesRuleReferenceTableArrayOutput() GetSecurityMonitoringRulesRuleReferenceTableArrayOutput {
+	return i.ToGetSecurityMonitoringRulesRuleReferenceTableArrayOutputWithContext(context.Background())
+}
+
+func (i GetSecurityMonitoringRulesRuleReferenceTableArray) ToGetSecurityMonitoringRulesRuleReferenceTableArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleReferenceTableArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleReferenceTableArrayOutput)
+}
+
+type GetSecurityMonitoringRulesRuleReferenceTableOutput struct{ *pulumi.OutputState }
+
+func (GetSecurityMonitoringRulesRuleReferenceTableOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleReferenceTable)(nil)).Elem()
+}
+
+func (o GetSecurityMonitoringRulesRuleReferenceTableOutput) ToGetSecurityMonitoringRulesRuleReferenceTableOutput() GetSecurityMonitoringRulesRuleReferenceTableOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleReferenceTableOutput) ToGetSecurityMonitoringRulesRuleReferenceTableOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleReferenceTableOutput {
+	return o
+}
+
+// Whether to include or exclude logs that match the reference table.
+func (o GetSecurityMonitoringRulesRuleReferenceTableOutput) CheckPresence() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleReferenceTable) bool { return v.CheckPresence }).(pulumi.BoolOutput)
+}
+
+// The name of the column in the reference table.
+func (o GetSecurityMonitoringRulesRuleReferenceTableOutput) ColumnName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleReferenceTable) string { return v.ColumnName }).(pulumi.StringOutput)
+}
+
+// The field in the log that should be matched against the reference table.
+func (o GetSecurityMonitoringRulesRuleReferenceTableOutput) LogFieldPath() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleReferenceTable) string { return v.LogFieldPath }).(pulumi.StringOutput)
+}
+
+// The name of the query to filter.
+func (o GetSecurityMonitoringRulesRuleReferenceTableOutput) RuleQueryName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleReferenceTable) string { return v.RuleQueryName }).(pulumi.StringOutput)
+}
+
+// The name of the reference table.
+func (o GetSecurityMonitoringRulesRuleReferenceTableOutput) TableName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleReferenceTable) string { return v.TableName }).(pulumi.StringOutput)
+}
+
+type GetSecurityMonitoringRulesRuleReferenceTableArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSecurityMonitoringRulesRuleReferenceTableArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRuleReferenceTable)(nil)).Elem()
+}
+
+func (o GetSecurityMonitoringRulesRuleReferenceTableArrayOutput) ToGetSecurityMonitoringRulesRuleReferenceTableArrayOutput() GetSecurityMonitoringRulesRuleReferenceTableArrayOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleReferenceTableArrayOutput) ToGetSecurityMonitoringRulesRuleReferenceTableArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleReferenceTableArrayOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleReferenceTableArrayOutput) Index(i pulumi.IntInput) GetSecurityMonitoringRulesRuleReferenceTableOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecurityMonitoringRulesRuleReferenceTable {
+		return vs[0].([]GetSecurityMonitoringRulesRuleReferenceTable)[vs[1].(int)]
+	}).(GetSecurityMonitoringRulesRuleReferenceTableOutput)
+}
+
+type GetSecurityMonitoringRulesRuleSchedulingOptions struct {
+	// Schedule for the rule queries, written in RRULE syntax. See [RFC](https://icalendar.org/iCalendar-RFC-5545/3-8-5-3-recurrence-rule.html) for syntax reference.
+	Rrule string `pulumi:"rrule"`
+	// Start date for the schedule, in ISO 8601 format without timezone.
+	Start string `pulumi:"start"`
+	// Time zone of the start date, in the [tz database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) format.
+	Timezone string `pulumi:"timezone"`
+}
+
+// GetSecurityMonitoringRulesRuleSchedulingOptionsInput is an input type that accepts GetSecurityMonitoringRulesRuleSchedulingOptionsArgs and GetSecurityMonitoringRulesRuleSchedulingOptionsOutput values.
+// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleSchedulingOptionsInput` via:
+//
+//	GetSecurityMonitoringRulesRuleSchedulingOptionsArgs{...}
+type GetSecurityMonitoringRulesRuleSchedulingOptionsInput interface {
+	pulumi.Input
+
+	ToGetSecurityMonitoringRulesRuleSchedulingOptionsOutput() GetSecurityMonitoringRulesRuleSchedulingOptionsOutput
+	ToGetSecurityMonitoringRulesRuleSchedulingOptionsOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleSchedulingOptionsOutput
+}
+
+type GetSecurityMonitoringRulesRuleSchedulingOptionsArgs struct {
+	// Schedule for the rule queries, written in RRULE syntax. See [RFC](https://icalendar.org/iCalendar-RFC-5545/3-8-5-3-recurrence-rule.html) for syntax reference.
+	Rrule pulumi.StringInput `pulumi:"rrule"`
+	// Start date for the schedule, in ISO 8601 format without timezone.
+	Start pulumi.StringInput `pulumi:"start"`
+	// Time zone of the start date, in the [tz database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) format.
+	Timezone pulumi.StringInput `pulumi:"timezone"`
+}
+
+func (GetSecurityMonitoringRulesRuleSchedulingOptionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleSchedulingOptions)(nil)).Elem()
+}
+
+func (i GetSecurityMonitoringRulesRuleSchedulingOptionsArgs) ToGetSecurityMonitoringRulesRuleSchedulingOptionsOutput() GetSecurityMonitoringRulesRuleSchedulingOptionsOutput {
+	return i.ToGetSecurityMonitoringRulesRuleSchedulingOptionsOutputWithContext(context.Background())
+}
+
+func (i GetSecurityMonitoringRulesRuleSchedulingOptionsArgs) ToGetSecurityMonitoringRulesRuleSchedulingOptionsOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleSchedulingOptionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleSchedulingOptionsOutput)
+}
+
+func (i GetSecurityMonitoringRulesRuleSchedulingOptionsArgs) ToGetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput() GetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput {
+	return i.ToGetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutputWithContext(context.Background())
+}
+
+func (i GetSecurityMonitoringRulesRuleSchedulingOptionsArgs) ToGetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleSchedulingOptionsOutput).ToGetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutputWithContext(ctx)
+}
+
+// GetSecurityMonitoringRulesRuleSchedulingOptionsPtrInput is an input type that accepts GetSecurityMonitoringRulesRuleSchedulingOptionsArgs, GetSecurityMonitoringRulesRuleSchedulingOptionsPtr and GetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput values.
+// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleSchedulingOptionsPtrInput` via:
+//
+//	        GetSecurityMonitoringRulesRuleSchedulingOptionsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetSecurityMonitoringRulesRuleSchedulingOptionsPtrInput interface {
+	pulumi.Input
+
+	ToGetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput() GetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput
+	ToGetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput
+}
+
+type getSecurityMonitoringRulesRuleSchedulingOptionsPtrType GetSecurityMonitoringRulesRuleSchedulingOptionsArgs
+
+func GetSecurityMonitoringRulesRuleSchedulingOptionsPtr(v *GetSecurityMonitoringRulesRuleSchedulingOptionsArgs) GetSecurityMonitoringRulesRuleSchedulingOptionsPtrInput {
+	return (*getSecurityMonitoringRulesRuleSchedulingOptionsPtrType)(v)
+}
+
+func (*getSecurityMonitoringRulesRuleSchedulingOptionsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetSecurityMonitoringRulesRuleSchedulingOptions)(nil)).Elem()
+}
+
+func (i *getSecurityMonitoringRulesRuleSchedulingOptionsPtrType) ToGetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput() GetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput {
+	return i.ToGetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutputWithContext(context.Background())
+}
+
+func (i *getSecurityMonitoringRulesRuleSchedulingOptionsPtrType) ToGetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput)
+}
+
+type GetSecurityMonitoringRulesRuleSchedulingOptionsOutput struct{ *pulumi.OutputState }
+
+func (GetSecurityMonitoringRulesRuleSchedulingOptionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleSchedulingOptions)(nil)).Elem()
+}
+
+func (o GetSecurityMonitoringRulesRuleSchedulingOptionsOutput) ToGetSecurityMonitoringRulesRuleSchedulingOptionsOutput() GetSecurityMonitoringRulesRuleSchedulingOptionsOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleSchedulingOptionsOutput) ToGetSecurityMonitoringRulesRuleSchedulingOptionsOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleSchedulingOptionsOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleSchedulingOptionsOutput) ToGetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput() GetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput {
+	return o.ToGetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutputWithContext(context.Background())
+}
+
+func (o GetSecurityMonitoringRulesRuleSchedulingOptionsOutput) ToGetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetSecurityMonitoringRulesRuleSchedulingOptions) *GetSecurityMonitoringRulesRuleSchedulingOptions {
+		return &v
+	}).(GetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput)
+}
+
+// Schedule for the rule queries, written in RRULE syntax. See [RFC](https://icalendar.org/iCalendar-RFC-5545/3-8-5-3-recurrence-rule.html) for syntax reference.
+func (o GetSecurityMonitoringRulesRuleSchedulingOptionsOutput) Rrule() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleSchedulingOptions) string { return v.Rrule }).(pulumi.StringOutput)
+}
+
+// Start date for the schedule, in ISO 8601 format without timezone.
+func (o GetSecurityMonitoringRulesRuleSchedulingOptionsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleSchedulingOptions) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Time zone of the start date, in the [tz database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) format.
+func (o GetSecurityMonitoringRulesRuleSchedulingOptionsOutput) Timezone() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleSchedulingOptions) string { return v.Timezone }).(pulumi.StringOutput)
+}
+
+type GetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetSecurityMonitoringRulesRuleSchedulingOptions)(nil)).Elem()
+}
+
+func (o GetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput) ToGetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput() GetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput) ToGetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput) Elem() GetSecurityMonitoringRulesRuleSchedulingOptionsOutput {
+	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleSchedulingOptions) GetSecurityMonitoringRulesRuleSchedulingOptions {
+		if v != nil {
+			return *v
+		}
+		var ret GetSecurityMonitoringRulesRuleSchedulingOptions
+		return ret
+	}).(GetSecurityMonitoringRulesRuleSchedulingOptionsOutput)
+}
+
+// Schedule for the rule queries, written in RRULE syntax. See [RFC](https://icalendar.org/iCalendar-RFC-5545/3-8-5-3-recurrence-rule.html) for syntax reference.
+func (o GetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput) Rrule() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleSchedulingOptions) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Rrule
+	}).(pulumi.StringPtrOutput)
+}
+
+// Start date for the schedule, in ISO 8601 format without timezone.
+func (o GetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput) Start() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleSchedulingOptions) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Start
+	}).(pulumi.StringPtrOutput)
+}
+
+// Time zone of the start date, in the [tz database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) format.
+func (o GetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput) Timezone() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleSchedulingOptions) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Timezone
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetSecurityMonitoringRulesRuleSignalQuery struct {
+	// The aggregation type. For Signal Correlation rules, it must be event_count.
+	Aggregation *string `pulumi:"aggregation"`
+	// Fields to correlate by.
+	CorrelatedByFields []string `pulumi:"correlatedByFields"`
+	// Index of the rule query used to retrieve the correlated field. An empty string applies correlation on the non-projected per query attributes of the rule.
+	CorrelatedQueryIndex *string `pulumi:"correlatedQueryIndex"`
+	// Default Rule ID of the signal to correlate. This value is READ-ONLY.
+	DefaultRuleId *string `pulumi:"defaultRuleId"`
+	// Name of the query. Not compatible with `newValue` aggregations.
+	Name *string `pulumi:"name"`
+	// Rule ID of the signal to correlate.
+	RuleId string `pulumi:"ruleId"`
+}
+
+// GetSecurityMonitoringRulesRuleSignalQueryInput is an input type that accepts GetSecurityMonitoringRulesRuleSignalQueryArgs and GetSecurityMonitoringRulesRuleSignalQueryOutput values.
+// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleSignalQueryInput` via:
+//
+//	GetSecurityMonitoringRulesRuleSignalQueryArgs{...}
+type GetSecurityMonitoringRulesRuleSignalQueryInput interface {
+	pulumi.Input
+
+	ToGetSecurityMonitoringRulesRuleSignalQueryOutput() GetSecurityMonitoringRulesRuleSignalQueryOutput
+	ToGetSecurityMonitoringRulesRuleSignalQueryOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleSignalQueryOutput
+}
+
+type GetSecurityMonitoringRulesRuleSignalQueryArgs struct {
+	// The aggregation type. For Signal Correlation rules, it must be event_count.
+	Aggregation pulumi.StringPtrInput `pulumi:"aggregation"`
+	// Fields to correlate by.
+	CorrelatedByFields pulumi.StringArrayInput `pulumi:"correlatedByFields"`
+	// Index of the rule query used to retrieve the correlated field. An empty string applies correlation on the non-projected per query attributes of the rule.
+	CorrelatedQueryIndex pulumi.StringPtrInput `pulumi:"correlatedQueryIndex"`
+	// Default Rule ID of the signal to correlate. This value is READ-ONLY.
+	DefaultRuleId pulumi.StringPtrInput `pulumi:"defaultRuleId"`
+	// Name of the query. Not compatible with `newValue` aggregations.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Rule ID of the signal to correlate.
+	RuleId pulumi.StringInput `pulumi:"ruleId"`
+}
+
+func (GetSecurityMonitoringRulesRuleSignalQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleSignalQuery)(nil)).Elem()
+}
+
+func (i GetSecurityMonitoringRulesRuleSignalQueryArgs) ToGetSecurityMonitoringRulesRuleSignalQueryOutput() GetSecurityMonitoringRulesRuleSignalQueryOutput {
+	return i.ToGetSecurityMonitoringRulesRuleSignalQueryOutputWithContext(context.Background())
+}
+
+func (i GetSecurityMonitoringRulesRuleSignalQueryArgs) ToGetSecurityMonitoringRulesRuleSignalQueryOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleSignalQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleSignalQueryOutput)
+}
+
+// GetSecurityMonitoringRulesRuleSignalQueryArrayInput is an input type that accepts GetSecurityMonitoringRulesRuleSignalQueryArray and GetSecurityMonitoringRulesRuleSignalQueryArrayOutput values.
+// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleSignalQueryArrayInput` via:
+//
+//	GetSecurityMonitoringRulesRuleSignalQueryArray{ GetSecurityMonitoringRulesRuleSignalQueryArgs{...} }
+type GetSecurityMonitoringRulesRuleSignalQueryArrayInput interface {
+	pulumi.Input
+
+	ToGetSecurityMonitoringRulesRuleSignalQueryArrayOutput() GetSecurityMonitoringRulesRuleSignalQueryArrayOutput
+	ToGetSecurityMonitoringRulesRuleSignalQueryArrayOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleSignalQueryArrayOutput
+}
+
+type GetSecurityMonitoringRulesRuleSignalQueryArray []GetSecurityMonitoringRulesRuleSignalQueryInput
+
+func (GetSecurityMonitoringRulesRuleSignalQueryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRuleSignalQuery)(nil)).Elem()
+}
+
+func (i GetSecurityMonitoringRulesRuleSignalQueryArray) ToGetSecurityMonitoringRulesRuleSignalQueryArrayOutput() GetSecurityMonitoringRulesRuleSignalQueryArrayOutput {
+	return i.ToGetSecurityMonitoringRulesRuleSignalQueryArrayOutputWithContext(context.Background())
+}
+
+func (i GetSecurityMonitoringRulesRuleSignalQueryArray) ToGetSecurityMonitoringRulesRuleSignalQueryArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleSignalQueryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleSignalQueryArrayOutput)
+}
+
+type GetSecurityMonitoringRulesRuleSignalQueryOutput struct{ *pulumi.OutputState }
+
+func (GetSecurityMonitoringRulesRuleSignalQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleSignalQuery)(nil)).Elem()
+}
+
+func (o GetSecurityMonitoringRulesRuleSignalQueryOutput) ToGetSecurityMonitoringRulesRuleSignalQueryOutput() GetSecurityMonitoringRulesRuleSignalQueryOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleSignalQueryOutput) ToGetSecurityMonitoringRulesRuleSignalQueryOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleSignalQueryOutput {
+	return o
+}
+
+// The aggregation type. For Signal Correlation rules, it must be event_count.
+func (o GetSecurityMonitoringRulesRuleSignalQueryOutput) Aggregation() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleSignalQuery) *string { return v.Aggregation }).(pulumi.StringPtrOutput)
+}
+
+// Fields to correlate by.
+func (o GetSecurityMonitoringRulesRuleSignalQueryOutput) CorrelatedByFields() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleSignalQuery) []string { return v.CorrelatedByFields }).(pulumi.StringArrayOutput)
+}
+
+// Index of the rule query used to retrieve the correlated field. An empty string applies correlation on the non-projected per query attributes of the rule.
+func (o GetSecurityMonitoringRulesRuleSignalQueryOutput) CorrelatedQueryIndex() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleSignalQuery) *string { return v.CorrelatedQueryIndex }).(pulumi.StringPtrOutput)
+}
+
+// Default Rule ID of the signal to correlate. This value is READ-ONLY.
+func (o GetSecurityMonitoringRulesRuleSignalQueryOutput) DefaultRuleId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleSignalQuery) *string { return v.DefaultRuleId }).(pulumi.StringPtrOutput)
+}
+
+// Name of the query. Not compatible with `newValue` aggregations.
+func (o GetSecurityMonitoringRulesRuleSignalQueryOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleSignalQuery) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Rule ID of the signal to correlate.
+func (o GetSecurityMonitoringRulesRuleSignalQueryOutput) RuleId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleSignalQuery) string { return v.RuleId }).(pulumi.StringOutput)
+}
+
+type GetSecurityMonitoringRulesRuleSignalQueryArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSecurityMonitoringRulesRuleSignalQueryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRuleSignalQuery)(nil)).Elem()
+}
+
+func (o GetSecurityMonitoringRulesRuleSignalQueryArrayOutput) ToGetSecurityMonitoringRulesRuleSignalQueryArrayOutput() GetSecurityMonitoringRulesRuleSignalQueryArrayOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleSignalQueryArrayOutput) ToGetSecurityMonitoringRulesRuleSignalQueryArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleSignalQueryArrayOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleSignalQueryArrayOutput) Index(i pulumi.IntInput) GetSecurityMonitoringRulesRuleSignalQueryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecurityMonitoringRulesRuleSignalQuery {
+		return vs[0].([]GetSecurityMonitoringRulesRuleSignalQuery)[vs[1].(int)]
+	}).(GetSecurityMonitoringRulesRuleSignalQueryOutput)
+}
+
+type GetSecurityMonitoringRulesRuleThirdPartyCase struct {
+	// Name of the case.
+	Name *string `pulumi:"name"`
+	// Notification targets for each rule case.
+	Notifications []string `pulumi:"notifications"`
+	// A query to associate a third-party event to this case.
+	Query *string `pulumi:"query"`
+	// Severity of the Security Signal.
+	Status string `pulumi:"status"`
+}
+
+// GetSecurityMonitoringRulesRuleThirdPartyCaseInput is an input type that accepts GetSecurityMonitoringRulesRuleThirdPartyCaseArgs and GetSecurityMonitoringRulesRuleThirdPartyCaseOutput values.
+// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleThirdPartyCaseInput` via:
+//
+//	GetSecurityMonitoringRulesRuleThirdPartyCaseArgs{...}
+type GetSecurityMonitoringRulesRuleThirdPartyCaseInput interface {
+	pulumi.Input
+
+	ToGetSecurityMonitoringRulesRuleThirdPartyCaseOutput() GetSecurityMonitoringRulesRuleThirdPartyCaseOutput
+	ToGetSecurityMonitoringRulesRuleThirdPartyCaseOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleThirdPartyCaseOutput
+}
+
+type GetSecurityMonitoringRulesRuleThirdPartyCaseArgs struct {
+	// Name of the case.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Notification targets for each rule case.
+	Notifications pulumi.StringArrayInput `pulumi:"notifications"`
+	// A query to associate a third-party event to this case.
+	Query pulumi.StringPtrInput `pulumi:"query"`
+	// Severity of the Security Signal.
+	Status pulumi.StringInput `pulumi:"status"`
+}
+
+func (GetSecurityMonitoringRulesRuleThirdPartyCaseArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleThirdPartyCase)(nil)).Elem()
+}
+
+func (i GetSecurityMonitoringRulesRuleThirdPartyCaseArgs) ToGetSecurityMonitoringRulesRuleThirdPartyCaseOutput() GetSecurityMonitoringRulesRuleThirdPartyCaseOutput {
+	return i.ToGetSecurityMonitoringRulesRuleThirdPartyCaseOutputWithContext(context.Background())
+}
+
+func (i GetSecurityMonitoringRulesRuleThirdPartyCaseArgs) ToGetSecurityMonitoringRulesRuleThirdPartyCaseOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleThirdPartyCaseOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleThirdPartyCaseOutput)
+}
+
+// GetSecurityMonitoringRulesRuleThirdPartyCaseArrayInput is an input type that accepts GetSecurityMonitoringRulesRuleThirdPartyCaseArray and GetSecurityMonitoringRulesRuleThirdPartyCaseArrayOutput values.
+// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleThirdPartyCaseArrayInput` via:
+//
+//	GetSecurityMonitoringRulesRuleThirdPartyCaseArray{ GetSecurityMonitoringRulesRuleThirdPartyCaseArgs{...} }
+type GetSecurityMonitoringRulesRuleThirdPartyCaseArrayInput interface {
+	pulumi.Input
+
+	ToGetSecurityMonitoringRulesRuleThirdPartyCaseArrayOutput() GetSecurityMonitoringRulesRuleThirdPartyCaseArrayOutput
+	ToGetSecurityMonitoringRulesRuleThirdPartyCaseArrayOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleThirdPartyCaseArrayOutput
+}
+
+type GetSecurityMonitoringRulesRuleThirdPartyCaseArray []GetSecurityMonitoringRulesRuleThirdPartyCaseInput
+
+func (GetSecurityMonitoringRulesRuleThirdPartyCaseArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRuleThirdPartyCase)(nil)).Elem()
+}
+
+func (i GetSecurityMonitoringRulesRuleThirdPartyCaseArray) ToGetSecurityMonitoringRulesRuleThirdPartyCaseArrayOutput() GetSecurityMonitoringRulesRuleThirdPartyCaseArrayOutput {
+	return i.ToGetSecurityMonitoringRulesRuleThirdPartyCaseArrayOutputWithContext(context.Background())
+}
+
+func (i GetSecurityMonitoringRulesRuleThirdPartyCaseArray) ToGetSecurityMonitoringRulesRuleThirdPartyCaseArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleThirdPartyCaseArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleThirdPartyCaseArrayOutput)
+}
+
+type GetSecurityMonitoringRulesRuleThirdPartyCaseOutput struct{ *pulumi.OutputState }
+
+func (GetSecurityMonitoringRulesRuleThirdPartyCaseOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleThirdPartyCase)(nil)).Elem()
+}
+
+func (o GetSecurityMonitoringRulesRuleThirdPartyCaseOutput) ToGetSecurityMonitoringRulesRuleThirdPartyCaseOutput() GetSecurityMonitoringRulesRuleThirdPartyCaseOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleThirdPartyCaseOutput) ToGetSecurityMonitoringRulesRuleThirdPartyCaseOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleThirdPartyCaseOutput {
+	return o
+}
+
+// Name of the case.
+func (o GetSecurityMonitoringRulesRuleThirdPartyCaseOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleThirdPartyCase) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Notification targets for each rule case.
+func (o GetSecurityMonitoringRulesRuleThirdPartyCaseOutput) Notifications() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleThirdPartyCase) []string { return v.Notifications }).(pulumi.StringArrayOutput)
+}
+
+// A query to associate a third-party event to this case.
+func (o GetSecurityMonitoringRulesRuleThirdPartyCaseOutput) Query() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleThirdPartyCase) *string { return v.Query }).(pulumi.StringPtrOutput)
+}
+
+// Severity of the Security Signal.
+func (o GetSecurityMonitoringRulesRuleThirdPartyCaseOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleThirdPartyCase) string { return v.Status }).(pulumi.StringOutput)
+}
+
+type GetSecurityMonitoringRulesRuleThirdPartyCaseArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSecurityMonitoringRulesRuleThirdPartyCaseArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRuleThirdPartyCase)(nil)).Elem()
+}
+
+func (o GetSecurityMonitoringRulesRuleThirdPartyCaseArrayOutput) ToGetSecurityMonitoringRulesRuleThirdPartyCaseArrayOutput() GetSecurityMonitoringRulesRuleThirdPartyCaseArrayOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleThirdPartyCaseArrayOutput) ToGetSecurityMonitoringRulesRuleThirdPartyCaseArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleThirdPartyCaseArrayOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleThirdPartyCaseArrayOutput) Index(i pulumi.IntInput) GetSecurityMonitoringRulesRuleThirdPartyCaseOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecurityMonitoringRulesRuleThirdPartyCase {
+		return vs[0].([]GetSecurityMonitoringRulesRuleThirdPartyCase)[vs[1].(int)]
+	}).(GetSecurityMonitoringRulesRuleThirdPartyCaseOutput)
+}
+
+type GetSecurityMonitoringSuppressionsSuppression struct {
+	DataExclusionQuery string   `pulumi:"dataExclusionQuery"`
+	Description        string   `pulumi:"description"`
+	Enabled            bool     `pulumi:"enabled"`
+	ExpirationDate     string   `pulumi:"expirationDate"`
+	Id                 string   `pulumi:"id"`
+	Name               string   `pulumi:"name"`
+	RuleQuery          string   `pulumi:"ruleQuery"`
+	StartDate          string   `pulumi:"startDate"`
+	SuppressionQuery   string   `pulumi:"suppressionQuery"`
+	Tags               []string `pulumi:"tags"`
+}
+
+// GetSecurityMonitoringSuppressionsSuppressionInput is an input type that accepts GetSecurityMonitoringSuppressionsSuppressionArgs and GetSecurityMonitoringSuppressionsSuppressionOutput values.
+// You can construct a concrete instance of `GetSecurityMonitoringSuppressionsSuppressionInput` via:
+//
+//	GetSecurityMonitoringSuppressionsSuppressionArgs{...}
+type GetSecurityMonitoringSuppressionsSuppressionInput interface {
+	pulumi.Input
+
+	ToGetSecurityMonitoringSuppressionsSuppressionOutput() GetSecurityMonitoringSuppressionsSuppressionOutput
+	ToGetSecurityMonitoringSuppressionsSuppressionOutputWithContext(context.Context) GetSecurityMonitoringSuppressionsSuppressionOutput
+}
+
+type GetSecurityMonitoringSuppressionsSuppressionArgs struct {
+	DataExclusionQuery pulumi.StringInput      `pulumi:"dataExclusionQuery"`
+	Description        pulumi.StringInput      `pulumi:"description"`
+	Enabled            pulumi.BoolInput        `pulumi:"enabled"`
+	ExpirationDate     pulumi.StringInput      `pulumi:"expirationDate"`
+	Id                 pulumi.StringInput      `pulumi:"id"`
+	Name               pulumi.StringInput      `pulumi:"name"`
+	RuleQuery          pulumi.StringInput      `pulumi:"ruleQuery"`
+	StartDate          pulumi.StringInput      `pulumi:"startDate"`
+	SuppressionQuery   pulumi.StringInput      `pulumi:"suppressionQuery"`
+	Tags               pulumi.StringArrayInput `pulumi:"tags"`
+}
+
+func (GetSecurityMonitoringSuppressionsSuppressionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecurityMonitoringSuppressionsSuppression)(nil)).Elem()
+}
+
+func (i GetSecurityMonitoringSuppressionsSuppressionArgs) ToGetSecurityMonitoringSuppressionsSuppressionOutput() GetSecurityMonitoringSuppressionsSuppressionOutput {
+	return i.ToGetSecurityMonitoringSuppressionsSuppressionOutputWithContext(context.Background())
+}
+
+func (i GetSecurityMonitoringSuppressionsSuppressionArgs) ToGetSecurityMonitoringSuppressionsSuppressionOutputWithContext(ctx context.Context) GetSecurityMonitoringSuppressionsSuppressionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringSuppressionsSuppressionOutput)
+}
+
+// GetSecurityMonitoringSuppressionsSuppressionArrayInput is an input type that accepts GetSecurityMonitoringSuppressionsSuppressionArray and GetSecurityMonitoringSuppressionsSuppressionArrayOutput values.
+// You can construct a concrete instance of `GetSecurityMonitoringSuppressionsSuppressionArrayInput` via:
+//
+//	GetSecurityMonitoringSuppressionsSuppressionArray{ GetSecurityMonitoringSuppressionsSuppressionArgs{...} }
+type GetSecurityMonitoringSuppressionsSuppressionArrayInput interface {
+	pulumi.Input
+
+	ToGetSecurityMonitoringSuppressionsSuppressionArrayOutput() GetSecurityMonitoringSuppressionsSuppressionArrayOutput
+	ToGetSecurityMonitoringSuppressionsSuppressionArrayOutputWithContext(context.Context) GetSecurityMonitoringSuppressionsSuppressionArrayOutput
+}
+
+type GetSecurityMonitoringSuppressionsSuppressionArray []GetSecurityMonitoringSuppressionsSuppressionInput
+
+func (GetSecurityMonitoringSuppressionsSuppressionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSecurityMonitoringSuppressionsSuppression)(nil)).Elem()
+}
+
+func (i GetSecurityMonitoringSuppressionsSuppressionArray) ToGetSecurityMonitoringSuppressionsSuppressionArrayOutput() GetSecurityMonitoringSuppressionsSuppressionArrayOutput {
+	return i.ToGetSecurityMonitoringSuppressionsSuppressionArrayOutputWithContext(context.Background())
+}
+
+func (i GetSecurityMonitoringSuppressionsSuppressionArray) ToGetSecurityMonitoringSuppressionsSuppressionArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringSuppressionsSuppressionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringSuppressionsSuppressionArrayOutput)
+}
+
+type GetSecurityMonitoringSuppressionsSuppressionOutput struct{ *pulumi.OutputState }
+
+func (GetSecurityMonitoringSuppressionsSuppressionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecurityMonitoringSuppressionsSuppression)(nil)).Elem()
+}
+
+func (o GetSecurityMonitoringSuppressionsSuppressionOutput) ToGetSecurityMonitoringSuppressionsSuppressionOutput() GetSecurityMonitoringSuppressionsSuppressionOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringSuppressionsSuppressionOutput) ToGetSecurityMonitoringSuppressionsSuppressionOutputWithContext(ctx context.Context) GetSecurityMonitoringSuppressionsSuppressionOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringSuppressionsSuppressionOutput) DataExclusionQuery() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringSuppressionsSuppression) string { return v.DataExclusionQuery }).(pulumi.StringOutput)
+}
+
+func (o GetSecurityMonitoringSuppressionsSuppressionOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringSuppressionsSuppression) string { return v.Description }).(pulumi.StringOutput)
+}
+
+func (o GetSecurityMonitoringSuppressionsSuppressionOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringSuppressionsSuppression) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+func (o GetSecurityMonitoringSuppressionsSuppressionOutput) ExpirationDate() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringSuppressionsSuppression) string { return v.ExpirationDate }).(pulumi.StringOutput)
+}
+
+func (o GetSecurityMonitoringSuppressionsSuppressionOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringSuppressionsSuppression) string { return v.Id }).(pulumi.StringOutput)
+}
+
+func (o GetSecurityMonitoringSuppressionsSuppressionOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringSuppressionsSuppression) string { return v.Name }).(pulumi.StringOutput)
+}
+
+func (o GetSecurityMonitoringSuppressionsSuppressionOutput) RuleQuery() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringSuppressionsSuppression) string { return v.RuleQuery }).(pulumi.StringOutput)
+}
+
+func (o GetSecurityMonitoringSuppressionsSuppressionOutput) StartDate() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringSuppressionsSuppression) string { return v.StartDate }).(pulumi.StringOutput)
+}
+
+func (o GetSecurityMonitoringSuppressionsSuppressionOutput) SuppressionQuery() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringSuppressionsSuppression) string { return v.SuppressionQuery }).(pulumi.StringOutput)
+}
+
+func (o GetSecurityMonitoringSuppressionsSuppressionOutput) Tags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringSuppressionsSuppression) []string { return v.Tags }).(pulumi.StringArrayOutput)
+}
+
+type GetSecurityMonitoringSuppressionsSuppressionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSecurityMonitoringSuppressionsSuppressionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSecurityMonitoringSuppressionsSuppression)(nil)).Elem()
+}
+
+func (o GetSecurityMonitoringSuppressionsSuppressionArrayOutput) ToGetSecurityMonitoringSuppressionsSuppressionArrayOutput() GetSecurityMonitoringSuppressionsSuppressionArrayOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringSuppressionsSuppressionArrayOutput) ToGetSecurityMonitoringSuppressionsSuppressionArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringSuppressionsSuppressionArrayOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringSuppressionsSuppressionArrayOutput) Index(i pulumi.IntInput) GetSecurityMonitoringSuppressionsSuppressionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecurityMonitoringSuppressionsSuppression {
+		return vs[0].([]GetSecurityMonitoringSuppressionsSuppression)[vs[1].(int)]
+	}).(GetSecurityMonitoringSuppressionsSuppressionOutput)
+}
+
+type GetServiceLevelObjectiveQuery struct {
+	// The sum of the `total` events.
+	Denominator string `pulumi:"denominator"`
+	// The sum of all the `good` events.
+	Numerator string `pulumi:"numerator"`
+}
+
+// GetServiceLevelObjectiveQueryInput is an input type that accepts GetServiceLevelObjectiveQueryArgs and GetServiceLevelObjectiveQueryOutput values.
+// You can construct a concrete instance of `GetServiceLevelObjectiveQueryInput` via:
+//
+//	GetServiceLevelObjectiveQueryArgs{...}
+type GetServiceLevelObjectiveQueryInput interface {
+	pulumi.Input
+
+	ToGetServiceLevelObjectiveQueryOutput() GetServiceLevelObjectiveQueryOutput
+	ToGetServiceLevelObjectiveQueryOutputWithContext(context.Context) GetServiceLevelObjectiveQueryOutput
+}
+
+type GetServiceLevelObjectiveQueryArgs struct {
+	// The sum of the `total` events.
+	Denominator pulumi.StringInput `pulumi:"denominator"`
+	// The sum of all the `good` events.
+	Numerator pulumi.StringInput `pulumi:"numerator"`
+}
+
+func (GetServiceLevelObjectiveQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetServiceLevelObjectiveQuery)(nil)).Elem()
+}
+
+func (i GetServiceLevelObjectiveQueryArgs) ToGetServiceLevelObjectiveQueryOutput() GetServiceLevelObjectiveQueryOutput {
+	return i.ToGetServiceLevelObjectiveQueryOutputWithContext(context.Background())
+}
+
+func (i GetServiceLevelObjectiveQueryArgs) ToGetServiceLevelObjectiveQueryOutputWithContext(ctx context.Context) GetServiceLevelObjectiveQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetServiceLevelObjectiveQueryOutput)
+}
+
+// GetServiceLevelObjectiveQueryArrayInput is an input type that accepts GetServiceLevelObjectiveQueryArray and GetServiceLevelObjectiveQueryArrayOutput values.
+// You can construct a concrete instance of `GetServiceLevelObjectiveQueryArrayInput` via:
+//
+//	GetServiceLevelObjectiveQueryArray{ GetServiceLevelObjectiveQueryArgs{...} }
+type GetServiceLevelObjectiveQueryArrayInput interface {
+	pulumi.Input
+
+	ToGetServiceLevelObjectiveQueryArrayOutput() GetServiceLevelObjectiveQueryArrayOutput
+	ToGetServiceLevelObjectiveQueryArrayOutputWithContext(context.Context) GetServiceLevelObjectiveQueryArrayOutput
+}
+
+type GetServiceLevelObjectiveQueryArray []GetServiceLevelObjectiveQueryInput
+
+func (GetServiceLevelObjectiveQueryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetServiceLevelObjectiveQuery)(nil)).Elem()
+}
+
+func (i GetServiceLevelObjectiveQueryArray) ToGetServiceLevelObjectiveQueryArrayOutput() GetServiceLevelObjectiveQueryArrayOutput {
+	return i.ToGetServiceLevelObjectiveQueryArrayOutputWithContext(context.Background())
+}
+
+func (i GetServiceLevelObjectiveQueryArray) ToGetServiceLevelObjectiveQueryArrayOutputWithContext(ctx context.Context) GetServiceLevelObjectiveQueryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetServiceLevelObjectiveQueryArrayOutput)
+}
+
+type GetServiceLevelObjectiveQueryOutput struct{ *pulumi.OutputState }
+
+func (GetServiceLevelObjectiveQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetServiceLevelObjectiveQuery)(nil)).Elem()
+}
+
+func (o GetServiceLevelObjectiveQueryOutput) ToGetServiceLevelObjectiveQueryOutput() GetServiceLevelObjectiveQueryOutput {
+	return o
+}
+
+func (o GetServiceLevelObjectiveQueryOutput) ToGetServiceLevelObjectiveQueryOutputWithContext(ctx context.Context) GetServiceLevelObjectiveQueryOutput {
+	return o
+}
+
+// The sum of the `total` events.
+func (o GetServiceLevelObjectiveQueryOutput) Denominator() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceLevelObjectiveQuery) string { return v.Denominator }).(pulumi.StringOutput)
+}
+
+// The sum of all the `good` events.
+func (o GetServiceLevelObjectiveQueryOutput) Numerator() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceLevelObjectiveQuery) string { return v.Numerator }).(pulumi.StringOutput)
+}
+
+type GetServiceLevelObjectiveQueryArrayOutput struct{ *pulumi.OutputState }
+
+func (GetServiceLevelObjectiveQueryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetServiceLevelObjectiveQuery)(nil)).Elem()
+}
+
+func (o GetServiceLevelObjectiveQueryArrayOutput) ToGetServiceLevelObjectiveQueryArrayOutput() GetServiceLevelObjectiveQueryArrayOutput {
+	return o
+}
+
+func (o GetServiceLevelObjectiveQueryArrayOutput) ToGetServiceLevelObjectiveQueryArrayOutputWithContext(ctx context.Context) GetServiceLevelObjectiveQueryArrayOutput {
+	return o
+}
+
+func (o GetServiceLevelObjectiveQueryArrayOutput) Index(i pulumi.IntInput) GetServiceLevelObjectiveQueryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetServiceLevelObjectiveQuery {
+		return vs[0].([]GetServiceLevelObjectiveQuery)[vs[1].(int)]
+	}).(GetServiceLevelObjectiveQueryOutput)
+}
+
+type GetServiceLevelObjectivesSlo struct {
+	// ID of the Datadog service level objective
+	Id string `pulumi:"id"`
+	// Name of the Datadog service level objective
+	Name string `pulumi:"name"`
+	// The type of the service level objective. The mapping from these types to the types found in the Datadog Web UI can be found in the Datadog API [documentation page](https://docs.datadoghq.com/api/v1/service-level-objectives/#create-a-slo-object). Available options to choose from are: `metric` and `monitor`.
+	Type string `pulumi:"type"`
+}
+
+// GetServiceLevelObjectivesSloInput is an input type that accepts GetServiceLevelObjectivesSloArgs and GetServiceLevelObjectivesSloOutput values.
+// You can construct a concrete instance of `GetServiceLevelObjectivesSloInput` via:
+//
+//	GetServiceLevelObjectivesSloArgs{...}
+type GetServiceLevelObjectivesSloInput interface {
+	pulumi.Input
+
+	ToGetServiceLevelObjectivesSloOutput() GetServiceLevelObjectivesSloOutput
+	ToGetServiceLevelObjectivesSloOutputWithContext(context.Context) GetServiceLevelObjectivesSloOutput
+}
+
+type GetServiceLevelObjectivesSloArgs struct {
+	// ID of the Datadog service level objective
+	Id pulumi.StringInput `pulumi:"id"`
+	// Name of the Datadog service level objective
+	Name pulumi.StringInput `pulumi:"name"`
+	// The type of the service level objective. The mapping from these types to the types found in the Datadog Web UI can be found in the Datadog API [documentation page](https://docs.datadoghq.com/api/v1/service-level-objectives/#create-a-slo-object). Available options to choose from are: `metric` and `monitor`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetServiceLevelObjectivesSloArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetServiceLevelObjectivesSlo)(nil)).Elem()
+}
+
+func (i GetServiceLevelObjectivesSloArgs) ToGetServiceLevelObjectivesSloOutput() GetServiceLevelObjectivesSloOutput {
+	return i.ToGetServiceLevelObjectivesSloOutputWithContext(context.Background())
+}
+
+func (i GetServiceLevelObjectivesSloArgs) ToGetServiceLevelObjectivesSloOutputWithContext(ctx context.Context) GetServiceLevelObjectivesSloOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetServiceLevelObjectivesSloOutput)
+}
+
+// GetServiceLevelObjectivesSloArrayInput is an input type that accepts GetServiceLevelObjectivesSloArray and GetServiceLevelObjectivesSloArrayOutput values.
+// You can construct a concrete instance of `GetServiceLevelObjectivesSloArrayInput` via:
+//
+//	GetServiceLevelObjectivesSloArray{ GetServiceLevelObjectivesSloArgs{...} }
+type GetServiceLevelObjectivesSloArrayInput interface {
+	pulumi.Input
+
+	ToGetServiceLevelObjectivesSloArrayOutput() GetServiceLevelObjectivesSloArrayOutput
+	ToGetServiceLevelObjectivesSloArrayOutputWithContext(context.Context) GetServiceLevelObjectivesSloArrayOutput
+}
+
+type GetServiceLevelObjectivesSloArray []GetServiceLevelObjectivesSloInput
+
+func (GetServiceLevelObjectivesSloArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetServiceLevelObjectivesSlo)(nil)).Elem()
+}
+
+func (i GetServiceLevelObjectivesSloArray) ToGetServiceLevelObjectivesSloArrayOutput() GetServiceLevelObjectivesSloArrayOutput {
+	return i.ToGetServiceLevelObjectivesSloArrayOutputWithContext(context.Background())
+}
+
+func (i GetServiceLevelObjectivesSloArray) ToGetServiceLevelObjectivesSloArrayOutputWithContext(ctx context.Context) GetServiceLevelObjectivesSloArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetServiceLevelObjectivesSloArrayOutput)
+}
+
+type GetServiceLevelObjectivesSloOutput struct{ *pulumi.OutputState }
+
+func (GetServiceLevelObjectivesSloOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetServiceLevelObjectivesSlo)(nil)).Elem()
+}
+
+func (o GetServiceLevelObjectivesSloOutput) ToGetServiceLevelObjectivesSloOutput() GetServiceLevelObjectivesSloOutput {
+	return o
+}
+
+func (o GetServiceLevelObjectivesSloOutput) ToGetServiceLevelObjectivesSloOutputWithContext(ctx context.Context) GetServiceLevelObjectivesSloOutput {
+	return o
+}
+
+// ID of the Datadog service level objective
+func (o GetServiceLevelObjectivesSloOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceLevelObjectivesSlo) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Name of the Datadog service level objective
+func (o GetServiceLevelObjectivesSloOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceLevelObjectivesSlo) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The type of the service level objective. The mapping from these types to the types found in the Datadog Web UI can be found in the Datadog API [documentation page](https://docs.datadoghq.com/api/v1/service-level-objectives/#create-a-slo-object). Available options to choose from are: `metric` and `monitor`.
+func (o GetServiceLevelObjectivesSloOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceLevelObjectivesSlo) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetServiceLevelObjectivesSloArrayOutput struct{ *pulumi.OutputState }
+
+func (GetServiceLevelObjectivesSloArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetServiceLevelObjectivesSlo)(nil)).Elem()
+}
+
+func (o GetServiceLevelObjectivesSloArrayOutput) ToGetServiceLevelObjectivesSloArrayOutput() GetServiceLevelObjectivesSloArrayOutput {
+	return o
+}
+
+func (o GetServiceLevelObjectivesSloArrayOutput) ToGetServiceLevelObjectivesSloArrayOutputWithContext(ctx context.Context) GetServiceLevelObjectivesSloArrayOutput {
+	return o
+}
+
+func (o GetServiceLevelObjectivesSloArrayOutput) Index(i pulumi.IntInput) GetServiceLevelObjectivesSloOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetServiceLevelObjectivesSlo {
+		return vs[0].([]GetServiceLevelObjectivesSlo)[vs[1].(int)]
+	}).(GetServiceLevelObjectivesSloOutput)
+}
+
+type GetSoftwareCatalogEntity struct {
+	DisplayName string   `pulumi:"displayName"`
+	Id          string   `pulumi:"id"`
+	Kind        string   `pulumi:"kind"`
+	Name        string   `pulumi:"name"`
+	Namespace   string   `pulumi:"namespace"`
+	Owner       string   `pulumi:"owner"`
+	Tags        []string `pulumi:"tags"`
+}
+
+// GetSoftwareCatalogEntityInput is an input type that accepts GetSoftwareCatalogEntityArgs and GetSoftwareCatalogEntityOutput values.
+// You can construct a concrete instance of `GetSoftwareCatalogEntityInput` via:
+//
+//	GetSoftwareCatalogEntityArgs{...}
+type GetSoftwareCatalogEntityInput interface {
+	pulumi.Input
+
+	ToGetSoftwareCatalogEntityOutput() GetSoftwareCatalogEntityOutput
+	ToGetSoftwareCatalogEntityOutputWithContext(context.Context) GetSoftwareCatalogEntityOutput
+}
+
+type GetSoftwareCatalogEntityArgs struct {
+	DisplayName pulumi.StringInput      `pulumi:"displayName"`
+	Id          pulumi.StringInput      `pulumi:"id"`
+	Kind        pulumi.StringInput      `pulumi:"kind"`
+	Name        pulumi.StringInput      `pulumi:"name"`
+	Namespace   pulumi.StringInput      `pulumi:"namespace"`
+	Owner       pulumi.StringInput      `pulumi:"owner"`
+	Tags        pulumi.StringArrayInput `pulumi:"tags"`
+}
+
+func (GetSoftwareCatalogEntityArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSoftwareCatalogEntity)(nil)).Elem()
+}
+
+func (i GetSoftwareCatalogEntityArgs) ToGetSoftwareCatalogEntityOutput() GetSoftwareCatalogEntityOutput {
+	return i.ToGetSoftwareCatalogEntityOutputWithContext(context.Background())
+}
+
+func (i GetSoftwareCatalogEntityArgs) ToGetSoftwareCatalogEntityOutputWithContext(ctx context.Context) GetSoftwareCatalogEntityOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSoftwareCatalogEntityOutput)
+}
+
+// GetSoftwareCatalogEntityArrayInput is an input type that accepts GetSoftwareCatalogEntityArray and GetSoftwareCatalogEntityArrayOutput values.
+// You can construct a concrete instance of `GetSoftwareCatalogEntityArrayInput` via:
+//
+//	GetSoftwareCatalogEntityArray{ GetSoftwareCatalogEntityArgs{...} }
+type GetSoftwareCatalogEntityArrayInput interface {
+	pulumi.Input
+
+	ToGetSoftwareCatalogEntityArrayOutput() GetSoftwareCatalogEntityArrayOutput
+	ToGetSoftwareCatalogEntityArrayOutputWithContext(context.Context) GetSoftwareCatalogEntityArrayOutput
+}
+
+type GetSoftwareCatalogEntityArray []GetSoftwareCatalogEntityInput
+
+func (GetSoftwareCatalogEntityArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSoftwareCatalogEntity)(nil)).Elem()
+}
+
+func (i GetSoftwareCatalogEntityArray) ToGetSoftwareCatalogEntityArrayOutput() GetSoftwareCatalogEntityArrayOutput {
+	return i.ToGetSoftwareCatalogEntityArrayOutputWithContext(context.Background())
+}
+
+func (i GetSoftwareCatalogEntityArray) ToGetSoftwareCatalogEntityArrayOutputWithContext(ctx context.Context) GetSoftwareCatalogEntityArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSoftwareCatalogEntityArrayOutput)
+}
+
+type GetSoftwareCatalogEntityOutput struct{ *pulumi.OutputState }
+
+func (GetSoftwareCatalogEntityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSoftwareCatalogEntity)(nil)).Elem()
+}
+
+func (o GetSoftwareCatalogEntityOutput) ToGetSoftwareCatalogEntityOutput() GetSoftwareCatalogEntityOutput {
+	return o
+}
+
+func (o GetSoftwareCatalogEntityOutput) ToGetSoftwareCatalogEntityOutputWithContext(ctx context.Context) GetSoftwareCatalogEntityOutput {
+	return o
+}
+
+func (o GetSoftwareCatalogEntityOutput) DisplayName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSoftwareCatalogEntity) string { return v.DisplayName }).(pulumi.StringOutput)
+}
+
+func (o GetSoftwareCatalogEntityOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSoftwareCatalogEntity) string { return v.Id }).(pulumi.StringOutput)
+}
+
+func (o GetSoftwareCatalogEntityOutput) Kind() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSoftwareCatalogEntity) string { return v.Kind }).(pulumi.StringOutput)
+}
+
+func (o GetSoftwareCatalogEntityOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSoftwareCatalogEntity) string { return v.Name }).(pulumi.StringOutput)
+}
+
+func (o GetSoftwareCatalogEntityOutput) Namespace() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSoftwareCatalogEntity) string { return v.Namespace }).(pulumi.StringOutput)
+}
+
+func (o GetSoftwareCatalogEntityOutput) Owner() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSoftwareCatalogEntity) string { return v.Owner }).(pulumi.StringOutput)
+}
+
+func (o GetSoftwareCatalogEntityOutput) Tags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSoftwareCatalogEntity) []string { return v.Tags }).(pulumi.StringArrayOutput)
+}
+
+type GetSoftwareCatalogEntityArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSoftwareCatalogEntityArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSoftwareCatalogEntity)(nil)).Elem()
+}
+
+func (o GetSoftwareCatalogEntityArrayOutput) ToGetSoftwareCatalogEntityArrayOutput() GetSoftwareCatalogEntityArrayOutput {
+	return o
+}
+
+func (o GetSoftwareCatalogEntityArrayOutput) ToGetSoftwareCatalogEntityArrayOutputWithContext(ctx context.Context) GetSoftwareCatalogEntityArrayOutput {
+	return o
+}
+
+func (o GetSoftwareCatalogEntityArrayOutput) Index(i pulumi.IntInput) GetSoftwareCatalogEntityOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSoftwareCatalogEntity {
+		return vs[0].([]GetSoftwareCatalogEntity)[vs[1].(int)]
+	}).(GetSoftwareCatalogEntityOutput)
+}
+
+type GetStatusPageComponentComponent struct {
+	// The ID of the sub-component.
+	Id string `pulumi:"id"`
+	// The name of the sub-component.
+	Name string `pulumi:"name"`
+	// The position of the sub-component within the group.
+	Position int `pulumi:"position"`
+	// The current status of the sub-component.
+	Status string `pulumi:"status"`
+	// The type of the sub-component.
+	Type string `pulumi:"type"`
+}
+
+// GetStatusPageComponentComponentInput is an input type that accepts GetStatusPageComponentComponentArgs and GetStatusPageComponentComponentOutput values.
+// You can construct a concrete instance of `GetStatusPageComponentComponentInput` via:
+//
+//	GetStatusPageComponentComponentArgs{...}
+type GetStatusPageComponentComponentInput interface {
+	pulumi.Input
+
+	ToGetStatusPageComponentComponentOutput() GetStatusPageComponentComponentOutput
+	ToGetStatusPageComponentComponentOutputWithContext(context.Context) GetStatusPageComponentComponentOutput
+}
+
+type GetStatusPageComponentComponentArgs struct {
+	// The ID of the sub-component.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The name of the sub-component.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The position of the sub-component within the group.
+	Position pulumi.IntInput `pulumi:"position"`
+	// The current status of the sub-component.
+	Status pulumi.StringInput `pulumi:"status"`
+	// The type of the sub-component.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetStatusPageComponentComponentArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetStatusPageComponentComponent)(nil)).Elem()
+}
+
+func (i GetStatusPageComponentComponentArgs) ToGetStatusPageComponentComponentOutput() GetStatusPageComponentComponentOutput {
+	return i.ToGetStatusPageComponentComponentOutputWithContext(context.Background())
+}
+
+func (i GetStatusPageComponentComponentArgs) ToGetStatusPageComponentComponentOutputWithContext(ctx context.Context) GetStatusPageComponentComponentOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetStatusPageComponentComponentOutput)
+}
+
+// GetStatusPageComponentComponentArrayInput is an input type that accepts GetStatusPageComponentComponentArray and GetStatusPageComponentComponentArrayOutput values.
+// You can construct a concrete instance of `GetStatusPageComponentComponentArrayInput` via:
+//
+//	GetStatusPageComponentComponentArray{ GetStatusPageComponentComponentArgs{...} }
+type GetStatusPageComponentComponentArrayInput interface {
+	pulumi.Input
+
+	ToGetStatusPageComponentComponentArrayOutput() GetStatusPageComponentComponentArrayOutput
+	ToGetStatusPageComponentComponentArrayOutputWithContext(context.Context) GetStatusPageComponentComponentArrayOutput
+}
+
+type GetStatusPageComponentComponentArray []GetStatusPageComponentComponentInput
+
+func (GetStatusPageComponentComponentArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetStatusPageComponentComponent)(nil)).Elem()
+}
+
+func (i GetStatusPageComponentComponentArray) ToGetStatusPageComponentComponentArrayOutput() GetStatusPageComponentComponentArrayOutput {
+	return i.ToGetStatusPageComponentComponentArrayOutputWithContext(context.Background())
+}
+
+func (i GetStatusPageComponentComponentArray) ToGetStatusPageComponentComponentArrayOutputWithContext(ctx context.Context) GetStatusPageComponentComponentArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetStatusPageComponentComponentArrayOutput)
+}
+
+type GetStatusPageComponentComponentOutput struct{ *pulumi.OutputState }
+
+func (GetStatusPageComponentComponentOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetStatusPageComponentComponent)(nil)).Elem()
+}
+
+func (o GetStatusPageComponentComponentOutput) ToGetStatusPageComponentComponentOutput() GetStatusPageComponentComponentOutput {
+	return o
+}
+
+func (o GetStatusPageComponentComponentOutput) ToGetStatusPageComponentComponentOutputWithContext(ctx context.Context) GetStatusPageComponentComponentOutput {
+	return o
+}
+
+// The ID of the sub-component.
+func (o GetStatusPageComponentComponentOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStatusPageComponentComponent) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The name of the sub-component.
+func (o GetStatusPageComponentComponentOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStatusPageComponentComponent) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The position of the sub-component within the group.
+func (o GetStatusPageComponentComponentOutput) Position() pulumi.IntOutput {
+	return o.ApplyT(func(v GetStatusPageComponentComponent) int { return v.Position }).(pulumi.IntOutput)
+}
+
+// The current status of the sub-component.
+func (o GetStatusPageComponentComponentOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStatusPageComponentComponent) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// The type of the sub-component.
+func (o GetStatusPageComponentComponentOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStatusPageComponentComponent) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetStatusPageComponentComponentArrayOutput struct{ *pulumi.OutputState }
+
+func (GetStatusPageComponentComponentArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetStatusPageComponentComponent)(nil)).Elem()
+}
+
+func (o GetStatusPageComponentComponentArrayOutput) ToGetStatusPageComponentComponentArrayOutput() GetStatusPageComponentComponentArrayOutput {
+	return o
+}
+
+func (o GetStatusPageComponentComponentArrayOutput) ToGetStatusPageComponentComponentArrayOutputWithContext(ctx context.Context) GetStatusPageComponentComponentArrayOutput {
+	return o
+}
+
+func (o GetStatusPageComponentComponentArrayOutput) Index(i pulumi.IntInput) GetStatusPageComponentComponentOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetStatusPageComponentComponent {
+		return vs[0].([]GetStatusPageComponentComponent)[vs[1].(int)]
+	}).(GetStatusPageComponentComponentOutput)
+}
+
+type GetStatusPageComponentsComponent struct {
+	GroupId  string `pulumi:"groupId"`
+	Id       string `pulumi:"id"`
+	Name     string `pulumi:"name"`
+	Position int    `pulumi:"position"`
+	Type     string `pulumi:"type"`
+}
+
+// GetStatusPageComponentsComponentInput is an input type that accepts GetStatusPageComponentsComponentArgs and GetStatusPageComponentsComponentOutput values.
+// You can construct a concrete instance of `GetStatusPageComponentsComponentInput` via:
+//
+//	GetStatusPageComponentsComponentArgs{...}
+type GetStatusPageComponentsComponentInput interface {
+	pulumi.Input
+
+	ToGetStatusPageComponentsComponentOutput() GetStatusPageComponentsComponentOutput
+	ToGetStatusPageComponentsComponentOutputWithContext(context.Context) GetStatusPageComponentsComponentOutput
+}
+
+type GetStatusPageComponentsComponentArgs struct {
+	GroupId  pulumi.StringInput `pulumi:"groupId"`
+	Id       pulumi.StringInput `pulumi:"id"`
+	Name     pulumi.StringInput `pulumi:"name"`
+	Position pulumi.IntInput    `pulumi:"position"`
+	Type     pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetStatusPageComponentsComponentArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetStatusPageComponentsComponent)(nil)).Elem()
+}
+
+func (i GetStatusPageComponentsComponentArgs) ToGetStatusPageComponentsComponentOutput() GetStatusPageComponentsComponentOutput {
+	return i.ToGetStatusPageComponentsComponentOutputWithContext(context.Background())
+}
+
+func (i GetStatusPageComponentsComponentArgs) ToGetStatusPageComponentsComponentOutputWithContext(ctx context.Context) GetStatusPageComponentsComponentOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetStatusPageComponentsComponentOutput)
+}
+
+// GetStatusPageComponentsComponentArrayInput is an input type that accepts GetStatusPageComponentsComponentArray and GetStatusPageComponentsComponentArrayOutput values.
+// You can construct a concrete instance of `GetStatusPageComponentsComponentArrayInput` via:
+//
+//	GetStatusPageComponentsComponentArray{ GetStatusPageComponentsComponentArgs{...} }
+type GetStatusPageComponentsComponentArrayInput interface {
+	pulumi.Input
+
+	ToGetStatusPageComponentsComponentArrayOutput() GetStatusPageComponentsComponentArrayOutput
+	ToGetStatusPageComponentsComponentArrayOutputWithContext(context.Context) GetStatusPageComponentsComponentArrayOutput
+}
+
+type GetStatusPageComponentsComponentArray []GetStatusPageComponentsComponentInput
+
+func (GetStatusPageComponentsComponentArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetStatusPageComponentsComponent)(nil)).Elem()
+}
+
+func (i GetStatusPageComponentsComponentArray) ToGetStatusPageComponentsComponentArrayOutput() GetStatusPageComponentsComponentArrayOutput {
+	return i.ToGetStatusPageComponentsComponentArrayOutputWithContext(context.Background())
+}
+
+func (i GetStatusPageComponentsComponentArray) ToGetStatusPageComponentsComponentArrayOutputWithContext(ctx context.Context) GetStatusPageComponentsComponentArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetStatusPageComponentsComponentArrayOutput)
+}
+
+type GetStatusPageComponentsComponentOutput struct{ *pulumi.OutputState }
+
+func (GetStatusPageComponentsComponentOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetStatusPageComponentsComponent)(nil)).Elem()
+}
+
+func (o GetStatusPageComponentsComponentOutput) ToGetStatusPageComponentsComponentOutput() GetStatusPageComponentsComponentOutput {
+	return o
+}
+
+func (o GetStatusPageComponentsComponentOutput) ToGetStatusPageComponentsComponentOutputWithContext(ctx context.Context) GetStatusPageComponentsComponentOutput {
+	return o
+}
+
+func (o GetStatusPageComponentsComponentOutput) GroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStatusPageComponentsComponent) string { return v.GroupId }).(pulumi.StringOutput)
+}
+
+func (o GetStatusPageComponentsComponentOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStatusPageComponentsComponent) string { return v.Id }).(pulumi.StringOutput)
+}
+
+func (o GetStatusPageComponentsComponentOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStatusPageComponentsComponent) string { return v.Name }).(pulumi.StringOutput)
+}
+
+func (o GetStatusPageComponentsComponentOutput) Position() pulumi.IntOutput {
+	return o.ApplyT(func(v GetStatusPageComponentsComponent) int { return v.Position }).(pulumi.IntOutput)
+}
+
+func (o GetStatusPageComponentsComponentOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStatusPageComponentsComponent) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetStatusPageComponentsComponentArrayOutput struct{ *pulumi.OutputState }
+
+func (GetStatusPageComponentsComponentArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetStatusPageComponentsComponent)(nil)).Elem()
+}
+
+func (o GetStatusPageComponentsComponentArrayOutput) ToGetStatusPageComponentsComponentArrayOutput() GetStatusPageComponentsComponentArrayOutput {
+	return o
+}
+
+func (o GetStatusPageComponentsComponentArrayOutput) ToGetStatusPageComponentsComponentArrayOutputWithContext(ctx context.Context) GetStatusPageComponentsComponentArrayOutput {
+	return o
+}
+
+func (o GetStatusPageComponentsComponentArrayOutput) Index(i pulumi.IntInput) GetStatusPageComponentsComponentOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetStatusPageComponentsComponent {
+		return vs[0].([]GetStatusPageComponentsComponent)[vs[1].(int)]
+	}).(GetStatusPageComponentsComponentOutput)
+}
+
+type GetStatusPageDegradationTemplateComponentsAffected struct {
+	// The ID of the affected component.
+	Id string `pulumi:"id"`
+	// The name of the affected component.
+	Name string `pulumi:"name"`
+	// The pre-filled status for this component.
+	Status string `pulumi:"status"`
+}
+
+// GetStatusPageDegradationTemplateComponentsAffectedInput is an input type that accepts GetStatusPageDegradationTemplateComponentsAffectedArgs and GetStatusPageDegradationTemplateComponentsAffectedOutput values.
+// You can construct a concrete instance of `GetStatusPageDegradationTemplateComponentsAffectedInput` via:
+//
+//	GetStatusPageDegradationTemplateComponentsAffectedArgs{...}
+type GetStatusPageDegradationTemplateComponentsAffectedInput interface {
+	pulumi.Input
+
+	ToGetStatusPageDegradationTemplateComponentsAffectedOutput() GetStatusPageDegradationTemplateComponentsAffectedOutput
+	ToGetStatusPageDegradationTemplateComponentsAffectedOutputWithContext(context.Context) GetStatusPageDegradationTemplateComponentsAffectedOutput
+}
+
+type GetStatusPageDegradationTemplateComponentsAffectedArgs struct {
+	// The ID of the affected component.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The name of the affected component.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The pre-filled status for this component.
+	Status pulumi.StringInput `pulumi:"status"`
+}
+
+func (GetStatusPageDegradationTemplateComponentsAffectedArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetStatusPageDegradationTemplateComponentsAffected)(nil)).Elem()
+}
+
+func (i GetStatusPageDegradationTemplateComponentsAffectedArgs) ToGetStatusPageDegradationTemplateComponentsAffectedOutput() GetStatusPageDegradationTemplateComponentsAffectedOutput {
+	return i.ToGetStatusPageDegradationTemplateComponentsAffectedOutputWithContext(context.Background())
+}
+
+func (i GetStatusPageDegradationTemplateComponentsAffectedArgs) ToGetStatusPageDegradationTemplateComponentsAffectedOutputWithContext(ctx context.Context) GetStatusPageDegradationTemplateComponentsAffectedOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetStatusPageDegradationTemplateComponentsAffectedOutput)
+}
+
+// GetStatusPageDegradationTemplateComponentsAffectedArrayInput is an input type that accepts GetStatusPageDegradationTemplateComponentsAffectedArray and GetStatusPageDegradationTemplateComponentsAffectedArrayOutput values.
+// You can construct a concrete instance of `GetStatusPageDegradationTemplateComponentsAffectedArrayInput` via:
+//
+//	GetStatusPageDegradationTemplateComponentsAffectedArray{ GetStatusPageDegradationTemplateComponentsAffectedArgs{...} }
+type GetStatusPageDegradationTemplateComponentsAffectedArrayInput interface {
+	pulumi.Input
+
+	ToGetStatusPageDegradationTemplateComponentsAffectedArrayOutput() GetStatusPageDegradationTemplateComponentsAffectedArrayOutput
+	ToGetStatusPageDegradationTemplateComponentsAffectedArrayOutputWithContext(context.Context) GetStatusPageDegradationTemplateComponentsAffectedArrayOutput
+}
+
+type GetStatusPageDegradationTemplateComponentsAffectedArray []GetStatusPageDegradationTemplateComponentsAffectedInput
+
+func (GetStatusPageDegradationTemplateComponentsAffectedArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetStatusPageDegradationTemplateComponentsAffected)(nil)).Elem()
+}
+
+func (i GetStatusPageDegradationTemplateComponentsAffectedArray) ToGetStatusPageDegradationTemplateComponentsAffectedArrayOutput() GetStatusPageDegradationTemplateComponentsAffectedArrayOutput {
+	return i.ToGetStatusPageDegradationTemplateComponentsAffectedArrayOutputWithContext(context.Background())
+}
+
+func (i GetStatusPageDegradationTemplateComponentsAffectedArray) ToGetStatusPageDegradationTemplateComponentsAffectedArrayOutputWithContext(ctx context.Context) GetStatusPageDegradationTemplateComponentsAffectedArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetStatusPageDegradationTemplateComponentsAffectedArrayOutput)
+}
+
+type GetStatusPageDegradationTemplateComponentsAffectedOutput struct{ *pulumi.OutputState }
+
+func (GetStatusPageDegradationTemplateComponentsAffectedOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetStatusPageDegradationTemplateComponentsAffected)(nil)).Elem()
+}
+
+func (o GetStatusPageDegradationTemplateComponentsAffectedOutput) ToGetStatusPageDegradationTemplateComponentsAffectedOutput() GetStatusPageDegradationTemplateComponentsAffectedOutput {
+	return o
+}
+
+func (o GetStatusPageDegradationTemplateComponentsAffectedOutput) ToGetStatusPageDegradationTemplateComponentsAffectedOutputWithContext(ctx context.Context) GetStatusPageDegradationTemplateComponentsAffectedOutput {
+	return o
+}
+
+// The ID of the affected component.
+func (o GetStatusPageDegradationTemplateComponentsAffectedOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStatusPageDegradationTemplateComponentsAffected) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The name of the affected component.
+func (o GetStatusPageDegradationTemplateComponentsAffectedOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStatusPageDegradationTemplateComponentsAffected) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The pre-filled status for this component.
+func (o GetStatusPageDegradationTemplateComponentsAffectedOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStatusPageDegradationTemplateComponentsAffected) string { return v.Status }).(pulumi.StringOutput)
+}
+
+type GetStatusPageDegradationTemplateComponentsAffectedArrayOutput struct{ *pulumi.OutputState }
+
+func (GetStatusPageDegradationTemplateComponentsAffectedArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetStatusPageDegradationTemplateComponentsAffected)(nil)).Elem()
+}
+
+func (o GetStatusPageDegradationTemplateComponentsAffectedArrayOutput) ToGetStatusPageDegradationTemplateComponentsAffectedArrayOutput() GetStatusPageDegradationTemplateComponentsAffectedArrayOutput {
+	return o
+}
+
+func (o GetStatusPageDegradationTemplateComponentsAffectedArrayOutput) ToGetStatusPageDegradationTemplateComponentsAffectedArrayOutputWithContext(ctx context.Context) GetStatusPageDegradationTemplateComponentsAffectedArrayOutput {
+	return o
+}
+
+func (o GetStatusPageDegradationTemplateComponentsAffectedArrayOutput) Index(i pulumi.IntInput) GetStatusPageDegradationTemplateComponentsAffectedOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetStatusPageDegradationTemplateComponentsAffected {
+		return vs[0].([]GetStatusPageDegradationTemplateComponentsAffected)[vs[1].(int)]
+	}).(GetStatusPageDegradationTemplateComponentsAffectedOutput)
+}
+
+type GetStatusPageDegradationTemplateUpdate struct {
+	// The pre-filled message for this update.
+	Message string `pulumi:"message"`
+	// The pre-filled degradation status for this update.
+	Status string `pulumi:"status"`
+}
+
+// GetStatusPageDegradationTemplateUpdateInput is an input type that accepts GetStatusPageDegradationTemplateUpdateArgs and GetStatusPageDegradationTemplateUpdateOutput values.
+// You can construct a concrete instance of `GetStatusPageDegradationTemplateUpdateInput` via:
+//
+//	GetStatusPageDegradationTemplateUpdateArgs{...}
+type GetStatusPageDegradationTemplateUpdateInput interface {
+	pulumi.Input
+
+	ToGetStatusPageDegradationTemplateUpdateOutput() GetStatusPageDegradationTemplateUpdateOutput
+	ToGetStatusPageDegradationTemplateUpdateOutputWithContext(context.Context) GetStatusPageDegradationTemplateUpdateOutput
+}
+
+type GetStatusPageDegradationTemplateUpdateArgs struct {
+	// The pre-filled message for this update.
+	Message pulumi.StringInput `pulumi:"message"`
+	// The pre-filled degradation status for this update.
+	Status pulumi.StringInput `pulumi:"status"`
+}
+
+func (GetStatusPageDegradationTemplateUpdateArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetStatusPageDegradationTemplateUpdate)(nil)).Elem()
+}
+
+func (i GetStatusPageDegradationTemplateUpdateArgs) ToGetStatusPageDegradationTemplateUpdateOutput() GetStatusPageDegradationTemplateUpdateOutput {
+	return i.ToGetStatusPageDegradationTemplateUpdateOutputWithContext(context.Background())
+}
+
+func (i GetStatusPageDegradationTemplateUpdateArgs) ToGetStatusPageDegradationTemplateUpdateOutputWithContext(ctx context.Context) GetStatusPageDegradationTemplateUpdateOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetStatusPageDegradationTemplateUpdateOutput)
+}
+
+// GetStatusPageDegradationTemplateUpdateArrayInput is an input type that accepts GetStatusPageDegradationTemplateUpdateArray and GetStatusPageDegradationTemplateUpdateArrayOutput values.
+// You can construct a concrete instance of `GetStatusPageDegradationTemplateUpdateArrayInput` via:
+//
+//	GetStatusPageDegradationTemplateUpdateArray{ GetStatusPageDegradationTemplateUpdateArgs{...} }
+type GetStatusPageDegradationTemplateUpdateArrayInput interface {
+	pulumi.Input
+
+	ToGetStatusPageDegradationTemplateUpdateArrayOutput() GetStatusPageDegradationTemplateUpdateArrayOutput
+	ToGetStatusPageDegradationTemplateUpdateArrayOutputWithContext(context.Context) GetStatusPageDegradationTemplateUpdateArrayOutput
+}
+
+type GetStatusPageDegradationTemplateUpdateArray []GetStatusPageDegradationTemplateUpdateInput
+
+func (GetStatusPageDegradationTemplateUpdateArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetStatusPageDegradationTemplateUpdate)(nil)).Elem()
+}
+
+func (i GetStatusPageDegradationTemplateUpdateArray) ToGetStatusPageDegradationTemplateUpdateArrayOutput() GetStatusPageDegradationTemplateUpdateArrayOutput {
+	return i.ToGetStatusPageDegradationTemplateUpdateArrayOutputWithContext(context.Background())
+}
+
+func (i GetStatusPageDegradationTemplateUpdateArray) ToGetStatusPageDegradationTemplateUpdateArrayOutputWithContext(ctx context.Context) GetStatusPageDegradationTemplateUpdateArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetStatusPageDegradationTemplateUpdateArrayOutput)
+}
+
+type GetStatusPageDegradationTemplateUpdateOutput struct{ *pulumi.OutputState }
+
+func (GetStatusPageDegradationTemplateUpdateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetStatusPageDegradationTemplateUpdate)(nil)).Elem()
+}
+
+func (o GetStatusPageDegradationTemplateUpdateOutput) ToGetStatusPageDegradationTemplateUpdateOutput() GetStatusPageDegradationTemplateUpdateOutput {
+	return o
+}
+
+func (o GetStatusPageDegradationTemplateUpdateOutput) ToGetStatusPageDegradationTemplateUpdateOutputWithContext(ctx context.Context) GetStatusPageDegradationTemplateUpdateOutput {
+	return o
+}
+
+// The pre-filled message for this update.
+func (o GetStatusPageDegradationTemplateUpdateOutput) Message() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStatusPageDegradationTemplateUpdate) string { return v.Message }).(pulumi.StringOutput)
+}
+
+// The pre-filled degradation status for this update.
+func (o GetStatusPageDegradationTemplateUpdateOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStatusPageDegradationTemplateUpdate) string { return v.Status }).(pulumi.StringOutput)
+}
+
+type GetStatusPageDegradationTemplateUpdateArrayOutput struct{ *pulumi.OutputState }
+
+func (GetStatusPageDegradationTemplateUpdateArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetStatusPageDegradationTemplateUpdate)(nil)).Elem()
+}
+
+func (o GetStatusPageDegradationTemplateUpdateArrayOutput) ToGetStatusPageDegradationTemplateUpdateArrayOutput() GetStatusPageDegradationTemplateUpdateArrayOutput {
+	return o
+}
+
+func (o GetStatusPageDegradationTemplateUpdateArrayOutput) ToGetStatusPageDegradationTemplateUpdateArrayOutputWithContext(ctx context.Context) GetStatusPageDegradationTemplateUpdateArrayOutput {
+	return o
+}
+
+func (o GetStatusPageDegradationTemplateUpdateArrayOutput) Index(i pulumi.IntInput) GetStatusPageDegradationTemplateUpdateOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetStatusPageDegradationTemplateUpdate {
+		return vs[0].([]GetStatusPageDegradationTemplateUpdate)[vs[1].(int)]
+	}).(GetStatusPageDegradationTemplateUpdateOutput)
+}
+
+type GetStatusPageDegradationTemplatesDegradationTemplate struct {
+	DegradationTitle string `pulumi:"degradationTitle"`
+	Id               string `pulumi:"id"`
+	Name             string `pulumi:"name"`
+}
+
+// GetStatusPageDegradationTemplatesDegradationTemplateInput is an input type that accepts GetStatusPageDegradationTemplatesDegradationTemplateArgs and GetStatusPageDegradationTemplatesDegradationTemplateOutput values.
+// You can construct a concrete instance of `GetStatusPageDegradationTemplatesDegradationTemplateInput` via:
+//
+//	GetStatusPageDegradationTemplatesDegradationTemplateArgs{...}
+type GetStatusPageDegradationTemplatesDegradationTemplateInput interface {
+	pulumi.Input
+
+	ToGetStatusPageDegradationTemplatesDegradationTemplateOutput() GetStatusPageDegradationTemplatesDegradationTemplateOutput
+	ToGetStatusPageDegradationTemplatesDegradationTemplateOutputWithContext(context.Context) GetStatusPageDegradationTemplatesDegradationTemplateOutput
+}
+
+type GetStatusPageDegradationTemplatesDegradationTemplateArgs struct {
+	DegradationTitle pulumi.StringInput `pulumi:"degradationTitle"`
+	Id               pulumi.StringInput `pulumi:"id"`
+	Name             pulumi.StringInput `pulumi:"name"`
+}
+
+func (GetStatusPageDegradationTemplatesDegradationTemplateArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetStatusPageDegradationTemplatesDegradationTemplate)(nil)).Elem()
+}
+
+func (i GetStatusPageDegradationTemplatesDegradationTemplateArgs) ToGetStatusPageDegradationTemplatesDegradationTemplateOutput() GetStatusPageDegradationTemplatesDegradationTemplateOutput {
+	return i.ToGetStatusPageDegradationTemplatesDegradationTemplateOutputWithContext(context.Background())
+}
+
+func (i GetStatusPageDegradationTemplatesDegradationTemplateArgs) ToGetStatusPageDegradationTemplatesDegradationTemplateOutputWithContext(ctx context.Context) GetStatusPageDegradationTemplatesDegradationTemplateOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetStatusPageDegradationTemplatesDegradationTemplateOutput)
+}
+
+// GetStatusPageDegradationTemplatesDegradationTemplateArrayInput is an input type that accepts GetStatusPageDegradationTemplatesDegradationTemplateArray and GetStatusPageDegradationTemplatesDegradationTemplateArrayOutput values.
+// You can construct a concrete instance of `GetStatusPageDegradationTemplatesDegradationTemplateArrayInput` via:
+//
+//	GetStatusPageDegradationTemplatesDegradationTemplateArray{ GetStatusPageDegradationTemplatesDegradationTemplateArgs{...} }
+type GetStatusPageDegradationTemplatesDegradationTemplateArrayInput interface {
+	pulumi.Input
+
+	ToGetStatusPageDegradationTemplatesDegradationTemplateArrayOutput() GetStatusPageDegradationTemplatesDegradationTemplateArrayOutput
+	ToGetStatusPageDegradationTemplatesDegradationTemplateArrayOutputWithContext(context.Context) GetStatusPageDegradationTemplatesDegradationTemplateArrayOutput
+}
+
+type GetStatusPageDegradationTemplatesDegradationTemplateArray []GetStatusPageDegradationTemplatesDegradationTemplateInput
+
+func (GetStatusPageDegradationTemplatesDegradationTemplateArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetStatusPageDegradationTemplatesDegradationTemplate)(nil)).Elem()
+}
+
+func (i GetStatusPageDegradationTemplatesDegradationTemplateArray) ToGetStatusPageDegradationTemplatesDegradationTemplateArrayOutput() GetStatusPageDegradationTemplatesDegradationTemplateArrayOutput {
+	return i.ToGetStatusPageDegradationTemplatesDegradationTemplateArrayOutputWithContext(context.Background())
+}
+
+func (i GetStatusPageDegradationTemplatesDegradationTemplateArray) ToGetStatusPageDegradationTemplatesDegradationTemplateArrayOutputWithContext(ctx context.Context) GetStatusPageDegradationTemplatesDegradationTemplateArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetStatusPageDegradationTemplatesDegradationTemplateArrayOutput)
+}
+
+type GetStatusPageDegradationTemplatesDegradationTemplateOutput struct{ *pulumi.OutputState }
+
+func (GetStatusPageDegradationTemplatesDegradationTemplateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetStatusPageDegradationTemplatesDegradationTemplate)(nil)).Elem()
+}
+
+func (o GetStatusPageDegradationTemplatesDegradationTemplateOutput) ToGetStatusPageDegradationTemplatesDegradationTemplateOutput() GetStatusPageDegradationTemplatesDegradationTemplateOutput {
+	return o
+}
+
+func (o GetStatusPageDegradationTemplatesDegradationTemplateOutput) ToGetStatusPageDegradationTemplatesDegradationTemplateOutputWithContext(ctx context.Context) GetStatusPageDegradationTemplatesDegradationTemplateOutput {
+	return o
+}
+
+func (o GetStatusPageDegradationTemplatesDegradationTemplateOutput) DegradationTitle() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStatusPageDegradationTemplatesDegradationTemplate) string { return v.DegradationTitle }).(pulumi.StringOutput)
+}
+
+func (o GetStatusPageDegradationTemplatesDegradationTemplateOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStatusPageDegradationTemplatesDegradationTemplate) string { return v.Id }).(pulumi.StringOutput)
+}
+
+func (o GetStatusPageDegradationTemplatesDegradationTemplateOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStatusPageDegradationTemplatesDegradationTemplate) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type GetStatusPageDegradationTemplatesDegradationTemplateArrayOutput struct{ *pulumi.OutputState }
+
+func (GetStatusPageDegradationTemplatesDegradationTemplateArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetStatusPageDegradationTemplatesDegradationTemplate)(nil)).Elem()
+}
+
+func (o GetStatusPageDegradationTemplatesDegradationTemplateArrayOutput) ToGetStatusPageDegradationTemplatesDegradationTemplateArrayOutput() GetStatusPageDegradationTemplatesDegradationTemplateArrayOutput {
+	return o
+}
+
+func (o GetStatusPageDegradationTemplatesDegradationTemplateArrayOutput) ToGetStatusPageDegradationTemplatesDegradationTemplateArrayOutputWithContext(ctx context.Context) GetStatusPageDegradationTemplatesDegradationTemplateArrayOutput {
+	return o
+}
+
+func (o GetStatusPageDegradationTemplatesDegradationTemplateArrayOutput) Index(i pulumi.IntInput) GetStatusPageDegradationTemplatesDegradationTemplateOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetStatusPageDegradationTemplatesDegradationTemplate {
+		return vs[0].([]GetStatusPageDegradationTemplatesDegradationTemplate)[vs[1].(int)]
+	}).(GetStatusPageDegradationTemplatesDegradationTemplateOutput)
+}
+
+type GetStatusPageMaintenanceTemplatesMaintenanceTemplate struct {
+	Id               string `pulumi:"id"`
+	MaintenanceTitle string `pulumi:"maintenanceTitle"`
+	Name             string `pulumi:"name"`
+}
+
+// GetStatusPageMaintenanceTemplatesMaintenanceTemplateInput is an input type that accepts GetStatusPageMaintenanceTemplatesMaintenanceTemplateArgs and GetStatusPageMaintenanceTemplatesMaintenanceTemplateOutput values.
+// You can construct a concrete instance of `GetStatusPageMaintenanceTemplatesMaintenanceTemplateInput` via:
+//
+//	GetStatusPageMaintenanceTemplatesMaintenanceTemplateArgs{...}
+type GetStatusPageMaintenanceTemplatesMaintenanceTemplateInput interface {
+	pulumi.Input
+
+	ToGetStatusPageMaintenanceTemplatesMaintenanceTemplateOutput() GetStatusPageMaintenanceTemplatesMaintenanceTemplateOutput
+	ToGetStatusPageMaintenanceTemplatesMaintenanceTemplateOutputWithContext(context.Context) GetStatusPageMaintenanceTemplatesMaintenanceTemplateOutput
+}
+
+type GetStatusPageMaintenanceTemplatesMaintenanceTemplateArgs struct {
+	Id               pulumi.StringInput `pulumi:"id"`
+	MaintenanceTitle pulumi.StringInput `pulumi:"maintenanceTitle"`
+	Name             pulumi.StringInput `pulumi:"name"`
+}
+
+func (GetStatusPageMaintenanceTemplatesMaintenanceTemplateArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetStatusPageMaintenanceTemplatesMaintenanceTemplate)(nil)).Elem()
+}
+
+func (i GetStatusPageMaintenanceTemplatesMaintenanceTemplateArgs) ToGetStatusPageMaintenanceTemplatesMaintenanceTemplateOutput() GetStatusPageMaintenanceTemplatesMaintenanceTemplateOutput {
+	return i.ToGetStatusPageMaintenanceTemplatesMaintenanceTemplateOutputWithContext(context.Background())
+}
+
+func (i GetStatusPageMaintenanceTemplatesMaintenanceTemplateArgs) ToGetStatusPageMaintenanceTemplatesMaintenanceTemplateOutputWithContext(ctx context.Context) GetStatusPageMaintenanceTemplatesMaintenanceTemplateOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetStatusPageMaintenanceTemplatesMaintenanceTemplateOutput)
+}
+
+// GetStatusPageMaintenanceTemplatesMaintenanceTemplateArrayInput is an input type that accepts GetStatusPageMaintenanceTemplatesMaintenanceTemplateArray and GetStatusPageMaintenanceTemplatesMaintenanceTemplateArrayOutput values.
+// You can construct a concrete instance of `GetStatusPageMaintenanceTemplatesMaintenanceTemplateArrayInput` via:
+//
+//	GetStatusPageMaintenanceTemplatesMaintenanceTemplateArray{ GetStatusPageMaintenanceTemplatesMaintenanceTemplateArgs{...} }
+type GetStatusPageMaintenanceTemplatesMaintenanceTemplateArrayInput interface {
+	pulumi.Input
+
+	ToGetStatusPageMaintenanceTemplatesMaintenanceTemplateArrayOutput() GetStatusPageMaintenanceTemplatesMaintenanceTemplateArrayOutput
+	ToGetStatusPageMaintenanceTemplatesMaintenanceTemplateArrayOutputWithContext(context.Context) GetStatusPageMaintenanceTemplatesMaintenanceTemplateArrayOutput
+}
+
+type GetStatusPageMaintenanceTemplatesMaintenanceTemplateArray []GetStatusPageMaintenanceTemplatesMaintenanceTemplateInput
+
+func (GetStatusPageMaintenanceTemplatesMaintenanceTemplateArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetStatusPageMaintenanceTemplatesMaintenanceTemplate)(nil)).Elem()
+}
+
+func (i GetStatusPageMaintenanceTemplatesMaintenanceTemplateArray) ToGetStatusPageMaintenanceTemplatesMaintenanceTemplateArrayOutput() GetStatusPageMaintenanceTemplatesMaintenanceTemplateArrayOutput {
+	return i.ToGetStatusPageMaintenanceTemplatesMaintenanceTemplateArrayOutputWithContext(context.Background())
+}
+
+func (i GetStatusPageMaintenanceTemplatesMaintenanceTemplateArray) ToGetStatusPageMaintenanceTemplatesMaintenanceTemplateArrayOutputWithContext(ctx context.Context) GetStatusPageMaintenanceTemplatesMaintenanceTemplateArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetStatusPageMaintenanceTemplatesMaintenanceTemplateArrayOutput)
+}
+
+type GetStatusPageMaintenanceTemplatesMaintenanceTemplateOutput struct{ *pulumi.OutputState }
+
+func (GetStatusPageMaintenanceTemplatesMaintenanceTemplateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetStatusPageMaintenanceTemplatesMaintenanceTemplate)(nil)).Elem()
+}
+
+func (o GetStatusPageMaintenanceTemplatesMaintenanceTemplateOutput) ToGetStatusPageMaintenanceTemplatesMaintenanceTemplateOutput() GetStatusPageMaintenanceTemplatesMaintenanceTemplateOutput {
+	return o
+}
+
+func (o GetStatusPageMaintenanceTemplatesMaintenanceTemplateOutput) ToGetStatusPageMaintenanceTemplatesMaintenanceTemplateOutputWithContext(ctx context.Context) GetStatusPageMaintenanceTemplatesMaintenanceTemplateOutput {
+	return o
+}
+
+func (o GetStatusPageMaintenanceTemplatesMaintenanceTemplateOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStatusPageMaintenanceTemplatesMaintenanceTemplate) string { return v.Id }).(pulumi.StringOutput)
+}
+
+func (o GetStatusPageMaintenanceTemplatesMaintenanceTemplateOutput) MaintenanceTitle() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStatusPageMaintenanceTemplatesMaintenanceTemplate) string { return v.MaintenanceTitle }).(pulumi.StringOutput)
+}
+
+func (o GetStatusPageMaintenanceTemplatesMaintenanceTemplateOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStatusPageMaintenanceTemplatesMaintenanceTemplate) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type GetStatusPageMaintenanceTemplatesMaintenanceTemplateArrayOutput struct{ *pulumi.OutputState }
+
+func (GetStatusPageMaintenanceTemplatesMaintenanceTemplateArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetStatusPageMaintenanceTemplatesMaintenanceTemplate)(nil)).Elem()
+}
+
+func (o GetStatusPageMaintenanceTemplatesMaintenanceTemplateArrayOutput) ToGetStatusPageMaintenanceTemplatesMaintenanceTemplateArrayOutput() GetStatusPageMaintenanceTemplatesMaintenanceTemplateArrayOutput {
+	return o
+}
+
+func (o GetStatusPageMaintenanceTemplatesMaintenanceTemplateArrayOutput) ToGetStatusPageMaintenanceTemplatesMaintenanceTemplateArrayOutputWithContext(ctx context.Context) GetStatusPageMaintenanceTemplatesMaintenanceTemplateArrayOutput {
+	return o
+}
+
+func (o GetStatusPageMaintenanceTemplatesMaintenanceTemplateArrayOutput) Index(i pulumi.IntInput) GetStatusPageMaintenanceTemplatesMaintenanceTemplateOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetStatusPageMaintenanceTemplatesMaintenanceTemplate {
+		return vs[0].([]GetStatusPageMaintenanceTemplatesMaintenanceTemplate)[vs[1].(int)]
+	}).(GetStatusPageMaintenanceTemplatesMaintenanceTemplateOutput)
+}
+
+type GetStatusPagesStatusPage struct {
+	// The subdomain prefix used to build the status page's URL.
+	DomainPrefix string `pulumi:"domainPrefix"`
+	// Whether the status page is published.
+	Enabled bool `pulumi:"enabled"`
+	// The ID of the status page.
+	Id string `pulumi:"id"`
+	// The name of the status page.
+	Name string `pulumi:"name"`
+	// The URL of the status page.
+	PageUrl string `pulumi:"pageUrl"`
+	// Whether the RSS feed is enabled for the status page.
+	RssFeedEnabled bool `pulumi:"rssFeedEnabled"`
+	// The type of the status page.
+	Type string `pulumi:"type"`
+	// The layout of components on the status page. Possible values are: list, grid.
+	VisualizationLayout string `pulumi:"visualizationLayout"`
+	// How component statuses are visualized on the page.
+	VisualizationType string `pulumi:"visualizationType"`
+}
+
+// GetStatusPagesStatusPageInput is an input type that accepts GetStatusPagesStatusPageArgs and GetStatusPagesStatusPageOutput values.
+// You can construct a concrete instance of `GetStatusPagesStatusPageInput` via:
+//
+//	GetStatusPagesStatusPageArgs{...}
+type GetStatusPagesStatusPageInput interface {
+	pulumi.Input
+
+	ToGetStatusPagesStatusPageOutput() GetStatusPagesStatusPageOutput
+	ToGetStatusPagesStatusPageOutputWithContext(context.Context) GetStatusPagesStatusPageOutput
+}
+
+type GetStatusPagesStatusPageArgs struct {
+	// The subdomain prefix used to build the status page's URL.
+	DomainPrefix pulumi.StringInput `pulumi:"domainPrefix"`
+	// Whether the status page is published.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// The ID of the status page.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The name of the status page.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The URL of the status page.
+	PageUrl pulumi.StringInput `pulumi:"pageUrl"`
+	// Whether the RSS feed is enabled for the status page.
+	RssFeedEnabled pulumi.BoolInput `pulumi:"rssFeedEnabled"`
+	// The type of the status page.
+	Type pulumi.StringInput `pulumi:"type"`
+	// The layout of components on the status page. Possible values are: list, grid.
+	VisualizationLayout pulumi.StringInput `pulumi:"visualizationLayout"`
+	// How component statuses are visualized on the page.
+	VisualizationType pulumi.StringInput `pulumi:"visualizationType"`
+}
+
+func (GetStatusPagesStatusPageArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetStatusPagesStatusPage)(nil)).Elem()
+}
+
+func (i GetStatusPagesStatusPageArgs) ToGetStatusPagesStatusPageOutput() GetStatusPagesStatusPageOutput {
+	return i.ToGetStatusPagesStatusPageOutputWithContext(context.Background())
+}
+
+func (i GetStatusPagesStatusPageArgs) ToGetStatusPagesStatusPageOutputWithContext(ctx context.Context) GetStatusPagesStatusPageOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetStatusPagesStatusPageOutput)
+}
+
+// GetStatusPagesStatusPageArrayInput is an input type that accepts GetStatusPagesStatusPageArray and GetStatusPagesStatusPageArrayOutput values.
+// You can construct a concrete instance of `GetStatusPagesStatusPageArrayInput` via:
+//
+//	GetStatusPagesStatusPageArray{ GetStatusPagesStatusPageArgs{...} }
+type GetStatusPagesStatusPageArrayInput interface {
+	pulumi.Input
+
+	ToGetStatusPagesStatusPageArrayOutput() GetStatusPagesStatusPageArrayOutput
+	ToGetStatusPagesStatusPageArrayOutputWithContext(context.Context) GetStatusPagesStatusPageArrayOutput
+}
+
+type GetStatusPagesStatusPageArray []GetStatusPagesStatusPageInput
+
+func (GetStatusPagesStatusPageArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetStatusPagesStatusPage)(nil)).Elem()
+}
+
+func (i GetStatusPagesStatusPageArray) ToGetStatusPagesStatusPageArrayOutput() GetStatusPagesStatusPageArrayOutput {
+	return i.ToGetStatusPagesStatusPageArrayOutputWithContext(context.Background())
+}
+
+func (i GetStatusPagesStatusPageArray) ToGetStatusPagesStatusPageArrayOutputWithContext(ctx context.Context) GetStatusPagesStatusPageArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetStatusPagesStatusPageArrayOutput)
+}
+
+type GetStatusPagesStatusPageOutput struct{ *pulumi.OutputState }
+
+func (GetStatusPagesStatusPageOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetStatusPagesStatusPage)(nil)).Elem()
+}
+
+func (o GetStatusPagesStatusPageOutput) ToGetStatusPagesStatusPageOutput() GetStatusPagesStatusPageOutput {
+	return o
+}
+
+func (o GetStatusPagesStatusPageOutput) ToGetStatusPagesStatusPageOutputWithContext(ctx context.Context) GetStatusPagesStatusPageOutput {
+	return o
+}
+
+// The subdomain prefix used to build the status page's URL.
+func (o GetStatusPagesStatusPageOutput) DomainPrefix() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStatusPagesStatusPage) string { return v.DomainPrefix }).(pulumi.StringOutput)
+}
+
+// Whether the status page is published.
+func (o GetStatusPagesStatusPageOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetStatusPagesStatusPage) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// The ID of the status page.
+func (o GetStatusPagesStatusPageOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStatusPagesStatusPage) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The name of the status page.
+func (o GetStatusPagesStatusPageOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStatusPagesStatusPage) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The URL of the status page.
+func (o GetStatusPagesStatusPageOutput) PageUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStatusPagesStatusPage) string { return v.PageUrl }).(pulumi.StringOutput)
+}
+
+// Whether the RSS feed is enabled for the status page.
+func (o GetStatusPagesStatusPageOutput) RssFeedEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetStatusPagesStatusPage) bool { return v.RssFeedEnabled }).(pulumi.BoolOutput)
+}
+
+// The type of the status page.
+func (o GetStatusPagesStatusPageOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStatusPagesStatusPage) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// The layout of components on the status page. Possible values are: list, grid.
+func (o GetStatusPagesStatusPageOutput) VisualizationLayout() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStatusPagesStatusPage) string { return v.VisualizationLayout }).(pulumi.StringOutput)
+}
+
+// How component statuses are visualized on the page.
+func (o GetStatusPagesStatusPageOutput) VisualizationType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStatusPagesStatusPage) string { return v.VisualizationType }).(pulumi.StringOutput)
+}
+
+type GetStatusPagesStatusPageArrayOutput struct{ *pulumi.OutputState }
+
+func (GetStatusPagesStatusPageArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetStatusPagesStatusPage)(nil)).Elem()
+}
+
+func (o GetStatusPagesStatusPageArrayOutput) ToGetStatusPagesStatusPageArrayOutput() GetStatusPagesStatusPageArrayOutput {
+	return o
+}
+
+func (o GetStatusPagesStatusPageArrayOutput) ToGetStatusPagesStatusPageArrayOutputWithContext(ctx context.Context) GetStatusPagesStatusPageArrayOutput {
+	return o
+}
+
+func (o GetStatusPagesStatusPageArrayOutput) Index(i pulumi.IntInput) GetStatusPagesStatusPageOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetStatusPagesStatusPage {
+		return vs[0].([]GetStatusPagesStatusPage)[vs[1].(int)]
+	}).(GetStatusPagesStatusPageOutput)
+}
+
+type GetSyntheticsTestMobileOptionsList struct {
+	// Whether the application crashing is considered a failure.
+	AllowApplicationCrash bool `pulumi:"allowApplicationCrash"`
+	// Restriction policy bindings for the Synthetic mobile test.
+	Bindings []GetSyntheticsTestMobileOptionsListBinding `pulumi:"bindings"`
+	// CI/CD options for a Synthetic test.
+	Cis []GetSyntheticsTestMobileOptionsListCi `pulumi:"cis"`
+	// Default timeout for steps in the test (in seconds).
+	DefaultStepTimeout int `pulumi:"defaultStepTimeout"`
+	// Array with the different device IDs used to run the test.
+	DeviceIds []string `pulumi:"deviceIds"`
+	// Whether to disable automatically accepting alerts during the test.
+	DisableAutoAcceptAlert bool `pulumi:"disableAutoAcceptAlert"`
+	// Minimum amount of time in failure required to trigger an alert (in seconds).
+	MinFailureDuration int `pulumi:"minFailureDuration"`
+	// Mobile application to run the test against.
+	MobileApplications []GetSyntheticsTestMobileOptionsListMobileApplication `pulumi:"mobileApplications"`
+	// The monitor name is used for the alert title as well as for all monitor dashboard widgets and SLOs.
+	MonitorName string `pulumi:"monitorName"`
+	// Object containing the options for a Synthetic test as a monitor (for example, renotification).
+	MonitorOptions []GetSyntheticsTestMobileOptionsListMonitorOption `pulumi:"monitorOptions"`
+	// Integer from 1 (high) to 5 (low) indicating alert severity.
+	MonitorPriority int `pulumi:"monitorPriority"`
+	// Prevents saving screenshots of the steps.
+	NoScreenshot bool `pulumi:"noScreenshot"`
+	// A list of role identifiers pulled from the Roles API to restrict read and write access. Included for parity with the `SyntheticsTest` resource.
+	//
+	// Deprecated: This field is no longer supported by the Datadog API. Please use `RestrictionPolicy` instead.
+	RestrictedRoles []string `pulumi:"restrictedRoles"`
+	// Object describing the retry strategy to apply to a Synthetic test.
+	Retries []GetSyntheticsTestMobileOptionsListRetry `pulumi:"retries"`
+	// Object containing timeframes and timezone used for advanced scheduling.
+	Schedulings []GetSyntheticsTestMobileOptionsListScheduling `pulumi:"schedulings"`
+	// How often the test should run (in seconds).
+	TickEvery int `pulumi:"tickEvery"`
+}
+
+// GetSyntheticsTestMobileOptionsListInput is an input type that accepts GetSyntheticsTestMobileOptionsListArgs and GetSyntheticsTestMobileOptionsListOutput values.
+// You can construct a concrete instance of `GetSyntheticsTestMobileOptionsListInput` via:
+//
+//	GetSyntheticsTestMobileOptionsListArgs{...}
+type GetSyntheticsTestMobileOptionsListInput interface {
+	pulumi.Input
+
+	ToGetSyntheticsTestMobileOptionsListOutput() GetSyntheticsTestMobileOptionsListOutput
+	ToGetSyntheticsTestMobileOptionsListOutputWithContext(context.Context) GetSyntheticsTestMobileOptionsListOutput
+}
+
+type GetSyntheticsTestMobileOptionsListArgs struct {
+	// Whether the application crashing is considered a failure.
+	AllowApplicationCrash pulumi.BoolInput `pulumi:"allowApplicationCrash"`
+	// Restriction policy bindings for the Synthetic mobile test.
+	Bindings GetSyntheticsTestMobileOptionsListBindingArrayInput `pulumi:"bindings"`
+	// CI/CD options for a Synthetic test.
+	Cis GetSyntheticsTestMobileOptionsListCiArrayInput `pulumi:"cis"`
+	// Default timeout for steps in the test (in seconds).
+	DefaultStepTimeout pulumi.IntInput `pulumi:"defaultStepTimeout"`
+	// Array with the different device IDs used to run the test.
+	DeviceIds pulumi.StringArrayInput `pulumi:"deviceIds"`
+	// Whether to disable automatically accepting alerts during the test.
+	DisableAutoAcceptAlert pulumi.BoolInput `pulumi:"disableAutoAcceptAlert"`
+	// Minimum amount of time in failure required to trigger an alert (in seconds).
+	MinFailureDuration pulumi.IntInput `pulumi:"minFailureDuration"`
+	// Mobile application to run the test against.
+	MobileApplications GetSyntheticsTestMobileOptionsListMobileApplicationArrayInput `pulumi:"mobileApplications"`
+	// The monitor name is used for the alert title as well as for all monitor dashboard widgets and SLOs.
+	MonitorName pulumi.StringInput `pulumi:"monitorName"`
+	// Object containing the options for a Synthetic test as a monitor (for example, renotification).
+	MonitorOptions GetSyntheticsTestMobileOptionsListMonitorOptionArrayInput `pulumi:"monitorOptions"`
+	// Integer from 1 (high) to 5 (low) indicating alert severity.
+	MonitorPriority pulumi.IntInput `pulumi:"monitorPriority"`
+	// Prevents saving screenshots of the steps.
+	NoScreenshot pulumi.BoolInput `pulumi:"noScreenshot"`
+	// A list of role identifiers pulled from the Roles API to restrict read and write access. Included for parity with the `SyntheticsTest` resource.
+	//
+	// Deprecated: This field is no longer supported by the Datadog API. Please use `RestrictionPolicy` instead.
+	RestrictedRoles pulumi.StringArrayInput `pulumi:"restrictedRoles"`
+	// Object describing the retry strategy to apply to a Synthetic test.
+	Retries GetSyntheticsTestMobileOptionsListRetryArrayInput `pulumi:"retries"`
+	// Object containing timeframes and timezone used for advanced scheduling.
+	Schedulings GetSyntheticsTestMobileOptionsListSchedulingArrayInput `pulumi:"schedulings"`
+	// How often the test should run (in seconds).
+	TickEvery pulumi.IntInput `pulumi:"tickEvery"`
+}
+
+func (GetSyntheticsTestMobileOptionsListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSyntheticsTestMobileOptionsList)(nil)).Elem()
+}
+
+func (i GetSyntheticsTestMobileOptionsListArgs) ToGetSyntheticsTestMobileOptionsListOutput() GetSyntheticsTestMobileOptionsListOutput {
+	return i.ToGetSyntheticsTestMobileOptionsListOutputWithContext(context.Background())
+}
+
+func (i GetSyntheticsTestMobileOptionsListArgs) ToGetSyntheticsTestMobileOptionsListOutputWithContext(ctx context.Context) GetSyntheticsTestMobileOptionsListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSyntheticsTestMobileOptionsListOutput)
+}
+
+// GetSyntheticsTestMobileOptionsListArrayInput is an input type that accepts GetSyntheticsTestMobileOptionsListArray and GetSyntheticsTestMobileOptionsListArrayOutput values.
+// You can construct a concrete instance of `GetSyntheticsTestMobileOptionsListArrayInput` via:
+//
+//	GetSyntheticsTestMobileOptionsListArray{ GetSyntheticsTestMobileOptionsListArgs{...} }
+type GetSyntheticsTestMobileOptionsListArrayInput interface {
+	pulumi.Input
+
+	ToGetSyntheticsTestMobileOptionsListArrayOutput() GetSyntheticsTestMobileOptionsListArrayOutput
+	ToGetSyntheticsTestMobileOptionsListArrayOutputWithContext(context.Context) GetSyntheticsTestMobileOptionsListArrayOutput
+}
+
+type GetSyntheticsTestMobileOptionsListArray []GetSyntheticsTestMobileOptionsListInput
+
+func (GetSyntheticsTestMobileOptionsListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSyntheticsTestMobileOptionsList)(nil)).Elem()
+}
+
+func (i GetSyntheticsTestMobileOptionsListArray) ToGetSyntheticsTestMobileOptionsListArrayOutput() GetSyntheticsTestMobileOptionsListArrayOutput {
+	return i.ToGetSyntheticsTestMobileOptionsListArrayOutputWithContext(context.Background())
+}
+
+func (i GetSyntheticsTestMobileOptionsListArray) ToGetSyntheticsTestMobileOptionsListArrayOutputWithContext(ctx context.Context) GetSyntheticsTestMobileOptionsListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSyntheticsTestMobileOptionsListArrayOutput)
+}
+
+type GetSyntheticsTestMobileOptionsListOutput struct{ *pulumi.OutputState }
+
+func (GetSyntheticsTestMobileOptionsListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSyntheticsTestMobileOptionsList)(nil)).Elem()
+}
+
+func (o GetSyntheticsTestMobileOptionsListOutput) ToGetSyntheticsTestMobileOptionsListOutput() GetSyntheticsTestMobileOptionsListOutput {
+	return o
+}
+
+func (o GetSyntheticsTestMobileOptionsListOutput) ToGetSyntheticsTestMobileOptionsListOutputWithContext(ctx context.Context) GetSyntheticsTestMobileOptionsListOutput {
+	return o
+}
+
+// Whether the application crashing is considered a failure.
+func (o GetSyntheticsTestMobileOptionsListOutput) AllowApplicationCrash() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetSyntheticsTestMobileOptionsList) bool { return v.AllowApplicationCrash }).(pulumi.BoolOutput)
+}
+
+// Restriction policy bindings for the Synthetic mobile test.
+func (o GetSyntheticsTestMobileOptionsListOutput) Bindings() GetSyntheticsTestMobileOptionsListBindingArrayOutput {
+	return o.ApplyT(func(v GetSyntheticsTestMobileOptionsList) []GetSyntheticsTestMobileOptionsListBinding {
+		return v.Bindings
+	}).(GetSyntheticsTestMobileOptionsListBindingArrayOutput)
+}
+
+// CI/CD options for a Synthetic test.
+func (o GetSyntheticsTestMobileOptionsListOutput) Cis() GetSyntheticsTestMobileOptionsListCiArrayOutput {
+	return o.ApplyT(func(v GetSyntheticsTestMobileOptionsList) []GetSyntheticsTestMobileOptionsListCi { return v.Cis }).(GetSyntheticsTestMobileOptionsListCiArrayOutput)
+}
+
+// Default timeout for steps in the test (in seconds).
+func (o GetSyntheticsTestMobileOptionsListOutput) DefaultStepTimeout() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSyntheticsTestMobileOptionsList) int { return v.DefaultStepTimeout }).(pulumi.IntOutput)
+}
+
+// Array with the different device IDs used to run the test.
+func (o GetSyntheticsTestMobileOptionsListOutput) DeviceIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSyntheticsTestMobileOptionsList) []string { return v.DeviceIds }).(pulumi.StringArrayOutput)
+}
+
+// Whether to disable automatically accepting alerts during the test.
+func (o GetSyntheticsTestMobileOptionsListOutput) DisableAutoAcceptAlert() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetSyntheticsTestMobileOptionsList) bool { return v.DisableAutoAcceptAlert }).(pulumi.BoolOutput)
+}
+
+// Minimum amount of time in failure required to trigger an alert (in seconds).
+func (o GetSyntheticsTestMobileOptionsListOutput) MinFailureDuration() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSyntheticsTestMobileOptionsList) int { return v.MinFailureDuration }).(pulumi.IntOutput)
+}
+
+// Mobile application to run the test against.
+func (o GetSyntheticsTestMobileOptionsListOutput) MobileApplications() GetSyntheticsTestMobileOptionsListMobileApplicationArrayOutput {
+	return o.ApplyT(func(v GetSyntheticsTestMobileOptionsList) []GetSyntheticsTestMobileOptionsListMobileApplication {
+		return v.MobileApplications
+	}).(GetSyntheticsTestMobileOptionsListMobileApplicationArrayOutput)
+}
+
+// The monitor name is used for the alert title as well as for all monitor dashboard widgets and SLOs.
+func (o GetSyntheticsTestMobileOptionsListOutput) MonitorName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSyntheticsTestMobileOptionsList) string { return v.MonitorName }).(pulumi.StringOutput)
+}
+
+// Object containing the options for a Synthetic test as a monitor (for example, renotification).
+func (o GetSyntheticsTestMobileOptionsListOutput) MonitorOptions() GetSyntheticsTestMobileOptionsListMonitorOptionArrayOutput {
+	return o.ApplyT(func(v GetSyntheticsTestMobileOptionsList) []GetSyntheticsTestMobileOptionsListMonitorOption {
+		return v.MonitorOptions
+	}).(GetSyntheticsTestMobileOptionsListMonitorOptionArrayOutput)
+}
+
+// Integer from 1 (high) to 5 (low) indicating alert severity.
+func (o GetSyntheticsTestMobileOptionsListOutput) MonitorPriority() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSyntheticsTestMobileOptionsList) int { return v.MonitorPriority }).(pulumi.IntOutput)
+}
+
+// Prevents saving screenshots of the steps.
+func (o GetSyntheticsTestMobileOptionsListOutput) NoScreenshot() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetSyntheticsTestMobileOptionsList) bool { return v.NoScreenshot }).(pulumi.BoolOutput)
+}
+
+// A list of role identifiers pulled from the Roles API to restrict read and write access. Included for parity with the `SyntheticsTest` resource.
+//
+// Deprecated: This field is no longer supported by the Datadog API. Please use `RestrictionPolicy` instead.
+func (o GetSyntheticsTestMobileOptionsListOutput) RestrictedRoles() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSyntheticsTestMobileOptionsList) []string { return v.RestrictedRoles }).(pulumi.StringArrayOutput)
+}
+
+// Object describing the retry strategy to apply to a Synthetic test.
+func (o GetSyntheticsTestMobileOptionsListOutput) Retries() GetSyntheticsTestMobileOptionsListRetryArrayOutput {
+	return o.ApplyT(func(v GetSyntheticsTestMobileOptionsList) []GetSyntheticsTestMobileOptionsListRetry { return v.Retries }).(GetSyntheticsTestMobileOptionsListRetryArrayOutput)
+}
+
+// Object containing timeframes and timezone used for advanced scheduling.
+func (o GetSyntheticsTestMobileOptionsListOutput) Schedulings() GetSyntheticsTestMobileOptionsListSchedulingArrayOutput {
+	return o.ApplyT(func(v GetSyntheticsTestMobileOptionsList) []GetSyntheticsTestMobileOptionsListScheduling {
+		return v.Schedulings
+	}).(GetSyntheticsTestMobileOptionsListSchedulingArrayOutput)
+}
+
+// How often the test should run (in seconds).
+func (o GetSyntheticsTestMobileOptionsListOutput) TickEvery() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSyntheticsTestMobileOptionsList) int { return v.TickEvery }).(pulumi.IntOutput)
+}
+
+type GetSyntheticsTestMobileOptionsListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSyntheticsTestMobileOptionsListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSyntheticsTestMobileOptionsList)(nil)).Elem()
+}
+
+func (o GetSyntheticsTestMobileOptionsListArrayOutput) ToGetSyntheticsTestMobileOptionsListArrayOutput() GetSyntheticsTestMobileOptionsListArrayOutput {
+	return o
+}
+
+func (o GetSyntheticsTestMobileOptionsListArrayOutput) ToGetSyntheticsTestMobileOptionsListArrayOutputWithContext(ctx context.Context) GetSyntheticsTestMobileOptionsListArrayOutput {
+	return o
+}
+
+func (o GetSyntheticsTestMobileOptionsListArrayOutput) Index(i pulumi.IntInput) GetSyntheticsTestMobileOptionsListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSyntheticsTestMobileOptionsList {
+		return vs[0].([]GetSyntheticsTestMobileOptionsList)[vs[1].(int)]
+	}).(GetSyntheticsTestMobileOptionsListOutput)
+}
+
 type GetSyntheticsTestMobileOptionsListBinding struct {
 	// List of principals for the binding.
 	Principals []string `pulumi:"principals"`
@@ -4937,6 +7845,48 @@ func (o GetWorkflowAutomationRunAsOutput) Type() pulumi.StringOutput {
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleQueryInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleQueryArrayInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleQueryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleQueryAgentRuleInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleQueryAgentRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleQueryAgentRuleArrayInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleQueryAgentRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleReferenceTableInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleReferenceTableArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleReferenceTableArrayInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleReferenceTableArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleSchedulingOptionsInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleSchedulingOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleSchedulingOptionsPtrInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleSchedulingOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleSignalQueryInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleSignalQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleSignalQueryArrayInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleSignalQueryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleThirdPartyCaseInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleThirdPartyCaseArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleThirdPartyCaseArrayInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleThirdPartyCaseArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringSuppressionsSuppressionInput)(nil)).Elem(), GetSecurityMonitoringSuppressionsSuppressionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringSuppressionsSuppressionArrayInput)(nil)).Elem(), GetSecurityMonitoringSuppressionsSuppressionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceLevelObjectiveQueryInput)(nil)).Elem(), GetServiceLevelObjectiveQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceLevelObjectiveQueryArrayInput)(nil)).Elem(), GetServiceLevelObjectiveQueryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceLevelObjectivesSloInput)(nil)).Elem(), GetServiceLevelObjectivesSloArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceLevelObjectivesSloArrayInput)(nil)).Elem(), GetServiceLevelObjectivesSloArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSoftwareCatalogEntityInput)(nil)).Elem(), GetSoftwareCatalogEntityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSoftwareCatalogEntityArrayInput)(nil)).Elem(), GetSoftwareCatalogEntityArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetStatusPageComponentComponentInput)(nil)).Elem(), GetStatusPageComponentComponentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetStatusPageComponentComponentArrayInput)(nil)).Elem(), GetStatusPageComponentComponentArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetStatusPageComponentsComponentInput)(nil)).Elem(), GetStatusPageComponentsComponentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetStatusPageComponentsComponentArrayInput)(nil)).Elem(), GetStatusPageComponentsComponentArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetStatusPageDegradationTemplateComponentsAffectedInput)(nil)).Elem(), GetStatusPageDegradationTemplateComponentsAffectedArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetStatusPageDegradationTemplateComponentsAffectedArrayInput)(nil)).Elem(), GetStatusPageDegradationTemplateComponentsAffectedArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetStatusPageDegradationTemplateUpdateInput)(nil)).Elem(), GetStatusPageDegradationTemplateUpdateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetStatusPageDegradationTemplateUpdateArrayInput)(nil)).Elem(), GetStatusPageDegradationTemplateUpdateArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetStatusPageDegradationTemplatesDegradationTemplateInput)(nil)).Elem(), GetStatusPageDegradationTemplatesDegradationTemplateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetStatusPageDegradationTemplatesDegradationTemplateArrayInput)(nil)).Elem(), GetStatusPageDegradationTemplatesDegradationTemplateArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetStatusPageMaintenanceTemplatesMaintenanceTemplateInput)(nil)).Elem(), GetStatusPageMaintenanceTemplatesMaintenanceTemplateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetStatusPageMaintenanceTemplatesMaintenanceTemplateArrayInput)(nil)).Elem(), GetStatusPageMaintenanceTemplatesMaintenanceTemplateArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetStatusPagesStatusPageInput)(nil)).Elem(), GetStatusPagesStatusPageArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetStatusPagesStatusPageArrayInput)(nil)).Elem(), GetStatusPagesStatusPageArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSyntheticsTestMobileOptionsListInput)(nil)).Elem(), GetSyntheticsTestMobileOptionsListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSyntheticsTestMobileOptionsListArrayInput)(nil)).Elem(), GetSyntheticsTestMobileOptionsListArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSyntheticsTestMobileOptionsListBindingInput)(nil)).Elem(), GetSyntheticsTestMobileOptionsListBindingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSyntheticsTestMobileOptionsListBindingArrayInput)(nil)).Elem(), GetSyntheticsTestMobileOptionsListBindingArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSyntheticsTestMobileOptionsListCiInput)(nil)).Elem(), GetSyntheticsTestMobileOptionsListCiArgs{})
@@ -5006,6 +7956,48 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUsersUserInput)(nil)).Elem(), GetUsersUserArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUsersUserArrayInput)(nil)).Elem(), GetUsersUserArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkflowAutomationRunAsInput)(nil)).Elem(), GetWorkflowAutomationRunAsArgs{})
+	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionOutput{})
+	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutput{})
+	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutput{})
+	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput{})
+	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryOutput{})
+	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsRootQueryArrayOutput{})
+	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleQueryOutput{})
+	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleQueryArrayOutput{})
+	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleQueryAgentRuleOutput{})
+	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleQueryAgentRuleArrayOutput{})
+	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleReferenceTableOutput{})
+	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleReferenceTableArrayOutput{})
+	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleSchedulingOptionsOutput{})
+	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput{})
+	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleSignalQueryOutput{})
+	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleSignalQueryArrayOutput{})
+	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleThirdPartyCaseOutput{})
+	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleThirdPartyCaseArrayOutput{})
+	pulumi.RegisterOutputType(GetSecurityMonitoringSuppressionsSuppressionOutput{})
+	pulumi.RegisterOutputType(GetSecurityMonitoringSuppressionsSuppressionArrayOutput{})
+	pulumi.RegisterOutputType(GetServiceLevelObjectiveQueryOutput{})
+	pulumi.RegisterOutputType(GetServiceLevelObjectiveQueryArrayOutput{})
+	pulumi.RegisterOutputType(GetServiceLevelObjectivesSloOutput{})
+	pulumi.RegisterOutputType(GetServiceLevelObjectivesSloArrayOutput{})
+	pulumi.RegisterOutputType(GetSoftwareCatalogEntityOutput{})
+	pulumi.RegisterOutputType(GetSoftwareCatalogEntityArrayOutput{})
+	pulumi.RegisterOutputType(GetStatusPageComponentComponentOutput{})
+	pulumi.RegisterOutputType(GetStatusPageComponentComponentArrayOutput{})
+	pulumi.RegisterOutputType(GetStatusPageComponentsComponentOutput{})
+	pulumi.RegisterOutputType(GetStatusPageComponentsComponentArrayOutput{})
+	pulumi.RegisterOutputType(GetStatusPageDegradationTemplateComponentsAffectedOutput{})
+	pulumi.RegisterOutputType(GetStatusPageDegradationTemplateComponentsAffectedArrayOutput{})
+	pulumi.RegisterOutputType(GetStatusPageDegradationTemplateUpdateOutput{})
+	pulumi.RegisterOutputType(GetStatusPageDegradationTemplateUpdateArrayOutput{})
+	pulumi.RegisterOutputType(GetStatusPageDegradationTemplatesDegradationTemplateOutput{})
+	pulumi.RegisterOutputType(GetStatusPageDegradationTemplatesDegradationTemplateArrayOutput{})
+	pulumi.RegisterOutputType(GetStatusPageMaintenanceTemplatesMaintenanceTemplateOutput{})
+	pulumi.RegisterOutputType(GetStatusPageMaintenanceTemplatesMaintenanceTemplateArrayOutput{})
+	pulumi.RegisterOutputType(GetStatusPagesStatusPageOutput{})
+	pulumi.RegisterOutputType(GetStatusPagesStatusPageArrayOutput{})
+	pulumi.RegisterOutputType(GetSyntheticsTestMobileOptionsListOutput{})
+	pulumi.RegisterOutputType(GetSyntheticsTestMobileOptionsListArrayOutput{})
 	pulumi.RegisterOutputType(GetSyntheticsTestMobileOptionsListBindingOutput{})
 	pulumi.RegisterOutputType(GetSyntheticsTestMobileOptionsListBindingArrayOutput{})
 	pulumi.RegisterOutputType(GetSyntheticsTestMobileOptionsListCiOutput{})

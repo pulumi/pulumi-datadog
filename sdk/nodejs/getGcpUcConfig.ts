@@ -2,6 +2,8 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
@@ -44,6 +46,22 @@ export interface GetGcpUcConfigResult {
      * The timestamp when the GCP Usage Cost configuration was created.
      */
     readonly createdAt: string;
+    /**
+     * The BigQuery table Datadog reads the Google Cloud committed use discount (CUD) metadata export from. Null when the account has no CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+     */
+    readonly cudMetadataConfig: outputs.GetGcpUcConfigCudMetadataConfig;
+    /**
+     * The error codes reported for the CUD metadata export. Not available on the Government sites (US1-FED and US2-FED).
+     */
+    readonly cudMetadataErrorCodes: number[];
+    /**
+     * The state of the CUD metadata export, for example `pending`, `ok`, or `error`. Not available on the Government sites (US1-FED and US2-FED).
+     */
+    readonly cudMetadataState: string;
+    /**
+     * The timestamp when the CUD metadata export state was last updated. Not available on the Government sites (US1-FED and US2-FED).
+     */
+    readonly cudMetadataStatusUpdatedAt: string;
     /**
      * The resolved BigQuery dataset name used for the Usage Cost export.
      */
