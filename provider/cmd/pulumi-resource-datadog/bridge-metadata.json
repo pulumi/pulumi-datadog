@@ -61087,6 +61087,9 @@
                 "current": "datadog:index/gcpUcConfig:GcpUcConfig",
                 "majorVersion": 5,
                 "fields": {
+                    "cud_metadata_error_codes": {
+                        "maxItemsOne": false
+                    },
                     "error_messages": {
                         "maxItemsOne": false
                     }
@@ -61115,6 +61118,10 @@
                         }
                     }
                 }
+            },
+            "datadog_hcp_terraform_identity_mapping": {
+                "current": "datadog:index/hcpTerraformIdentityMapping:HcpTerraformIdentityMapping",
+                "majorVersion": 5
             },
             "datadog_incident_notification_rule": {
                 "current": "datadog:index/incidentNotificationRule:IncidentNotificationRule",
@@ -62691,6 +62698,9 @@
                         "maxItemsOne": true,
                         "elem": {
                             "fields": {
+                                "anomaly_detection": {
+                                    "maxItemsOne": true
+                                },
                                 "destination": {
                                     "maxItemsOne": false,
                                     "elem": {
@@ -64086,6 +64096,16 @@
                                                     }
                                                 }
                                             },
+                                            "crowdstrike_fdr": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "tls": {
+                                                            "maxItemsOne": true
+                                                        }
+                                                    }
+                                                }
+                                            },
                                             "datadog_agent": {
                                                 "maxItemsOne": false,
                                                 "elem": {
@@ -64306,6 +64326,57 @@
                                             }
                                         }
                                     }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "datadog_oidc_identity_mapping": {
+                "current": "datadog:index/oidcIdentityMapping:OidcIdentityMapping",
+                "majorVersion": 5,
+                "fields": {
+                    "claim_matchers": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "datadog_oidc_intake_mapping": {
+                "current": "datadog:index/oidcIntakeMapping:OidcIntakeMapping",
+                "majorVersion": 5,
+                "fields": {
+                    "claim_matchers": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "datadog_oidc_provider": {
+                "current": "datadog:index/oidcProvider:OidcProvider",
+                "majorVersion": 5,
+                "fields": {
+                    "audiences": {
+                        "maxItemsOne": false
+                    },
+                    "required_claims": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "values": {
+                                    "maxItemsOne": false
                                 }
                             }
                         }
@@ -93625,6 +93696,9 @@
                 "current": "datadog:index/getGcpUcConfig:getGcpUcConfig",
                 "majorVersion": 5,
                 "fields": {
+                    "cud_metadata_error_codes": {
+                        "maxItemsOne": false
+                    },
                     "error_messages": {
                         "maxItemsOne": false
                     }
@@ -93754,6 +93828,15 @@
                 "majorVersion": 5,
                 "fields": {
                     "namespace_rules": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "datadog_integration_slack_channels": {
+                "current": "datadog:slack/getIntegrationChannels:getIntegrationChannels",
+                "majorVersion": 5,
+                "fields": {
+                    "channels": {
                         "maxItemsOne": false
                     }
                 }
@@ -94018,6 +94101,129 @@
                     },
                     "tags_filter": {
                         "maxItemsOne": false
+                    }
+                }
+            },
+            "datadog_oidc_identity_mapping": {
+                "current": "datadog:index/getOidcIdentityMapping:getOidcIdentityMapping",
+                "majorVersion": 5,
+                "fields": {
+                    "claim_matchers": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "datadog_oidc_identity_mappings": {
+                "current": "datadog:index/getOidcIdentityMappings:getOidcIdentityMappings",
+                "majorVersion": 5,
+                "fields": {
+                    "oidc_identity_mappings": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "claim_matchers": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "values": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "datadog_oidc_intake_mapping": {
+                "current": "datadog:index/getOidcIntakeMapping:getOidcIntakeMapping",
+                "majorVersion": 5,
+                "fields": {
+                    "claim_matchers": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "datadog_oidc_intake_mappings": {
+                "current": "datadog:index/getOidcIntakeMappings:getOidcIntakeMappings",
+                "majorVersion": 5,
+                "fields": {
+                    "oidc_intake_mappings": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "claim_matchers": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "values": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "datadog_oidc_provider": {
+                "current": "datadog:index/getOidcProvider:getOidcProvider",
+                "majorVersion": 5,
+                "fields": {
+                    "audiences": {
+                        "maxItemsOne": false
+                    },
+                    "required_claims": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "datadog_oidc_providers": {
+                "current": "datadog:index/getOidcProviders:getOidcProviders",
+                "majorVersion": 5,
+                "fields": {
+                    "oidc_providers": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "audiences": {
+                                    "maxItemsOne": false
+                                },
+                                "required_claims": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "values": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             },
@@ -94841,6 +95047,7 @@
             "datadog_github_oidc_identity_mapping": {},
             "datadog_github_oidc_intake_mapping": {},
             "datadog_governance_control": {},
+            "datadog_hcp_terraform_identity_mapping": {},
             "datadog_incident_notification_rule": {},
             "datadog_incident_notification_template": {},
             "datadog_incident_postmortem_template": {},
@@ -94877,6 +95084,9 @@
             "datadog_logs_restriction_query": {},
             "datadog_monitor_notification_rule": {},
             "datadog_observability_pipeline": {},
+            "datadog_oidc_identity_mapping": {},
+            "datadog_oidc_intake_mapping": {},
+            "datadog_oidc_provider": {},
             "datadog_on_call_escalation_policy": {},
             "datadog_on_call_schedule": {},
             "datadog_on_call_team_routing_rules": {
@@ -95037,6 +95247,7 @@
             "datadog:index/githubOidcIdentityMapping:GithubOidcIdentityMapping": 1,
             "datadog:index/githubOidcIntakeMapping:GithubOidcIntakeMapping": 1,
             "datadog:index/governanceControl:GovernanceControl": 1,
+            "datadog:index/hcpTerraformIdentityMapping:HcpTerraformIdentityMapping": 1,
             "datadog:index/incidentNotificationRule:IncidentNotificationRule": 1,
             "datadog:index/incidentNotificationTemplate:IncidentNotificationTemplate": 1,
             "datadog:index/incidentPostmortemTemplate:IncidentPostmortemTemplate": 1,
@@ -95061,6 +95272,9 @@
             "datadog:index/monitorJson:MonitorJson": 0,
             "datadog:index/monitorNotificationRule:MonitorNotificationRule": 1,
             "datadog:index/observabilityPipeline:ObservabilityPipeline": 1,
+            "datadog:index/oidcIdentityMapping:OidcIdentityMapping": 1,
+            "datadog:index/oidcIntakeMapping:OidcIntakeMapping": 1,
+            "datadog:index/oidcProvider:OidcProvider": 1,
             "datadog:index/onCallEscalationPolicy:OnCallEscalationPolicy": 1,
             "datadog:index/onCallSchedule:OnCallSchedule": 1,
             "datadog:index/onCallTeamRoutingRules:OnCallTeamRoutingRules": 1,
@@ -95206,6 +95420,12 @@
             "datadog:index/getMonitor:getMonitor": 0,
             "datadog:index/getMonitorConfigPolicies:getMonitorConfigPolicies": 0,
             "datadog:index/getMonitors:getMonitors": 0,
+            "datadog:index/getOidcIdentityMapping:getOidcIdentityMapping": 1,
+            "datadog:index/getOidcIdentityMappings:getOidcIdentityMappings": 1,
+            "datadog:index/getOidcIntakeMapping:getOidcIntakeMapping": 1,
+            "datadog:index/getOidcIntakeMappings:getOidcIntakeMappings": 1,
+            "datadog:index/getOidcProvider:getOidcProvider": 1,
+            "datadog:index/getOidcProviders:getOidcProviders": 1,
             "datadog:index/getOrgGroupMemberships:getOrgGroupMemberships": 1,
             "datadog:index/getOrgGroupPolicies:getOrgGroupPolicies": 1,
             "datadog:index/getOrgGroupPolicyOverrides:getOrgGroupPolicyOverrides": 1,
@@ -95252,7 +95472,8 @@
             "datadog:index/getTeams:getTeams": 1,
             "datadog:index/getUser:getUser": 0,
             "datadog:index/getUsers:getUsers": 1,
-            "datadog:index/getWorkflowAutomation:getWorkflowAutomation": 1
+            "datadog:index/getWorkflowAutomation:getWorkflowAutomation": 1,
+            "datadog:slack/getIntegrationChannels:getIntegrationChannels": 1
         }
     },
     "renames": {
