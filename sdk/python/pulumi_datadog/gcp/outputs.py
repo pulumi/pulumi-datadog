@@ -18,6 +18,7 @@ __all__ = [
     'IntegrationMonitoredResourceConfig',
     'IntegrationStsMetricNamespaceConfig',
     'IntegrationStsMonitoredResourceConfig',
+    'IntegrationStsProjectFilterConfig',
 ]
 
 @pulumi.output_type
@@ -67,6 +68,25 @@ class IntegrationStsMetricNamespaceConfig(dict):
 
 @pulumi.output_type
 class IntegrationStsMonitoredResourceConfig(dict):
+    def __init__(__self__, *,
+                 filters: Sequence[_builtins.str],
+                 type: _builtins.str):
+        pulumi.set(__self__, "filters", filters)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def filters(self) -> Sequence[_builtins.str]:
+        return pulumi.get(self, "filters")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class IntegrationStsProjectFilterConfig(dict):
     def __init__(__self__, *,
                  filters: Sequence[_builtins.str],
                  type: _builtins.str):

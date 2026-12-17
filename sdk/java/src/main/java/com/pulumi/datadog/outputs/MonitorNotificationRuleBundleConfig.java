@@ -4,6 +4,7 @@
 package com.pulumi.datadog.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.util.Objects;
 import java.util.Optional;
@@ -16,6 +17,11 @@ public final class MonitorNotificationRuleBundleConfig {
      * 
      */
     private @Nullable Integer duration;
+    /**
+     * @return Whether alert bundling is enabled for this rule. **Note**: This field is in preview and is subject to change. If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+     * 
+     */
+    private @Nullable Boolean enabled;
 
     private MonitorNotificationRuleBundleConfig() {}
     /**
@@ -24,6 +30,13 @@ public final class MonitorNotificationRuleBundleConfig {
      */
     public Optional<Integer> duration() {
         return Optional.ofNullable(this.duration);
+    }
+    /**
+     * @return Whether alert bundling is enabled for this rule. **Note**: This field is in preview and is subject to change. If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+     * 
+     */
+    public Optional<Boolean> enabled() {
+        return Optional.ofNullable(this.enabled);
     }
 
     public static Builder builder() {
@@ -36,10 +49,12 @@ public final class MonitorNotificationRuleBundleConfig {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable Integer duration;
+        private @Nullable Boolean enabled;
         public Builder() {}
         public Builder(MonitorNotificationRuleBundleConfig defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.duration = defaults.duration;
+    	      this.enabled = defaults.enabled;
         }
 
         @CustomType.Setter
@@ -48,9 +63,16 @@ public final class MonitorNotificationRuleBundleConfig {
             this.duration = duration;
             return this;
         }
+        @CustomType.Setter
+        public Builder enabled(@Nullable Boolean enabled) {
+
+            this.enabled = enabled;
+            return this;
+        }
         public MonitorNotificationRuleBundleConfig build() {
             final var _resultValue = new MonitorNotificationRuleBundleConfig();
             _resultValue.duration = duration;
+            _resultValue.enabled = enabled;
             return _resultValue;
         }
     }

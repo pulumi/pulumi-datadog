@@ -639,6 +639,56 @@ namespace Pulumi.Datadog
     ///             },
     ///             new Datadog.Inputs.SyntheticsTestBrowserStepArgs
     ///             {
+    ///                 Name = "Click on the login button",
+    ///                 Type = "click",
+    ///                 Params = new Datadog.Inputs.SyntheticsTestBrowserStepParamsArgs
+    ///                 {
+    ///                     ElementUserLocator = new Datadog.Inputs.SyntheticsTestBrowserStepParamsElementUserLocatorArgs
+    ///                     {
+    ///                         FailTestOnCannotLocate = true,
+    ///                         Value = new Datadog.Inputs.SyntheticsTestBrowserStepParamsElementUserLocatorValueArgs
+    ///                         {
+    ///                             Type = "css",
+    ///                             Value = "#login-button",
+    ///                         },
+    ///                     },
+    ///                 },
+    ///             },
+    ///             new Datadog.Inputs.SyntheticsTestBrowserStepArgs
+    ///             {
+    ///                 Name = "Type a username",
+    ///                 Type = "typeText",
+    ///                 Params = new Datadog.Inputs.SyntheticsTestBrowserStepParamsArgs
+    ///                 {
+    ///                     Value = "john.doe",
+    ///                     ElementUserLocator = new Datadog.Inputs.SyntheticsTestBrowserStepParamsElementUserLocatorArgs
+    ///                     {
+    ///                         Value = new Datadog.Inputs.SyntheticsTestBrowserStepParamsElementUserLocatorValueArgs
+    ///                         {
+    ///                             Type = "xpath",
+    ///                             Value = "//input[@name='username']",
+    ///                         },
+    ///                     },
+    ///                 },
+    ///             },
+    ///             new Datadog.Inputs.SyntheticsTestBrowserStepArgs
+    ///             {
+    ///                 Name = "Click on the submit button",
+    ///                 Type = "click",
+    ///                 Params = new Datadog.Inputs.SyntheticsTestBrowserStepParamsArgs
+    ///                 {
+    ///                     Element = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///                     {
+    ///                         ["multiLocator"] = new Dictionary&lt;string, object?&gt;
+    ///                         {
+    ///                             ["ab"] = "/*[local-name()=\"html\"][1]/*[local-name()=\"body\"][1]/*[local-name()=\"button\"][1]",
+    ///                             ["co"] = "[{\"text\":\"submit\",\"textType\":\"directText\"}]",
+    ///                         },
+    ///                     }),
+    ///                 },
+    ///             },
+    ///             new Datadog.Inputs.SyntheticsTestBrowserStepArgs
+    ///             {
     ///                 Name = "Test a downloaded file",
     ///                 Type = "assertFileDownload",
     ///                 Params = new Datadog.Inputs.SyntheticsTestBrowserStepParamsArgs
@@ -682,21 +732,6 @@ namespace Pulumi.Datadog
     ///                             Value = "#simple-file-upload",
     ///                         },
     ///                     },
-    ///                     Element = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
-    ///                     {
-    ///                         ["userLocator"] = new Dictionary&lt;string, object?&gt;
-    ///                         {
-    ///                             ["failTestOnCannotLocate"] = true,
-    ///                             ["values"] = new[]
-    ///                             {
-    ///                                 new Dictionary&lt;string, object?&gt;
-    ///                                 {
-    ///                                     ["type"] = "css",
-    ///                                     ["value"] = "#simple-file-upload",
-    ///                                 },
-    ///                             },
-    ///                         },
-    ///                     }),
     ///                 },
     ///             },
     ///             new Datadog.Inputs.SyntheticsTestBrowserStepArgs
@@ -791,6 +826,24 @@ namespace Pulumi.Datadog
     ///                     {
     ///                         Delay = 100,
     ///                     },
+    ///                 },
+    ///             },
+    ///             new Datadog.Inputs.SyntheticsTestBrowserStepArgs
+    ///             {
+    ///                 Name = "Check that the video keeps playing",
+    ///                 Type = "assertVideoPlaying",
+    ///                 Params = new Datadog.Inputs.SyntheticsTestBrowserStepParamsArgs
+    ///                 {
+    ///                     ElementUserLocator = new Datadog.Inputs.SyntheticsTestBrowserStepParamsElementUserLocatorArgs
+    ///                     {
+    ///                         Value = new Datadog.Inputs.SyntheticsTestBrowserStepParamsElementUserLocatorValueArgs
+    ///                         {
+    ///                             Type = "css",
+    ///                             Value = "video",
+    ///                         },
+    ///                     },
+    ///                     KeepPlayingFor = 10,
+    ///                     FreezeThreshold = 1.5,
     ///                 },
     ///             },
     ///         },

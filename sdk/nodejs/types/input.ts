@@ -56294,7 +56294,7 @@ export interface DeploymentGateRule {
      */
     options?: pulumi.Input<inputs.DeploymentGateRuleOptions | undefined>;
     /**
-     * The rule type (e.g., 'faulty*deployment*detection', 'monitor').
+     * The rule type: 'faulty*deployment*detection', 'monitor', or 'bits*deployment*analysis'.
      */
     type: pulumi.Input<string>;
 }
@@ -62899,6 +62899,10 @@ export interface MonitorNotificationRuleBundleConfig {
      * Duration of the bundling period
      */
     duration?: pulumi.Input<number | undefined>;
+    /**
+     * Whether alert bundling is enabled for this rule. **Note**: This field is in preview and is subject to change. If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
 }
 
 export interface MonitorNotificationRuleConditionalRecipients {
@@ -63740,7 +63744,9 @@ export interface MonitorVariablesDataJobsQuery {
 
 export interface MonitorVariablesDataJobsQueryMonitorOptions {
     /**
-     * Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failedRuns` monitors with the `aastra` query dialect, a `> 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled.
+     * Deprecated compatibility option retained for existing configurations. Has no effect without organization-level enablement; contact Datadog Support before new use. Preserve existing values until a coordinated migration is available. Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failedRuns` monitors with the `aastra` query dialect, a `> 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled. **Deprecated.** Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.
+     *
+     * @deprecated Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.
      */
     alertOnEveryFailure?: pulumi.Input<boolean | undefined>;
 }
@@ -64042,6 +64048,10 @@ export interface ObservabilityPipelineConfig {
      * List of sources.
      */
     sources?: pulumi.Input<pulumi.Input<inputs.ObservabilityPipelineConfigSource>[] | undefined>;
+    /**
+     * Optional base64-encoded metadata used for UI rendering. Treat this value as opaque and do not edit it manually. Metadata returned by the API is preserved in state and sent unchanged during subsequent updates when this attribute is not configured.
+     */
+    uiMetadata?: pulumi.Input<string | undefined>;
     /**
      * Set to `true` to continue using the legacy search syntax while migrating filter queries. After migrating all queries to the new syntax, set to `false`. The legacy syntax is deprecated and will eventually be removed. Requires Observability Pipelines Worker 2.11 or later. Only applies to `logs` pipelines. This field is ignored for `metrics` pipelines. See https://docs.datadoghq.com/observability*pipelines/guide/upgrade*your*filter*queries*to*the*new*search_syntax/ for more information.
      */
@@ -69581,6 +69591,10 @@ export interface OnCallEscalationPolicyStep {
 
 export interface OnCallEscalationPolicyStepTarget {
     /**
+     * Agent target configuration. This feature is in preview. Contact Datadog Support for access.
+     */
+    agent?: pulumi.Input<inputs.OnCallEscalationPolicyStepTargetAgent | undefined>;
+    /**
      * For schedule targets, specifies which on-call user to page. Valid values: `current` (default), `previous`, `next`. Valid values are `current`, `previous`, `next`.
      */
     position?: pulumi.Input<string | undefined>;
@@ -69596,6 +69610,17 @@ export interface OnCallEscalationPolicyStepTarget {
      * Targeted user ID.
      */
     user?: pulumi.Input<string | undefined>;
+}
+
+export interface OnCallEscalationPolicyStepTargetAgent {
+    /**
+     * Server-defined display name for the agent target. This feature is in preview. Contact Datadog Support for access.
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of this resource.
+     */
+    id?: pulumi.Input<string | undefined>;
 }
 
 export interface OnCallScheduleLayer {
@@ -100738,6 +100763,25 @@ export interface RumOperationStepNode {
     query: pulumi.Input<string>;
 }
 
+export interface RumRetentionFilterCrossProductSampling {
+    /**
+     * Whether the cross-product retention filter for Session Replay is enabled. Read-only: the public API does not expose this setting for writes.
+     */
+    sessionReplayEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * The percentage (0-100) of retained sessions with an ingested replay that keep their replay data. Read-only: the public API does not expose this setting for writes.
+     */
+    sessionReplaySampleRate?: pulumi.Input<number | undefined>;
+    /**
+     * Whether the cross-product retention filter for APM traces is enabled.
+     */
+    traceEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * The percentage of retained sessions with ingested traces whose traces are indexed. Supports up to two decimal places. Value must be between 0.000000 and 100.000000.
+     */
+    traceSampleRate?: pulumi.Input<number | undefined>;
+}
+
 export interface RumRetentionQuotaCustom {
     /**
      * The time of day the quota resets, in `HH:MM` format.
@@ -102512,7 +102556,7 @@ export interface SyntheticsTestBrowserStep {
      */
     timeout?: pulumi.Input<number | undefined>;
     /**
-     * Type of the step. Valid values are `assertCurrentUrl`, `assertElementAttribute`, `assertElementContent`, `assertElementPresent`, `assertEmail`, `assertFileDownload`, `assertFromJavascript`, `assertPageContains`, `assertPageLacks`, `assertRequests`, `click`, `drag`, `drop`, `extractFromJavascript`, `extractFromEmailBody`, `extractVariable`, `goToEmailLink`, `goToUrl`, `goToUrlAndMeasureTti`, `hover`, `playSubTest`, `pressKey`, `refresh`, `runApiTest`, `scroll`, `selectOption`, `typeText`, `uploadFiles`, `wait`.
+     * Type of the step. Valid values are `assertCurrentUrl`, `assertElementAttribute`, `assertElementContent`, `assertElementPresent`, `assertEmail`, `assertFileDownload`, `assertFromJavascript`, `assertPageContains`, `assertPageLacks`, `assertRequests`, `assertVideoPlaying`, `click`, `drag`, `drop`, `extractFromJavascript`, `extractFromEmailBody`, `extractVariable`, `goToEmailLink`, `goToUrl`, `goToUrlAndMeasureTti`, `hover`, `playSubTest`, `pressKey`, `refresh`, `runApiTest`, `scroll`, `selectOption`, `typeText`, `uploadFiles`, `wait`.
      */
     type: pulumi.Input<string>;
 }
@@ -102551,11 +102595,11 @@ export interface SyntheticsTestBrowserStepParams {
      */
     dragDropOptions?: pulumi.Input<inputs.SyntheticsTestBrowserStepParamsDragDropOptions | undefined>;
     /**
-     * Element to use for the step, JSON encoded string. Refer to the examples for a usage example showing the schema.
+     * Element to use for the step, as a JSON encoded string. Use it to import an element recorded with the browser test recorder, including its `multiLocator`. Steps that interact with an element (for example `click`, `typeText`, `hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `element` or `elementUserLocator`. Refer to the examples for a usage example showing the schema.
      */
     element?: pulumi.Input<string | undefined>;
     /**
-     * Custom user selector to use for the step.
+     * Custom user selector (CSS or XPath) to use for the step. This is a shortcut to target an element with your own selector, without a recorded element. Steps that interact with an element (for example `click`, `typeText`, `hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `elementUserLocator` or `element`.
      */
     elementUserLocator?: pulumi.Input<inputs.SyntheticsTestBrowserStepParamsElementUserLocator | undefined>;
     /**
@@ -102570,6 +102614,14 @@ export interface SyntheticsTestBrowserStepParams {
      * Details of the files for an "upload files" step, JSON encoded string. Refer to the examples for a usage example showing the schema.
      */
     files?: pulumi.Input<string | undefined>;
+    /**
+     * For an "assert video playing" step, how long in seconds the video can stay frozen before the step fails, from 0.5 to 60. Only used when `keepPlayingFor` is greater than 0. Defaults to 1 second.
+     */
+    freezeThreshold?: pulumi.Input<number | undefined>;
+    /**
+     * For an "assert video playing" step, how long in whole seconds the video must keep playing, from 0 to 60. When 0 or unset, the step only checks that the video is playing.
+     */
+    keepPlayingFor?: pulumi.Input<number | undefined>;
     /**
      * Modifier to use for a "press key" step.
      */
@@ -104096,6 +104148,48 @@ export namespace aws {
 }
 
 export namespace azure {
+    export interface IntegrationOpenaiAccountAuthentication {
+        /**
+         * The bearer token authentication method configured on the account.
+         */
+        azureOpenAiIntegrationAccountBearerTokenAuth?: pulumi.Input<inputs.azure.IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth | undefined>;
+    }
+
+    export interface IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth {
+        /**
+         * The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+         */
+        authType?: pulumi.Input<string | undefined>;
+        /**
+         * Key 1 or Key 2 of the Azure OpenAI resource, found in the Azure portal under **Resource Management > Keys and Endpoint**. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+         */
+        token?: pulumi.Input<string | undefined>;
+        /**
+         * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Key 1 or Key 2 of the Azure OpenAI resource, found in the Azure portal under **Resource Management > Keys and Endpoint**. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+         */
+        tokenWo?: pulumi.Input<string | undefined>;
+        /**
+         * Version trigger for tokenWo rotation. String length must be at least 1.
+         */
+        tokenWoVersion?: pulumi.Input<string | undefined>;
+    }
+
+    export interface IntegrationOpenaiAccountSettings {
+        /**
+         * Name of the Azure OpenAI model deployment that Datadog calls for evaluations. The deployed model must support structured output.
+         */
+        deploymentId: pulumi.Input<string>;
+        /**
+         * Azure OpenAI API version used, as in the `api-version` query parameter of the deployment's Target URI.
+         */
+        modelVersion: pulumi.Input<string>;
+        /**
+         * Name of the Azure OpenAI resource, as in `https://<resource-name>.openai.azure.com`.
+         */
+        resourceId: pulumi.Input<string>;
+    }
+
     export interface IntegrationResourceProviderConfig {
         metricsEnabled: pulumi.Input<boolean>;
         namespace: pulumi.Input<string>;
@@ -104842,6 +104936,11 @@ export namespace gcp {
         filters: pulumi.Input<pulumi.Input<string>[]>;
         type: pulumi.Input<string>;
     }
+
+    export interface IntegrationStsProjectFilterConfig {
+        filters: pulumi.Input<pulumi.Input<string>[]>;
+        type: pulumi.Input<string>;
+    }
 }
 
 export namespace github {
@@ -105084,6 +105183,66 @@ export namespace nebius {
 }
 
 export namespace openai {
+    export interface IntegrationAuditLogsAccountAuthentication {
+        /**
+         * The bearer token authentication method configured on the account.
+         */
+        openAiAuditLogsIntegrationAccountBearerTokenAuth?: pulumi.Input<inputs.openai.IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth | undefined>;
+    }
+
+    export interface IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth {
+        /**
+         * The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+         */
+        authType?: pulumi.Input<string | undefined>;
+        /**
+         * OpenAI Admin API key (prefix `sk-admin-`) created by an organization owner in the OpenAI Platform under **Organization settings > Admin keys**. An invalid, revoked, or project API key, or a key without organization owner access, is rejected with a `422` response. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+         */
+        token?: pulumi.Input<string | undefined>;
+        /**
+         * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * OpenAI Admin API key (prefix `sk-admin-`) created by an organization owner in the OpenAI Platform under **Organization settings > Admin keys**. An invalid, revoked, or project API key, or a key without organization owner access, is rejected with a `422` response. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+         */
+        tokenWo?: pulumi.Input<string | undefined>;
+        /**
+         * Version trigger for tokenWo rotation. String length must be at least 1.
+         */
+        tokenWoVersion?: pulumi.Input<string | undefined>;
+    }
+
+    export interface IntegrationAuditLogsAccountDataflows {
+        /**
+         * Audit logs from the OpenAI API Platform, covering API key, project, service account, user, invite, and login activity, along with role assignments, groups, SSO and SCIM, IP allowlist, certificate, and rate limit changes. Use them to investigate administrative activity in [Log Management](https://docs.datadoghq.com/logs/) and build detections in [Cloud SIEM](https://docs.datadoghq.com/security/cloud_siem/). Requires audit logging to be enabled in the OpenAI organization. Without it, this dataflow collects no data.
+         */
+        openaiAuditLogs: pulumi.Input<inputs.openai.IntegrationAuditLogsAccountDataflowsOpenaiAuditLogs>;
+    }
+
+    export interface IntegrationAuditLogsAccountDataflowsOpenaiAuditLogs {
+        /**
+         * Whether Datadog collects this data.
+         */
+        enabled: pulumi.Input<boolean>;
+        /**
+         * Read-only collection status of a dataflow.
+         */
+        status?: pulumi.Input<inputs.openai.IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus | undefined>;
+    }
+
+    export interface IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus {
+        /**
+         * Collection health of a single dataflow.
+         */
+        health?: pulumi.Input<string | undefined>;
+        /**
+         * Human-readable detail, populated when the dataflow is not healthy.
+         */
+        message?: pulumi.Input<string | undefined>;
+        /**
+         * Time the status was last computed.
+         */
+        updatedAt?: pulumi.Input<string | undefined>;
+    }
+
     export interface IntegrationCodexAccountAuthentication {
         /**
          * The bearer token authentication method configured on the account.
@@ -105209,6 +105368,200 @@ export namespace openai {
          * ID of the Codex workspace to collect data from.
          */
         codexWorkspaceId: pulumi.Input<string>;
+    }
+
+    export interface IntegrationModelInferenceAccountAuthentication {
+        /**
+         * The bearer token authentication method configured on the account.
+         */
+        openAiModelInferenceIntegrationAccountBearerTokenAuth?: pulumi.Input<inputs.openai.IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth | undefined>;
+    }
+
+    export interface IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth {
+        /**
+         * The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+         */
+        authType?: pulumi.Input<string | undefined>;
+        /**
+         * A standard or project-scoped OpenAI API key with Write permission for model capabilities, so it can call the OpenAI chat completions endpoint. Create it under **API keys** in the [OpenAI platform](https://platform.openai.com/). Admin keys cannot call model endpoints; to collect organization usage and cost data, use the OpenAI Usage and Costs integration with an admin key. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+         */
+        token?: pulumi.Input<string | undefined>;
+        /**
+         * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * A standard or project-scoped OpenAI API key with Write permission for model capabilities, so it can call the OpenAI chat completions endpoint. Create it under **API keys** in the [OpenAI platform](https://platform.openai.com/). Admin keys cannot call model endpoints; to collect organization usage and cost data, use the OpenAI Usage and Costs integration with an admin key. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+         */
+        tokenWo?: pulumi.Input<string | undefined>;
+        /**
+         * Version trigger for tokenWo rotation. String length must be at least 1.
+         */
+        tokenWoVersion?: pulumi.Input<string | undefined>;
+    }
+
+    export interface IntegrationModelInferenceAccountDataflows {
+        /**
+         * Makes the key in `authentication` available to run evaluations in [LLM Observability](https://docs.datadoghq.com/llm_observability/).
+         */
+        openaiLlmCompletions?: pulumi.Input<inputs.openai.IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletions | undefined>;
+        /**
+         * Costs of the OpenAI project that owns the key in `authentication`. Analyze these costs in [Cloud Cost Management](https://docs.datadoghq.com/cloud_cost_management/).
+         */
+        openaiProjectCloudCostData?: pulumi.Input<inputs.openai.IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostData | undefined>;
+    }
+
+    export interface IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletions {
+        /**
+         * Whether Datadog collects this data.
+         */
+        enabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Read-only collection status of a dataflow.
+         */
+        status?: pulumi.Input<inputs.openai.IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus | undefined>;
+    }
+
+    export interface IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus {
+        /**
+         * Collection health of a single dataflow.
+         */
+        health?: pulumi.Input<string | undefined>;
+        /**
+         * Human-readable detail, populated when the dataflow is not healthy.
+         */
+        message?: pulumi.Input<string | undefined>;
+        /**
+         * Time the status was last computed.
+         */
+        updatedAt?: pulumi.Input<string | undefined>;
+    }
+
+    export interface IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostData {
+        /**
+         * Whether Datadog collects this data.
+         */
+        enabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Read-only collection status of a dataflow.
+         */
+        status?: pulumi.Input<inputs.openai.IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus | undefined>;
+    }
+
+    export interface IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus {
+        /**
+         * Collection health of a single dataflow.
+         */
+        health?: pulumi.Input<string | undefined>;
+        /**
+         * Human-readable detail, populated when the dataflow is not healthy.
+         */
+        message?: pulumi.Input<string | undefined>;
+        /**
+         * Time the status was last computed.
+         */
+        updatedAt?: pulumi.Input<string | undefined>;
+    }
+
+    export interface IntegrationModelInferenceAccountSettings {
+        /**
+         * Comma-separated list of custom tags applied to the data collected for this account, for example `team:ai,env:prod`.
+         */
+        customTags?: pulumi.Input<string | undefined>;
+    }
+
+    export interface IntegrationUsageAndCostsAccountAuthentication {
+        /**
+         * The bearer token authentication method configured on the account.
+         */
+        openAiUsageAndCostsIntegrationAccountBearerTokenAuth?: pulumi.Input<inputs.openai.IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth | undefined>;
+    }
+
+    export interface IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth {
+        /**
+         * The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+         */
+        authType?: pulumi.Input<string | undefined>;
+        /**
+         * An admin-scoped OpenAI API key. Create it on the [Admin keys page](https://platform.openai.com/settings/organization/admin-keys) of your OpenAI organization settings. Project-scoped and standard keys cannot read organization usage or costs. Admin keys cannot call model endpoints; to run evaluations in LLM Observability, use the OpenAI Model Inference integration. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+         */
+        token?: pulumi.Input<string | undefined>;
+        /**
+         * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * An admin-scoped OpenAI API key. Create it on the [Admin keys page](https://platform.openai.com/settings/organization/admin-keys) of your OpenAI organization settings. Project-scoped and standard keys cannot read organization usage or costs. Admin keys cannot call model endpoints; to run evaluations in LLM Observability, use the OpenAI Model Inference integration. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+         */
+        tokenWo?: pulumi.Input<string | undefined>;
+        /**
+         * Version trigger for tokenWo rotation. String length must be at least 1.
+         */
+        tokenWoVersion?: pulumi.Input<string | undefined>;
+    }
+
+    export interface IntegrationUsageAndCostsAccountDataflows {
+        /**
+         * OpenAI organization costs, which you can analyze in [Cloud Cost Management](https://docs.datadoghq.com/cloud_cost_management/). See [collected data](https://docs.datadoghq.com/cloud_cost_management/saas_costs/?tab=openai#data-collected) for what is included.
+         */
+        openaiCloudCostData?: pulumi.Input<inputs.openai.IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostData | undefined>;
+        /**
+         * Organization usage metrics under the `openai.*` namespace, such as `openai.completions.*`, `openai.embeddings.*`, `openai.images.*`, `openai.moderations.*`, `openai.audio_speeches.*`, `openai.audio_transcriptions.*`, `openai.code_interpreter_sessions.*`, and `openai.vector_stores.*`. This dataflow is always on and cannot be turned off, so it appears only in responses.
+         */
+        openaiUsageMetrics?: pulumi.Input<inputs.openai.IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetrics | undefined>;
+    }
+
+    export interface IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostData {
+        /**
+         * Whether Datadog collects this data.
+         */
+        enabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Read-only collection status of a dataflow.
+         */
+        status?: pulumi.Input<inputs.openai.IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus | undefined>;
+    }
+
+    export interface IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus {
+        /**
+         * Collection health of a single dataflow.
+         */
+        health?: pulumi.Input<string | undefined>;
+        /**
+         * Human-readable detail, populated when the dataflow is not healthy.
+         */
+        message?: pulumi.Input<string | undefined>;
+        /**
+         * Time the status was last computed.
+         */
+        updatedAt?: pulumi.Input<string | undefined>;
+    }
+
+    export interface IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetrics {
+        /**
+         * Whether Datadog collects this data. Always `true`, because this collection cannot be turned off.
+         */
+        enabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Read-only collection status of a dataflow.
+         */
+        status?: pulumi.Input<inputs.openai.IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus | undefined>;
+    }
+
+    export interface IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus {
+        /**
+         * Collection health of a single dataflow.
+         */
+        health?: pulumi.Input<string | undefined>;
+        /**
+         * Human-readable detail, populated when the dataflow is not healthy.
+         */
+        message?: pulumi.Input<string | undefined>;
+        /**
+         * Time the status was last computed.
+         */
+        updatedAt?: pulumi.Input<string | undefined>;
+    }
+
+    export interface IntegrationUsageAndCostsAccountSettings {
+        /**
+         * Comma-separated list of custom tags applied to the data collected for this account, for example `team:ai,env:prod`.
+         */
+        customTags?: pulumi.Input<string | undefined>;
     }
 }
 
@@ -105495,6 +105848,79 @@ export namespace snowflake {
          * Snowflake user Datadog authenticates as.
          */
         username: pulumi.Input<string>;
+    }
+}
+
+export namespace temporal {
+    export interface IntegrationCloudOpenmetricsAccountAuthentication {
+        /**
+         * The bearer token authentication method configured on the account.
+         */
+        temporalCloudOpenMetricsIntegrationAccountBearerTokenAuth?: pulumi.Input<inputs.temporal.IntegrationCloudOpenmetricsAccountAuthenticationTemporalCloudOpenMetricsIntegrationAccountBearerTokenAuth | undefined>;
+    }
+
+    export interface IntegrationCloudOpenmetricsAccountAuthenticationTemporalCloudOpenMetricsIntegrationAccountBearerTokenAuth {
+        /**
+         * The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+         */
+        authType?: pulumi.Input<string | undefined>;
+        /**
+         * Secret token used to authenticate with Temporal Cloud. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+         */
+        token?: pulumi.Input<string | undefined>;
+        /**
+         * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Secret token used to authenticate with Temporal Cloud. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+         */
+        tokenWo?: pulumi.Input<string | undefined>;
+        /**
+         * Version trigger for tokenWo rotation. String length must be at least 1.
+         */
+        tokenWoVersion?: pulumi.Input<string | undefined>;
+    }
+
+    export interface IntegrationCloudOpenmetricsAccountDataflows {
+        /**
+         * Temporal Cloud operational metrics for your namespaces, workflows, and task queues, such as workflow and activity rates, task polling, and service request latency, collected from Temporal Cloud's OpenMetrics endpoint. This is the integration's only collection: it is always on and cannot be turned off, which is why it appears only in responses.
+         */
+        temporalCloudOpenmetricsMetrics?: pulumi.Input<inputs.temporal.IntegrationCloudOpenmetricsAccountDataflowsTemporalCloudOpenmetricsMetrics | undefined>;
+    }
+
+    export interface IntegrationCloudOpenmetricsAccountDataflowsTemporalCloudOpenmetricsMetrics {
+        /**
+         * Whether Datadog collects this data. Always `true`, because this collection cannot be turned off.
+         */
+        enabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Read-only collection status of a dataflow.
+         */
+        status?: pulumi.Input<inputs.temporal.IntegrationCloudOpenmetricsAccountDataflowsTemporalCloudOpenmetricsMetricsStatus | undefined>;
+    }
+
+    export interface IntegrationCloudOpenmetricsAccountDataflowsTemporalCloudOpenmetricsMetricsStatus {
+        /**
+         * Collection health of a single dataflow.
+         */
+        health?: pulumi.Input<string | undefined>;
+        /**
+         * Human-readable detail, populated when the dataflow is not healthy.
+         */
+        message?: pulumi.Input<string | undefined>;
+        /**
+         * Time the status was last computed.
+         */
+        updatedAt?: pulumi.Input<string | undefined>;
+    }
+
+    export interface IntegrationCloudOpenmetricsAccountSettings {
+        /**
+         * When enabled, Datadog collects Temporal Cloud's [opt-in labels](https://docs.temporal.io/cloud/metrics/openmetrics/metrics-reference#opt-in-labels) (activity type, worker deployment name, and worker build ID) for more granularity on your existing metrics. Enabling them may increase metric collection latency.
+         */
+        includeOptInLabels?: pulumi.Input<boolean | undefined>;
+        /**
+         * Comma-separated list of Temporal Cloud namespaces to collect metrics for. An entry can use `*` as a wildcard. For example, `prod-*` matches every namespace starting with `prod-`. Empty or absent when metrics are collected for all namespaces.
+         */
+        namespacesToInclude?: pulumi.Input<string | undefined>;
     }
 }
 

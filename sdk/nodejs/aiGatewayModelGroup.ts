@@ -24,6 +24,13 @@ import * as utilities from "./utilities";
  *     allowFastMode: false,
  *     maxReasoningLevel: "high",
  * });
+ * // A time-limited trial: the model group stops granting access at expires_at.
+ * // Remove expires_at to make it permanent, or move it to extend the trial.
+ * const trial = new datadog.AiGatewayModelGroup("trial", {
+ *     name: "Opus trial",
+ *     providerIds: [3],
+ *     expiresAt: "2027-01-31T17:00:00Z",
+ * });
  * ```
  *
  * ## Import
@@ -78,6 +85,14 @@ export class AiGatewayModelGroup extends pulumi.CustomResource {
      */
     declare public readonly allowFastMode: pulumi.Output<boolean>;
     /**
+     * Whether `expiresAt` has passed. An expired model group grants no access until `expiresAt` is moved or removed.
+     */
+    declare public /*out*/ readonly expired: pulumi.Output<boolean>;
+    /**
+     * RFC 3339 time when the model group stops granting access, such as `2027-01-31T17:00:00Z`, for a time-limited trial. The API stores it in UTC at whole-second precision. It must be in the future when the model group is created; setting a past time on an existing model group expires it immediately. Remove the attribute to make the model group permanent again. Not supported on the default model group.
+     */
+    declare public readonly expiresAt: pulumi.Output<string | undefined>;
+    /**
      * Maximum reasoning level permitted for requests that use the group. No group-specific limit applies when unset. Valid values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`.
      */
     declare public readonly maxReasoningLevel: pulumi.Output<string | undefined>;
@@ -112,6 +127,8 @@ export class AiGatewayModelGroup extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as AiGatewayModelGroupState | undefined;
             resourceInputs["allowFastMode"] = state?.allowFastMode;
+            resourceInputs["expired"] = state?.expired;
+            resourceInputs["expiresAt"] = state?.expiresAt;
             resourceInputs["maxReasoningLevel"] = state?.maxReasoningLevel;
             resourceInputs["modelIds"] = state?.modelIds;
             resourceInputs["name"] = state?.name;
@@ -123,11 +140,13 @@ export class AiGatewayModelGroup extends pulumi.CustomResource {
                 throw new Error("Missing required property 'name'");
             }
             resourceInputs["allowFastMode"] = args?.allowFastMode;
+            resourceInputs["expiresAt"] = args?.expiresAt;
             resourceInputs["maxReasoningLevel"] = args?.maxReasoningLevel;
             resourceInputs["modelIds"] = args?.modelIds;
             resourceInputs["name"] = args?.name;
             resourceInputs["providerIds"] = args?.providerIds;
             resourceInputs["routingRuleSlugs"] = args?.routingRuleSlugs;
+            resourceInputs["expired"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(AiGatewayModelGroup.__pulumiType, name, resourceInputs, opts);
@@ -142,6 +161,14 @@ export interface AiGatewayModelGroupState {
      * Whether fast mode is allowed for the models and routing rules in the group. Defaults to `true`.
      */
     allowFastMode?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether `expiresAt` has passed. An expired model group grants no access until `expiresAt` is moved or removed.
+     */
+    expired?: pulumi.Input<boolean | undefined>;
+    /**
+     * RFC 3339 time when the model group stops granting access, such as `2027-01-31T17:00:00Z`, for a time-limited trial. The API stores it in UTC at whole-second precision. It must be in the future when the model group is created; setting a past time on an existing model group expires it immediately. Remove the attribute to make the model group permanent again. Not supported on the default model group.
+     */
+    expiresAt?: pulumi.Input<string | undefined>;
     /**
      * Maximum reasoning level permitted for requests that use the group. No group-specific limit applies when unset. Valid values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`.
      */
@@ -172,6 +199,10 @@ export interface AiGatewayModelGroupArgs {
      * Whether fast mode is allowed for the models and routing rules in the group. Defaults to `true`.
      */
     allowFastMode?: pulumi.Input<boolean | undefined>;
+    /**
+     * RFC 3339 time when the model group stops granting access, such as `2027-01-31T17:00:00Z`, for a time-limited trial. The API stores it in UTC at whole-second precision. It must be in the future when the model group is created; setting a past time on an existing model group expires it immediately. Remove the attribute to make the model group permanent again. Not supported on the default model group.
+     */
+    expiresAt?: pulumi.Input<string | undefined>;
     /**
      * Maximum reasoning level permitted for requests that use the group. No group-specific limit applies when unset. Valid values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`.
      */

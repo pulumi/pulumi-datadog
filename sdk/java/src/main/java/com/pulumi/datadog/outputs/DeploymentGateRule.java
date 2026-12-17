@@ -35,7 +35,7 @@ public final class DeploymentGateRule {
      */
     private @Nullable DeploymentGateRuleOptions options;
     /**
-     * @return The rule type (e.g., &#39;faulty*deployment*detection&#39;, &#39;monitor&#39;).
+     * @return The rule type: &#39;faulty*deployment*detection&#39;, &#39;monitor&#39;, or &#39;bits*deployment*analysis&#39;.
      * 
      */
     private String type;
@@ -70,7 +70,7 @@ public final class DeploymentGateRule {
         return Optional.ofNullable(this.options);
     }
     /**
-     * @return The rule type (e.g., &#39;faulty*deployment*detection&#39;, &#39;monitor&#39;).
+     * @return The rule type: &#39;faulty*deployment*detection&#39;, &#39;monitor&#39;, or &#39;bits*deployment*analysis&#39;.
      * 
      */
     public String type() {

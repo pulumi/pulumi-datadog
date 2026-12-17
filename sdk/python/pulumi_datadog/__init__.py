@@ -152,6 +152,7 @@ from .github_oidc_identity_mapping import *
 from .github_oidc_intake_mapping import *
 from .governance_control import *
 from .hcp_terraform_identity_mapping import *
+from .historical_metrics_configuration import *
 from .incident_notification_rule import *
 from .incident_notification_template import *
 from .incident_postmortem_template import *
@@ -314,6 +315,8 @@ if typing.TYPE_CHECKING:
     slack = __slack
     import pulumi_datadog.snowflake as __snowflake
     snowflake = __snowflake
+    import pulumi_datadog.temporal as __temporal
+    temporal = __temporal
     import pulumi_datadog.twilio as __twilio
     twilio = __twilio
 else:
@@ -338,6 +341,7 @@ else:
     pagerduty = _utilities.lazy_import('pulumi_datadog.pagerduty')
     slack = _utilities.lazy_import('pulumi_datadog.slack')
     snowflake = _utilities.lazy_import('pulumi_datadog.snowflake')
+    temporal = _utilities.lazy_import('pulumi_datadog.temporal')
     twilio = _utilities.lazy_import('pulumi_datadog.twilio')
 
 _utilities.register(
@@ -389,6 +393,14 @@ _utilities.register(
   "fqn": "pulumi_datadog.azure",
   "classes": {
    "datadog:azure/integration:Integration": "Integration"
+  }
+ },
+ {
+  "pkg": "datadog",
+  "mod": "azure/integrationOpenaiAccount",
+  "fqn": "pulumi_datadog.azure",
+  "classes": {
+   "datadog:azure/integrationOpenaiAccount:IntegrationOpenaiAccount": "IntegrationOpenaiAccount"
   }
  },
  {
@@ -941,6 +953,14 @@ _utilities.register(
   "fqn": "pulumi_datadog",
   "classes": {
    "datadog:index/hcpTerraformIdentityMapping:HcpTerraformIdentityMapping": "HcpTerraformIdentityMapping"
+  }
+ },
+ {
+  "pkg": "datadog",
+  "mod": "index/historicalMetricsConfiguration",
+  "fqn": "pulumi_datadog",
+  "classes": {
+   "datadog:index/historicalMetricsConfiguration:HistoricalMetricsConfiguration": "HistoricalMetricsConfiguration"
   }
  },
  {
@@ -1881,10 +1901,34 @@ _utilities.register(
  },
  {
   "pkg": "datadog",
+  "mod": "openai/integrationAuditLogsAccount",
+  "fqn": "pulumi_datadog.openai",
+  "classes": {
+   "datadog:openai/integrationAuditLogsAccount:IntegrationAuditLogsAccount": "IntegrationAuditLogsAccount"
+  }
+ },
+ {
+  "pkg": "datadog",
   "mod": "openai/integrationCodexAccount",
   "fqn": "pulumi_datadog.openai",
   "classes": {
    "datadog:openai/integrationCodexAccount:IntegrationCodexAccount": "IntegrationCodexAccount"
+  }
+ },
+ {
+  "pkg": "datadog",
+  "mod": "openai/integrationModelInferenceAccount",
+  "fqn": "pulumi_datadog.openai",
+  "classes": {
+   "datadog:openai/integrationModelInferenceAccount:IntegrationModelInferenceAccount": "IntegrationModelInferenceAccount"
+  }
+ },
+ {
+  "pkg": "datadog",
+  "mod": "openai/integrationUsageAndCostsAccount",
+  "fqn": "pulumi_datadog.openai",
+  "classes": {
+   "datadog:openai/integrationUsageAndCostsAccount:IntegrationUsageAndCostsAccount": "IntegrationUsageAndCostsAccount"
   }
  },
  {
@@ -1925,6 +1969,14 @@ _utilities.register(
   "fqn": "pulumi_datadog.snowflake",
   "classes": {
    "datadog:snowflake/integrationAccount:IntegrationAccount": "IntegrationAccount"
+  }
+ },
+ {
+  "pkg": "datadog",
+  "mod": "temporal/integrationCloudOpenmetricsAccount",
+  "fqn": "pulumi_datadog.temporal",
+  "classes": {
+   "datadog:temporal/integrationCloudOpenmetricsAccount:IntegrationCloudOpenmetricsAccount": "IntegrationCloudOpenmetricsAccount"
   }
  },
  {

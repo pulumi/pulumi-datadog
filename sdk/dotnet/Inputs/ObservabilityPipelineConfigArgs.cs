@@ -61,6 +61,12 @@ namespace Pulumi.Datadog.Inputs
         }
 
         /// <summary>
+        /// Optional base64-encoded metadata used for UI rendering. Treat this value as opaque and do not edit it manually. Metadata returned by the API is preserved in state and sent unchanged during subsequent updates when this attribute is not configured.
+        /// </summary>
+        [Input("uiMetadata")]
+        public Input<string>? UiMetadata { get; set; }
+
+        /// <summary>
         /// Set to `True` to continue using the legacy search syntax while migrating filter queries. After migrating all queries to the new syntax, set to `False`. The legacy syntax is deprecated and will eventually be removed. Requires Observability Pipelines Worker 2.11 or later. Only applies to `Logs` pipelines. This field is ignored for `Metrics` pipelines. See https://docs.datadoghq.com/observability*pipelines/guide/upgrade*your*filter*queries*to*the*new*search_syntax/ for more information.
         /// </summary>
         [Input("useLegacySearchSyntax")]

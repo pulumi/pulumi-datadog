@@ -42,6 +42,18 @@ namespace Pulumi.Datadog
     ///         MaxReasoningLevel = "high",
     ///     });
     /// 
+    ///     // A time-limited trial: the model group stops granting access at expires_at.
+    ///     // Remove expires_at to make it permanent, or move it to extend the trial.
+    ///     var trial = new Datadog.AiGatewayModelGroup("trial", new()
+    ///     {
+    ///         Name = "Opus trial",
+    ///         ProviderIds = new[]
+    ///         {
+    ///             3,
+    ///         },
+    ///         ExpiresAt = "2027-01-31T17:00:00Z",
+    ///     });
+    /// 
     /// });
     /// ```
     /// 
@@ -61,6 +73,18 @@ namespace Pulumi.Datadog
         /// </summary>
         [Output("allowFastMode")]
         public Output<bool> AllowFastMode { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether `ExpiresAt` has passed. An expired model group grants no access until `ExpiresAt` is moved or removed.
+        /// </summary>
+        [Output("expired")]
+        public Output<bool> Expired { get; private set; } = null!;
+
+        /// <summary>
+        /// RFC 3339 time when the model group stops granting access, such as `2027-01-31T17:00:00Z`, for a time-limited trial. The API stores it in UTC at whole-second precision. It must be in the future when the model group is created; setting a past time on an existing model group expires it immediately. Remove the attribute to make the model group permanent again. Not supported on the default model group.
+        /// </summary>
+        [Output("expiresAt")]
+        public Output<string?> ExpiresAt { get; private set; } = null!;
 
         /// <summary>
         /// Maximum reasoning level permitted for requests that use the group. No group-specific limit applies when unset. Valid values are `None`, `Minimal`, `Low`, `Medium`, `High`, `Xhigh`, `Max`.
@@ -145,6 +169,12 @@ namespace Pulumi.Datadog
         public Input<bool>? AllowFastMode { get; set; }
 
         /// <summary>
+        /// RFC 3339 time when the model group stops granting access, such as `2027-01-31T17:00:00Z`, for a time-limited trial. The API stores it in UTC at whole-second precision. It must be in the future when the model group is created; setting a past time on an existing model group expires it immediately. Remove the attribute to make the model group permanent again. Not supported on the default model group.
+        /// </summary>
+        [Input("expiresAt")]
+        public Input<string>? ExpiresAt { get; set; }
+
+        /// <summary>
         /// Maximum reasoning level permitted for requests that use the group. No group-specific limit applies when unset. Valid values are `None`, `Minimal`, `Low`, `Medium`, `High`, `Xhigh`, `Max`.
         /// </summary>
         [Input("maxReasoningLevel")]
@@ -205,6 +235,18 @@ namespace Pulumi.Datadog
         /// </summary>
         [Input("allowFastMode")]
         public Input<bool>? AllowFastMode { get; set; }
+
+        /// <summary>
+        /// Whether `ExpiresAt` has passed. An expired model group grants no access until `ExpiresAt` is moved or removed.
+        /// </summary>
+        [Input("expired")]
+        public Input<bool>? Expired { get; set; }
+
+        /// <summary>
+        /// RFC 3339 time when the model group stops granting access, such as `2027-01-31T17:00:00Z`, for a time-limited trial. The API stores it in UTC at whole-second precision. It must be in the future when the model group is created; setting a past time on an existing model group expires it immediately. Remove the attribute to make the model group permanent again. Not supported on the default model group.
+        /// </summary>
+        [Input("expiresAt")]
+        public Input<string>? ExpiresAt { get; set; }
 
         /// <summary>
         /// Maximum reasoning level permitted for requests that use the group. No group-specific limit applies when unset. Valid values are `None`, `Minimal`, `Low`, `Medium`, `High`, `Xhigh`, `Max`.

@@ -9,27 +9,6 @@ import * as utilities from "../utilities";
 /**
  * Provides a Datadog IntegrationAwsAccountCcmConfig resource. This can be used to create and manage Cloud Cost Management configuration for an AWS Account Integration.
  *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as datadog from "@pulumi/datadog";
- *
- * // Create new integration_aws_account_ccm_config resource
- * const foo = new datadog.aws.IntegrationAccountCcmConfig("foo", {
- *     awsAccountConfigId: "00000000-0000-0000-0000-000000000000",
- *     ccmConfig: [{
- *         dataExportConfigs: [{
- *             reportName: "cost-and-usage-report",
- *             reportPrefix: "reports",
- *             reportType: "CUR2.0",
- *             bucketName: "billing",
- *             bucketRegion: "us-east-1",
- *         }],
- *     }],
- * });
- * ```
- *
  * ## Import
  *
  * The `pulumi import` command can be used, for example:
@@ -82,6 +61,10 @@ export class IntegrationAccountCcmConfig extends pulumi.CustomResource {
      */
     declare public readonly awsAccountConfigId: pulumi.Output<string>;
     declare public readonly ccmConfig: pulumi.Output<outputs.aws.IntegrationAccountCcmConfigCcmConfig | undefined>;
+    /**
+     * ID of the Legacy CUR cloud account (the `id` of its `datadog.AwsCurConfig` resource) to migrate to this CUR 2.0 configuration. Only used when the resource is created: Datadog copies the account's history and archives the Legacy CUR account when the migration completes. Changing it later has no effect. Value must be at least 1.
+     */
+    declare public readonly migrateFromCloudAccountId: pulumi.Output<number | undefined>;
 
     /**
      * Create a IntegrationAccountCcmConfig resource with the given unique name, arguments, and options.
@@ -98,6 +81,7 @@ export class IntegrationAccountCcmConfig extends pulumi.CustomResource {
             const state = argsOrState as IntegrationAccountCcmConfigState | undefined;
             resourceInputs["awsAccountConfigId"] = state?.awsAccountConfigId;
             resourceInputs["ccmConfig"] = state?.ccmConfig;
+            resourceInputs["migrateFromCloudAccountId"] = state?.migrateFromCloudAccountId;
         } else {
             const args = argsOrState as IntegrationAccountCcmConfigArgs | undefined;
             if (args?.awsAccountConfigId === undefined && !opts.urn) {
@@ -105,6 +89,7 @@ export class IntegrationAccountCcmConfig extends pulumi.CustomResource {
             }
             resourceInputs["awsAccountConfigId"] = args?.awsAccountConfigId;
             resourceInputs["ccmConfig"] = args?.ccmConfig;
+            resourceInputs["migrateFromCloudAccountId"] = args?.migrateFromCloudAccountId;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(IntegrationAccountCcmConfig.__pulumiType, name, resourceInputs, opts);
@@ -120,6 +105,10 @@ export interface IntegrationAccountCcmConfigState {
      */
     awsAccountConfigId?: pulumi.Input<string | undefined>;
     ccmConfig?: pulumi.Input<inputs.aws.IntegrationAccountCcmConfigCcmConfig | undefined>;
+    /**
+     * ID of the Legacy CUR cloud account (the `id` of its `datadog.AwsCurConfig` resource) to migrate to this CUR 2.0 configuration. Only used when the resource is created: Datadog copies the account's history and archives the Legacy CUR account when the migration completes. Changing it later has no effect. Value must be at least 1.
+     */
+    migrateFromCloudAccountId?: pulumi.Input<number | undefined>;
 }
 
 /**
@@ -131,4 +120,8 @@ export interface IntegrationAccountCcmConfigArgs {
      */
     awsAccountConfigId: pulumi.Input<string>;
     ccmConfig?: pulumi.Input<inputs.aws.IntegrationAccountCcmConfigCcmConfig | undefined>;
+    /**
+     * ID of the Legacy CUR cloud account (the `id` of its `datadog.AwsCurConfig` resource) to migrate to this CUR 2.0 configuration. Only used when the resource is created: Datadog copies the account's history and archives the Legacy CUR account when the migration completes. Changing it later has no effect. Value must be at least 1.
+     */
+    migrateFromCloudAccountId?: pulumi.Input<number | undefined>;
 }

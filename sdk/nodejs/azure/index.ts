@@ -10,6 +10,11 @@ export type Integration = import("./integration").Integration;
 export const Integration: typeof import("./integration").Integration = null as any;
 utilities.lazyLoad(exports, ["Integration"], () => require("./integration"));
 
+export { IntegrationOpenaiAccountArgs, IntegrationOpenaiAccountState } from "./integrationOpenaiAccount";
+export type IntegrationOpenaiAccount = import("./integrationOpenaiAccount").IntegrationOpenaiAccount;
+export const IntegrationOpenaiAccount: typeof import("./integrationOpenaiAccount").IntegrationOpenaiAccount = null as any;
+utilities.lazyLoad(exports, ["IntegrationOpenaiAccount"], () => require("./integrationOpenaiAccount"));
+
 
 const _module = {
     version: utilities.getVersion(),
@@ -17,9 +22,12 @@ const _module = {
         switch (type) {
             case "datadog:azure/integration:Integration":
                 return new Integration(name, <any>undefined, { urn })
+            case "datadog:azure/integrationOpenaiAccount:IntegrationOpenaiAccount":
+                return new IntegrationOpenaiAccount(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
     },
 };
 pulumi.runtime.registerResourceModule("datadog", "azure/integration", _module)
+pulumi.runtime.registerResourceModule("datadog", "azure/integrationOpenaiAccount", _module)

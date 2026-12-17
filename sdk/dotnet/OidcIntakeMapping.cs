@@ -16,6 +16,12 @@ namespace Pulumi.Datadog
     public partial class OidcIntakeMapping : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// Workload capabilities enabled on the intake mapping. Supported values are `ParEnrollment` (Private Action Runner enrollment; adding or removing it requires the `OnPremRunnerWrite` permission in addition to the permission to edit the mapping) and `RemoteConfig` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `RemoteConfig` when enabling `ParEnrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+        /// </summary>
+        [Output("capabilities")]
+        public Output<ImmutableArray<string>> Capabilities { get; private set; } = null!;
+
+        /// <summary>
         /// Claim conditions that a token must match. A mapping uses either `ClaimMatchers` or `IdentityPattern`.
         /// </summary>
         [Output("claimMatchers")]
@@ -80,6 +86,18 @@ namespace Pulumi.Datadog
 
     public sealed class OidcIntakeMappingArgs : global::Pulumi.ResourceArgs
     {
+        [Input("capabilities")]
+        private InputList<string>? _capabilities;
+
+        /// <summary>
+        /// Workload capabilities enabled on the intake mapping. Supported values are `ParEnrollment` (Private Action Runner enrollment; adding or removing it requires the `OnPremRunnerWrite` permission in addition to the permission to edit the mapping) and `RemoteConfig` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `RemoteConfig` when enabling `ParEnrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+        /// </summary>
+        public InputList<string> Capabilities
+        {
+            get => _capabilities ?? (_capabilities = new InputList<string>());
+            set => _capabilities = value;
+        }
+
         [Input("claimMatchers")]
         private InputList<Inputs.OidcIntakeMappingClaimMatcherArgs>? _claimMatchers;
 
@@ -113,6 +131,18 @@ namespace Pulumi.Datadog
 
     public sealed class OidcIntakeMappingState : global::Pulumi.ResourceArgs
     {
+        [Input("capabilities")]
+        private InputList<string>? _capabilities;
+
+        /// <summary>
+        /// Workload capabilities enabled on the intake mapping. Supported values are `ParEnrollment` (Private Action Runner enrollment; adding or removing it requires the `OnPremRunnerWrite` permission in addition to the permission to edit the mapping) and `RemoteConfig` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `RemoteConfig` when enabling `ParEnrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+        /// </summary>
+        public InputList<string> Capabilities
+        {
+            get => _capabilities ?? (_capabilities = new InputList<string>());
+            set => _capabilities = value;
+        }
+
         [Input("claimMatchers")]
         private InputList<Inputs.OidcIntakeMappingClaimMatcherGetArgs>? _claimMatchers;
 

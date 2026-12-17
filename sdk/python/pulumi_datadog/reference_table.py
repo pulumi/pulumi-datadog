@@ -23,6 +23,7 @@ class ReferenceTableArgs:
     def __init__(__self__, *,
                  source: pulumi.Input[_builtins.str],
                  table_name: pulumi.Input[_builtins.str],
+                 additional_properties: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  file_metadata: pulumi.Input[Optional['ReferenceTableFileMetadataArgs']] = None,
                  schema: pulumi.Input[Optional['ReferenceTableSchemaArgs']] = None,
@@ -32,6 +33,7 @@ class ReferenceTableArgs:
 
         :param pulumi.Input[_builtins.str] source: The source type for the reference table. Valid values are `S3`, `GCS`, `AZURE`.
         :param pulumi.Input[_builtins.str] table_name: The name of the reference table. This must be unique within your organization.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_properties: Additional string attributes to send when creating the reference table. Entries cannot override modeled request attributes or be added, changed, or removed after creation. The API does not return these values, so Terraform retains the configured map in state and leaves it unset when importing a table.
         :param pulumi.Input[_builtins.str] description: The description of the reference table.
         :param pulumi.Input['ReferenceTableFileMetadataArgs'] file_metadata: Configuration for cloud storage file access and sync settings.
         :param pulumi.Input['ReferenceTableSchemaArgs'] schema: The schema definition for the reference table, including field definitions and primary keys. This block is required. Schema is only set on create; updates are derived from the file asynchronously.
@@ -39,6 +41,8 @@ class ReferenceTableArgs:
         """
         pulumi.set(__self__, "source", source)
         pulumi.set(__self__, "table_name", table_name)
+        if additional_properties is not None:
+            pulumi.set(__self__, "additional_properties", additional_properties)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if file_metadata is not None:
@@ -71,6 +75,18 @@ class ReferenceTableArgs:
     @table_name.setter
     def table_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "table_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalProperties")
+    def additional_properties(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional string attributes to send when creating the reference table. Entries cannot override modeled request attributes or be added, changed, or removed after creation. The API does not return these values, so Terraform retains the configured map in state and leaves it unset when importing a table.
+        """
+        return pulumi.get(self, "additional_properties")
+
+    @additional_properties.setter
+    def additional_properties(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_properties", value)
 
     @_builtins.property
     @pulumi.getter
@@ -124,6 +140,7 @@ class ReferenceTableArgs:
 @pulumi.input_type
 class _ReferenceTableState:
     def __init__(__self__, *,
+                 additional_properties: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  created_by: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  file_metadata: pulumi.Input[Optional['ReferenceTableFileMetadataArgs']] = None,
@@ -138,6 +155,7 @@ class _ReferenceTableState:
         """
         Input properties used for looking up and filtering ReferenceTable resources.
 
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_properties: Additional string attributes to send when creating the reference table. Entries cannot override modeled request attributes or be added, changed, or removed after creation. The API does not return these values, so Terraform retains the configured map in state and leaves it unset when importing a table.
         :param pulumi.Input[_builtins.str] created_by: UUID of the user who created the reference table.
         :param pulumi.Input[_builtins.str] description: The description of the reference table.
         :param pulumi.Input['ReferenceTableFileMetadataArgs'] file_metadata: Configuration for cloud storage file access and sync settings.
@@ -150,6 +168,8 @@ class _ReferenceTableState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A list of tags to associate with the reference table.
         :param pulumi.Input[_builtins.str] updated_at: The timestamp of the last update to the reference table in ISO 8601 format.
         """
+        if additional_properties is not None:
+            pulumi.set(__self__, "additional_properties", additional_properties)
         if created_by is not None:
             pulumi.set(__self__, "created_by", created_by)
         if description is not None:
@@ -172,6 +192,18 @@ class _ReferenceTableState:
             pulumi.set(__self__, "tags", tags)
         if updated_at is not None:
             pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalProperties")
+    def additional_properties(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional string attributes to send when creating the reference table. Entries cannot override modeled request attributes or be added, changed, or removed after creation. The API does not return these values, so Terraform retains the configured map in state and leaves it unset when importing a table.
+        """
+        return pulumi.get(self, "additional_properties")
+
+    @additional_properties.setter
+    def additional_properties(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_properties", value)
 
     @_builtins.property
     @pulumi.getter(name="createdBy")
@@ -312,6 +344,7 @@ class ReferenceTable(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 additional_properties: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  file_metadata: pulumi.Input[Optional[Union['ReferenceTableFileMetadataArgs', 'ReferenceTableFileMetadataArgsDict', 'outputs.ReferenceTableFileMetadata']]] = None,
                  schema: pulumi.Input[Optional[Union['ReferenceTableSchemaArgs', 'ReferenceTableSchemaArgsDict', 'outputs.ReferenceTableSchema']]] = None,
@@ -423,6 +456,7 @@ class ReferenceTable(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_properties: Additional string attributes to send when creating the reference table. Entries cannot override modeled request attributes or be added, changed, or removed after creation. The API does not return these values, so Terraform retains the configured map in state and leaves it unset when importing a table.
         :param pulumi.Input[_builtins.str] description: The description of the reference table.
         :param pulumi.Input[Union['ReferenceTableFileMetadataArgs', 'ReferenceTableFileMetadataArgsDict', 'outputs.ReferenceTableFileMetadata']] file_metadata: Configuration for cloud storage file access and sync settings.
         :param pulumi.Input[Union['ReferenceTableSchemaArgs', 'ReferenceTableSchemaArgsDict', 'outputs.ReferenceTableSchema']] schema: The schema definition for the reference table, including field definitions and primary keys. This block is required. Schema is only set on create; updates are derived from the file asynchronously.
@@ -553,6 +587,7 @@ class ReferenceTable(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 additional_properties: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  file_metadata: pulumi.Input[Optional[Union['ReferenceTableFileMetadataArgs', 'ReferenceTableFileMetadataArgsDict', 'outputs.ReferenceTableFileMetadata']]] = None,
                  schema: pulumi.Input[Optional[Union['ReferenceTableSchemaArgs', 'ReferenceTableSchemaArgsDict', 'outputs.ReferenceTableSchema']]] = None,
@@ -568,6 +603,7 @@ class ReferenceTable(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = ReferenceTableArgs.__new__(ReferenceTableArgs)
 
+            __props__.__dict__["additional_properties"] = additional_properties
             __props__.__dict__["description"] = description
             __props__.__dict__["file_metadata"] = file_metadata
             __props__.__dict__["schema"] = schema
@@ -593,6 +629,7 @@ class ReferenceTable(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            additional_properties: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             created_by: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             file_metadata: pulumi.Input[Optional[Union['ReferenceTableFileMetadataArgs', 'ReferenceTableFileMetadataArgsDict', 'outputs.ReferenceTableFileMetadata']]] = None,
@@ -611,6 +648,7 @@ class ReferenceTable(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_properties: Additional string attributes to send when creating the reference table. Entries cannot override modeled request attributes or be added, changed, or removed after creation. The API does not return these values, so Terraform retains the configured map in state and leaves it unset when importing a table.
         :param pulumi.Input[_builtins.str] created_by: UUID of the user who created the reference table.
         :param pulumi.Input[_builtins.str] description: The description of the reference table.
         :param pulumi.Input[Union['ReferenceTableFileMetadataArgs', 'ReferenceTableFileMetadataArgsDict', 'outputs.ReferenceTableFileMetadata']] file_metadata: Configuration for cloud storage file access and sync settings.
@@ -627,6 +665,7 @@ class ReferenceTable(pulumi.CustomResource):
 
         __props__ = _ReferenceTableState.__new__(_ReferenceTableState)
 
+        __props__.__dict__["additional_properties"] = additional_properties
         __props__.__dict__["created_by"] = created_by
         __props__.__dict__["description"] = description
         __props__.__dict__["file_metadata"] = file_metadata
@@ -643,6 +682,7 @@ class ReferenceTable(pulumi.CustomResource):
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            additional_properties: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             created_by: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             file_metadata: pulumi.Input[Optional[Union['ReferenceTableFileMetadataArgs', 'ReferenceTableFileMetadataArgsDict', 'outputs.ReferenceTableFileMetadata']]] = None,
@@ -655,6 +695,7 @@ class ReferenceTable(pulumi.CustomResource):
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["additionalProperties"] = additional_properties
         __props__["createdBy"] = created_by
         __props__["description"] = description
         __props__["fileMetadata"] = file_metadata
@@ -667,6 +708,14 @@ class ReferenceTable(pulumi.CustomResource):
         __props__["tags"] = tags
         __props__["updatedAt"] = updated_at
         return pulumi.runtime.exists_resource(None, 'datadog:index/referenceTable:ReferenceTable', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter(name="additionalProperties")
+    def additional_properties(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
+        """
+        Additional string attributes to send when creating the reference table. Entries cannot override modeled request attributes or be added, changed, or removed after creation. The API does not return these values, so Terraform retains the configured map in state and leaves it unset when importing a table.
+        """
+        return pulumi.get(self, "additional_properties")
 
     @_builtins.property
     @pulumi.getter(name="createdBy")

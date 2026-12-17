@@ -13,9 +13,10 @@ namespace Pulumi.Datadog.Inputs
     public sealed class MonitorVariablesDataJobsQueryMonitorOptionsGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Alert separately for each failed run instead of on the count of trailing failures. Only supported for `FailedRuns` monitors with the `Aastra` query dialect, a `&gt; 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled.
+        /// Deprecated compatibility option retained for existing configurations. Has no effect without organization-level enablement; contact Datadog Support before new use. Preserve existing values until a coordinated migration is available. Alert separately for each failed run instead of on the count of trailing failures. Only supported for `FailedRuns` monitors with the `Aastra` query dialect, a `&gt; 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled. **Deprecated.** Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.
         /// </summary>
         [Input("alertOnEveryFailure")]
+        [Obsolete(@"Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.")]
         public Input<bool>? AlertOnEveryFailure { get; set; }
 
         public MonitorVariablesDataJobsQueryMonitorOptionsGetArgs()

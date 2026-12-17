@@ -22,17 +22,21 @@ __all__ = ['OidcIntakeMappingArgs', 'OidcIntakeMapping']
 class OidcIntakeMappingArgs:
     def __init__(__self__, *,
                  provider_id: pulumi.Input[_builtins.str],
+                 capabilities: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  claim_matchers: pulumi.Input[Optional[Sequence[pulumi.Input['OidcIntakeMappingClaimMatcherArgs']]]] = None,
                  identity_pattern: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a OidcIntakeMapping resource.
 
         :param pulumi.Input[_builtins.str] provider_id: UUID of the registered Custom OIDC provider.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] capabilities: Workload capabilities enabled on the intake mapping. Supported values are `par_enrollment` (Private Action Runner enrollment; adding or removing it requires the `on_prem_runner_write` permission in addition to the permission to edit the mapping) and `remote_config` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remote_config` when enabling `par_enrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
         :param pulumi.Input[Sequence[pulumi.Input['OidcIntakeMappingClaimMatcherArgs']]] claim_matchers: Claim conditions that a token must match. A mapping uses either `claim_matchers` or `identity_pattern`.
         :param pulumi.Input[_builtins.str] identity_pattern: Legacy glob pattern matched against the provider identity claim. A mapping uses either
                `identity_pattern` or `claim_matchers`.
         """
         pulumi.set(__self__, "provider_id", provider_id)
+        if capabilities is not None:
+            pulumi.set(__self__, "capabilities", capabilities)
         if claim_matchers is not None:
             pulumi.set(__self__, "claim_matchers", claim_matchers)
         if identity_pattern is not None:
@@ -49,6 +53,18 @@ class OidcIntakeMappingArgs:
     @provider_id.setter
     def provider_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "provider_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def capabilities(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Workload capabilities enabled on the intake mapping. Supported values are `par_enrollment` (Private Action Runner enrollment; adding or removing it requires the `on_prem_runner_write` permission in addition to the permission to edit the mapping) and `remote_config` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remote_config` when enabling `par_enrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+        """
+        return pulumi.get(self, "capabilities")
+
+    @capabilities.setter
+    def capabilities(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "capabilities", value)
 
     @_builtins.property
     @pulumi.getter(name="claimMatchers")
@@ -79,23 +95,39 @@ class OidcIntakeMappingArgs:
 @pulumi.input_type
 class _OidcIntakeMappingState:
     def __init__(__self__, *,
+                 capabilities: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  claim_matchers: pulumi.Input[Optional[Sequence[pulumi.Input['OidcIntakeMappingClaimMatcherArgs']]]] = None,
                  identity_pattern: pulumi.Input[Optional[_builtins.str]] = None,
                  provider_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering OidcIntakeMapping resources.
 
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] capabilities: Workload capabilities enabled on the intake mapping. Supported values are `par_enrollment` (Private Action Runner enrollment; adding or removing it requires the `on_prem_runner_write` permission in addition to the permission to edit the mapping) and `remote_config` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remote_config` when enabling `par_enrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
         :param pulumi.Input[Sequence[pulumi.Input['OidcIntakeMappingClaimMatcherArgs']]] claim_matchers: Claim conditions that a token must match. A mapping uses either `claim_matchers` or `identity_pattern`.
         :param pulumi.Input[_builtins.str] identity_pattern: Legacy glob pattern matched against the provider identity claim. A mapping uses either
                `identity_pattern` or `claim_matchers`.
         :param pulumi.Input[_builtins.str] provider_id: UUID of the registered Custom OIDC provider.
         """
+        if capabilities is not None:
+            pulumi.set(__self__, "capabilities", capabilities)
         if claim_matchers is not None:
             pulumi.set(__self__, "claim_matchers", claim_matchers)
         if identity_pattern is not None:
             pulumi.set(__self__, "identity_pattern", identity_pattern)
         if provider_id is not None:
             pulumi.set(__self__, "provider_id", provider_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def capabilities(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Workload capabilities enabled on the intake mapping. Supported values are `par_enrollment` (Private Action Runner enrollment; adding or removing it requires the `on_prem_runner_write` permission in addition to the permission to edit the mapping) and `remote_config` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remote_config` when enabling `par_enrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+        """
+        return pulumi.get(self, "capabilities")
+
+    @capabilities.setter
+    def capabilities(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "capabilities", value)
 
     @_builtins.property
     @pulumi.getter(name="claimMatchers")
@@ -141,6 +173,7 @@ class OidcIntakeMapping(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 capabilities: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  claim_matchers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OidcIntakeMappingClaimMatcherArgs', 'OidcIntakeMappingClaimMatcherArgsDict', 'outputs.OidcIntakeMappingClaimMatcher']]]]] = None,
                  identity_pattern: pulumi.Input[Optional[_builtins.str]] = None,
                  provider_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -151,6 +184,7 @@ class OidcIntakeMapping(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] capabilities: Workload capabilities enabled on the intake mapping. Supported values are `par_enrollment` (Private Action Runner enrollment; adding or removing it requires the `on_prem_runner_write` permission in addition to the permission to edit the mapping) and `remote_config` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remote_config` when enabling `par_enrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
         :param pulumi.Input[Sequence[pulumi.Input[Union['OidcIntakeMappingClaimMatcherArgs', 'OidcIntakeMappingClaimMatcherArgsDict', 'outputs.OidcIntakeMappingClaimMatcher']]]] claim_matchers: Claim conditions that a token must match. A mapping uses either `claim_matchers` or `identity_pattern`.
         :param pulumi.Input[_builtins.str] identity_pattern: Legacy glob pattern matched against the provider identity claim. A mapping uses either
                `identity_pattern` or `claim_matchers`.
@@ -181,6 +215,7 @@ class OidcIntakeMapping(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 capabilities: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  claim_matchers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OidcIntakeMappingClaimMatcherArgs', 'OidcIntakeMappingClaimMatcherArgsDict', 'outputs.OidcIntakeMappingClaimMatcher']]]]] = None,
                  identity_pattern: pulumi.Input[Optional[_builtins.str]] = None,
                  provider_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -193,6 +228,7 @@ class OidcIntakeMapping(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = OidcIntakeMappingArgs.__new__(OidcIntakeMappingArgs)
 
+            __props__.__dict__["capabilities"] = capabilities
             __props__.__dict__["claim_matchers"] = claim_matchers
             __props__.__dict__["identity_pattern"] = identity_pattern
             if provider_id is None and not opts.urn:
@@ -208,6 +244,7 @@ class OidcIntakeMapping(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            capabilities: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             claim_matchers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OidcIntakeMappingClaimMatcherArgs', 'OidcIntakeMappingClaimMatcherArgsDict', 'outputs.OidcIntakeMappingClaimMatcher']]]]] = None,
             identity_pattern: pulumi.Input[Optional[_builtins.str]] = None,
             provider_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'OidcIntakeMapping':
@@ -218,6 +255,7 @@ class OidcIntakeMapping(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] capabilities: Workload capabilities enabled on the intake mapping. Supported values are `par_enrollment` (Private Action Runner enrollment; adding or removing it requires the `on_prem_runner_write` permission in addition to the permission to edit the mapping) and `remote_config` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remote_config` when enabling `par_enrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
         :param pulumi.Input[Sequence[pulumi.Input[Union['OidcIntakeMappingClaimMatcherArgs', 'OidcIntakeMappingClaimMatcherArgsDict', 'outputs.OidcIntakeMappingClaimMatcher']]]] claim_matchers: Claim conditions that a token must match. A mapping uses either `claim_matchers` or `identity_pattern`.
         :param pulumi.Input[_builtins.str] identity_pattern: Legacy glob pattern matched against the provider identity claim. A mapping uses either
                `identity_pattern` or `claim_matchers`.
@@ -227,6 +265,7 @@ class OidcIntakeMapping(pulumi.CustomResource):
 
         __props__ = _OidcIntakeMappingState.__new__(_OidcIntakeMappingState)
 
+        __props__.__dict__["capabilities"] = capabilities
         __props__.__dict__["claim_matchers"] = claim_matchers
         __props__.__dict__["identity_pattern"] = identity_pattern
         __props__.__dict__["provider_id"] = provider_id
@@ -235,14 +274,24 @@ class OidcIntakeMapping(pulumi.CustomResource):
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            capabilities: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             claim_matchers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OidcIntakeMappingClaimMatcherArgs', 'OidcIntakeMappingClaimMatcherArgsDict', 'outputs.OidcIntakeMappingClaimMatcher']]]]] = None,
             identity_pattern: pulumi.Input[Optional[_builtins.str]] = None,
             provider_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["capabilities"] = capabilities
         __props__["claimMatchers"] = claim_matchers
         __props__["identityPattern"] = identity_pattern
         __props__["providerId"] = provider_id
         return pulumi.runtime.exists_resource(None, 'datadog:index/oidcIntakeMapping:OidcIntakeMapping', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter
+    def capabilities(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        """
+        Workload capabilities enabled on the intake mapping. Supported values are `par_enrollment` (Private Action Runner enrollment; adding or removing it requires the `on_prem_runner_write` permission in addition to the permission to edit the mapping) and `remote_config` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remote_config` when enabling `par_enrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+        """
+        return pulumi.get(self, "capabilities")
 
     @_builtins.property
     @pulumi.getter(name="claimMatchers")

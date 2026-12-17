@@ -61123,6 +61123,10 @@
                 "current": "datadog:index/hcpTerraformIdentityMapping:HcpTerraformIdentityMapping",
                 "majorVersion": 5
             },
+            "datadog_historical_metrics_configuration": {
+                "current": "datadog:index/historicalMetricsConfiguration:HistoricalMetricsConfiguration",
+                "majorVersion": 5
+            },
             "datadog_incident_notification_rule": {
                 "current": "datadog:index/incidentNotificationRule:IncidentNotificationRule",
                 "majorVersion": 5,
@@ -61306,6 +61310,10 @@
                     }
                 }
             },
+            "datadog_integration_azure_openai_account": {
+                "current": "datadog:azure/integrationOpenaiAccount:IntegrationOpenaiAccount",
+                "majorVersion": 5
+            },
             "datadog_integration_chatgpt_enterprise_account": {
                 "current": "datadog:chatgpt/integrationEnterpriseAccount:IntegrationEnterpriseAccount",
                 "majorVersion": 5
@@ -61430,6 +61438,16 @@
                             }
                         }
                     },
+                    "project_filter_configs": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "filters": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
                     "region_filter_configs": {
                         "maxItemsOne": false
                     }
@@ -61482,8 +61500,20 @@
                     }
                 }
             },
+            "datadog_integration_openai_audit_logs_account": {
+                "current": "datadog:openai/integrationAuditLogsAccount:IntegrationAuditLogsAccount",
+                "majorVersion": 5
+            },
             "datadog_integration_openai_codex_account": {
                 "current": "datadog:openai/integrationCodexAccount:IntegrationCodexAccount",
+                "majorVersion": 5
+            },
+            "datadog_integration_openai_model_inference_account": {
+                "current": "datadog:openai/integrationModelInferenceAccount:IntegrationModelInferenceAccount",
+                "majorVersion": 5
+            },
+            "datadog_integration_openai_usage_and_costs_account": {
+                "current": "datadog:openai/integrationUsageAndCostsAccount:IntegrationUsageAndCostsAccount",
                 "majorVersion": 5
             },
             "datadog_integration_opsgenie_service_object": {
@@ -61514,6 +61544,10 @@
             },
             "datadog_integration_snowflake_account": {
                 "current": "datadog:snowflake/integrationAccount:IntegrationAccount",
+                "majorVersion": 5
+            },
+            "datadog_integration_temporal_cloud_openmetrics_account": {
+                "current": "datadog:temporal/integrationCloudOpenmetricsAccount:IntegrationCloudOpenmetricsAccount",
                 "majorVersion": 5
             },
             "datadog_integration_twilio_account": {
@@ -64352,6 +64386,9 @@
                 "current": "datadog:index/oidcIntakeMapping:OidcIntakeMapping",
                 "majorVersion": 5,
                 "fields": {
+                    "capabilities": {
+                        "maxItemsOne": false
+                    },
                     "claim_matchers": {
                         "maxItemsOne": false,
                         "elem": {
@@ -94147,6 +94184,9 @@
                 "current": "datadog:index/getOidcIntakeMapping:getOidcIntakeMapping",
                 "majorVersion": 5,
                 "fields": {
+                    "capabilities": {
+                        "maxItemsOne": false
+                    },
                     "claim_matchers": {
                         "maxItemsOne": false,
                         "elem": {
@@ -94167,6 +94207,9 @@
                         "maxItemsOne": false,
                         "elem": {
                             "fields": {
+                                "capabilities": {
+                                    "maxItemsOne": false
+                                },
                                 "claim_matchers": {
                                     "maxItemsOne": false,
                                     "elem": {
@@ -95048,6 +95091,7 @@
             "datadog_github_oidc_intake_mapping": {},
             "datadog_governance_control": {},
             "datadog_hcp_terraform_identity_mapping": {},
+            "datadog_historical_metrics_configuration": {},
             "datadog_incident_notification_rule": {},
             "datadog_incident_notification_template": {},
             "datadog_incident_postmortem_template": {},
@@ -95060,6 +95104,7 @@
             "datadog_integration_aws_event_bridge": {},
             "datadog_integration_aws_external_id": {},
             "datadog_integration_azure": {},
+            "datadog_integration_azure_openai_account": {},
             "datadog_integration_chatgpt_enterprise_account": {},
             "datadog_integration_claude_compliance_account": {},
             "datadog_integration_cloudflare_account": {},
@@ -95076,8 +95121,12 @@
             "datadog_integration_ms_teams_tenant_based_handle": {},
             "datadog_integration_ms_teams_workflows_webhook_handle": {},
             "datadog_integration_nebius_cloud_account": {},
+            "datadog_integration_openai_audit_logs_account": {},
             "datadog_integration_openai_codex_account": {},
+            "datadog_integration_openai_model_inference_account": {},
+            "datadog_integration_openai_usage_and_costs_account": {},
             "datadog_integration_snowflake_account": {},
+            "datadog_integration_temporal_cloud_openmetrics_account": {},
             "datadog_integration_twilio_account": {},
             "datadog_ip_allowlist": {},
             "datadog_logs_custom_destination": {},
@@ -95179,6 +95228,7 @@
             "datadog:aws/integrationEventBridge:IntegrationEventBridge": 1,
             "datadog:aws/integrationExternalId:IntegrationExternalId": 1,
             "datadog:azure/integration:Integration": 1,
+            "datadog:azure/integrationOpenaiAccount:IntegrationOpenaiAccount": 1,
             "datadog:chatgpt/integrationEnterpriseAccount:IntegrationEnterpriseAccount": 1,
             "datadog:claude/integrationComplianceAccount:IntegrationComplianceAccount": 1,
             "datadog:cloudflare/integrationAccount:IntegrationAccount": 1,
@@ -95248,6 +95298,7 @@
             "datadog:index/githubOidcIntakeMapping:GithubOidcIntakeMapping": 1,
             "datadog:index/governanceControl:GovernanceControl": 1,
             "datadog:index/hcpTerraformIdentityMapping:HcpTerraformIdentityMapping": 1,
+            "datadog:index/historicalMetricsConfiguration:HistoricalMetricsConfiguration": 1,
             "datadog:index/incidentNotificationRule:IncidentNotificationRule": 1,
             "datadog:index/incidentNotificationTemplate:IncidentNotificationTemplate": 1,
             "datadog:index/incidentPostmortemTemplate:IncidentPostmortemTemplate": 1,
@@ -95365,12 +95416,16 @@
             "datadog:ms/integrationTeamsTenantBasedHandle:IntegrationTeamsTenantBasedHandle": 1,
             "datadog:ms/integrationTeamsWorkflowsWebhookHandle:IntegrationTeamsWorkflowsWebhookHandle": 1,
             "datadog:nebius/integrationCloudAccount:IntegrationCloudAccount": 1,
+            "datadog:openai/integrationAuditLogsAccount:IntegrationAuditLogsAccount": 1,
             "datadog:openai/integrationCodexAccount:IntegrationCodexAccount": 1,
+            "datadog:openai/integrationModelInferenceAccount:IntegrationModelInferenceAccount": 1,
+            "datadog:openai/integrationUsageAndCostsAccount:IntegrationUsageAndCostsAccount": 1,
             "datadog:opsgenie/serviceObject:ServiceObject": 0,
             "datadog:pagerduty/integration:Integration": 0,
             "datadog:pagerduty/serviceObject:ServiceObject": 0,
             "datadog:slack/channel:Channel": 0,
             "datadog:snowflake/integrationAccount:IntegrationAccount": 1,
+            "datadog:temporal/integrationCloudOpenmetricsAccount:IntegrationCloudOpenmetricsAccount": 1,
             "datadog:twilio/integrationAccount:IntegrationAccount": 1
         },
         "functions": {

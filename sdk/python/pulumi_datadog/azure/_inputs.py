@@ -15,9 +15,202 @@ else:
 from .. import _utilities
 
 __all__ = [
+    'IntegrationOpenaiAccountAuthenticationArgs',
+    'IntegrationOpenaiAccountAuthenticationArgsDict',
+    'IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthArgs',
+    'IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthArgsDict',
+    'IntegrationOpenaiAccountSettingsArgs',
+    'IntegrationOpenaiAccountSettingsArgsDict',
     'IntegrationResourceProviderConfigArgs',
     'IntegrationResourceProviderConfigArgsDict',
 ]
+
+class IntegrationOpenaiAccountAuthenticationArgsDict(TypedDict):
+    azure_open_ai_integration_account_bearer_token_auth: NotRequired[pulumi.Input[Optional['IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthArgsDict']]]
+    """
+    The bearer token authentication method configured on the account.
+    """
+
+@pulumi.input_type
+class IntegrationOpenaiAccountAuthenticationArgs:
+    def __init__(__self__, *,
+                 azure_open_ai_integration_account_bearer_token_auth: pulumi.Input[Optional['IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthArgs']] = None):
+        """
+        :param pulumi.Input['IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthArgs'] azure_open_ai_integration_account_bearer_token_auth: The bearer token authentication method configured on the account.
+        """
+        if azure_open_ai_integration_account_bearer_token_auth is not None:
+            pulumi.set(__self__, "azure_open_ai_integration_account_bearer_token_auth", azure_open_ai_integration_account_bearer_token_auth)
+
+    @_builtins.property
+    @pulumi.getter(name="azureOpenAiIntegrationAccountBearerTokenAuth")
+    def azure_open_ai_integration_account_bearer_token_auth(self) -> pulumi.Input[Optional['IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthArgs']]:
+        """
+        The bearer token authentication method configured on the account.
+        """
+        return pulumi.get(self, "azure_open_ai_integration_account_bearer_token_auth")
+
+    @azure_open_ai_integration_account_bearer_token_auth.setter
+    def azure_open_ai_integration_account_bearer_token_auth(self, value: pulumi.Input[Optional['IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthArgs']]):
+        pulumi.set(self, "azure_open_ai_integration_account_bearer_token_auth", value)
+
+
+class IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthArgsDict(TypedDict):
+    auth_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The authentication method type. Valid values are `bearer_token`. Defaults to `"bearer_token"`.
+    """
+    token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Key 1 or Key 2 of the Azure OpenAI resource, found in the Azure portal under **Resource Management > Keys and Endpoint**. Exactly one of `token` or `token_wo` must be set. Prefer `token_wo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+    """
+    token_wo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+    Key 1 or Key 2 of the Azure OpenAI resource, found in the Azure portal under **Resource Management > Keys and Endpoint**. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+    """
+    token_wo_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Version trigger for token_wo rotation. String length must be at least 1.
+    """
+
+@pulumi.input_type
+class IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthArgs:
+    def __init__(__self__, *,
+                 auth_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 token: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_wo_version: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] auth_type: The authentication method type. Valid values are `bearer_token`. Defaults to `"bearer_token"`.
+        :param pulumi.Input[_builtins.str] token: Key 1 or Key 2 of the Azure OpenAI resource, found in the Azure portal under **Resource Management > Keys and Endpoint**. Exactly one of `token` or `token_wo` must be set. Prefer `token_wo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+        :param pulumi.Input[_builtins.str] token_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Key 1 or Key 2 of the Azure OpenAI resource, found in the Azure portal under **Resource Management > Keys and Endpoint**. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+        :param pulumi.Input[_builtins.str] token_wo_version: Version trigger for token_wo rotation. String length must be at least 1.
+        """
+        if auth_type is not None:
+            pulumi.set(__self__, "auth_type", auth_type)
+        if token is not None:
+            pulumi.set(__self__, "token", token)
+        if token_wo is not None:
+            pulumi.set(__self__, "token_wo", token_wo)
+        if token_wo_version is not None:
+            pulumi.set(__self__, "token_wo_version", token_wo_version)
+
+    @_builtins.property
+    @pulumi.getter(name="authType")
+    def auth_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The authentication method type. Valid values are `bearer_token`. Defaults to `"bearer_token"`.
+        """
+        return pulumi.get(self, "auth_type")
+
+    @auth_type.setter
+    def auth_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "auth_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def token(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Key 1 or Key 2 of the Azure OpenAI resource, found in the Azure portal under **Resource Management > Keys and Endpoint**. Exactly one of `token` or `token_wo` must be set. Prefer `token_wo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+        """
+        return pulumi.get(self, "token")
+
+    @token.setter
+    def token(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "token", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenWo")
+    def token_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Key 1 or Key 2 of the Azure OpenAI resource, found in the Azure portal under **Resource Management > Keys and Endpoint**. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+        """
+        return pulumi.get(self, "token_wo")
+
+    @token_wo.setter
+    def token_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "token_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenWoVersion")
+    def token_wo_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Version trigger for token_wo rotation. String length must be at least 1.
+        """
+        return pulumi.get(self, "token_wo_version")
+
+    @token_wo_version.setter
+    def token_wo_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "token_wo_version", value)
+
+
+class IntegrationOpenaiAccountSettingsArgsDict(TypedDict):
+    deployment_id: pulumi.Input[_builtins.str]
+    """
+    Name of the Azure OpenAI model deployment that Datadog calls for evaluations. The deployed model must support structured output.
+    """
+    model_version: pulumi.Input[_builtins.str]
+    """
+    Azure OpenAI API version used, as in the `api-version` query parameter of the deployment's Target URI.
+    """
+    resource_id: pulumi.Input[_builtins.str]
+    """
+    Name of the Azure OpenAI resource, as in `https://<resource-name>.openai.azure.com`.
+    """
+
+@pulumi.input_type
+class IntegrationOpenaiAccountSettingsArgs:
+    def __init__(__self__, *,
+                 deployment_id: pulumi.Input[_builtins.str],
+                 model_version: pulumi.Input[_builtins.str],
+                 resource_id: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] deployment_id: Name of the Azure OpenAI model deployment that Datadog calls for evaluations. The deployed model must support structured output.
+        :param pulumi.Input[_builtins.str] model_version: Azure OpenAI API version used, as in the `api-version` query parameter of the deployment's Target URI.
+        :param pulumi.Input[_builtins.str] resource_id: Name of the Azure OpenAI resource, as in `https://<resource-name>.openai.azure.com`.
+        """
+        pulumi.set(__self__, "deployment_id", deployment_id)
+        pulumi.set(__self__, "model_version", model_version)
+        pulumi.set(__self__, "resource_id", resource_id)
+
+    @_builtins.property
+    @pulumi.getter(name="deploymentId")
+    def deployment_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Name of the Azure OpenAI model deployment that Datadog calls for evaluations. The deployed model must support structured output.
+        """
+        return pulumi.get(self, "deployment_id")
+
+    @deployment_id.setter
+    def deployment_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "deployment_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="modelVersion")
+    def model_version(self) -> pulumi.Input[_builtins.str]:
+        """
+        Azure OpenAI API version used, as in the `api-version` query parameter of the deployment's Target URI.
+        """
+        return pulumi.get(self, "model_version")
+
+    @model_version.setter
+    def model_version(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "model_version", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceId")
+    def resource_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Name of the Azure OpenAI resource, as in `https://<resource-name>.openai.azure.com`.
+        """
+        return pulumi.get(self, "resource_id")
+
+    @resource_id.setter
+    def resource_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "resource_id", value)
+
 
 class IntegrationResourceProviderConfigArgsDict(TypedDict):
     metrics_enabled: pulumi.Input[_builtins.bool]

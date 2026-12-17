@@ -49,6 +49,10 @@ export class OidcIntakeMapping extends pulumi.CustomResource {
     }
 
     /**
+     * Workload capabilities enabled on the intake mapping. Supported values are `parEnrollment` (Private Action Runner enrollment; adding or removing it requires the `onPremRunnerWrite` permission in addition to the permission to edit the mapping) and `remoteConfig` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remoteConfig` when enabling `parEnrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+     */
+    declare public readonly capabilities: pulumi.Output<string[]>;
+    /**
      * Claim conditions that a token must match. A mapping uses either `claimMatchers` or `identityPattern`.
      */
     declare public readonly claimMatchers: pulumi.Output<outputs.OidcIntakeMappingClaimMatcher[]>;
@@ -75,6 +79,7 @@ export class OidcIntakeMapping extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as OidcIntakeMappingState | undefined;
+            resourceInputs["capabilities"] = state?.capabilities;
             resourceInputs["claimMatchers"] = state?.claimMatchers;
             resourceInputs["identityPattern"] = state?.identityPattern;
             resourceInputs["providerId"] = state?.providerId;
@@ -83,6 +88,7 @@ export class OidcIntakeMapping extends pulumi.CustomResource {
             if (args?.providerId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'providerId'");
             }
+            resourceInputs["capabilities"] = args?.capabilities;
             resourceInputs["claimMatchers"] = args?.claimMatchers;
             resourceInputs["identityPattern"] = args?.identityPattern;
             resourceInputs["providerId"] = args?.providerId;
@@ -96,6 +102,10 @@ export class OidcIntakeMapping extends pulumi.CustomResource {
  * Input properties used for looking up and filtering OidcIntakeMapping resources.
  */
 export interface OidcIntakeMappingState {
+    /**
+     * Workload capabilities enabled on the intake mapping. Supported values are `parEnrollment` (Private Action Runner enrollment; adding or removing it requires the `onPremRunnerWrite` permission in addition to the permission to edit the mapping) and `remoteConfig` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remoteConfig` when enabling `parEnrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+     */
+    capabilities?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Claim conditions that a token must match. A mapping uses either `claimMatchers` or `identityPattern`.
      */
@@ -115,6 +125,10 @@ export interface OidcIntakeMappingState {
  * The set of arguments for constructing a OidcIntakeMapping resource.
  */
 export interface OidcIntakeMappingArgs {
+    /**
+     * Workload capabilities enabled on the intake mapping. Supported values are `parEnrollment` (Private Action Runner enrollment; adding or removing it requires the `onPremRunnerWrite` permission in addition to the permission to edit the mapping) and `remoteConfig` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remoteConfig` when enabling `parEnrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+     */
+    capabilities?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Claim conditions that a token must match. A mapping uses either `claimMatchers` or `identityPattern`.
      */

@@ -5,6 +5,7 @@ package com.pulumi.datadog.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.util.Objects;
 import java.util.Optional;
@@ -30,10 +31,26 @@ public final class MonitorNotificationRuleBundleConfigArgs extends com.pulumi.re
         return Optional.ofNullable(this.duration);
     }
 
+    /**
+     * Whether alert bundling is enabled for this rule. **Note**: This field is in preview and is subject to change. If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+     * 
+     */
+    @Import(name="enabled")
+    private @Nullable Output<Boolean> enabled;
+
+    /**
+     * @return Whether alert bundling is enabled for this rule. **Note**: This field is in preview and is subject to change. If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+     * 
+     */
+    public Optional<Output<Boolean>> enabled() {
+        return Optional.ofNullable(this.enabled);
+    }
+
     private MonitorNotificationRuleBundleConfigArgs() {}
 
     private MonitorNotificationRuleBundleConfigArgs(MonitorNotificationRuleBundleConfigArgs $) {
         this.duration = $.duration;
+        this.enabled = $.enabled;
     }
 
     public static Builder builder() {
@@ -73,6 +90,27 @@ public final class MonitorNotificationRuleBundleConfigArgs extends com.pulumi.re
          */
         public Builder duration(Integer duration) {
             return duration(Output.of(duration));
+        }
+
+        /**
+         * @param enabled Whether alert bundling is enabled for this rule. **Note**: This field is in preview and is subject to change. If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enabled(@Nullable Output<Boolean> enabled) {
+            $.enabled = enabled;
+            return this;
+        }
+
+        /**
+         * @param enabled Whether alert bundling is enabled for this rule. **Note**: This field is in preview and is subject to change. If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enabled(Boolean enabled) {
+            return enabled(Output.of(enabled));
         }
 
         public MonitorNotificationRuleBundleConfigArgs build() {

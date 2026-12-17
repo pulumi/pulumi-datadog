@@ -13,6 +13,283 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions struct {
+	// Edges of the step graph.
+	StepTransitions []GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransition `pulumi:"stepTransitions"`
+	// Sequence steps.
+	Steps []GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStep `pulumi:"steps"`
+}
+
+// GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsInput is an input type that accepts GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs and GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput values.
+// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsInput` via:
+//
+//	GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs{...}
+type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsInput interface {
+	pulumi.Input
+
+	ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput
+	ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput
+}
+
+type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs struct {
+	// Edges of the step graph.
+	StepTransitions GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayInput `pulumi:"stepTransitions"`
+	// Sequence steps.
+	Steps GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayInput `pulumi:"steps"`
+}
+
+func (GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions)(nil)).Elem()
+}
+
+func (i GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput {
+	return i.ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutputWithContext(context.Background())
+}
+
+func (i GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput)
+}
+
+func (i GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput {
+	return i.ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutputWithContext(context.Background())
+}
+
+func (i GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput).ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutputWithContext(ctx)
+}
+
+// GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrInput is an input type that accepts GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs, GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtr and GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput values.
+// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrInput` via:
+//
+//	        GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrInput interface {
+	pulumi.Input
+
+	ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput
+	ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput
+}
+
+type getSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrType GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs
+
+func GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtr(v *GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrInput {
+	return (*getSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrType)(v)
+}
+
+func (*getSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions)(nil)).Elem()
+}
+
+func (i *getSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrType) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput {
+	return i.ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutputWithContext(context.Background())
+}
+
+func (i *getSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrType) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput)
+}
+
+type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput struct{ *pulumi.OutputState }
+
+func (GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions)(nil)).Elem()
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput {
+	return o.ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutputWithContext(context.Background())
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions) *GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions {
+		return &v
+	}).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput)
+}
+
+// Edges of the step graph.
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput) StepTransitions() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions) []GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransition {
+		return v.StepTransitions
+	}).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutput)
+}
+
+// Sequence steps.
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput) Steps() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions) []GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStep {
+		return v.Steps
+	}).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput)
+}
+
+type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions)(nil)).Elem()
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput) Elem() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput {
+	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions {
+		if v != nil {
+			return *v
+		}
+		var ret GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions
+		return ret
+	}).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput)
+}
+
+// Edges of the step graph.
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput) StepTransitions() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutput {
+	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions) []GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransition {
+		if v == nil {
+			return nil
+		}
+		return v.StepTransitions
+	}).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutput)
+}
+
+// Sequence steps.
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput) Steps() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput {
+	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions) []GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStep {
+		if v == nil {
+			return nil
+		}
+		return v.Steps
+	}).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput)
+}
+
+type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStep struct {
+	// Condition for the step to match.
+	Condition string `pulumi:"condition"`
+	// Evaluation window for the step.
+	EvaluationWindow *int `pulumi:"evaluationWindow"`
+	// Unique name of the step.
+	Name string `pulumi:"name"`
+}
+
+// GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepInput is an input type that accepts GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArgs and GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput values.
+// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepInput` via:
+//
+//	GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArgs{...}
+type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepInput interface {
+	pulumi.Input
+
+	ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput
+	ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput
+}
+
+type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArgs struct {
+	// Condition for the step to match.
+	Condition pulumi.StringInput `pulumi:"condition"`
+	// Evaluation window for the step.
+	EvaluationWindow pulumi.IntPtrInput `pulumi:"evaluationWindow"`
+	// Unique name of the step.
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStep)(nil)).Elem()
+}
+
+func (i GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArgs) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput {
+	return i.ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutputWithContext(context.Background())
+}
+
+func (i GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArgs) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput)
+}
+
+// GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayInput is an input type that accepts GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArray and GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput values.
+// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayInput` via:
+//
+//	GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArray{ GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArgs{...} }
+type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayInput interface {
+	pulumi.Input
+
+	ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput
+	ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput
+}
+
+type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArray []GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepInput
+
+func (GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStep)(nil)).Elem()
+}
+
+func (i GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArray) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput {
+	return i.ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutputWithContext(context.Background())
+}
+
+func (i GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArray) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput)
+}
+
+type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput struct{ *pulumi.OutputState }
+
+func (GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStep)(nil)).Elem()
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput {
+	return o
+}
+
+// Condition for the step to match.
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput) Condition() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStep) string { return v.Condition }).(pulumi.StringOutput)
+}
+
+// Evaluation window for the step.
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput) EvaluationWindow() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStep) *int {
+		return v.EvaluationWindow
+	}).(pulumi.IntPtrOutput)
+}
+
+// Unique name of the step.
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStep) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStep)(nil)).Elem()
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput {
+	return o
+}
+
+func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput) Index(i pulumi.IntInput) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStep {
+		return vs[0].([]GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStep)[vs[1].(int)]
+	}).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput)
+}
+
 type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransition struct {
 	// Child step name.
 	Child string `pulumi:"child"`
@@ -7845,6 +8122,10 @@ func (o GetWorkflowAutomationRunAsOutput) Type() pulumi.StringOutput {
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsArgs{})
@@ -7956,6 +8237,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUsersUserInput)(nil)).Elem(), GetUsersUserArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUsersUserArrayInput)(nil)).Elem(), GetUsersUserArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkflowAutomationRunAsInput)(nil)).Elem(), GetWorkflowAutomationRunAsArgs{})
+	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput{})
+	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput{})
+	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput{})
+	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput{})
 	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionOutput{})
 	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutput{})
 	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsOutput{})

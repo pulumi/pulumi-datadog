@@ -18,6 +18,21 @@ public final class OidcIntakeMappingState extends com.pulumi.resources.ResourceA
     public static final OidcIntakeMappingState Empty = new OidcIntakeMappingState();
 
     /**
+     * Workload capabilities enabled on the intake mapping. Supported values are `parEnrollment` (Private Action Runner enrollment; adding or removing it requires the `onPremRunnerWrite` permission in addition to the permission to edit the mapping) and `remoteConfig` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remoteConfig` when enabling `parEnrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+     * 
+     */
+    @Import(name="capabilities")
+    private @Nullable Output<List<String>> capabilities;
+
+    /**
+     * @return Workload capabilities enabled on the intake mapping. Supported values are `parEnrollment` (Private Action Runner enrollment; adding or removing it requires the `onPremRunnerWrite` permission in addition to the permission to edit the mapping) and `remoteConfig` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remoteConfig` when enabling `parEnrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+     * 
+     */
+    public Optional<Output<List<String>>> capabilities() {
+        return Optional.ofNullable(this.capabilities);
+    }
+
+    /**
      * Claim conditions that a token must match. A mapping uses either `claimMatchers` or `identityPattern`.
      * 
      */
@@ -67,6 +82,7 @@ public final class OidcIntakeMappingState extends com.pulumi.resources.ResourceA
     private OidcIntakeMappingState() {}
 
     private OidcIntakeMappingState(OidcIntakeMappingState $) {
+        this.capabilities = $.capabilities;
         this.claimMatchers = $.claimMatchers;
         this.identityPattern = $.identityPattern;
         this.providerId = $.providerId;
@@ -88,6 +104,37 @@ public final class OidcIntakeMappingState extends com.pulumi.resources.ResourceA
 
         public Builder(OidcIntakeMappingState defaults) {
             $ = new OidcIntakeMappingState(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param capabilities Workload capabilities enabled on the intake mapping. Supported values are `parEnrollment` (Private Action Runner enrollment; adding or removing it requires the `onPremRunnerWrite` permission in addition to the permission to edit the mapping) and `remoteConfig` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remoteConfig` when enabling `parEnrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder capabilities(@Nullable Output<List<String>> capabilities) {
+            $.capabilities = capabilities;
+            return this;
+        }
+
+        /**
+         * @param capabilities Workload capabilities enabled on the intake mapping. Supported values are `parEnrollment` (Private Action Runner enrollment; adding or removing it requires the `onPremRunnerWrite` permission in addition to the permission to edit the mapping) and `remoteConfig` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remoteConfig` when enabling `parEnrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder capabilities(List<String> capabilities) {
+            return capabilities(Output.of(capabilities));
+        }
+
+        /**
+         * @param capabilities Workload capabilities enabled on the intake mapping. Supported values are `parEnrollment` (Private Action Runner enrollment; adding or removing it requires the `onPremRunnerWrite` permission in addition to the permission to edit the mapping) and `remoteConfig` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remoteConfig` when enabling `parEnrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder capabilities(String... capabilities) {
+            return capabilities(List.of(capabilities));
         }
 
         /**

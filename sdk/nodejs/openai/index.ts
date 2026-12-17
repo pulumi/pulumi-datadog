@@ -5,21 +5,45 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 // Export members:
+export { IntegrationAuditLogsAccountArgs, IntegrationAuditLogsAccountState } from "./integrationAuditLogsAccount";
+export type IntegrationAuditLogsAccount = import("./integrationAuditLogsAccount").IntegrationAuditLogsAccount;
+export const IntegrationAuditLogsAccount: typeof import("./integrationAuditLogsAccount").IntegrationAuditLogsAccount = null as any;
+utilities.lazyLoad(exports, ["IntegrationAuditLogsAccount"], () => require("./integrationAuditLogsAccount"));
+
 export { IntegrationCodexAccountArgs, IntegrationCodexAccountState } from "./integrationCodexAccount";
 export type IntegrationCodexAccount = import("./integrationCodexAccount").IntegrationCodexAccount;
 export const IntegrationCodexAccount: typeof import("./integrationCodexAccount").IntegrationCodexAccount = null as any;
 utilities.lazyLoad(exports, ["IntegrationCodexAccount"], () => require("./integrationCodexAccount"));
+
+export { IntegrationModelInferenceAccountArgs, IntegrationModelInferenceAccountState } from "./integrationModelInferenceAccount";
+export type IntegrationModelInferenceAccount = import("./integrationModelInferenceAccount").IntegrationModelInferenceAccount;
+export const IntegrationModelInferenceAccount: typeof import("./integrationModelInferenceAccount").IntegrationModelInferenceAccount = null as any;
+utilities.lazyLoad(exports, ["IntegrationModelInferenceAccount"], () => require("./integrationModelInferenceAccount"));
+
+export { IntegrationUsageAndCostsAccountArgs, IntegrationUsageAndCostsAccountState } from "./integrationUsageAndCostsAccount";
+export type IntegrationUsageAndCostsAccount = import("./integrationUsageAndCostsAccount").IntegrationUsageAndCostsAccount;
+export const IntegrationUsageAndCostsAccount: typeof import("./integrationUsageAndCostsAccount").IntegrationUsageAndCostsAccount = null as any;
+utilities.lazyLoad(exports, ["IntegrationUsageAndCostsAccount"], () => require("./integrationUsageAndCostsAccount"));
 
 
 const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
+            case "datadog:openai/integrationAuditLogsAccount:IntegrationAuditLogsAccount":
+                return new IntegrationAuditLogsAccount(name, <any>undefined, { urn })
             case "datadog:openai/integrationCodexAccount:IntegrationCodexAccount":
                 return new IntegrationCodexAccount(name, <any>undefined, { urn })
+            case "datadog:openai/integrationModelInferenceAccount:IntegrationModelInferenceAccount":
+                return new IntegrationModelInferenceAccount(name, <any>undefined, { urn })
+            case "datadog:openai/integrationUsageAndCostsAccount:IntegrationUsageAndCostsAccount":
+                return new IntegrationUsageAndCostsAccount(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
     },
 };
+pulumi.runtime.registerResourceModule("datadog", "openai/integrationAuditLogsAccount", _module)
 pulumi.runtime.registerResourceModule("datadog", "openai/integrationCodexAccount", _module)
+pulumi.runtime.registerResourceModule("datadog", "openai/integrationModelInferenceAccount", _module)
+pulumi.runtime.registerResourceModule("datadog", "openai/integrationUsageAndCostsAccount", _module)

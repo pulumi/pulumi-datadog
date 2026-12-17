@@ -36,6 +36,10 @@ import (
 //				SampleRate:    pulumi.Float64(41),
 //				Query:         pulumi.String("@session.has_replay:true"),
 //				Enabled:       pulumi.Bool(false),
+//				CrossProductSampling: &datadog.RumRetentionFilterCrossProductSamplingArgs{
+//					Trace_enabled:     true,
+//					Trace_sample_rate: 25,
+//				},
 //			})
 //			if err != nil {
 //				return err
@@ -58,6 +62,8 @@ type RumRetentionFilter struct {
 
 	// RUM application ID.
 	ApplicationId pulumi.StringOutput `pulumi:"applicationId"`
+	// Cross-product sampling settings for the retention filter. Omitting the block, or leaving one of its fields unset, keeps the live value. A new retention filter starts with `traceEnabled = false` and `traceSampleRate = 100`.
+	CrossProductSampling RumRetentionFilterCrossProductSamplingOutput `pulumi:"crossProductSampling"`
 	// Whether the retention filter is to be enabled. Defaults to `true`.
 	Enabled pulumi.BoolOutput `pulumi:"enabled"`
 	// The type of RUM events to filter on.
@@ -114,6 +120,8 @@ func GetRumRetentionFilter(ctx *pulumi.Context,
 type rumRetentionFilterState struct {
 	// RUM application ID.
 	ApplicationId *string `pulumi:"applicationId"`
+	// Cross-product sampling settings for the retention filter. Omitting the block, or leaving one of its fields unset, keeps the live value. A new retention filter starts with `traceEnabled = false` and `traceSampleRate = 100`.
+	CrossProductSampling *RumRetentionFilterCrossProductSampling `pulumi:"crossProductSampling"`
 	// Whether the retention filter is to be enabled. Defaults to `true`.
 	Enabled *bool `pulumi:"enabled"`
 	// The type of RUM events to filter on.
@@ -129,6 +137,8 @@ type rumRetentionFilterState struct {
 type RumRetentionFilterState struct {
 	// RUM application ID.
 	ApplicationId pulumi.StringPtrInput
+	// Cross-product sampling settings for the retention filter. Omitting the block, or leaving one of its fields unset, keeps the live value. A new retention filter starts with `traceEnabled = false` and `traceSampleRate = 100`.
+	CrossProductSampling RumRetentionFilterCrossProductSamplingPtrInput
 	// Whether the retention filter is to be enabled. Defaults to `true`.
 	Enabled pulumi.BoolPtrInput
 	// The type of RUM events to filter on.
@@ -154,6 +164,8 @@ func RumRetentionFilterExists(ctx *pulumi.Context,
 type rumRetentionFilterArgs struct {
 	// RUM application ID.
 	ApplicationId string `pulumi:"applicationId"`
+	// Cross-product sampling settings for the retention filter. Omitting the block, or leaving one of its fields unset, keeps the live value. A new retention filter starts with `traceEnabled = false` and `traceSampleRate = 100`.
+	CrossProductSampling *RumRetentionFilterCrossProductSampling `pulumi:"crossProductSampling"`
 	// Whether the retention filter is to be enabled. Defaults to `true`.
 	Enabled *bool `pulumi:"enabled"`
 	// The type of RUM events to filter on.
@@ -170,6 +182,8 @@ type rumRetentionFilterArgs struct {
 type RumRetentionFilterArgs struct {
 	// RUM application ID.
 	ApplicationId pulumi.StringInput
+	// Cross-product sampling settings for the retention filter. Omitting the block, or leaving one of its fields unset, keeps the live value. A new retention filter starts with `traceEnabled = false` and `traceSampleRate = 100`.
+	CrossProductSampling RumRetentionFilterCrossProductSamplingPtrInput
 	// Whether the retention filter is to be enabled. Defaults to `true`.
 	Enabled pulumi.BoolPtrInput
 	// The type of RUM events to filter on.
@@ -272,6 +286,13 @@ func (o RumRetentionFilterOutput) ToRumRetentionFilterOutputWithContext(ctx cont
 // RUM application ID.
 func (o RumRetentionFilterOutput) ApplicationId() pulumi.StringOutput {
 	return o.ApplyT(func(v *RumRetentionFilter) pulumi.StringOutput { return v.ApplicationId }).(pulumi.StringOutput)
+}
+
+// Cross-product sampling settings for the retention filter. Omitting the block, or leaving one of its fields unset, keeps the live value. A new retention filter starts with `traceEnabled = false` and `traceSampleRate = 100`.
+func (o RumRetentionFilterOutput) CrossProductSampling() RumRetentionFilterCrossProductSamplingOutput {
+	return o.ApplyT(func(v *RumRetentionFilter) RumRetentionFilterCrossProductSamplingOutput {
+		return v.CrossProductSampling
+	}).(RumRetentionFilterCrossProductSamplingOutput)
 }
 
 // Whether the retention filter is to be enabled. Defaults to `true`.

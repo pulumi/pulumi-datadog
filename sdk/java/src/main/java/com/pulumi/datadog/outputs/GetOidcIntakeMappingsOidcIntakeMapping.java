@@ -13,6 +13,11 @@ import java.util.Objects;
 @CustomType
 public final class GetOidcIntakeMappingsOidcIntakeMapping {
     /**
+     * @return Workload capabilities enabled on the intake mapping. Supported values are `parEnrollment` (Private Action Runner enrollment; adding or removing it requires the `onPremRunnerWrite` permission in addition to the permission to edit the mapping) and `remoteConfig` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remoteConfig` when enabling `parEnrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+     * 
+     */
+    private List<String> capabilities;
+    /**
      * @return Claim conditions that a token must match. A mapping uses either `claimMatchers` or `identityPattern`.
      * 
      */
@@ -35,6 +40,13 @@ public final class GetOidcIntakeMappingsOidcIntakeMapping {
     private String providerId;
 
     private GetOidcIntakeMappingsOidcIntakeMapping() {}
+    /**
+     * @return Workload capabilities enabled on the intake mapping. Supported values are `parEnrollment` (Private Action Runner enrollment; adding or removing it requires the `onPremRunnerWrite` permission in addition to the permission to edit the mapping) and `remoteConfig` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remoteConfig` when enabling `parEnrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+     * 
+     */
+    public List<String> capabilities() {
+        return this.capabilities;
+    }
     /**
      * @return Claim conditions that a token must match. A mapping uses either `claimMatchers` or `identityPattern`.
      * 
@@ -74,6 +86,7 @@ public final class GetOidcIntakeMappingsOidcIntakeMapping {
     }
     @CustomType.Builder
     public static final class Builder {
+        private List<String> capabilities;
         private List<GetOidcIntakeMappingsOidcIntakeMappingClaimMatcher> claimMatchers;
         private String id;
         private String identityPattern;
@@ -81,12 +94,24 @@ public final class GetOidcIntakeMappingsOidcIntakeMapping {
         public Builder() {}
         public Builder(GetOidcIntakeMappingsOidcIntakeMapping defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.capabilities = defaults.capabilities;
     	      this.claimMatchers = defaults.claimMatchers;
     	      this.id = defaults.id;
     	      this.identityPattern = defaults.identityPattern;
     	      this.providerId = defaults.providerId;
         }
 
+        @CustomType.Setter
+        public Builder capabilities(List<String> capabilities) {
+            if (capabilities == null) {
+              throw new MissingRequiredPropertyException("GetOidcIntakeMappingsOidcIntakeMapping", "capabilities");
+            }
+            this.capabilities = capabilities;
+            return this;
+        }
+        public Builder capabilities(String... capabilities) {
+            return capabilities(List.of(capabilities));
+        }
         @CustomType.Setter
         public Builder claimMatchers(List<GetOidcIntakeMappingsOidcIntakeMappingClaimMatcher> claimMatchers) {
             if (claimMatchers == null) {
@@ -124,6 +149,7 @@ public final class GetOidcIntakeMappingsOidcIntakeMapping {
         }
         public GetOidcIntakeMappingsOidcIntakeMapping build() {
             final var _resultValue = new GetOidcIntakeMappingsOidcIntakeMapping();
+            _resultValue.capabilities = capabilities;
             _resultValue.claimMatchers = claimMatchers;
             _resultValue.id = id;
             _resultValue.identityPattern = identityPattern;

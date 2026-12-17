@@ -55,6 +55,14 @@ import javax.annotation.Nullable;
  *             .maxReasoningLevel("high")
  *             .build());
  * 
+ *         // A time-limited trial: the model group stops granting access at expires_at.
+ *         // Remove expires_at to make it permanent, or move it to extend the trial.
+ *         var trial = new AiGatewayModelGroup("trial", AiGatewayModelGroupArgs.builder()
+ *             .name("Opus trial")
+ *             .providerIds(3)
+ *             .expiresAt("2027-01-31T17:00:00Z")
+ *             .build());
+ * 
  *     }
  * }
  * }
@@ -84,6 +92,34 @@ public class AiGatewayModelGroup extends com.pulumi.resources.CustomResource {
      */
     public Output<Boolean> allowFastMode() {
         return this.allowFastMode;
+    }
+    /**
+     * Whether `expiresAt` has passed. An expired model group grants no access until `expiresAt` is moved or removed.
+     * 
+     */
+    @Export(name="expired", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> expired;
+
+    /**
+     * @return Whether `expiresAt` has passed. An expired model group grants no access until `expiresAt` is moved or removed.
+     * 
+     */
+    public Output<Boolean> expired() {
+        return this.expired;
+    }
+    /**
+     * RFC 3339 time when the model group stops granting access, such as `2027-01-31T17:00:00Z`, for a time-limited trial. The API stores it in UTC at whole-second precision. It must be in the future when the model group is created; setting a past time on an existing model group expires it immediately. Remove the attribute to make the model group permanent again. Not supported on the default model group.
+     * 
+     */
+    @Export(name="expiresAt", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> expiresAt;
+
+    /**
+     * @return RFC 3339 time when the model group stops granting access, such as `2027-01-31T17:00:00Z`, for a time-limited trial. The API stores it in UTC at whole-second precision. It must be in the future when the model group is created; setting a past time on an existing model group expires it immediately. Remove the attribute to make the model group permanent again. Not supported on the default model group.
+     * 
+     */
+    public Output<Optional<String>> expiresAt() {
+        return Codegen.optional(this.expiresAt);
     }
     /**
      * Maximum reasoning level permitted for requests that use the group. No group-specific limit applies when unset. Valid values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`.

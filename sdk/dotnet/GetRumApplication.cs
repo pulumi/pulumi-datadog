@@ -108,7 +108,7 @@ namespace Pulumi.Datadog
         /// </summary>
         public readonly string? NameFilter;
         /// <summary>
-        /// Type of the RUM application. Supported values are `Browser`, `Ios`, `Android`, `react-native`, `Flutter`.
+        /// Type of the RUM application. Supported values are `Browser`, `Ios`, `Android`, `react-native`, `Flutter`, `Roku`, `Electron`, `Unity`, `kotlin-multiplatform`, `React`, `Nextjs`, `Angular`, `Vuejs`, `Nuxt`, `Tanstack`, `Maui`, `salesforce-lwc`, `Shopify`, `Cpp`, `Unreal`.
         /// </summary>
         public readonly string Type;
         /// <summary>

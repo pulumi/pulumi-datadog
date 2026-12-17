@@ -56294,7 +56294,7 @@ export interface DeploymentGateRule {
      */
     options?: outputs.DeploymentGateRuleOptions;
     /**
-     * The rule type (e.g., 'faulty*deployment*detection', 'monitor').
+     * The rule type: 'faulty*deployment*detection', 'monitor', or 'bits*deployment*analysis'.
      */
     type: string;
 }
@@ -58614,6 +58614,10 @@ export interface GetOidcIntakeMappingClaimMatcher {
 }
 
 export interface GetOidcIntakeMappingsOidcIntakeMapping {
+    /**
+     * Workload capabilities enabled on the intake mapping. Supported values are `parEnrollment` (Private Action Runner enrollment; adding or removing it requires the `onPremRunnerWrite` permission in addition to the permission to edit the mapping) and `remoteConfig` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remoteConfig` when enabling `parEnrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+     */
+    capabilities: string[];
     /**
      * Claim conditions that a token must match. A mapping uses either `claimMatchers` or `identityPattern`.
      */
@@ -62744,6 +62748,10 @@ export interface MonitorNotificationRuleBundleConfig {
      * Duration of the bundling period
      */
     duration?: number;
+    /**
+     * Whether alert bundling is enabled for this rule. **Note**: This field is in preview and is subject to change. If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+     */
+    enabled?: boolean;
 }
 
 export interface MonitorNotificationRuleConditionalRecipients {
@@ -63585,7 +63593,9 @@ export interface MonitorVariablesDataJobsQuery {
 
 export interface MonitorVariablesDataJobsQueryMonitorOptions {
     /**
-     * Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failedRuns` monitors with the `aastra` query dialect, a `> 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled.
+     * Deprecated compatibility option retained for existing configurations. Has no effect without organization-level enablement; contact Datadog Support before new use. Preserve existing values until a coordinated migration is available. Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failedRuns` monitors with the `aastra` query dialect, a `> 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled. **Deprecated.** Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.
+     *
+     * @deprecated Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.
      */
     alertOnEveryFailure?: boolean;
 }
@@ -63887,6 +63897,10 @@ export interface ObservabilityPipelineConfig {
      * List of sources.
      */
     sources?: outputs.ObservabilityPipelineConfigSource[];
+    /**
+     * Optional base64-encoded metadata used for UI rendering. Treat this value as opaque and do not edit it manually. Metadata returned by the API is preserved in state and sent unchanged during subsequent updates when this attribute is not configured.
+     */
+    uiMetadata: string;
     /**
      * Set to `true` to continue using the legacy search syntax while migrating filter queries. After migrating all queries to the new syntax, set to `false`. The legacy syntax is deprecated and will eventually be removed. Requires Observability Pipelines Worker 2.11 or later. Only applies to `logs` pipelines. This field is ignored for `metrics` pipelines. See https://docs.datadoghq.com/observability*pipelines/guide/upgrade*your*filter*queries*to*the*new*search_syntax/ for more information.
      */
@@ -69426,6 +69440,10 @@ export interface OnCallEscalationPolicyStep {
 
 export interface OnCallEscalationPolicyStepTarget {
     /**
+     * Agent target configuration. This feature is in preview. Contact Datadog Support for access.
+     */
+    agent?: outputs.OnCallEscalationPolicyStepTargetAgent;
+    /**
      * For schedule targets, specifies which on-call user to page. Valid values: `current` (default), `previous`, `next`. Valid values are `current`, `previous`, `next`.
      */
     position?: string;
@@ -69441,6 +69459,17 @@ export interface OnCallEscalationPolicyStepTarget {
      * Targeted user ID.
      */
     user?: string;
+}
+
+export interface OnCallEscalationPolicyStepTargetAgent {
+    /**
+     * Server-defined display name for the agent target. This feature is in preview. Contact Datadog Support for access.
+     */
+    displayName: string;
+    /**
+     * The ID of this resource.
+     */
+    id: string;
 }
 
 export interface OnCallScheduleLayer {
@@ -100576,6 +100605,25 @@ export interface RumOperationStepNode {
     query: string;
 }
 
+export interface RumRetentionFilterCrossProductSampling {
+    /**
+     * Whether the cross-product retention filter for Session Replay is enabled. Read-only: the public API does not expose this setting for writes.
+     */
+    sessionReplayEnabled: boolean;
+    /**
+     * The percentage (0-100) of retained sessions with an ingested replay that keep their replay data. Read-only: the public API does not expose this setting for writes.
+     */
+    sessionReplaySampleRate: number;
+    /**
+     * Whether the cross-product retention filter for APM traces is enabled.
+     */
+    traceEnabled: boolean;
+    /**
+     * The percentage of retained sessions with ingested traces whose traces are indexed. Supports up to two decimal places. Value must be between 0.000000 and 100.000000.
+     */
+    traceSampleRate: number;
+}
+
 export interface RumRetentionQuotaCustom {
     /**
      * The time of day the quota resets, in `HH:MM` format.
@@ -102350,7 +102398,7 @@ export interface SyntheticsTestBrowserStep {
      */
     timeout?: number;
     /**
-     * Type of the step. Valid values are `assertCurrentUrl`, `assertElementAttribute`, `assertElementContent`, `assertElementPresent`, `assertEmail`, `assertFileDownload`, `assertFromJavascript`, `assertPageContains`, `assertPageLacks`, `assertRequests`, `click`, `drag`, `drop`, `extractFromJavascript`, `extractFromEmailBody`, `extractVariable`, `goToEmailLink`, `goToUrl`, `goToUrlAndMeasureTti`, `hover`, `playSubTest`, `pressKey`, `refresh`, `runApiTest`, `scroll`, `selectOption`, `typeText`, `uploadFiles`, `wait`.
+     * Type of the step. Valid values are `assertCurrentUrl`, `assertElementAttribute`, `assertElementContent`, `assertElementPresent`, `assertEmail`, `assertFileDownload`, `assertFromJavascript`, `assertPageContains`, `assertPageLacks`, `assertRequests`, `assertVideoPlaying`, `click`, `drag`, `drop`, `extractFromJavascript`, `extractFromEmailBody`, `extractVariable`, `goToEmailLink`, `goToUrl`, `goToUrlAndMeasureTti`, `hover`, `playSubTest`, `pressKey`, `refresh`, `runApiTest`, `scroll`, `selectOption`, `typeText`, `uploadFiles`, `wait`.
      */
     type: string;
 }
@@ -102389,11 +102437,11 @@ export interface SyntheticsTestBrowserStepParams {
      */
     dragDropOptions?: outputs.SyntheticsTestBrowserStepParamsDragDropOptions;
     /**
-     * Element to use for the step, JSON encoded string. Refer to the examples for a usage example showing the schema.
+     * Element to use for the step, as a JSON encoded string. Use it to import an element recorded with the browser test recorder, including its `multiLocator`. Steps that interact with an element (for example `click`, `typeText`, `hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `element` or `elementUserLocator`. Refer to the examples for a usage example showing the schema.
      */
     element?: string;
     /**
-     * Custom user selector to use for the step.
+     * Custom user selector (CSS or XPath) to use for the step. This is a shortcut to target an element with your own selector, without a recorded element. Steps that interact with an element (for example `click`, `typeText`, `hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `elementUserLocator` or `element`.
      */
     elementUserLocator?: outputs.SyntheticsTestBrowserStepParamsElementUserLocator;
     /**
@@ -102408,6 +102456,14 @@ export interface SyntheticsTestBrowserStepParams {
      * Details of the files for an "upload files" step, JSON encoded string. Refer to the examples for a usage example showing the schema.
      */
     files?: string;
+    /**
+     * For an "assert video playing" step, how long in seconds the video can stay frozen before the step fails, from 0.5 to 60. Only used when `keepPlayingFor` is greater than 0. Defaults to 1 second.
+     */
+    freezeThreshold?: number;
+    /**
+     * For an "assert video playing" step, how long in whole seconds the video must keep playing, from 0 to 60. When 0 or unset, the step only checks that the video is playing.
+     */
+    keepPlayingFor?: number;
     /**
      * Modifier to use for a "press key" step.
      */
@@ -103948,6 +104004,48 @@ export namespace aws {
 }
 
 export namespace azure {
+    export interface IntegrationOpenaiAccountAuthentication {
+        /**
+         * The bearer token authentication method configured on the account.
+         */
+        azureOpenAiIntegrationAccountBearerTokenAuth?: outputs.azure.IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth;
+    }
+
+    export interface IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth {
+        /**
+         * The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+         */
+        authType: string;
+        /**
+         * Key 1 or Key 2 of the Azure OpenAI resource, found in the Azure portal under **Resource Management > Keys and Endpoint**. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+         */
+        token?: string;
+        /**
+         * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Key 1 or Key 2 of the Azure OpenAI resource, found in the Azure portal under **Resource Management > Keys and Endpoint**. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+         */
+        tokenWo?: string;
+        /**
+         * Version trigger for tokenWo rotation. String length must be at least 1.
+         */
+        tokenWoVersion?: string;
+    }
+
+    export interface IntegrationOpenaiAccountSettings {
+        /**
+         * Name of the Azure OpenAI model deployment that Datadog calls for evaluations. The deployed model must support structured output.
+         */
+        deploymentId: string;
+        /**
+         * Azure OpenAI API version used, as in the `api-version` query parameter of the deployment's Target URI.
+         */
+        modelVersion: string;
+        /**
+         * Name of the Azure OpenAI resource, as in `https://<resource-name>.openai.azure.com`.
+         */
+        resourceId: string;
+    }
+
     export interface IntegrationResourceProviderConfig {
         metricsEnabled: boolean;
         namespace: string;
@@ -104708,6 +104806,11 @@ export namespace gcp {
         type: string;
     }
 
+    export interface IntegrationStsProjectFilterConfig {
+        filters: string[];
+        type: string;
+    }
+
 }
 
 export namespace github {
@@ -104952,6 +105055,66 @@ export namespace nebius {
 }
 
 export namespace openai {
+    export interface IntegrationAuditLogsAccountAuthentication {
+        /**
+         * The bearer token authentication method configured on the account.
+         */
+        openAiAuditLogsIntegrationAccountBearerTokenAuth?: outputs.openai.IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth;
+    }
+
+    export interface IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth {
+        /**
+         * The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+         */
+        authType: string;
+        /**
+         * OpenAI Admin API key (prefix `sk-admin-`) created by an organization owner in the OpenAI Platform under **Organization settings > Admin keys**. An invalid, revoked, or project API key, or a key without organization owner access, is rejected with a `422` response. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+         */
+        token?: string;
+        /**
+         * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * OpenAI Admin API key (prefix `sk-admin-`) created by an organization owner in the OpenAI Platform under **Organization settings > Admin keys**. An invalid, revoked, or project API key, or a key without organization owner access, is rejected with a `422` response. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+         */
+        tokenWo?: string;
+        /**
+         * Version trigger for tokenWo rotation. String length must be at least 1.
+         */
+        tokenWoVersion?: string;
+    }
+
+    export interface IntegrationAuditLogsAccountDataflows {
+        /**
+         * Audit logs from the OpenAI API Platform, covering API key, project, service account, user, invite, and login activity, along with role assignments, groups, SSO and SCIM, IP allowlist, certificate, and rate limit changes. Use them to investigate administrative activity in [Log Management](https://docs.datadoghq.com/logs/) and build detections in [Cloud SIEM](https://docs.datadoghq.com/security/cloud_siem/). Requires audit logging to be enabled in the OpenAI organization. Without it, this dataflow collects no data.
+         */
+        openaiAuditLogs: outputs.openai.IntegrationAuditLogsAccountDataflowsOpenaiAuditLogs;
+    }
+
+    export interface IntegrationAuditLogsAccountDataflowsOpenaiAuditLogs {
+        /**
+         * Whether Datadog collects this data.
+         */
+        enabled: boolean;
+        /**
+         * Read-only collection status of a dataflow.
+         */
+        status: outputs.openai.IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus;
+    }
+
+    export interface IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus {
+        /**
+         * Collection health of a single dataflow.
+         */
+        health: string;
+        /**
+         * Human-readable detail, populated when the dataflow is not healthy.
+         */
+        message: string;
+        /**
+         * Time the status was last computed.
+         */
+        updatedAt: string;
+    }
+
     export interface IntegrationCodexAccountAuthentication {
         /**
          * The bearer token authentication method configured on the account.
@@ -105077,6 +105240,200 @@ export namespace openai {
          * ID of the Codex workspace to collect data from.
          */
         codexWorkspaceId: string;
+    }
+
+    export interface IntegrationModelInferenceAccountAuthentication {
+        /**
+         * The bearer token authentication method configured on the account.
+         */
+        openAiModelInferenceIntegrationAccountBearerTokenAuth?: outputs.openai.IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth;
+    }
+
+    export interface IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth {
+        /**
+         * The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+         */
+        authType: string;
+        /**
+         * A standard or project-scoped OpenAI API key with Write permission for model capabilities, so it can call the OpenAI chat completions endpoint. Create it under **API keys** in the [OpenAI platform](https://platform.openai.com/). Admin keys cannot call model endpoints; to collect organization usage and cost data, use the OpenAI Usage and Costs integration with an admin key. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+         */
+        token?: string;
+        /**
+         * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * A standard or project-scoped OpenAI API key with Write permission for model capabilities, so it can call the OpenAI chat completions endpoint. Create it under **API keys** in the [OpenAI platform](https://platform.openai.com/). Admin keys cannot call model endpoints; to collect organization usage and cost data, use the OpenAI Usage and Costs integration with an admin key. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+         */
+        tokenWo?: string;
+        /**
+         * Version trigger for tokenWo rotation. String length must be at least 1.
+         */
+        tokenWoVersion?: string;
+    }
+
+    export interface IntegrationModelInferenceAccountDataflows {
+        /**
+         * Makes the key in `authentication` available to run evaluations in [LLM Observability](https://docs.datadoghq.com/llm_observability/).
+         */
+        openaiLlmCompletions: outputs.openai.IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletions;
+        /**
+         * Costs of the OpenAI project that owns the key in `authentication`. Analyze these costs in [Cloud Cost Management](https://docs.datadoghq.com/cloud_cost_management/).
+         */
+        openaiProjectCloudCostData: outputs.openai.IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostData;
+    }
+
+    export interface IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletions {
+        /**
+         * Whether Datadog collects this data.
+         */
+        enabled: boolean;
+        /**
+         * Read-only collection status of a dataflow.
+         */
+        status: outputs.openai.IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus;
+    }
+
+    export interface IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus {
+        /**
+         * Collection health of a single dataflow.
+         */
+        health: string;
+        /**
+         * Human-readable detail, populated when the dataflow is not healthy.
+         */
+        message: string;
+        /**
+         * Time the status was last computed.
+         */
+        updatedAt: string;
+    }
+
+    export interface IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostData {
+        /**
+         * Whether Datadog collects this data.
+         */
+        enabled: boolean;
+        /**
+         * Read-only collection status of a dataflow.
+         */
+        status: outputs.openai.IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus;
+    }
+
+    export interface IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus {
+        /**
+         * Collection health of a single dataflow.
+         */
+        health: string;
+        /**
+         * Human-readable detail, populated when the dataflow is not healthy.
+         */
+        message: string;
+        /**
+         * Time the status was last computed.
+         */
+        updatedAt: string;
+    }
+
+    export interface IntegrationModelInferenceAccountSettings {
+        /**
+         * Comma-separated list of custom tags applied to the data collected for this account, for example `team:ai,env:prod`.
+         */
+        customTags: string;
+    }
+
+    export interface IntegrationUsageAndCostsAccountAuthentication {
+        /**
+         * The bearer token authentication method configured on the account.
+         */
+        openAiUsageAndCostsIntegrationAccountBearerTokenAuth?: outputs.openai.IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth;
+    }
+
+    export interface IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth {
+        /**
+         * The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+         */
+        authType: string;
+        /**
+         * An admin-scoped OpenAI API key. Create it on the [Admin keys page](https://platform.openai.com/settings/organization/admin-keys) of your OpenAI organization settings. Project-scoped and standard keys cannot read organization usage or costs. Admin keys cannot call model endpoints; to run evaluations in LLM Observability, use the OpenAI Model Inference integration. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+         */
+        token?: string;
+        /**
+         * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * An admin-scoped OpenAI API key. Create it on the [Admin keys page](https://platform.openai.com/settings/organization/admin-keys) of your OpenAI organization settings. Project-scoped and standard keys cannot read organization usage or costs. Admin keys cannot call model endpoints; to run evaluations in LLM Observability, use the OpenAI Model Inference integration. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+         */
+        tokenWo?: string;
+        /**
+         * Version trigger for tokenWo rotation. String length must be at least 1.
+         */
+        tokenWoVersion?: string;
+    }
+
+    export interface IntegrationUsageAndCostsAccountDataflows {
+        /**
+         * OpenAI organization costs, which you can analyze in [Cloud Cost Management](https://docs.datadoghq.com/cloud_cost_management/). See [collected data](https://docs.datadoghq.com/cloud_cost_management/saas_costs/?tab=openai#data-collected) for what is included.
+         */
+        openaiCloudCostData: outputs.openai.IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostData;
+        /**
+         * Organization usage metrics under the `openai.*` namespace, such as `openai.completions.*`, `openai.embeddings.*`, `openai.images.*`, `openai.moderations.*`, `openai.audio_speeches.*`, `openai.audio_transcriptions.*`, `openai.code_interpreter_sessions.*`, and `openai.vector_stores.*`. This dataflow is always on and cannot be turned off, so it appears only in responses.
+         */
+        openaiUsageMetrics: outputs.openai.IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetrics;
+    }
+
+    export interface IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostData {
+        /**
+         * Whether Datadog collects this data.
+         */
+        enabled: boolean;
+        /**
+         * Read-only collection status of a dataflow.
+         */
+        status: outputs.openai.IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus;
+    }
+
+    export interface IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus {
+        /**
+         * Collection health of a single dataflow.
+         */
+        health: string;
+        /**
+         * Human-readable detail, populated when the dataflow is not healthy.
+         */
+        message: string;
+        /**
+         * Time the status was last computed.
+         */
+        updatedAt: string;
+    }
+
+    export interface IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetrics {
+        /**
+         * Whether Datadog collects this data. Always `true`, because this collection cannot be turned off.
+         */
+        enabled: boolean;
+        /**
+         * Read-only collection status of a dataflow.
+         */
+        status: outputs.openai.IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus;
+    }
+
+    export interface IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus {
+        /**
+         * Collection health of a single dataflow.
+         */
+        health: string;
+        /**
+         * Human-readable detail, populated when the dataflow is not healthy.
+         */
+        message: string;
+        /**
+         * Time the status was last computed.
+         */
+        updatedAt: string;
+    }
+
+    export interface IntegrationUsageAndCostsAccountSettings {
+        /**
+         * Comma-separated list of custom tags applied to the data collected for this account, for example `team:ai,env:prod`.
+         */
+        customTags: string;
     }
 
 }
@@ -105398,6 +105755,80 @@ export namespace snowflake {
          * Snowflake user Datadog authenticates as.
          */
         username: string;
+    }
+
+}
+
+export namespace temporal {
+    export interface IntegrationCloudOpenmetricsAccountAuthentication {
+        /**
+         * The bearer token authentication method configured on the account.
+         */
+        temporalCloudOpenMetricsIntegrationAccountBearerTokenAuth?: outputs.temporal.IntegrationCloudOpenmetricsAccountAuthenticationTemporalCloudOpenMetricsIntegrationAccountBearerTokenAuth;
+    }
+
+    export interface IntegrationCloudOpenmetricsAccountAuthenticationTemporalCloudOpenMetricsIntegrationAccountBearerTokenAuth {
+        /**
+         * The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+         */
+        authType: string;
+        /**
+         * Secret token used to authenticate with Temporal Cloud. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+         */
+        token?: string;
+        /**
+         * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Secret token used to authenticate with Temporal Cloud. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+         */
+        tokenWo?: string;
+        /**
+         * Version trigger for tokenWo rotation. String length must be at least 1.
+         */
+        tokenWoVersion?: string;
+    }
+
+    export interface IntegrationCloudOpenmetricsAccountDataflows {
+        /**
+         * Temporal Cloud operational metrics for your namespaces, workflows, and task queues, such as workflow and activity rates, task polling, and service request latency, collected from Temporal Cloud's OpenMetrics endpoint. This is the integration's only collection: it is always on and cannot be turned off, which is why it appears only in responses.
+         */
+        temporalCloudOpenmetricsMetrics: outputs.temporal.IntegrationCloudOpenmetricsAccountDataflowsTemporalCloudOpenmetricsMetrics;
+    }
+
+    export interface IntegrationCloudOpenmetricsAccountDataflowsTemporalCloudOpenmetricsMetrics {
+        /**
+         * Whether Datadog collects this data. Always `true`, because this collection cannot be turned off.
+         */
+        enabled: boolean;
+        /**
+         * Read-only collection status of a dataflow.
+         */
+        status: outputs.temporal.IntegrationCloudOpenmetricsAccountDataflowsTemporalCloudOpenmetricsMetricsStatus;
+    }
+
+    export interface IntegrationCloudOpenmetricsAccountDataflowsTemporalCloudOpenmetricsMetricsStatus {
+        /**
+         * Collection health of a single dataflow.
+         */
+        health: string;
+        /**
+         * Human-readable detail, populated when the dataflow is not healthy.
+         */
+        message: string;
+        /**
+         * Time the status was last computed.
+         */
+        updatedAt: string;
+    }
+
+    export interface IntegrationCloudOpenmetricsAccountSettings {
+        /**
+         * When enabled, Datadog collects Temporal Cloud's [opt-in labels](https://docs.temporal.io/cloud/metrics/openmetrics/metrics-reference#opt-in-labels) (activity type, worker deployment name, and worker build ID) for more granularity on your existing metrics. Enabling them may increase metric collection latency.
+         */
+        includeOptInLabels: boolean;
+        /**
+         * Comma-separated list of Temporal Cloud namespaces to collect metrics for. An entry can use `*` as a wildcard. For example, `prod-*` matches every namespace starting with `prod-`. Empty or absent when metrics are collected for all namespaces.
+         */
+        namespacesToInclude: string;
     }
 
 }

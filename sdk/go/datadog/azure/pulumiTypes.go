@@ -13,6 +13,526 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type IntegrationOpenaiAccountAuthentication struct {
+	// The bearer token authentication method configured on the account.
+	AzureOpenAiIntegrationAccountBearerTokenAuth *IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth `pulumi:"azureOpenAiIntegrationAccountBearerTokenAuth"`
+}
+
+// IntegrationOpenaiAccountAuthenticationInput is an input type that accepts IntegrationOpenaiAccountAuthenticationArgs and IntegrationOpenaiAccountAuthenticationOutput values.
+// You can construct a concrete instance of `IntegrationOpenaiAccountAuthenticationInput` via:
+//
+//	IntegrationOpenaiAccountAuthenticationArgs{...}
+type IntegrationOpenaiAccountAuthenticationInput interface {
+	pulumi.Input
+
+	ToIntegrationOpenaiAccountAuthenticationOutput() IntegrationOpenaiAccountAuthenticationOutput
+	ToIntegrationOpenaiAccountAuthenticationOutputWithContext(context.Context) IntegrationOpenaiAccountAuthenticationOutput
+}
+
+type IntegrationOpenaiAccountAuthenticationArgs struct {
+	// The bearer token authentication method configured on the account.
+	AzureOpenAiIntegrationAccountBearerTokenAuth IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrInput `pulumi:"azureOpenAiIntegrationAccountBearerTokenAuth"`
+}
+
+func (IntegrationOpenaiAccountAuthenticationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationOpenaiAccountAuthentication)(nil)).Elem()
+}
+
+func (i IntegrationOpenaiAccountAuthenticationArgs) ToIntegrationOpenaiAccountAuthenticationOutput() IntegrationOpenaiAccountAuthenticationOutput {
+	return i.ToIntegrationOpenaiAccountAuthenticationOutputWithContext(context.Background())
+}
+
+func (i IntegrationOpenaiAccountAuthenticationArgs) ToIntegrationOpenaiAccountAuthenticationOutputWithContext(ctx context.Context) IntegrationOpenaiAccountAuthenticationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationOpenaiAccountAuthenticationOutput)
+}
+
+func (i IntegrationOpenaiAccountAuthenticationArgs) ToIntegrationOpenaiAccountAuthenticationPtrOutput() IntegrationOpenaiAccountAuthenticationPtrOutput {
+	return i.ToIntegrationOpenaiAccountAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationOpenaiAccountAuthenticationArgs) ToIntegrationOpenaiAccountAuthenticationPtrOutputWithContext(ctx context.Context) IntegrationOpenaiAccountAuthenticationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationOpenaiAccountAuthenticationOutput).ToIntegrationOpenaiAccountAuthenticationPtrOutputWithContext(ctx)
+}
+
+// IntegrationOpenaiAccountAuthenticationPtrInput is an input type that accepts IntegrationOpenaiAccountAuthenticationArgs, IntegrationOpenaiAccountAuthenticationPtr and IntegrationOpenaiAccountAuthenticationPtrOutput values.
+// You can construct a concrete instance of `IntegrationOpenaiAccountAuthenticationPtrInput` via:
+//
+//	        IntegrationOpenaiAccountAuthenticationArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationOpenaiAccountAuthenticationPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationOpenaiAccountAuthenticationPtrOutput() IntegrationOpenaiAccountAuthenticationPtrOutput
+	ToIntegrationOpenaiAccountAuthenticationPtrOutputWithContext(context.Context) IntegrationOpenaiAccountAuthenticationPtrOutput
+}
+
+type integrationOpenaiAccountAuthenticationPtrType IntegrationOpenaiAccountAuthenticationArgs
+
+func IntegrationOpenaiAccountAuthenticationPtr(v *IntegrationOpenaiAccountAuthenticationArgs) IntegrationOpenaiAccountAuthenticationPtrInput {
+	return (*integrationOpenaiAccountAuthenticationPtrType)(v)
+}
+
+func (*integrationOpenaiAccountAuthenticationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationOpenaiAccountAuthentication)(nil)).Elem()
+}
+
+func (i *integrationOpenaiAccountAuthenticationPtrType) ToIntegrationOpenaiAccountAuthenticationPtrOutput() IntegrationOpenaiAccountAuthenticationPtrOutput {
+	return i.ToIntegrationOpenaiAccountAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationOpenaiAccountAuthenticationPtrType) ToIntegrationOpenaiAccountAuthenticationPtrOutputWithContext(ctx context.Context) IntegrationOpenaiAccountAuthenticationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationOpenaiAccountAuthenticationPtrOutput)
+}
+
+type IntegrationOpenaiAccountAuthenticationOutput struct{ *pulumi.OutputState }
+
+func (IntegrationOpenaiAccountAuthenticationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationOpenaiAccountAuthentication)(nil)).Elem()
+}
+
+func (o IntegrationOpenaiAccountAuthenticationOutput) ToIntegrationOpenaiAccountAuthenticationOutput() IntegrationOpenaiAccountAuthenticationOutput {
+	return o
+}
+
+func (o IntegrationOpenaiAccountAuthenticationOutput) ToIntegrationOpenaiAccountAuthenticationOutputWithContext(ctx context.Context) IntegrationOpenaiAccountAuthenticationOutput {
+	return o
+}
+
+func (o IntegrationOpenaiAccountAuthenticationOutput) ToIntegrationOpenaiAccountAuthenticationPtrOutput() IntegrationOpenaiAccountAuthenticationPtrOutput {
+	return o.ToIntegrationOpenaiAccountAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationOpenaiAccountAuthenticationOutput) ToIntegrationOpenaiAccountAuthenticationPtrOutputWithContext(ctx context.Context) IntegrationOpenaiAccountAuthenticationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationOpenaiAccountAuthentication) *IntegrationOpenaiAccountAuthentication {
+		return &v
+	}).(IntegrationOpenaiAccountAuthenticationPtrOutput)
+}
+
+// The bearer token authentication method configured on the account.
+func (o IntegrationOpenaiAccountAuthenticationOutput) AzureOpenAiIntegrationAccountBearerTokenAuth() IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput {
+	return o.ApplyT(func(v IntegrationOpenaiAccountAuthentication) *IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth {
+		return v.AzureOpenAiIntegrationAccountBearerTokenAuth
+	}).(IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput)
+}
+
+type IntegrationOpenaiAccountAuthenticationPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationOpenaiAccountAuthenticationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationOpenaiAccountAuthentication)(nil)).Elem()
+}
+
+func (o IntegrationOpenaiAccountAuthenticationPtrOutput) ToIntegrationOpenaiAccountAuthenticationPtrOutput() IntegrationOpenaiAccountAuthenticationPtrOutput {
+	return o
+}
+
+func (o IntegrationOpenaiAccountAuthenticationPtrOutput) ToIntegrationOpenaiAccountAuthenticationPtrOutputWithContext(ctx context.Context) IntegrationOpenaiAccountAuthenticationPtrOutput {
+	return o
+}
+
+func (o IntegrationOpenaiAccountAuthenticationPtrOutput) Elem() IntegrationOpenaiAccountAuthenticationOutput {
+	return o.ApplyT(func(v *IntegrationOpenaiAccountAuthentication) IntegrationOpenaiAccountAuthentication {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationOpenaiAccountAuthentication
+		return ret
+	}).(IntegrationOpenaiAccountAuthenticationOutput)
+}
+
+// The bearer token authentication method configured on the account.
+func (o IntegrationOpenaiAccountAuthenticationPtrOutput) AzureOpenAiIntegrationAccountBearerTokenAuth() IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput {
+	return o.ApplyT(func(v *IntegrationOpenaiAccountAuthentication) *IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth {
+		if v == nil {
+			return nil
+		}
+		return v.AzureOpenAiIntegrationAccountBearerTokenAuth
+	}).(IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput)
+}
+
+type IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth struct {
+	// The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+	AuthType *string `pulumi:"authType"`
+	// Key 1 or Key 2 of the Azure OpenAI resource, found in the Azure portal under **Resource Management > Keys and Endpoint**. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+	Token *string `pulumi:"token"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Key 1 or Key 2 of the Azure OpenAI resource, found in the Azure portal under **Resource Management > Keys and Endpoint**. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+	TokenWo *string `pulumi:"tokenWo"`
+	// Version trigger for tokenWo rotation. String length must be at least 1.
+	TokenWoVersion *string `pulumi:"tokenWoVersion"`
+}
+
+// IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthInput is an input type that accepts IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthArgs and IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutput values.
+// You can construct a concrete instance of `IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthInput` via:
+//
+//	IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthArgs{...}
+type IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthInput interface {
+	pulumi.Input
+
+	ToIntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutput() IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutput
+	ToIntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutputWithContext(context.Context) IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutput
+}
+
+type IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthArgs struct {
+	// The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+	AuthType pulumi.StringPtrInput `pulumi:"authType"`
+	// Key 1 or Key 2 of the Azure OpenAI resource, found in the Azure portal under **Resource Management > Keys and Endpoint**. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+	Token pulumi.StringPtrInput `pulumi:"token"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Key 1 or Key 2 of the Azure OpenAI resource, found in the Azure portal under **Resource Management > Keys and Endpoint**. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+	TokenWo pulumi.StringPtrInput `pulumi:"tokenWo"`
+	// Version trigger for tokenWo rotation. String length must be at least 1.
+	TokenWoVersion pulumi.StringPtrInput `pulumi:"tokenWoVersion"`
+}
+
+func (IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth)(nil)).Elem()
+}
+
+func (i IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthArgs) ToIntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutput() IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutput {
+	return i.ToIntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutputWithContext(context.Background())
+}
+
+func (i IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthArgs) ToIntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutputWithContext(ctx context.Context) IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutput)
+}
+
+func (i IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthArgs) ToIntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput() IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput {
+	return i.ToIntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthArgs) ToIntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutputWithContext(ctx context.Context) IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutput).ToIntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutputWithContext(ctx)
+}
+
+// IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrInput is an input type that accepts IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthArgs, IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtr and IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput values.
+// You can construct a concrete instance of `IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrInput` via:
+//
+//	        IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput() IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput
+	ToIntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutputWithContext(context.Context) IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput
+}
+
+type integrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrType IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthArgs
+
+func IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtr(v *IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthArgs) IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrInput {
+	return (*integrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrType)(v)
+}
+
+func (*integrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth)(nil)).Elem()
+}
+
+func (i *integrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrType) ToIntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput() IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput {
+	return i.ToIntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrType) ToIntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutputWithContext(ctx context.Context) IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput)
+}
+
+type IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutput struct{ *pulumi.OutputState }
+
+func (IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth)(nil)).Elem()
+}
+
+func (o IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutput) ToIntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutput() IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutput {
+	return o
+}
+
+func (o IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutput) ToIntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutputWithContext(ctx context.Context) IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutput {
+	return o
+}
+
+func (o IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutput) ToIntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput() IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput {
+	return o.ToIntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutput) ToIntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutputWithContext(ctx context.Context) IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth) *IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth {
+		return &v
+	}).(IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput)
+}
+
+// The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+func (o IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutput) AuthType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth) *string {
+		return v.AuthType
+	}).(pulumi.StringPtrOutput)
+}
+
+// Key 1 or Key 2 of the Azure OpenAI resource, found in the Azure portal under **Resource Management > Keys and Endpoint**. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+func (o IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutput) Token() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth) *string {
+		return v.Token
+	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Key 1 or Key 2 of the Azure OpenAI resource, found in the Azure portal under **Resource Management > Keys and Endpoint**. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+func (o IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutput) TokenWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth) *string {
+		return v.TokenWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// Version trigger for tokenWo rotation. String length must be at least 1.
+func (o IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutput) TokenWoVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth) *string {
+		return v.TokenWoVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth)(nil)).Elem()
+}
+
+func (o IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput) ToIntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput() IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput {
+	return o
+}
+
+func (o IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput) ToIntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutputWithContext(ctx context.Context) IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput {
+	return o
+}
+
+func (o IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput) Elem() IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutput {
+	return o.ApplyT(func(v *IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth) IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth
+		return ret
+	}).(IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutput)
+}
+
+// The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+func (o IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput) AuthType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AuthType
+	}).(pulumi.StringPtrOutput)
+}
+
+// Key 1 or Key 2 of the Azure OpenAI resource, found in the Azure portal under **Resource Management > Keys and Endpoint**. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+func (o IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput) Token() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Token
+	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Key 1 or Key 2 of the Azure OpenAI resource, found in the Azure portal under **Resource Management > Keys and Endpoint**. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+func (o IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput) TokenWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TokenWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// Version trigger for tokenWo rotation. String length must be at least 1.
+func (o IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput) TokenWoVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TokenWoVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationOpenaiAccountSettings struct {
+	// Name of the Azure OpenAI model deployment that Datadog calls for evaluations. The deployed model must support structured output.
+	DeploymentId string `pulumi:"deploymentId"`
+	// Azure OpenAI API version used, as in the `api-version` query parameter of the deployment's Target URI.
+	ModelVersion string `pulumi:"modelVersion"`
+	// Name of the Azure OpenAI resource, as in `https://<resource-name>.openai.azure.com`.
+	ResourceId string `pulumi:"resourceId"`
+}
+
+// IntegrationOpenaiAccountSettingsInput is an input type that accepts IntegrationOpenaiAccountSettingsArgs and IntegrationOpenaiAccountSettingsOutput values.
+// You can construct a concrete instance of `IntegrationOpenaiAccountSettingsInput` via:
+//
+//	IntegrationOpenaiAccountSettingsArgs{...}
+type IntegrationOpenaiAccountSettingsInput interface {
+	pulumi.Input
+
+	ToIntegrationOpenaiAccountSettingsOutput() IntegrationOpenaiAccountSettingsOutput
+	ToIntegrationOpenaiAccountSettingsOutputWithContext(context.Context) IntegrationOpenaiAccountSettingsOutput
+}
+
+type IntegrationOpenaiAccountSettingsArgs struct {
+	// Name of the Azure OpenAI model deployment that Datadog calls for evaluations. The deployed model must support structured output.
+	DeploymentId pulumi.StringInput `pulumi:"deploymentId"`
+	// Azure OpenAI API version used, as in the `api-version` query parameter of the deployment's Target URI.
+	ModelVersion pulumi.StringInput `pulumi:"modelVersion"`
+	// Name of the Azure OpenAI resource, as in `https://<resource-name>.openai.azure.com`.
+	ResourceId pulumi.StringInput `pulumi:"resourceId"`
+}
+
+func (IntegrationOpenaiAccountSettingsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationOpenaiAccountSettings)(nil)).Elem()
+}
+
+func (i IntegrationOpenaiAccountSettingsArgs) ToIntegrationOpenaiAccountSettingsOutput() IntegrationOpenaiAccountSettingsOutput {
+	return i.ToIntegrationOpenaiAccountSettingsOutputWithContext(context.Background())
+}
+
+func (i IntegrationOpenaiAccountSettingsArgs) ToIntegrationOpenaiAccountSettingsOutputWithContext(ctx context.Context) IntegrationOpenaiAccountSettingsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationOpenaiAccountSettingsOutput)
+}
+
+func (i IntegrationOpenaiAccountSettingsArgs) ToIntegrationOpenaiAccountSettingsPtrOutput() IntegrationOpenaiAccountSettingsPtrOutput {
+	return i.ToIntegrationOpenaiAccountSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationOpenaiAccountSettingsArgs) ToIntegrationOpenaiAccountSettingsPtrOutputWithContext(ctx context.Context) IntegrationOpenaiAccountSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationOpenaiAccountSettingsOutput).ToIntegrationOpenaiAccountSettingsPtrOutputWithContext(ctx)
+}
+
+// IntegrationOpenaiAccountSettingsPtrInput is an input type that accepts IntegrationOpenaiAccountSettingsArgs, IntegrationOpenaiAccountSettingsPtr and IntegrationOpenaiAccountSettingsPtrOutput values.
+// You can construct a concrete instance of `IntegrationOpenaiAccountSettingsPtrInput` via:
+//
+//	        IntegrationOpenaiAccountSettingsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationOpenaiAccountSettingsPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationOpenaiAccountSettingsPtrOutput() IntegrationOpenaiAccountSettingsPtrOutput
+	ToIntegrationOpenaiAccountSettingsPtrOutputWithContext(context.Context) IntegrationOpenaiAccountSettingsPtrOutput
+}
+
+type integrationOpenaiAccountSettingsPtrType IntegrationOpenaiAccountSettingsArgs
+
+func IntegrationOpenaiAccountSettingsPtr(v *IntegrationOpenaiAccountSettingsArgs) IntegrationOpenaiAccountSettingsPtrInput {
+	return (*integrationOpenaiAccountSettingsPtrType)(v)
+}
+
+func (*integrationOpenaiAccountSettingsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationOpenaiAccountSettings)(nil)).Elem()
+}
+
+func (i *integrationOpenaiAccountSettingsPtrType) ToIntegrationOpenaiAccountSettingsPtrOutput() IntegrationOpenaiAccountSettingsPtrOutput {
+	return i.ToIntegrationOpenaiAccountSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationOpenaiAccountSettingsPtrType) ToIntegrationOpenaiAccountSettingsPtrOutputWithContext(ctx context.Context) IntegrationOpenaiAccountSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationOpenaiAccountSettingsPtrOutput)
+}
+
+type IntegrationOpenaiAccountSettingsOutput struct{ *pulumi.OutputState }
+
+func (IntegrationOpenaiAccountSettingsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationOpenaiAccountSettings)(nil)).Elem()
+}
+
+func (o IntegrationOpenaiAccountSettingsOutput) ToIntegrationOpenaiAccountSettingsOutput() IntegrationOpenaiAccountSettingsOutput {
+	return o
+}
+
+func (o IntegrationOpenaiAccountSettingsOutput) ToIntegrationOpenaiAccountSettingsOutputWithContext(ctx context.Context) IntegrationOpenaiAccountSettingsOutput {
+	return o
+}
+
+func (o IntegrationOpenaiAccountSettingsOutput) ToIntegrationOpenaiAccountSettingsPtrOutput() IntegrationOpenaiAccountSettingsPtrOutput {
+	return o.ToIntegrationOpenaiAccountSettingsPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationOpenaiAccountSettingsOutput) ToIntegrationOpenaiAccountSettingsPtrOutputWithContext(ctx context.Context) IntegrationOpenaiAccountSettingsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationOpenaiAccountSettings) *IntegrationOpenaiAccountSettings {
+		return &v
+	}).(IntegrationOpenaiAccountSettingsPtrOutput)
+}
+
+// Name of the Azure OpenAI model deployment that Datadog calls for evaluations. The deployed model must support structured output.
+func (o IntegrationOpenaiAccountSettingsOutput) DeploymentId() pulumi.StringOutput {
+	return o.ApplyT(func(v IntegrationOpenaiAccountSettings) string { return v.DeploymentId }).(pulumi.StringOutput)
+}
+
+// Azure OpenAI API version used, as in the `api-version` query parameter of the deployment's Target URI.
+func (o IntegrationOpenaiAccountSettingsOutput) ModelVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v IntegrationOpenaiAccountSettings) string { return v.ModelVersion }).(pulumi.StringOutput)
+}
+
+// Name of the Azure OpenAI resource, as in `https://<resource-name>.openai.azure.com`.
+func (o IntegrationOpenaiAccountSettingsOutput) ResourceId() pulumi.StringOutput {
+	return o.ApplyT(func(v IntegrationOpenaiAccountSettings) string { return v.ResourceId }).(pulumi.StringOutput)
+}
+
+type IntegrationOpenaiAccountSettingsPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationOpenaiAccountSettingsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationOpenaiAccountSettings)(nil)).Elem()
+}
+
+func (o IntegrationOpenaiAccountSettingsPtrOutput) ToIntegrationOpenaiAccountSettingsPtrOutput() IntegrationOpenaiAccountSettingsPtrOutput {
+	return o
+}
+
+func (o IntegrationOpenaiAccountSettingsPtrOutput) ToIntegrationOpenaiAccountSettingsPtrOutputWithContext(ctx context.Context) IntegrationOpenaiAccountSettingsPtrOutput {
+	return o
+}
+
+func (o IntegrationOpenaiAccountSettingsPtrOutput) Elem() IntegrationOpenaiAccountSettingsOutput {
+	return o.ApplyT(func(v *IntegrationOpenaiAccountSettings) IntegrationOpenaiAccountSettings {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationOpenaiAccountSettings
+		return ret
+	}).(IntegrationOpenaiAccountSettingsOutput)
+}
+
+// Name of the Azure OpenAI model deployment that Datadog calls for evaluations. The deployed model must support structured output.
+func (o IntegrationOpenaiAccountSettingsPtrOutput) DeploymentId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationOpenaiAccountSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.DeploymentId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Azure OpenAI API version used, as in the `api-version` query parameter of the deployment's Target URI.
+func (o IntegrationOpenaiAccountSettingsPtrOutput) ModelVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationOpenaiAccountSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ModelVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+// Name of the Azure OpenAI resource, as in `https://<resource-name>.openai.azure.com`.
+func (o IntegrationOpenaiAccountSettingsPtrOutput) ResourceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationOpenaiAccountSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ResourceId
+	}).(pulumi.StringPtrOutput)
+}
+
 type IntegrationResourceProviderConfig struct {
 	MetricsEnabled bool   `pulumi:"metricsEnabled"`
 	Namespace      string `pulumi:"namespace"`
@@ -114,8 +634,20 @@ func (o IntegrationResourceProviderConfigArrayOutput) Index(i pulumi.IntInput) I
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationOpenaiAccountAuthenticationInput)(nil)).Elem(), IntegrationOpenaiAccountAuthenticationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationOpenaiAccountAuthenticationPtrInput)(nil)).Elem(), IntegrationOpenaiAccountAuthenticationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthInput)(nil)).Elem(), IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrInput)(nil)).Elem(), IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationOpenaiAccountSettingsInput)(nil)).Elem(), IntegrationOpenaiAccountSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationOpenaiAccountSettingsPtrInput)(nil)).Elem(), IntegrationOpenaiAccountSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationResourceProviderConfigInput)(nil)).Elem(), IntegrationResourceProviderConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationResourceProviderConfigArrayInput)(nil)).Elem(), IntegrationResourceProviderConfigArray{})
+	pulumi.RegisterOutputType(IntegrationOpenaiAccountAuthenticationOutput{})
+	pulumi.RegisterOutputType(IntegrationOpenaiAccountAuthenticationPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthOutput{})
+	pulumi.RegisterOutputType(IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationOpenaiAccountSettingsOutput{})
+	pulumi.RegisterOutputType(IntegrationOpenaiAccountSettingsPtrOutput{})
 	pulumi.RegisterOutputType(IntegrationResourceProviderConfigOutput{})
 	pulumi.RegisterOutputType(IntegrationResourceProviderConfigArrayOutput{})
 }

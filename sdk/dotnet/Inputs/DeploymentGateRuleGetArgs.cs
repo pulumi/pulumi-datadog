@@ -37,7 +37,7 @@ namespace Pulumi.Datadog.Inputs
         public Input<Inputs.DeploymentGateRuleOptionsGetArgs>? Options { get; set; }
 
         /// <summary>
-        /// The rule type (e.g., 'faulty*deployment*detection', 'monitor').
+        /// The rule type: 'faulty*deployment*detection', 'monitor', or 'bits*deployment*analysis'.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;

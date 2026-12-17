@@ -147,6 +147,12 @@ namespace Pulumi.Datadog
     public partial class ReferenceTable : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// Additional string attributes to send when creating the reference table. Entries cannot override modeled request attributes or be added, changed, or removed after creation. The API does not return these values, so Terraform retains the configured map in state and leaves it unset when importing a table.
+        /// </summary>
+        [Output("additionalProperties")]
+        public Output<ImmutableDictionary<string, string>?> AdditionalProperties { get; private set; } = null!;
+
+        /// <summary>
         /// UUID of the user who created the reference table.
         /// </summary>
         [Output("createdBy")]
@@ -258,6 +264,18 @@ namespace Pulumi.Datadog
 
     public sealed class ReferenceTableArgs : global::Pulumi.ResourceArgs
     {
+        [Input("additionalProperties")]
+        private InputMap<string>? _additionalProperties;
+
+        /// <summary>
+        /// Additional string attributes to send when creating the reference table. Entries cannot override modeled request attributes or be added, changed, or removed after creation. The API does not return these values, so Terraform retains the configured map in state and leaves it unset when importing a table.
+        /// </summary>
+        public InputMap<string> AdditionalProperties
+        {
+            get => _additionalProperties ?? (_additionalProperties = new InputMap<string>());
+            set => _additionalProperties = value;
+        }
+
         /// <summary>
         /// The description of the reference table.
         /// </summary>
@@ -308,6 +326,18 @@ namespace Pulumi.Datadog
 
     public sealed class ReferenceTableState : global::Pulumi.ResourceArgs
     {
+        [Input("additionalProperties")]
+        private InputMap<string>? _additionalProperties;
+
+        /// <summary>
+        /// Additional string attributes to send when creating the reference table. Entries cannot override modeled request attributes or be added, changed, or removed after creation. The API does not return these values, so Terraform retains the configured map in state and leaves it unset when importing a table.
+        /// </summary>
+        public InputMap<string> AdditionalProperties
+        {
+            get => _additionalProperties ?? (_additionalProperties = new InputMap<string>());
+            set => _additionalProperties = value;
+        }
+
         /// <summary>
         /// UUID of the user who created the reference table.
         /// </summary>

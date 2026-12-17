@@ -34,6 +34,10 @@ namespace Pulumi.Datadog.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.ObservabilityPipelineConfigSource> Sources;
         /// <summary>
+        /// Optional base64-encoded metadata used for UI rendering. Treat this value as opaque and do not edit it manually. Metadata returned by the API is preserved in state and sent unchanged during subsequent updates when this attribute is not configured.
+        /// </summary>
+        public readonly string? UiMetadata;
+        /// <summary>
         /// Set to `True` to continue using the legacy search syntax while migrating filter queries. After migrating all queries to the new syntax, set to `False`. The legacy syntax is deprecated and will eventually be removed. Requires Observability Pipelines Worker 2.11 or later. Only applies to `Logs` pipelines. This field is ignored for `Metrics` pipelines. See https://docs.datadoghq.com/observability*pipelines/guide/upgrade*your*filter*queries*to*the*new*search_syntax/ for more information.
         /// </summary>
         public readonly bool? UseLegacySearchSyntax;
@@ -50,6 +54,8 @@ namespace Pulumi.Datadog.Outputs
 
             ImmutableArray<Outputs.ObservabilityPipelineConfigSource> sources,
 
+            string? uiMetadata,
+
             bool? useLegacySearchSyntax)
         {
             AnomalyDetection = anomalyDetection;
@@ -57,6 +63,7 @@ namespace Pulumi.Datadog.Outputs
             PipelineType = pipelineType;
             ProcessorGroups = processorGroups;
             Sources = sources;
+            UiMetadata = uiMetadata;
             UseLegacySearchSyntax = useLegacySearchSyntax;
         }
     }

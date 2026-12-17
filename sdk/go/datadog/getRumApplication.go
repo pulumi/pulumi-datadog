@@ -44,7 +44,7 @@ type LookupRumApplicationResult struct {
 	Name string `pulumi:"name"`
 	// The name used to search for a RUM application.
 	NameFilter *string `pulumi:"nameFilter"`
-	// Type of the RUM application. Supported values are `browser`, `ios`, `android`, `react-native`, `flutter`.
+	// Type of the RUM application. Supported values are `browser`, `ios`, `android`, `react-native`, `flutter`, `roku`, `electron`, `unity`, `kotlin-multiplatform`, `react`, `nextjs`, `angular`, `vuejs`, `nuxt`, `tanstack`, `maui`, `salesforce-lwc`, `shopify`, `cpp`, `unreal`.
 	Type string `pulumi:"type"`
 	// The type used to search for a RUM application.
 	TypeFilter *string `pulumi:"typeFilter"`
@@ -109,7 +109,7 @@ func (o LookupRumApplicationResultOutput) NameFilter() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupRumApplicationResult) *string { return v.NameFilter }).(pulumi.StringPtrOutput)
 }
 
-// Type of the RUM application. Supported values are `browser`, `ios`, `android`, `react-native`, `flutter`.
+// Type of the RUM application. Supported values are `browser`, `ios`, `android`, `react-native`, `flutter`, `roku`, `electron`, `unity`, `kotlin-multiplatform`, `react`, `nextjs`, `angular`, `vuejs`, `nuxt`, `tanstack`, `maui`, `salesforce-lwc`, `shopify`, `cpp`, `unreal`.
 func (o LookupRumApplicationResultOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupRumApplicationResult) string { return v.Type }).(pulumi.StringOutput)
 }

@@ -23,6 +23,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "datadog:azure/integration:Integration":
 		r = &Integration{}
+	case "datadog:azure/integrationOpenaiAccount:IntegrationOpenaiAccount":
+		r = &IntegrationOpenaiAccount{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -39,6 +41,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"datadog",
 		"azure/integration",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"datadog",
+		"azure/integrationOpenaiAccount",
 		&module{version},
 	)
 }

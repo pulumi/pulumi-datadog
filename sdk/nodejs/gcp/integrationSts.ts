@@ -117,6 +117,10 @@ export class IntegrationSts extends pulumi.CustomResource {
      */
     declare public readonly monitoredResourceConfigs: pulumi.Output<outputs.gcp.IntegrationStsMonitoredResourceConfig[]>;
     /**
+     * Configurations that limit which GCP projects Datadog monitors, out of the projects this service account can access. Each `type` (`projectId` or `projectLabel`) can have at most one configuration. `filters` support the `*` and `?` wildcards, and a leading `!` makes a filter an exclusion. For `projectLabel`, each filter is a label in the form `key:value`. A project is monitored only if it passes the filters of every configured type. By default, Datadog monitors every project the service account can access. Omit this field to keep the current filters, or set it to `[]` to remove them.
+     */
+    declare public readonly projectFilterConfigs: pulumi.Output<outputs.gcp.IntegrationStsProjectFilterConfig[]>;
+    /**
      * Configurations for GCP location filtering, such as region, multi-region, or zone. Only monitored resources that match the specified regions are imported into Datadog. By default, Datadog collects from all locations.
      */
     declare public readonly regionFilterConfigs: pulumi.Output<string[] | undefined>;
@@ -152,6 +156,7 @@ export class IntegrationSts extends pulumi.CustomResource {
             resourceInputs["isSecurityCommandCenterEnabled"] = state?.isSecurityCommandCenterEnabled;
             resourceInputs["metricNamespaceConfigs"] = state?.metricNamespaceConfigs;
             resourceInputs["monitoredResourceConfigs"] = state?.monitoredResourceConfigs;
+            resourceInputs["projectFilterConfigs"] = state?.projectFilterConfigs;
             resourceInputs["regionFilterConfigs"] = state?.regionFilterConfigs;
             resourceInputs["resourceCollectionEnabled"] = state?.resourceCollectionEnabled;
         } else {
@@ -172,6 +177,7 @@ export class IntegrationSts extends pulumi.CustomResource {
             resourceInputs["isSecurityCommandCenterEnabled"] = args?.isSecurityCommandCenterEnabled;
             resourceInputs["metricNamespaceConfigs"] = args?.metricNamespaceConfigs;
             resourceInputs["monitoredResourceConfigs"] = args?.monitoredResourceConfigs;
+            resourceInputs["projectFilterConfigs"] = args?.projectFilterConfigs;
             resourceInputs["regionFilterConfigs"] = args?.regionFilterConfigs;
             resourceInputs["resourceCollectionEnabled"] = args?.resourceCollectionEnabled;
             resourceInputs["delegateAccountEmail"] = undefined /*out*/;
@@ -246,6 +252,10 @@ export interface IntegrationStsState {
      */
     monitoredResourceConfigs?: pulumi.Input<pulumi.Input<inputs.gcp.IntegrationStsMonitoredResourceConfig>[] | undefined>;
     /**
+     * Configurations that limit which GCP projects Datadog monitors, out of the projects this service account can access. Each `type` (`projectId` or `projectLabel`) can have at most one configuration. `filters` support the `*` and `?` wildcards, and a leading `!` makes a filter an exclusion. For `projectLabel`, each filter is a label in the form `key:value`. A project is monitored only if it passes the filters of every configured type. By default, Datadog monitors every project the service account can access. Omit this field to keep the current filters, or set it to `[]` to remove them.
+     */
+    projectFilterConfigs?: pulumi.Input<pulumi.Input<inputs.gcp.IntegrationStsProjectFilterConfig>[] | undefined>;
+    /**
      * Configurations for GCP location filtering, such as region, multi-region, or zone. Only monitored resources that match the specified regions are imported into Datadog. By default, Datadog collects from all locations.
      */
     regionFilterConfigs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
@@ -315,6 +325,10 @@ export interface IntegrationStsArgs {
      * Configurations for GCP monitored resources. Only monitored resources that apply to specified filters are imported into Datadog.
      */
     monitoredResourceConfigs?: pulumi.Input<pulumi.Input<inputs.gcp.IntegrationStsMonitoredResourceConfig>[] | undefined>;
+    /**
+     * Configurations that limit which GCP projects Datadog monitors, out of the projects this service account can access. Each `type` (`projectId` or `projectLabel`) can have at most one configuration. `filters` support the `*` and `?` wildcards, and a leading `!` makes a filter an exclusion. For `projectLabel`, each filter is a label in the form `key:value`. A project is monitored only if it passes the filters of every configured type. By default, Datadog monitors every project the service account can access. Omit this field to keep the current filters, or set it to `[]` to remove them.
+     */
+    projectFilterConfigs?: pulumi.Input<pulumi.Input<inputs.gcp.IntegrationStsProjectFilterConfig>[] | undefined>;
     /**
      * Configurations for GCP location filtering, such as region, multi-region, or zone. Only monitored resources that match the specified regions are imported into Datadog. By default, Datadog collects from all locations.
      */

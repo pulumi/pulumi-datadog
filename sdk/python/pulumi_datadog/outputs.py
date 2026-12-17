@@ -3581,6 +3581,7 @@ __all__ = [
     'OidcProviderRequiredClaim',
     'OnCallEscalationPolicyStep',
     'OnCallEscalationPolicyStepTarget',
+    'OnCallEscalationPolicyStepTargetAgent',
     'OnCallScheduleLayer',
     'OnCallScheduleLayerInterval',
     'OnCallScheduleLayerRestriction',
@@ -5173,6 +5174,7 @@ __all__ = [
     'RumOperationStepComposite',
     'RumOperationStepCompositePredicate',
     'RumOperationStepNode',
+    'RumRetentionFilterCrossProductSampling',
     'RumRetentionQuotaCustom',
     'SecureEmbedDashboardSelectableTemplateVar',
     'SecurityFindingsDefaultInboxRuleAction',
@@ -198974,7 +198976,7 @@ class DeploymentGateRule(dict):
                  options: Optional['outputs.DeploymentGateRuleOptions'] = None):
         """
         :param _builtins.str name: The rule name. Must be unique within the deployment gate.
-        :param _builtins.str type: The rule type (e.g., 'faulty*deployment*detection', 'monitor').
+        :param _builtins.str type: The rule type: 'faulty*deployment*detection', 'monitor', or 'bits*deployment*analysis'.
         :param _builtins.bool dry_run: Whether the rule is in dry run mode.
         :param _builtins.str id: The rule ID.
         :param 'DeploymentGateRuleOptionsArgs' options: Options for the deployment rule.
@@ -199000,7 +199002,7 @@ class DeploymentGateRule(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The rule type (e.g., 'faulty*deployment*detection', 'monitor').
+        The rule type: 'faulty*deployment*detection', 'monitor', or 'bits*deployment*analysis'.
         """
         return pulumi.get(self, "type")
 
@@ -208569,12 +208571,16 @@ class MonitorMonitorThresholds(dict):
 @pulumi.output_type
 class MonitorNotificationRuleBundleConfig(dict):
     def __init__(__self__, *,
-                 duration: Optional[_builtins.int] = None):
+                 duration: Optional[_builtins.int] = None,
+                 enabled: Optional[_builtins.bool] = None):
         """
         :param _builtins.int duration: Duration of the bundling period
+        :param _builtins.bool enabled: Whether alert bundling is enabled for this rule. **Note**: This field is in preview and is subject to change. If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
         """
         if duration is not None:
             pulumi.set(__self__, "duration", duration)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
 
     @_builtins.property
     @pulumi.getter
@@ -208583,6 +208589,14 @@ class MonitorNotificationRuleBundleConfig(dict):
         Duration of the bundling period
         """
         return pulumi.get(self, "duration")
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether alert bundling is enabled for this rule. **Note**: This field is in preview and is subject to change. If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+        """
+        return pulumi.get(self, "enabled")
 
 
 @pulumi.output_type
@@ -211344,16 +211358,17 @@ class MonitorVariablesDataJobsQueryMonitorOptions(dict):
     def __init__(__self__, *,
                  alert_on_every_failure: Optional[_builtins.bool] = None):
         """
-        :param _builtins.bool alert_on_every_failure: Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failed_runs` monitors with the `aastra` query dialect, a `> 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled.
+        :param _builtins.bool alert_on_every_failure: Deprecated compatibility option retained for existing configurations. Has no effect without organization-level enablement; contact Datadog Support before new use. Preserve existing values until a coordinated migration is available. Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failed_runs` monitors with the `aastra` query dialect, a `> 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled. **Deprecated.** Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.
         """
         if alert_on_every_failure is not None:
             pulumi.set(__self__, "alert_on_every_failure", alert_on_every_failure)
 
     @_builtins.property
     @pulumi.getter(name="alertOnEveryFailure")
+    @_utilities.deprecated("""Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.""")
     def alert_on_every_failure(self) -> Optional[_builtins.bool]:
         """
-        Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failed_runs` monitors with the `aastra` query dialect, a `> 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled.
+        Deprecated compatibility option retained for existing configurations. Has no effect without organization-level enablement; contact Datadog Support before new use. Preserve existing values until a coordinated migration is available. Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failed_runs` monitors with the `aastra` query dialect, a `> 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled. **Deprecated.** Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.
         """
         return pulumi.get(self, "alert_on_every_failure")
 
@@ -212338,6 +212353,8 @@ class ObservabilityPipelineConfig(dict):
             suggest = "pipeline_type"
         elif key == "processorGroups":
             suggest = "processor_groups"
+        elif key == "uiMetadata":
+            suggest = "ui_metadata"
         elif key == "useLegacySearchSyntax":
             suggest = "use_legacy_search_syntax"
 
@@ -212358,6 +212375,7 @@ class ObservabilityPipelineConfig(dict):
                  pipeline_type: Optional[_builtins.str] = None,
                  processor_groups: Optional[Sequence['outputs.ObservabilityPipelineConfigProcessorGroup']] = None,
                  sources: Optional[Sequence['outputs.ObservabilityPipelineConfigSource']] = None,
+                 ui_metadata: Optional[_builtins.str] = None,
                  use_legacy_search_syntax: Optional[_builtins.bool] = None):
         """
         :param 'ObservabilityPipelineConfigAnomalyDetectionArgs' anomaly_detection: Anomaly detection settings for the pipeline. Only applies to `logs` pipelines.
@@ -212365,6 +212383,7 @@ class ObservabilityPipelineConfig(dict):
         :param _builtins.str pipeline_type: The type of data being ingested. Defaults to `logs` if not specified. Valid values are `logs`, `metrics`, `traces`.
         :param Sequence['ObservabilityPipelineConfigProcessorGroupArgs'] processor_groups: A processor group containing common configuration and nested processors.
         :param Sequence['ObservabilityPipelineConfigSourceArgs'] sources: List of sources.
+        :param _builtins.str ui_metadata: Optional base64-encoded metadata used for UI rendering. Treat this value as opaque and do not edit it manually. Metadata returned by the API is preserved in state and sent unchanged during subsequent updates when this attribute is not configured.
         :param _builtins.bool use_legacy_search_syntax: Set to `true` to continue using the legacy search syntax while migrating filter queries. After migrating all queries to the new syntax, set to `false`. The legacy syntax is deprecated and will eventually be removed. Requires Observability Pipelines Worker 2.11 or later. Only applies to `logs` pipelines. This field is ignored for `metrics` pipelines. See https://docs.datadoghq.com/observability*pipelines/guide/upgrade*your*filter*queries*to*the*new*search_syntax/ for more information.
         """
         if anomaly_detection is not None:
@@ -212377,6 +212396,8 @@ class ObservabilityPipelineConfig(dict):
             pulumi.set(__self__, "processor_groups", processor_groups)
         if sources is not None:
             pulumi.set(__self__, "sources", sources)
+        if ui_metadata is not None:
+            pulumi.set(__self__, "ui_metadata", ui_metadata)
         if use_legacy_search_syntax is not None:
             pulumi.set(__self__, "use_legacy_search_syntax", use_legacy_search_syntax)
 
@@ -212419,6 +212440,14 @@ class ObservabilityPipelineConfig(dict):
         List of sources.
         """
         return pulumi.get(self, "sources")
+
+    @_builtins.property
+    @pulumi.getter(name="uiMetadata")
+    def ui_metadata(self) -> Optional[_builtins.str]:
+        """
+        Optional base64-encoded metadata used for UI rendering. Treat this value as opaque and do not edit it manually. Metadata returned by the API is preserved in state and sent unchanged during subsequent updates when this attribute is not configured.
+        """
+        return pulumi.get(self, "ui_metadata")
 
     @_builtins.property
     @pulumi.getter(name="useLegacySearchSyntax")
@@ -232652,16 +232681,20 @@ class OnCallEscalationPolicyStep(dict):
 @pulumi.output_type
 class OnCallEscalationPolicyStepTarget(dict):
     def __init__(__self__, *,
+                 agent: Optional['outputs.OnCallEscalationPolicyStepTargetAgent'] = None,
                  position: Optional[_builtins.str] = None,
                  schedule: Optional[_builtins.str] = None,
                  team: Optional[_builtins.str] = None,
                  user: Optional[_builtins.str] = None):
         """
+        :param 'OnCallEscalationPolicyStepTargetAgentArgs' agent: Agent target configuration. This feature is in preview. Contact Datadog Support for access.
         :param _builtins.str position: For schedule targets, specifies which on-call user to page. Valid values: `current` (default), `previous`, `next`. Valid values are `current`, `previous`, `next`.
         :param _builtins.str schedule: Targeted schedule ID.
         :param _builtins.str team: Targeted team ID.
         :param _builtins.str user: Targeted user ID.
         """
+        if agent is not None:
+            pulumi.set(__self__, "agent", agent)
         if position is not None:
             pulumi.set(__self__, "position", position)
         if schedule is not None:
@@ -232670,6 +232703,14 @@ class OnCallEscalationPolicyStepTarget(dict):
             pulumi.set(__self__, "team", team)
         if user is not None:
             pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter
+    def agent(self) -> Optional['outputs.OnCallEscalationPolicyStepTargetAgent']:
+        """
+        Agent target configuration. This feature is in preview. Contact Datadog Support for access.
+        """
+        return pulumi.get(self, "agent")
 
     @_builtins.property
     @pulumi.getter
@@ -232702,6 +232743,54 @@ class OnCallEscalationPolicyStepTarget(dict):
         Targeted user ID.
         """
         return pulumi.get(self, "user")
+
+
+@pulumi.output_type
+class OnCallEscalationPolicyStepTargetAgent(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "displayName":
+            suggest = "display_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OnCallEscalationPolicyStepTargetAgent. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OnCallEscalationPolicyStepTargetAgent.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OnCallEscalationPolicyStepTargetAgent.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 display_name: Optional[_builtins.str] = None,
+                 id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str display_name: Server-defined display name for the agent target. This feature is in preview. Contact Datadog Support for access.
+        :param _builtins.str id: The ID of this resource.
+        """
+        if display_name is not None:
+            pulumi.set(__self__, "display_name", display_name)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> Optional[_builtins.str]:
+        """
+        Server-defined display name for the agent target. This feature is in preview. Contact Datadog Support for access.
+        """
+        return pulumi.get(self, "display_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> Optional[_builtins.str]:
+        """
+        The ID of this resource.
+        """
+        return pulumi.get(self, "id")
 
 
 @pulumi.output_type
@@ -339727,6 +339816,84 @@ class RumOperationStepNode(dict):
 
 
 @pulumi.output_type
+class RumRetentionFilterCrossProductSampling(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "sessionReplayEnabled":
+            suggest = "session_replay_enabled"
+        elif key == "sessionReplaySampleRate":
+            suggest = "session_replay_sample_rate"
+        elif key == "traceEnabled":
+            suggest = "trace_enabled"
+        elif key == "traceSampleRate":
+            suggest = "trace_sample_rate"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in RumRetentionFilterCrossProductSampling. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        RumRetentionFilterCrossProductSampling.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        RumRetentionFilterCrossProductSampling.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 session_replay_enabled: Optional[_builtins.bool] = None,
+                 session_replay_sample_rate: Optional[_builtins.float] = None,
+                 trace_enabled: Optional[_builtins.bool] = None,
+                 trace_sample_rate: Optional[_builtins.float] = None):
+        """
+        :param _builtins.bool session_replay_enabled: Whether the cross-product retention filter for Session Replay is enabled. Read-only: the public API does not expose this setting for writes.
+        :param _builtins.float session_replay_sample_rate: The percentage (0-100) of retained sessions with an ingested replay that keep their replay data. Read-only: the public API does not expose this setting for writes.
+        :param _builtins.bool trace_enabled: Whether the cross-product retention filter for APM traces is enabled.
+        :param _builtins.float trace_sample_rate: The percentage of retained sessions with ingested traces whose traces are indexed. Supports up to two decimal places. Value must be between 0.000000 and 100.000000.
+        """
+        if session_replay_enabled is not None:
+            pulumi.set(__self__, "session_replay_enabled", session_replay_enabled)
+        if session_replay_sample_rate is not None:
+            pulumi.set(__self__, "session_replay_sample_rate", session_replay_sample_rate)
+        if trace_enabled is not None:
+            pulumi.set(__self__, "trace_enabled", trace_enabled)
+        if trace_sample_rate is not None:
+            pulumi.set(__self__, "trace_sample_rate", trace_sample_rate)
+
+    @_builtins.property
+    @pulumi.getter(name="sessionReplayEnabled")
+    def session_replay_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether the cross-product retention filter for Session Replay is enabled. Read-only: the public API does not expose this setting for writes.
+        """
+        return pulumi.get(self, "session_replay_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="sessionReplaySampleRate")
+    def session_replay_sample_rate(self) -> Optional[_builtins.float]:
+        """
+        The percentage (0-100) of retained sessions with an ingested replay that keep their replay data. Read-only: the public API does not expose this setting for writes.
+        """
+        return pulumi.get(self, "session_replay_sample_rate")
+
+    @_builtins.property
+    @pulumi.getter(name="traceEnabled")
+    def trace_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether the cross-product retention filter for APM traces is enabled.
+        """
+        return pulumi.get(self, "trace_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="traceSampleRate")
+    def trace_sample_rate(self) -> Optional[_builtins.float]:
+        """
+        The percentage of retained sessions with ingested traces whose traces are indexed. Supports up to two decimal places. Value must be between 0.000000 and 100.000000.
+        """
+        return pulumi.get(self, "trace_sample_rate")
+
+
+@pulumi.output_type
 class RumRetentionQuotaCustom(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -345843,7 +346010,7 @@ class SyntheticsTestBrowserStep(dict):
         """
         :param _builtins.str name: Name of the step.
         :param 'SyntheticsTestBrowserStepParamsArgs' params: Parameters for the step.
-        :param _builtins.str type: Type of the step. Valid values are `assertCurrentUrl`, `assertElementAttribute`, `assertElementContent`, `assertElementPresent`, `assertEmail`, `assertFileDownload`, `assertFromJavascript`, `assertPageContains`, `assertPageLacks`, `assertRequests`, `click`, `drag`, `drop`, `extractFromJavascript`, `extractFromEmailBody`, `extractVariable`, `goToEmailLink`, `goToUrl`, `goToUrlAndMeasureTti`, `hover`, `playSubTest`, `pressKey`, `refresh`, `runApiTest`, `scroll`, `selectOption`, `typeText`, `uploadFiles`, `wait`.
+        :param _builtins.str type: Type of the step. Valid values are `assertCurrentUrl`, `assertElementAttribute`, `assertElementContent`, `assertElementPresent`, `assertEmail`, `assertFileDownload`, `assertFromJavascript`, `assertPageContains`, `assertPageLacks`, `assertRequests`, `assertVideoPlaying`, `click`, `drag`, `drop`, `extractFromJavascript`, `extractFromEmailBody`, `extractVariable`, `goToEmailLink`, `goToUrl`, `goToUrlAndMeasureTti`, `hover`, `playSubTest`, `pressKey`, `refresh`, `runApiTest`, `scroll`, `selectOption`, `typeText`, `uploadFiles`, `wait`.
         :param _builtins.bool allow_failure: Determines if the step should be allowed to fail.
         :param _builtins.bool always_execute: Determines whether or not to always execute this step even if the previous step failed or was skipped.
         :param _builtins.bool exit_if_succeed: Determines whether or not to exit the test if the step succeeds.
@@ -345896,7 +346063,7 @@ class SyntheticsTestBrowserStep(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Type of the step. Valid values are `assertCurrentUrl`, `assertElementAttribute`, `assertElementContent`, `assertElementPresent`, `assertEmail`, `assertFileDownload`, `assertFromJavascript`, `assertPageContains`, `assertPageLacks`, `assertRequests`, `click`, `drag`, `drop`, `extractFromJavascript`, `extractFromEmailBody`, `extractVariable`, `goToEmailLink`, `goToUrl`, `goToUrlAndMeasureTti`, `hover`, `playSubTest`, `pressKey`, `refresh`, `runApiTest`, `scroll`, `selectOption`, `typeText`, `uploadFiles`, `wait`.
+        Type of the step. Valid values are `assertCurrentUrl`, `assertElementAttribute`, `assertElementContent`, `assertElementPresent`, `assertEmail`, `assertFileDownload`, `assertFromJavascript`, `assertPageContains`, `assertPageLacks`, `assertRequests`, `assertVideoPlaying`, `click`, `drag`, `drop`, `extractFromJavascript`, `extractFromEmailBody`, `extractVariable`, `goToEmailLink`, `goToUrl`, `goToUrlAndMeasureTti`, `hover`, `playSubTest`, `pressKey`, `refresh`, `runApiTest`, `scroll`, `selectOption`, `typeText`, `uploadFiles`, `wait`.
         """
         return pulumi.get(self, "type")
 
@@ -345988,6 +346155,10 @@ class SyntheticsTestBrowserStepParams(dict):
             suggest = "drag_drop_options"
         elif key == "elementUserLocator":
             suggest = "element_user_locator"
+        elif key == "freezeThreshold":
+            suggest = "freeze_threshold"
+        elif key == "keepPlayingFor":
+            suggest = "keep_playing_for"
         elif key == "playingTabId":
             suggest = "playing_tab_id"
         elif key == "subtestPublicId":
@@ -346020,6 +346191,8 @@ class SyntheticsTestBrowserStepParams(dict):
                  email: Optional[_builtins.str] = None,
                  file: Optional[_builtins.str] = None,
                  files: Optional[_builtins.str] = None,
+                 freeze_threshold: Optional[_builtins.float] = None,
+                 keep_playing_for: Optional[_builtins.int] = None,
                  modifiers: Optional[Sequence[_builtins.str]] = None,
                  pattern: Optional['outputs.SyntheticsTestBrowserStepParamsPattern'] = None,
                  playing_tab_id: Optional[_builtins.str] = None,
@@ -346040,11 +346213,13 @@ class SyntheticsTestBrowserStepParams(dict):
         :param _builtins.str code: Javascript code to use for the step.
         :param _builtins.int delay: Delay between each key stroke for a "type test" step.
         :param 'SyntheticsTestBrowserStepParamsDragDropOptionsArgs' drag_drop_options: Options for a "drag" or "drop" step.
-        :param _builtins.str element: Element to use for the step, JSON encoded string. Refer to the examples for a usage example showing the schema.
-        :param 'SyntheticsTestBrowserStepParamsElementUserLocatorArgs' element_user_locator: Custom user selector to use for the step.
+        :param _builtins.str element: Element to use for the step, as a JSON encoded string. Use it to import an element recorded with the browser test recorder, including its `multiLocator`. Steps that interact with an element (for example `click`, `typeText`, `hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `element` or `element_user_locator`. Refer to the examples for a usage example showing the schema.
+        :param 'SyntheticsTestBrowserStepParamsElementUserLocatorArgs' element_user_locator: Custom user selector (CSS or XPath) to use for the step. This is a shortcut to target an element with your own selector, without a recorded element. Steps that interact with an element (for example `click`, `typeText`, `hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `element_user_locator` or `element`.
         :param _builtins.str email: Details of the email for an "assert email" step, JSON encoded string.
         :param _builtins.str file: JSON encoded string used for an "assert download" step. Refer to the examples for a usage example showing the schema.
         :param _builtins.str files: Details of the files for an "upload files" step, JSON encoded string. Refer to the examples for a usage example showing the schema.
+        :param _builtins.float freeze_threshold: For an "assert video playing" step, how long in seconds the video can stay frozen before the step fails, from 0.5 to 60. Only used when `keep_playing_for` is greater than 0. Defaults to 1 second.
+        :param _builtins.int keep_playing_for: For an "assert video playing" step, how long in whole seconds the video must keep playing, from 0 to 60. When 0 or unset, the step only checks that the video is playing.
         :param Sequence[_builtins.str] modifiers: Modifier to use for a "press key" step.
         :param 'SyntheticsTestBrowserStepParamsPatternArgs' pattern: Pattern to use for an "extractFromEmailBody" step.
         :param _builtins.str playing_tab_id: ID of the tab to play the subtest.
@@ -346083,6 +346258,10 @@ class SyntheticsTestBrowserStepParams(dict):
             pulumi.set(__self__, "file", file)
         if files is not None:
             pulumi.set(__self__, "files", files)
+        if freeze_threshold is not None:
+            pulumi.set(__self__, "freeze_threshold", freeze_threshold)
+        if keep_playing_for is not None:
+            pulumi.set(__self__, "keep_playing_for", keep_playing_for)
         if modifiers is not None:
             pulumi.set(__self__, "modifiers", modifiers)
         if pattern is not None:
@@ -346174,7 +346353,7 @@ class SyntheticsTestBrowserStepParams(dict):
     @pulumi.getter
     def element(self) -> Optional[_builtins.str]:
         """
-        Element to use for the step, JSON encoded string. Refer to the examples for a usage example showing the schema.
+        Element to use for the step, as a JSON encoded string. Use it to import an element recorded with the browser test recorder, including its `multiLocator`. Steps that interact with an element (for example `click`, `typeText`, `hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `element` or `element_user_locator`. Refer to the examples for a usage example showing the schema.
         """
         return pulumi.get(self, "element")
 
@@ -346182,7 +346361,7 @@ class SyntheticsTestBrowserStepParams(dict):
     @pulumi.getter(name="elementUserLocator")
     def element_user_locator(self) -> Optional['outputs.SyntheticsTestBrowserStepParamsElementUserLocator']:
         """
-        Custom user selector to use for the step.
+        Custom user selector (CSS or XPath) to use for the step. This is a shortcut to target an element with your own selector, without a recorded element. Steps that interact with an element (for example `click`, `typeText`, `hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `element_user_locator` or `element`.
         """
         return pulumi.get(self, "element_user_locator")
 
@@ -346209,6 +346388,22 @@ class SyntheticsTestBrowserStepParams(dict):
         Details of the files for an "upload files" step, JSON encoded string. Refer to the examples for a usage example showing the schema.
         """
         return pulumi.get(self, "files")
+
+    @_builtins.property
+    @pulumi.getter(name="freezeThreshold")
+    def freeze_threshold(self) -> Optional[_builtins.float]:
+        """
+        For an "assert video playing" step, how long in seconds the video can stay frozen before the step fails, from 0.5 to 60. Only used when `keep_playing_for` is greater than 0. Defaults to 1 second.
+        """
+        return pulumi.get(self, "freeze_threshold")
+
+    @_builtins.property
+    @pulumi.getter(name="keepPlayingFor")
+    def keep_playing_for(self) -> Optional[_builtins.int]:
+        """
+        For an "assert video playing" step, how long in whole seconds the video must keep playing, from 0 to 60. When 0 or unset, the step only checks that the video is playing.
+        """
+        return pulumi.get(self, "keep_playing_for")
 
     @_builtins.property
     @pulumi.getter
@@ -356464,21 +356659,32 @@ class GetOidcIntakeMappingClaimMatcherResult(dict):
 @pulumi.output_type
 class GetOidcIntakeMappingsOidcIntakeMappingResult(dict):
     def __init__(__self__, *,
+                 capabilities: Sequence[_builtins.str],
                  claim_matchers: Sequence['outputs.GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherResult'],
                  id: _builtins.str,
                  identity_pattern: _builtins.str,
                  provider_id: _builtins.str):
         """
+        :param Sequence[_builtins.str] capabilities: Workload capabilities enabled on the intake mapping. Supported values are `par_enrollment` (Private Action Runner enrollment; adding or removing it requires the `on_prem_runner_write` permission in addition to the permission to edit the mapping) and `remote_config` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remote_config` when enabling `par_enrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
         :param Sequence['GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArgs'] claim_matchers: Claim conditions that a token must match. A mapping uses either `claim_matchers` or `identity_pattern`.
         :param _builtins.str id: Unique resource identifier.
         :param _builtins.str identity_pattern: Legacy glob pattern matched against the provider identity claim. A mapping uses either
                `identity_pattern` or `claim_matchers`.
         :param _builtins.str provider_id: UUID of the registered Custom OIDC provider.
         """
+        pulumi.set(__self__, "capabilities", capabilities)
         pulumi.set(__self__, "claim_matchers", claim_matchers)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "identity_pattern", identity_pattern)
         pulumi.set(__self__, "provider_id", provider_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def capabilities(self) -> Sequence[_builtins.str]:
+        """
+        Workload capabilities enabled on the intake mapping. Supported values are `par_enrollment` (Private Action Runner enrollment; adding or removing it requires the `on_prem_runner_write` permission in addition to the permission to edit the mapping) and `remote_config` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remote_config` when enabling `par_enrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+        """
+        return pulumi.get(self, "capabilities")
 
     @_builtins.property
     @pulumi.getter(name="claimMatchers")

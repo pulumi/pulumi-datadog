@@ -10,6 +10,7 @@ import com.pulumi.datadog.inputs.ReferenceTableSchemaArgs;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -18,6 +19,21 @@ import javax.annotation.Nullable;
 public final class ReferenceTableArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final ReferenceTableArgs Empty = new ReferenceTableArgs();
+
+    /**
+     * Additional string attributes to send when creating the reference table. Entries cannot override modeled request attributes or be added, changed, or removed after creation. The API does not return these values, so Terraform retains the configured map in state and leaves it unset when importing a table.
+     * 
+     */
+    @Import(name="additionalProperties")
+    private @Nullable Output<Map<String,String>> additionalProperties;
+
+    /**
+     * @return Additional string attributes to send when creating the reference table. Entries cannot override modeled request attributes or be added, changed, or removed after creation. The API does not return these values, so Terraform retains the configured map in state and leaves it unset when importing a table.
+     * 
+     */
+    public Optional<Output<Map<String,String>>> additionalProperties() {
+        return Optional.ofNullable(this.additionalProperties);
+    }
 
     /**
      * The description of the reference table.
@@ -112,6 +128,7 @@ public final class ReferenceTableArgs extends com.pulumi.resources.ResourceArgs 
     private ReferenceTableArgs() {}
 
     private ReferenceTableArgs(ReferenceTableArgs $) {
+        this.additionalProperties = $.additionalProperties;
         this.description = $.description;
         this.fileMetadata = $.fileMetadata;
         this.schema = $.schema;
@@ -136,6 +153,27 @@ public final class ReferenceTableArgs extends com.pulumi.resources.ResourceArgs 
 
         public Builder(ReferenceTableArgs defaults) {
             $ = new ReferenceTableArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param additionalProperties Additional string attributes to send when creating the reference table. Entries cannot override modeled request attributes or be added, changed, or removed after creation. The API does not return these values, so Terraform retains the configured map in state and leaves it unset when importing a table.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder additionalProperties(@Nullable Output<Map<String,String>> additionalProperties) {
+            $.additionalProperties = additionalProperties;
+            return this;
+        }
+
+        /**
+         * @param additionalProperties Additional string attributes to send when creating the reference table. Entries cannot override modeled request attributes or be added, changed, or removed after creation. The API does not return these values, so Terraform retains the configured map in state and leaves it unset when importing a table.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder additionalProperties(Map<String,String> additionalProperties) {
+            return additionalProperties(Output.of(additionalProperties));
         }
 
         /**

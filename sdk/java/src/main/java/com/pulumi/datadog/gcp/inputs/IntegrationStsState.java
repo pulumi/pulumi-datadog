@@ -7,6 +7,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.datadog.gcp.inputs.IntegrationStsMetricNamespaceConfigArgs;
 import com.pulumi.datadog.gcp.inputs.IntegrationStsMonitoredResourceConfigArgs;
+import com.pulumi.datadog.gcp.inputs.IntegrationStsProjectFilterConfigArgs;
 import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
@@ -242,6 +243,21 @@ public final class IntegrationStsState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
+     * Configurations that limit which GCP projects Datadog monitors, out of the projects this service account can access. Each `type` (`projectId` or `projectLabel`) can have at most one configuration. `filters` support the `*` and `?` wildcards, and a leading `!` makes a filter an exclusion. For `projectLabel`, each filter is a label in the form `key:value`. A project is monitored only if it passes the filters of every configured type. By default, Datadog monitors every project the service account can access. Omit this field to keep the current filters, or set it to `[]` to remove them.
+     * 
+     */
+    @Import(name="projectFilterConfigs")
+    private @Nullable Output<List<IntegrationStsProjectFilterConfigArgs>> projectFilterConfigs;
+
+    /**
+     * @return Configurations that limit which GCP projects Datadog monitors, out of the projects this service account can access. Each `type` (`projectId` or `projectLabel`) can have at most one configuration. `filters` support the `*` and `?` wildcards, and a leading `!` makes a filter an exclusion. For `projectLabel`, each filter is a label in the form `key:value`. A project is monitored only if it passes the filters of every configured type. By default, Datadog monitors every project the service account can access. Omit this field to keep the current filters, or set it to `[]` to remove them.
+     * 
+     */
+    public Optional<Output<List<IntegrationStsProjectFilterConfigArgs>>> projectFilterConfigs() {
+        return Optional.ofNullable(this.projectFilterConfigs);
+    }
+
+    /**
      * Configurations for GCP location filtering, such as region, multi-region, or zone. Only monitored resources that match the specified regions are imported into Datadog. By default, Datadog collects from all locations.
      * 
      */
@@ -288,6 +304,7 @@ public final class IntegrationStsState extends com.pulumi.resources.ResourceArgs
         this.isSecurityCommandCenterEnabled = $.isSecurityCommandCenterEnabled;
         this.metricNamespaceConfigs = $.metricNamespaceConfigs;
         this.monitoredResourceConfigs = $.monitoredResourceConfigs;
+        this.projectFilterConfigs = $.projectFilterConfigs;
         this.regionFilterConfigs = $.regionFilterConfigs;
         this.resourceCollectionEnabled = $.resourceCollectionEnabled;
     }
@@ -670,6 +687,37 @@ public final class IntegrationStsState extends com.pulumi.resources.ResourceArgs
          */
         public Builder monitoredResourceConfigs(IntegrationStsMonitoredResourceConfigArgs... monitoredResourceConfigs) {
             return monitoredResourceConfigs(List.of(monitoredResourceConfigs));
+        }
+
+        /**
+         * @param projectFilterConfigs Configurations that limit which GCP projects Datadog monitors, out of the projects this service account can access. Each `type` (`projectId` or `projectLabel`) can have at most one configuration. `filters` support the `*` and `?` wildcards, and a leading `!` makes a filter an exclusion. For `projectLabel`, each filter is a label in the form `key:value`. A project is monitored only if it passes the filters of every configured type. By default, Datadog monitors every project the service account can access. Omit this field to keep the current filters, or set it to `[]` to remove them.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder projectFilterConfigs(@Nullable Output<List<IntegrationStsProjectFilterConfigArgs>> projectFilterConfigs) {
+            $.projectFilterConfigs = projectFilterConfigs;
+            return this;
+        }
+
+        /**
+         * @param projectFilterConfigs Configurations that limit which GCP projects Datadog monitors, out of the projects this service account can access. Each `type` (`projectId` or `projectLabel`) can have at most one configuration. `filters` support the `*` and `?` wildcards, and a leading `!` makes a filter an exclusion. For `projectLabel`, each filter is a label in the form `key:value`. A project is monitored only if it passes the filters of every configured type. By default, Datadog monitors every project the service account can access. Omit this field to keep the current filters, or set it to `[]` to remove them.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder projectFilterConfigs(List<IntegrationStsProjectFilterConfigArgs> projectFilterConfigs) {
+            return projectFilterConfigs(Output.of(projectFilterConfigs));
+        }
+
+        /**
+         * @param projectFilterConfigs Configurations that limit which GCP projects Datadog monitors, out of the projects this service account can access. Each `type` (`projectId` or `projectLabel`) can have at most one configuration. `filters` support the `*` and `?` wildcards, and a leading `!` makes a filter an exclusion. For `projectLabel`, each filter is a label in the form `key:value`. A project is monitored only if it passes the filters of every configured type. By default, Datadog monitors every project the service account can access. Omit this field to keep the current filters, or set it to `[]` to remove them.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder projectFilterConfigs(IntegrationStsProjectFilterConfigArgs... projectFilterConfigs) {
+            return projectFilterConfigs(List.of(projectFilterConfigs));
         }
 
         /**

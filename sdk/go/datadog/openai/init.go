@@ -21,8 +21,14 @@ func (m *module) Version() semver.Version {
 
 func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi.Resource, err error) {
 	switch typ {
+	case "datadog:openai/integrationAuditLogsAccount:IntegrationAuditLogsAccount":
+		r = &IntegrationAuditLogsAccount{}
 	case "datadog:openai/integrationCodexAccount:IntegrationCodexAccount":
 		r = &IntegrationCodexAccount{}
+	case "datadog:openai/integrationModelInferenceAccount:IntegrationModelInferenceAccount":
+		r = &IntegrationModelInferenceAccount{}
+	case "datadog:openai/integrationUsageAndCostsAccount:IntegrationUsageAndCostsAccount":
+		r = &IntegrationUsageAndCostsAccount{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -38,7 +44,22 @@ func init() {
 	}
 	pulumi.RegisterResourceModule(
 		"datadog",
+		"openai/integrationAuditLogsAccount",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"datadog",
 		"openai/integrationCodexAccount",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"datadog",
+		"openai/integrationModelInferenceAccount",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"datadog",
+		"openai/integrationUsageAndCostsAccount",
 		&module{version},
 	)
 }

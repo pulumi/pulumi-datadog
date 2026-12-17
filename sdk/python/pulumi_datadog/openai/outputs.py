@@ -16,6 +16,11 @@ from .. import _utilities
 from . import outputs
 
 __all__ = [
+    'IntegrationAuditLogsAccountAuthentication',
+    'IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth',
+    'IntegrationAuditLogsAccountDataflows',
+    'IntegrationAuditLogsAccountDataflowsOpenaiAuditLogs',
+    'IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus',
     'IntegrationCodexAccountAuthentication',
     'IntegrationCodexAccountAuthenticationOpenAiCodexIntegrationAccountBearerTokenAuth',
     'IntegrationCodexAccountDataflows',
@@ -26,7 +31,262 @@ __all__ = [
     'IntegrationCodexAccountDataflowsOpenaiCodexTurnMetrics',
     'IntegrationCodexAccountDataflowsOpenaiCodexTurnMetricsStatus',
     'IntegrationCodexAccountSettings',
+    'IntegrationModelInferenceAccountAuthentication',
+    'IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth',
+    'IntegrationModelInferenceAccountDataflows',
+    'IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletions',
+    'IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus',
+    'IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostData',
+    'IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus',
+    'IntegrationModelInferenceAccountSettings',
+    'IntegrationUsageAndCostsAccountAuthentication',
+    'IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth',
+    'IntegrationUsageAndCostsAccountDataflows',
+    'IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostData',
+    'IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus',
+    'IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetrics',
+    'IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus',
+    'IntegrationUsageAndCostsAccountSettings',
 ]
+
+@pulumi.output_type
+class IntegrationAuditLogsAccountAuthentication(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "openAiAuditLogsIntegrationAccountBearerTokenAuth":
+            suggest = "open_ai_audit_logs_integration_account_bearer_token_auth"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationAuditLogsAccountAuthentication. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationAuditLogsAccountAuthentication.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationAuditLogsAccountAuthentication.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 open_ai_audit_logs_integration_account_bearer_token_auth: Optional['outputs.IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth'] = None):
+        """
+        :param 'IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthArgs' open_ai_audit_logs_integration_account_bearer_token_auth: The bearer token authentication method configured on the account.
+        """
+        if open_ai_audit_logs_integration_account_bearer_token_auth is not None:
+            pulumi.set(__self__, "open_ai_audit_logs_integration_account_bearer_token_auth", open_ai_audit_logs_integration_account_bearer_token_auth)
+
+    @_builtins.property
+    @pulumi.getter(name="openAiAuditLogsIntegrationAccountBearerTokenAuth")
+    def open_ai_audit_logs_integration_account_bearer_token_auth(self) -> Optional['outputs.IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth']:
+        """
+        The bearer token authentication method configured on the account.
+        """
+        return pulumi.get(self, "open_ai_audit_logs_integration_account_bearer_token_auth")
+
+
+@pulumi.output_type
+class IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "authType":
+            suggest = "auth_type"
+        elif key == "tokenWo":
+            suggest = "token_wo"
+        elif key == "tokenWoVersion":
+            suggest = "token_wo_version"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 auth_type: Optional[_builtins.str] = None,
+                 token: Optional[_builtins.str] = None,
+                 token_wo: Optional[_builtins.str] = None,
+                 token_wo_version: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str auth_type: The authentication method type. Valid values are `bearer_token`. Defaults to `"bearer_token"`.
+        :param _builtins.str token: OpenAI Admin API key (prefix `sk-admin-`) created by an organization owner in the OpenAI Platform under **Organization settings > Admin keys**. An invalid, revoked, or project API key, or a key without organization owner access, is rejected with a `422` response. Exactly one of `token` or `token_wo` must be set. Prefer `token_wo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+        :param _builtins.str token_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               OpenAI Admin API key (prefix `sk-admin-`) created by an organization owner in the OpenAI Platform under **Organization settings > Admin keys**. An invalid, revoked, or project API key, or a key without organization owner access, is rejected with a `422` response. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+        :param _builtins.str token_wo_version: Version trigger for token_wo rotation. String length must be at least 1.
+        """
+        if auth_type is not None:
+            pulumi.set(__self__, "auth_type", auth_type)
+        if token is not None:
+            pulumi.set(__self__, "token", token)
+        if token_wo is not None:
+            pulumi.set(__self__, "token_wo", token_wo)
+        if token_wo_version is not None:
+            pulumi.set(__self__, "token_wo_version", token_wo_version)
+
+    @_builtins.property
+    @pulumi.getter(name="authType")
+    def auth_type(self) -> Optional[_builtins.str]:
+        """
+        The authentication method type. Valid values are `bearer_token`. Defaults to `"bearer_token"`.
+        """
+        return pulumi.get(self, "auth_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def token(self) -> Optional[_builtins.str]:
+        """
+        OpenAI Admin API key (prefix `sk-admin-`) created by an organization owner in the OpenAI Platform under **Organization settings > Admin keys**. An invalid, revoked, or project API key, or a key without organization owner access, is rejected with a `422` response. Exactly one of `token` or `token_wo` must be set. Prefer `token_wo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+        """
+        return pulumi.get(self, "token")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenWo")
+    def token_wo(self) -> Optional[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        OpenAI Admin API key (prefix `sk-admin-`) created by an organization owner in the OpenAI Platform under **Organization settings > Admin keys**. An invalid, revoked, or project API key, or a key without organization owner access, is rejected with a `422` response. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+        """
+        return pulumi.get(self, "token_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenWoVersion")
+    def token_wo_version(self) -> Optional[_builtins.str]:
+        """
+        Version trigger for token_wo rotation. String length must be at least 1.
+        """
+        return pulumi.get(self, "token_wo_version")
+
+
+@pulumi.output_type
+class IntegrationAuditLogsAccountDataflows(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "openaiAuditLogs":
+            suggest = "openai_audit_logs"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationAuditLogsAccountDataflows. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationAuditLogsAccountDataflows.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationAuditLogsAccountDataflows.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 openai_audit_logs: 'outputs.IntegrationAuditLogsAccountDataflowsOpenaiAuditLogs'):
+        """
+        :param 'IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsArgs' openai_audit_logs: Audit logs from the OpenAI API Platform, covering API key, project, service account, user, invite, and login activity, along with role assignments, groups, SSO and SCIM, IP allowlist, certificate, and rate limit changes. Use them to investigate administrative activity in [Log Management](https://docs.datadoghq.com/logs/) and build detections in [Cloud SIEM](https://docs.datadoghq.com/security/cloud_siem/). Requires audit logging to be enabled in the OpenAI organization. Without it, this dataflow collects no data.
+        """
+        pulumi.set(__self__, "openai_audit_logs", openai_audit_logs)
+
+    @_builtins.property
+    @pulumi.getter(name="openaiAuditLogs")
+    def openai_audit_logs(self) -> 'outputs.IntegrationAuditLogsAccountDataflowsOpenaiAuditLogs':
+        """
+        Audit logs from the OpenAI API Platform, covering API key, project, service account, user, invite, and login activity, along with role assignments, groups, SSO and SCIM, IP allowlist, certificate, and rate limit changes. Use them to investigate administrative activity in [Log Management](https://docs.datadoghq.com/logs/) and build detections in [Cloud SIEM](https://docs.datadoghq.com/security/cloud_siem/). Requires audit logging to be enabled in the OpenAI organization. Without it, this dataflow collects no data.
+        """
+        return pulumi.get(self, "openai_audit_logs")
+
+
+@pulumi.output_type
+class IntegrationAuditLogsAccountDataflowsOpenaiAuditLogs(dict):
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 status: Optional['outputs.IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus'] = None):
+        """
+        :param _builtins.bool enabled: Whether Datadog collects this data.
+        :param 'IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusArgs' status: Read-only collection status of a dataflow.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether Datadog collects this data.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional['outputs.IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus']:
+        """
+        Read-only collection status of a dataflow.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "updatedAt":
+            suggest = "updated_at"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 health: Optional[_builtins.str] = None,
+                 message: Optional[_builtins.str] = None,
+                 updated_at: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str health: Collection health of a single dataflow.
+        :param _builtins.str message: Human-readable detail, populated when the dataflow is not healthy.
+        :param _builtins.str updated_at: Time the status was last computed.
+        """
+        if health is not None:
+            pulumi.set(__self__, "health", health)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+        if updated_at is not None:
+            pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter
+    def health(self) -> Optional[_builtins.str]:
+        """
+        Collection health of a single dataflow.
+        """
+        return pulumi.get(self, "health")
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> Optional[_builtins.str]:
+        """
+        Human-readable detail, populated when the dataflow is not healthy.
+        """
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> Optional[_builtins.str]:
+        """
+        Time the status was last computed.
+        """
+        return pulumi.get(self, "updated_at")
+
 
 @pulumi.output_type
 class IntegrationCodexAccountAuthentication(dict):
@@ -512,5 +772,769 @@ class IntegrationCodexAccountSettings(dict):
         ID of the Codex workspace to collect data from.
         """
         return pulumi.get(self, "codex_workspace_id")
+
+
+@pulumi.output_type
+class IntegrationModelInferenceAccountAuthentication(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "openAiModelInferenceIntegrationAccountBearerTokenAuth":
+            suggest = "open_ai_model_inference_integration_account_bearer_token_auth"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationModelInferenceAccountAuthentication. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationModelInferenceAccountAuthentication.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationModelInferenceAccountAuthentication.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 open_ai_model_inference_integration_account_bearer_token_auth: Optional['outputs.IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth'] = None):
+        """
+        :param 'IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthArgs' open_ai_model_inference_integration_account_bearer_token_auth: The bearer token authentication method configured on the account.
+        """
+        if open_ai_model_inference_integration_account_bearer_token_auth is not None:
+            pulumi.set(__self__, "open_ai_model_inference_integration_account_bearer_token_auth", open_ai_model_inference_integration_account_bearer_token_auth)
+
+    @_builtins.property
+    @pulumi.getter(name="openAiModelInferenceIntegrationAccountBearerTokenAuth")
+    def open_ai_model_inference_integration_account_bearer_token_auth(self) -> Optional['outputs.IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth']:
+        """
+        The bearer token authentication method configured on the account.
+        """
+        return pulumi.get(self, "open_ai_model_inference_integration_account_bearer_token_auth")
+
+
+@pulumi.output_type
+class IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "authType":
+            suggest = "auth_type"
+        elif key == "tokenWo":
+            suggest = "token_wo"
+        elif key == "tokenWoVersion":
+            suggest = "token_wo_version"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 auth_type: Optional[_builtins.str] = None,
+                 token: Optional[_builtins.str] = None,
+                 token_wo: Optional[_builtins.str] = None,
+                 token_wo_version: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str auth_type: The authentication method type. Valid values are `bearer_token`. Defaults to `"bearer_token"`.
+        :param _builtins.str token: A standard or project-scoped OpenAI API key with Write permission for model capabilities, so it can call the OpenAI chat completions endpoint. Create it under **API keys** in the [OpenAI platform](https://platform.openai.com/). Admin keys cannot call model endpoints; to collect organization usage and cost data, use the OpenAI Usage and Costs integration with an admin key. Exactly one of `token` or `token_wo` must be set. Prefer `token_wo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+        :param _builtins.str token_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               A standard or project-scoped OpenAI API key with Write permission for model capabilities, so it can call the OpenAI chat completions endpoint. Create it under **API keys** in the [OpenAI platform](https://platform.openai.com/). Admin keys cannot call model endpoints; to collect organization usage and cost data, use the OpenAI Usage and Costs integration with an admin key. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+        :param _builtins.str token_wo_version: Version trigger for token_wo rotation. String length must be at least 1.
+        """
+        if auth_type is not None:
+            pulumi.set(__self__, "auth_type", auth_type)
+        if token is not None:
+            pulumi.set(__self__, "token", token)
+        if token_wo is not None:
+            pulumi.set(__self__, "token_wo", token_wo)
+        if token_wo_version is not None:
+            pulumi.set(__self__, "token_wo_version", token_wo_version)
+
+    @_builtins.property
+    @pulumi.getter(name="authType")
+    def auth_type(self) -> Optional[_builtins.str]:
+        """
+        The authentication method type. Valid values are `bearer_token`. Defaults to `"bearer_token"`.
+        """
+        return pulumi.get(self, "auth_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def token(self) -> Optional[_builtins.str]:
+        """
+        A standard or project-scoped OpenAI API key with Write permission for model capabilities, so it can call the OpenAI chat completions endpoint. Create it under **API keys** in the [OpenAI platform](https://platform.openai.com/). Admin keys cannot call model endpoints; to collect organization usage and cost data, use the OpenAI Usage and Costs integration with an admin key. Exactly one of `token` or `token_wo` must be set. Prefer `token_wo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+        """
+        return pulumi.get(self, "token")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenWo")
+    def token_wo(self) -> Optional[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        A standard or project-scoped OpenAI API key with Write permission for model capabilities, so it can call the OpenAI chat completions endpoint. Create it under **API keys** in the [OpenAI platform](https://platform.openai.com/). Admin keys cannot call model endpoints; to collect organization usage and cost data, use the OpenAI Usage and Costs integration with an admin key. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+        """
+        return pulumi.get(self, "token_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenWoVersion")
+    def token_wo_version(self) -> Optional[_builtins.str]:
+        """
+        Version trigger for token_wo rotation. String length must be at least 1.
+        """
+        return pulumi.get(self, "token_wo_version")
+
+
+@pulumi.output_type
+class IntegrationModelInferenceAccountDataflows(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "openaiLlmCompletions":
+            suggest = "openai_llm_completions"
+        elif key == "openaiProjectCloudCostData":
+            suggest = "openai_project_cloud_cost_data"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationModelInferenceAccountDataflows. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationModelInferenceAccountDataflows.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationModelInferenceAccountDataflows.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 openai_llm_completions: Optional['outputs.IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletions'] = None,
+                 openai_project_cloud_cost_data: Optional['outputs.IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostData'] = None):
+        """
+        :param 'IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsArgs' openai_llm_completions: Makes the key in `authentication` available to run evaluations in [LLM Observability](https://docs.datadoghq.com/llm_observability/).
+        :param 'IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataArgs' openai_project_cloud_cost_data: Costs of the OpenAI project that owns the key in `authentication`. Analyze these costs in [Cloud Cost Management](https://docs.datadoghq.com/cloud_cost_management/).
+        """
+        if openai_llm_completions is not None:
+            pulumi.set(__self__, "openai_llm_completions", openai_llm_completions)
+        if openai_project_cloud_cost_data is not None:
+            pulumi.set(__self__, "openai_project_cloud_cost_data", openai_project_cloud_cost_data)
+
+    @_builtins.property
+    @pulumi.getter(name="openaiLlmCompletions")
+    def openai_llm_completions(self) -> Optional['outputs.IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletions']:
+        """
+        Makes the key in `authentication` available to run evaluations in [LLM Observability](https://docs.datadoghq.com/llm_observability/).
+        """
+        return pulumi.get(self, "openai_llm_completions")
+
+    @_builtins.property
+    @pulumi.getter(name="openaiProjectCloudCostData")
+    def openai_project_cloud_cost_data(self) -> Optional['outputs.IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostData']:
+        """
+        Costs of the OpenAI project that owns the key in `authentication`. Analyze these costs in [Cloud Cost Management](https://docs.datadoghq.com/cloud_cost_management/).
+        """
+        return pulumi.get(self, "openai_project_cloud_cost_data")
+
+
+@pulumi.output_type
+class IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletions(dict):
+    def __init__(__self__, *,
+                 enabled: Optional[_builtins.bool] = None,
+                 status: Optional['outputs.IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus'] = None):
+        """
+        :param _builtins.bool enabled: Whether Datadog collects this data.
+        :param 'IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusArgs' status: Read-only collection status of a dataflow.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether Datadog collects this data.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional['outputs.IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus']:
+        """
+        Read-only collection status of a dataflow.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "updatedAt":
+            suggest = "updated_at"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 health: Optional[_builtins.str] = None,
+                 message: Optional[_builtins.str] = None,
+                 updated_at: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str health: Collection health of a single dataflow.
+        :param _builtins.str message: Human-readable detail, populated when the dataflow is not healthy.
+        :param _builtins.str updated_at: Time the status was last computed.
+        """
+        if health is not None:
+            pulumi.set(__self__, "health", health)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+        if updated_at is not None:
+            pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter
+    def health(self) -> Optional[_builtins.str]:
+        """
+        Collection health of a single dataflow.
+        """
+        return pulumi.get(self, "health")
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> Optional[_builtins.str]:
+        """
+        Human-readable detail, populated when the dataflow is not healthy.
+        """
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> Optional[_builtins.str]:
+        """
+        Time the status was last computed.
+        """
+        return pulumi.get(self, "updated_at")
+
+
+@pulumi.output_type
+class IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostData(dict):
+    def __init__(__self__, *,
+                 enabled: Optional[_builtins.bool] = None,
+                 status: Optional['outputs.IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus'] = None):
+        """
+        :param _builtins.bool enabled: Whether Datadog collects this data.
+        :param 'IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusArgs' status: Read-only collection status of a dataflow.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether Datadog collects this data.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional['outputs.IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus']:
+        """
+        Read-only collection status of a dataflow.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "updatedAt":
+            suggest = "updated_at"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 health: Optional[_builtins.str] = None,
+                 message: Optional[_builtins.str] = None,
+                 updated_at: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str health: Collection health of a single dataflow.
+        :param _builtins.str message: Human-readable detail, populated when the dataflow is not healthy.
+        :param _builtins.str updated_at: Time the status was last computed.
+        """
+        if health is not None:
+            pulumi.set(__self__, "health", health)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+        if updated_at is not None:
+            pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter
+    def health(self) -> Optional[_builtins.str]:
+        """
+        Collection health of a single dataflow.
+        """
+        return pulumi.get(self, "health")
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> Optional[_builtins.str]:
+        """
+        Human-readable detail, populated when the dataflow is not healthy.
+        """
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> Optional[_builtins.str]:
+        """
+        Time the status was last computed.
+        """
+        return pulumi.get(self, "updated_at")
+
+
+@pulumi.output_type
+class IntegrationModelInferenceAccountSettings(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "customTags":
+            suggest = "custom_tags"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationModelInferenceAccountSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationModelInferenceAccountSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationModelInferenceAccountSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 custom_tags: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str custom_tags: Comma-separated list of custom tags applied to the data collected for this account, for example `team:ai,env:prod`.
+        """
+        if custom_tags is not None:
+            pulumi.set(__self__, "custom_tags", custom_tags)
+
+    @_builtins.property
+    @pulumi.getter(name="customTags")
+    def custom_tags(self) -> Optional[_builtins.str]:
+        """
+        Comma-separated list of custom tags applied to the data collected for this account, for example `team:ai,env:prod`.
+        """
+        return pulumi.get(self, "custom_tags")
+
+
+@pulumi.output_type
+class IntegrationUsageAndCostsAccountAuthentication(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "openAiUsageAndCostsIntegrationAccountBearerTokenAuth":
+            suggest = "open_ai_usage_and_costs_integration_account_bearer_token_auth"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationUsageAndCostsAccountAuthentication. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationUsageAndCostsAccountAuthentication.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationUsageAndCostsAccountAuthentication.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 open_ai_usage_and_costs_integration_account_bearer_token_auth: Optional['outputs.IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth'] = None):
+        """
+        :param 'IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthArgs' open_ai_usage_and_costs_integration_account_bearer_token_auth: The bearer token authentication method configured on the account.
+        """
+        if open_ai_usage_and_costs_integration_account_bearer_token_auth is not None:
+            pulumi.set(__self__, "open_ai_usage_and_costs_integration_account_bearer_token_auth", open_ai_usage_and_costs_integration_account_bearer_token_auth)
+
+    @_builtins.property
+    @pulumi.getter(name="openAiUsageAndCostsIntegrationAccountBearerTokenAuth")
+    def open_ai_usage_and_costs_integration_account_bearer_token_auth(self) -> Optional['outputs.IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth']:
+        """
+        The bearer token authentication method configured on the account.
+        """
+        return pulumi.get(self, "open_ai_usage_and_costs_integration_account_bearer_token_auth")
+
+
+@pulumi.output_type
+class IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "authType":
+            suggest = "auth_type"
+        elif key == "tokenWo":
+            suggest = "token_wo"
+        elif key == "tokenWoVersion":
+            suggest = "token_wo_version"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 auth_type: Optional[_builtins.str] = None,
+                 token: Optional[_builtins.str] = None,
+                 token_wo: Optional[_builtins.str] = None,
+                 token_wo_version: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str auth_type: The authentication method type. Valid values are `bearer_token`. Defaults to `"bearer_token"`.
+        :param _builtins.str token: An admin-scoped OpenAI API key. Create it on the [Admin keys page](https://platform.openai.com/settings/organization/admin-keys) of your OpenAI organization settings. Project-scoped and standard keys cannot read organization usage or costs. Admin keys cannot call model endpoints; to run evaluations in LLM Observability, use the OpenAI Model Inference integration. Exactly one of `token` or `token_wo` must be set. Prefer `token_wo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+        :param _builtins.str token_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               An admin-scoped OpenAI API key. Create it on the [Admin keys page](https://platform.openai.com/settings/organization/admin-keys) of your OpenAI organization settings. Project-scoped and standard keys cannot read organization usage or costs. Admin keys cannot call model endpoints; to run evaluations in LLM Observability, use the OpenAI Model Inference integration. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+        :param _builtins.str token_wo_version: Version trigger for token_wo rotation. String length must be at least 1.
+        """
+        if auth_type is not None:
+            pulumi.set(__self__, "auth_type", auth_type)
+        if token is not None:
+            pulumi.set(__self__, "token", token)
+        if token_wo is not None:
+            pulumi.set(__self__, "token_wo", token_wo)
+        if token_wo_version is not None:
+            pulumi.set(__self__, "token_wo_version", token_wo_version)
+
+    @_builtins.property
+    @pulumi.getter(name="authType")
+    def auth_type(self) -> Optional[_builtins.str]:
+        """
+        The authentication method type. Valid values are `bearer_token`. Defaults to `"bearer_token"`.
+        """
+        return pulumi.get(self, "auth_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def token(self) -> Optional[_builtins.str]:
+        """
+        An admin-scoped OpenAI API key. Create it on the [Admin keys page](https://platform.openai.com/settings/organization/admin-keys) of your OpenAI organization settings. Project-scoped and standard keys cannot read organization usage or costs. Admin keys cannot call model endpoints; to run evaluations in LLM Observability, use the OpenAI Model Inference integration. Exactly one of `token` or `token_wo` must be set. Prefer `token_wo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+        """
+        return pulumi.get(self, "token")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenWo")
+    def token_wo(self) -> Optional[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        An admin-scoped OpenAI API key. Create it on the [Admin keys page](https://platform.openai.com/settings/organization/admin-keys) of your OpenAI organization settings. Project-scoped and standard keys cannot read organization usage or costs. Admin keys cannot call model endpoints; to run evaluations in LLM Observability, use the OpenAI Model Inference integration. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+        """
+        return pulumi.get(self, "token_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenWoVersion")
+    def token_wo_version(self) -> Optional[_builtins.str]:
+        """
+        Version trigger for token_wo rotation. String length must be at least 1.
+        """
+        return pulumi.get(self, "token_wo_version")
+
+
+@pulumi.output_type
+class IntegrationUsageAndCostsAccountDataflows(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "openaiCloudCostData":
+            suggest = "openai_cloud_cost_data"
+        elif key == "openaiUsageMetrics":
+            suggest = "openai_usage_metrics"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationUsageAndCostsAccountDataflows. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationUsageAndCostsAccountDataflows.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationUsageAndCostsAccountDataflows.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 openai_cloud_cost_data: Optional['outputs.IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostData'] = None,
+                 openai_usage_metrics: Optional['outputs.IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetrics'] = None):
+        """
+        :param 'IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataArgs' openai_cloud_cost_data: OpenAI organization costs, which you can analyze in [Cloud Cost Management](https://docs.datadoghq.com/cloud_cost_management/). See [collected data](https://docs.datadoghq.com/cloud_cost_management/saas_costs/?tab=openai#data-collected) for what is included.
+        :param 'IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsArgs' openai_usage_metrics: Organization usage metrics under the `openai.*` namespace, such as `openai.completions.*`, `openai.embeddings.*`, `openai.images.*`, `openai.moderations.*`, `openai.audio_speeches.*`, `openai.audio_transcriptions.*`, `openai.code_interpreter_sessions.*`, and `openai.vector_stores.*`. This dataflow is always on and cannot be turned off, so it appears only in responses.
+        """
+        if openai_cloud_cost_data is not None:
+            pulumi.set(__self__, "openai_cloud_cost_data", openai_cloud_cost_data)
+        if openai_usage_metrics is not None:
+            pulumi.set(__self__, "openai_usage_metrics", openai_usage_metrics)
+
+    @_builtins.property
+    @pulumi.getter(name="openaiCloudCostData")
+    def openai_cloud_cost_data(self) -> Optional['outputs.IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostData']:
+        """
+        OpenAI organization costs, which you can analyze in [Cloud Cost Management](https://docs.datadoghq.com/cloud_cost_management/). See [collected data](https://docs.datadoghq.com/cloud_cost_management/saas_costs/?tab=openai#data-collected) for what is included.
+        """
+        return pulumi.get(self, "openai_cloud_cost_data")
+
+    @_builtins.property
+    @pulumi.getter(name="openaiUsageMetrics")
+    def openai_usage_metrics(self) -> Optional['outputs.IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetrics']:
+        """
+        Organization usage metrics under the `openai.*` namespace, such as `openai.completions.*`, `openai.embeddings.*`, `openai.images.*`, `openai.moderations.*`, `openai.audio_speeches.*`, `openai.audio_transcriptions.*`, `openai.code_interpreter_sessions.*`, and `openai.vector_stores.*`. This dataflow is always on and cannot be turned off, so it appears only in responses.
+        """
+        return pulumi.get(self, "openai_usage_metrics")
+
+
+@pulumi.output_type
+class IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostData(dict):
+    def __init__(__self__, *,
+                 enabled: Optional[_builtins.bool] = None,
+                 status: Optional['outputs.IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus'] = None):
+        """
+        :param _builtins.bool enabled: Whether Datadog collects this data.
+        :param 'IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusArgs' status: Read-only collection status of a dataflow.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether Datadog collects this data.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional['outputs.IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus']:
+        """
+        Read-only collection status of a dataflow.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "updatedAt":
+            suggest = "updated_at"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 health: Optional[_builtins.str] = None,
+                 message: Optional[_builtins.str] = None,
+                 updated_at: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str health: Collection health of a single dataflow.
+        :param _builtins.str message: Human-readable detail, populated when the dataflow is not healthy.
+        :param _builtins.str updated_at: Time the status was last computed.
+        """
+        if health is not None:
+            pulumi.set(__self__, "health", health)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+        if updated_at is not None:
+            pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter
+    def health(self) -> Optional[_builtins.str]:
+        """
+        Collection health of a single dataflow.
+        """
+        return pulumi.get(self, "health")
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> Optional[_builtins.str]:
+        """
+        Human-readable detail, populated when the dataflow is not healthy.
+        """
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> Optional[_builtins.str]:
+        """
+        Time the status was last computed.
+        """
+        return pulumi.get(self, "updated_at")
+
+
+@pulumi.output_type
+class IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetrics(dict):
+    def __init__(__self__, *,
+                 enabled: Optional[_builtins.bool] = None,
+                 status: Optional['outputs.IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus'] = None):
+        """
+        :param _builtins.bool enabled: Whether Datadog collects this data. Always `true`, because this collection cannot be turned off.
+        :param 'IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusArgs' status: Read-only collection status of a dataflow.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether Datadog collects this data. Always `true`, because this collection cannot be turned off.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional['outputs.IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus']:
+        """
+        Read-only collection status of a dataflow.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "updatedAt":
+            suggest = "updated_at"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 health: Optional[_builtins.str] = None,
+                 message: Optional[_builtins.str] = None,
+                 updated_at: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str health: Collection health of a single dataflow.
+        :param _builtins.str message: Human-readable detail, populated when the dataflow is not healthy.
+        :param _builtins.str updated_at: Time the status was last computed.
+        """
+        if health is not None:
+            pulumi.set(__self__, "health", health)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+        if updated_at is not None:
+            pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter
+    def health(self) -> Optional[_builtins.str]:
+        """
+        Collection health of a single dataflow.
+        """
+        return pulumi.get(self, "health")
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> Optional[_builtins.str]:
+        """
+        Human-readable detail, populated when the dataflow is not healthy.
+        """
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> Optional[_builtins.str]:
+        """
+        Time the status was last computed.
+        """
+        return pulumi.get(self, "updated_at")
+
+
+@pulumi.output_type
+class IntegrationUsageAndCostsAccountSettings(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "customTags":
+            suggest = "custom_tags"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationUsageAndCostsAccountSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationUsageAndCostsAccountSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationUsageAndCostsAccountSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 custom_tags: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str custom_tags: Comma-separated list of custom tags applied to the data collected for this account, for example `team:ai,env:prod`.
+        """
+        if custom_tags is not None:
+            pulumi.set(__self__, "custom_tags", custom_tags)
+
+    @_builtins.property
+    @pulumi.getter(name="customTags")
+    def custom_tags(self) -> Optional[_builtins.str]:
+        """
+        Comma-separated list of custom tags applied to the data collected for this account, for example `team:ai,env:prod`.
+        """
+        return pulumi.get(self, "custom_tags")
 
 
