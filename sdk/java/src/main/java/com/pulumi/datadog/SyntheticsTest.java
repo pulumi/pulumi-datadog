@@ -531,6 +531,45 @@ import javax.annotation.Nullable;
  *                         .build())
  *                     .build(),
  *                 SyntheticsTestBrowserStepArgs.builder()
+ *                     .name("Click on the login button")
+ *                     .type("click")
+ *                     .params(SyntheticsTestBrowserStepParamsArgs.builder()
+ *                         .elementUserLocator(SyntheticsTestBrowserStepParamsElementUserLocatorArgs.builder()
+ *                             .failTestOnCannotLocate(true)
+ *                             .value(SyntheticsTestBrowserStepParamsElementUserLocatorValueArgs.builder()
+ *                                 .type("css")
+ *                                 .value("#login-button")
+ *                                 .build())
+ *                             .build())
+ *                         .build())
+ *                     .build(),
+ *                 SyntheticsTestBrowserStepArgs.builder()
+ *                     .name("Type a username")
+ *                     .type("typeText")
+ *                     .params(SyntheticsTestBrowserStepParamsArgs.builder()
+ *                         .value("john.doe")
+ *                         .elementUserLocator(SyntheticsTestBrowserStepParamsElementUserLocatorArgs.builder()
+ *                             .value(SyntheticsTestBrowserStepParamsElementUserLocatorValueArgs.builder()
+ *                                 .type("xpath")
+ *                                 .value("//input[}{@literal @}{@code name='username']")
+ *                                 .build())
+ *                             .build())
+ *                         .build())
+ *                     .build(),
+ *                 SyntheticsTestBrowserStepArgs.builder()
+ *                     .name("Click on the submit button")
+ *                     .type("click")
+ *                     .params(SyntheticsTestBrowserStepParamsArgs.builder()
+ *                         .element(serializeJson(
+ *                             jsonObject(
+ *                                 jsonProperty("multiLocator", jsonObject(
+ *                                     jsonProperty("ab", "/*[local-name()=}&#92;{@code "html}&#92;{@code "][1]/*[local-name()=}&#92;{@code "body}&#92;{@code "][1]/*[local-name()=}&#92;{@code "button}&#92;{@code "][1]"),
+ *                                     jsonProperty("co", "[}{&#92;{@code "text}&#92;{@code ":}&#92;{@code "submit}&#92;{@code ",}&#92;{@code "textType}&#92;{@code ":}&#92;{@code "directText}&#92;{@code "}}{@code ]")
+ *                                 ))
+ *                             )))
+ *                         .build())
+ *                     .build(),
+ *                 SyntheticsTestBrowserStepArgs.builder()
  *                     .name("Test a downloaded file")
  *                     .type("assertFileDownload")
  *                     .params(SyntheticsTestBrowserStepParamsArgs.builder()
@@ -564,16 +603,6 @@ import javax.annotation.Nullable;
  *                                 .value("#simple-file-upload")
  *                                 .build())
  *                             .build())
- *                         .element(serializeJson(
- *                             jsonObject(
- *                                 jsonProperty("userLocator", jsonObject(
- *                                     jsonProperty("failTestOnCannotLocate", true),
- *                                     jsonProperty("values", jsonArray(jsonObject(
- *                                         jsonProperty("type", "css"),
- *                                         jsonProperty("value", "#simple-file-upload")
- *                                     )))
- *                                 ))
- *                             )))
  *                         .build())
  *                     .build(),
  *                 SyntheticsTestBrowserStepArgs.builder()
@@ -646,6 +675,20 @@ import javax.annotation.Nullable;
  *                         .dragDropOptions(SyntheticsTestBrowserStepParamsDragDropOptionsArgs.builder()
  *                             .delay(100)
  *                             .build())
+ *                         .build())
+ *                     .build(),
+ *                 SyntheticsTestBrowserStepArgs.builder()
+ *                     .name("Check that the video keeps playing")
+ *                     .type("assertVideoPlaying")
+ *                     .params(SyntheticsTestBrowserStepParamsArgs.builder()
+ *                         .elementUserLocator(SyntheticsTestBrowserStepParamsElementUserLocatorArgs.builder()
+ *                             .value(SyntheticsTestBrowserStepParamsElementUserLocatorValueArgs.builder()
+ *                                 .type("css")
+ *                                 .value("video")
+ *                                 .build())
+ *                             .build())
+ *                         .keepPlayingFor(10)
+ *                         .freezeThreshold(1.5)
  *                         .build())
  *                     .build())
  *             .browserVariables(            

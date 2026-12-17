@@ -22,15 +22,19 @@ __all__ = ['IntegrationAccountCcmConfigArgs', 'IntegrationAccountCcmConfig']
 class IntegrationAccountCcmConfigArgs:
     def __init__(__self__, *,
                  aws_account_config_id: pulumi.Input[_builtins.str],
-                 ccm_config: pulumi.Input[Optional['IntegrationAccountCcmConfigCcmConfigArgs']] = None):
+                 ccm_config: pulumi.Input[Optional['IntegrationAccountCcmConfigCcmConfigArgs']] = None,
+                 migrate_from_cloud_account_id: pulumi.Input[Optional[_builtins.int]] = None):
         """
         The set of arguments for constructing a IntegrationAccountCcmConfig resource.
 
         :param pulumi.Input[_builtins.str] aws_account_config_id: Unique Datadog ID of the AWS Account Integration Config.
+        :param pulumi.Input[_builtins.int] migrate_from_cloud_account_id: ID of the Legacy CUR cloud account (the `id` of its `AwsCurConfig` resource) to migrate to this CUR 2.0 configuration. Only used when the resource is created: Datadog copies the account's history and archives the Legacy CUR account when the migration completes. Changing it later has no effect. Value must be at least 1.
         """
         pulumi.set(__self__, "aws_account_config_id", aws_account_config_id)
         if ccm_config is not None:
             pulumi.set(__self__, "ccm_config", ccm_config)
+        if migrate_from_cloud_account_id is not None:
+            pulumi.set(__self__, "migrate_from_cloud_account_id", migrate_from_cloud_account_id)
 
     @_builtins.property
     @pulumi.getter(name="awsAccountConfigId")
@@ -53,21 +57,37 @@ class IntegrationAccountCcmConfigArgs:
     def ccm_config(self, value: pulumi.Input[Optional['IntegrationAccountCcmConfigCcmConfigArgs']]):
         pulumi.set(self, "ccm_config", value)
 
+    @_builtins.property
+    @pulumi.getter(name="migrateFromCloudAccountId")
+    def migrate_from_cloud_account_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        ID of the Legacy CUR cloud account (the `id` of its `AwsCurConfig` resource) to migrate to this CUR 2.0 configuration. Only used when the resource is created: Datadog copies the account's history and archives the Legacy CUR account when the migration completes. Changing it later has no effect. Value must be at least 1.
+        """
+        return pulumi.get(self, "migrate_from_cloud_account_id")
+
+    @migrate_from_cloud_account_id.setter
+    def migrate_from_cloud_account_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "migrate_from_cloud_account_id", value)
+
 
 @pulumi.input_type
 class _IntegrationAccountCcmConfigState:
     def __init__(__self__, *,
                  aws_account_config_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 ccm_config: pulumi.Input[Optional['IntegrationAccountCcmConfigCcmConfigArgs']] = None):
+                 ccm_config: pulumi.Input[Optional['IntegrationAccountCcmConfigCcmConfigArgs']] = None,
+                 migrate_from_cloud_account_id: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Input properties used for looking up and filtering IntegrationAccountCcmConfig resources.
 
         :param pulumi.Input[_builtins.str] aws_account_config_id: Unique Datadog ID of the AWS Account Integration Config.
+        :param pulumi.Input[_builtins.int] migrate_from_cloud_account_id: ID of the Legacy CUR cloud account (the `id` of its `AwsCurConfig` resource) to migrate to this CUR 2.0 configuration. Only used when the resource is created: Datadog copies the account's history and archives the Legacy CUR account when the migration completes. Changing it later has no effect. Value must be at least 1.
         """
         if aws_account_config_id is not None:
             pulumi.set(__self__, "aws_account_config_id", aws_account_config_id)
         if ccm_config is not None:
             pulumi.set(__self__, "ccm_config", ccm_config)
+        if migrate_from_cloud_account_id is not None:
+            pulumi.set(__self__, "migrate_from_cloud_account_id", migrate_from_cloud_account_id)
 
     @_builtins.property
     @pulumi.getter(name="awsAccountConfigId")
@@ -90,6 +110,18 @@ class _IntegrationAccountCcmConfigState:
     def ccm_config(self, value: pulumi.Input[Optional['IntegrationAccountCcmConfigCcmConfigArgs']]):
         pulumi.set(self, "ccm_config", value)
 
+    @_builtins.property
+    @pulumi.getter(name="migrateFromCloudAccountId")
+    def migrate_from_cloud_account_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        ID of the Legacy CUR cloud account (the `id` of its `AwsCurConfig` resource) to migrate to this CUR 2.0 configuration. Only used when the resource is created: Datadog copies the account's history and archives the Legacy CUR account when the migration completes. Changing it later has no effect. Value must be at least 1.
+        """
+        return pulumi.get(self, "migrate_from_cloud_account_id")
+
+    @migrate_from_cloud_account_id.setter
+    def migrate_from_cloud_account_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "migrate_from_cloud_account_id", value)
+
 
 @pulumi.type_token("datadog:aws/integrationAccountCcmConfig:IntegrationAccountCcmConfig")
 class IntegrationAccountCcmConfig(pulumi.CustomResource):
@@ -99,29 +131,10 @@ class IntegrationAccountCcmConfig(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  aws_account_config_id: pulumi.Input[Optional[_builtins.str]] = None,
                  ccm_config: pulumi.Input[Optional[Union['IntegrationAccountCcmConfigCcmConfigArgs', 'IntegrationAccountCcmConfigCcmConfigArgsDict', 'outputs.IntegrationAccountCcmConfigCcmConfig']]] = None,
+                 migrate_from_cloud_account_id: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
         Provides a Datadog IntegrationAwsAccountCcmConfig resource. This can be used to create and manage Cloud Cost Management configuration for an AWS Account Integration.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumi_datadog as datadog
-
-        # Create new integration_aws_account_ccm_config resource
-        foo = datadog.aws.IntegrationAccountCcmConfig("foo",
-            aws_account_config_id="00000000-0000-0000-0000-000000000000",
-            ccm_config=[{
-                "dataExportConfigs": [{
-                    "reportName": "cost-and-usage-report",
-                    "reportPrefix": "reports",
-                    "reportType": "CUR2.0",
-                    "bucketName": "billing",
-                    "bucketRegion": "us-east-1",
-                }],
-            }])
-        ```
 
         ## Import
 
@@ -135,6 +148,7 @@ class IntegrationAccountCcmConfig(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] aws_account_config_id: Unique Datadog ID of the AWS Account Integration Config.
+        :param pulumi.Input[_builtins.int] migrate_from_cloud_account_id: ID of the Legacy CUR cloud account (the `id` of its `AwsCurConfig` resource) to migrate to this CUR 2.0 configuration. Only used when the resource is created: Datadog copies the account's history and archives the Legacy CUR account when the migration completes. Changing it later has no effect. Value must be at least 1.
         """
         ...
     @overload
@@ -144,26 +158,6 @@ class IntegrationAccountCcmConfig(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Provides a Datadog IntegrationAwsAccountCcmConfig resource. This can be used to create and manage Cloud Cost Management configuration for an AWS Account Integration.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumi_datadog as datadog
-
-        # Create new integration_aws_account_ccm_config resource
-        foo = datadog.aws.IntegrationAccountCcmConfig("foo",
-            aws_account_config_id="00000000-0000-0000-0000-000000000000",
-            ccm_config=[{
-                "dataExportConfigs": [{
-                    "reportName": "cost-and-usage-report",
-                    "reportPrefix": "reports",
-                    "reportType": "CUR2.0",
-                    "bucketName": "billing",
-                    "bucketRegion": "us-east-1",
-                }],
-            }])
-        ```
 
         ## Import
 
@@ -191,6 +185,7 @@ class IntegrationAccountCcmConfig(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  aws_account_config_id: pulumi.Input[Optional[_builtins.str]] = None,
                  ccm_config: pulumi.Input[Optional[Union['IntegrationAccountCcmConfigCcmConfigArgs', 'IntegrationAccountCcmConfigCcmConfigArgsDict', 'outputs.IntegrationAccountCcmConfigCcmConfig']]] = None,
+                 migrate_from_cloud_account_id: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -204,6 +199,7 @@ class IntegrationAccountCcmConfig(pulumi.CustomResource):
                 raise TypeError("Missing required property 'aws_account_config_id'")
             __props__.__dict__["aws_account_config_id"] = aws_account_config_id
             __props__.__dict__["ccm_config"] = ccm_config
+            __props__.__dict__["migrate_from_cloud_account_id"] = migrate_from_cloud_account_id
         super(IntegrationAccountCcmConfig, __self__).__init__(
             'datadog:aws/integrationAccountCcmConfig:IntegrationAccountCcmConfig',
             resource_name,
@@ -215,7 +211,8 @@ class IntegrationAccountCcmConfig(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             aws_account_config_id: pulumi.Input[Optional[_builtins.str]] = None,
-            ccm_config: pulumi.Input[Optional[Union['IntegrationAccountCcmConfigCcmConfigArgs', 'IntegrationAccountCcmConfigCcmConfigArgsDict', 'outputs.IntegrationAccountCcmConfigCcmConfig']]] = None) -> 'IntegrationAccountCcmConfig':
+            ccm_config: pulumi.Input[Optional[Union['IntegrationAccountCcmConfigCcmConfigArgs', 'IntegrationAccountCcmConfigCcmConfigArgsDict', 'outputs.IntegrationAccountCcmConfigCcmConfig']]] = None,
+            migrate_from_cloud_account_id: pulumi.Input[Optional[_builtins.int]] = None) -> 'IntegrationAccountCcmConfig':
         """
         Get an existing IntegrationAccountCcmConfig resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -224,6 +221,7 @@ class IntegrationAccountCcmConfig(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] aws_account_config_id: Unique Datadog ID of the AWS Account Integration Config.
+        :param pulumi.Input[_builtins.int] migrate_from_cloud_account_id: ID of the Legacy CUR cloud account (the `id` of its `AwsCurConfig` resource) to migrate to this CUR 2.0 configuration. Only used when the resource is created: Datadog copies the account's history and archives the Legacy CUR account when the migration completes. Changing it later has no effect. Value must be at least 1.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -231,16 +229,19 @@ class IntegrationAccountCcmConfig(pulumi.CustomResource):
 
         __props__.__dict__["aws_account_config_id"] = aws_account_config_id
         __props__.__dict__["ccm_config"] = ccm_config
+        __props__.__dict__["migrate_from_cloud_account_id"] = migrate_from_cloud_account_id
         return IntegrationAccountCcmConfig(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             aws_account_config_id: pulumi.Input[Optional[_builtins.str]] = None,
-            ccm_config: pulumi.Input[Optional[Union['IntegrationAccountCcmConfigCcmConfigArgs', 'IntegrationAccountCcmConfigCcmConfigArgsDict', 'outputs.IntegrationAccountCcmConfigCcmConfig']]] = None) -> pulumi.Output[bool]:
+            ccm_config: pulumi.Input[Optional[Union['IntegrationAccountCcmConfigCcmConfigArgs', 'IntegrationAccountCcmConfigCcmConfigArgsDict', 'outputs.IntegrationAccountCcmConfigCcmConfig']]] = None,
+            migrate_from_cloud_account_id: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["awsAccountConfigId"] = aws_account_config_id
         __props__["ccmConfig"] = ccm_config
+        __props__["migrateFromCloudAccountId"] = migrate_from_cloud_account_id
         return pulumi.runtime.exists_resource(None, 'datadog:aws/integrationAccountCcmConfig:IntegrationAccountCcmConfig', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -255,4 +256,12 @@ class IntegrationAccountCcmConfig(pulumi.CustomResource):
     @pulumi.getter(name="ccmConfig")
     def ccm_config(self) -> pulumi.Output[Optional['outputs.IntegrationAccountCcmConfigCcmConfig']]:
         return pulumi.get(self, "ccm_config")
+
+    @_builtins.property
+    @pulumi.getter(name="migrateFromCloudAccountId")
+    def migrate_from_cloud_account_id(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        ID of the Legacy CUR cloud account (the `id` of its `AwsCurConfig` resource) to migrate to this CUR 2.0 configuration. Only used when the resource is created: Datadog copies the account's history and archives the Legacy CUR account when the migration completes. Changing it later has no effect. Value must be at least 1.
+        """
+        return pulumi.get(self, "migrate_from_cloud_account_id")
 

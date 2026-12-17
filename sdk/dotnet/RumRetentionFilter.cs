@@ -31,6 +31,11 @@ namespace Pulumi.Datadog
     ///         SampleRate = 41.0,
     ///         Query = "@session.has_replay:true",
     ///         Enabled = false,
+    ///         CrossProductSampling = new Datadog.Inputs.RumRetentionFilterCrossProductSamplingArgs
+    ///         {
+    ///             Trace_enabled = true,
+    ///             Trace_sample_rate = 25,
+    ///         },
     ///     });
     /// 
     /// });
@@ -52,6 +57,12 @@ namespace Pulumi.Datadog
         /// </summary>
         [Output("applicationId")]
         public Output<string> ApplicationId { get; private set; } = null!;
+
+        /// <summary>
+        /// Cross-product sampling settings for the retention filter. Omitting the block, or leaving one of its fields unset, keeps the live value. A new retention filter starts with `TraceEnabled = false` and `TraceSampleRate = 100`.
+        /// </summary>
+        [Output("crossProductSampling")]
+        public Output<Outputs.RumRetentionFilterCrossProductSampling> CrossProductSampling { get; private set; } = null!;
 
         /// <summary>
         /// Whether the retention filter is to be enabled. Defaults to `True`.
@@ -136,6 +147,12 @@ namespace Pulumi.Datadog
         public Input<string> ApplicationId { get; set; } = null!;
 
         /// <summary>
+        /// Cross-product sampling settings for the retention filter. Omitting the block, or leaving one of its fields unset, keeps the live value. A new retention filter starts with `TraceEnabled = false` and `TraceSampleRate = 100`.
+        /// </summary>
+        [Input("crossProductSampling")]
+        public Input<Inputs.RumRetentionFilterCrossProductSamplingArgs>? CrossProductSampling { get; set; }
+
+        /// <summary>
         /// Whether the retention filter is to be enabled. Defaults to `True`.
         /// </summary>
         [Input("enabled")]
@@ -178,6 +195,12 @@ namespace Pulumi.Datadog
         /// </summary>
         [Input("applicationId")]
         public Input<string>? ApplicationId { get; set; }
+
+        /// <summary>
+        /// Cross-product sampling settings for the retention filter. Omitting the block, or leaving one of its fields unset, keeps the live value. A new retention filter starts with `TraceEnabled = false` and `TraceSampleRate = 100`.
+        /// </summary>
+        [Input("crossProductSampling")]
+        public Input<Inputs.RumRetentionFilterCrossProductSamplingGetArgs>? CrossProductSampling { get; set; }
 
         /// <summary>
         /// Whether the retention filter is to be enabled. Defaults to `True`.

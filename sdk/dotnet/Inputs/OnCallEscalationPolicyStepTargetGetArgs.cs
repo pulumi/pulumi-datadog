@@ -13,6 +13,12 @@ namespace Pulumi.Datadog.Inputs
     public sealed class OnCallEscalationPolicyStepTargetGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Agent target configuration. This feature is in preview. Contact Datadog Support for access.
+        /// </summary>
+        [Input("agent")]
+        public Input<Inputs.OnCallEscalationPolicyStepTargetAgentGetArgs>? Agent { get; set; }
+
+        /// <summary>
         /// For schedule targets, specifies which on-call user to page. Valid values: `Current` (default), `Previous`, `Next`. Valid values are `Current`, `Previous`, `Next`.
         /// </summary>
         [Input("position")]

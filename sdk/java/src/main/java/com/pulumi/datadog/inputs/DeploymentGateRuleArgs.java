@@ -79,14 +79,14 @@ public final class DeploymentGateRuleArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The rule type (e.g., &#39;faulty*deployment*detection&#39;, &#39;monitor&#39;).
+     * The rule type: &#39;faulty*deployment*detection&#39;, &#39;monitor&#39;, or &#39;bits*deployment*analysis&#39;.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return The rule type (e.g., &#39;faulty*deployment*detection&#39;, &#39;monitor&#39;).
+     * @return The rule type: &#39;faulty*deployment*detection&#39;, &#39;monitor&#39;, or &#39;bits*deployment*analysis&#39;.
      * 
      */
     public Output<String> type() {
@@ -206,7 +206,7 @@ public final class DeploymentGateRuleArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param type The rule type (e.g., &#39;faulty*deployment*detection&#39;, &#39;monitor&#39;).
+         * @param type The rule type: &#39;faulty*deployment*detection&#39;, &#39;monitor&#39;, or &#39;bits*deployment*analysis&#39;.
          * 
          * @return builder
          * 
@@ -217,7 +217,7 @@ public final class DeploymentGateRuleArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param type The rule type (e.g., &#39;faulty*deployment*detection&#39;, &#39;monitor&#39;).
+         * @param type The rule type: &#39;faulty*deployment*detection&#39;, &#39;monitor&#39;, or &#39;bits*deployment*analysis&#39;.
          * 
          * @return builder
          * 

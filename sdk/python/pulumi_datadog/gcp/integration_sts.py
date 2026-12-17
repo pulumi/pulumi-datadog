@@ -34,6 +34,7 @@ class IntegrationStsArgs:
                  is_security_command_center_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  metric_namespace_configs: pulumi.Input[Optional[Sequence[pulumi.Input['IntegrationStsMetricNamespaceConfigArgs']]]] = None,
                  monitored_resource_configs: pulumi.Input[Optional[Sequence[pulumi.Input['IntegrationStsMonitoredResourceConfigArgs']]]] = None,
+                 project_filter_configs: pulumi.Input[Optional[Sequence[pulumi.Input['IntegrationStsProjectFilterConfigArgs']]]] = None,
                  region_filter_configs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  resource_collection_enabled: pulumi.Input[Optional[_builtins.bool]] = None):
         """
@@ -52,6 +53,7 @@ class IntegrationStsArgs:
         :param pulumi.Input[_builtins.bool] is_security_command_center_enabled: When enabled, Datadog will attempt to collect Security Command Center Findings. Note: This requires additional permissions on the service account. Defaults to `false`.
         :param pulumi.Input[Sequence[pulumi.Input['IntegrationStsMetricNamespaceConfigArgs']]] metric_namespace_configs: Configurations for GCP metric namespaces.
         :param pulumi.Input[Sequence[pulumi.Input['IntegrationStsMonitoredResourceConfigArgs']]] monitored_resource_configs: Configurations for GCP monitored resources. Only monitored resources that apply to specified filters are imported into Datadog.
+        :param pulumi.Input[Sequence[pulumi.Input['IntegrationStsProjectFilterConfigArgs']]] project_filter_configs: Configurations that limit which GCP projects Datadog monitors, out of the projects this service account can access. Each `type` (`project_id` or `project_label`) can have at most one configuration. `filters` support the `*` and `?` wildcards, and a leading `!` makes a filter an exclusion. For `project_label`, each filter is a label in the form `key:value`. A project is monitored only if it passes the filters of every configured type. By default, Datadog monitors every project the service account can access. Omit this field to keep the current filters, or set it to `[]` to remove them.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] region_filter_configs: Configurations for GCP location filtering, such as region, multi-region, or zone. Only monitored resources that match the specified regions are imported into Datadog. By default, Datadog collects from all locations.
         :param pulumi.Input[_builtins.bool] resource_collection_enabled: When enabled, Datadog scans for all project-level resources in your GCP environment.
         """
@@ -86,6 +88,8 @@ class IntegrationStsArgs:
             pulumi.set(__self__, "metric_namespace_configs", metric_namespace_configs)
         if monitored_resource_configs is not None:
             pulumi.set(__self__, "monitored_resource_configs", monitored_resource_configs)
+        if project_filter_configs is not None:
+            pulumi.set(__self__, "project_filter_configs", project_filter_configs)
         if region_filter_configs is not None:
             pulumi.set(__self__, "region_filter_configs", region_filter_configs)
         if resource_collection_enabled is not None:
@@ -250,6 +254,18 @@ class IntegrationStsArgs:
         pulumi.set(self, "monitored_resource_configs", value)
 
     @_builtins.property
+    @pulumi.getter(name="projectFilterConfigs")
+    def project_filter_configs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['IntegrationStsProjectFilterConfigArgs']]]]:
+        """
+        Configurations that limit which GCP projects Datadog monitors, out of the projects this service account can access. Each `type` (`project_id` or `project_label`) can have at most one configuration. `filters` support the `*` and `?` wildcards, and a leading `!` makes a filter an exclusion. For `project_label`, each filter is a label in the form `key:value`. A project is monitored only if it passes the filters of every configured type. By default, Datadog monitors every project the service account can access. Omit this field to keep the current filters, or set it to `[]` to remove them.
+        """
+        return pulumi.get(self, "project_filter_configs")
+
+    @project_filter_configs.setter
+    def project_filter_configs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['IntegrationStsProjectFilterConfigArgs']]]]):
+        pulumi.set(self, "project_filter_configs", value)
+
+    @_builtins.property
     @pulumi.getter(name="regionFilterConfigs")
     def region_filter_configs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
@@ -291,6 +307,7 @@ class _IntegrationStsState:
                  is_security_command_center_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  metric_namespace_configs: pulumi.Input[Optional[Sequence[pulumi.Input['IntegrationStsMetricNamespaceConfigArgs']]]] = None,
                  monitored_resource_configs: pulumi.Input[Optional[Sequence[pulumi.Input['IntegrationStsMonitoredResourceConfigArgs']]]] = None,
+                 project_filter_configs: pulumi.Input[Optional[Sequence[pulumi.Input['IntegrationStsProjectFilterConfigArgs']]]] = None,
                  region_filter_configs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  resource_collection_enabled: pulumi.Input[Optional[_builtins.bool]] = None):
         """
@@ -310,6 +327,7 @@ class _IntegrationStsState:
         :param pulumi.Input[_builtins.bool] is_security_command_center_enabled: When enabled, Datadog will attempt to collect Security Command Center Findings. Note: This requires additional permissions on the service account. Defaults to `false`.
         :param pulumi.Input[Sequence[pulumi.Input['IntegrationStsMetricNamespaceConfigArgs']]] metric_namespace_configs: Configurations for GCP metric namespaces.
         :param pulumi.Input[Sequence[pulumi.Input['IntegrationStsMonitoredResourceConfigArgs']]] monitored_resource_configs: Configurations for GCP monitored resources. Only monitored resources that apply to specified filters are imported into Datadog.
+        :param pulumi.Input[Sequence[pulumi.Input['IntegrationStsProjectFilterConfigArgs']]] project_filter_configs: Configurations that limit which GCP projects Datadog monitors, out of the projects this service account can access. Each `type` (`project_id` or `project_label`) can have at most one configuration. `filters` support the `*` and `?` wildcards, and a leading `!` makes a filter an exclusion. For `project_label`, each filter is a label in the form `key:value`. A project is monitored only if it passes the filters of every configured type. By default, Datadog monitors every project the service account can access. Omit this field to keep the current filters, or set it to `[]` to remove them.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] region_filter_configs: Configurations for GCP location filtering, such as region, multi-region, or zone. Only monitored resources that match the specified regions are imported into Datadog. By default, Datadog collects from all locations.
         :param pulumi.Input[_builtins.bool] resource_collection_enabled: When enabled, Datadog scans for all project-level resources in your GCP environment.
         """
@@ -347,6 +365,8 @@ class _IntegrationStsState:
             pulumi.set(__self__, "metric_namespace_configs", metric_namespace_configs)
         if monitored_resource_configs is not None:
             pulumi.set(__self__, "monitored_resource_configs", monitored_resource_configs)
+        if project_filter_configs is not None:
+            pulumi.set(__self__, "project_filter_configs", project_filter_configs)
         if region_filter_configs is not None:
             pulumi.set(__self__, "region_filter_configs", region_filter_configs)
         if resource_collection_enabled is not None:
@@ -523,6 +543,18 @@ class _IntegrationStsState:
         pulumi.set(self, "monitored_resource_configs", value)
 
     @_builtins.property
+    @pulumi.getter(name="projectFilterConfigs")
+    def project_filter_configs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['IntegrationStsProjectFilterConfigArgs']]]]:
+        """
+        Configurations that limit which GCP projects Datadog monitors, out of the projects this service account can access. Each `type` (`project_id` or `project_label`) can have at most one configuration. `filters` support the `*` and `?` wildcards, and a leading `!` makes a filter an exclusion. For `project_label`, each filter is a label in the form `key:value`. A project is monitored only if it passes the filters of every configured type. By default, Datadog monitors every project the service account can access. Omit this field to keep the current filters, or set it to `[]` to remove them.
+        """
+        return pulumi.get(self, "project_filter_configs")
+
+    @project_filter_configs.setter
+    def project_filter_configs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['IntegrationStsProjectFilterConfigArgs']]]]):
+        pulumi.set(self, "project_filter_configs", value)
+
+    @_builtins.property
     @pulumi.getter(name="regionFilterConfigs")
     def region_filter_configs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
@@ -566,6 +598,7 @@ class IntegrationSts(pulumi.CustomResource):
                  is_security_command_center_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  metric_namespace_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IntegrationStsMetricNamespaceConfigArgs', 'IntegrationStsMetricNamespaceConfigArgsDict', 'outputs.IntegrationStsMetricNamespaceConfig']]]]] = None,
                  monitored_resource_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IntegrationStsMonitoredResourceConfigArgs', 'IntegrationStsMonitoredResourceConfigArgsDict', 'outputs.IntegrationStsMonitoredResourceConfig']]]]] = None,
+                 project_filter_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IntegrationStsProjectFilterConfigArgs', 'IntegrationStsProjectFilterConfigArgsDict', 'outputs.IntegrationStsProjectFilterConfig']]]]] = None,
                  region_filter_configs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  resource_collection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
@@ -596,6 +629,7 @@ class IntegrationSts(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] is_security_command_center_enabled: When enabled, Datadog will attempt to collect Security Command Center Findings. Note: This requires additional permissions on the service account. Defaults to `false`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['IntegrationStsMetricNamespaceConfigArgs', 'IntegrationStsMetricNamespaceConfigArgsDict', 'outputs.IntegrationStsMetricNamespaceConfig']]]] metric_namespace_configs: Configurations for GCP metric namespaces.
         :param pulumi.Input[Sequence[pulumi.Input[Union['IntegrationStsMonitoredResourceConfigArgs', 'IntegrationStsMonitoredResourceConfigArgsDict', 'outputs.IntegrationStsMonitoredResourceConfig']]]] monitored_resource_configs: Configurations for GCP monitored resources. Only monitored resources that apply to specified filters are imported into Datadog.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['IntegrationStsProjectFilterConfigArgs', 'IntegrationStsProjectFilterConfigArgsDict', 'outputs.IntegrationStsProjectFilterConfig']]]] project_filter_configs: Configurations that limit which GCP projects Datadog monitors, out of the projects this service account can access. Each `type` (`project_id` or `project_label`) can have at most one configuration. `filters` support the `*` and `?` wildcards, and a leading `!` makes a filter an exclusion. For `project_label`, each filter is a label in the form `key:value`. A project is monitored only if it passes the filters of every configured type. By default, Datadog monitors every project the service account can access. Omit this field to keep the current filters, or set it to `[]` to remove them.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] region_filter_configs: Configurations for GCP location filtering, such as region, multi-region, or zone. Only monitored resources that match the specified regions are imported into Datadog. By default, Datadog collects from all locations.
         :param pulumi.Input[_builtins.bool] resource_collection_enabled: When enabled, Datadog scans for all project-level resources in your GCP environment.
         """
@@ -645,6 +679,7 @@ class IntegrationSts(pulumi.CustomResource):
                  is_security_command_center_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  metric_namespace_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IntegrationStsMetricNamespaceConfigArgs', 'IntegrationStsMetricNamespaceConfigArgsDict', 'outputs.IntegrationStsMetricNamespaceConfig']]]]] = None,
                  monitored_resource_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IntegrationStsMonitoredResourceConfigArgs', 'IntegrationStsMonitoredResourceConfigArgsDict', 'outputs.IntegrationStsMonitoredResourceConfig']]]]] = None,
+                 project_filter_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IntegrationStsProjectFilterConfigArgs', 'IntegrationStsProjectFilterConfigArgsDict', 'outputs.IntegrationStsProjectFilterConfig']]]]] = None,
                  region_filter_configs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  resource_collection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
@@ -671,6 +706,7 @@ class IntegrationSts(pulumi.CustomResource):
             __props__.__dict__["is_security_command_center_enabled"] = is_security_command_center_enabled
             __props__.__dict__["metric_namespace_configs"] = metric_namespace_configs
             __props__.__dict__["monitored_resource_configs"] = monitored_resource_configs
+            __props__.__dict__["project_filter_configs"] = project_filter_configs
             __props__.__dict__["region_filter_configs"] = region_filter_configs
             __props__.__dict__["resource_collection_enabled"] = resource_collection_enabled
             __props__.__dict__["delegate_account_email"] = None
@@ -698,6 +734,7 @@ class IntegrationSts(pulumi.CustomResource):
             is_security_command_center_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             metric_namespace_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IntegrationStsMetricNamespaceConfigArgs', 'IntegrationStsMetricNamespaceConfigArgsDict', 'outputs.IntegrationStsMetricNamespaceConfig']]]]] = None,
             monitored_resource_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IntegrationStsMonitoredResourceConfigArgs', 'IntegrationStsMonitoredResourceConfigArgsDict', 'outputs.IntegrationStsMonitoredResourceConfig']]]]] = None,
+            project_filter_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IntegrationStsProjectFilterConfigArgs', 'IntegrationStsProjectFilterConfigArgsDict', 'outputs.IntegrationStsProjectFilterConfig']]]]] = None,
             region_filter_configs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             resource_collection_enabled: pulumi.Input[Optional[_builtins.bool]] = None) -> 'IntegrationSts':
         """
@@ -721,6 +758,7 @@ class IntegrationSts(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] is_security_command_center_enabled: When enabled, Datadog will attempt to collect Security Command Center Findings. Note: This requires additional permissions on the service account. Defaults to `false`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['IntegrationStsMetricNamespaceConfigArgs', 'IntegrationStsMetricNamespaceConfigArgsDict', 'outputs.IntegrationStsMetricNamespaceConfig']]]] metric_namespace_configs: Configurations for GCP metric namespaces.
         :param pulumi.Input[Sequence[pulumi.Input[Union['IntegrationStsMonitoredResourceConfigArgs', 'IntegrationStsMonitoredResourceConfigArgsDict', 'outputs.IntegrationStsMonitoredResourceConfig']]]] monitored_resource_configs: Configurations for GCP monitored resources. Only monitored resources that apply to specified filters are imported into Datadog.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['IntegrationStsProjectFilterConfigArgs', 'IntegrationStsProjectFilterConfigArgsDict', 'outputs.IntegrationStsProjectFilterConfig']]]] project_filter_configs: Configurations that limit which GCP projects Datadog monitors, out of the projects this service account can access. Each `type` (`project_id` or `project_label`) can have at most one configuration. `filters` support the `*` and `?` wildcards, and a leading `!` makes a filter an exclusion. For `project_label`, each filter is a label in the form `key:value`. A project is monitored only if it passes the filters of every configured type. By default, Datadog monitors every project the service account can access. Omit this field to keep the current filters, or set it to `[]` to remove them.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] region_filter_configs: Configurations for GCP location filtering, such as region, multi-region, or zone. Only monitored resources that match the specified regions are imported into Datadog. By default, Datadog collects from all locations.
         :param pulumi.Input[_builtins.bool] resource_collection_enabled: When enabled, Datadog scans for all project-level resources in your GCP environment.
         """
@@ -742,6 +780,7 @@ class IntegrationSts(pulumi.CustomResource):
         __props__.__dict__["is_security_command_center_enabled"] = is_security_command_center_enabled
         __props__.__dict__["metric_namespace_configs"] = metric_namespace_configs
         __props__.__dict__["monitored_resource_configs"] = monitored_resource_configs
+        __props__.__dict__["project_filter_configs"] = project_filter_configs
         __props__.__dict__["region_filter_configs"] = region_filter_configs
         __props__.__dict__["resource_collection_enabled"] = resource_collection_enabled
         return IntegrationSts(resource_name, opts=opts, __props__=__props__)
@@ -763,6 +802,7 @@ class IntegrationSts(pulumi.CustomResource):
             is_security_command_center_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             metric_namespace_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IntegrationStsMetricNamespaceConfigArgs', 'IntegrationStsMetricNamespaceConfigArgsDict', 'outputs.IntegrationStsMetricNamespaceConfig']]]]] = None,
             monitored_resource_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IntegrationStsMonitoredResourceConfigArgs', 'IntegrationStsMonitoredResourceConfigArgsDict', 'outputs.IntegrationStsMonitoredResourceConfig']]]]] = None,
+            project_filter_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IntegrationStsProjectFilterConfigArgs', 'IntegrationStsProjectFilterConfigArgsDict', 'outputs.IntegrationStsProjectFilterConfig']]]]] = None,
             region_filter_configs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             resource_collection_enabled: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
@@ -780,6 +820,7 @@ class IntegrationSts(pulumi.CustomResource):
         __props__["isSecurityCommandCenterEnabled"] = is_security_command_center_enabled
         __props__["metricNamespaceConfigs"] = metric_namespace_configs
         __props__["monitoredResourceConfigs"] = monitored_resource_configs
+        __props__["projectFilterConfigs"] = project_filter_configs
         __props__["regionFilterConfigs"] = region_filter_configs
         __props__["resourceCollectionEnabled"] = resource_collection_enabled
         return pulumi.runtime.exists_resource(None, 'datadog:gcp/integrationSts:IntegrationSts', id, __props__, opts or pulumi.ResourceOptions())
@@ -897,6 +938,14 @@ class IntegrationSts(pulumi.CustomResource):
         Configurations for GCP monitored resources. Only monitored resources that apply to specified filters are imported into Datadog.
         """
         return pulumi.get(self, "monitored_resource_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="projectFilterConfigs")
+    def project_filter_configs(self) -> pulumi.Output[Sequence['outputs.IntegrationStsProjectFilterConfig']]:
+        """
+        Configurations that limit which GCP projects Datadog monitors, out of the projects this service account can access. Each `type` (`project_id` or `project_label`) can have at most one configuration. `filters` support the `*` and `?` wildcards, and a leading `!` makes a filter an exclusion. For `project_label`, each filter is a label in the form `key:value`. A project is monitored only if it passes the filters of every configured type. By default, Datadog monitors every project the service account can access. Omit this field to keep the current filters, or set it to `[]` to remove them.
+        """
+        return pulumi.get(self, "project_filter_configs")
 
     @_builtins.property
     @pulumi.getter(name="regionFilterConfigs")

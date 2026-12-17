@@ -13,6 +13,823 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type IntegrationAuditLogsAccountAuthentication struct {
+	// The bearer token authentication method configured on the account.
+	OpenAiAuditLogsIntegrationAccountBearerTokenAuth *IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth `pulumi:"openAiAuditLogsIntegrationAccountBearerTokenAuth"`
+}
+
+// IntegrationAuditLogsAccountAuthenticationInput is an input type that accepts IntegrationAuditLogsAccountAuthenticationArgs and IntegrationAuditLogsAccountAuthenticationOutput values.
+// You can construct a concrete instance of `IntegrationAuditLogsAccountAuthenticationInput` via:
+//
+//	IntegrationAuditLogsAccountAuthenticationArgs{...}
+type IntegrationAuditLogsAccountAuthenticationInput interface {
+	pulumi.Input
+
+	ToIntegrationAuditLogsAccountAuthenticationOutput() IntegrationAuditLogsAccountAuthenticationOutput
+	ToIntegrationAuditLogsAccountAuthenticationOutputWithContext(context.Context) IntegrationAuditLogsAccountAuthenticationOutput
+}
+
+type IntegrationAuditLogsAccountAuthenticationArgs struct {
+	// The bearer token authentication method configured on the account.
+	OpenAiAuditLogsIntegrationAccountBearerTokenAuth IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrInput `pulumi:"openAiAuditLogsIntegrationAccountBearerTokenAuth"`
+}
+
+func (IntegrationAuditLogsAccountAuthenticationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationAuditLogsAccountAuthentication)(nil)).Elem()
+}
+
+func (i IntegrationAuditLogsAccountAuthenticationArgs) ToIntegrationAuditLogsAccountAuthenticationOutput() IntegrationAuditLogsAccountAuthenticationOutput {
+	return i.ToIntegrationAuditLogsAccountAuthenticationOutputWithContext(context.Background())
+}
+
+func (i IntegrationAuditLogsAccountAuthenticationArgs) ToIntegrationAuditLogsAccountAuthenticationOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountAuthenticationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationAuditLogsAccountAuthenticationOutput)
+}
+
+func (i IntegrationAuditLogsAccountAuthenticationArgs) ToIntegrationAuditLogsAccountAuthenticationPtrOutput() IntegrationAuditLogsAccountAuthenticationPtrOutput {
+	return i.ToIntegrationAuditLogsAccountAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationAuditLogsAccountAuthenticationArgs) ToIntegrationAuditLogsAccountAuthenticationPtrOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountAuthenticationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationAuditLogsAccountAuthenticationOutput).ToIntegrationAuditLogsAccountAuthenticationPtrOutputWithContext(ctx)
+}
+
+// IntegrationAuditLogsAccountAuthenticationPtrInput is an input type that accepts IntegrationAuditLogsAccountAuthenticationArgs, IntegrationAuditLogsAccountAuthenticationPtr and IntegrationAuditLogsAccountAuthenticationPtrOutput values.
+// You can construct a concrete instance of `IntegrationAuditLogsAccountAuthenticationPtrInput` via:
+//
+//	        IntegrationAuditLogsAccountAuthenticationArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationAuditLogsAccountAuthenticationPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationAuditLogsAccountAuthenticationPtrOutput() IntegrationAuditLogsAccountAuthenticationPtrOutput
+	ToIntegrationAuditLogsAccountAuthenticationPtrOutputWithContext(context.Context) IntegrationAuditLogsAccountAuthenticationPtrOutput
+}
+
+type integrationAuditLogsAccountAuthenticationPtrType IntegrationAuditLogsAccountAuthenticationArgs
+
+func IntegrationAuditLogsAccountAuthenticationPtr(v *IntegrationAuditLogsAccountAuthenticationArgs) IntegrationAuditLogsAccountAuthenticationPtrInput {
+	return (*integrationAuditLogsAccountAuthenticationPtrType)(v)
+}
+
+func (*integrationAuditLogsAccountAuthenticationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationAuditLogsAccountAuthentication)(nil)).Elem()
+}
+
+func (i *integrationAuditLogsAccountAuthenticationPtrType) ToIntegrationAuditLogsAccountAuthenticationPtrOutput() IntegrationAuditLogsAccountAuthenticationPtrOutput {
+	return i.ToIntegrationAuditLogsAccountAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationAuditLogsAccountAuthenticationPtrType) ToIntegrationAuditLogsAccountAuthenticationPtrOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountAuthenticationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationAuditLogsAccountAuthenticationPtrOutput)
+}
+
+type IntegrationAuditLogsAccountAuthenticationOutput struct{ *pulumi.OutputState }
+
+func (IntegrationAuditLogsAccountAuthenticationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationAuditLogsAccountAuthentication)(nil)).Elem()
+}
+
+func (o IntegrationAuditLogsAccountAuthenticationOutput) ToIntegrationAuditLogsAccountAuthenticationOutput() IntegrationAuditLogsAccountAuthenticationOutput {
+	return o
+}
+
+func (o IntegrationAuditLogsAccountAuthenticationOutput) ToIntegrationAuditLogsAccountAuthenticationOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountAuthenticationOutput {
+	return o
+}
+
+func (o IntegrationAuditLogsAccountAuthenticationOutput) ToIntegrationAuditLogsAccountAuthenticationPtrOutput() IntegrationAuditLogsAccountAuthenticationPtrOutput {
+	return o.ToIntegrationAuditLogsAccountAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationAuditLogsAccountAuthenticationOutput) ToIntegrationAuditLogsAccountAuthenticationPtrOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountAuthenticationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationAuditLogsAccountAuthentication) *IntegrationAuditLogsAccountAuthentication {
+		return &v
+	}).(IntegrationAuditLogsAccountAuthenticationPtrOutput)
+}
+
+// The bearer token authentication method configured on the account.
+func (o IntegrationAuditLogsAccountAuthenticationOutput) OpenAiAuditLogsIntegrationAccountBearerTokenAuth() IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput {
+	return o.ApplyT(func(v IntegrationAuditLogsAccountAuthentication) *IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth {
+		return v.OpenAiAuditLogsIntegrationAccountBearerTokenAuth
+	}).(IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput)
+}
+
+type IntegrationAuditLogsAccountAuthenticationPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationAuditLogsAccountAuthenticationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationAuditLogsAccountAuthentication)(nil)).Elem()
+}
+
+func (o IntegrationAuditLogsAccountAuthenticationPtrOutput) ToIntegrationAuditLogsAccountAuthenticationPtrOutput() IntegrationAuditLogsAccountAuthenticationPtrOutput {
+	return o
+}
+
+func (o IntegrationAuditLogsAccountAuthenticationPtrOutput) ToIntegrationAuditLogsAccountAuthenticationPtrOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountAuthenticationPtrOutput {
+	return o
+}
+
+func (o IntegrationAuditLogsAccountAuthenticationPtrOutput) Elem() IntegrationAuditLogsAccountAuthenticationOutput {
+	return o.ApplyT(func(v *IntegrationAuditLogsAccountAuthentication) IntegrationAuditLogsAccountAuthentication {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationAuditLogsAccountAuthentication
+		return ret
+	}).(IntegrationAuditLogsAccountAuthenticationOutput)
+}
+
+// The bearer token authentication method configured on the account.
+func (o IntegrationAuditLogsAccountAuthenticationPtrOutput) OpenAiAuditLogsIntegrationAccountBearerTokenAuth() IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput {
+	return o.ApplyT(func(v *IntegrationAuditLogsAccountAuthentication) *IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth {
+		if v == nil {
+			return nil
+		}
+		return v.OpenAiAuditLogsIntegrationAccountBearerTokenAuth
+	}).(IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput)
+}
+
+type IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth struct {
+	// The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+	AuthType *string `pulumi:"authType"`
+	// OpenAI Admin API key (prefix `sk-admin-`) created by an organization owner in the OpenAI Platform under **Organization settings > Admin keys**. An invalid, revoked, or project API key, or a key without organization owner access, is rejected with a `422` response. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+	Token *string `pulumi:"token"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// OpenAI Admin API key (prefix `sk-admin-`) created by an organization owner in the OpenAI Platform under **Organization settings > Admin keys**. An invalid, revoked, or project API key, or a key without organization owner access, is rejected with a `422` response. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+	TokenWo *string `pulumi:"tokenWo"`
+	// Version trigger for tokenWo rotation. String length must be at least 1.
+	TokenWoVersion *string `pulumi:"tokenWoVersion"`
+}
+
+// IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthInput is an input type that accepts IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthArgs and IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutput values.
+// You can construct a concrete instance of `IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthInput` via:
+//
+//	IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthArgs{...}
+type IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthInput interface {
+	pulumi.Input
+
+	ToIntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutput() IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutput
+	ToIntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutputWithContext(context.Context) IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutput
+}
+
+type IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthArgs struct {
+	// The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+	AuthType pulumi.StringPtrInput `pulumi:"authType"`
+	// OpenAI Admin API key (prefix `sk-admin-`) created by an organization owner in the OpenAI Platform under **Organization settings > Admin keys**. An invalid, revoked, or project API key, or a key without organization owner access, is rejected with a `422` response. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+	Token pulumi.StringPtrInput `pulumi:"token"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// OpenAI Admin API key (prefix `sk-admin-`) created by an organization owner in the OpenAI Platform under **Organization settings > Admin keys**. An invalid, revoked, or project API key, or a key without organization owner access, is rejected with a `422` response. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+	TokenWo pulumi.StringPtrInput `pulumi:"tokenWo"`
+	// Version trigger for tokenWo rotation. String length must be at least 1.
+	TokenWoVersion pulumi.StringPtrInput `pulumi:"tokenWoVersion"`
+}
+
+func (IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth)(nil)).Elem()
+}
+
+func (i IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthArgs) ToIntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutput() IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutput {
+	return i.ToIntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutputWithContext(context.Background())
+}
+
+func (i IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthArgs) ToIntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutput)
+}
+
+func (i IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthArgs) ToIntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput() IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput {
+	return i.ToIntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthArgs) ToIntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutput).ToIntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutputWithContext(ctx)
+}
+
+// IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrInput is an input type that accepts IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthArgs, IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtr and IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput values.
+// You can construct a concrete instance of `IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrInput` via:
+//
+//	        IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput() IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput
+	ToIntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutputWithContext(context.Context) IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput
+}
+
+type integrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrType IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthArgs
+
+func IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtr(v *IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthArgs) IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrInput {
+	return (*integrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrType)(v)
+}
+
+func (*integrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth)(nil)).Elem()
+}
+
+func (i *integrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrType) ToIntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput() IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput {
+	return i.ToIntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrType) ToIntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput)
+}
+
+type IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutput struct{ *pulumi.OutputState }
+
+func (IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth)(nil)).Elem()
+}
+
+func (o IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutput) ToIntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutput() IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutput {
+	return o
+}
+
+func (o IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutput) ToIntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutput {
+	return o
+}
+
+func (o IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutput) ToIntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput() IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput {
+	return o.ToIntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutput) ToIntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth) *IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth {
+		return &v
+	}).(IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput)
+}
+
+// The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+func (o IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutput) AuthType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth) *string {
+		return v.AuthType
+	}).(pulumi.StringPtrOutput)
+}
+
+// OpenAI Admin API key (prefix `sk-admin-`) created by an organization owner in the OpenAI Platform under **Organization settings > Admin keys**. An invalid, revoked, or project API key, or a key without organization owner access, is rejected with a `422` response. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+func (o IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutput) Token() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth) *string {
+		return v.Token
+	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// OpenAI Admin API key (prefix `sk-admin-`) created by an organization owner in the OpenAI Platform under **Organization settings > Admin keys**. An invalid, revoked, or project API key, or a key without organization owner access, is rejected with a `422` response. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+func (o IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutput) TokenWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth) *string {
+		return v.TokenWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// Version trigger for tokenWo rotation. String length must be at least 1.
+func (o IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutput) TokenWoVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth) *string {
+		return v.TokenWoVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth)(nil)).Elem()
+}
+
+func (o IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput) ToIntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput() IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput {
+	return o
+}
+
+func (o IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput) ToIntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput {
+	return o
+}
+
+func (o IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput) Elem() IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutput {
+	return o.ApplyT(func(v *IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth) IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth
+		return ret
+	}).(IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutput)
+}
+
+// The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+func (o IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput) AuthType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AuthType
+	}).(pulumi.StringPtrOutput)
+}
+
+// OpenAI Admin API key (prefix `sk-admin-`) created by an organization owner in the OpenAI Platform under **Organization settings > Admin keys**. An invalid, revoked, or project API key, or a key without organization owner access, is rejected with a `422` response. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+func (o IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput) Token() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Token
+	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// OpenAI Admin API key (prefix `sk-admin-`) created by an organization owner in the OpenAI Platform under **Organization settings > Admin keys**. An invalid, revoked, or project API key, or a key without organization owner access, is rejected with a `422` response. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+func (o IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput) TokenWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TokenWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// Version trigger for tokenWo rotation. String length must be at least 1.
+func (o IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput) TokenWoVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TokenWoVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationAuditLogsAccountDataflows struct {
+	// Audit logs from the OpenAI API Platform, covering API key, project, service account, user, invite, and login activity, along with role assignments, groups, SSO and SCIM, IP allowlist, certificate, and rate limit changes. Use them to investigate administrative activity in [Log Management](https://docs.datadoghq.com/logs/) and build detections in [Cloud SIEM](https://docs.datadoghq.com/security/cloud_siem/). Requires audit logging to be enabled in the OpenAI organization. Without it, this dataflow collects no data.
+	OpenaiAuditLogs IntegrationAuditLogsAccountDataflowsOpenaiAuditLogs `pulumi:"openaiAuditLogs"`
+}
+
+// IntegrationAuditLogsAccountDataflowsInput is an input type that accepts IntegrationAuditLogsAccountDataflowsArgs and IntegrationAuditLogsAccountDataflowsOutput values.
+// You can construct a concrete instance of `IntegrationAuditLogsAccountDataflowsInput` via:
+//
+//	IntegrationAuditLogsAccountDataflowsArgs{...}
+type IntegrationAuditLogsAccountDataflowsInput interface {
+	pulumi.Input
+
+	ToIntegrationAuditLogsAccountDataflowsOutput() IntegrationAuditLogsAccountDataflowsOutput
+	ToIntegrationAuditLogsAccountDataflowsOutputWithContext(context.Context) IntegrationAuditLogsAccountDataflowsOutput
+}
+
+type IntegrationAuditLogsAccountDataflowsArgs struct {
+	// Audit logs from the OpenAI API Platform, covering API key, project, service account, user, invite, and login activity, along with role assignments, groups, SSO and SCIM, IP allowlist, certificate, and rate limit changes. Use them to investigate administrative activity in [Log Management](https://docs.datadoghq.com/logs/) and build detections in [Cloud SIEM](https://docs.datadoghq.com/security/cloud_siem/). Requires audit logging to be enabled in the OpenAI organization. Without it, this dataflow collects no data.
+	OpenaiAuditLogs IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsInput `pulumi:"openaiAuditLogs"`
+}
+
+func (IntegrationAuditLogsAccountDataflowsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationAuditLogsAccountDataflows)(nil)).Elem()
+}
+
+func (i IntegrationAuditLogsAccountDataflowsArgs) ToIntegrationAuditLogsAccountDataflowsOutput() IntegrationAuditLogsAccountDataflowsOutput {
+	return i.ToIntegrationAuditLogsAccountDataflowsOutputWithContext(context.Background())
+}
+
+func (i IntegrationAuditLogsAccountDataflowsArgs) ToIntegrationAuditLogsAccountDataflowsOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountDataflowsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationAuditLogsAccountDataflowsOutput)
+}
+
+func (i IntegrationAuditLogsAccountDataflowsArgs) ToIntegrationAuditLogsAccountDataflowsPtrOutput() IntegrationAuditLogsAccountDataflowsPtrOutput {
+	return i.ToIntegrationAuditLogsAccountDataflowsPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationAuditLogsAccountDataflowsArgs) ToIntegrationAuditLogsAccountDataflowsPtrOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountDataflowsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationAuditLogsAccountDataflowsOutput).ToIntegrationAuditLogsAccountDataflowsPtrOutputWithContext(ctx)
+}
+
+// IntegrationAuditLogsAccountDataflowsPtrInput is an input type that accepts IntegrationAuditLogsAccountDataflowsArgs, IntegrationAuditLogsAccountDataflowsPtr and IntegrationAuditLogsAccountDataflowsPtrOutput values.
+// You can construct a concrete instance of `IntegrationAuditLogsAccountDataflowsPtrInput` via:
+//
+//	        IntegrationAuditLogsAccountDataflowsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationAuditLogsAccountDataflowsPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationAuditLogsAccountDataflowsPtrOutput() IntegrationAuditLogsAccountDataflowsPtrOutput
+	ToIntegrationAuditLogsAccountDataflowsPtrOutputWithContext(context.Context) IntegrationAuditLogsAccountDataflowsPtrOutput
+}
+
+type integrationAuditLogsAccountDataflowsPtrType IntegrationAuditLogsAccountDataflowsArgs
+
+func IntegrationAuditLogsAccountDataflowsPtr(v *IntegrationAuditLogsAccountDataflowsArgs) IntegrationAuditLogsAccountDataflowsPtrInput {
+	return (*integrationAuditLogsAccountDataflowsPtrType)(v)
+}
+
+func (*integrationAuditLogsAccountDataflowsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationAuditLogsAccountDataflows)(nil)).Elem()
+}
+
+func (i *integrationAuditLogsAccountDataflowsPtrType) ToIntegrationAuditLogsAccountDataflowsPtrOutput() IntegrationAuditLogsAccountDataflowsPtrOutput {
+	return i.ToIntegrationAuditLogsAccountDataflowsPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationAuditLogsAccountDataflowsPtrType) ToIntegrationAuditLogsAccountDataflowsPtrOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountDataflowsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationAuditLogsAccountDataflowsPtrOutput)
+}
+
+type IntegrationAuditLogsAccountDataflowsOutput struct{ *pulumi.OutputState }
+
+func (IntegrationAuditLogsAccountDataflowsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationAuditLogsAccountDataflows)(nil)).Elem()
+}
+
+func (o IntegrationAuditLogsAccountDataflowsOutput) ToIntegrationAuditLogsAccountDataflowsOutput() IntegrationAuditLogsAccountDataflowsOutput {
+	return o
+}
+
+func (o IntegrationAuditLogsAccountDataflowsOutput) ToIntegrationAuditLogsAccountDataflowsOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountDataflowsOutput {
+	return o
+}
+
+func (o IntegrationAuditLogsAccountDataflowsOutput) ToIntegrationAuditLogsAccountDataflowsPtrOutput() IntegrationAuditLogsAccountDataflowsPtrOutput {
+	return o.ToIntegrationAuditLogsAccountDataflowsPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationAuditLogsAccountDataflowsOutput) ToIntegrationAuditLogsAccountDataflowsPtrOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountDataflowsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationAuditLogsAccountDataflows) *IntegrationAuditLogsAccountDataflows {
+		return &v
+	}).(IntegrationAuditLogsAccountDataflowsPtrOutput)
+}
+
+// Audit logs from the OpenAI API Platform, covering API key, project, service account, user, invite, and login activity, along with role assignments, groups, SSO and SCIM, IP allowlist, certificate, and rate limit changes. Use them to investigate administrative activity in [Log Management](https://docs.datadoghq.com/logs/) and build detections in [Cloud SIEM](https://docs.datadoghq.com/security/cloud_siem/). Requires audit logging to be enabled in the OpenAI organization. Without it, this dataflow collects no data.
+func (o IntegrationAuditLogsAccountDataflowsOutput) OpenaiAuditLogs() IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutput {
+	return o.ApplyT(func(v IntegrationAuditLogsAccountDataflows) IntegrationAuditLogsAccountDataflowsOpenaiAuditLogs {
+		return v.OpenaiAuditLogs
+	}).(IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutput)
+}
+
+type IntegrationAuditLogsAccountDataflowsPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationAuditLogsAccountDataflowsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationAuditLogsAccountDataflows)(nil)).Elem()
+}
+
+func (o IntegrationAuditLogsAccountDataflowsPtrOutput) ToIntegrationAuditLogsAccountDataflowsPtrOutput() IntegrationAuditLogsAccountDataflowsPtrOutput {
+	return o
+}
+
+func (o IntegrationAuditLogsAccountDataflowsPtrOutput) ToIntegrationAuditLogsAccountDataflowsPtrOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountDataflowsPtrOutput {
+	return o
+}
+
+func (o IntegrationAuditLogsAccountDataflowsPtrOutput) Elem() IntegrationAuditLogsAccountDataflowsOutput {
+	return o.ApplyT(func(v *IntegrationAuditLogsAccountDataflows) IntegrationAuditLogsAccountDataflows {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationAuditLogsAccountDataflows
+		return ret
+	}).(IntegrationAuditLogsAccountDataflowsOutput)
+}
+
+// Audit logs from the OpenAI API Platform, covering API key, project, service account, user, invite, and login activity, along with role assignments, groups, SSO and SCIM, IP allowlist, certificate, and rate limit changes. Use them to investigate administrative activity in [Log Management](https://docs.datadoghq.com/logs/) and build detections in [Cloud SIEM](https://docs.datadoghq.com/security/cloud_siem/). Requires audit logging to be enabled in the OpenAI organization. Without it, this dataflow collects no data.
+func (o IntegrationAuditLogsAccountDataflowsPtrOutput) OpenaiAuditLogs() IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput {
+	return o.ApplyT(func(v *IntegrationAuditLogsAccountDataflows) *IntegrationAuditLogsAccountDataflowsOpenaiAuditLogs {
+		if v == nil {
+			return nil
+		}
+		return &v.OpenaiAuditLogs
+	}).(IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput)
+}
+
+type IntegrationAuditLogsAccountDataflowsOpenaiAuditLogs struct {
+	// Whether Datadog collects this data.
+	Enabled bool `pulumi:"enabled"`
+	// Read-only collection status of a dataflow.
+	Status *IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus `pulumi:"status"`
+}
+
+// IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsInput is an input type that accepts IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsArgs and IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutput values.
+// You can construct a concrete instance of `IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsInput` via:
+//
+//	IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsArgs{...}
+type IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsInput interface {
+	pulumi.Input
+
+	ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutput() IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutput
+	ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutputWithContext(context.Context) IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutput
+}
+
+type IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsArgs struct {
+	// Whether Datadog collects this data.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// Read-only collection status of a dataflow.
+	Status IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrInput `pulumi:"status"`
+}
+
+func (IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationAuditLogsAccountDataflowsOpenaiAuditLogs)(nil)).Elem()
+}
+
+func (i IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsArgs) ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutput() IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutput {
+	return i.ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutputWithContext(context.Background())
+}
+
+func (i IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsArgs) ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutput)
+}
+
+func (i IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsArgs) ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput() IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput {
+	return i.ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsArgs) ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutput).ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutputWithContext(ctx)
+}
+
+// IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrInput is an input type that accepts IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsArgs, IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtr and IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput values.
+// You can construct a concrete instance of `IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrInput` via:
+//
+//	        IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput() IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput
+	ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutputWithContext(context.Context) IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput
+}
+
+type integrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrType IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsArgs
+
+func IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtr(v *IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsArgs) IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrInput {
+	return (*integrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrType)(v)
+}
+
+func (*integrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationAuditLogsAccountDataflowsOpenaiAuditLogs)(nil)).Elem()
+}
+
+func (i *integrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrType) ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput() IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput {
+	return i.ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrType) ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput)
+}
+
+type IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutput struct{ *pulumi.OutputState }
+
+func (IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationAuditLogsAccountDataflowsOpenaiAuditLogs)(nil)).Elem()
+}
+
+func (o IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutput) ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutput() IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutput {
+	return o
+}
+
+func (o IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutput) ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutput {
+	return o
+}
+
+func (o IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutput) ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput() IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput {
+	return o.ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutput) ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationAuditLogsAccountDataflowsOpenaiAuditLogs) *IntegrationAuditLogsAccountDataflowsOpenaiAuditLogs {
+		return &v
+	}).(IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput)
+}
+
+// Whether Datadog collects this data.
+func (o IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v IntegrationAuditLogsAccountDataflowsOpenaiAuditLogs) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// Read-only collection status of a dataflow.
+func (o IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutput) Status() IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput {
+	return o.ApplyT(func(v IntegrationAuditLogsAccountDataflowsOpenaiAuditLogs) *IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus {
+		return v.Status
+	}).(IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput)
+}
+
+type IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationAuditLogsAccountDataflowsOpenaiAuditLogs)(nil)).Elem()
+}
+
+func (o IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput) ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput() IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput {
+	return o
+}
+
+func (o IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput) ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput {
+	return o
+}
+
+func (o IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput) Elem() IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutput {
+	return o.ApplyT(func(v *IntegrationAuditLogsAccountDataflowsOpenaiAuditLogs) IntegrationAuditLogsAccountDataflowsOpenaiAuditLogs {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationAuditLogsAccountDataflowsOpenaiAuditLogs
+		return ret
+	}).(IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutput)
+}
+
+// Whether Datadog collects this data.
+func (o IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IntegrationAuditLogsAccountDataflowsOpenaiAuditLogs) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Read-only collection status of a dataflow.
+func (o IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput) Status() IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput {
+	return o.ApplyT(func(v *IntegrationAuditLogsAccountDataflowsOpenaiAuditLogs) *IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput)
+}
+
+type IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus struct {
+	// Collection health of a single dataflow.
+	Health *string `pulumi:"health"`
+	// Human-readable detail, populated when the dataflow is not healthy.
+	Message *string `pulumi:"message"`
+	// Time the status was last computed.
+	UpdatedAt *string `pulumi:"updatedAt"`
+}
+
+// IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusInput is an input type that accepts IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusArgs and IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutput values.
+// You can construct a concrete instance of `IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusInput` via:
+//
+//	IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusArgs{...}
+type IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusInput interface {
+	pulumi.Input
+
+	ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutput() IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutput
+	ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutputWithContext(context.Context) IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutput
+}
+
+type IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusArgs struct {
+	// Collection health of a single dataflow.
+	Health pulumi.StringPtrInput `pulumi:"health"`
+	// Human-readable detail, populated when the dataflow is not healthy.
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Time the status was last computed.
+	UpdatedAt pulumi.StringPtrInput `pulumi:"updatedAt"`
+}
+
+func (IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus)(nil)).Elem()
+}
+
+func (i IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusArgs) ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutput() IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutput {
+	return i.ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutputWithContext(context.Background())
+}
+
+func (i IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusArgs) ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutput)
+}
+
+func (i IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusArgs) ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput() IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput {
+	return i.ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusArgs) ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutput).ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutputWithContext(ctx)
+}
+
+// IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrInput is an input type that accepts IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusArgs, IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtr and IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput values.
+// You can construct a concrete instance of `IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrInput` via:
+//
+//	        IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput() IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput
+	ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutputWithContext(context.Context) IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput
+}
+
+type integrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrType IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusArgs
+
+func IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtr(v *IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusArgs) IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrInput {
+	return (*integrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrType)(v)
+}
+
+func (*integrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus)(nil)).Elem()
+}
+
+func (i *integrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrType) ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput() IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput {
+	return i.ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrType) ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput)
+}
+
+type IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutput struct{ *pulumi.OutputState }
+
+func (IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus)(nil)).Elem()
+}
+
+func (o IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutput) ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutput() IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutput {
+	return o
+}
+
+func (o IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutput) ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutput {
+	return o
+}
+
+func (o IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutput) ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput() IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput {
+	return o.ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutput) ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus) *IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus {
+		return &v
+	}).(IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput)
+}
+
+// Collection health of a single dataflow.
+func (o IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus) *string { return v.Health }).(pulumi.StringPtrOutput)
+}
+
+// Human-readable detail, populated when the dataflow is not healthy.
+func (o IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// Time the status was last computed.
+func (o IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus) *string { return v.UpdatedAt }).(pulumi.StringPtrOutput)
+}
+
+type IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus)(nil)).Elem()
+}
+
+func (o IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput) ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput() IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput {
+	return o
+}
+
+func (o IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput) ToIntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput {
+	return o
+}
+
+func (o IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput) Elem() IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutput {
+	return o.ApplyT(func(v *IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus) IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus
+		return ret
+	}).(IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutput)
+}
+
+// Collection health of a single dataflow.
+func (o IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Health
+	}).(pulumi.StringPtrOutput)
+}
+
+// Human-readable detail, populated when the dataflow is not healthy.
+func (o IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Message
+	}).(pulumi.StringPtrOutput)
+}
+
+// Time the status was last computed.
+func (o IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
 type IntegrationCodexAccountAuthentication struct {
 	// The bearer token authentication method configured on the account.
 	OpenAiCodexIntegrationAccountBearerTokenAuth *IntegrationCodexAccountAuthenticationOpenAiCodexIntegrationAccountBearerTokenAuth `pulumi:"openAiCodexIntegrationAccountBearerTokenAuth"`
@@ -1675,7 +2492,2641 @@ func (o IntegrationCodexAccountSettingsPtrOutput) CodexWorkspaceId() pulumi.Stri
 	}).(pulumi.StringPtrOutput)
 }
 
+type IntegrationModelInferenceAccountAuthentication struct {
+	// The bearer token authentication method configured on the account.
+	OpenAiModelInferenceIntegrationAccountBearerTokenAuth *IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth `pulumi:"openAiModelInferenceIntegrationAccountBearerTokenAuth"`
+}
+
+// IntegrationModelInferenceAccountAuthenticationInput is an input type that accepts IntegrationModelInferenceAccountAuthenticationArgs and IntegrationModelInferenceAccountAuthenticationOutput values.
+// You can construct a concrete instance of `IntegrationModelInferenceAccountAuthenticationInput` via:
+//
+//	IntegrationModelInferenceAccountAuthenticationArgs{...}
+type IntegrationModelInferenceAccountAuthenticationInput interface {
+	pulumi.Input
+
+	ToIntegrationModelInferenceAccountAuthenticationOutput() IntegrationModelInferenceAccountAuthenticationOutput
+	ToIntegrationModelInferenceAccountAuthenticationOutputWithContext(context.Context) IntegrationModelInferenceAccountAuthenticationOutput
+}
+
+type IntegrationModelInferenceAccountAuthenticationArgs struct {
+	// The bearer token authentication method configured on the account.
+	OpenAiModelInferenceIntegrationAccountBearerTokenAuth IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrInput `pulumi:"openAiModelInferenceIntegrationAccountBearerTokenAuth"`
+}
+
+func (IntegrationModelInferenceAccountAuthenticationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationModelInferenceAccountAuthentication)(nil)).Elem()
+}
+
+func (i IntegrationModelInferenceAccountAuthenticationArgs) ToIntegrationModelInferenceAccountAuthenticationOutput() IntegrationModelInferenceAccountAuthenticationOutput {
+	return i.ToIntegrationModelInferenceAccountAuthenticationOutputWithContext(context.Background())
+}
+
+func (i IntegrationModelInferenceAccountAuthenticationArgs) ToIntegrationModelInferenceAccountAuthenticationOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountAuthenticationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationModelInferenceAccountAuthenticationOutput)
+}
+
+func (i IntegrationModelInferenceAccountAuthenticationArgs) ToIntegrationModelInferenceAccountAuthenticationPtrOutput() IntegrationModelInferenceAccountAuthenticationPtrOutput {
+	return i.ToIntegrationModelInferenceAccountAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationModelInferenceAccountAuthenticationArgs) ToIntegrationModelInferenceAccountAuthenticationPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountAuthenticationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationModelInferenceAccountAuthenticationOutput).ToIntegrationModelInferenceAccountAuthenticationPtrOutputWithContext(ctx)
+}
+
+// IntegrationModelInferenceAccountAuthenticationPtrInput is an input type that accepts IntegrationModelInferenceAccountAuthenticationArgs, IntegrationModelInferenceAccountAuthenticationPtr and IntegrationModelInferenceAccountAuthenticationPtrOutput values.
+// You can construct a concrete instance of `IntegrationModelInferenceAccountAuthenticationPtrInput` via:
+//
+//	        IntegrationModelInferenceAccountAuthenticationArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationModelInferenceAccountAuthenticationPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationModelInferenceAccountAuthenticationPtrOutput() IntegrationModelInferenceAccountAuthenticationPtrOutput
+	ToIntegrationModelInferenceAccountAuthenticationPtrOutputWithContext(context.Context) IntegrationModelInferenceAccountAuthenticationPtrOutput
+}
+
+type integrationModelInferenceAccountAuthenticationPtrType IntegrationModelInferenceAccountAuthenticationArgs
+
+func IntegrationModelInferenceAccountAuthenticationPtr(v *IntegrationModelInferenceAccountAuthenticationArgs) IntegrationModelInferenceAccountAuthenticationPtrInput {
+	return (*integrationModelInferenceAccountAuthenticationPtrType)(v)
+}
+
+func (*integrationModelInferenceAccountAuthenticationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationModelInferenceAccountAuthentication)(nil)).Elem()
+}
+
+func (i *integrationModelInferenceAccountAuthenticationPtrType) ToIntegrationModelInferenceAccountAuthenticationPtrOutput() IntegrationModelInferenceAccountAuthenticationPtrOutput {
+	return i.ToIntegrationModelInferenceAccountAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationModelInferenceAccountAuthenticationPtrType) ToIntegrationModelInferenceAccountAuthenticationPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountAuthenticationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationModelInferenceAccountAuthenticationPtrOutput)
+}
+
+type IntegrationModelInferenceAccountAuthenticationOutput struct{ *pulumi.OutputState }
+
+func (IntegrationModelInferenceAccountAuthenticationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationModelInferenceAccountAuthentication)(nil)).Elem()
+}
+
+func (o IntegrationModelInferenceAccountAuthenticationOutput) ToIntegrationModelInferenceAccountAuthenticationOutput() IntegrationModelInferenceAccountAuthenticationOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountAuthenticationOutput) ToIntegrationModelInferenceAccountAuthenticationOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountAuthenticationOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountAuthenticationOutput) ToIntegrationModelInferenceAccountAuthenticationPtrOutput() IntegrationModelInferenceAccountAuthenticationPtrOutput {
+	return o.ToIntegrationModelInferenceAccountAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationModelInferenceAccountAuthenticationOutput) ToIntegrationModelInferenceAccountAuthenticationPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountAuthenticationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationModelInferenceAccountAuthentication) *IntegrationModelInferenceAccountAuthentication {
+		return &v
+	}).(IntegrationModelInferenceAccountAuthenticationPtrOutput)
+}
+
+// The bearer token authentication method configured on the account.
+func (o IntegrationModelInferenceAccountAuthenticationOutput) OpenAiModelInferenceIntegrationAccountBearerTokenAuth() IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput {
+	return o.ApplyT(func(v IntegrationModelInferenceAccountAuthentication) *IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth {
+		return v.OpenAiModelInferenceIntegrationAccountBearerTokenAuth
+	}).(IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput)
+}
+
+type IntegrationModelInferenceAccountAuthenticationPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationModelInferenceAccountAuthenticationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationModelInferenceAccountAuthentication)(nil)).Elem()
+}
+
+func (o IntegrationModelInferenceAccountAuthenticationPtrOutput) ToIntegrationModelInferenceAccountAuthenticationPtrOutput() IntegrationModelInferenceAccountAuthenticationPtrOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountAuthenticationPtrOutput) ToIntegrationModelInferenceAccountAuthenticationPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountAuthenticationPtrOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountAuthenticationPtrOutput) Elem() IntegrationModelInferenceAccountAuthenticationOutput {
+	return o.ApplyT(func(v *IntegrationModelInferenceAccountAuthentication) IntegrationModelInferenceAccountAuthentication {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationModelInferenceAccountAuthentication
+		return ret
+	}).(IntegrationModelInferenceAccountAuthenticationOutput)
+}
+
+// The bearer token authentication method configured on the account.
+func (o IntegrationModelInferenceAccountAuthenticationPtrOutput) OpenAiModelInferenceIntegrationAccountBearerTokenAuth() IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput {
+	return o.ApplyT(func(v *IntegrationModelInferenceAccountAuthentication) *IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth {
+		if v == nil {
+			return nil
+		}
+		return v.OpenAiModelInferenceIntegrationAccountBearerTokenAuth
+	}).(IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput)
+}
+
+type IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth struct {
+	// The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+	AuthType *string `pulumi:"authType"`
+	// A standard or project-scoped OpenAI API key with Write permission for model capabilities, so it can call the OpenAI chat completions endpoint. Create it under **API keys** in the [OpenAI platform](https://platform.openai.com/). Admin keys cannot call model endpoints; to collect organization usage and cost data, use the OpenAI Usage and Costs integration with an admin key. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+	Token *string `pulumi:"token"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// A standard or project-scoped OpenAI API key with Write permission for model capabilities, so it can call the OpenAI chat completions endpoint. Create it under **API keys** in the [OpenAI platform](https://platform.openai.com/). Admin keys cannot call model endpoints; to collect organization usage and cost data, use the OpenAI Usage and Costs integration with an admin key. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+	TokenWo *string `pulumi:"tokenWo"`
+	// Version trigger for tokenWo rotation. String length must be at least 1.
+	TokenWoVersion *string `pulumi:"tokenWoVersion"`
+}
+
+// IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthInput is an input type that accepts IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthArgs and IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutput values.
+// You can construct a concrete instance of `IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthInput` via:
+//
+//	IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthArgs{...}
+type IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthInput interface {
+	pulumi.Input
+
+	ToIntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutput() IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutput
+	ToIntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutputWithContext(context.Context) IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutput
+}
+
+type IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthArgs struct {
+	// The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+	AuthType pulumi.StringPtrInput `pulumi:"authType"`
+	// A standard or project-scoped OpenAI API key with Write permission for model capabilities, so it can call the OpenAI chat completions endpoint. Create it under **API keys** in the [OpenAI platform](https://platform.openai.com/). Admin keys cannot call model endpoints; to collect organization usage and cost data, use the OpenAI Usage and Costs integration with an admin key. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+	Token pulumi.StringPtrInput `pulumi:"token"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// A standard or project-scoped OpenAI API key with Write permission for model capabilities, so it can call the OpenAI chat completions endpoint. Create it under **API keys** in the [OpenAI platform](https://platform.openai.com/). Admin keys cannot call model endpoints; to collect organization usage and cost data, use the OpenAI Usage and Costs integration with an admin key. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+	TokenWo pulumi.StringPtrInput `pulumi:"tokenWo"`
+	// Version trigger for tokenWo rotation. String length must be at least 1.
+	TokenWoVersion pulumi.StringPtrInput `pulumi:"tokenWoVersion"`
+}
+
+func (IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth)(nil)).Elem()
+}
+
+func (i IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthArgs) ToIntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutput() IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutput {
+	return i.ToIntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutputWithContext(context.Background())
+}
+
+func (i IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthArgs) ToIntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutput)
+}
+
+func (i IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthArgs) ToIntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput() IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput {
+	return i.ToIntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthArgs) ToIntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutput).ToIntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutputWithContext(ctx)
+}
+
+// IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrInput is an input type that accepts IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthArgs, IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtr and IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput values.
+// You can construct a concrete instance of `IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrInput` via:
+//
+//	        IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput() IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput
+	ToIntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutputWithContext(context.Context) IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput
+}
+
+type integrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrType IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthArgs
+
+func IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtr(v *IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthArgs) IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrInput {
+	return (*integrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrType)(v)
+}
+
+func (*integrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth)(nil)).Elem()
+}
+
+func (i *integrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrType) ToIntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput() IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput {
+	return i.ToIntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrType) ToIntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput)
+}
+
+type IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutput struct{ *pulumi.OutputState }
+
+func (IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth)(nil)).Elem()
+}
+
+func (o IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutput) ToIntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutput() IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutput) ToIntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutput) ToIntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput() IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput {
+	return o.ToIntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutput) ToIntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth) *IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth {
+		return &v
+	}).(IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput)
+}
+
+// The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+func (o IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutput) AuthType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth) *string {
+		return v.AuthType
+	}).(pulumi.StringPtrOutput)
+}
+
+// A standard or project-scoped OpenAI API key with Write permission for model capabilities, so it can call the OpenAI chat completions endpoint. Create it under **API keys** in the [OpenAI platform](https://platform.openai.com/). Admin keys cannot call model endpoints; to collect organization usage and cost data, use the OpenAI Usage and Costs integration with an admin key. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+func (o IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutput) Token() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth) *string {
+		return v.Token
+	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// A standard or project-scoped OpenAI API key with Write permission for model capabilities, so it can call the OpenAI chat completions endpoint. Create it under **API keys** in the [OpenAI platform](https://platform.openai.com/). Admin keys cannot call model endpoints; to collect organization usage and cost data, use the OpenAI Usage and Costs integration with an admin key. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+func (o IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutput) TokenWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth) *string {
+		return v.TokenWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// Version trigger for tokenWo rotation. String length must be at least 1.
+func (o IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutput) TokenWoVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth) *string {
+		return v.TokenWoVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth)(nil)).Elem()
+}
+
+func (o IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput) ToIntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput() IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput) ToIntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput) Elem() IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutput {
+	return o.ApplyT(func(v *IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth) IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth
+		return ret
+	}).(IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutput)
+}
+
+// The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+func (o IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput) AuthType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AuthType
+	}).(pulumi.StringPtrOutput)
+}
+
+// A standard or project-scoped OpenAI API key with Write permission for model capabilities, so it can call the OpenAI chat completions endpoint. Create it under **API keys** in the [OpenAI platform](https://platform.openai.com/). Admin keys cannot call model endpoints; to collect organization usage and cost data, use the OpenAI Usage and Costs integration with an admin key. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+func (o IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput) Token() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Token
+	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// A standard or project-scoped OpenAI API key with Write permission for model capabilities, so it can call the OpenAI chat completions endpoint. Create it under **API keys** in the [OpenAI platform](https://platform.openai.com/). Admin keys cannot call model endpoints; to collect organization usage and cost data, use the OpenAI Usage and Costs integration with an admin key. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+func (o IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput) TokenWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TokenWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// Version trigger for tokenWo rotation. String length must be at least 1.
+func (o IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput) TokenWoVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TokenWoVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationModelInferenceAccountDataflows struct {
+	// Makes the key in `authentication` available to run evaluations in [LLM Observability](https://docs.datadoghq.com/llm_observability/).
+	OpenaiLlmCompletions *IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletions `pulumi:"openaiLlmCompletions"`
+	// Costs of the OpenAI project that owns the key in `authentication`. Analyze these costs in [Cloud Cost Management](https://docs.datadoghq.com/cloud_cost_management/).
+	OpenaiProjectCloudCostData *IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostData `pulumi:"openaiProjectCloudCostData"`
+}
+
+// IntegrationModelInferenceAccountDataflowsInput is an input type that accepts IntegrationModelInferenceAccountDataflowsArgs and IntegrationModelInferenceAccountDataflowsOutput values.
+// You can construct a concrete instance of `IntegrationModelInferenceAccountDataflowsInput` via:
+//
+//	IntegrationModelInferenceAccountDataflowsArgs{...}
+type IntegrationModelInferenceAccountDataflowsInput interface {
+	pulumi.Input
+
+	ToIntegrationModelInferenceAccountDataflowsOutput() IntegrationModelInferenceAccountDataflowsOutput
+	ToIntegrationModelInferenceAccountDataflowsOutputWithContext(context.Context) IntegrationModelInferenceAccountDataflowsOutput
+}
+
+type IntegrationModelInferenceAccountDataflowsArgs struct {
+	// Makes the key in `authentication` available to run evaluations in [LLM Observability](https://docs.datadoghq.com/llm_observability/).
+	OpenaiLlmCompletions IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrInput `pulumi:"openaiLlmCompletions"`
+	// Costs of the OpenAI project that owns the key in `authentication`. Analyze these costs in [Cloud Cost Management](https://docs.datadoghq.com/cloud_cost_management/).
+	OpenaiProjectCloudCostData IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrInput `pulumi:"openaiProjectCloudCostData"`
+}
+
+func (IntegrationModelInferenceAccountDataflowsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationModelInferenceAccountDataflows)(nil)).Elem()
+}
+
+func (i IntegrationModelInferenceAccountDataflowsArgs) ToIntegrationModelInferenceAccountDataflowsOutput() IntegrationModelInferenceAccountDataflowsOutput {
+	return i.ToIntegrationModelInferenceAccountDataflowsOutputWithContext(context.Background())
+}
+
+func (i IntegrationModelInferenceAccountDataflowsArgs) ToIntegrationModelInferenceAccountDataflowsOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationModelInferenceAccountDataflowsOutput)
+}
+
+func (i IntegrationModelInferenceAccountDataflowsArgs) ToIntegrationModelInferenceAccountDataflowsPtrOutput() IntegrationModelInferenceAccountDataflowsPtrOutput {
+	return i.ToIntegrationModelInferenceAccountDataflowsPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationModelInferenceAccountDataflowsArgs) ToIntegrationModelInferenceAccountDataflowsPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationModelInferenceAccountDataflowsOutput).ToIntegrationModelInferenceAccountDataflowsPtrOutputWithContext(ctx)
+}
+
+// IntegrationModelInferenceAccountDataflowsPtrInput is an input type that accepts IntegrationModelInferenceAccountDataflowsArgs, IntegrationModelInferenceAccountDataflowsPtr and IntegrationModelInferenceAccountDataflowsPtrOutput values.
+// You can construct a concrete instance of `IntegrationModelInferenceAccountDataflowsPtrInput` via:
+//
+//	        IntegrationModelInferenceAccountDataflowsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationModelInferenceAccountDataflowsPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationModelInferenceAccountDataflowsPtrOutput() IntegrationModelInferenceAccountDataflowsPtrOutput
+	ToIntegrationModelInferenceAccountDataflowsPtrOutputWithContext(context.Context) IntegrationModelInferenceAccountDataflowsPtrOutput
+}
+
+type integrationModelInferenceAccountDataflowsPtrType IntegrationModelInferenceAccountDataflowsArgs
+
+func IntegrationModelInferenceAccountDataflowsPtr(v *IntegrationModelInferenceAccountDataflowsArgs) IntegrationModelInferenceAccountDataflowsPtrInput {
+	return (*integrationModelInferenceAccountDataflowsPtrType)(v)
+}
+
+func (*integrationModelInferenceAccountDataflowsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationModelInferenceAccountDataflows)(nil)).Elem()
+}
+
+func (i *integrationModelInferenceAccountDataflowsPtrType) ToIntegrationModelInferenceAccountDataflowsPtrOutput() IntegrationModelInferenceAccountDataflowsPtrOutput {
+	return i.ToIntegrationModelInferenceAccountDataflowsPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationModelInferenceAccountDataflowsPtrType) ToIntegrationModelInferenceAccountDataflowsPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationModelInferenceAccountDataflowsPtrOutput)
+}
+
+type IntegrationModelInferenceAccountDataflowsOutput struct{ *pulumi.OutputState }
+
+func (IntegrationModelInferenceAccountDataflowsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationModelInferenceAccountDataflows)(nil)).Elem()
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOutput) ToIntegrationModelInferenceAccountDataflowsOutput() IntegrationModelInferenceAccountDataflowsOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOutput) ToIntegrationModelInferenceAccountDataflowsOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOutput) ToIntegrationModelInferenceAccountDataflowsPtrOutput() IntegrationModelInferenceAccountDataflowsPtrOutput {
+	return o.ToIntegrationModelInferenceAccountDataflowsPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOutput) ToIntegrationModelInferenceAccountDataflowsPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationModelInferenceAccountDataflows) *IntegrationModelInferenceAccountDataflows {
+		return &v
+	}).(IntegrationModelInferenceAccountDataflowsPtrOutput)
+}
+
+// Makes the key in `authentication` available to run evaluations in [LLM Observability](https://docs.datadoghq.com/llm_observability/).
+func (o IntegrationModelInferenceAccountDataflowsOutput) OpenaiLlmCompletions() IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput {
+	return o.ApplyT(func(v IntegrationModelInferenceAccountDataflows) *IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletions {
+		return v.OpenaiLlmCompletions
+	}).(IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput)
+}
+
+// Costs of the OpenAI project that owns the key in `authentication`. Analyze these costs in [Cloud Cost Management](https://docs.datadoghq.com/cloud_cost_management/).
+func (o IntegrationModelInferenceAccountDataflowsOutput) OpenaiProjectCloudCostData() IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput {
+	return o.ApplyT(func(v IntegrationModelInferenceAccountDataflows) *IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostData {
+		return v.OpenaiProjectCloudCostData
+	}).(IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput)
+}
+
+type IntegrationModelInferenceAccountDataflowsPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationModelInferenceAccountDataflowsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationModelInferenceAccountDataflows)(nil)).Elem()
+}
+
+func (o IntegrationModelInferenceAccountDataflowsPtrOutput) ToIntegrationModelInferenceAccountDataflowsPtrOutput() IntegrationModelInferenceAccountDataflowsPtrOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountDataflowsPtrOutput) ToIntegrationModelInferenceAccountDataflowsPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsPtrOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountDataflowsPtrOutput) Elem() IntegrationModelInferenceAccountDataflowsOutput {
+	return o.ApplyT(func(v *IntegrationModelInferenceAccountDataflows) IntegrationModelInferenceAccountDataflows {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationModelInferenceAccountDataflows
+		return ret
+	}).(IntegrationModelInferenceAccountDataflowsOutput)
+}
+
+// Makes the key in `authentication` available to run evaluations in [LLM Observability](https://docs.datadoghq.com/llm_observability/).
+func (o IntegrationModelInferenceAccountDataflowsPtrOutput) OpenaiLlmCompletions() IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput {
+	return o.ApplyT(func(v *IntegrationModelInferenceAccountDataflows) *IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletions {
+		if v == nil {
+			return nil
+		}
+		return v.OpenaiLlmCompletions
+	}).(IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput)
+}
+
+// Costs of the OpenAI project that owns the key in `authentication`. Analyze these costs in [Cloud Cost Management](https://docs.datadoghq.com/cloud_cost_management/).
+func (o IntegrationModelInferenceAccountDataflowsPtrOutput) OpenaiProjectCloudCostData() IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput {
+	return o.ApplyT(func(v *IntegrationModelInferenceAccountDataflows) *IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostData {
+		if v == nil {
+			return nil
+		}
+		return v.OpenaiProjectCloudCostData
+	}).(IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput)
+}
+
+type IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletions struct {
+	// Whether Datadog collects this data.
+	Enabled *bool `pulumi:"enabled"`
+	// Read-only collection status of a dataflow.
+	Status *IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus `pulumi:"status"`
+}
+
+// IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsInput is an input type that accepts IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsArgs and IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutput values.
+// You can construct a concrete instance of `IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsInput` via:
+//
+//	IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsArgs{...}
+type IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsInput interface {
+	pulumi.Input
+
+	ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutput() IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutput
+	ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutputWithContext(context.Context) IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutput
+}
+
+type IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsArgs struct {
+	// Whether Datadog collects this data.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// Read-only collection status of a dataflow.
+	Status IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrInput `pulumi:"status"`
+}
+
+func (IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletions)(nil)).Elem()
+}
+
+func (i IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsArgs) ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutput() IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutput {
+	return i.ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutputWithContext(context.Background())
+}
+
+func (i IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsArgs) ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutput)
+}
+
+func (i IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsArgs) ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput() IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput {
+	return i.ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsArgs) ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutput).ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutputWithContext(ctx)
+}
+
+// IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrInput is an input type that accepts IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsArgs, IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtr and IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput values.
+// You can construct a concrete instance of `IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrInput` via:
+//
+//	        IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput() IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput
+	ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutputWithContext(context.Context) IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput
+}
+
+type integrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrType IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsArgs
+
+func IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtr(v *IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsArgs) IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrInput {
+	return (*integrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrType)(v)
+}
+
+func (*integrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletions)(nil)).Elem()
+}
+
+func (i *integrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrType) ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput() IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput {
+	return i.ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrType) ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput)
+}
+
+type IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutput struct{ *pulumi.OutputState }
+
+func (IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletions)(nil)).Elem()
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutput) ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutput() IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutput) ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutput) ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput() IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput {
+	return o.ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutput) ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletions) *IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletions {
+		return &v
+	}).(IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput)
+}
+
+// Whether Datadog collects this data.
+func (o IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletions) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// Read-only collection status of a dataflow.
+func (o IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutput) Status() IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput {
+	return o.ApplyT(func(v IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletions) *IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus {
+		return v.Status
+	}).(IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput)
+}
+
+type IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletions)(nil)).Elem()
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput) ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput() IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput) ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput) Elem() IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutput {
+	return o.ApplyT(func(v *IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletions) IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletions {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletions
+		return ret
+	}).(IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutput)
+}
+
+// Whether Datadog collects this data.
+func (o IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletions) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Read-only collection status of a dataflow.
+func (o IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput) Status() IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput {
+	return o.ApplyT(func(v *IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletions) *IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput)
+}
+
+type IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus struct {
+	// Collection health of a single dataflow.
+	Health *string `pulumi:"health"`
+	// Human-readable detail, populated when the dataflow is not healthy.
+	Message *string `pulumi:"message"`
+	// Time the status was last computed.
+	UpdatedAt *string `pulumi:"updatedAt"`
+}
+
+// IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusInput is an input type that accepts IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusArgs and IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutput values.
+// You can construct a concrete instance of `IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusInput` via:
+//
+//	IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusArgs{...}
+type IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusInput interface {
+	pulumi.Input
+
+	ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutput() IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutput
+	ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutputWithContext(context.Context) IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutput
+}
+
+type IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusArgs struct {
+	// Collection health of a single dataflow.
+	Health pulumi.StringPtrInput `pulumi:"health"`
+	// Human-readable detail, populated when the dataflow is not healthy.
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Time the status was last computed.
+	UpdatedAt pulumi.StringPtrInput `pulumi:"updatedAt"`
+}
+
+func (IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus)(nil)).Elem()
+}
+
+func (i IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusArgs) ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutput() IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutput {
+	return i.ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutputWithContext(context.Background())
+}
+
+func (i IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusArgs) ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutput)
+}
+
+func (i IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusArgs) ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput() IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput {
+	return i.ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusArgs) ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutput).ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutputWithContext(ctx)
+}
+
+// IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrInput is an input type that accepts IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusArgs, IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtr and IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput values.
+// You can construct a concrete instance of `IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrInput` via:
+//
+//	        IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput() IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput
+	ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutputWithContext(context.Context) IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput
+}
+
+type integrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrType IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusArgs
+
+func IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtr(v *IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusArgs) IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrInput {
+	return (*integrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrType)(v)
+}
+
+func (*integrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus)(nil)).Elem()
+}
+
+func (i *integrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrType) ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput() IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput {
+	return i.ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrType) ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput)
+}
+
+type IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutput struct{ *pulumi.OutputState }
+
+func (IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus)(nil)).Elem()
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutput) ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutput() IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutput) ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutput) ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput() IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput {
+	return o.ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutput) ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus) *IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus {
+		return &v
+	}).(IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput)
+}
+
+// Collection health of a single dataflow.
+func (o IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus) *string { return v.Health }).(pulumi.StringPtrOutput)
+}
+
+// Human-readable detail, populated when the dataflow is not healthy.
+func (o IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// Time the status was last computed.
+func (o IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus) *string {
+		return v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus)(nil)).Elem()
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput) ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput() IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput) ToIntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput) Elem() IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutput {
+	return o.ApplyT(func(v *IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus) IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus
+		return ret
+	}).(IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutput)
+}
+
+// Collection health of a single dataflow.
+func (o IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Health
+	}).(pulumi.StringPtrOutput)
+}
+
+// Human-readable detail, populated when the dataflow is not healthy.
+func (o IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Message
+	}).(pulumi.StringPtrOutput)
+}
+
+// Time the status was last computed.
+func (o IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostData struct {
+	// Whether Datadog collects this data.
+	Enabled *bool `pulumi:"enabled"`
+	// Read-only collection status of a dataflow.
+	Status *IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus `pulumi:"status"`
+}
+
+// IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataInput is an input type that accepts IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataArgs and IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutput values.
+// You can construct a concrete instance of `IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataInput` via:
+//
+//	IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataArgs{...}
+type IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataInput interface {
+	pulumi.Input
+
+	ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutput() IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutput
+	ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutputWithContext(context.Context) IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutput
+}
+
+type IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataArgs struct {
+	// Whether Datadog collects this data.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// Read-only collection status of a dataflow.
+	Status IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrInput `pulumi:"status"`
+}
+
+func (IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostData)(nil)).Elem()
+}
+
+func (i IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataArgs) ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutput() IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutput {
+	return i.ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutputWithContext(context.Background())
+}
+
+func (i IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataArgs) ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutput)
+}
+
+func (i IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataArgs) ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput() IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput {
+	return i.ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataArgs) ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutput).ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutputWithContext(ctx)
+}
+
+// IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrInput is an input type that accepts IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataArgs, IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtr and IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput values.
+// You can construct a concrete instance of `IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrInput` via:
+//
+//	        IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput() IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput
+	ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutputWithContext(context.Context) IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput
+}
+
+type integrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrType IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataArgs
+
+func IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtr(v *IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataArgs) IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrInput {
+	return (*integrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrType)(v)
+}
+
+func (*integrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostData)(nil)).Elem()
+}
+
+func (i *integrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrType) ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput() IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput {
+	return i.ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrType) ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput)
+}
+
+type IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutput struct{ *pulumi.OutputState }
+
+func (IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostData)(nil)).Elem()
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutput) ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutput() IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutput) ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutput) ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput() IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput {
+	return o.ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutput) ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostData) *IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostData {
+		return &v
+	}).(IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput)
+}
+
+// Whether Datadog collects this data.
+func (o IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostData) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// Read-only collection status of a dataflow.
+func (o IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutput) Status() IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput {
+	return o.ApplyT(func(v IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostData) *IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus {
+		return v.Status
+	}).(IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput)
+}
+
+type IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostData)(nil)).Elem()
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput) ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput() IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput) ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput) Elem() IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutput {
+	return o.ApplyT(func(v *IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostData) IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostData {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostData
+		return ret
+	}).(IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutput)
+}
+
+// Whether Datadog collects this data.
+func (o IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostData) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Read-only collection status of a dataflow.
+func (o IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput) Status() IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput {
+	return o.ApplyT(func(v *IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostData) *IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput)
+}
+
+type IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus struct {
+	// Collection health of a single dataflow.
+	Health *string `pulumi:"health"`
+	// Human-readable detail, populated when the dataflow is not healthy.
+	Message *string `pulumi:"message"`
+	// Time the status was last computed.
+	UpdatedAt *string `pulumi:"updatedAt"`
+}
+
+// IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusInput is an input type that accepts IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusArgs and IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutput values.
+// You can construct a concrete instance of `IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusInput` via:
+//
+//	IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusArgs{...}
+type IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusInput interface {
+	pulumi.Input
+
+	ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutput() IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutput
+	ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutputWithContext(context.Context) IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutput
+}
+
+type IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusArgs struct {
+	// Collection health of a single dataflow.
+	Health pulumi.StringPtrInput `pulumi:"health"`
+	// Human-readable detail, populated when the dataflow is not healthy.
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Time the status was last computed.
+	UpdatedAt pulumi.StringPtrInput `pulumi:"updatedAt"`
+}
+
+func (IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus)(nil)).Elem()
+}
+
+func (i IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusArgs) ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutput() IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutput {
+	return i.ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutputWithContext(context.Background())
+}
+
+func (i IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusArgs) ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutput)
+}
+
+func (i IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusArgs) ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput() IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput {
+	return i.ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusArgs) ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutput).ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutputWithContext(ctx)
+}
+
+// IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrInput is an input type that accepts IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusArgs, IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtr and IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput values.
+// You can construct a concrete instance of `IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrInput` via:
+//
+//	        IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput() IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput
+	ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutputWithContext(context.Context) IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput
+}
+
+type integrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrType IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusArgs
+
+func IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtr(v *IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusArgs) IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrInput {
+	return (*integrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrType)(v)
+}
+
+func (*integrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus)(nil)).Elem()
+}
+
+func (i *integrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrType) ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput() IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput {
+	return i.ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrType) ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput)
+}
+
+type IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutput struct{ *pulumi.OutputState }
+
+func (IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus)(nil)).Elem()
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutput) ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutput() IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutput) ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutput) ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput() IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput {
+	return o.ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutput) ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus) *IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus {
+		return &v
+	}).(IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput)
+}
+
+// Collection health of a single dataflow.
+func (o IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus) *string {
+		return v.Health
+	}).(pulumi.StringPtrOutput)
+}
+
+// Human-readable detail, populated when the dataflow is not healthy.
+func (o IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus) *string {
+		return v.Message
+	}).(pulumi.StringPtrOutput)
+}
+
+// Time the status was last computed.
+func (o IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus) *string {
+		return v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus)(nil)).Elem()
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput) ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput() IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput) ToIntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput) Elem() IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutput {
+	return o.ApplyT(func(v *IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus) IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus
+		return ret
+	}).(IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutput)
+}
+
+// Collection health of a single dataflow.
+func (o IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Health
+	}).(pulumi.StringPtrOutput)
+}
+
+// Human-readable detail, populated when the dataflow is not healthy.
+func (o IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Message
+	}).(pulumi.StringPtrOutput)
+}
+
+// Time the status was last computed.
+func (o IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationModelInferenceAccountSettings struct {
+	// Comma-separated list of custom tags applied to the data collected for this account, for example `team:ai,env:prod`.
+	CustomTags *string `pulumi:"customTags"`
+}
+
+// IntegrationModelInferenceAccountSettingsInput is an input type that accepts IntegrationModelInferenceAccountSettingsArgs and IntegrationModelInferenceAccountSettingsOutput values.
+// You can construct a concrete instance of `IntegrationModelInferenceAccountSettingsInput` via:
+//
+//	IntegrationModelInferenceAccountSettingsArgs{...}
+type IntegrationModelInferenceAccountSettingsInput interface {
+	pulumi.Input
+
+	ToIntegrationModelInferenceAccountSettingsOutput() IntegrationModelInferenceAccountSettingsOutput
+	ToIntegrationModelInferenceAccountSettingsOutputWithContext(context.Context) IntegrationModelInferenceAccountSettingsOutput
+}
+
+type IntegrationModelInferenceAccountSettingsArgs struct {
+	// Comma-separated list of custom tags applied to the data collected for this account, for example `team:ai,env:prod`.
+	CustomTags pulumi.StringPtrInput `pulumi:"customTags"`
+}
+
+func (IntegrationModelInferenceAccountSettingsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationModelInferenceAccountSettings)(nil)).Elem()
+}
+
+func (i IntegrationModelInferenceAccountSettingsArgs) ToIntegrationModelInferenceAccountSettingsOutput() IntegrationModelInferenceAccountSettingsOutput {
+	return i.ToIntegrationModelInferenceAccountSettingsOutputWithContext(context.Background())
+}
+
+func (i IntegrationModelInferenceAccountSettingsArgs) ToIntegrationModelInferenceAccountSettingsOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountSettingsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationModelInferenceAccountSettingsOutput)
+}
+
+func (i IntegrationModelInferenceAccountSettingsArgs) ToIntegrationModelInferenceAccountSettingsPtrOutput() IntegrationModelInferenceAccountSettingsPtrOutput {
+	return i.ToIntegrationModelInferenceAccountSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationModelInferenceAccountSettingsArgs) ToIntegrationModelInferenceAccountSettingsPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationModelInferenceAccountSettingsOutput).ToIntegrationModelInferenceAccountSettingsPtrOutputWithContext(ctx)
+}
+
+// IntegrationModelInferenceAccountSettingsPtrInput is an input type that accepts IntegrationModelInferenceAccountSettingsArgs, IntegrationModelInferenceAccountSettingsPtr and IntegrationModelInferenceAccountSettingsPtrOutput values.
+// You can construct a concrete instance of `IntegrationModelInferenceAccountSettingsPtrInput` via:
+//
+//	        IntegrationModelInferenceAccountSettingsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationModelInferenceAccountSettingsPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationModelInferenceAccountSettingsPtrOutput() IntegrationModelInferenceAccountSettingsPtrOutput
+	ToIntegrationModelInferenceAccountSettingsPtrOutputWithContext(context.Context) IntegrationModelInferenceAccountSettingsPtrOutput
+}
+
+type integrationModelInferenceAccountSettingsPtrType IntegrationModelInferenceAccountSettingsArgs
+
+func IntegrationModelInferenceAccountSettingsPtr(v *IntegrationModelInferenceAccountSettingsArgs) IntegrationModelInferenceAccountSettingsPtrInput {
+	return (*integrationModelInferenceAccountSettingsPtrType)(v)
+}
+
+func (*integrationModelInferenceAccountSettingsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationModelInferenceAccountSettings)(nil)).Elem()
+}
+
+func (i *integrationModelInferenceAccountSettingsPtrType) ToIntegrationModelInferenceAccountSettingsPtrOutput() IntegrationModelInferenceAccountSettingsPtrOutput {
+	return i.ToIntegrationModelInferenceAccountSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationModelInferenceAccountSettingsPtrType) ToIntegrationModelInferenceAccountSettingsPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationModelInferenceAccountSettingsPtrOutput)
+}
+
+type IntegrationModelInferenceAccountSettingsOutput struct{ *pulumi.OutputState }
+
+func (IntegrationModelInferenceAccountSettingsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationModelInferenceAccountSettings)(nil)).Elem()
+}
+
+func (o IntegrationModelInferenceAccountSettingsOutput) ToIntegrationModelInferenceAccountSettingsOutput() IntegrationModelInferenceAccountSettingsOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountSettingsOutput) ToIntegrationModelInferenceAccountSettingsOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountSettingsOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountSettingsOutput) ToIntegrationModelInferenceAccountSettingsPtrOutput() IntegrationModelInferenceAccountSettingsPtrOutput {
+	return o.ToIntegrationModelInferenceAccountSettingsPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationModelInferenceAccountSettingsOutput) ToIntegrationModelInferenceAccountSettingsPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountSettingsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationModelInferenceAccountSettings) *IntegrationModelInferenceAccountSettings {
+		return &v
+	}).(IntegrationModelInferenceAccountSettingsPtrOutput)
+}
+
+// Comma-separated list of custom tags applied to the data collected for this account, for example `team:ai,env:prod`.
+func (o IntegrationModelInferenceAccountSettingsOutput) CustomTags() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationModelInferenceAccountSettings) *string { return v.CustomTags }).(pulumi.StringPtrOutput)
+}
+
+type IntegrationModelInferenceAccountSettingsPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationModelInferenceAccountSettingsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationModelInferenceAccountSettings)(nil)).Elem()
+}
+
+func (o IntegrationModelInferenceAccountSettingsPtrOutput) ToIntegrationModelInferenceAccountSettingsPtrOutput() IntegrationModelInferenceAccountSettingsPtrOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountSettingsPtrOutput) ToIntegrationModelInferenceAccountSettingsPtrOutputWithContext(ctx context.Context) IntegrationModelInferenceAccountSettingsPtrOutput {
+	return o
+}
+
+func (o IntegrationModelInferenceAccountSettingsPtrOutput) Elem() IntegrationModelInferenceAccountSettingsOutput {
+	return o.ApplyT(func(v *IntegrationModelInferenceAccountSettings) IntegrationModelInferenceAccountSettings {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationModelInferenceAccountSettings
+		return ret
+	}).(IntegrationModelInferenceAccountSettingsOutput)
+}
+
+// Comma-separated list of custom tags applied to the data collected for this account, for example `team:ai,env:prod`.
+func (o IntegrationModelInferenceAccountSettingsPtrOutput) CustomTags() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationModelInferenceAccountSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CustomTags
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationUsageAndCostsAccountAuthentication struct {
+	// The bearer token authentication method configured on the account.
+	OpenAiUsageAndCostsIntegrationAccountBearerTokenAuth *IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth `pulumi:"openAiUsageAndCostsIntegrationAccountBearerTokenAuth"`
+}
+
+// IntegrationUsageAndCostsAccountAuthenticationInput is an input type that accepts IntegrationUsageAndCostsAccountAuthenticationArgs and IntegrationUsageAndCostsAccountAuthenticationOutput values.
+// You can construct a concrete instance of `IntegrationUsageAndCostsAccountAuthenticationInput` via:
+//
+//	IntegrationUsageAndCostsAccountAuthenticationArgs{...}
+type IntegrationUsageAndCostsAccountAuthenticationInput interface {
+	pulumi.Input
+
+	ToIntegrationUsageAndCostsAccountAuthenticationOutput() IntegrationUsageAndCostsAccountAuthenticationOutput
+	ToIntegrationUsageAndCostsAccountAuthenticationOutputWithContext(context.Context) IntegrationUsageAndCostsAccountAuthenticationOutput
+}
+
+type IntegrationUsageAndCostsAccountAuthenticationArgs struct {
+	// The bearer token authentication method configured on the account.
+	OpenAiUsageAndCostsIntegrationAccountBearerTokenAuth IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrInput `pulumi:"openAiUsageAndCostsIntegrationAccountBearerTokenAuth"`
+}
+
+func (IntegrationUsageAndCostsAccountAuthenticationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationUsageAndCostsAccountAuthentication)(nil)).Elem()
+}
+
+func (i IntegrationUsageAndCostsAccountAuthenticationArgs) ToIntegrationUsageAndCostsAccountAuthenticationOutput() IntegrationUsageAndCostsAccountAuthenticationOutput {
+	return i.ToIntegrationUsageAndCostsAccountAuthenticationOutputWithContext(context.Background())
+}
+
+func (i IntegrationUsageAndCostsAccountAuthenticationArgs) ToIntegrationUsageAndCostsAccountAuthenticationOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountAuthenticationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationUsageAndCostsAccountAuthenticationOutput)
+}
+
+func (i IntegrationUsageAndCostsAccountAuthenticationArgs) ToIntegrationUsageAndCostsAccountAuthenticationPtrOutput() IntegrationUsageAndCostsAccountAuthenticationPtrOutput {
+	return i.ToIntegrationUsageAndCostsAccountAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationUsageAndCostsAccountAuthenticationArgs) ToIntegrationUsageAndCostsAccountAuthenticationPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountAuthenticationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationUsageAndCostsAccountAuthenticationOutput).ToIntegrationUsageAndCostsAccountAuthenticationPtrOutputWithContext(ctx)
+}
+
+// IntegrationUsageAndCostsAccountAuthenticationPtrInput is an input type that accepts IntegrationUsageAndCostsAccountAuthenticationArgs, IntegrationUsageAndCostsAccountAuthenticationPtr and IntegrationUsageAndCostsAccountAuthenticationPtrOutput values.
+// You can construct a concrete instance of `IntegrationUsageAndCostsAccountAuthenticationPtrInput` via:
+//
+//	        IntegrationUsageAndCostsAccountAuthenticationArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationUsageAndCostsAccountAuthenticationPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationUsageAndCostsAccountAuthenticationPtrOutput() IntegrationUsageAndCostsAccountAuthenticationPtrOutput
+	ToIntegrationUsageAndCostsAccountAuthenticationPtrOutputWithContext(context.Context) IntegrationUsageAndCostsAccountAuthenticationPtrOutput
+}
+
+type integrationUsageAndCostsAccountAuthenticationPtrType IntegrationUsageAndCostsAccountAuthenticationArgs
+
+func IntegrationUsageAndCostsAccountAuthenticationPtr(v *IntegrationUsageAndCostsAccountAuthenticationArgs) IntegrationUsageAndCostsAccountAuthenticationPtrInput {
+	return (*integrationUsageAndCostsAccountAuthenticationPtrType)(v)
+}
+
+func (*integrationUsageAndCostsAccountAuthenticationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationUsageAndCostsAccountAuthentication)(nil)).Elem()
+}
+
+func (i *integrationUsageAndCostsAccountAuthenticationPtrType) ToIntegrationUsageAndCostsAccountAuthenticationPtrOutput() IntegrationUsageAndCostsAccountAuthenticationPtrOutput {
+	return i.ToIntegrationUsageAndCostsAccountAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationUsageAndCostsAccountAuthenticationPtrType) ToIntegrationUsageAndCostsAccountAuthenticationPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountAuthenticationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationUsageAndCostsAccountAuthenticationPtrOutput)
+}
+
+type IntegrationUsageAndCostsAccountAuthenticationOutput struct{ *pulumi.OutputState }
+
+func (IntegrationUsageAndCostsAccountAuthenticationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationUsageAndCostsAccountAuthentication)(nil)).Elem()
+}
+
+func (o IntegrationUsageAndCostsAccountAuthenticationOutput) ToIntegrationUsageAndCostsAccountAuthenticationOutput() IntegrationUsageAndCostsAccountAuthenticationOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountAuthenticationOutput) ToIntegrationUsageAndCostsAccountAuthenticationOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountAuthenticationOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountAuthenticationOutput) ToIntegrationUsageAndCostsAccountAuthenticationPtrOutput() IntegrationUsageAndCostsAccountAuthenticationPtrOutput {
+	return o.ToIntegrationUsageAndCostsAccountAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationUsageAndCostsAccountAuthenticationOutput) ToIntegrationUsageAndCostsAccountAuthenticationPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountAuthenticationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationUsageAndCostsAccountAuthentication) *IntegrationUsageAndCostsAccountAuthentication {
+		return &v
+	}).(IntegrationUsageAndCostsAccountAuthenticationPtrOutput)
+}
+
+// The bearer token authentication method configured on the account.
+func (o IntegrationUsageAndCostsAccountAuthenticationOutput) OpenAiUsageAndCostsIntegrationAccountBearerTokenAuth() IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput {
+	return o.ApplyT(func(v IntegrationUsageAndCostsAccountAuthentication) *IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth {
+		return v.OpenAiUsageAndCostsIntegrationAccountBearerTokenAuth
+	}).(IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput)
+}
+
+type IntegrationUsageAndCostsAccountAuthenticationPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationUsageAndCostsAccountAuthenticationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationUsageAndCostsAccountAuthentication)(nil)).Elem()
+}
+
+func (o IntegrationUsageAndCostsAccountAuthenticationPtrOutput) ToIntegrationUsageAndCostsAccountAuthenticationPtrOutput() IntegrationUsageAndCostsAccountAuthenticationPtrOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountAuthenticationPtrOutput) ToIntegrationUsageAndCostsAccountAuthenticationPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountAuthenticationPtrOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountAuthenticationPtrOutput) Elem() IntegrationUsageAndCostsAccountAuthenticationOutput {
+	return o.ApplyT(func(v *IntegrationUsageAndCostsAccountAuthentication) IntegrationUsageAndCostsAccountAuthentication {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationUsageAndCostsAccountAuthentication
+		return ret
+	}).(IntegrationUsageAndCostsAccountAuthenticationOutput)
+}
+
+// The bearer token authentication method configured on the account.
+func (o IntegrationUsageAndCostsAccountAuthenticationPtrOutput) OpenAiUsageAndCostsIntegrationAccountBearerTokenAuth() IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput {
+	return o.ApplyT(func(v *IntegrationUsageAndCostsAccountAuthentication) *IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth {
+		if v == nil {
+			return nil
+		}
+		return v.OpenAiUsageAndCostsIntegrationAccountBearerTokenAuth
+	}).(IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput)
+}
+
+type IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth struct {
+	// The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+	AuthType *string `pulumi:"authType"`
+	// An admin-scoped OpenAI API key. Create it on the [Admin keys page](https://platform.openai.com/settings/organization/admin-keys) of your OpenAI organization settings. Project-scoped and standard keys cannot read organization usage or costs. Admin keys cannot call model endpoints; to run evaluations in LLM Observability, use the OpenAI Model Inference integration. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+	Token *string `pulumi:"token"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// An admin-scoped OpenAI API key. Create it on the [Admin keys page](https://platform.openai.com/settings/organization/admin-keys) of your OpenAI organization settings. Project-scoped and standard keys cannot read organization usage or costs. Admin keys cannot call model endpoints; to run evaluations in LLM Observability, use the OpenAI Model Inference integration. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+	TokenWo *string `pulumi:"tokenWo"`
+	// Version trigger for tokenWo rotation. String length must be at least 1.
+	TokenWoVersion *string `pulumi:"tokenWoVersion"`
+}
+
+// IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthInput is an input type that accepts IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthArgs and IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutput values.
+// You can construct a concrete instance of `IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthInput` via:
+//
+//	IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthArgs{...}
+type IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthInput interface {
+	pulumi.Input
+
+	ToIntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutput() IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutput
+	ToIntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutputWithContext(context.Context) IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutput
+}
+
+type IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthArgs struct {
+	// The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+	AuthType pulumi.StringPtrInput `pulumi:"authType"`
+	// An admin-scoped OpenAI API key. Create it on the [Admin keys page](https://platform.openai.com/settings/organization/admin-keys) of your OpenAI organization settings. Project-scoped and standard keys cannot read organization usage or costs. Admin keys cannot call model endpoints; to run evaluations in LLM Observability, use the OpenAI Model Inference integration. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+	Token pulumi.StringPtrInput `pulumi:"token"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// An admin-scoped OpenAI API key. Create it on the [Admin keys page](https://platform.openai.com/settings/organization/admin-keys) of your OpenAI organization settings. Project-scoped and standard keys cannot read organization usage or costs. Admin keys cannot call model endpoints; to run evaluations in LLM Observability, use the OpenAI Model Inference integration. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+	TokenWo pulumi.StringPtrInput `pulumi:"tokenWo"`
+	// Version trigger for tokenWo rotation. String length must be at least 1.
+	TokenWoVersion pulumi.StringPtrInput `pulumi:"tokenWoVersion"`
+}
+
+func (IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth)(nil)).Elem()
+}
+
+func (i IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthArgs) ToIntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutput() IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutput {
+	return i.ToIntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutputWithContext(context.Background())
+}
+
+func (i IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthArgs) ToIntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutput)
+}
+
+func (i IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthArgs) ToIntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput() IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput {
+	return i.ToIntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthArgs) ToIntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutput).ToIntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutputWithContext(ctx)
+}
+
+// IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrInput is an input type that accepts IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthArgs, IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtr and IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput values.
+// You can construct a concrete instance of `IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrInput` via:
+//
+//	        IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput() IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput
+	ToIntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutputWithContext(context.Context) IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput
+}
+
+type integrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrType IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthArgs
+
+func IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtr(v *IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthArgs) IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrInput {
+	return (*integrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrType)(v)
+}
+
+func (*integrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth)(nil)).Elem()
+}
+
+func (i *integrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrType) ToIntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput() IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput {
+	return i.ToIntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrType) ToIntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput)
+}
+
+type IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutput struct{ *pulumi.OutputState }
+
+func (IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth)(nil)).Elem()
+}
+
+func (o IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutput) ToIntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutput() IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutput) ToIntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutput) ToIntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput() IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput {
+	return o.ToIntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutput) ToIntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth) *IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth {
+		return &v
+	}).(IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput)
+}
+
+// The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+func (o IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutput) AuthType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth) *string {
+		return v.AuthType
+	}).(pulumi.StringPtrOutput)
+}
+
+// An admin-scoped OpenAI API key. Create it on the [Admin keys page](https://platform.openai.com/settings/organization/admin-keys) of your OpenAI organization settings. Project-scoped and standard keys cannot read organization usage or costs. Admin keys cannot call model endpoints; to run evaluations in LLM Observability, use the OpenAI Model Inference integration. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+func (o IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutput) Token() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth) *string {
+		return v.Token
+	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// An admin-scoped OpenAI API key. Create it on the [Admin keys page](https://platform.openai.com/settings/organization/admin-keys) of your OpenAI organization settings. Project-scoped and standard keys cannot read organization usage or costs. Admin keys cannot call model endpoints; to run evaluations in LLM Observability, use the OpenAI Model Inference integration. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+func (o IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutput) TokenWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth) *string {
+		return v.TokenWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// Version trigger for tokenWo rotation. String length must be at least 1.
+func (o IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutput) TokenWoVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth) *string {
+		return v.TokenWoVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth)(nil)).Elem()
+}
+
+func (o IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput) ToIntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput() IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput) ToIntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput) Elem() IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutput {
+	return o.ApplyT(func(v *IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth) IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth
+		return ret
+	}).(IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutput)
+}
+
+// The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+func (o IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput) AuthType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AuthType
+	}).(pulumi.StringPtrOutput)
+}
+
+// An admin-scoped OpenAI API key. Create it on the [Admin keys page](https://platform.openai.com/settings/organization/admin-keys) of your OpenAI organization settings. Project-scoped and standard keys cannot read organization usage or costs. Admin keys cannot call model endpoints; to run evaluations in LLM Observability, use the OpenAI Model Inference integration. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+func (o IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput) Token() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Token
+	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// An admin-scoped OpenAI API key. Create it on the [Admin keys page](https://platform.openai.com/settings/organization/admin-keys) of your OpenAI organization settings. Project-scoped and standard keys cannot read organization usage or costs. Admin keys cannot call model endpoints; to run evaluations in LLM Observability, use the OpenAI Model Inference integration. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+func (o IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput) TokenWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TokenWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// Version trigger for tokenWo rotation. String length must be at least 1.
+func (o IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput) TokenWoVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TokenWoVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationUsageAndCostsAccountDataflows struct {
+	// OpenAI organization costs, which you can analyze in [Cloud Cost Management](https://docs.datadoghq.com/cloud_cost_management/). See [collected data](https://docs.datadoghq.com/cloud_cost_management/saas_costs/?tab=openai#data-collected) for what is included.
+	OpenaiCloudCostData *IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostData `pulumi:"openaiCloudCostData"`
+	// Organization usage metrics under the `openai.*` namespace, such as `openai.completions.*`, `openai.embeddings.*`, `openai.images.*`, `openai.moderations.*`, `openai.audio_speeches.*`, `openai.audio_transcriptions.*`, `openai.code_interpreter_sessions.*`, and `openai.vector_stores.*`. This dataflow is always on and cannot be turned off, so it appears only in responses.
+	OpenaiUsageMetrics *IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetrics `pulumi:"openaiUsageMetrics"`
+}
+
+// IntegrationUsageAndCostsAccountDataflowsInput is an input type that accepts IntegrationUsageAndCostsAccountDataflowsArgs and IntegrationUsageAndCostsAccountDataflowsOutput values.
+// You can construct a concrete instance of `IntegrationUsageAndCostsAccountDataflowsInput` via:
+//
+//	IntegrationUsageAndCostsAccountDataflowsArgs{...}
+type IntegrationUsageAndCostsAccountDataflowsInput interface {
+	pulumi.Input
+
+	ToIntegrationUsageAndCostsAccountDataflowsOutput() IntegrationUsageAndCostsAccountDataflowsOutput
+	ToIntegrationUsageAndCostsAccountDataflowsOutputWithContext(context.Context) IntegrationUsageAndCostsAccountDataflowsOutput
+}
+
+type IntegrationUsageAndCostsAccountDataflowsArgs struct {
+	// OpenAI organization costs, which you can analyze in [Cloud Cost Management](https://docs.datadoghq.com/cloud_cost_management/). See [collected data](https://docs.datadoghq.com/cloud_cost_management/saas_costs/?tab=openai#data-collected) for what is included.
+	OpenaiCloudCostData IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrInput `pulumi:"openaiCloudCostData"`
+	// Organization usage metrics under the `openai.*` namespace, such as `openai.completions.*`, `openai.embeddings.*`, `openai.images.*`, `openai.moderations.*`, `openai.audio_speeches.*`, `openai.audio_transcriptions.*`, `openai.code_interpreter_sessions.*`, and `openai.vector_stores.*`. This dataflow is always on and cannot be turned off, so it appears only in responses.
+	OpenaiUsageMetrics IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrInput `pulumi:"openaiUsageMetrics"`
+}
+
+func (IntegrationUsageAndCostsAccountDataflowsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationUsageAndCostsAccountDataflows)(nil)).Elem()
+}
+
+func (i IntegrationUsageAndCostsAccountDataflowsArgs) ToIntegrationUsageAndCostsAccountDataflowsOutput() IntegrationUsageAndCostsAccountDataflowsOutput {
+	return i.ToIntegrationUsageAndCostsAccountDataflowsOutputWithContext(context.Background())
+}
+
+func (i IntegrationUsageAndCostsAccountDataflowsArgs) ToIntegrationUsageAndCostsAccountDataflowsOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationUsageAndCostsAccountDataflowsOutput)
+}
+
+func (i IntegrationUsageAndCostsAccountDataflowsArgs) ToIntegrationUsageAndCostsAccountDataflowsPtrOutput() IntegrationUsageAndCostsAccountDataflowsPtrOutput {
+	return i.ToIntegrationUsageAndCostsAccountDataflowsPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationUsageAndCostsAccountDataflowsArgs) ToIntegrationUsageAndCostsAccountDataflowsPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationUsageAndCostsAccountDataflowsOutput).ToIntegrationUsageAndCostsAccountDataflowsPtrOutputWithContext(ctx)
+}
+
+// IntegrationUsageAndCostsAccountDataflowsPtrInput is an input type that accepts IntegrationUsageAndCostsAccountDataflowsArgs, IntegrationUsageAndCostsAccountDataflowsPtr and IntegrationUsageAndCostsAccountDataflowsPtrOutput values.
+// You can construct a concrete instance of `IntegrationUsageAndCostsAccountDataflowsPtrInput` via:
+//
+//	        IntegrationUsageAndCostsAccountDataflowsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationUsageAndCostsAccountDataflowsPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationUsageAndCostsAccountDataflowsPtrOutput() IntegrationUsageAndCostsAccountDataflowsPtrOutput
+	ToIntegrationUsageAndCostsAccountDataflowsPtrOutputWithContext(context.Context) IntegrationUsageAndCostsAccountDataflowsPtrOutput
+}
+
+type integrationUsageAndCostsAccountDataflowsPtrType IntegrationUsageAndCostsAccountDataflowsArgs
+
+func IntegrationUsageAndCostsAccountDataflowsPtr(v *IntegrationUsageAndCostsAccountDataflowsArgs) IntegrationUsageAndCostsAccountDataflowsPtrInput {
+	return (*integrationUsageAndCostsAccountDataflowsPtrType)(v)
+}
+
+func (*integrationUsageAndCostsAccountDataflowsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationUsageAndCostsAccountDataflows)(nil)).Elem()
+}
+
+func (i *integrationUsageAndCostsAccountDataflowsPtrType) ToIntegrationUsageAndCostsAccountDataflowsPtrOutput() IntegrationUsageAndCostsAccountDataflowsPtrOutput {
+	return i.ToIntegrationUsageAndCostsAccountDataflowsPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationUsageAndCostsAccountDataflowsPtrType) ToIntegrationUsageAndCostsAccountDataflowsPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationUsageAndCostsAccountDataflowsPtrOutput)
+}
+
+type IntegrationUsageAndCostsAccountDataflowsOutput struct{ *pulumi.OutputState }
+
+func (IntegrationUsageAndCostsAccountDataflowsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationUsageAndCostsAccountDataflows)(nil)).Elem()
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOutput) ToIntegrationUsageAndCostsAccountDataflowsOutput() IntegrationUsageAndCostsAccountDataflowsOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOutput) ToIntegrationUsageAndCostsAccountDataflowsOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOutput) ToIntegrationUsageAndCostsAccountDataflowsPtrOutput() IntegrationUsageAndCostsAccountDataflowsPtrOutput {
+	return o.ToIntegrationUsageAndCostsAccountDataflowsPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOutput) ToIntegrationUsageAndCostsAccountDataflowsPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationUsageAndCostsAccountDataflows) *IntegrationUsageAndCostsAccountDataflows {
+		return &v
+	}).(IntegrationUsageAndCostsAccountDataflowsPtrOutput)
+}
+
+// OpenAI organization costs, which you can analyze in [Cloud Cost Management](https://docs.datadoghq.com/cloud_cost_management/). See [collected data](https://docs.datadoghq.com/cloud_cost_management/saas_costs/?tab=openai#data-collected) for what is included.
+func (o IntegrationUsageAndCostsAccountDataflowsOutput) OpenaiCloudCostData() IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput {
+	return o.ApplyT(func(v IntegrationUsageAndCostsAccountDataflows) *IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostData {
+		return v.OpenaiCloudCostData
+	}).(IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput)
+}
+
+// Organization usage metrics under the `openai.*` namespace, such as `openai.completions.*`, `openai.embeddings.*`, `openai.images.*`, `openai.moderations.*`, `openai.audio_speeches.*`, `openai.audio_transcriptions.*`, `openai.code_interpreter_sessions.*`, and `openai.vector_stores.*`. This dataflow is always on and cannot be turned off, so it appears only in responses.
+func (o IntegrationUsageAndCostsAccountDataflowsOutput) OpenaiUsageMetrics() IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput {
+	return o.ApplyT(func(v IntegrationUsageAndCostsAccountDataflows) *IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetrics {
+		return v.OpenaiUsageMetrics
+	}).(IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput)
+}
+
+type IntegrationUsageAndCostsAccountDataflowsPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationUsageAndCostsAccountDataflowsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationUsageAndCostsAccountDataflows)(nil)).Elem()
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsPtrOutput) ToIntegrationUsageAndCostsAccountDataflowsPtrOutput() IntegrationUsageAndCostsAccountDataflowsPtrOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsPtrOutput) ToIntegrationUsageAndCostsAccountDataflowsPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsPtrOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsPtrOutput) Elem() IntegrationUsageAndCostsAccountDataflowsOutput {
+	return o.ApplyT(func(v *IntegrationUsageAndCostsAccountDataflows) IntegrationUsageAndCostsAccountDataflows {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationUsageAndCostsAccountDataflows
+		return ret
+	}).(IntegrationUsageAndCostsAccountDataflowsOutput)
+}
+
+// OpenAI organization costs, which you can analyze in [Cloud Cost Management](https://docs.datadoghq.com/cloud_cost_management/). See [collected data](https://docs.datadoghq.com/cloud_cost_management/saas_costs/?tab=openai#data-collected) for what is included.
+func (o IntegrationUsageAndCostsAccountDataflowsPtrOutput) OpenaiCloudCostData() IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput {
+	return o.ApplyT(func(v *IntegrationUsageAndCostsAccountDataflows) *IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostData {
+		if v == nil {
+			return nil
+		}
+		return v.OpenaiCloudCostData
+	}).(IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput)
+}
+
+// Organization usage metrics under the `openai.*` namespace, such as `openai.completions.*`, `openai.embeddings.*`, `openai.images.*`, `openai.moderations.*`, `openai.audio_speeches.*`, `openai.audio_transcriptions.*`, `openai.code_interpreter_sessions.*`, and `openai.vector_stores.*`. This dataflow is always on and cannot be turned off, so it appears only in responses.
+func (o IntegrationUsageAndCostsAccountDataflowsPtrOutput) OpenaiUsageMetrics() IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput {
+	return o.ApplyT(func(v *IntegrationUsageAndCostsAccountDataflows) *IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetrics {
+		if v == nil {
+			return nil
+		}
+		return v.OpenaiUsageMetrics
+	}).(IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput)
+}
+
+type IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostData struct {
+	// Whether Datadog collects this data.
+	Enabled *bool `pulumi:"enabled"`
+	// Read-only collection status of a dataflow.
+	Status *IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus `pulumi:"status"`
+}
+
+// IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataInput is an input type that accepts IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataArgs and IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutput values.
+// You can construct a concrete instance of `IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataInput` via:
+//
+//	IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataArgs{...}
+type IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataInput interface {
+	pulumi.Input
+
+	ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutput
+	ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutputWithContext(context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutput
+}
+
+type IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataArgs struct {
+	// Whether Datadog collects this data.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// Read-only collection status of a dataflow.
+	Status IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrInput `pulumi:"status"`
+}
+
+func (IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostData)(nil)).Elem()
+}
+
+func (i IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataArgs) ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutput {
+	return i.ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutputWithContext(context.Background())
+}
+
+func (i IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataArgs) ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutput)
+}
+
+func (i IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataArgs) ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput {
+	return i.ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataArgs) ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutput).ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutputWithContext(ctx)
+}
+
+// IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrInput is an input type that accepts IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataArgs, IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtr and IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput values.
+// You can construct a concrete instance of `IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrInput` via:
+//
+//	        IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput
+	ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutputWithContext(context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput
+}
+
+type integrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrType IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataArgs
+
+func IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtr(v *IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataArgs) IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrInput {
+	return (*integrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrType)(v)
+}
+
+func (*integrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostData)(nil)).Elem()
+}
+
+func (i *integrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrType) ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput {
+	return i.ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrType) ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput)
+}
+
+type IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutput struct{ *pulumi.OutputState }
+
+func (IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostData)(nil)).Elem()
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutput) ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutput) ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutput) ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput {
+	return o.ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutput) ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostData) *IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostData {
+		return &v
+	}).(IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput)
+}
+
+// Whether Datadog collects this data.
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostData) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// Read-only collection status of a dataflow.
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutput) Status() IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput {
+	return o.ApplyT(func(v IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostData) *IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus {
+		return v.Status
+	}).(IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput)
+}
+
+type IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostData)(nil)).Elem()
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput) ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput) ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput) Elem() IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutput {
+	return o.ApplyT(func(v *IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostData) IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostData {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostData
+		return ret
+	}).(IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutput)
+}
+
+// Whether Datadog collects this data.
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostData) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Read-only collection status of a dataflow.
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput) Status() IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput {
+	return o.ApplyT(func(v *IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostData) *IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput)
+}
+
+type IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus struct {
+	// Collection health of a single dataflow.
+	Health *string `pulumi:"health"`
+	// Human-readable detail, populated when the dataflow is not healthy.
+	Message *string `pulumi:"message"`
+	// Time the status was last computed.
+	UpdatedAt *string `pulumi:"updatedAt"`
+}
+
+// IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusInput is an input type that accepts IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusArgs and IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutput values.
+// You can construct a concrete instance of `IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusInput` via:
+//
+//	IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusArgs{...}
+type IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusInput interface {
+	pulumi.Input
+
+	ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutput
+	ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutputWithContext(context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutput
+}
+
+type IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusArgs struct {
+	// Collection health of a single dataflow.
+	Health pulumi.StringPtrInput `pulumi:"health"`
+	// Human-readable detail, populated when the dataflow is not healthy.
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Time the status was last computed.
+	UpdatedAt pulumi.StringPtrInput `pulumi:"updatedAt"`
+}
+
+func (IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus)(nil)).Elem()
+}
+
+func (i IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusArgs) ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutput {
+	return i.ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutputWithContext(context.Background())
+}
+
+func (i IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusArgs) ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutput)
+}
+
+func (i IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusArgs) ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput {
+	return i.ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusArgs) ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutput).ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutputWithContext(ctx)
+}
+
+// IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrInput is an input type that accepts IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusArgs, IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtr and IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput values.
+// You can construct a concrete instance of `IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrInput` via:
+//
+//	        IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput
+	ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutputWithContext(context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput
+}
+
+type integrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrType IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusArgs
+
+func IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtr(v *IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusArgs) IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrInput {
+	return (*integrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrType)(v)
+}
+
+func (*integrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus)(nil)).Elem()
+}
+
+func (i *integrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrType) ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput {
+	return i.ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrType) ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput)
+}
+
+type IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutput struct{ *pulumi.OutputState }
+
+func (IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus)(nil)).Elem()
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutput) ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutput) ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutput) ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput {
+	return o.ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutput) ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus) *IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus {
+		return &v
+	}).(IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput)
+}
+
+// Collection health of a single dataflow.
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus) *string { return v.Health }).(pulumi.StringPtrOutput)
+}
+
+// Human-readable detail, populated when the dataflow is not healthy.
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// Time the status was last computed.
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus) *string { return v.UpdatedAt }).(pulumi.StringPtrOutput)
+}
+
+type IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus)(nil)).Elem()
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput) ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput) ToIntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput) Elem() IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutput {
+	return o.ApplyT(func(v *IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus) IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus
+		return ret
+	}).(IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutput)
+}
+
+// Collection health of a single dataflow.
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Health
+	}).(pulumi.StringPtrOutput)
+}
+
+// Human-readable detail, populated when the dataflow is not healthy.
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Message
+	}).(pulumi.StringPtrOutput)
+}
+
+// Time the status was last computed.
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetrics struct {
+	// Whether Datadog collects this data. Always `true`, because this collection cannot be turned off.
+	Enabled *bool `pulumi:"enabled"`
+	// Read-only collection status of a dataflow.
+	Status *IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus `pulumi:"status"`
+}
+
+// IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsInput is an input type that accepts IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsArgs and IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutput values.
+// You can construct a concrete instance of `IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsInput` via:
+//
+//	IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsArgs{...}
+type IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsInput interface {
+	pulumi.Input
+
+	ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutput
+	ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutputWithContext(context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutput
+}
+
+type IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsArgs struct {
+	// Whether Datadog collects this data. Always `true`, because this collection cannot be turned off.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// Read-only collection status of a dataflow.
+	Status IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrInput `pulumi:"status"`
+}
+
+func (IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetrics)(nil)).Elem()
+}
+
+func (i IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsArgs) ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutput {
+	return i.ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutputWithContext(context.Background())
+}
+
+func (i IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsArgs) ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutput)
+}
+
+func (i IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsArgs) ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput {
+	return i.ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsArgs) ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutput).ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutputWithContext(ctx)
+}
+
+// IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrInput is an input type that accepts IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsArgs, IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtr and IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput values.
+// You can construct a concrete instance of `IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrInput` via:
+//
+//	        IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput
+	ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutputWithContext(context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput
+}
+
+type integrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrType IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsArgs
+
+func IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtr(v *IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsArgs) IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrInput {
+	return (*integrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrType)(v)
+}
+
+func (*integrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetrics)(nil)).Elem()
+}
+
+func (i *integrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrType) ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput {
+	return i.ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrType) ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput)
+}
+
+type IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutput struct{ *pulumi.OutputState }
+
+func (IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetrics)(nil)).Elem()
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutput) ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutput) ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutput) ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput {
+	return o.ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutput) ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetrics) *IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetrics {
+		return &v
+	}).(IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput)
+}
+
+// Whether Datadog collects this data. Always `true`, because this collection cannot be turned off.
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetrics) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// Read-only collection status of a dataflow.
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutput) Status() IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput {
+	return o.ApplyT(func(v IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetrics) *IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus {
+		return v.Status
+	}).(IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput)
+}
+
+type IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetrics)(nil)).Elem()
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput) ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput) ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput) Elem() IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutput {
+	return o.ApplyT(func(v *IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetrics) IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetrics {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetrics
+		return ret
+	}).(IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutput)
+}
+
+// Whether Datadog collects this data. Always `true`, because this collection cannot be turned off.
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetrics) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Read-only collection status of a dataflow.
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput) Status() IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput {
+	return o.ApplyT(func(v *IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetrics) *IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput)
+}
+
+type IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus struct {
+	// Collection health of a single dataflow.
+	Health *string `pulumi:"health"`
+	// Human-readable detail, populated when the dataflow is not healthy.
+	Message *string `pulumi:"message"`
+	// Time the status was last computed.
+	UpdatedAt *string `pulumi:"updatedAt"`
+}
+
+// IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusInput is an input type that accepts IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusArgs and IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutput values.
+// You can construct a concrete instance of `IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusInput` via:
+//
+//	IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusArgs{...}
+type IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusInput interface {
+	pulumi.Input
+
+	ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutput
+	ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutputWithContext(context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutput
+}
+
+type IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusArgs struct {
+	// Collection health of a single dataflow.
+	Health pulumi.StringPtrInput `pulumi:"health"`
+	// Human-readable detail, populated when the dataflow is not healthy.
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Time the status was last computed.
+	UpdatedAt pulumi.StringPtrInput `pulumi:"updatedAt"`
+}
+
+func (IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus)(nil)).Elem()
+}
+
+func (i IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusArgs) ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutput {
+	return i.ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutputWithContext(context.Background())
+}
+
+func (i IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusArgs) ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutput)
+}
+
+func (i IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusArgs) ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput {
+	return i.ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusArgs) ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutput).ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutputWithContext(ctx)
+}
+
+// IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrInput is an input type that accepts IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusArgs, IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtr and IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput values.
+// You can construct a concrete instance of `IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrInput` via:
+//
+//	        IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput
+	ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutputWithContext(context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput
+}
+
+type integrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrType IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusArgs
+
+func IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtr(v *IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusArgs) IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrInput {
+	return (*integrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrType)(v)
+}
+
+func (*integrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus)(nil)).Elem()
+}
+
+func (i *integrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrType) ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput {
+	return i.ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrType) ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput)
+}
+
+type IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutput struct{ *pulumi.OutputState }
+
+func (IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus)(nil)).Elem()
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutput) ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutput) ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutput) ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput {
+	return o.ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutput) ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus) *IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus {
+		return &v
+	}).(IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput)
+}
+
+// Collection health of a single dataflow.
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus) *string { return v.Health }).(pulumi.StringPtrOutput)
+}
+
+// Human-readable detail, populated when the dataflow is not healthy.
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// Time the status was last computed.
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus) *string { return v.UpdatedAt }).(pulumi.StringPtrOutput)
+}
+
+type IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus)(nil)).Elem()
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput) ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput() IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput) ToIntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput) Elem() IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutput {
+	return o.ApplyT(func(v *IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus) IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus
+		return ret
+	}).(IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutput)
+}
+
+// Collection health of a single dataflow.
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Health
+	}).(pulumi.StringPtrOutput)
+}
+
+// Human-readable detail, populated when the dataflow is not healthy.
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Message
+	}).(pulumi.StringPtrOutput)
+}
+
+// Time the status was last computed.
+func (o IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationUsageAndCostsAccountSettings struct {
+	// Comma-separated list of custom tags applied to the data collected for this account, for example `team:ai,env:prod`.
+	CustomTags *string `pulumi:"customTags"`
+}
+
+// IntegrationUsageAndCostsAccountSettingsInput is an input type that accepts IntegrationUsageAndCostsAccountSettingsArgs and IntegrationUsageAndCostsAccountSettingsOutput values.
+// You can construct a concrete instance of `IntegrationUsageAndCostsAccountSettingsInput` via:
+//
+//	IntegrationUsageAndCostsAccountSettingsArgs{...}
+type IntegrationUsageAndCostsAccountSettingsInput interface {
+	pulumi.Input
+
+	ToIntegrationUsageAndCostsAccountSettingsOutput() IntegrationUsageAndCostsAccountSettingsOutput
+	ToIntegrationUsageAndCostsAccountSettingsOutputWithContext(context.Context) IntegrationUsageAndCostsAccountSettingsOutput
+}
+
+type IntegrationUsageAndCostsAccountSettingsArgs struct {
+	// Comma-separated list of custom tags applied to the data collected for this account, for example `team:ai,env:prod`.
+	CustomTags pulumi.StringPtrInput `pulumi:"customTags"`
+}
+
+func (IntegrationUsageAndCostsAccountSettingsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationUsageAndCostsAccountSettings)(nil)).Elem()
+}
+
+func (i IntegrationUsageAndCostsAccountSettingsArgs) ToIntegrationUsageAndCostsAccountSettingsOutput() IntegrationUsageAndCostsAccountSettingsOutput {
+	return i.ToIntegrationUsageAndCostsAccountSettingsOutputWithContext(context.Background())
+}
+
+func (i IntegrationUsageAndCostsAccountSettingsArgs) ToIntegrationUsageAndCostsAccountSettingsOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountSettingsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationUsageAndCostsAccountSettingsOutput)
+}
+
+func (i IntegrationUsageAndCostsAccountSettingsArgs) ToIntegrationUsageAndCostsAccountSettingsPtrOutput() IntegrationUsageAndCostsAccountSettingsPtrOutput {
+	return i.ToIntegrationUsageAndCostsAccountSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationUsageAndCostsAccountSettingsArgs) ToIntegrationUsageAndCostsAccountSettingsPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationUsageAndCostsAccountSettingsOutput).ToIntegrationUsageAndCostsAccountSettingsPtrOutputWithContext(ctx)
+}
+
+// IntegrationUsageAndCostsAccountSettingsPtrInput is an input type that accepts IntegrationUsageAndCostsAccountSettingsArgs, IntegrationUsageAndCostsAccountSettingsPtr and IntegrationUsageAndCostsAccountSettingsPtrOutput values.
+// You can construct a concrete instance of `IntegrationUsageAndCostsAccountSettingsPtrInput` via:
+//
+//	        IntegrationUsageAndCostsAccountSettingsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationUsageAndCostsAccountSettingsPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationUsageAndCostsAccountSettingsPtrOutput() IntegrationUsageAndCostsAccountSettingsPtrOutput
+	ToIntegrationUsageAndCostsAccountSettingsPtrOutputWithContext(context.Context) IntegrationUsageAndCostsAccountSettingsPtrOutput
+}
+
+type integrationUsageAndCostsAccountSettingsPtrType IntegrationUsageAndCostsAccountSettingsArgs
+
+func IntegrationUsageAndCostsAccountSettingsPtr(v *IntegrationUsageAndCostsAccountSettingsArgs) IntegrationUsageAndCostsAccountSettingsPtrInput {
+	return (*integrationUsageAndCostsAccountSettingsPtrType)(v)
+}
+
+func (*integrationUsageAndCostsAccountSettingsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationUsageAndCostsAccountSettings)(nil)).Elem()
+}
+
+func (i *integrationUsageAndCostsAccountSettingsPtrType) ToIntegrationUsageAndCostsAccountSettingsPtrOutput() IntegrationUsageAndCostsAccountSettingsPtrOutput {
+	return i.ToIntegrationUsageAndCostsAccountSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationUsageAndCostsAccountSettingsPtrType) ToIntegrationUsageAndCostsAccountSettingsPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationUsageAndCostsAccountSettingsPtrOutput)
+}
+
+type IntegrationUsageAndCostsAccountSettingsOutput struct{ *pulumi.OutputState }
+
+func (IntegrationUsageAndCostsAccountSettingsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationUsageAndCostsAccountSettings)(nil)).Elem()
+}
+
+func (o IntegrationUsageAndCostsAccountSettingsOutput) ToIntegrationUsageAndCostsAccountSettingsOutput() IntegrationUsageAndCostsAccountSettingsOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountSettingsOutput) ToIntegrationUsageAndCostsAccountSettingsOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountSettingsOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountSettingsOutput) ToIntegrationUsageAndCostsAccountSettingsPtrOutput() IntegrationUsageAndCostsAccountSettingsPtrOutput {
+	return o.ToIntegrationUsageAndCostsAccountSettingsPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationUsageAndCostsAccountSettingsOutput) ToIntegrationUsageAndCostsAccountSettingsPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountSettingsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationUsageAndCostsAccountSettings) *IntegrationUsageAndCostsAccountSettings {
+		return &v
+	}).(IntegrationUsageAndCostsAccountSettingsPtrOutput)
+}
+
+// Comma-separated list of custom tags applied to the data collected for this account, for example `team:ai,env:prod`.
+func (o IntegrationUsageAndCostsAccountSettingsOutput) CustomTags() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationUsageAndCostsAccountSettings) *string { return v.CustomTags }).(pulumi.StringPtrOutput)
+}
+
+type IntegrationUsageAndCostsAccountSettingsPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationUsageAndCostsAccountSettingsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationUsageAndCostsAccountSettings)(nil)).Elem()
+}
+
+func (o IntegrationUsageAndCostsAccountSettingsPtrOutput) ToIntegrationUsageAndCostsAccountSettingsPtrOutput() IntegrationUsageAndCostsAccountSettingsPtrOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountSettingsPtrOutput) ToIntegrationUsageAndCostsAccountSettingsPtrOutputWithContext(ctx context.Context) IntegrationUsageAndCostsAccountSettingsPtrOutput {
+	return o
+}
+
+func (o IntegrationUsageAndCostsAccountSettingsPtrOutput) Elem() IntegrationUsageAndCostsAccountSettingsOutput {
+	return o.ApplyT(func(v *IntegrationUsageAndCostsAccountSettings) IntegrationUsageAndCostsAccountSettings {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationUsageAndCostsAccountSettings
+		return ret
+	}).(IntegrationUsageAndCostsAccountSettingsOutput)
+}
+
+// Comma-separated list of custom tags applied to the data collected for this account, for example `team:ai,env:prod`.
+func (o IntegrationUsageAndCostsAccountSettingsPtrOutput) CustomTags() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationUsageAndCostsAccountSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CustomTags
+	}).(pulumi.StringPtrOutput)
+}
+
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationAuditLogsAccountAuthenticationInput)(nil)).Elem(), IntegrationAuditLogsAccountAuthenticationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationAuditLogsAccountAuthenticationPtrInput)(nil)).Elem(), IntegrationAuditLogsAccountAuthenticationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthInput)(nil)).Elem(), IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrInput)(nil)).Elem(), IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationAuditLogsAccountDataflowsInput)(nil)).Elem(), IntegrationAuditLogsAccountDataflowsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationAuditLogsAccountDataflowsPtrInput)(nil)).Elem(), IntegrationAuditLogsAccountDataflowsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsInput)(nil)).Elem(), IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrInput)(nil)).Elem(), IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusInput)(nil)).Elem(), IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrInput)(nil)).Elem(), IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationCodexAccountAuthenticationInput)(nil)).Elem(), IntegrationCodexAccountAuthenticationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationCodexAccountAuthenticationPtrInput)(nil)).Elem(), IntegrationCodexAccountAuthenticationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationCodexAccountAuthenticationOpenAiCodexIntegrationAccountBearerTokenAuthInput)(nil)).Elem(), IntegrationCodexAccountAuthenticationOpenAiCodexIntegrationAccountBearerTokenAuthArgs{})
@@ -1696,6 +5147,48 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationCodexAccountDataflowsOpenaiCodexTurnMetricsStatusPtrInput)(nil)).Elem(), IntegrationCodexAccountDataflowsOpenaiCodexTurnMetricsStatusArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationCodexAccountSettingsInput)(nil)).Elem(), IntegrationCodexAccountSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationCodexAccountSettingsPtrInput)(nil)).Elem(), IntegrationCodexAccountSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationModelInferenceAccountAuthenticationInput)(nil)).Elem(), IntegrationModelInferenceAccountAuthenticationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationModelInferenceAccountAuthenticationPtrInput)(nil)).Elem(), IntegrationModelInferenceAccountAuthenticationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthInput)(nil)).Elem(), IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrInput)(nil)).Elem(), IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationModelInferenceAccountDataflowsInput)(nil)).Elem(), IntegrationModelInferenceAccountDataflowsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationModelInferenceAccountDataflowsPtrInput)(nil)).Elem(), IntegrationModelInferenceAccountDataflowsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsInput)(nil)).Elem(), IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrInput)(nil)).Elem(), IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusInput)(nil)).Elem(), IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrInput)(nil)).Elem(), IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataInput)(nil)).Elem(), IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrInput)(nil)).Elem(), IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusInput)(nil)).Elem(), IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrInput)(nil)).Elem(), IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationModelInferenceAccountSettingsInput)(nil)).Elem(), IntegrationModelInferenceAccountSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationModelInferenceAccountSettingsPtrInput)(nil)).Elem(), IntegrationModelInferenceAccountSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationUsageAndCostsAccountAuthenticationInput)(nil)).Elem(), IntegrationUsageAndCostsAccountAuthenticationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationUsageAndCostsAccountAuthenticationPtrInput)(nil)).Elem(), IntegrationUsageAndCostsAccountAuthenticationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthInput)(nil)).Elem(), IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrInput)(nil)).Elem(), IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationUsageAndCostsAccountDataflowsInput)(nil)).Elem(), IntegrationUsageAndCostsAccountDataflowsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationUsageAndCostsAccountDataflowsPtrInput)(nil)).Elem(), IntegrationUsageAndCostsAccountDataflowsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataInput)(nil)).Elem(), IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrInput)(nil)).Elem(), IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusInput)(nil)).Elem(), IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrInput)(nil)).Elem(), IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsInput)(nil)).Elem(), IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrInput)(nil)).Elem(), IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusInput)(nil)).Elem(), IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrInput)(nil)).Elem(), IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationUsageAndCostsAccountSettingsInput)(nil)).Elem(), IntegrationUsageAndCostsAccountSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationUsageAndCostsAccountSettingsPtrInput)(nil)).Elem(), IntegrationUsageAndCostsAccountSettingsArgs{})
+	pulumi.RegisterOutputType(IntegrationAuditLogsAccountAuthenticationOutput{})
+	pulumi.RegisterOutputType(IntegrationAuditLogsAccountAuthenticationPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthOutput{})
+	pulumi.RegisterOutputType(IntegrationAuditLogsAccountAuthenticationOpenAiAuditLogsIntegrationAccountBearerTokenAuthPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationAuditLogsAccountDataflowsOutput{})
+	pulumi.RegisterOutputType(IntegrationAuditLogsAccountDataflowsPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsOutput{})
+	pulumi.RegisterOutputType(IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusOutput{})
+	pulumi.RegisterOutputType(IntegrationAuditLogsAccountDataflowsOpenaiAuditLogsStatusPtrOutput{})
 	pulumi.RegisterOutputType(IntegrationCodexAccountAuthenticationOutput{})
 	pulumi.RegisterOutputType(IntegrationCodexAccountAuthenticationPtrOutput{})
 	pulumi.RegisterOutputType(IntegrationCodexAccountAuthenticationOpenAiCodexIntegrationAccountBearerTokenAuthOutput{})
@@ -1716,4 +5209,36 @@ func init() {
 	pulumi.RegisterOutputType(IntegrationCodexAccountDataflowsOpenaiCodexTurnMetricsStatusPtrOutput{})
 	pulumi.RegisterOutputType(IntegrationCodexAccountSettingsOutput{})
 	pulumi.RegisterOutputType(IntegrationCodexAccountSettingsPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationModelInferenceAccountAuthenticationOutput{})
+	pulumi.RegisterOutputType(IntegrationModelInferenceAccountAuthenticationPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutput{})
+	pulumi.RegisterOutputType(IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationModelInferenceAccountDataflowsOutput{})
+	pulumi.RegisterOutputType(IntegrationModelInferenceAccountDataflowsPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsOutput{})
+	pulumi.RegisterOutputType(IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusOutput{})
+	pulumi.RegisterOutputType(IntegrationModelInferenceAccountDataflowsOpenaiLlmCompletionsStatusPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataOutput{})
+	pulumi.RegisterOutputType(IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusOutput{})
+	pulumi.RegisterOutputType(IntegrationModelInferenceAccountDataflowsOpenaiProjectCloudCostDataStatusPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationModelInferenceAccountSettingsOutput{})
+	pulumi.RegisterOutputType(IntegrationModelInferenceAccountSettingsPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationUsageAndCostsAccountAuthenticationOutput{})
+	pulumi.RegisterOutputType(IntegrationUsageAndCostsAccountAuthenticationPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthOutput{})
+	pulumi.RegisterOutputType(IntegrationUsageAndCostsAccountAuthenticationOpenAiUsageAndCostsIntegrationAccountBearerTokenAuthPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationUsageAndCostsAccountDataflowsOutput{})
+	pulumi.RegisterOutputType(IntegrationUsageAndCostsAccountDataflowsPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataOutput{})
+	pulumi.RegisterOutputType(IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusOutput{})
+	pulumi.RegisterOutputType(IntegrationUsageAndCostsAccountDataflowsOpenaiCloudCostDataStatusPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsOutput{})
+	pulumi.RegisterOutputType(IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusOutput{})
+	pulumi.RegisterOutputType(IntegrationUsageAndCostsAccountDataflowsOpenaiUsageMetricsStatusPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationUsageAndCostsAccountSettingsOutput{})
+	pulumi.RegisterOutputType(IntegrationUsageAndCostsAccountSettingsPtrOutput{})
 }

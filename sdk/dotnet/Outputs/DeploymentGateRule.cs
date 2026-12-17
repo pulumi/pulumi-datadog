@@ -30,7 +30,7 @@ namespace Pulumi.Datadog.Outputs
         /// </summary>
         public readonly Outputs.DeploymentGateRuleOptions? Options;
         /// <summary>
-        /// The rule type (e.g., 'faulty*deployment*detection', 'monitor').
+        /// The rule type: 'faulty*deployment*detection', 'monitor', or 'bits*deployment*analysis'.
         /// </summary>
         public readonly string Type;
 

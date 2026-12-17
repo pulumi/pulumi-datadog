@@ -4843,7 +4843,7 @@ type DeploymentGateRule struct {
 	Name string `pulumi:"name"`
 	// Options for the deployment rule.
 	Options *DeploymentGateRuleOptions `pulumi:"options"`
-	// The rule type (e.g., 'faulty*deployment*detection', 'monitor').
+	// The rule type: 'faulty*deployment*detection', 'monitor', or 'bits*deployment*analysis'.
 	Type string `pulumi:"type"`
 }
 
@@ -4867,7 +4867,7 @@ type DeploymentGateRuleArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// Options for the deployment rule.
 	Options DeploymentGateRuleOptionsPtrInput `pulumi:"options"`
-	// The rule type (e.g., 'faulty*deployment*detection', 'monitor').
+	// The rule type: 'faulty*deployment*detection', 'monitor', or 'bits*deployment*analysis'.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -4942,7 +4942,7 @@ func (o DeploymentGateRuleOutput) Options() DeploymentGateRuleOptionsPtrOutput {
 	return o.ApplyT(func(v DeploymentGateRule) *DeploymentGateRuleOptions { return v.Options }).(DeploymentGateRuleOptionsPtrOutput)
 }
 
-// The rule type (e.g., 'faulty*deployment*detection', 'monitor').
+// The rule type: 'faulty*deployment*detection', 'monitor', or 'bits*deployment*analysis'.
 func (o DeploymentGateRuleOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v DeploymentGateRule) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -29580,6 +29580,8 @@ func (o MonitorMonitorThresholdsPtrOutput) WarningRecovery() pulumi.StringPtrOut
 type MonitorNotificationRuleBundleConfig struct {
 	// Duration of the bundling period
 	Duration *int `pulumi:"duration"`
+	// Whether alert bundling is enabled for this rule. **Note**: This field is in preview and is subject to change. If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+	Enabled *bool `pulumi:"enabled"`
 }
 
 // MonitorNotificationRuleBundleConfigInput is an input type that accepts MonitorNotificationRuleBundleConfigArgs and MonitorNotificationRuleBundleConfigOutput values.
@@ -29596,6 +29598,8 @@ type MonitorNotificationRuleBundleConfigInput interface {
 type MonitorNotificationRuleBundleConfigArgs struct {
 	// Duration of the bundling period
 	Duration pulumi.IntPtrInput `pulumi:"duration"`
+	// Whether alert bundling is enabled for this rule. **Note**: This field is in preview and is subject to change. If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
 }
 
 func (MonitorNotificationRuleBundleConfigArgs) ElementType() reflect.Type {
@@ -29680,6 +29684,11 @@ func (o MonitorNotificationRuleBundleConfigOutput) Duration() pulumi.IntPtrOutpu
 	return o.ApplyT(func(v MonitorNotificationRuleBundleConfig) *int { return v.Duration }).(pulumi.IntPtrOutput)
 }
 
+// Whether alert bundling is enabled for this rule. **Note**: This field is in preview and is subject to change. If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+func (o MonitorNotificationRuleBundleConfigOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v MonitorNotificationRuleBundleConfig) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
 type MonitorNotificationRuleBundleConfigPtrOutput struct{ *pulumi.OutputState }
 
 func (MonitorNotificationRuleBundleConfigPtrOutput) ElementType() reflect.Type {
@@ -29712,6 +29721,16 @@ func (o MonitorNotificationRuleBundleConfigPtrOutput) Duration() pulumi.IntPtrOu
 		}
 		return v.Duration
 	}).(pulumi.IntPtrOutput)
+}
+
+// Whether alert bundling is enabled for this rule. **Note**: This field is in preview and is subject to change. If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+func (o MonitorNotificationRuleBundleConfigPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *MonitorNotificationRuleBundleConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
 }
 
 type MonitorNotificationRuleConditionalRecipients struct {
@@ -37088,7 +37107,9 @@ func (o MonitorVariablesDataJobsQueryArrayOutput) Index(i pulumi.IntInput) Monit
 }
 
 type MonitorVariablesDataJobsQueryMonitorOptions struct {
-	// Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failedRuns` monitors with the `aastra` query dialect, a `> 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled.
+	// Deprecated compatibility option retained for existing configurations. Has no effect without organization-level enablement; contact Datadog Support before new use. Preserve existing values until a coordinated migration is available. Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failedRuns` monitors with the `aastra` query dialect, a `> 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled. **Deprecated.** Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.
+	//
+	// Deprecated: Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.
 	AlertOnEveryFailure *bool `pulumi:"alertOnEveryFailure"`
 }
 
@@ -37104,7 +37125,9 @@ type MonitorVariablesDataJobsQueryMonitorOptionsInput interface {
 }
 
 type MonitorVariablesDataJobsQueryMonitorOptionsArgs struct {
-	// Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failedRuns` monitors with the `aastra` query dialect, a `> 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled.
+	// Deprecated compatibility option retained for existing configurations. Has no effect without organization-level enablement; contact Datadog Support before new use. Preserve existing values until a coordinated migration is available. Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failedRuns` monitors with the `aastra` query dialect, a `> 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled. **Deprecated.** Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.
+	//
+	// Deprecated: Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.
 	AlertOnEveryFailure pulumi.BoolPtrInput `pulumi:"alertOnEveryFailure"`
 }
 
@@ -37185,7 +37208,9 @@ func (o MonitorVariablesDataJobsQueryMonitorOptionsOutput) ToMonitorVariablesDat
 	}).(MonitorVariablesDataJobsQueryMonitorOptionsPtrOutput)
 }
 
-// Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failedRuns` monitors with the `aastra` query dialect, a `> 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled.
+// Deprecated compatibility option retained for existing configurations. Has no effect without organization-level enablement; contact Datadog Support before new use. Preserve existing values until a coordinated migration is available. Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failedRuns` monitors with the `aastra` query dialect, a `> 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled. **Deprecated.** Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.
+//
+// Deprecated: Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.
 func (o MonitorVariablesDataJobsQueryMonitorOptionsOutput) AlertOnEveryFailure() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v MonitorVariablesDataJobsQueryMonitorOptions) *bool { return v.AlertOnEveryFailure }).(pulumi.BoolPtrOutput)
 }
@@ -37214,7 +37239,9 @@ func (o MonitorVariablesDataJobsQueryMonitorOptionsPtrOutput) Elem() MonitorVari
 	}).(MonitorVariablesDataJobsQueryMonitorOptionsOutput)
 }
 
-// Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failedRuns` monitors with the `aastra` query dialect, a `> 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled.
+// Deprecated compatibility option retained for existing configurations. Has no effect without organization-level enablement; contact Datadog Support before new use. Preserve existing values until a coordinated migration is available. Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failedRuns` monitors with the `aastra` query dialect, a `> 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled. **Deprecated.** Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.
+//
+// Deprecated: Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.
 func (o MonitorVariablesDataJobsQueryMonitorOptionsPtrOutput) AlertOnEveryFailure() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *MonitorVariablesDataJobsQueryMonitorOptions) *bool {
 		if v == nil {
@@ -39336,6 +39363,8 @@ type ObservabilityPipelineConfig struct {
 	ProcessorGroups []ObservabilityPipelineConfigProcessorGroup `pulumi:"processorGroups"`
 	// List of sources.
 	Sources []ObservabilityPipelineConfigSource `pulumi:"sources"`
+	// Optional base64-encoded metadata used for UI rendering. Treat this value as opaque and do not edit it manually. Metadata returned by the API is preserved in state and sent unchanged during subsequent updates when this attribute is not configured.
+	UiMetadata *string `pulumi:"uiMetadata"`
 	// Set to `true` to continue using the legacy search syntax while migrating filter queries. After migrating all queries to the new syntax, set to `false`. The legacy syntax is deprecated and will eventually be removed. Requires Observability Pipelines Worker 2.11 or later. Only applies to `logs` pipelines. This field is ignored for `metrics` pipelines. See https://docs.datadoghq.com/observability*pipelines/guide/upgrade*your*filter*queries*to*the*new*search_syntax/ for more information.
 	UseLegacySearchSyntax *bool `pulumi:"useLegacySearchSyntax"`
 }
@@ -39362,6 +39391,8 @@ type ObservabilityPipelineConfigArgs struct {
 	ProcessorGroups ObservabilityPipelineConfigProcessorGroupArrayInput `pulumi:"processorGroups"`
 	// List of sources.
 	Sources ObservabilityPipelineConfigSourceArrayInput `pulumi:"sources"`
+	// Optional base64-encoded metadata used for UI rendering. Treat this value as opaque and do not edit it manually. Metadata returned by the API is preserved in state and sent unchanged during subsequent updates when this attribute is not configured.
+	UiMetadata pulumi.StringPtrInput `pulumi:"uiMetadata"`
 	// Set to `true` to continue using the legacy search syntax while migrating filter queries. After migrating all queries to the new syntax, set to `false`. The legacy syntax is deprecated and will eventually be removed. Requires Observability Pipelines Worker 2.11 or later. Only applies to `logs` pipelines. This field is ignored for `metrics` pipelines. See https://docs.datadoghq.com/observability*pipelines/guide/upgrade*your*filter*queries*to*the*new*search_syntax/ for more information.
 	UseLegacySearchSyntax pulumi.BoolPtrInput `pulumi:"useLegacySearchSyntax"`
 }
@@ -39472,6 +39503,11 @@ func (o ObservabilityPipelineConfigOutput) Sources() ObservabilityPipelineConfig
 	return o.ApplyT(func(v ObservabilityPipelineConfig) []ObservabilityPipelineConfigSource { return v.Sources }).(ObservabilityPipelineConfigSourceArrayOutput)
 }
 
+// Optional base64-encoded metadata used for UI rendering. Treat this value as opaque and do not edit it manually. Metadata returned by the API is preserved in state and sent unchanged during subsequent updates when this attribute is not configured.
+func (o ObservabilityPipelineConfigOutput) UiMetadata() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfig) *string { return v.UiMetadata }).(pulumi.StringPtrOutput)
+}
+
 // Set to `true` to continue using the legacy search syntax while migrating filter queries. After migrating all queries to the new syntax, set to `false`. The legacy syntax is deprecated and will eventually be removed. Requires Observability Pipelines Worker 2.11 or later. Only applies to `logs` pipelines. This field is ignored for `metrics` pipelines. See https://docs.datadoghq.com/observability*pipelines/guide/upgrade*your*filter*queries*to*the*new*search_syntax/ for more information.
 func (o ObservabilityPipelineConfigOutput) UseLegacySearchSyntax() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ObservabilityPipelineConfig) *bool { return v.UseLegacySearchSyntax }).(pulumi.BoolPtrOutput)
@@ -39549,6 +39585,16 @@ func (o ObservabilityPipelineConfigPtrOutput) Sources() ObservabilityPipelineCon
 		}
 		return v.Sources
 	}).(ObservabilityPipelineConfigSourceArrayOutput)
+}
+
+// Optional base64-encoded metadata used for UI rendering. Treat this value as opaque and do not edit it manually. Metadata returned by the API is preserved in state and sent unchanged during subsequent updates when this attribute is not configured.
+func (o ObservabilityPipelineConfigPtrOutput) UiMetadata() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UiMetadata
+	}).(pulumi.StringPtrOutput)
 }
 
 // Set to `true` to continue using the legacy search syntax while migrating filter queries. After migrating all queries to the new syntax, set to `false`. The legacy syntax is deprecated and will eventually be removed. Requires Observability Pipelines Worker 2.11 or later. Only applies to `logs` pipelines. This field is ignored for `metrics` pipelines. See https://docs.datadoghq.com/observability*pipelines/guide/upgrade*your*filter*queries*to*the*new*search_syntax/ for more information.

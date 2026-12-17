@@ -4,6 +4,7 @@
 package com.pulumi.datadog.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.datadog.outputs.OnCallEscalationPolicyStepTargetAgent;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -11,6 +12,11 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class OnCallEscalationPolicyStepTarget {
+    /**
+     * @return Agent target configuration. This feature is in preview. Contact Datadog Support for access.
+     * 
+     */
+    private @Nullable OnCallEscalationPolicyStepTargetAgent agent;
     /**
      * @return For schedule targets, specifies which on-call user to page. Valid values: `current` (default), `previous`, `next`. Valid values are `current`, `previous`, `next`.
      * 
@@ -33,6 +39,13 @@ public final class OnCallEscalationPolicyStepTarget {
     private @Nullable String user;
 
     private OnCallEscalationPolicyStepTarget() {}
+    /**
+     * @return Agent target configuration. This feature is in preview. Contact Datadog Support for access.
+     * 
+     */
+    public Optional<OnCallEscalationPolicyStepTargetAgent> agent() {
+        return Optional.ofNullable(this.agent);
+    }
     /**
      * @return For schedule targets, specifies which on-call user to page. Valid values: `current` (default), `previous`, `next`. Valid values are `current`, `previous`, `next`.
      * 
@@ -71,6 +84,7 @@ public final class OnCallEscalationPolicyStepTarget {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable OnCallEscalationPolicyStepTargetAgent agent;
         private @Nullable String position;
         private @Nullable String schedule;
         private @Nullable String team;
@@ -78,12 +92,19 @@ public final class OnCallEscalationPolicyStepTarget {
         public Builder() {}
         public Builder(OnCallEscalationPolicyStepTarget defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.agent = defaults.agent;
     	      this.position = defaults.position;
     	      this.schedule = defaults.schedule;
     	      this.team = defaults.team;
     	      this.user = defaults.user;
         }
 
+        @CustomType.Setter
+        public Builder agent(@Nullable OnCallEscalationPolicyStepTargetAgent agent) {
+
+            this.agent = agent;
+            return this;
+        }
         @CustomType.Setter
         public Builder position(@Nullable String position) {
 
@@ -110,6 +131,7 @@ public final class OnCallEscalationPolicyStepTarget {
         }
         public OnCallEscalationPolicyStepTarget build() {
             final var _resultValue = new OnCallEscalationPolicyStepTarget();
+            _resultValue.agent = agent;
             _resultValue.position = position;
             _resultValue.schedule = schedule;
             _resultValue.team = team;

@@ -10559,6 +10559,8 @@ func (o OnCallEscalationPolicyStepArrayOutput) Index(i pulumi.IntInput) OnCallEs
 }
 
 type OnCallEscalationPolicyStepTarget struct {
+	// Agent target configuration. This feature is in preview. Contact Datadog Support for access.
+	Agent *OnCallEscalationPolicyStepTargetAgent `pulumi:"agent"`
 	// For schedule targets, specifies which on-call user to page. Valid values: `current` (default), `previous`, `next`. Valid values are `current`, `previous`, `next`.
 	Position *string `pulumi:"position"`
 	// Targeted schedule ID.
@@ -10581,6 +10583,8 @@ type OnCallEscalationPolicyStepTargetInput interface {
 }
 
 type OnCallEscalationPolicyStepTargetArgs struct {
+	// Agent target configuration. This feature is in preview. Contact Datadog Support for access.
+	Agent OnCallEscalationPolicyStepTargetAgentPtrInput `pulumi:"agent"`
 	// For schedule targets, specifies which on-call user to page. Valid values: `current` (default), `previous`, `next`. Valid values are `current`, `previous`, `next`.
 	Position pulumi.StringPtrInput `pulumi:"position"`
 	// Targeted schedule ID.
@@ -10642,6 +10646,11 @@ func (o OnCallEscalationPolicyStepTargetOutput) ToOnCallEscalationPolicyStepTarg
 	return o
 }
 
+// Agent target configuration. This feature is in preview. Contact Datadog Support for access.
+func (o OnCallEscalationPolicyStepTargetOutput) Agent() OnCallEscalationPolicyStepTargetAgentPtrOutput {
+	return o.ApplyT(func(v OnCallEscalationPolicyStepTarget) *OnCallEscalationPolicyStepTargetAgent { return v.Agent }).(OnCallEscalationPolicyStepTargetAgentPtrOutput)
+}
+
 // For schedule targets, specifies which on-call user to page. Valid values: `current` (default), `previous`, `next`. Valid values are `current`, `previous`, `next`.
 func (o OnCallEscalationPolicyStepTargetOutput) Position() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OnCallEscalationPolicyStepTarget) *string { return v.Position }).(pulumi.StringPtrOutput)
@@ -10680,6 +10689,162 @@ func (o OnCallEscalationPolicyStepTargetArrayOutput) Index(i pulumi.IntInput) On
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OnCallEscalationPolicyStepTarget {
 		return vs[0].([]OnCallEscalationPolicyStepTarget)[vs[1].(int)]
 	}).(OnCallEscalationPolicyStepTargetOutput)
+}
+
+type OnCallEscalationPolicyStepTargetAgent struct {
+	// Server-defined display name for the agent target. This feature is in preview. Contact Datadog Support for access.
+	DisplayName *string `pulumi:"displayName"`
+	// The ID of this resource.
+	Id *string `pulumi:"id"`
+}
+
+// OnCallEscalationPolicyStepTargetAgentInput is an input type that accepts OnCallEscalationPolicyStepTargetAgentArgs and OnCallEscalationPolicyStepTargetAgentOutput values.
+// You can construct a concrete instance of `OnCallEscalationPolicyStepTargetAgentInput` via:
+//
+//	OnCallEscalationPolicyStepTargetAgentArgs{...}
+type OnCallEscalationPolicyStepTargetAgentInput interface {
+	pulumi.Input
+
+	ToOnCallEscalationPolicyStepTargetAgentOutput() OnCallEscalationPolicyStepTargetAgentOutput
+	ToOnCallEscalationPolicyStepTargetAgentOutputWithContext(context.Context) OnCallEscalationPolicyStepTargetAgentOutput
+}
+
+type OnCallEscalationPolicyStepTargetAgentArgs struct {
+	// Server-defined display name for the agent target. This feature is in preview. Contact Datadog Support for access.
+	DisplayName pulumi.StringPtrInput `pulumi:"displayName"`
+	// The ID of this resource.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+}
+
+func (OnCallEscalationPolicyStepTargetAgentArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OnCallEscalationPolicyStepTargetAgent)(nil)).Elem()
+}
+
+func (i OnCallEscalationPolicyStepTargetAgentArgs) ToOnCallEscalationPolicyStepTargetAgentOutput() OnCallEscalationPolicyStepTargetAgentOutput {
+	return i.ToOnCallEscalationPolicyStepTargetAgentOutputWithContext(context.Background())
+}
+
+func (i OnCallEscalationPolicyStepTargetAgentArgs) ToOnCallEscalationPolicyStepTargetAgentOutputWithContext(ctx context.Context) OnCallEscalationPolicyStepTargetAgentOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OnCallEscalationPolicyStepTargetAgentOutput)
+}
+
+func (i OnCallEscalationPolicyStepTargetAgentArgs) ToOnCallEscalationPolicyStepTargetAgentPtrOutput() OnCallEscalationPolicyStepTargetAgentPtrOutput {
+	return i.ToOnCallEscalationPolicyStepTargetAgentPtrOutputWithContext(context.Background())
+}
+
+func (i OnCallEscalationPolicyStepTargetAgentArgs) ToOnCallEscalationPolicyStepTargetAgentPtrOutputWithContext(ctx context.Context) OnCallEscalationPolicyStepTargetAgentPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OnCallEscalationPolicyStepTargetAgentOutput).ToOnCallEscalationPolicyStepTargetAgentPtrOutputWithContext(ctx)
+}
+
+// OnCallEscalationPolicyStepTargetAgentPtrInput is an input type that accepts OnCallEscalationPolicyStepTargetAgentArgs, OnCallEscalationPolicyStepTargetAgentPtr and OnCallEscalationPolicyStepTargetAgentPtrOutput values.
+// You can construct a concrete instance of `OnCallEscalationPolicyStepTargetAgentPtrInput` via:
+//
+//	        OnCallEscalationPolicyStepTargetAgentArgs{...}
+//
+//	or:
+//
+//	        nil
+type OnCallEscalationPolicyStepTargetAgentPtrInput interface {
+	pulumi.Input
+
+	ToOnCallEscalationPolicyStepTargetAgentPtrOutput() OnCallEscalationPolicyStepTargetAgentPtrOutput
+	ToOnCallEscalationPolicyStepTargetAgentPtrOutputWithContext(context.Context) OnCallEscalationPolicyStepTargetAgentPtrOutput
+}
+
+type onCallEscalationPolicyStepTargetAgentPtrType OnCallEscalationPolicyStepTargetAgentArgs
+
+func OnCallEscalationPolicyStepTargetAgentPtr(v *OnCallEscalationPolicyStepTargetAgentArgs) OnCallEscalationPolicyStepTargetAgentPtrInput {
+	return (*onCallEscalationPolicyStepTargetAgentPtrType)(v)
+}
+
+func (*onCallEscalationPolicyStepTargetAgentPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OnCallEscalationPolicyStepTargetAgent)(nil)).Elem()
+}
+
+func (i *onCallEscalationPolicyStepTargetAgentPtrType) ToOnCallEscalationPolicyStepTargetAgentPtrOutput() OnCallEscalationPolicyStepTargetAgentPtrOutput {
+	return i.ToOnCallEscalationPolicyStepTargetAgentPtrOutputWithContext(context.Background())
+}
+
+func (i *onCallEscalationPolicyStepTargetAgentPtrType) ToOnCallEscalationPolicyStepTargetAgentPtrOutputWithContext(ctx context.Context) OnCallEscalationPolicyStepTargetAgentPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OnCallEscalationPolicyStepTargetAgentPtrOutput)
+}
+
+type OnCallEscalationPolicyStepTargetAgentOutput struct{ *pulumi.OutputState }
+
+func (OnCallEscalationPolicyStepTargetAgentOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OnCallEscalationPolicyStepTargetAgent)(nil)).Elem()
+}
+
+func (o OnCallEscalationPolicyStepTargetAgentOutput) ToOnCallEscalationPolicyStepTargetAgentOutput() OnCallEscalationPolicyStepTargetAgentOutput {
+	return o
+}
+
+func (o OnCallEscalationPolicyStepTargetAgentOutput) ToOnCallEscalationPolicyStepTargetAgentOutputWithContext(ctx context.Context) OnCallEscalationPolicyStepTargetAgentOutput {
+	return o
+}
+
+func (o OnCallEscalationPolicyStepTargetAgentOutput) ToOnCallEscalationPolicyStepTargetAgentPtrOutput() OnCallEscalationPolicyStepTargetAgentPtrOutput {
+	return o.ToOnCallEscalationPolicyStepTargetAgentPtrOutputWithContext(context.Background())
+}
+
+func (o OnCallEscalationPolicyStepTargetAgentOutput) ToOnCallEscalationPolicyStepTargetAgentPtrOutputWithContext(ctx context.Context) OnCallEscalationPolicyStepTargetAgentPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OnCallEscalationPolicyStepTargetAgent) *OnCallEscalationPolicyStepTargetAgent {
+		return &v
+	}).(OnCallEscalationPolicyStepTargetAgentPtrOutput)
+}
+
+// Server-defined display name for the agent target. This feature is in preview. Contact Datadog Support for access.
+func (o OnCallEscalationPolicyStepTargetAgentOutput) DisplayName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OnCallEscalationPolicyStepTargetAgent) *string { return v.DisplayName }).(pulumi.StringPtrOutput)
+}
+
+// The ID of this resource.
+func (o OnCallEscalationPolicyStepTargetAgentOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OnCallEscalationPolicyStepTargetAgent) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+type OnCallEscalationPolicyStepTargetAgentPtrOutput struct{ *pulumi.OutputState }
+
+func (OnCallEscalationPolicyStepTargetAgentPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OnCallEscalationPolicyStepTargetAgent)(nil)).Elem()
+}
+
+func (o OnCallEscalationPolicyStepTargetAgentPtrOutput) ToOnCallEscalationPolicyStepTargetAgentPtrOutput() OnCallEscalationPolicyStepTargetAgentPtrOutput {
+	return o
+}
+
+func (o OnCallEscalationPolicyStepTargetAgentPtrOutput) ToOnCallEscalationPolicyStepTargetAgentPtrOutputWithContext(ctx context.Context) OnCallEscalationPolicyStepTargetAgentPtrOutput {
+	return o
+}
+
+func (o OnCallEscalationPolicyStepTargetAgentPtrOutput) Elem() OnCallEscalationPolicyStepTargetAgentOutput {
+	return o.ApplyT(func(v *OnCallEscalationPolicyStepTargetAgent) OnCallEscalationPolicyStepTargetAgent {
+		if v != nil {
+			return *v
+		}
+		var ret OnCallEscalationPolicyStepTargetAgent
+		return ret
+	}).(OnCallEscalationPolicyStepTargetAgentOutput)
+}
+
+// Server-defined display name for the agent target. This feature is in preview. Contact Datadog Support for access.
+func (o OnCallEscalationPolicyStepTargetAgentPtrOutput) DisplayName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OnCallEscalationPolicyStepTargetAgent) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DisplayName
+	}).(pulumi.StringPtrOutput)
+}
+
+// The ID of this resource.
+func (o OnCallEscalationPolicyStepTargetAgentPtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OnCallEscalationPolicyStepTargetAgent) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
+	}).(pulumi.StringPtrOutput)
 }
 
 type OnCallScheduleLayer struct {
@@ -87265,187 +87430,6 @@ func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArra
 	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput)
 }
 
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySort struct {
-	// Aggregation used to sort the funnel groups.
-	Aggregation string `pulumi:"aggregation"`
-	// Metric to sort by.
-	Metric *string `pulumi:"metric"`
-	// Sort order for funnel groups. Valid values are `asc`, `desc`.
-	Order *string `pulumi:"order"`
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortArgs{...}
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortArgs struct {
-	// Aggregation used to sort the funnel groups.
-	Aggregation pulumi.StringInput `pulumi:"aggregation"`
-	// Metric to sort by.
-	Metric pulumi.StringPtrInput `pulumi:"metric"`
-	// Sort order for funnel groups. Valid values are `asc`, `desc`.
-	Order pulumi.StringPtrInput `pulumi:"order"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySort)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutput)
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutput).ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortArgs, PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtr and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrInput` via:
-//
-//	        PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput
-}
-
-type powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrType PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortArgs
-
-func PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtr(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortArgs) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrInput {
-	return (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrType)(v)
-}
-
-func (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySort)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySort)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput {
-	return o.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySort) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySort {
-		return &v
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput)
-}
-
-// Aggregation used to sort the funnel groups.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutput) Aggregation() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySort) string {
-		return v.Aggregation
-	}).(pulumi.StringOutput)
-}
-
-// Metric to sort by.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutput) Metric() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySort) *string {
-		return v.Metric
-	}).(pulumi.StringPtrOutput)
-}
-
-// Sort order for funnel groups. Valid values are `asc`, `desc`.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutput) Order() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySort) *string {
-		return v.Order
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySort)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput) Elem() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySort) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySort {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySort
-		return ret
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutput)
-}
-
-// Aggregation used to sort the funnel groups.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput) Aggregation() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySort) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Aggregation
-	}).(pulumi.StringPtrOutput)
-}
-
-// Metric to sort by.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput) Metric() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySort) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Metric
-	}).(pulumi.StringPtrOutput)
-}
-
-// Sort order for funnel groups. Valid values are `asc`, `desc`.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput) Order() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySort) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Order
-	}).(pulumi.StringPtrOutput)
-}
-
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArray{})
@@ -87576,6 +87560,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OnCallEscalationPolicyStepArrayInput)(nil)).Elem(), OnCallEscalationPolicyStepArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OnCallEscalationPolicyStepTargetInput)(nil)).Elem(), OnCallEscalationPolicyStepTargetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OnCallEscalationPolicyStepTargetArrayInput)(nil)).Elem(), OnCallEscalationPolicyStepTargetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OnCallEscalationPolicyStepTargetAgentInput)(nil)).Elem(), OnCallEscalationPolicyStepTargetAgentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OnCallEscalationPolicyStepTargetAgentPtrInput)(nil)).Elem(), OnCallEscalationPolicyStepTargetAgentArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OnCallScheduleLayerInput)(nil)).Elem(), OnCallScheduleLayerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OnCallScheduleLayerArrayInput)(nil)).Elem(), OnCallScheduleLayerArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OnCallScheduleLayerIntervalInput)(nil)).Elem(), OnCallScheduleLayerIntervalArgs{})
@@ -88432,8 +88418,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortArgs{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput{})
@@ -88563,6 +88547,8 @@ func init() {
 	pulumi.RegisterOutputType(OnCallEscalationPolicyStepArrayOutput{})
 	pulumi.RegisterOutputType(OnCallEscalationPolicyStepTargetOutput{})
 	pulumi.RegisterOutputType(OnCallEscalationPolicyStepTargetArrayOutput{})
+	pulumi.RegisterOutputType(OnCallEscalationPolicyStepTargetAgentOutput{})
+	pulumi.RegisterOutputType(OnCallEscalationPolicyStepTargetAgentPtrOutput{})
 	pulumi.RegisterOutputType(OnCallScheduleLayerOutput{})
 	pulumi.RegisterOutputType(OnCallScheduleLayerArrayOutput{})
 	pulumi.RegisterOutputType(OnCallScheduleLayerIntervalOutput{})
@@ -89419,6 +89405,4 @@ func init() {
 	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput{})
 	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput{})
 	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput{})
 }

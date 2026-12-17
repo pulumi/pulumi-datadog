@@ -21,6 +21,7 @@ class AiGatewayModelGroupArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
                  allow_fast_mode: pulumi.Input[Optional[_builtins.bool]] = None,
+                 expires_at: pulumi.Input[Optional[_builtins.str]] = None,
                  max_reasoning_level: pulumi.Input[Optional[_builtins.str]] = None,
                  model_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  provider_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
@@ -30,6 +31,7 @@ class AiGatewayModelGroupArgs:
 
         :param pulumi.Input[_builtins.str] name: Name of the model group.
         :param pulumi.Input[_builtins.bool] allow_fast_mode: Whether fast mode is allowed for the models and routing rules in the group. Defaults to `true`.
+        :param pulumi.Input[_builtins.str] expires_at: RFC 3339 time when the model group stops granting access, such as `2027-01-31T17:00:00Z`, for a time-limited trial. The API stores it in UTC at whole-second precision. It must be in the future when the model group is created; setting a past time on an existing model group expires it immediately. Remove the attribute to make the model group permanent again. Not supported on the default model group.
         :param pulumi.Input[_builtins.str] max_reasoning_level: Maximum reasoning level permitted for requests that use the group. No group-specific limit applies when unset. Valid values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] model_ids: IDs of individually selected model catalog entries. Individual selections do not include models added to a provider later.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] provider_ids: IDs of selected providers. A provider selection covers the provider's current and future models.
@@ -38,6 +40,8 @@ class AiGatewayModelGroupArgs:
         pulumi.set(__self__, "name", name)
         if allow_fast_mode is not None:
             pulumi.set(__self__, "allow_fast_mode", allow_fast_mode)
+        if expires_at is not None:
+            pulumi.set(__self__, "expires_at", expires_at)
         if max_reasoning_level is not None:
             pulumi.set(__self__, "max_reasoning_level", max_reasoning_level)
         if model_ids is not None:
@@ -70,6 +74,18 @@ class AiGatewayModelGroupArgs:
     @allow_fast_mode.setter
     def allow_fast_mode(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "allow_fast_mode", value)
+
+    @_builtins.property
+    @pulumi.getter(name="expiresAt")
+    def expires_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        RFC 3339 time when the model group stops granting access, such as `2027-01-31T17:00:00Z`, for a time-limited trial. The API stores it in UTC at whole-second precision. It must be in the future when the model group is created; setting a past time on an existing model group expires it immediately. Remove the attribute to make the model group permanent again. Not supported on the default model group.
+        """
+        return pulumi.get(self, "expires_at")
+
+    @expires_at.setter
+    def expires_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "expires_at", value)
 
     @_builtins.property
     @pulumi.getter(name="maxReasoningLevel")
@@ -124,6 +140,8 @@ class AiGatewayModelGroupArgs:
 class _AiGatewayModelGroupState:
     def __init__(__self__, *,
                  allow_fast_mode: pulumi.Input[Optional[_builtins.bool]] = None,
+                 expired: pulumi.Input[Optional[_builtins.bool]] = None,
+                 expires_at: pulumi.Input[Optional[_builtins.str]] = None,
                  max_reasoning_level: pulumi.Input[Optional[_builtins.str]] = None,
                  model_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -133,6 +151,8 @@ class _AiGatewayModelGroupState:
         Input properties used for looking up and filtering AiGatewayModelGroup resources.
 
         :param pulumi.Input[_builtins.bool] allow_fast_mode: Whether fast mode is allowed for the models and routing rules in the group. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] expired: Whether `expires_at` has passed. An expired model group grants no access until `expires_at` is moved or removed.
+        :param pulumi.Input[_builtins.str] expires_at: RFC 3339 time when the model group stops granting access, such as `2027-01-31T17:00:00Z`, for a time-limited trial. The API stores it in UTC at whole-second precision. It must be in the future when the model group is created; setting a past time on an existing model group expires it immediately. Remove the attribute to make the model group permanent again. Not supported on the default model group.
         :param pulumi.Input[_builtins.str] max_reasoning_level: Maximum reasoning level permitted for requests that use the group. No group-specific limit applies when unset. Valid values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] model_ids: IDs of individually selected model catalog entries. Individual selections do not include models added to a provider later.
         :param pulumi.Input[_builtins.str] name: Name of the model group.
@@ -141,6 +161,10 @@ class _AiGatewayModelGroupState:
         """
         if allow_fast_mode is not None:
             pulumi.set(__self__, "allow_fast_mode", allow_fast_mode)
+        if expired is not None:
+            pulumi.set(__self__, "expired", expired)
+        if expires_at is not None:
+            pulumi.set(__self__, "expires_at", expires_at)
         if max_reasoning_level is not None:
             pulumi.set(__self__, "max_reasoning_level", max_reasoning_level)
         if model_ids is not None:
@@ -163,6 +187,30 @@ class _AiGatewayModelGroupState:
     @allow_fast_mode.setter
     def allow_fast_mode(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "allow_fast_mode", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def expired(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether `expires_at` has passed. An expired model group grants no access until `expires_at` is moved or removed.
+        """
+        return pulumi.get(self, "expired")
+
+    @expired.setter
+    def expired(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "expired", value)
+
+    @_builtins.property
+    @pulumi.getter(name="expiresAt")
+    def expires_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        RFC 3339 time when the model group stops granting access, such as `2027-01-31T17:00:00Z`, for a time-limited trial. The API stores it in UTC at whole-second precision. It must be in the future when the model group is created; setting a past time on an existing model group expires it immediately. Remove the attribute to make the model group permanent again. Not supported on the default model group.
+        """
+        return pulumi.get(self, "expires_at")
+
+    @expires_at.setter
+    def expires_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "expires_at", value)
 
     @_builtins.property
     @pulumi.getter(name="maxReasoningLevel")
@@ -232,6 +280,7 @@ class AiGatewayModelGroup(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  allow_fast_mode: pulumi.Input[Optional[_builtins.bool]] = None,
+                 expires_at: pulumi.Input[Optional[_builtins.str]] = None,
                  max_reasoning_level: pulumi.Input[Optional[_builtins.str]] = None,
                  model_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -257,6 +306,12 @@ class AiGatewayModelGroup(pulumi.CustomResource):
             routing_rule_slugs=["coding-route"],
             allow_fast_mode=False,
             max_reasoning_level="high")
+        # A time-limited trial: the model group stops granting access at expires_at.
+        # Remove expires_at to make it permanent, or move it to extend the trial.
+        trial = datadog.AiGatewayModelGroup("trial",
+            name="Opus trial",
+            provider_ids=[3],
+            expires_at="2027-01-31T17:00:00Z")
         ```
 
         ## Import
@@ -271,6 +326,7 @@ class AiGatewayModelGroup(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] allow_fast_mode: Whether fast mode is allowed for the models and routing rules in the group. Defaults to `true`.
+        :param pulumi.Input[_builtins.str] expires_at: RFC 3339 time when the model group stops granting access, such as `2027-01-31T17:00:00Z`, for a time-limited trial. The API stores it in UTC at whole-second precision. It must be in the future when the model group is created; setting a past time on an existing model group expires it immediately. Remove the attribute to make the model group permanent again. Not supported on the default model group.
         :param pulumi.Input[_builtins.str] max_reasoning_level: Maximum reasoning level permitted for requests that use the group. No group-specific limit applies when unset. Valid values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] model_ids: IDs of individually selected model catalog entries. Individual selections do not include models added to a provider later.
         :param pulumi.Input[_builtins.str] name: Name of the model group.
@@ -302,6 +358,12 @@ class AiGatewayModelGroup(pulumi.CustomResource):
             routing_rule_slugs=["coding-route"],
             allow_fast_mode=False,
             max_reasoning_level="high")
+        # A time-limited trial: the model group stops granting access at expires_at.
+        # Remove expires_at to make it permanent, or move it to extend the trial.
+        trial = datadog.AiGatewayModelGroup("trial",
+            name="Opus trial",
+            provider_ids=[3],
+            expires_at="2027-01-31T17:00:00Z")
         ```
 
         ## Import
@@ -329,6 +391,7 @@ class AiGatewayModelGroup(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  allow_fast_mode: pulumi.Input[Optional[_builtins.bool]] = None,
+                 expires_at: pulumi.Input[Optional[_builtins.str]] = None,
                  max_reasoning_level: pulumi.Input[Optional[_builtins.str]] = None,
                  model_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -344,6 +407,7 @@ class AiGatewayModelGroup(pulumi.CustomResource):
             __props__ = AiGatewayModelGroupArgs.__new__(AiGatewayModelGroupArgs)
 
             __props__.__dict__["allow_fast_mode"] = allow_fast_mode
+            __props__.__dict__["expires_at"] = expires_at
             __props__.__dict__["max_reasoning_level"] = max_reasoning_level
             __props__.__dict__["model_ids"] = model_ids
             if name is None and not opts.urn:
@@ -351,6 +415,7 @@ class AiGatewayModelGroup(pulumi.CustomResource):
             __props__.__dict__["name"] = name
             __props__.__dict__["provider_ids"] = provider_ids
             __props__.__dict__["routing_rule_slugs"] = routing_rule_slugs
+            __props__.__dict__["expired"] = None
         super(AiGatewayModelGroup, __self__).__init__(
             'datadog:index/aiGatewayModelGroup:AiGatewayModelGroup',
             resource_name,
@@ -362,6 +427,8 @@ class AiGatewayModelGroup(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             allow_fast_mode: pulumi.Input[Optional[_builtins.bool]] = None,
+            expired: pulumi.Input[Optional[_builtins.bool]] = None,
+            expires_at: pulumi.Input[Optional[_builtins.str]] = None,
             max_reasoning_level: pulumi.Input[Optional[_builtins.str]] = None,
             model_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -375,6 +442,8 @@ class AiGatewayModelGroup(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] allow_fast_mode: Whether fast mode is allowed for the models and routing rules in the group. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] expired: Whether `expires_at` has passed. An expired model group grants no access until `expires_at` is moved or removed.
+        :param pulumi.Input[_builtins.str] expires_at: RFC 3339 time when the model group stops granting access, such as `2027-01-31T17:00:00Z`, for a time-limited trial. The API stores it in UTC at whole-second precision. It must be in the future when the model group is created; setting a past time on an existing model group expires it immediately. Remove the attribute to make the model group permanent again. Not supported on the default model group.
         :param pulumi.Input[_builtins.str] max_reasoning_level: Maximum reasoning level permitted for requests that use the group. No group-specific limit applies when unset. Valid values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] model_ids: IDs of individually selected model catalog entries. Individual selections do not include models added to a provider later.
         :param pulumi.Input[_builtins.str] name: Name of the model group.
@@ -386,6 +455,8 @@ class AiGatewayModelGroup(pulumi.CustomResource):
         __props__ = _AiGatewayModelGroupState.__new__(_AiGatewayModelGroupState)
 
         __props__.__dict__["allow_fast_mode"] = allow_fast_mode
+        __props__.__dict__["expired"] = expired
+        __props__.__dict__["expires_at"] = expires_at
         __props__.__dict__["max_reasoning_level"] = max_reasoning_level
         __props__.__dict__["model_ids"] = model_ids
         __props__.__dict__["name"] = name
@@ -397,6 +468,8 @@ class AiGatewayModelGroup(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             allow_fast_mode: pulumi.Input[Optional[_builtins.bool]] = None,
+            expired: pulumi.Input[Optional[_builtins.bool]] = None,
+            expires_at: pulumi.Input[Optional[_builtins.str]] = None,
             max_reasoning_level: pulumi.Input[Optional[_builtins.str]] = None,
             model_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -404,6 +477,8 @@ class AiGatewayModelGroup(pulumi.CustomResource):
             routing_rule_slugs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["allowFastMode"] = allow_fast_mode
+        __props__["expired"] = expired
+        __props__["expiresAt"] = expires_at
         __props__["maxReasoningLevel"] = max_reasoning_level
         __props__["modelIds"] = model_ids
         __props__["name"] = name
@@ -418,6 +493,22 @@ class AiGatewayModelGroup(pulumi.CustomResource):
         Whether fast mode is allowed for the models and routing rules in the group. Defaults to `true`.
         """
         return pulumi.get(self, "allow_fast_mode")
+
+    @_builtins.property
+    @pulumi.getter
+    def expired(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Whether `expires_at` has passed. An expired model group grants no access until `expires_at` is moved or removed.
+        """
+        return pulumi.get(self, "expired")
+
+    @_builtins.property
+    @pulumi.getter(name="expiresAt")
+    def expires_at(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        RFC 3339 time when the model group stops granting access, such as `2027-01-31T17:00:00Z`, for a time-limited trial. The API stores it in UTC at whole-second precision. It must be in the future when the model group is created; setting a past time on an existing model group expires it immediately. Remove the attribute to make the model group permanent again. Not supported on the default model group.
+        """
+        return pulumi.get(self, "expires_at")
 
     @_builtins.property
     @pulumi.getter(name="maxReasoningLevel")

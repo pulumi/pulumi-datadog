@@ -16,16 +16,22 @@ public final class MonitorVariablesDataJobsQueryMonitorOptionsArgs extends com.p
     public static final MonitorVariablesDataJobsQueryMonitorOptionsArgs Empty = new MonitorVariablesDataJobsQueryMonitorOptionsArgs();
 
     /**
-     * Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failedRuns` monitors with the `aastra` query dialect, a `&gt; 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled.
+     * Deprecated compatibility option retained for existing configurations. Has no effect without organization-level enablement; contact Datadog Support before new use. Preserve existing values until a coordinated migration is available. Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failedRuns` monitors with the `aastra` query dialect, a `&gt; 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled. **Deprecated.** Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.
+     * 
+     * @deprecated Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.
      * 
      */
+    @Deprecated
     @Import(name="alertOnEveryFailure")
     private @Nullable Output<Boolean> alertOnEveryFailure;
 
     /**
-     * @return Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failedRuns` monitors with the `aastra` query dialect, a `&gt; 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled.
+     * @return Deprecated compatibility option retained for existing configurations. Has no effect without organization-level enablement; contact Datadog Support before new use. Preserve existing values until a coordinated migration is available. Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failedRuns` monitors with the `aastra` query dialect, a `&gt; 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled. **Deprecated.** Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.
+     * 
+     * @deprecated Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.
      * 
      */
+    @Deprecated
     public Optional<Output<Boolean>> alertOnEveryFailure() {
         return Optional.ofNullable(this.alertOnEveryFailure);
     }
@@ -55,22 +61,28 @@ public final class MonitorVariablesDataJobsQueryMonitorOptionsArgs extends com.p
         }
 
         /**
-         * @param alertOnEveryFailure Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failedRuns` monitors with the `aastra` query dialect, a `&gt; 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled.
+         * @param alertOnEveryFailure Deprecated compatibility option retained for existing configurations. Has no effect without organization-level enablement; contact Datadog Support before new use. Preserve existing values until a coordinated migration is available. Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failedRuns` monitors with the `aastra` query dialect, a `&gt; 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled. **Deprecated.** Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.
          * 
          * @return builder
          * 
+         * @deprecated Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.
+         * 
          */
+        @Deprecated
         public Builder alertOnEveryFailure(@Nullable Output<Boolean> alertOnEveryFailure) {
             $.alertOnEveryFailure = alertOnEveryFailure;
             return this;
         }
 
         /**
-         * @param alertOnEveryFailure Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failedRuns` monitors with the `aastra` query dialect, a `&gt; 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled.
+         * @param alertOnEveryFailure Deprecated compatibility option retained for existing configurations. Has no effect without organization-level enablement; contact Datadog Support before new use. Preserve existing values until a coordinated migration is available. Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failedRuns` monitors with the `aastra` query dialect, a `&gt; 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled. **Deprecated.** Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.
          * 
          * @return builder
          * 
+         * @deprecated Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.
+         * 
          */
+        @Deprecated
         public Builder alertOnEveryFailure(Boolean alertOnEveryFailure) {
             return alertOnEveryFailure(Output.of(alertOnEveryFailure));
         }

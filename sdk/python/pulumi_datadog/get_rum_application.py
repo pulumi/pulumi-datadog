@@ -93,7 +93,7 @@ class GetRumApplicationResult:
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Type of the RUM application. Supported values are `browser`, `ios`, `android`, `react-native`, `flutter`.
+        Type of the RUM application. Supported values are `browser`, `ios`, `android`, `react-native`, `flutter`, `roku`, `electron`, `unity`, `kotlin-multiplatform`, `react`, `nextjs`, `angular`, `vuejs`, `nuxt`, `tanstack`, `maui`, `salesforce-lwc`, `shopify`, `cpp`, `unreal`.
         """
         return pulumi.get(self, "type")
 

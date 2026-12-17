@@ -14,14 +14,17 @@ namespace Pulumi.Datadog.Outputs
     public sealed class MonitorVariablesDataJobsQueryMonitorOptions
     {
         /// <summary>
-        /// Alert separately for each failed run instead of on the count of trailing failures. Only supported for `FailedRuns` monitors with the `Aastra` query dialect, a `&gt; 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled.
+        /// Deprecated compatibility option retained for existing configurations. Has no effect without organization-level enablement; contact Datadog Support before new use. Preserve existing values until a coordinated migration is available. Alert separately for each failed run instead of on the count of trailing failures. Only supported for `FailedRuns` monitors with the `Aastra` query dialect, a `&gt; 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled. **Deprecated.** Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.
         /// </summary>
+        [Obsolete(@"Retained for compatibility. Contact Datadog Support before new use; organization-level enablement is required. Preserve existing values until a coordinated migration is available.")]
         public readonly bool? AlertOnEveryFailure;
 
         [OutputConstructor]
         private MonitorVariablesDataJobsQueryMonitorOptions(bool? alertOnEveryFailure)
         {
+#pragma warning disable CS0618
             AlertOnEveryFailure = alertOnEveryFailure;
+#pragma warning restore CS0618
         }
     }
 }

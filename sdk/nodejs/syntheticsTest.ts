@@ -469,6 +469,44 @@ import * as utilities from "./utilities";
  *             },
  *         },
  *         {
+ *             name: "Click on the login button",
+ *             type: "click",
+ *             params: {
+ *                 elementUserLocator: {
+ *                     failTestOnCannotLocate: true,
+ *                     value: {
+ *                         type: "css",
+ *                         value: "#login-button",
+ *                     },
+ *                 },
+ *             },
+ *         },
+ *         {
+ *             name: "Type a username",
+ *             type: "typeText",
+ *             params: {
+ *                 value: "john.doe",
+ *                 elementUserLocator: {
+ *                     value: {
+ *                         type: "xpath",
+ *                         value: "//input[@name='username']",
+ *                     },
+ *                 },
+ *             },
+ *         },
+ *         {
+ *             name: "Click on the submit button",
+ *             type: "click",
+ *             params: {
+ *                 element: JSON.stringify({
+ *                     multiLocator: {
+ *                         ab: "/*[local-name()=\"html\"][1]/*[local-name()=\"body\"][1]/*[local-name()=\"button\"][1]",
+ *                         co: "[{\"text\":\"submit\",\"textType\":\"directText\"}]",
+ *                     },
+ *                 }),
+ *             },
+ *         },
+ *         {
  *             name: "Test a downloaded file",
  *             type: "assertFileDownload",
  *             params: {
@@ -500,15 +538,6 @@ import * as utilities from "./utilities";
  *                         value: "#simple-file-upload",
  *                     },
  *                 },
- *                 element: JSON.stringify({
- *                     userLocator: {
- *                         failTestOnCannotLocate: true,
- *                         values: [{
- *                             type: "css",
- *                             value: "#simple-file-upload",
- *                         }],
- *                     },
- *                 }),
  *             },
  *         },
  *         {
@@ -577,6 +606,20 @@ import * as utilities from "./utilities";
  *                 dragDropOptions: {
  *                     delay: 100,
  *                 },
+ *             },
+ *         },
+ *         {
+ *             name: "Check that the video keeps playing",
+ *             type: "assertVideoPlaying",
+ *             params: {
+ *                 elementUserLocator: {
+ *                     value: {
+ *                         type: "css",
+ *                         value: "video",
+ *                     },
+ *                 },
+ *                 keepPlayingFor: 10,
+ *                 freezeThreshold: 1.5,
  *             },
  *         },
  *     ],

@@ -13,10 +13,189 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
 
 __all__ = [
+    'IntegrationOpenaiAccountAuthentication',
+    'IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth',
+    'IntegrationOpenaiAccountSettings',
     'IntegrationResourceProviderConfig',
 ]
+
+@pulumi.output_type
+class IntegrationOpenaiAccountAuthentication(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "azureOpenAiIntegrationAccountBearerTokenAuth":
+            suggest = "azure_open_ai_integration_account_bearer_token_auth"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationOpenaiAccountAuthentication. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationOpenaiAccountAuthentication.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationOpenaiAccountAuthentication.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 azure_open_ai_integration_account_bearer_token_auth: Optional['outputs.IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth'] = None):
+        """
+        :param 'IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuthArgs' azure_open_ai_integration_account_bearer_token_auth: The bearer token authentication method configured on the account.
+        """
+        if azure_open_ai_integration_account_bearer_token_auth is not None:
+            pulumi.set(__self__, "azure_open_ai_integration_account_bearer_token_auth", azure_open_ai_integration_account_bearer_token_auth)
+
+    @_builtins.property
+    @pulumi.getter(name="azureOpenAiIntegrationAccountBearerTokenAuth")
+    def azure_open_ai_integration_account_bearer_token_auth(self) -> Optional['outputs.IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth']:
+        """
+        The bearer token authentication method configured on the account.
+        """
+        return pulumi.get(self, "azure_open_ai_integration_account_bearer_token_auth")
+
+
+@pulumi.output_type
+class IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "authType":
+            suggest = "auth_type"
+        elif key == "tokenWo":
+            suggest = "token_wo"
+        elif key == "tokenWoVersion":
+            suggest = "token_wo_version"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationOpenaiAccountAuthenticationAzureOpenAiIntegrationAccountBearerTokenAuth.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 auth_type: Optional[_builtins.str] = None,
+                 token: Optional[_builtins.str] = None,
+                 token_wo: Optional[_builtins.str] = None,
+                 token_wo_version: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str auth_type: The authentication method type. Valid values are `bearer_token`. Defaults to `"bearer_token"`.
+        :param _builtins.str token: Key 1 or Key 2 of the Azure OpenAI resource, found in the Azure portal under **Resource Management > Keys and Endpoint**. Exactly one of `token` or `token_wo` must be set. Prefer `token_wo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+        :param _builtins.str token_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Key 1 or Key 2 of the Azure OpenAI resource, found in the Azure portal under **Resource Management > Keys and Endpoint**. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+        :param _builtins.str token_wo_version: Version trigger for token_wo rotation. String length must be at least 1.
+        """
+        if auth_type is not None:
+            pulumi.set(__self__, "auth_type", auth_type)
+        if token is not None:
+            pulumi.set(__self__, "token", token)
+        if token_wo is not None:
+            pulumi.set(__self__, "token_wo", token_wo)
+        if token_wo_version is not None:
+            pulumi.set(__self__, "token_wo_version", token_wo_version)
+
+    @_builtins.property
+    @pulumi.getter(name="authType")
+    def auth_type(self) -> Optional[_builtins.str]:
+        """
+        The authentication method type. Valid values are `bearer_token`. Defaults to `"bearer_token"`.
+        """
+        return pulumi.get(self, "auth_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def token(self) -> Optional[_builtins.str]:
+        """
+        Key 1 or Key 2 of the Azure OpenAI resource, found in the Azure portal under **Resource Management > Keys and Endpoint**. Exactly one of `token` or `token_wo` must be set. Prefer `token_wo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+        """
+        return pulumi.get(self, "token")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenWo")
+    def token_wo(self) -> Optional[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Key 1 or Key 2 of the Azure OpenAI resource, found in the Azure portal under **Resource Management > Keys and Endpoint**. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+        """
+        return pulumi.get(self, "token_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenWoVersion")
+    def token_wo_version(self) -> Optional[_builtins.str]:
+        """
+        Version trigger for token_wo rotation. String length must be at least 1.
+        """
+        return pulumi.get(self, "token_wo_version")
+
+
+@pulumi.output_type
+class IntegrationOpenaiAccountSettings(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "deploymentId":
+            suggest = "deployment_id"
+        elif key == "modelVersion":
+            suggest = "model_version"
+        elif key == "resourceId":
+            suggest = "resource_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationOpenaiAccountSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationOpenaiAccountSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationOpenaiAccountSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 deployment_id: _builtins.str,
+                 model_version: _builtins.str,
+                 resource_id: _builtins.str):
+        """
+        :param _builtins.str deployment_id: Name of the Azure OpenAI model deployment that Datadog calls for evaluations. The deployed model must support structured output.
+        :param _builtins.str model_version: Azure OpenAI API version used, as in the `api-version` query parameter of the deployment's Target URI.
+        :param _builtins.str resource_id: Name of the Azure OpenAI resource, as in `https://<resource-name>.openai.azure.com`.
+        """
+        pulumi.set(__self__, "deployment_id", deployment_id)
+        pulumi.set(__self__, "model_version", model_version)
+        pulumi.set(__self__, "resource_id", resource_id)
+
+    @_builtins.property
+    @pulumi.getter(name="deploymentId")
+    def deployment_id(self) -> _builtins.str:
+        """
+        Name of the Azure OpenAI model deployment that Datadog calls for evaluations. The deployed model must support structured output.
+        """
+        return pulumi.get(self, "deployment_id")
+
+    @_builtins.property
+    @pulumi.getter(name="modelVersion")
+    def model_version(self) -> _builtins.str:
+        """
+        Azure OpenAI API version used, as in the `api-version` query parameter of the deployment's Target URI.
+        """
+        return pulumi.get(self, "model_version")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceId")
+    def resource_id(self) -> _builtins.str:
+        """
+        Name of the Azure OpenAI resource, as in `https://<resource-name>.openai.azure.com`.
+        """
+        return pulumi.get(self, "resource_id")
+
 
 @pulumi.output_type
 class IntegrationResourceProviderConfig(dict):

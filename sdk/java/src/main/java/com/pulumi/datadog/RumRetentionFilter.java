@@ -10,6 +10,7 @@ import com.pulumi.core.internal.Codegen;
 import com.pulumi.datadog.RumRetentionFilterArgs;
 import com.pulumi.datadog.Utilities;
 import com.pulumi.datadog.inputs.RumRetentionFilterState;
+import com.pulumi.datadog.outputs.RumRetentionFilterCrossProductSampling;
 import java.lang.Boolean;
 import java.lang.Double;
 import java.lang.String;
@@ -29,6 +30,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.datadog.RumRetentionFilter;
  * import com.pulumi.datadog.RumRetentionFilterArgs;
+ * import com.pulumi.datadog.inputs.RumRetentionFilterCrossProductSamplingArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -50,6 +52,10 @@ import javax.annotation.Nullable;
  *             .sampleRate(41.0)
  *             .query("}{@literal @}{@code session.has_replay:true")
  *             .enabled(false)
+ *             .crossProductSampling(RumRetentionFilterCrossProductSamplingArgs.builder()
+ *                 .trace_enabled(true)
+ *                 .trace_sample_rate(25)
+ *                 .build())
  *             .build());
  * 
  *     }}{@code
@@ -81,6 +87,20 @@ public class RumRetentionFilter extends com.pulumi.resources.CustomResource {
      */
     public Output<String> applicationId() {
         return this.applicationId;
+    }
+    /**
+     * Cross-product sampling settings for the retention filter. Omitting the block, or leaving one of its fields unset, keeps the live value. A new retention filter starts with `traceEnabled = false` and `traceSampleRate = 100`.
+     * 
+     */
+    @Export(name="crossProductSampling", refs={RumRetentionFilterCrossProductSampling.class}, tree="[0]")
+    private Output<RumRetentionFilterCrossProductSampling> crossProductSampling;
+
+    /**
+     * @return Cross-product sampling settings for the retention filter. Omitting the block, or leaving one of its fields unset, keeps the live value. A new retention filter starts with `traceEnabled = false` and `traceSampleRate = 100`.
+     * 
+     */
+    public Output<RumRetentionFilterCrossProductSampling> crossProductSampling() {
+        return this.crossProductSampling;
     }
     /**
      * Whether the retention filter is to be enabled. Defaults to `true`.

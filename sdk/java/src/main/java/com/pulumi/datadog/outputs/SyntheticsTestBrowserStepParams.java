@@ -9,6 +9,7 @@ import com.pulumi.datadog.outputs.SyntheticsTestBrowserStepParamsElementUserLoca
 import com.pulumi.datadog.outputs.SyntheticsTestBrowserStepParamsPattern;
 import com.pulumi.datadog.outputs.SyntheticsTestBrowserStepParamsVariable;
 import java.lang.Boolean;
+import java.lang.Double;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
@@ -59,12 +60,12 @@ public final class SyntheticsTestBrowserStepParams {
      */
     private @Nullable SyntheticsTestBrowserStepParamsDragDropOptions dragDropOptions;
     /**
-     * @return Element to use for the step, JSON encoded string. Refer to the examples for a usage example showing the schema.
+     * @return Element to use for the step, as a JSON encoded string. Use it to import an element recorded with the browser test recorder, including its `multiLocator`. Steps that interact with an element (for example `click`, `typeText`, `hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `element` or `elementUserLocator`. Refer to the examples for a usage example showing the schema.
      * 
      */
     private @Nullable String element;
     /**
-     * @return Custom user selector to use for the step.
+     * @return Custom user selector (CSS or XPath) to use for the step. This is a shortcut to target an element with your own selector, without a recorded element. Steps that interact with an element (for example `click`, `typeText`, `hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `elementUserLocator` or `element`.
      * 
      */
     private @Nullable SyntheticsTestBrowserStepParamsElementUserLocator elementUserLocator;
@@ -83,6 +84,16 @@ public final class SyntheticsTestBrowserStepParams {
      * 
      */
     private @Nullable String files;
+    /**
+     * @return For an &#34;assert video playing&#34; step, how long in seconds the video can stay frozen before the step fails, from 0.5 to 60. Only used when `keepPlayingFor` is greater than 0. Defaults to 1 second.
+     * 
+     */
+    private @Nullable Double freezeThreshold;
+    /**
+     * @return For an &#34;assert video playing&#34; step, how long in whole seconds the video must keep playing, from 0 to 60. When 0 or unset, the step only checks that the video is playing.
+     * 
+     */
+    private @Nullable Integer keepPlayingFor;
     /**
      * @return Modifier to use for a &#34;press key&#34; step.
      * 
@@ -197,14 +208,14 @@ public final class SyntheticsTestBrowserStepParams {
         return Optional.ofNullable(this.dragDropOptions);
     }
     /**
-     * @return Element to use for the step, JSON encoded string. Refer to the examples for a usage example showing the schema.
+     * @return Element to use for the step, as a JSON encoded string. Use it to import an element recorded with the browser test recorder, including its `multiLocator`. Steps that interact with an element (for example `click`, `typeText`, `hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `element` or `elementUserLocator`. Refer to the examples for a usage example showing the schema.
      * 
      */
     public Optional<String> element() {
         return Optional.ofNullable(this.element);
     }
     /**
-     * @return Custom user selector to use for the step.
+     * @return Custom user selector (CSS or XPath) to use for the step. This is a shortcut to target an element with your own selector, without a recorded element. Steps that interact with an element (for example `click`, `typeText`, `hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `elementUserLocator` or `element`.
      * 
      */
     public Optional<SyntheticsTestBrowserStepParamsElementUserLocator> elementUserLocator() {
@@ -230,6 +241,20 @@ public final class SyntheticsTestBrowserStepParams {
      */
     public Optional<String> files() {
         return Optional.ofNullable(this.files);
+    }
+    /**
+     * @return For an &#34;assert video playing&#34; step, how long in seconds the video can stay frozen before the step fails, from 0.5 to 60. Only used when `keepPlayingFor` is greater than 0. Defaults to 1 second.
+     * 
+     */
+    public Optional<Double> freezeThreshold() {
+        return Optional.ofNullable(this.freezeThreshold);
+    }
+    /**
+     * @return For an &#34;assert video playing&#34; step, how long in whole seconds the video must keep playing, from 0 to 60. When 0 or unset, the step only checks that the video is playing.
+     * 
+     */
+    public Optional<Integer> keepPlayingFor() {
+        return Optional.ofNullable(this.keepPlayingFor);
     }
     /**
      * @return Modifier to use for a &#34;press key&#34; step.
@@ -331,6 +356,8 @@ public final class SyntheticsTestBrowserStepParams {
         private @Nullable String email;
         private @Nullable String file;
         private @Nullable String files;
+        private @Nullable Double freezeThreshold;
+        private @Nullable Integer keepPlayingFor;
         private @Nullable List<String> modifiers;
         private @Nullable SyntheticsTestBrowserStepParamsPattern pattern;
         private @Nullable String playingTabId;
@@ -358,6 +385,8 @@ public final class SyntheticsTestBrowserStepParams {
     	      this.email = defaults.email;
     	      this.file = defaults.file;
     	      this.files = defaults.files;
+    	      this.freezeThreshold = defaults.freezeThreshold;
+    	      this.keepPlayingFor = defaults.keepPlayingFor;
     	      this.modifiers = defaults.modifiers;
     	      this.pattern = defaults.pattern;
     	      this.playingTabId = defaults.playingTabId;
@@ -450,6 +479,18 @@ public final class SyntheticsTestBrowserStepParams {
             return this;
         }
         @CustomType.Setter
+        public Builder freezeThreshold(@Nullable Double freezeThreshold) {
+
+            this.freezeThreshold = freezeThreshold;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder keepPlayingFor(@Nullable Integer keepPlayingFor) {
+
+            this.keepPlayingFor = keepPlayingFor;
+            return this;
+        }
+        @CustomType.Setter
         public Builder modifiers(@Nullable List<String> modifiers) {
 
             this.modifiers = modifiers;
@@ -533,6 +574,8 @@ public final class SyntheticsTestBrowserStepParams {
             _resultValue.email = email;
             _resultValue.file = file;
             _resultValue.files = files;
+            _resultValue.freezeThreshold = freezeThreshold;
+            _resultValue.keepPlayingFor = keepPlayingFor;
             _resultValue.modifiers = modifiers;
             _resultValue.pattern = pattern;
             _resultValue.playingTabId = playingTabId;

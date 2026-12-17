@@ -13,6 +13,127 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBy struct {
+	// The event facet.
+	Facet string `pulumi:"facet"`
+	// The number of groups to return.
+	Limit *int `pulumi:"limit"`
+	// The options for sorting group by results.
+	Sort *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySort `pulumi:"sort"`
+}
+
+// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArgs and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByInput` via:
+//
+//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArgs{...}
+type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutput
+	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutput
+}
+
+type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArgs struct {
+	// The event facet.
+	Facet pulumi.StringInput `pulumi:"facet"`
+	// The number of groups to return.
+	Limit pulumi.IntPtrInput `pulumi:"limit"`
+	// The options for sorting group by results.
+	Sort PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrInput `pulumi:"sort"`
+}
+
+func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBy)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutput {
+	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutput)
+}
+
+// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArray and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayInput` via:
+//
+//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArray{ PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArgs{...} }
+type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayOutput
+	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayOutput
+}
+
+type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArray []PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByInput
+
+func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBy)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArray) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayOutput {
+	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArray) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayOutput)
+}
+
+type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBy)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutput {
+	return o
+}
+
+// The event facet.
+func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutput) Facet() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBy) string {
+		return v.Facet
+	}).(pulumi.StringOutput)
+}
+
+// The number of groups to return.
+func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutput) Limit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBy) *int {
+		return v.Limit
+	}).(pulumi.IntPtrOutput)
+}
+
+// The options for sorting group by results.
+func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutput) Sort() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBy) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySort {
+		return v.Sort
+	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBySortPtrOutput)
+}
+
+type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBy)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBy {
+		return vs[0].([]PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBy)[vs[1].(int)]
+	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutput)
+}
+
 type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFields struct {
 	// List of event facets to group by.
 	Fields []string `pulumi:"fields"`
@@ -89485,226 +89606,9 @@ func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutpu
 	}).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutput)
 }
 
-type PowerpackWidgetTimeseriesDefinitionRequestAuditQuery struct {
-	// `computeQuery` or `multiCompute` is required. The map keys are listed below.
-	ComputeQuery *PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQuery `pulumi:"computeQuery"`
-	// Multiple `groupBy` blocks are allowed using the structure below.
-	GroupBies []PowerpackWidgetTimeseriesDefinitionRequestAuditQueryGroupBy `pulumi:"groupBies"`
-	// The name of the index to query.
-	Index string `pulumi:"index"`
-	// `computeQuery` or `multiCompute` is required. Multiple `multiCompute` blocks are allowed using the structure below.
-	MultiComputes []PowerpackWidgetTimeseriesDefinitionRequestAuditQueryMultiCompute `pulumi:"multiComputes"`
-	// The search query to use.
-	SearchQuery *string `pulumi:"searchQuery"`
-}
-
-// PowerpackWidgetTimeseriesDefinitionRequestAuditQueryInput is an input type that accepts PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs and PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput values.
-// You can construct a concrete instance of `PowerpackWidgetTimeseriesDefinitionRequestAuditQueryInput` via:
-//
-//	PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs{...}
-type PowerpackWidgetTimeseriesDefinitionRequestAuditQueryInput interface {
-	pulumi.Input
-
-	ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput
-	ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutputWithContext(context.Context) PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput
-}
-
-type PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs struct {
-	// `computeQuery` or `multiCompute` is required. The map keys are listed below.
-	ComputeQuery PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQueryPtrInput `pulumi:"computeQuery"`
-	// Multiple `groupBy` blocks are allowed using the structure below.
-	GroupBies PowerpackWidgetTimeseriesDefinitionRequestAuditQueryGroupByArrayInput `pulumi:"groupBies"`
-	// The name of the index to query.
-	Index pulumi.StringInput `pulumi:"index"`
-	// `computeQuery` or `multiCompute` is required. Multiple `multiCompute` blocks are allowed using the structure below.
-	MultiComputes PowerpackWidgetTimeseriesDefinitionRequestAuditQueryMultiComputeArrayInput `pulumi:"multiComputes"`
-	// The search query to use.
-	SearchQuery pulumi.StringPtrInput `pulumi:"searchQuery"`
-}
-
-func (PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestAuditQuery)(nil)).Elem()
-}
-
-func (i PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs) ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput {
-	return i.ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutputWithContext(context.Background())
-}
-
-func (i PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs) ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput)
-}
-
-func (i PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs) ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput {
-	return i.ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs) ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput).ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutputWithContext(ctx)
-}
-
-// PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrInput is an input type that accepts PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs, PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtr and PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput values.
-// You can construct a concrete instance of `PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrInput` via:
-//
-//	        PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput
-	ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutputWithContext(context.Context) PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput
-}
-
-type powerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrType PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs
-
-func PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtr(v *PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs) PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrInput {
-	return (*powerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrType)(v)
-}
-
-func (*powerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackWidgetTimeseriesDefinitionRequestAuditQuery)(nil)).Elem()
-}
-
-func (i *powerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrType) ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput {
-	return i.ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrType) ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput)
-}
-
-type PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput struct{ *pulumi.OutputState }
-
-func (PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestAuditQuery)(nil)).Elem()
-}
-
-func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput) ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput {
-	return o
-}
-
-func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput) ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput {
-	return o
-}
-
-func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput) ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput {
-	return o.ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput) ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackWidgetTimeseriesDefinitionRequestAuditQuery) *PowerpackWidgetTimeseriesDefinitionRequestAuditQuery {
-		return &v
-	}).(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput)
-}
-
-// `computeQuery` or `multiCompute` is required. The map keys are listed below.
-func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput) ComputeQuery() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestAuditQuery) *PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQuery {
-		return v.ComputeQuery
-	}).(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQueryPtrOutput)
-}
-
-// Multiple `groupBy` blocks are allowed using the structure below.
-func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput) GroupBies() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryGroupByArrayOutput {
-	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestAuditQuery) []PowerpackWidgetTimeseriesDefinitionRequestAuditQueryGroupBy {
-		return v.GroupBies
-	}).(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryGroupByArrayOutput)
-}
-
-// The name of the index to query.
-func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput) Index() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestAuditQuery) string { return v.Index }).(pulumi.StringOutput)
-}
-
-// `computeQuery` or `multiCompute` is required. Multiple `multiCompute` blocks are allowed using the structure below.
-func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput) MultiComputes() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryMultiComputeArrayOutput {
-	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestAuditQuery) []PowerpackWidgetTimeseriesDefinitionRequestAuditQueryMultiCompute {
-		return v.MultiComputes
-	}).(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryMultiComputeArrayOutput)
-}
-
-// The search query to use.
-func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput) SearchQuery() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestAuditQuery) *string { return v.SearchQuery }).(pulumi.StringPtrOutput)
-}
-
-type PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackWidgetTimeseriesDefinitionRequestAuditQuery)(nil)).Elem()
-}
-
-func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput) ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput {
-	return o
-}
-
-func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput) ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput {
-	return o
-}
-
-func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput) Elem() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput {
-	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinitionRequestAuditQuery) PowerpackWidgetTimeseriesDefinitionRequestAuditQuery {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackWidgetTimeseriesDefinitionRequestAuditQuery
-		return ret
-	}).(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput)
-}
-
-// `computeQuery` or `multiCompute` is required. The map keys are listed below.
-func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput) ComputeQuery() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQueryPtrOutput {
-	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinitionRequestAuditQuery) *PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQuery {
-		if v == nil {
-			return nil
-		}
-		return v.ComputeQuery
-	}).(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQueryPtrOutput)
-}
-
-// Multiple `groupBy` blocks are allowed using the structure below.
-func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput) GroupBies() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryGroupByArrayOutput {
-	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinitionRequestAuditQuery) []PowerpackWidgetTimeseriesDefinitionRequestAuditQueryGroupBy {
-		if v == nil {
-			return nil
-		}
-		return v.GroupBies
-	}).(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryGroupByArrayOutput)
-}
-
-// The name of the index to query.
-func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput) Index() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinitionRequestAuditQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Index
-	}).(pulumi.StringPtrOutput)
-}
-
-// `computeQuery` or `multiCompute` is required. Multiple `multiCompute` blocks are allowed using the structure below.
-func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput) MultiComputes() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryMultiComputeArrayOutput {
-	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinitionRequestAuditQuery) []PowerpackWidgetTimeseriesDefinitionRequestAuditQueryMultiCompute {
-		if v == nil {
-			return nil
-		}
-		return v.MultiComputes
-	}).(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryMultiComputeArrayOutput)
-}
-
-// The search query to use.
-func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput) SearchQuery() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinitionRequestAuditQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return v.SearchQuery
-	}).(pulumi.StringPtrOutput)
-}
-
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortArgs{})
@@ -90701,8 +90605,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestAuditQueryInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayOutput{})
 	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsOutput{})
 	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput{})
 	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsSortOutput{})
@@ -91699,6 +91603,4 @@ func init() {
 	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput{})
 	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutput{})
 	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutput{})
-	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput{})
-	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput{})
 }

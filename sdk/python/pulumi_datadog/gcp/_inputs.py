@@ -21,6 +21,8 @@ __all__ = [
     'IntegrationStsMetricNamespaceConfigArgsDict',
     'IntegrationStsMonitoredResourceConfigArgs',
     'IntegrationStsMonitoredResourceConfigArgsDict',
+    'IntegrationStsProjectFilterConfigArgs',
+    'IntegrationStsProjectFilterConfigArgsDict',
 ]
 
 class IntegrationMonitoredResourceConfigArgsDict(TypedDict):
@@ -103,6 +105,37 @@ class IntegrationStsMonitoredResourceConfigArgsDict(TypedDict):
 
 @pulumi.input_type
 class IntegrationStsMonitoredResourceConfigArgs:
+    def __init__(__self__, *,
+                 filters: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 type: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "filters", filters)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def filters(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "filters")
+
+    @filters.setter
+    def filters(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "filters", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+
+class IntegrationStsProjectFilterConfigArgsDict(TypedDict):
+    filters: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    type: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class IntegrationStsProjectFilterConfigArgs:
     def __init__(__self__, *,
                  filters: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
                  type: pulumi.Input[_builtins.str]):

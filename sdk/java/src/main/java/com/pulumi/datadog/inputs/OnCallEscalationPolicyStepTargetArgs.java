@@ -5,6 +5,7 @@ package com.pulumi.datadog.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.datadog.inputs.OnCallEscalationPolicyStepTargetAgentArgs;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -14,6 +15,21 @@ import javax.annotation.Nullable;
 public final class OnCallEscalationPolicyStepTargetArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final OnCallEscalationPolicyStepTargetArgs Empty = new OnCallEscalationPolicyStepTargetArgs();
+
+    /**
+     * Agent target configuration. This feature is in preview. Contact Datadog Support for access.
+     * 
+     */
+    @Import(name="agent")
+    private @Nullable Output<OnCallEscalationPolicyStepTargetAgentArgs> agent;
+
+    /**
+     * @return Agent target configuration. This feature is in preview. Contact Datadog Support for access.
+     * 
+     */
+    public Optional<Output<OnCallEscalationPolicyStepTargetAgentArgs>> agent() {
+        return Optional.ofNullable(this.agent);
+    }
 
     /**
      * For schedule targets, specifies which on-call user to page. Valid values: `current` (default), `previous`, `next`. Valid values are `current`, `previous`, `next`.
@@ -78,6 +94,7 @@ public final class OnCallEscalationPolicyStepTargetArgs extends com.pulumi.resou
     private OnCallEscalationPolicyStepTargetArgs() {}
 
     private OnCallEscalationPolicyStepTargetArgs(OnCallEscalationPolicyStepTargetArgs $) {
+        this.agent = $.agent;
         this.position = $.position;
         this.schedule = $.schedule;
         this.team = $.team;
@@ -100,6 +117,27 @@ public final class OnCallEscalationPolicyStepTargetArgs extends com.pulumi.resou
 
         public Builder(OnCallEscalationPolicyStepTargetArgs defaults) {
             $ = new OnCallEscalationPolicyStepTargetArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param agent Agent target configuration. This feature is in preview. Contact Datadog Support for access.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder agent(@Nullable Output<OnCallEscalationPolicyStepTargetAgentArgs> agent) {
+            $.agent = agent;
+            return this;
+        }
+
+        /**
+         * @param agent Agent target configuration. This feature is in preview. Contact Datadog Support for access.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder agent(OnCallEscalationPolicyStepTargetAgentArgs agent) {
+            return agent(Output.of(agent));
         }
 
         /**

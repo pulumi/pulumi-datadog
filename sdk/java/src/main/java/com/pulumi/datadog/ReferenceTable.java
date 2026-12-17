@@ -15,6 +15,7 @@ import com.pulumi.datadog.outputs.ReferenceTableSchema;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import javax.annotation.Nullable;
 
@@ -143,6 +144,20 @@ import javax.annotation.Nullable;
  */
 @ResourceType(type="datadog:index/referenceTable:ReferenceTable")
 public class ReferenceTable extends com.pulumi.resources.CustomResource {
+    /**
+     * Additional string attributes to send when creating the reference table. Entries cannot override modeled request attributes or be added, changed, or removed after creation. The API does not return these values, so Terraform retains the configured map in state and leaves it unset when importing a table.
+     * 
+     */
+    @Export(name="additionalProperties", refs={Map.class,String.class}, tree="[0,1,1]")
+    private Output</* @Nullable */ Map<String,String>> additionalProperties;
+
+    /**
+     * @return Additional string attributes to send when creating the reference table. Entries cannot override modeled request attributes or be added, changed, or removed after creation. The API does not return these values, so Terraform retains the configured map in state and leaves it unset when importing a table.
+     * 
+     */
+    public Output<Optional<Map<String,String>>> additionalProperties() {
+        return Codegen.optional(this.additionalProperties);
+    }
     /**
      * UUID of the user who created the reference table.
      * 

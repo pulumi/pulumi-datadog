@@ -133,6 +133,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &GovernanceControl{}
 	case "datadog:index/hcpTerraformIdentityMapping:HcpTerraformIdentityMapping":
 		r = &HcpTerraformIdentityMapping{}
+	case "datadog:index/historicalMetricsConfiguration:HistoricalMetricsConfiguration":
+		r = &HistoricalMetricsConfiguration{}
 	case "datadog:index/incidentNotificationRule:IncidentNotificationRule":
 		r = &IncidentNotificationRule{}
 	case "datadog:index/incidentNotificationTemplate:IncidentNotificationTemplate":
@@ -670,6 +672,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"datadog",
 		"index/hcpTerraformIdentityMapping",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"datadog",
+		"index/historicalMetricsConfiguration",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

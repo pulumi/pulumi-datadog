@@ -140,6 +140,8 @@ import (
 type ReferenceTable struct {
 	pulumi.CustomResourceState
 
+	// Additional string attributes to send when creating the reference table. Entries cannot override modeled request attributes or be added, changed, or removed after creation. The API does not return these values, so Terraform retains the configured map in state and leaves it unset when importing a table.
+	AdditionalProperties pulumi.StringMapOutput `pulumi:"additionalProperties"`
 	// UUID of the user who created the reference table.
 	CreatedBy pulumi.StringOutput `pulumi:"createdBy"`
 	// The description of the reference table.
@@ -200,6 +202,8 @@ func GetReferenceTable(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ReferenceTable resources.
 type referenceTableState struct {
+	// Additional string attributes to send when creating the reference table. Entries cannot override modeled request attributes or be added, changed, or removed after creation. The API does not return these values, so Terraform retains the configured map in state and leaves it unset when importing a table.
+	AdditionalProperties map[string]string `pulumi:"additionalProperties"`
 	// UUID of the user who created the reference table.
 	CreatedBy *string `pulumi:"createdBy"`
 	// The description of the reference table.
@@ -225,6 +229,8 @@ type referenceTableState struct {
 }
 
 type ReferenceTableState struct {
+	// Additional string attributes to send when creating the reference table. Entries cannot override modeled request attributes or be added, changed, or removed after creation. The API does not return these values, so Terraform retains the configured map in state and leaves it unset when importing a table.
+	AdditionalProperties pulumi.StringMapInput
 	// UUID of the user who created the reference table.
 	CreatedBy pulumi.StringPtrInput
 	// The description of the reference table.
@@ -260,6 +266,8 @@ func ReferenceTableExists(ctx *pulumi.Context,
 }
 
 type referenceTableArgs struct {
+	// Additional string attributes to send when creating the reference table. Entries cannot override modeled request attributes or be added, changed, or removed after creation. The API does not return these values, so Terraform retains the configured map in state and leaves it unset when importing a table.
+	AdditionalProperties map[string]string `pulumi:"additionalProperties"`
 	// The description of the reference table.
 	Description *string `pulumi:"description"`
 	// Configuration for cloud storage file access and sync settings.
@@ -276,6 +284,8 @@ type referenceTableArgs struct {
 
 // The set of arguments for constructing a ReferenceTable resource.
 type ReferenceTableArgs struct {
+	// Additional string attributes to send when creating the reference table. Entries cannot override modeled request attributes or be added, changed, or removed after creation. The API does not return these values, so Terraform retains the configured map in state and leaves it unset when importing a table.
+	AdditionalProperties pulumi.StringMapInput
 	// The description of the reference table.
 	Description pulumi.StringPtrInput
 	// Configuration for cloud storage file access and sync settings.
@@ -375,6 +385,11 @@ func (o ReferenceTableOutput) ToReferenceTableOutput() ReferenceTableOutput {
 
 func (o ReferenceTableOutput) ToReferenceTableOutputWithContext(ctx context.Context) ReferenceTableOutput {
 	return o
+}
+
+// Additional string attributes to send when creating the reference table. Entries cannot override modeled request attributes or be added, changed, or removed after creation. The API does not return these values, so Terraform retains the configured map in state and leaves it unset when importing a table.
+func (o ReferenceTableOutput) AdditionalProperties() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ReferenceTable) pulumi.StringMapOutput { return v.AdditionalProperties }).(pulumi.StringMapOutput)
 }
 
 // UUID of the user who created the reference table.

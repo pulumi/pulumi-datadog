@@ -532,7 +532,17 @@ import (
 //	if err != nil {
 //		return err
 //	}
-//	tmpJSON1, err := json.Marshal(map[string]interface{}{
+//	tmpJSON1, err := json.Marshal(map[string]map[string]string{
+//		"multiLocator": map[string]string{
+//			"ab": "/*[local-name()=\"html\"][1]/*[local-name()=\"body\"][1]/*[local-name()=\"button\"][1]",
+//			"co": "[{\"text\":\"submit\",\"textType\":\"directText\"}]",
+//		},
+//	})
+//	if err != nil {
+//		return err
+//	}
+//	json1 := string(tmpJSON1)
+//	tmpJSON2, err := json.Marshal(map[string]interface{}{
 //		"md5": "abcdef1234567890",
 //		"sizeCheck": map[string]interface{}{
 //			"type":  "equals",
@@ -546,27 +556,12 @@ import (
 //	if err != nil {
 //		return err
 //	}
-//	json1 := string(tmpJSON1)
-//	tmpJSON2, err := json.Marshal([]map[string]interface{}{
+//	json2 := string(tmpJSON2)
+//	tmpJSON3, err := json.Marshal([]map[string]interface{}{
 //		map[string]interface{}{
 //			"name":    "hello.txt",
 //			"size":    11,
 //			"content": "Hello world",
-//		},
-//	})
-//	if err != nil {
-//		return err
-//	}
-//	json2 := string(tmpJSON2)
-//	tmpJSON3, err := json.Marshal(map[string]map[string]interface{}{
-//		"userLocator": map[string]interface{}{
-//			"failTestOnCannotLocate": true,
-//			"values": []map[string]string{
-//				{
-//					"type":  "css",
-//					"value": "#simple-file-upload",
-//				},
-//			},
 //		},
 //	})
 //	if err != nil {
@@ -633,24 +628,56 @@ import (
 //				},
 //			},
 //			&datadog.SyntheticsTestBrowserStepArgs{
+//				Name: pulumi.String("Click on the login button"),
+//				Type: pulumi.String("click"),
+//				Params: &datadog.SyntheticsTestBrowserStepParamsArgs{
+//					ElementUserLocator: &datadog.SyntheticsTestBrowserStepParamsElementUserLocatorArgs{
+//						FailTestOnCannotLocate: pulumi.Bool(true),
+//						Value: &datadog.SyntheticsTestBrowserStepParamsElementUserLocatorValueArgs{
+//							Type:  pulumi.String("css"),
+//							Value: pulumi.String("#login-button"),
+//						},
+//					},
+//				},
+//			},
+//			&datadog.SyntheticsTestBrowserStepArgs{
+//				Name: pulumi.String("Type a username"),
+//				Type: pulumi.String("typeText"),
+//				Params: &datadog.SyntheticsTestBrowserStepParamsArgs{
+//					Value: pulumi.String("john.doe"),
+//					ElementUserLocator: &datadog.SyntheticsTestBrowserStepParamsElementUserLocatorArgs{
+//						Value: &datadog.SyntheticsTestBrowserStepParamsElementUserLocatorValueArgs{
+//							Type:  pulumi.String("xpath"),
+//							Value: pulumi.String("//input[@name='username']"),
+//						},
+//					},
+//				},
+//			},
+//			&datadog.SyntheticsTestBrowserStepArgs{
+//				Name: pulumi.String("Click on the submit button"),
+//				Type: pulumi.String("click"),
+//				Params: &datadog.SyntheticsTestBrowserStepParamsArgs{
+//					Element: pulumi.String(json1),
+//				},
+//			},
+//			&datadog.SyntheticsTestBrowserStepArgs{
 //				Name: pulumi.String("Test a downloaded file"),
 //				Type: pulumi.String("assertFileDownload"),
 //				Params: &datadog.SyntheticsTestBrowserStepParamsArgs{
-//					File: pulumi.String(json1),
+//					File: pulumi.String(json2),
 //				},
 //			},
 //			&datadog.SyntheticsTestBrowserStepArgs{
 //				Name: pulumi.String("Upload a file"),
 //				Type: pulumi.String("uploadFiles"),
 //				Params: &datadog.SyntheticsTestBrowserStepParamsArgs{
-//					Files: pulumi.String(json2),
+//					Files: pulumi.String(json3),
 //					ElementUserLocator: &datadog.SyntheticsTestBrowserStepParamsElementUserLocatorArgs{
 //						Value: &datadog.SyntheticsTestBrowserStepParamsElementUserLocatorValueArgs{
 //							Type:  pulumi.String("css"),
 //							Value: pulumi.String("#simple-file-upload"),
 //						},
 //					},
-//					Element: pulumi.String(json3),
 //				},
 //			},
 //			&datadog.SyntheticsTestBrowserStepArgs{
@@ -699,6 +726,20 @@ import (
 //					DragDropOptions: &datadog.SyntheticsTestBrowserStepParamsDragDropOptionsArgs{
 //						Delay: pulumi.Int(100),
 //					},
+//				},
+//			},
+//			&datadog.SyntheticsTestBrowserStepArgs{
+//				Name: pulumi.String("Check that the video keeps playing"),
+//				Type: pulumi.String("assertVideoPlaying"),
+//				Params: &datadog.SyntheticsTestBrowserStepParamsArgs{
+//					ElementUserLocator: &datadog.SyntheticsTestBrowserStepParamsElementUserLocatorArgs{
+//						Value: &datadog.SyntheticsTestBrowserStepParamsElementUserLocatorValueArgs{
+//							Type:  pulumi.String("css"),
+//							Value: pulumi.String("video"),
+//						},
+//					},
+//					KeepPlayingFor:  pulumi.Int(10),
+//					FreezeThreshold: pulumi.Float64(1.5),
 //				},
 //			},
 //		},

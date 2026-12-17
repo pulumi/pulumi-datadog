@@ -319,6 +319,106 @@ func (o IntegrationStsMonitoredResourceConfigArrayOutput) Index(i pulumi.IntInpu
 	}).(IntegrationStsMonitoredResourceConfigOutput)
 }
 
+type IntegrationStsProjectFilterConfig struct {
+	Filters []string `pulumi:"filters"`
+	Type    string   `pulumi:"type"`
+}
+
+// IntegrationStsProjectFilterConfigInput is an input type that accepts IntegrationStsProjectFilterConfigArgs and IntegrationStsProjectFilterConfigOutput values.
+// You can construct a concrete instance of `IntegrationStsProjectFilterConfigInput` via:
+//
+//	IntegrationStsProjectFilterConfigArgs{...}
+type IntegrationStsProjectFilterConfigInput interface {
+	pulumi.Input
+
+	ToIntegrationStsProjectFilterConfigOutput() IntegrationStsProjectFilterConfigOutput
+	ToIntegrationStsProjectFilterConfigOutputWithContext(context.Context) IntegrationStsProjectFilterConfigOutput
+}
+
+type IntegrationStsProjectFilterConfigArgs struct {
+	Filters pulumi.StringArrayInput `pulumi:"filters"`
+	Type    pulumi.StringInput      `pulumi:"type"`
+}
+
+func (IntegrationStsProjectFilterConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationStsProjectFilterConfig)(nil)).Elem()
+}
+
+func (i IntegrationStsProjectFilterConfigArgs) ToIntegrationStsProjectFilterConfigOutput() IntegrationStsProjectFilterConfigOutput {
+	return i.ToIntegrationStsProjectFilterConfigOutputWithContext(context.Background())
+}
+
+func (i IntegrationStsProjectFilterConfigArgs) ToIntegrationStsProjectFilterConfigOutputWithContext(ctx context.Context) IntegrationStsProjectFilterConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationStsProjectFilterConfigOutput)
+}
+
+// IntegrationStsProjectFilterConfigArrayInput is an input type that accepts IntegrationStsProjectFilterConfigArray and IntegrationStsProjectFilterConfigArrayOutput values.
+// You can construct a concrete instance of `IntegrationStsProjectFilterConfigArrayInput` via:
+//
+//	IntegrationStsProjectFilterConfigArray{ IntegrationStsProjectFilterConfigArgs{...} }
+type IntegrationStsProjectFilterConfigArrayInput interface {
+	pulumi.Input
+
+	ToIntegrationStsProjectFilterConfigArrayOutput() IntegrationStsProjectFilterConfigArrayOutput
+	ToIntegrationStsProjectFilterConfigArrayOutputWithContext(context.Context) IntegrationStsProjectFilterConfigArrayOutput
+}
+
+type IntegrationStsProjectFilterConfigArray []IntegrationStsProjectFilterConfigInput
+
+func (IntegrationStsProjectFilterConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]IntegrationStsProjectFilterConfig)(nil)).Elem()
+}
+
+func (i IntegrationStsProjectFilterConfigArray) ToIntegrationStsProjectFilterConfigArrayOutput() IntegrationStsProjectFilterConfigArrayOutput {
+	return i.ToIntegrationStsProjectFilterConfigArrayOutputWithContext(context.Background())
+}
+
+func (i IntegrationStsProjectFilterConfigArray) ToIntegrationStsProjectFilterConfigArrayOutputWithContext(ctx context.Context) IntegrationStsProjectFilterConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationStsProjectFilterConfigArrayOutput)
+}
+
+type IntegrationStsProjectFilterConfigOutput struct{ *pulumi.OutputState }
+
+func (IntegrationStsProjectFilterConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationStsProjectFilterConfig)(nil)).Elem()
+}
+
+func (o IntegrationStsProjectFilterConfigOutput) ToIntegrationStsProjectFilterConfigOutput() IntegrationStsProjectFilterConfigOutput {
+	return o
+}
+
+func (o IntegrationStsProjectFilterConfigOutput) ToIntegrationStsProjectFilterConfigOutputWithContext(ctx context.Context) IntegrationStsProjectFilterConfigOutput {
+	return o
+}
+
+func (o IntegrationStsProjectFilterConfigOutput) Filters() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v IntegrationStsProjectFilterConfig) []string { return v.Filters }).(pulumi.StringArrayOutput)
+}
+
+func (o IntegrationStsProjectFilterConfigOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v IntegrationStsProjectFilterConfig) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type IntegrationStsProjectFilterConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (IntegrationStsProjectFilterConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]IntegrationStsProjectFilterConfig)(nil)).Elem()
+}
+
+func (o IntegrationStsProjectFilterConfigArrayOutput) ToIntegrationStsProjectFilterConfigArrayOutput() IntegrationStsProjectFilterConfigArrayOutput {
+	return o
+}
+
+func (o IntegrationStsProjectFilterConfigArrayOutput) ToIntegrationStsProjectFilterConfigArrayOutputWithContext(ctx context.Context) IntegrationStsProjectFilterConfigArrayOutput {
+	return o
+}
+
+func (o IntegrationStsProjectFilterConfigArrayOutput) Index(i pulumi.IntInput) IntegrationStsProjectFilterConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) IntegrationStsProjectFilterConfig {
+		return vs[0].([]IntegrationStsProjectFilterConfig)[vs[1].(int)]
+	}).(IntegrationStsProjectFilterConfigOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationMonitoredResourceConfigInput)(nil)).Elem(), IntegrationMonitoredResourceConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationMonitoredResourceConfigArrayInput)(nil)).Elem(), IntegrationMonitoredResourceConfigArray{})
@@ -326,10 +426,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationStsMetricNamespaceConfigArrayInput)(nil)).Elem(), IntegrationStsMetricNamespaceConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationStsMonitoredResourceConfigInput)(nil)).Elem(), IntegrationStsMonitoredResourceConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationStsMonitoredResourceConfigArrayInput)(nil)).Elem(), IntegrationStsMonitoredResourceConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationStsProjectFilterConfigInput)(nil)).Elem(), IntegrationStsProjectFilterConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationStsProjectFilterConfigArrayInput)(nil)).Elem(), IntegrationStsProjectFilterConfigArray{})
 	pulumi.RegisterOutputType(IntegrationMonitoredResourceConfigOutput{})
 	pulumi.RegisterOutputType(IntegrationMonitoredResourceConfigArrayOutput{})
 	pulumi.RegisterOutputType(IntegrationStsMetricNamespaceConfigOutput{})
 	pulumi.RegisterOutputType(IntegrationStsMetricNamespaceConfigArrayOutput{})
 	pulumi.RegisterOutputType(IntegrationStsMonitoredResourceConfigOutput{})
 	pulumi.RegisterOutputType(IntegrationStsMonitoredResourceConfigArrayOutput{})
+	pulumi.RegisterOutputType(IntegrationStsProjectFilterConfigOutput{})
+	pulumi.RegisterOutputType(IntegrationStsProjectFilterConfigArrayOutput{})
 }

@@ -43,6 +43,11 @@ public final class ObservabilityPipelineConfig {
      */
     private @Nullable List<ObservabilityPipelineConfigSource> sources;
     /**
+     * @return Optional base64-encoded metadata used for UI rendering. Treat this value as opaque and do not edit it manually. Metadata returned by the API is preserved in state and sent unchanged during subsequent updates when this attribute is not configured.
+     * 
+     */
+    private @Nullable String uiMetadata;
+    /**
      * @return Set to `true` to continue using the legacy search syntax while migrating filter queries. After migrating all queries to the new syntax, set to `false`. The legacy syntax is deprecated and will eventually be removed. Requires Observability Pipelines Worker 2.11 or later. Only applies to `logs` pipelines. This field is ignored for `metrics` pipelines. See https://docs.datadoghq.com/observability*pipelines/guide/upgrade*your*filter*queries*to*the*new*search_syntax/ for more information.
      * 
      */
@@ -85,6 +90,13 @@ public final class ObservabilityPipelineConfig {
         return this.sources == null ? List.of() : this.sources;
     }
     /**
+     * @return Optional base64-encoded metadata used for UI rendering. Treat this value as opaque and do not edit it manually. Metadata returned by the API is preserved in state and sent unchanged during subsequent updates when this attribute is not configured.
+     * 
+     */
+    public Optional<String> uiMetadata() {
+        return Optional.ofNullable(this.uiMetadata);
+    }
+    /**
      * @return Set to `true` to continue using the legacy search syntax while migrating filter queries. After migrating all queries to the new syntax, set to `false`. The legacy syntax is deprecated and will eventually be removed. Requires Observability Pipelines Worker 2.11 or later. Only applies to `logs` pipelines. This field is ignored for `metrics` pipelines. See https://docs.datadoghq.com/observability*pipelines/guide/upgrade*your*filter*queries*to*the*new*search_syntax/ for more information.
      * 
      */
@@ -106,6 +118,7 @@ public final class ObservabilityPipelineConfig {
         private @Nullable String pipelineType;
         private @Nullable List<ObservabilityPipelineConfigProcessorGroup> processorGroups;
         private @Nullable List<ObservabilityPipelineConfigSource> sources;
+        private @Nullable String uiMetadata;
         private @Nullable Boolean useLegacySearchSyntax;
         public Builder() {}
         public Builder(ObservabilityPipelineConfig defaults) {
@@ -115,6 +128,7 @@ public final class ObservabilityPipelineConfig {
     	      this.pipelineType = defaults.pipelineType;
     	      this.processorGroups = defaults.processorGroups;
     	      this.sources = defaults.sources;
+    	      this.uiMetadata = defaults.uiMetadata;
     	      this.useLegacySearchSyntax = defaults.useLegacySearchSyntax;
         }
 
@@ -158,6 +172,12 @@ public final class ObservabilityPipelineConfig {
             return sources(List.of(sources));
         }
         @CustomType.Setter
+        public Builder uiMetadata(@Nullable String uiMetadata) {
+
+            this.uiMetadata = uiMetadata;
+            return this;
+        }
+        @CustomType.Setter
         public Builder useLegacySearchSyntax(@Nullable Boolean useLegacySearchSyntax) {
 
             this.useLegacySearchSyntax = useLegacySearchSyntax;
@@ -170,6 +190,7 @@ public final class ObservabilityPipelineConfig {
             _resultValue.pipelineType = pipelineType;
             _resultValue.processorGroups = processorGroups;
             _resultValue.sources = sources;
+            _resultValue.uiMetadata = uiMetadata;
             _resultValue.useLegacySearchSyntax = useLegacySearchSyntax;
             return _resultValue;
         }

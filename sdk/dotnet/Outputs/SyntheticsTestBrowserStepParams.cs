@@ -46,11 +46,11 @@ namespace Pulumi.Datadog.Outputs
         /// </summary>
         public readonly Outputs.SyntheticsTestBrowserStepParamsDragDropOptions? DragDropOptions;
         /// <summary>
-        /// Element to use for the step, JSON encoded string. Refer to the examples for a usage example showing the schema.
+        /// Element to use for the step, as a JSON encoded string. Use it to import an element recorded with the browser test recorder, including its `multiLocator`. Steps that interact with an element (for example `Click`, `typeText`, `Hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `Element` or `ElementUserLocator`. Refer to the examples for a usage example showing the schema.
         /// </summary>
         public readonly string? Element;
         /// <summary>
-        /// Custom user selector to use for the step.
+        /// Custom user selector (CSS or XPath) to use for the step. This is a shortcut to target an element with your own selector, without a recorded element. Steps that interact with an element (for example `Click`, `typeText`, `Hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `ElementUserLocator` or `Element`.
         /// </summary>
         public readonly Outputs.SyntheticsTestBrowserStepParamsElementUserLocator? ElementUserLocator;
         /// <summary>
@@ -65,6 +65,14 @@ namespace Pulumi.Datadog.Outputs
         /// Details of the files for an "upload files" step, JSON encoded string. Refer to the examples for a usage example showing the schema.
         /// </summary>
         public readonly string? Files;
+        /// <summary>
+        /// For an "assert video playing" step, how long in seconds the video can stay frozen before the step fails, from 0.5 to 60. Only used when `KeepPlayingFor` is greater than 0. Defaults to 1 second.
+        /// </summary>
+        public readonly double? FreezeThreshold;
+        /// <summary>
+        /// For an "assert video playing" step, how long in whole seconds the video must keep playing, from 0 to 60. When 0 or unset, the step only checks that the video is playing.
+        /// </summary>
+        public readonly int? KeepPlayingFor;
         /// <summary>
         /// Modifier to use for a "press key" step.
         /// </summary>
@@ -138,6 +146,10 @@ namespace Pulumi.Datadog.Outputs
 
             string? files,
 
+            double? freezeThreshold,
+
+            int? keepPlayingFor,
+
             ImmutableArray<string> modifiers,
 
             Outputs.SyntheticsTestBrowserStepParamsPattern? pattern,
@@ -173,6 +185,8 @@ namespace Pulumi.Datadog.Outputs
             Email = email;
             File = file;
             Files = files;
+            FreezeThreshold = freezeThreshold;
+            KeepPlayingFor = keepPlayingFor;
             Modifiers = modifiers;
             Pattern = pattern;
             PlayingTabId = playingTabId;

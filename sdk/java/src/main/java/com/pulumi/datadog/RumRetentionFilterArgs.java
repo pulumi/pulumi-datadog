@@ -5,6 +5,7 @@ package com.pulumi.datadog;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.datadog.inputs.RumRetentionFilterCrossProductSamplingArgs;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.Double;
@@ -31,6 +32,21 @@ public final class RumRetentionFilterArgs extends com.pulumi.resources.ResourceA
      */
     public Output<String> applicationId() {
         return this.applicationId;
+    }
+
+    /**
+     * Cross-product sampling settings for the retention filter. Omitting the block, or leaving one of its fields unset, keeps the live value. A new retention filter starts with `traceEnabled = false` and `traceSampleRate = 100`.
+     * 
+     */
+    @Import(name="crossProductSampling")
+    private @Nullable Output<RumRetentionFilterCrossProductSamplingArgs> crossProductSampling;
+
+    /**
+     * @return Cross-product sampling settings for the retention filter. Omitting the block, or leaving one of its fields unset, keeps the live value. A new retention filter starts with `traceEnabled = false` and `traceSampleRate = 100`.
+     * 
+     */
+    public Optional<Output<RumRetentionFilterCrossProductSamplingArgs>> crossProductSampling() {
+        return Optional.ofNullable(this.crossProductSampling);
     }
 
     /**
@@ -112,6 +128,7 @@ public final class RumRetentionFilterArgs extends com.pulumi.resources.ResourceA
 
     private RumRetentionFilterArgs(RumRetentionFilterArgs $) {
         this.applicationId = $.applicationId;
+        this.crossProductSampling = $.crossProductSampling;
         this.enabled = $.enabled;
         this.eventType = $.eventType;
         this.name = $.name;
@@ -156,6 +173,27 @@ public final class RumRetentionFilterArgs extends com.pulumi.resources.ResourceA
          */
         public Builder applicationId(String applicationId) {
             return applicationId(Output.of(applicationId));
+        }
+
+        /**
+         * @param crossProductSampling Cross-product sampling settings for the retention filter. Omitting the block, or leaving one of its fields unset, keeps the live value. A new retention filter starts with `traceEnabled = false` and `traceSampleRate = 100`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder crossProductSampling(@Nullable Output<RumRetentionFilterCrossProductSamplingArgs> crossProductSampling) {
+            $.crossProductSampling = crossProductSampling;
+            return this;
+        }
+
+        /**
+         * @param crossProductSampling Cross-product sampling settings for the retention filter. Omitting the block, or leaving one of its fields unset, keeps the live value. A new retention filter starts with `traceEnabled = false` and `traceSampleRate = 100`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder crossProductSampling(RumRetentionFilterCrossProductSamplingArgs crossProductSampling) {
+            return crossProductSampling(Output.of(crossProductSampling));
         }
 
         /**

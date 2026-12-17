@@ -735,6 +735,11 @@ export type HcpTerraformIdentityMapping = import("./hcpTerraformIdentityMapping"
 export const HcpTerraformIdentityMapping: typeof import("./hcpTerraformIdentityMapping").HcpTerraformIdentityMapping = null as any;
 utilities.lazyLoad(exports, ["HcpTerraformIdentityMapping"], () => require("./hcpTerraformIdentityMapping"));
 
+export { HistoricalMetricsConfigurationArgs, HistoricalMetricsConfigurationState } from "./historicalMetricsConfiguration";
+export type HistoricalMetricsConfiguration = import("./historicalMetricsConfiguration").HistoricalMetricsConfiguration;
+export const HistoricalMetricsConfiguration: typeof import("./historicalMetricsConfiguration").HistoricalMetricsConfiguration = null as any;
+utilities.lazyLoad(exports, ["HistoricalMetricsConfiguration"], () => require("./historicalMetricsConfiguration"));
+
 export { IncidentNotificationRuleArgs, IncidentNotificationRuleState } from "./incidentNotificationRule";
 export type IncidentNotificationRule = import("./incidentNotificationRule").IncidentNotificationRule;
 export const IncidentNotificationRule: typeof import("./incidentNotificationRule").IncidentNotificationRule = null as any;
@@ -1331,6 +1336,7 @@ import * as opsgenie from "./opsgenie";
 import * as pagerduty from "./pagerduty";
 import * as slack from "./slack";
 import * as snowflake from "./snowflake";
+import * as temporal from "./temporal";
 import * as twilio from "./twilio";
 import * as types from "./types";
 
@@ -1356,6 +1362,7 @@ export {
     pagerduty,
     slack,
     snowflake,
+    temporal,
     twilio,
     types,
 };
@@ -1476,6 +1483,8 @@ const _module = {
                 return new GovernanceControl(name, <any>undefined, { urn })
             case "datadog:index/hcpTerraformIdentityMapping:HcpTerraformIdentityMapping":
                 return new HcpTerraformIdentityMapping(name, <any>undefined, { urn })
+            case "datadog:index/historicalMetricsConfiguration:HistoricalMetricsConfiguration":
+                return new HistoricalMetricsConfiguration(name, <any>undefined, { urn })
             case "datadog:index/incidentNotificationRule:IncidentNotificationRule":
                 return new IncidentNotificationRule(name, <any>undefined, { urn })
             case "datadog:index/incidentNotificationTemplate:IncidentNotificationTemplate":
@@ -1765,6 +1774,7 @@ pulumi.runtime.registerResourceModule("datadog", "index/githubOidcIdentityMappin
 pulumi.runtime.registerResourceModule("datadog", "index/githubOidcIntakeMapping", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/governanceControl", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/hcpTerraformIdentityMapping", _module)
+pulumi.runtime.registerResourceModule("datadog", "index/historicalMetricsConfiguration", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/incidentNotificationRule", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/incidentNotificationTemplate", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/incidentPostmortemTemplate", _module)

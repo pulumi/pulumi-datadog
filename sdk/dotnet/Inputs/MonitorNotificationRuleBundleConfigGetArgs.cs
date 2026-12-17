@@ -18,6 +18,12 @@ namespace Pulumi.Datadog.Inputs
         [Input("duration")]
         public Input<int>? Duration { get; set; }
 
+        /// <summary>
+        /// Whether alert bundling is enabled for this rule. **Note**: This field is in preview and is subject to change. If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+        /// </summary>
+        [Input("enabled")]
+        public Input<bool>? Enabled { get; set; }
+
         public MonitorNotificationRuleBundleConfigGetArgs()
         {
         }

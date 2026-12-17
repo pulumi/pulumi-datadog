@@ -13,6 +13,225 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type PowerpackWidgetTimeseriesDefinitionRequestAuditQuery struct {
+	// `computeQuery` or `multiCompute` is required. The map keys are listed below.
+	ComputeQuery *PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQuery `pulumi:"computeQuery"`
+	// Multiple `groupBy` blocks are allowed using the structure below.
+	GroupBies []PowerpackWidgetTimeseriesDefinitionRequestAuditQueryGroupBy `pulumi:"groupBies"`
+	// The name of the index to query.
+	Index string `pulumi:"index"`
+	// `computeQuery` or `multiCompute` is required. Multiple `multiCompute` blocks are allowed using the structure below.
+	MultiComputes []PowerpackWidgetTimeseriesDefinitionRequestAuditQueryMultiCompute `pulumi:"multiComputes"`
+	// The search query to use.
+	SearchQuery *string `pulumi:"searchQuery"`
+}
+
+// PowerpackWidgetTimeseriesDefinitionRequestAuditQueryInput is an input type that accepts PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs and PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput values.
+// You can construct a concrete instance of `PowerpackWidgetTimeseriesDefinitionRequestAuditQueryInput` via:
+//
+//	PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs{...}
+type PowerpackWidgetTimeseriesDefinitionRequestAuditQueryInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput
+	ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutputWithContext(context.Context) PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs struct {
+	// `computeQuery` or `multiCompute` is required. The map keys are listed below.
+	ComputeQuery PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQueryPtrInput `pulumi:"computeQuery"`
+	// Multiple `groupBy` blocks are allowed using the structure below.
+	GroupBies PowerpackWidgetTimeseriesDefinitionRequestAuditQueryGroupByArrayInput `pulumi:"groupBies"`
+	// The name of the index to query.
+	Index pulumi.StringInput `pulumi:"index"`
+	// `computeQuery` or `multiCompute` is required. Multiple `multiCompute` blocks are allowed using the structure below.
+	MultiComputes PowerpackWidgetTimeseriesDefinitionRequestAuditQueryMultiComputeArrayInput `pulumi:"multiComputes"`
+	// The search query to use.
+	SearchQuery pulumi.StringPtrInput `pulumi:"searchQuery"`
+}
+
+func (PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestAuditQuery)(nil)).Elem()
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs) ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs) ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput)
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs) ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs) ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput).ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutputWithContext(ctx)
+}
+
+// PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrInput is an input type that accepts PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs, PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtr and PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput values.
+// You can construct a concrete instance of `PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrInput` via:
+//
+//	        PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput
+	ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutputWithContext(context.Context) PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput
+}
+
+type powerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrType PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs
+
+func PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtr(v *PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs) PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrInput {
+	return (*powerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrType)(v)
+}
+
+func (*powerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetTimeseriesDefinitionRequestAuditQuery)(nil)).Elem()
+}
+
+func (i *powerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrType) ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrType) ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestAuditQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput) ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput) ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput) ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput {
+	return o.ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput) ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackWidgetTimeseriesDefinitionRequestAuditQuery) *PowerpackWidgetTimeseriesDefinitionRequestAuditQuery {
+		return &v
+	}).(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput)
+}
+
+// `computeQuery` or `multiCompute` is required. The map keys are listed below.
+func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput) ComputeQuery() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQueryPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestAuditQuery) *PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQuery {
+		return v.ComputeQuery
+	}).(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQueryPtrOutput)
+}
+
+// Multiple `groupBy` blocks are allowed using the structure below.
+func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput) GroupBies() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryGroupByArrayOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestAuditQuery) []PowerpackWidgetTimeseriesDefinitionRequestAuditQueryGroupBy {
+		return v.GroupBies
+	}).(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryGroupByArrayOutput)
+}
+
+// The name of the index to query.
+func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput) Index() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestAuditQuery) string { return v.Index }).(pulumi.StringOutput)
+}
+
+// `computeQuery` or `multiCompute` is required. Multiple `multiCompute` blocks are allowed using the structure below.
+func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput) MultiComputes() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryMultiComputeArrayOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestAuditQuery) []PowerpackWidgetTimeseriesDefinitionRequestAuditQueryMultiCompute {
+		return v.MultiComputes
+	}).(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryMultiComputeArrayOutput)
+}
+
+// The search query to use.
+func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput) SearchQuery() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestAuditQuery) *string { return v.SearchQuery }).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetTimeseriesDefinitionRequestAuditQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput) ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput) ToPowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput) Elem() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinitionRequestAuditQuery) PowerpackWidgetTimeseriesDefinitionRequestAuditQuery {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackWidgetTimeseriesDefinitionRequestAuditQuery
+		return ret
+	}).(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput)
+}
+
+// `computeQuery` or `multiCompute` is required. The map keys are listed below.
+func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput) ComputeQuery() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQueryPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinitionRequestAuditQuery) *PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQuery {
+		if v == nil {
+			return nil
+		}
+		return v.ComputeQuery
+	}).(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQueryPtrOutput)
+}
+
+// Multiple `groupBy` blocks are allowed using the structure below.
+func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput) GroupBies() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryGroupByArrayOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinitionRequestAuditQuery) []PowerpackWidgetTimeseriesDefinitionRequestAuditQueryGroupBy {
+		if v == nil {
+			return nil
+		}
+		return v.GroupBies
+	}).(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryGroupByArrayOutput)
+}
+
+// The name of the index to query.
+func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput) Index() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinitionRequestAuditQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Index
+	}).(pulumi.StringPtrOutput)
+}
+
+// `computeQuery` or `multiCompute` is required. Multiple `multiCompute` blocks are allowed using the structure below.
+func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput) MultiComputes() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryMultiComputeArrayOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinitionRequestAuditQuery) []PowerpackWidgetTimeseriesDefinitionRequestAuditQueryMultiCompute {
+		if v == nil {
+			return nil
+		}
+		return v.MultiComputes
+	}).(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryMultiComputeArrayOutput)
+}
+
+// The search query to use.
+func (o PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput) SearchQuery() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinitionRequestAuditQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SearchQuery
+	}).(pulumi.StringPtrOutput)
+}
+
 type PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQuery struct {
 	// The aggregation method.
 	Aggregation string `pulumi:"aggregation"`
@@ -27738,6 +27957,200 @@ func (o RumOperationStepNodeArrayOutput) Index(i pulumi.IntInput) RumOperationSt
 	}).(RumOperationStepNodeOutput)
 }
 
+type RumRetentionFilterCrossProductSampling struct {
+	// Whether the cross-product retention filter for Session Replay is enabled. Read-only: the public API does not expose this setting for writes.
+	SessionReplayEnabled *bool `pulumi:"sessionReplayEnabled"`
+	// The percentage (0-100) of retained sessions with an ingested replay that keep their replay data. Read-only: the public API does not expose this setting for writes.
+	SessionReplaySampleRate *float64 `pulumi:"sessionReplaySampleRate"`
+	// Whether the cross-product retention filter for APM traces is enabled.
+	TraceEnabled *bool `pulumi:"traceEnabled"`
+	// The percentage of retained sessions with ingested traces whose traces are indexed. Supports up to two decimal places. Value must be between 0.000000 and 100.000000.
+	TraceSampleRate *float64 `pulumi:"traceSampleRate"`
+}
+
+// RumRetentionFilterCrossProductSamplingInput is an input type that accepts RumRetentionFilterCrossProductSamplingArgs and RumRetentionFilterCrossProductSamplingOutput values.
+// You can construct a concrete instance of `RumRetentionFilterCrossProductSamplingInput` via:
+//
+//	RumRetentionFilterCrossProductSamplingArgs{...}
+type RumRetentionFilterCrossProductSamplingInput interface {
+	pulumi.Input
+
+	ToRumRetentionFilterCrossProductSamplingOutput() RumRetentionFilterCrossProductSamplingOutput
+	ToRumRetentionFilterCrossProductSamplingOutputWithContext(context.Context) RumRetentionFilterCrossProductSamplingOutput
+}
+
+type RumRetentionFilterCrossProductSamplingArgs struct {
+	// Whether the cross-product retention filter for Session Replay is enabled. Read-only: the public API does not expose this setting for writes.
+	SessionReplayEnabled pulumi.BoolPtrInput `pulumi:"sessionReplayEnabled"`
+	// The percentage (0-100) of retained sessions with an ingested replay that keep their replay data. Read-only: the public API does not expose this setting for writes.
+	SessionReplaySampleRate pulumi.Float64PtrInput `pulumi:"sessionReplaySampleRate"`
+	// Whether the cross-product retention filter for APM traces is enabled.
+	TraceEnabled pulumi.BoolPtrInput `pulumi:"traceEnabled"`
+	// The percentage of retained sessions with ingested traces whose traces are indexed. Supports up to two decimal places. Value must be between 0.000000 and 100.000000.
+	TraceSampleRate pulumi.Float64PtrInput `pulumi:"traceSampleRate"`
+}
+
+func (RumRetentionFilterCrossProductSamplingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RumRetentionFilterCrossProductSampling)(nil)).Elem()
+}
+
+func (i RumRetentionFilterCrossProductSamplingArgs) ToRumRetentionFilterCrossProductSamplingOutput() RumRetentionFilterCrossProductSamplingOutput {
+	return i.ToRumRetentionFilterCrossProductSamplingOutputWithContext(context.Background())
+}
+
+func (i RumRetentionFilterCrossProductSamplingArgs) ToRumRetentionFilterCrossProductSamplingOutputWithContext(ctx context.Context) RumRetentionFilterCrossProductSamplingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RumRetentionFilterCrossProductSamplingOutput)
+}
+
+func (i RumRetentionFilterCrossProductSamplingArgs) ToRumRetentionFilterCrossProductSamplingPtrOutput() RumRetentionFilterCrossProductSamplingPtrOutput {
+	return i.ToRumRetentionFilterCrossProductSamplingPtrOutputWithContext(context.Background())
+}
+
+func (i RumRetentionFilterCrossProductSamplingArgs) ToRumRetentionFilterCrossProductSamplingPtrOutputWithContext(ctx context.Context) RumRetentionFilterCrossProductSamplingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RumRetentionFilterCrossProductSamplingOutput).ToRumRetentionFilterCrossProductSamplingPtrOutputWithContext(ctx)
+}
+
+// RumRetentionFilterCrossProductSamplingPtrInput is an input type that accepts RumRetentionFilterCrossProductSamplingArgs, RumRetentionFilterCrossProductSamplingPtr and RumRetentionFilterCrossProductSamplingPtrOutput values.
+// You can construct a concrete instance of `RumRetentionFilterCrossProductSamplingPtrInput` via:
+//
+//	        RumRetentionFilterCrossProductSamplingArgs{...}
+//
+//	or:
+//
+//	        nil
+type RumRetentionFilterCrossProductSamplingPtrInput interface {
+	pulumi.Input
+
+	ToRumRetentionFilterCrossProductSamplingPtrOutput() RumRetentionFilterCrossProductSamplingPtrOutput
+	ToRumRetentionFilterCrossProductSamplingPtrOutputWithContext(context.Context) RumRetentionFilterCrossProductSamplingPtrOutput
+}
+
+type rumRetentionFilterCrossProductSamplingPtrType RumRetentionFilterCrossProductSamplingArgs
+
+func RumRetentionFilterCrossProductSamplingPtr(v *RumRetentionFilterCrossProductSamplingArgs) RumRetentionFilterCrossProductSamplingPtrInput {
+	return (*rumRetentionFilterCrossProductSamplingPtrType)(v)
+}
+
+func (*rumRetentionFilterCrossProductSamplingPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RumRetentionFilterCrossProductSampling)(nil)).Elem()
+}
+
+func (i *rumRetentionFilterCrossProductSamplingPtrType) ToRumRetentionFilterCrossProductSamplingPtrOutput() RumRetentionFilterCrossProductSamplingPtrOutput {
+	return i.ToRumRetentionFilterCrossProductSamplingPtrOutputWithContext(context.Background())
+}
+
+func (i *rumRetentionFilterCrossProductSamplingPtrType) ToRumRetentionFilterCrossProductSamplingPtrOutputWithContext(ctx context.Context) RumRetentionFilterCrossProductSamplingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RumRetentionFilterCrossProductSamplingPtrOutput)
+}
+
+type RumRetentionFilterCrossProductSamplingOutput struct{ *pulumi.OutputState }
+
+func (RumRetentionFilterCrossProductSamplingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RumRetentionFilterCrossProductSampling)(nil)).Elem()
+}
+
+func (o RumRetentionFilterCrossProductSamplingOutput) ToRumRetentionFilterCrossProductSamplingOutput() RumRetentionFilterCrossProductSamplingOutput {
+	return o
+}
+
+func (o RumRetentionFilterCrossProductSamplingOutput) ToRumRetentionFilterCrossProductSamplingOutputWithContext(ctx context.Context) RumRetentionFilterCrossProductSamplingOutput {
+	return o
+}
+
+func (o RumRetentionFilterCrossProductSamplingOutput) ToRumRetentionFilterCrossProductSamplingPtrOutput() RumRetentionFilterCrossProductSamplingPtrOutput {
+	return o.ToRumRetentionFilterCrossProductSamplingPtrOutputWithContext(context.Background())
+}
+
+func (o RumRetentionFilterCrossProductSamplingOutput) ToRumRetentionFilterCrossProductSamplingPtrOutputWithContext(ctx context.Context) RumRetentionFilterCrossProductSamplingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RumRetentionFilterCrossProductSampling) *RumRetentionFilterCrossProductSampling {
+		return &v
+	}).(RumRetentionFilterCrossProductSamplingPtrOutput)
+}
+
+// Whether the cross-product retention filter for Session Replay is enabled. Read-only: the public API does not expose this setting for writes.
+func (o RumRetentionFilterCrossProductSamplingOutput) SessionReplayEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v RumRetentionFilterCrossProductSampling) *bool { return v.SessionReplayEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// The percentage (0-100) of retained sessions with an ingested replay that keep their replay data. Read-only: the public API does not expose this setting for writes.
+func (o RumRetentionFilterCrossProductSamplingOutput) SessionReplaySampleRate() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v RumRetentionFilterCrossProductSampling) *float64 { return v.SessionReplaySampleRate }).(pulumi.Float64PtrOutput)
+}
+
+// Whether the cross-product retention filter for APM traces is enabled.
+func (o RumRetentionFilterCrossProductSamplingOutput) TraceEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v RumRetentionFilterCrossProductSampling) *bool { return v.TraceEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// The percentage of retained sessions with ingested traces whose traces are indexed. Supports up to two decimal places. Value must be between 0.000000 and 100.000000.
+func (o RumRetentionFilterCrossProductSamplingOutput) TraceSampleRate() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v RumRetentionFilterCrossProductSampling) *float64 { return v.TraceSampleRate }).(pulumi.Float64PtrOutput)
+}
+
+type RumRetentionFilterCrossProductSamplingPtrOutput struct{ *pulumi.OutputState }
+
+func (RumRetentionFilterCrossProductSamplingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RumRetentionFilterCrossProductSampling)(nil)).Elem()
+}
+
+func (o RumRetentionFilterCrossProductSamplingPtrOutput) ToRumRetentionFilterCrossProductSamplingPtrOutput() RumRetentionFilterCrossProductSamplingPtrOutput {
+	return o
+}
+
+func (o RumRetentionFilterCrossProductSamplingPtrOutput) ToRumRetentionFilterCrossProductSamplingPtrOutputWithContext(ctx context.Context) RumRetentionFilterCrossProductSamplingPtrOutput {
+	return o
+}
+
+func (o RumRetentionFilterCrossProductSamplingPtrOutput) Elem() RumRetentionFilterCrossProductSamplingOutput {
+	return o.ApplyT(func(v *RumRetentionFilterCrossProductSampling) RumRetentionFilterCrossProductSampling {
+		if v != nil {
+			return *v
+		}
+		var ret RumRetentionFilterCrossProductSampling
+		return ret
+	}).(RumRetentionFilterCrossProductSamplingOutput)
+}
+
+// Whether the cross-product retention filter for Session Replay is enabled. Read-only: the public API does not expose this setting for writes.
+func (o RumRetentionFilterCrossProductSamplingPtrOutput) SessionReplayEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *RumRetentionFilterCrossProductSampling) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.SessionReplayEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The percentage (0-100) of retained sessions with an ingested replay that keep their replay data. Read-only: the public API does not expose this setting for writes.
+func (o RumRetentionFilterCrossProductSamplingPtrOutput) SessionReplaySampleRate() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *RumRetentionFilterCrossProductSampling) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.SessionReplaySampleRate
+	}).(pulumi.Float64PtrOutput)
+}
+
+// Whether the cross-product retention filter for APM traces is enabled.
+func (o RumRetentionFilterCrossProductSamplingPtrOutput) TraceEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *RumRetentionFilterCrossProductSampling) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.TraceEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The percentage of retained sessions with ingested traces whose traces are indexed. Supports up to two decimal places. Value must be between 0.000000 and 100.000000.
+func (o RumRetentionFilterCrossProductSamplingPtrOutput) TraceSampleRate() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *RumRetentionFilterCrossProductSampling) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.TraceSampleRate
+	}).(pulumi.Float64PtrOutput)
+}
+
 type RumRetentionQuotaCustom struct {
 	// The time of day the quota resets, in `HH:MM` format.
 	DailyResetTime string `pulumi:"dailyResetTime"`
@@ -43220,7 +43633,7 @@ type SyntheticsTestBrowserStep struct {
 	PublicId *string `pulumi:"publicId"`
 	// Used to override the default timeout of a step.
 	Timeout *int `pulumi:"timeout"`
-	// Type of the step. Valid values are `assertCurrentUrl`, `assertElementAttribute`, `assertElementContent`, `assertElementPresent`, `assertEmail`, `assertFileDownload`, `assertFromJavascript`, `assertPageContains`, `assertPageLacks`, `assertRequests`, `click`, `drag`, `drop`, `extractFromJavascript`, `extractFromEmailBody`, `extractVariable`, `goToEmailLink`, `goToUrl`, `goToUrlAndMeasureTti`, `hover`, `playSubTest`, `pressKey`, `refresh`, `runApiTest`, `scroll`, `selectOption`, `typeText`, `uploadFiles`, `wait`.
+	// Type of the step. Valid values are `assertCurrentUrl`, `assertElementAttribute`, `assertElementContent`, `assertElementPresent`, `assertEmail`, `assertFileDownload`, `assertFromJavascript`, `assertPageContains`, `assertPageLacks`, `assertRequests`, `assertVideoPlaying`, `click`, `drag`, `drop`, `extractFromJavascript`, `extractFromEmailBody`, `extractVariable`, `goToEmailLink`, `goToUrl`, `goToUrlAndMeasureTti`, `hover`, `playSubTest`, `pressKey`, `refresh`, `runApiTest`, `scroll`, `selectOption`, `typeText`, `uploadFiles`, `wait`.
 	Type string `pulumi:"type"`
 }
 
@@ -43258,7 +43671,7 @@ type SyntheticsTestBrowserStepArgs struct {
 	PublicId pulumi.StringPtrInput `pulumi:"publicId"`
 	// Used to override the default timeout of a step.
 	Timeout pulumi.IntPtrInput `pulumi:"timeout"`
-	// Type of the step. Valid values are `assertCurrentUrl`, `assertElementAttribute`, `assertElementContent`, `assertElementPresent`, `assertEmail`, `assertFileDownload`, `assertFromJavascript`, `assertPageContains`, `assertPageLacks`, `assertRequests`, `click`, `drag`, `drop`, `extractFromJavascript`, `extractFromEmailBody`, `extractVariable`, `goToEmailLink`, `goToUrl`, `goToUrlAndMeasureTti`, `hover`, `playSubTest`, `pressKey`, `refresh`, `runApiTest`, `scroll`, `selectOption`, `typeText`, `uploadFiles`, `wait`.
+	// Type of the step. Valid values are `assertCurrentUrl`, `assertElementAttribute`, `assertElementContent`, `assertElementPresent`, `assertEmail`, `assertFileDownload`, `assertFromJavascript`, `assertPageContains`, `assertPageLacks`, `assertRequests`, `assertVideoPlaying`, `click`, `drag`, `drop`, `extractFromJavascript`, `extractFromEmailBody`, `extractVariable`, `goToEmailLink`, `goToUrl`, `goToUrlAndMeasureTti`, `hover`, `playSubTest`, `pressKey`, `refresh`, `runApiTest`, `scroll`, `selectOption`, `typeText`, `uploadFiles`, `wait`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -43368,7 +43781,7 @@ func (o SyntheticsTestBrowserStepOutput) Timeout() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v SyntheticsTestBrowserStep) *int { return v.Timeout }).(pulumi.IntPtrOutput)
 }
 
-// Type of the step. Valid values are `assertCurrentUrl`, `assertElementAttribute`, `assertElementContent`, `assertElementPresent`, `assertEmail`, `assertFileDownload`, `assertFromJavascript`, `assertPageContains`, `assertPageLacks`, `assertRequests`, `click`, `drag`, `drop`, `extractFromJavascript`, `extractFromEmailBody`, `extractVariable`, `goToEmailLink`, `goToUrl`, `goToUrlAndMeasureTti`, `hover`, `playSubTest`, `pressKey`, `refresh`, `runApiTest`, `scroll`, `selectOption`, `typeText`, `uploadFiles`, `wait`.
+// Type of the step. Valid values are `assertCurrentUrl`, `assertElementAttribute`, `assertElementContent`, `assertElementPresent`, `assertEmail`, `assertFileDownload`, `assertFromJavascript`, `assertPageContains`, `assertPageLacks`, `assertRequests`, `assertVideoPlaying`, `click`, `drag`, `drop`, `extractFromJavascript`, `extractFromEmailBody`, `extractVariable`, `goToEmailLink`, `goToUrl`, `goToUrlAndMeasureTti`, `hover`, `playSubTest`, `pressKey`, `refresh`, `runApiTest`, `scroll`, `selectOption`, `typeText`, `uploadFiles`, `wait`.
 func (o SyntheticsTestBrowserStepOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v SyntheticsTestBrowserStep) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -43410,9 +43823,9 @@ type SyntheticsTestBrowserStepParams struct {
 	Delay *int `pulumi:"delay"`
 	// Options for a "drag" or "drop" step.
 	DragDropOptions *SyntheticsTestBrowserStepParamsDragDropOptions `pulumi:"dragDropOptions"`
-	// Element to use for the step, JSON encoded string. Refer to the examples for a usage example showing the schema.
+	// Element to use for the step, as a JSON encoded string. Use it to import an element recorded with the browser test recorder, including its `multiLocator`. Steps that interact with an element (for example `click`, `typeText`, `hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `element` or `elementUserLocator`. Refer to the examples for a usage example showing the schema.
 	Element *string `pulumi:"element"`
-	// Custom user selector to use for the step.
+	// Custom user selector (CSS or XPath) to use for the step. This is a shortcut to target an element with your own selector, without a recorded element. Steps that interact with an element (for example `click`, `typeText`, `hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `elementUserLocator` or `element`.
 	ElementUserLocator *SyntheticsTestBrowserStepParamsElementUserLocator `pulumi:"elementUserLocator"`
 	// Details of the email for an "assert email" step, JSON encoded string.
 	Email *string `pulumi:"email"`
@@ -43420,6 +43833,10 @@ type SyntheticsTestBrowserStepParams struct {
 	File *string `pulumi:"file"`
 	// Details of the files for an "upload files" step, JSON encoded string. Refer to the examples for a usage example showing the schema.
 	Files *string `pulumi:"files"`
+	// For an "assert video playing" step, how long in seconds the video can stay frozen before the step fails, from 0.5 to 60. Only used when `keepPlayingFor` is greater than 0. Defaults to 1 second.
+	FreezeThreshold *float64 `pulumi:"freezeThreshold"`
+	// For an "assert video playing" step, how long in whole seconds the video must keep playing, from 0 to 60. When 0 or unset, the step only checks that the video is playing.
+	KeepPlayingFor *int `pulumi:"keepPlayingFor"`
 	// Modifier to use for a "press key" step.
 	Modifiers []string `pulumi:"modifiers"`
 	// Pattern to use for an "extractFromEmailBody" step.
@@ -43472,9 +43889,9 @@ type SyntheticsTestBrowserStepParamsArgs struct {
 	Delay pulumi.IntPtrInput `pulumi:"delay"`
 	// Options for a "drag" or "drop" step.
 	DragDropOptions SyntheticsTestBrowserStepParamsDragDropOptionsPtrInput `pulumi:"dragDropOptions"`
-	// Element to use for the step, JSON encoded string. Refer to the examples for a usage example showing the schema.
+	// Element to use for the step, as a JSON encoded string. Use it to import an element recorded with the browser test recorder, including its `multiLocator`. Steps that interact with an element (for example `click`, `typeText`, `hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `element` or `elementUserLocator`. Refer to the examples for a usage example showing the schema.
 	Element pulumi.StringPtrInput `pulumi:"element"`
-	// Custom user selector to use for the step.
+	// Custom user selector (CSS or XPath) to use for the step. This is a shortcut to target an element with your own selector, without a recorded element. Steps that interact with an element (for example `click`, `typeText`, `hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `elementUserLocator` or `element`.
 	ElementUserLocator SyntheticsTestBrowserStepParamsElementUserLocatorPtrInput `pulumi:"elementUserLocator"`
 	// Details of the email for an "assert email" step, JSON encoded string.
 	Email pulumi.StringPtrInput `pulumi:"email"`
@@ -43482,6 +43899,10 @@ type SyntheticsTestBrowserStepParamsArgs struct {
 	File pulumi.StringPtrInput `pulumi:"file"`
 	// Details of the files for an "upload files" step, JSON encoded string. Refer to the examples for a usage example showing the schema.
 	Files pulumi.StringPtrInput `pulumi:"files"`
+	// For an "assert video playing" step, how long in seconds the video can stay frozen before the step fails, from 0.5 to 60. Only used when `keepPlayingFor` is greater than 0. Defaults to 1 second.
+	FreezeThreshold pulumi.Float64PtrInput `pulumi:"freezeThreshold"`
+	// For an "assert video playing" step, how long in whole seconds the video must keep playing, from 0 to 60. When 0 or unset, the step only checks that the video is playing.
+	KeepPlayingFor pulumi.IntPtrInput `pulumi:"keepPlayingFor"`
 	// Modifier to use for a "press key" step.
 	Modifiers pulumi.StringArrayInput `pulumi:"modifiers"`
 	// Pattern to use for an "extractFromEmailBody" step.
@@ -43574,12 +43995,12 @@ func (o SyntheticsTestBrowserStepParamsOutput) DragDropOptions() SyntheticsTestB
 	}).(SyntheticsTestBrowserStepParamsDragDropOptionsPtrOutput)
 }
 
-// Element to use for the step, JSON encoded string. Refer to the examples for a usage example showing the schema.
+// Element to use for the step, as a JSON encoded string. Use it to import an element recorded with the browser test recorder, including its `multiLocator`. Steps that interact with an element (for example `click`, `typeText`, `hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `element` or `elementUserLocator`. Refer to the examples for a usage example showing the schema.
 func (o SyntheticsTestBrowserStepParamsOutput) Element() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SyntheticsTestBrowserStepParams) *string { return v.Element }).(pulumi.StringPtrOutput)
 }
 
-// Custom user selector to use for the step.
+// Custom user selector (CSS or XPath) to use for the step. This is a shortcut to target an element with your own selector, without a recorded element. Steps that interact with an element (for example `click`, `typeText`, `hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `elementUserLocator` or `element`.
 func (o SyntheticsTestBrowserStepParamsOutput) ElementUserLocator() SyntheticsTestBrowserStepParamsElementUserLocatorPtrOutput {
 	return o.ApplyT(func(v SyntheticsTestBrowserStepParams) *SyntheticsTestBrowserStepParamsElementUserLocator {
 		return v.ElementUserLocator
@@ -43599,6 +44020,16 @@ func (o SyntheticsTestBrowserStepParamsOutput) File() pulumi.StringPtrOutput {
 // Details of the files for an "upload files" step, JSON encoded string. Refer to the examples for a usage example showing the schema.
 func (o SyntheticsTestBrowserStepParamsOutput) Files() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SyntheticsTestBrowserStepParams) *string { return v.Files }).(pulumi.StringPtrOutput)
+}
+
+// For an "assert video playing" step, how long in seconds the video can stay frozen before the step fails, from 0.5 to 60. Only used when `keepPlayingFor` is greater than 0. Defaults to 1 second.
+func (o SyntheticsTestBrowserStepParamsOutput) FreezeThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v SyntheticsTestBrowserStepParams) *float64 { return v.FreezeThreshold }).(pulumi.Float64PtrOutput)
+}
+
+// For an "assert video playing" step, how long in whole seconds the video must keep playing, from 0 to 60. When 0 or unset, the step only checks that the video is playing.
+func (o SyntheticsTestBrowserStepParamsOutput) KeepPlayingFor() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v SyntheticsTestBrowserStepParams) *int { return v.KeepPlayingFor }).(pulumi.IntPtrOutput)
 }
 
 // Modifier to use for a "press key" step.
@@ -76049,6 +76480,8 @@ func (o GetOidcIntakeMappingClaimMatcherArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetOidcIntakeMappingsOidcIntakeMapping struct {
+	// Workload capabilities enabled on the intake mapping. Supported values are `parEnrollment` (Private Action Runner enrollment; adding or removing it requires the `onPremRunnerWrite` permission in addition to the permission to edit the mapping) and `remoteConfig` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remoteConfig` when enabling `parEnrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+	Capabilities []string `pulumi:"capabilities"`
 	// Claim conditions that a token must match. A mapping uses either `claimMatchers` or `identityPattern`.
 	ClaimMatchers []GetOidcIntakeMappingsOidcIntakeMappingClaimMatcher `pulumi:"claimMatchers"`
 	// Unique resource identifier.
@@ -76072,6 +76505,8 @@ type GetOidcIntakeMappingsOidcIntakeMappingInput interface {
 }
 
 type GetOidcIntakeMappingsOidcIntakeMappingArgs struct {
+	// Workload capabilities enabled on the intake mapping. Supported values are `parEnrollment` (Private Action Runner enrollment; adding or removing it requires the `onPremRunnerWrite` permission in addition to the permission to edit the mapping) and `remoteConfig` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remoteConfig` when enabling `parEnrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+	Capabilities pulumi.StringArrayInput `pulumi:"capabilities"`
 	// Claim conditions that a token must match. A mapping uses either `claimMatchers` or `identityPattern`.
 	ClaimMatchers GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayInput `pulumi:"claimMatchers"`
 	// Unique resource identifier.
@@ -76132,6 +76567,11 @@ func (o GetOidcIntakeMappingsOidcIntakeMappingOutput) ToGetOidcIntakeMappingsOid
 
 func (o GetOidcIntakeMappingsOidcIntakeMappingOutput) ToGetOidcIntakeMappingsOidcIntakeMappingOutputWithContext(ctx context.Context) GetOidcIntakeMappingsOidcIntakeMappingOutput {
 	return o
+}
+
+// Workload capabilities enabled on the intake mapping. Supported values are `parEnrollment` (Private Action Runner enrollment; adding or removing it requires the `onPremRunnerWrite` permission in addition to the permission to edit the mapping) and `remoteConfig` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remoteConfig` when enabling `parEnrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+func (o GetOidcIntakeMappingsOidcIntakeMappingOutput) Capabilities() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetOidcIntakeMappingsOidcIntakeMapping) []string { return v.Capabilities }).(pulumi.StringArrayOutput)
 }
 
 // Claim conditions that a token must match. A mapping uses either `claimMatchers` or `identityPattern`.
@@ -81668,284 +82108,9 @@ func (o GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput) LearningT
 	}).(pulumi.IntPtrOutput)
 }
 
-type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions struct {
-	// Edges of the step graph.
-	StepTransitions []GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransition `pulumi:"stepTransitions"`
-	// Sequence steps.
-	Steps []GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStep `pulumi:"steps"`
-}
-
-// GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsInput is an input type that accepts GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs and GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsInput` via:
-//
-//	GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs{...}
-type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput
-	ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput
-}
-
-type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs struct {
-	// Edges of the step graph.
-	StepTransitions GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayInput `pulumi:"stepTransitions"`
-	// Sequence steps.
-	Steps GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayInput `pulumi:"steps"`
-}
-
-func (GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions)(nil)).Elem()
-}
-
-func (i GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput {
-	return i.ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput)
-}
-
-func (i GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput {
-	return i.ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput).ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutputWithContext(ctx)
-}
-
-// GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrInput is an input type that accepts GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs, GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtr and GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrInput` via:
-//
-//	        GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput
-	ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput
-}
-
-type getSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrType GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs
-
-func GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtr(v *GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrInput {
-	return (*getSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrType)(v)
-}
-
-func (*getSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions)(nil)).Elem()
-}
-
-func (i *getSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrType) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput {
-	return i.ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutputWithContext(context.Background())
-}
-
-func (i *getSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrType) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput)
-}
-
-type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput {
-	return o.ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutputWithContext(context.Background())
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions) *GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions {
-		return &v
-	}).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput)
-}
-
-// Edges of the step graph.
-func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput) StepTransitions() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions) []GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransition {
-		return v.StepTransitions
-	}).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutput)
-}
-
-// Sequence steps.
-func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput) Steps() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions) []GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStep {
-		return v.Steps
-	}).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput)
-}
-
-type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput) Elem() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions {
-		if v != nil {
-			return *v
-		}
-		var ret GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions
-		return ret
-	}).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput)
-}
-
-// Edges of the step graph.
-func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput) StepTransitions() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions) []GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransition {
-		if v == nil {
-			return nil
-		}
-		return v.StepTransitions
-	}).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepTransitionArrayOutput)
-}
-
-// Sequence steps.
-func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput) Steps() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions) []GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStep {
-		if v == nil {
-			return nil
-		}
-		return v.Steps
-	}).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput)
-}
-
-type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStep struct {
-	// Condition for the step to match.
-	Condition string `pulumi:"condition"`
-	// Evaluation window for the step.
-	EvaluationWindow *int `pulumi:"evaluationWindow"`
-	// Unique name of the step.
-	Name string `pulumi:"name"`
-}
-
-// GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepInput is an input type that accepts GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArgs and GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepInput` via:
-//
-//	GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArgs{...}
-type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput
-	ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput
-}
-
-type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArgs struct {
-	// Condition for the step to match.
-	Condition pulumi.StringInput `pulumi:"condition"`
-	// Evaluation window for the step.
-	EvaluationWindow pulumi.IntPtrInput `pulumi:"evaluationWindow"`
-	// Unique name of the step.
-	Name pulumi.StringInput `pulumi:"name"`
-}
-
-func (GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStep)(nil)).Elem()
-}
-
-func (i GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArgs) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput {
-	return i.ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArgs) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput)
-}
-
-// GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayInput is an input type that accepts GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArray and GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayInput` via:
-//
-//	GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArray{ GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArgs{...} }
-type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput
-	ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput
-}
-
-type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArray []GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepInput
-
-func (GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStep)(nil)).Elem()
-}
-
-func (i GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArray) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput {
-	return i.ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArray) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput)
-}
-
-type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStep)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput {
-	return o
-}
-
-// Condition for the step to match.
-func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput) Condition() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStep) string { return v.Condition }).(pulumi.StringOutput)
-}
-
-// Evaluation window for the step.
-func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput) EvaluationWindow() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStep) *int {
-		return v.EvaluationWindow
-	}).(pulumi.IntPtrOutput)
-}
-
-// Unique name of the step.
-func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStep) string { return v.Name }).(pulumi.StringOutput)
-}
-
-type GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStep)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput) ToGetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput) Index(i pulumi.IntInput) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStep {
-		return vs[0].([]GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStep)[vs[1].(int)]
-	}).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput)
-}
-
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestAuditQueryInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQueryInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQueryArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQueryPtrInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQueryArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestAuditQueryGroupByInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionRequestAuditQueryGroupByArgs{})
@@ -82262,6 +82427,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RumOperationStepCompositePredicateArrayInput)(nil)).Elem(), RumOperationStepCompositePredicateArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RumOperationStepNodeInput)(nil)).Elem(), RumOperationStepNodeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RumOperationStepNodeArrayInput)(nil)).Elem(), RumOperationStepNodeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RumRetentionFilterCrossProductSamplingInput)(nil)).Elem(), RumRetentionFilterCrossProductSamplingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RumRetentionFilterCrossProductSamplingPtrInput)(nil)).Elem(), RumRetentionFilterCrossProductSamplingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RumRetentionQuotaCustomInput)(nil)).Elem(), RumRetentionQuotaCustomArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RumRetentionQuotaCustomPtrInput)(nil)).Elem(), RumRetentionQuotaCustomArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SecureEmbedDashboardSelectableTemplateVarInput)(nil)).Elem(), SecureEmbedDashboardSelectableTemplateVarArgs{})
@@ -82923,10 +83090,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsNewValueOptionsInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsNewValueOptionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsNewValueOptionsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArray{})
+	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput{})
 	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQueryOutput{})
 	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQueryPtrOutput{})
 	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryGroupByOutput{})
@@ -83243,6 +83408,8 @@ func init() {
 	pulumi.RegisterOutputType(RumOperationStepCompositePredicateArrayOutput{})
 	pulumi.RegisterOutputType(RumOperationStepNodeOutput{})
 	pulumi.RegisterOutputType(RumOperationStepNodeArrayOutput{})
+	pulumi.RegisterOutputType(RumRetentionFilterCrossProductSamplingOutput{})
+	pulumi.RegisterOutputType(RumRetentionFilterCrossProductSamplingPtrOutput{})
 	pulumi.RegisterOutputType(RumRetentionQuotaCustomOutput{})
 	pulumi.RegisterOutputType(RumRetentionQuotaCustomPtrOutput{})
 	pulumi.RegisterOutputType(SecureEmbedDashboardSelectableTemplateVarOutput{})
@@ -83904,8 +84071,4 @@ func init() {
 	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput{})
 	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput{})
 	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsStepArrayOutput{})
 }

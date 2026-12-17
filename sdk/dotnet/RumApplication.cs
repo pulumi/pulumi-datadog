@@ -89,7 +89,7 @@ namespace Pulumi.Datadog
         public Output<string> RumEventProcessingState { get; private set; } = null!;
 
         /// <summary>
-        /// Type of the RUM application. Supported values are `Browser`, `Ios`, `Android`, `react-native`, `Flutter`, `Roku`, `Electron`, `Unity`, `kotlin-multiplatform`. Defaults to `"browser"`.
+        /// Type of the RUM application. Supported values are `Browser`, `Ios`, `Android`, `react-native`, `Flutter`, `Roku`, `Electron`, `Unity`, `kotlin-multiplatform`, `React`, `Nextjs`, `Angular`, `Vuejs`, `Nuxt`, `Tanstack`, `Maui`, `salesforce-lwc`, `Shopify`, `Cpp`, `Unreal`. Defaults to `"browser"`.
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -165,7 +165,7 @@ namespace Pulumi.Datadog
         public Input<string>? RumEventProcessingState { get; set; }
 
         /// <summary>
-        /// Type of the RUM application. Supported values are `Browser`, `Ios`, `Android`, `react-native`, `Flutter`, `Roku`, `Electron`, `Unity`, `kotlin-multiplatform`. Defaults to `"browser"`.
+        /// Type of the RUM application. Supported values are `Browser`, `Ios`, `Android`, `react-native`, `Flutter`, `Roku`, `Electron`, `Unity`, `kotlin-multiplatform`, `React`, `Nextjs`, `Angular`, `Vuejs`, `Nuxt`, `Tanstack`, `Maui`, `salesforce-lwc`, `Shopify`, `Cpp`, `Unreal`. Defaults to `"browser"`.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
@@ -215,7 +215,7 @@ namespace Pulumi.Datadog
         public Input<string>? RumEventProcessingState { get; set; }
 
         /// <summary>
-        /// Type of the RUM application. Supported values are `Browser`, `Ios`, `Android`, `react-native`, `Flutter`, `Roku`, `Electron`, `Unity`, `kotlin-multiplatform`. Defaults to `"browser"`.
+        /// Type of the RUM application. Supported values are `Browser`, `Ios`, `Android`, `react-native`, `Flutter`, `Roku`, `Electron`, `Unity`, `kotlin-multiplatform`, `React`, `Nextjs`, `Angular`, `Vuejs`, `Nuxt`, `Tanstack`, `Maui`, `salesforce-lwc`, `Shopify`, `Cpp`, `Unreal`. Defaults to `"browser"`.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

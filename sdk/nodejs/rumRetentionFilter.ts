@@ -2,6 +2,8 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
@@ -21,6 +23,10 @@ import * as utilities from "./utilities";
  *     sampleRate: 41,
  *     query: "@session.has_replay:true",
  *     enabled: false,
+ *     crossProductSampling: {
+ *         trace_enabled: true,
+ *         trace_sample_rate: 25,
+ *     },
  * });
  * ```
  *
@@ -76,6 +82,10 @@ export class RumRetentionFilter extends pulumi.CustomResource {
      */
     declare public readonly applicationId: pulumi.Output<string>;
     /**
+     * Cross-product sampling settings for the retention filter. Omitting the block, or leaving one of its fields unset, keeps the live value. A new retention filter starts with `traceEnabled = false` and `traceSampleRate = 100`.
+     */
+    declare public readonly crossProductSampling: pulumi.Output<outputs.RumRetentionFilterCrossProductSampling>;
+    /**
      * Whether the retention filter is to be enabled. Defaults to `true`.
      */
     declare public readonly enabled: pulumi.Output<boolean>;
@@ -110,6 +120,7 @@ export class RumRetentionFilter extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as RumRetentionFilterState | undefined;
             resourceInputs["applicationId"] = state?.applicationId;
+            resourceInputs["crossProductSampling"] = state?.crossProductSampling;
             resourceInputs["enabled"] = state?.enabled;
             resourceInputs["eventType"] = state?.eventType;
             resourceInputs["name"] = state?.name;
@@ -130,6 +141,7 @@ export class RumRetentionFilter extends pulumi.CustomResource {
                 throw new Error("Missing required property 'sampleRate'");
             }
             resourceInputs["applicationId"] = args?.applicationId;
+            resourceInputs["crossProductSampling"] = args?.crossProductSampling;
             resourceInputs["enabled"] = args?.enabled;
             resourceInputs["eventType"] = args?.eventType;
             resourceInputs["name"] = args?.name;
@@ -149,6 +161,10 @@ export interface RumRetentionFilterState {
      * RUM application ID.
      */
     applicationId?: pulumi.Input<string | undefined>;
+    /**
+     * Cross-product sampling settings for the retention filter. Omitting the block, or leaving one of its fields unset, keeps the live value. A new retention filter starts with `traceEnabled = false` and `traceSampleRate = 100`.
+     */
+    crossProductSampling?: pulumi.Input<inputs.RumRetentionFilterCrossProductSampling | undefined>;
     /**
      * Whether the retention filter is to be enabled. Defaults to `true`.
      */
@@ -179,6 +195,10 @@ export interface RumRetentionFilterArgs {
      * RUM application ID.
      */
     applicationId: pulumi.Input<string>;
+    /**
+     * Cross-product sampling settings for the retention filter. Omitting the block, or leaving one of its fields unset, keeps the live value. A new retention filter starts with `traceEnabled = false` and `traceSampleRate = 100`.
+     */
+    crossProductSampling?: pulumi.Input<inputs.RumRetentionFilterCrossProductSampling | undefined>;
     /**
      * Whether the retention filter is to be enabled. Defaults to `true`.
      */

@@ -56,6 +56,8 @@ type IntegrationSts struct {
 	MetricNamespaceConfigs IntegrationStsMetricNamespaceConfigArrayOutput `pulumi:"metricNamespaceConfigs"`
 	// Configurations for GCP monitored resources. Only monitored resources that apply to specified filters are imported into Datadog.
 	MonitoredResourceConfigs IntegrationStsMonitoredResourceConfigArrayOutput `pulumi:"monitoredResourceConfigs"`
+	// Configurations that limit which GCP projects Datadog monitors, out of the projects this service account can access. Each `type` (`projectId` or `projectLabel`) can have at most one configuration. `filters` support the `*` and `?` wildcards, and a leading `!` makes a filter an exclusion. For `projectLabel`, each filter is a label in the form `key:value`. A project is monitored only if it passes the filters of every configured type. By default, Datadog monitors every project the service account can access. Omit this field to keep the current filters, or set it to `[]` to remove them.
+	ProjectFilterConfigs IntegrationStsProjectFilterConfigArrayOutput `pulumi:"projectFilterConfigs"`
 	// Configurations for GCP location filtering, such as region, multi-region, or zone. Only monitored resources that match the specified regions are imported into Datadog. By default, Datadog collects from all locations.
 	RegionFilterConfigs pulumi.StringArrayOutput `pulumi:"regionFilterConfigs"`
 	// When enabled, Datadog scans for all project-level resources in your GCP environment.
@@ -127,6 +129,8 @@ type integrationStsState struct {
 	MetricNamespaceConfigs []IntegrationStsMetricNamespaceConfig `pulumi:"metricNamespaceConfigs"`
 	// Configurations for GCP monitored resources. Only monitored resources that apply to specified filters are imported into Datadog.
 	MonitoredResourceConfigs []IntegrationStsMonitoredResourceConfig `pulumi:"monitoredResourceConfigs"`
+	// Configurations that limit which GCP projects Datadog monitors, out of the projects this service account can access. Each `type` (`projectId` or `projectLabel`) can have at most one configuration. `filters` support the `*` and `?` wildcards, and a leading `!` makes a filter an exclusion. For `projectLabel`, each filter is a label in the form `key:value`. A project is monitored only if it passes the filters of every configured type. By default, Datadog monitors every project the service account can access. Omit this field to keep the current filters, or set it to `[]` to remove them.
+	ProjectFilterConfigs []IntegrationStsProjectFilterConfig `pulumi:"projectFilterConfigs"`
 	// Configurations for GCP location filtering, such as region, multi-region, or zone. Only monitored resources that match the specified regions are imported into Datadog. By default, Datadog collects from all locations.
 	RegionFilterConfigs []string `pulumi:"regionFilterConfigs"`
 	// When enabled, Datadog scans for all project-level resources in your GCP environment.
@@ -166,6 +170,8 @@ type IntegrationStsState struct {
 	MetricNamespaceConfigs IntegrationStsMetricNamespaceConfigArrayInput
 	// Configurations for GCP monitored resources. Only monitored resources that apply to specified filters are imported into Datadog.
 	MonitoredResourceConfigs IntegrationStsMonitoredResourceConfigArrayInput
+	// Configurations that limit which GCP projects Datadog monitors, out of the projects this service account can access. Each `type` (`projectId` or `projectLabel`) can have at most one configuration. `filters` support the `*` and `?` wildcards, and a leading `!` makes a filter an exclusion. For `projectLabel`, each filter is a label in the form `key:value`. A project is monitored only if it passes the filters of every configured type. By default, Datadog monitors every project the service account can access. Omit this field to keep the current filters, or set it to `[]` to remove them.
+	ProjectFilterConfigs IntegrationStsProjectFilterConfigArrayInput
 	// Configurations for GCP location filtering, such as region, multi-region, or zone. Only monitored resources that match the specified regions are imported into Datadog. By default, Datadog collects from all locations.
 	RegionFilterConfigs pulumi.StringArrayInput
 	// When enabled, Datadog scans for all project-level resources in your GCP environment.
@@ -213,6 +219,8 @@ type integrationStsArgs struct {
 	MetricNamespaceConfigs []IntegrationStsMetricNamespaceConfig `pulumi:"metricNamespaceConfigs"`
 	// Configurations for GCP monitored resources. Only monitored resources that apply to specified filters are imported into Datadog.
 	MonitoredResourceConfigs []IntegrationStsMonitoredResourceConfig `pulumi:"monitoredResourceConfigs"`
+	// Configurations that limit which GCP projects Datadog monitors, out of the projects this service account can access. Each `type` (`projectId` or `projectLabel`) can have at most one configuration. `filters` support the `*` and `?` wildcards, and a leading `!` makes a filter an exclusion. For `projectLabel`, each filter is a label in the form `key:value`. A project is monitored only if it passes the filters of every configured type. By default, Datadog monitors every project the service account can access. Omit this field to keep the current filters, or set it to `[]` to remove them.
+	ProjectFilterConfigs []IntegrationStsProjectFilterConfig `pulumi:"projectFilterConfigs"`
 	// Configurations for GCP location filtering, such as region, multi-region, or zone. Only monitored resources that match the specified regions are imported into Datadog. By default, Datadog collects from all locations.
 	RegionFilterConfigs []string `pulumi:"regionFilterConfigs"`
 	// When enabled, Datadog scans for all project-level resources in your GCP environment.
@@ -251,6 +259,8 @@ type IntegrationStsArgs struct {
 	MetricNamespaceConfigs IntegrationStsMetricNamespaceConfigArrayInput
 	// Configurations for GCP monitored resources. Only monitored resources that apply to specified filters are imported into Datadog.
 	MonitoredResourceConfigs IntegrationStsMonitoredResourceConfigArrayInput
+	// Configurations that limit which GCP projects Datadog monitors, out of the projects this service account can access. Each `type` (`projectId` or `projectLabel`) can have at most one configuration. `filters` support the `*` and `?` wildcards, and a leading `!` makes a filter an exclusion. For `projectLabel`, each filter is a label in the form `key:value`. A project is monitored only if it passes the filters of every configured type. By default, Datadog monitors every project the service account can access. Omit this field to keep the current filters, or set it to `[]` to remove them.
+	ProjectFilterConfigs IntegrationStsProjectFilterConfigArrayInput
 	// Configurations for GCP location filtering, such as region, multi-region, or zone. Only monitored resources that match the specified regions are imported into Datadog. By default, Datadog collects from all locations.
 	RegionFilterConfigs pulumi.StringArrayInput
 	// When enabled, Datadog scans for all project-level resources in your GCP environment.
@@ -420,6 +430,11 @@ func (o IntegrationStsOutput) MonitoredResourceConfigs() IntegrationStsMonitored
 	return o.ApplyT(func(v *IntegrationSts) IntegrationStsMonitoredResourceConfigArrayOutput {
 		return v.MonitoredResourceConfigs
 	}).(IntegrationStsMonitoredResourceConfigArrayOutput)
+}
+
+// Configurations that limit which GCP projects Datadog monitors, out of the projects this service account can access. Each `type` (`projectId` or `projectLabel`) can have at most one configuration. `filters` support the `*` and `?` wildcards, and a leading `!` makes a filter an exclusion. For `projectLabel`, each filter is a label in the form `key:value`. A project is monitored only if it passes the filters of every configured type. By default, Datadog monitors every project the service account can access. Omit this field to keep the current filters, or set it to `[]` to remove them.
+func (o IntegrationStsOutput) ProjectFilterConfigs() IntegrationStsProjectFilterConfigArrayOutput {
+	return o.ApplyT(func(v *IntegrationSts) IntegrationStsProjectFilterConfigArrayOutput { return v.ProjectFilterConfigs }).(IntegrationStsProjectFilterConfigArrayOutput)
 }
 
 // Configurations for GCP location filtering, such as region, multi-region, or zone. Only monitored resources that match the specified regions are imported into Datadog. By default, Datadog collects from all locations.

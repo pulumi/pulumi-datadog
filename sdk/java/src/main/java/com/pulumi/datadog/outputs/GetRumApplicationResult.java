@@ -39,7 +39,7 @@ public final class GetRumApplicationResult {
      */
     private @Nullable String nameFilter;
     /**
-     * @return Type of the RUM application. Supported values are `browser`, `ios`, `android`, `react-native`, `flutter`.
+     * @return Type of the RUM application. Supported values are `browser`, `ios`, `android`, `react-native`, `flutter`, `roku`, `electron`, `unity`, `kotlin-multiplatform`, `react`, `nextjs`, `angular`, `vuejs`, `nuxt`, `tanstack`, `maui`, `salesforce-lwc`, `shopify`, `cpp`, `unreal`.
      * 
      */
     private String type;
@@ -86,7 +86,7 @@ public final class GetRumApplicationResult {
         return Optional.ofNullable(this.nameFilter);
     }
     /**
-     * @return Type of the RUM application. Supported values are `browser`, `ios`, `android`, `react-native`, `flutter`.
+     * @return Type of the RUM application. Supported values are `browser`, `ios`, `android`, `react-native`, `flutter`, `roku`, `electron`, `unity`, `kotlin-multiplatform`, `react`, `nextjs`, `angular`, `vuejs`, `nuxt`, `tanstack`, `maui`, `salesforce-lwc`, `shopify`, `cpp`, `unreal`.
      * 
      */
     public String type() {

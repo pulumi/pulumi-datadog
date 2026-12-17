@@ -1419,6 +1419,44 @@ class SyntheticsTest(pulumi.CustomResource):
                     },
                 },
                 {
+                    "name": "Click on the login button",
+                    "type": "click",
+                    "params": {
+                        "element_user_locator": {
+                            "fail_test_on_cannot_locate": True,
+                            "value": {
+                                "type": "css",
+                                "value": "#login-button",
+                            },
+                        },
+                    },
+                },
+                {
+                    "name": "Type a username",
+                    "type": "typeText",
+                    "params": {
+                        "value": "john.doe",
+                        "element_user_locator": {
+                            "value": {
+                                "type": "xpath",
+                                "value": "//input[@name='username']",
+                            },
+                        },
+                    },
+                },
+                {
+                    "name": "Click on the submit button",
+                    "type": "click",
+                    "params": {
+                        "element": json.dumps({
+                            "multiLocator": {
+                                "ab": "/*[local-name()=\\"html\\"][1]/*[local-name()=\\"body\\"][1]/*[local-name()=\\"button\\"][1]",
+                                "co": "[{\\"text\\":\\"submit\\",\\"textType\\":\\"directText\\"}]",
+                            },
+                        }),
+                    },
+                },
+                {
                     "name": "Test a downloaded file",
                     "type": "assertFileDownload",
                     "params": {
@@ -1450,15 +1488,6 @@ class SyntheticsTest(pulumi.CustomResource):
                                 "value": "#simple-file-upload",
                             },
                         },
-                        "element": json.dumps({
-                            "userLocator": {
-                                "failTestOnCannotLocate": True,
-                                "values": [{
-                                    "type": "css",
-                                    "value": "#simple-file-upload",
-                                }],
-                            },
-                        }),
                     },
                 },
                 {
@@ -1527,6 +1556,20 @@ class SyntheticsTest(pulumi.CustomResource):
                         "drag_drop_options": {
                             "delay": 100,
                         },
+                    },
+                },
+                {
+                    "name": "Check that the video keeps playing",
+                    "type": "assertVideoPlaying",
+                    "params": {
+                        "element_user_locator": {
+                            "value": {
+                                "type": "css",
+                                "value": "video",
+                            },
+                        },
+                        "keep_playing_for": 10,
+                        "freeze_threshold": 1.5,
                     },
                 },
             ],
@@ -2467,6 +2510,44 @@ class SyntheticsTest(pulumi.CustomResource):
                     },
                 },
                 {
+                    "name": "Click on the login button",
+                    "type": "click",
+                    "params": {
+                        "element_user_locator": {
+                            "fail_test_on_cannot_locate": True,
+                            "value": {
+                                "type": "css",
+                                "value": "#login-button",
+                            },
+                        },
+                    },
+                },
+                {
+                    "name": "Type a username",
+                    "type": "typeText",
+                    "params": {
+                        "value": "john.doe",
+                        "element_user_locator": {
+                            "value": {
+                                "type": "xpath",
+                                "value": "//input[@name='username']",
+                            },
+                        },
+                    },
+                },
+                {
+                    "name": "Click on the submit button",
+                    "type": "click",
+                    "params": {
+                        "element": json.dumps({
+                            "multiLocator": {
+                                "ab": "/*[local-name()=\\"html\\"][1]/*[local-name()=\\"body\\"][1]/*[local-name()=\\"button\\"][1]",
+                                "co": "[{\\"text\\":\\"submit\\",\\"textType\\":\\"directText\\"}]",
+                            },
+                        }),
+                    },
+                },
+                {
                     "name": "Test a downloaded file",
                     "type": "assertFileDownload",
                     "params": {
@@ -2498,15 +2579,6 @@ class SyntheticsTest(pulumi.CustomResource):
                                 "value": "#simple-file-upload",
                             },
                         },
-                        "element": json.dumps({
-                            "userLocator": {
-                                "failTestOnCannotLocate": True,
-                                "values": [{
-                                    "type": "css",
-                                    "value": "#simple-file-upload",
-                                }],
-                            },
-                        }),
                     },
                 },
                 {
@@ -2575,6 +2647,20 @@ class SyntheticsTest(pulumi.CustomResource):
                         "drag_drop_options": {
                             "delay": 100,
                         },
+                    },
+                },
+                {
+                    "name": "Check that the video keeps playing",
+                    "type": "assertVideoPlaying",
+                    "params": {
+                        "element_user_locator": {
+                            "value": {
+                                "type": "css",
+                                "value": "video",
+                            },
+                        },
+                        "keep_playing_for": 10,
+                        "freeze_threshold": 1.5,
                     },
                 },
             ],

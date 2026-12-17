@@ -13,6 +13,8 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
+from ._inputs import *
 
 __all__ = ['RumRetentionFilterArgs', 'RumRetentionFilter']
 
@@ -23,6 +25,7 @@ class RumRetentionFilterArgs:
                  event_type: pulumi.Input[_builtins.str],
                  name: pulumi.Input[_builtins.str],
                  sample_rate: pulumi.Input[_builtins.float],
+                 cross_product_sampling: pulumi.Input[Optional['RumRetentionFilterCrossProductSamplingArgs']] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  query: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -32,6 +35,7 @@ class RumRetentionFilterArgs:
         :param pulumi.Input[_builtins.str] event_type: The type of RUM events to filter on.
         :param pulumi.Input[_builtins.str] name: The name of a RUM retention filter.
         :param pulumi.Input[_builtins.float] sample_rate: The sample rate for a RUM retention filter, between 0.1 and 100. Supports one decimal place (for example, 50.5).
+        :param pulumi.Input['RumRetentionFilterCrossProductSamplingArgs'] cross_product_sampling: Cross-product sampling settings for the retention filter. Omitting the block, or leaving one of its fields unset, keeps the live value. A new retention filter starts with `trace_enabled = false` and `trace_sample_rate = 100`.
         :param pulumi.Input[_builtins.bool] enabled: Whether the retention filter is to be enabled. Defaults to `true`.
         :param pulumi.Input[_builtins.str] query: The Query string for a RUM retention filter. Defaults to `""`.
         """
@@ -39,6 +43,8 @@ class RumRetentionFilterArgs:
         pulumi.set(__self__, "event_type", event_type)
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "sample_rate", sample_rate)
+        if cross_product_sampling is not None:
+            pulumi.set(__self__, "cross_product_sampling", cross_product_sampling)
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
         if query is not None:
@@ -93,6 +99,18 @@ class RumRetentionFilterArgs:
         pulumi.set(self, "sample_rate", value)
 
     @_builtins.property
+    @pulumi.getter(name="crossProductSampling")
+    def cross_product_sampling(self) -> pulumi.Input[Optional['RumRetentionFilterCrossProductSamplingArgs']]:
+        """
+        Cross-product sampling settings for the retention filter. Omitting the block, or leaving one of its fields unset, keeps the live value. A new retention filter starts with `trace_enabled = false` and `trace_sample_rate = 100`.
+        """
+        return pulumi.get(self, "cross_product_sampling")
+
+    @cross_product_sampling.setter
+    def cross_product_sampling(self, value: pulumi.Input[Optional['RumRetentionFilterCrossProductSamplingArgs']]):
+        pulumi.set(self, "cross_product_sampling", value)
+
+    @_builtins.property
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -121,6 +139,7 @@ class RumRetentionFilterArgs:
 class _RumRetentionFilterState:
     def __init__(__self__, *,
                  application_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 cross_product_sampling: pulumi.Input[Optional['RumRetentionFilterCrossProductSamplingArgs']] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  event_type: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -130,6 +149,7 @@ class _RumRetentionFilterState:
         Input properties used for looking up and filtering RumRetentionFilter resources.
 
         :param pulumi.Input[_builtins.str] application_id: RUM application ID.
+        :param pulumi.Input['RumRetentionFilterCrossProductSamplingArgs'] cross_product_sampling: Cross-product sampling settings for the retention filter. Omitting the block, or leaving one of its fields unset, keeps the live value. A new retention filter starts with `trace_enabled = false` and `trace_sample_rate = 100`.
         :param pulumi.Input[_builtins.bool] enabled: Whether the retention filter is to be enabled. Defaults to `true`.
         :param pulumi.Input[_builtins.str] event_type: The type of RUM events to filter on.
         :param pulumi.Input[_builtins.str] name: The name of a RUM retention filter.
@@ -138,6 +158,8 @@ class _RumRetentionFilterState:
         """
         if application_id is not None:
             pulumi.set(__self__, "application_id", application_id)
+        if cross_product_sampling is not None:
+            pulumi.set(__self__, "cross_product_sampling", cross_product_sampling)
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
         if event_type is not None:
@@ -160,6 +182,18 @@ class _RumRetentionFilterState:
     @application_id.setter
     def application_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="crossProductSampling")
+    def cross_product_sampling(self) -> pulumi.Input[Optional['RumRetentionFilterCrossProductSamplingArgs']]:
+        """
+        Cross-product sampling settings for the retention filter. Omitting the block, or leaving one of its fields unset, keeps the live value. A new retention filter starts with `trace_enabled = false` and `trace_sample_rate = 100`.
+        """
+        return pulumi.get(self, "cross_product_sampling")
+
+    @cross_product_sampling.setter
+    def cross_product_sampling(self, value: pulumi.Input[Optional['RumRetentionFilterCrossProductSamplingArgs']]):
+        pulumi.set(self, "cross_product_sampling", value)
 
     @_builtins.property
     @pulumi.getter
@@ -229,6 +263,7 @@ class RumRetentionFilter(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  application_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 cross_product_sampling: pulumi.Input[Optional[Union['RumRetentionFilterCrossProductSamplingArgs', 'RumRetentionFilterCrossProductSamplingArgsDict', 'outputs.RumRetentionFilterCrossProductSampling']]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  event_type: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -251,7 +286,11 @@ class RumRetentionFilter(pulumi.CustomResource):
             event_type="session",
             sample_rate=float(41),
             query="@session.has_replay:true",
-            enabled=False)
+            enabled=False,
+            cross_product_sampling={
+                "trace_enabled": True,
+                "trace_sample_rate": 25,
+            })
         ```
 
         ## Import
@@ -266,6 +305,7 @@ class RumRetentionFilter(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] application_id: RUM application ID.
+        :param pulumi.Input[Union['RumRetentionFilterCrossProductSamplingArgs', 'RumRetentionFilterCrossProductSamplingArgsDict', 'outputs.RumRetentionFilterCrossProductSampling']] cross_product_sampling: Cross-product sampling settings for the retention filter. Omitting the block, or leaving one of its fields unset, keeps the live value. A new retention filter starts with `trace_enabled = false` and `trace_sample_rate = 100`.
         :param pulumi.Input[_builtins.bool] enabled: Whether the retention filter is to be enabled. Defaults to `true`.
         :param pulumi.Input[_builtins.str] event_type: The type of RUM events to filter on.
         :param pulumi.Input[_builtins.str] name: The name of a RUM retention filter.
@@ -294,7 +334,11 @@ class RumRetentionFilter(pulumi.CustomResource):
             event_type="session",
             sample_rate=float(41),
             query="@session.has_replay:true",
-            enabled=False)
+            enabled=False,
+            cross_product_sampling={
+                "trace_enabled": True,
+                "trace_sample_rate": 25,
+            })
         ```
 
         ## Import
@@ -322,6 +366,7 @@ class RumRetentionFilter(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  application_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 cross_product_sampling: pulumi.Input[Optional[Union['RumRetentionFilterCrossProductSamplingArgs', 'RumRetentionFilterCrossProductSamplingArgsDict', 'outputs.RumRetentionFilterCrossProductSampling']]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  event_type: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -339,6 +384,7 @@ class RumRetentionFilter(pulumi.CustomResource):
             if application_id is None and not opts.urn:
                 raise TypeError("Missing required property 'application_id'")
             __props__.__dict__["application_id"] = application_id
+            __props__.__dict__["cross_product_sampling"] = cross_product_sampling
             __props__.__dict__["enabled"] = enabled
             if event_type is None and not opts.urn:
                 raise TypeError("Missing required property 'event_type'")
@@ -361,6 +407,7 @@ class RumRetentionFilter(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             application_id: pulumi.Input[Optional[_builtins.str]] = None,
+            cross_product_sampling: pulumi.Input[Optional[Union['RumRetentionFilterCrossProductSamplingArgs', 'RumRetentionFilterCrossProductSamplingArgsDict', 'outputs.RumRetentionFilterCrossProductSampling']]] = None,
             enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             event_type: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -374,6 +421,7 @@ class RumRetentionFilter(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] application_id: RUM application ID.
+        :param pulumi.Input[Union['RumRetentionFilterCrossProductSamplingArgs', 'RumRetentionFilterCrossProductSamplingArgsDict', 'outputs.RumRetentionFilterCrossProductSampling']] cross_product_sampling: Cross-product sampling settings for the retention filter. Omitting the block, or leaving one of its fields unset, keeps the live value. A new retention filter starts with `trace_enabled = false` and `trace_sample_rate = 100`.
         :param pulumi.Input[_builtins.bool] enabled: Whether the retention filter is to be enabled. Defaults to `true`.
         :param pulumi.Input[_builtins.str] event_type: The type of RUM events to filter on.
         :param pulumi.Input[_builtins.str] name: The name of a RUM retention filter.
@@ -385,6 +433,7 @@ class RumRetentionFilter(pulumi.CustomResource):
         __props__ = _RumRetentionFilterState.__new__(_RumRetentionFilterState)
 
         __props__.__dict__["application_id"] = application_id
+        __props__.__dict__["cross_product_sampling"] = cross_product_sampling
         __props__.__dict__["enabled"] = enabled
         __props__.__dict__["event_type"] = event_type
         __props__.__dict__["name"] = name
@@ -396,6 +445,7 @@ class RumRetentionFilter(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             application_id: pulumi.Input[Optional[_builtins.str]] = None,
+            cross_product_sampling: pulumi.Input[Optional[Union['RumRetentionFilterCrossProductSamplingArgs', 'RumRetentionFilterCrossProductSamplingArgsDict', 'outputs.RumRetentionFilterCrossProductSampling']]] = None,
             enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             event_type: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -403,6 +453,7 @@ class RumRetentionFilter(pulumi.CustomResource):
             sample_rate: pulumi.Input[Optional[_builtins.float]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["applicationId"] = application_id
+        __props__["crossProductSampling"] = cross_product_sampling
         __props__["enabled"] = enabled
         __props__["eventType"] = event_type
         __props__["name"] = name
@@ -417,6 +468,14 @@ class RumRetentionFilter(pulumi.CustomResource):
         RUM application ID.
         """
         return pulumi.get(self, "application_id")
+
+    @_builtins.property
+    @pulumi.getter(name="crossProductSampling")
+    def cross_product_sampling(self) -> pulumi.Output['outputs.RumRetentionFilterCrossProductSampling']:
+        """
+        Cross-product sampling settings for the retention filter. Omitting the block, or leaving one of its fields unset, keeps the live value. A new retention filter starts with `trace_enabled = false` and `trace_sample_rate = 100`.
+        """
+        return pulumi.get(self, "cross_product_sampling")
 
     @_builtins.property
     @pulumi.getter

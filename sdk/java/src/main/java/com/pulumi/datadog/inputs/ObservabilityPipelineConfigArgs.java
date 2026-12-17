@@ -97,6 +97,21 @@ public final class ObservabilityPipelineConfigArgs extends com.pulumi.resources.
     }
 
     /**
+     * Optional base64-encoded metadata used for UI rendering. Treat this value as opaque and do not edit it manually. Metadata returned by the API is preserved in state and sent unchanged during subsequent updates when this attribute is not configured.
+     * 
+     */
+    @Import(name="uiMetadata")
+    private @Nullable Output<String> uiMetadata;
+
+    /**
+     * @return Optional base64-encoded metadata used for UI rendering. Treat this value as opaque and do not edit it manually. Metadata returned by the API is preserved in state and sent unchanged during subsequent updates when this attribute is not configured.
+     * 
+     */
+    public Optional<Output<String>> uiMetadata() {
+        return Optional.ofNullable(this.uiMetadata);
+    }
+
+    /**
      * Set to `true` to continue using the legacy search syntax while migrating filter queries. After migrating all queries to the new syntax, set to `false`. The legacy syntax is deprecated and will eventually be removed. Requires Observability Pipelines Worker 2.11 or later. Only applies to `logs` pipelines. This field is ignored for `metrics` pipelines. See https://docs.datadoghq.com/observability*pipelines/guide/upgrade*your*filter*queries*to*the*new*search_syntax/ for more information.
      * 
      */
@@ -119,6 +134,7 @@ public final class ObservabilityPipelineConfigArgs extends com.pulumi.resources.
         this.pipelineType = $.pipelineType;
         this.processorGroups = $.processorGroups;
         this.sources = $.sources;
+        this.uiMetadata = $.uiMetadata;
         this.useLegacySearchSyntax = $.useLegacySearchSyntax;
     }
 
@@ -273,6 +289,27 @@ public final class ObservabilityPipelineConfigArgs extends com.pulumi.resources.
          */
         public Builder sources(ObservabilityPipelineConfigSourceArgs... sources) {
             return sources(List.of(sources));
+        }
+
+        /**
+         * @param uiMetadata Optional base64-encoded metadata used for UI rendering. Treat this value as opaque and do not edit it manually. Metadata returned by the API is preserved in state and sent unchanged during subsequent updates when this attribute is not configured.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder uiMetadata(@Nullable Output<String> uiMetadata) {
+            $.uiMetadata = uiMetadata;
+            return this;
+        }
+
+        /**
+         * @param uiMetadata Optional base64-encoded metadata used for UI rendering. Treat this value as opaque and do not edit it manually. Metadata returned by the API is preserved in state and sent unchanged during subsequent updates when this attribute is not configured.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder uiMetadata(String uiMetadata) {
+            return uiMetadata(Output.of(uiMetadata));
         }
 
         /**

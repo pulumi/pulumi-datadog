@@ -6,6 +6,7 @@ package com.pulumi.datadog.aws.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.datadog.aws.inputs.IntegrationAccountCcmConfigCcmConfigArgs;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -38,11 +39,27 @@ public final class IntegrationAccountCcmConfigState extends com.pulumi.resources
         return Optional.ofNullable(this.ccmConfig);
     }
 
+    /**
+     * ID of the Legacy CUR cloud account (the `id` of its `datadog.AwsCurConfig` resource) to migrate to this CUR 2.0 configuration. Only used when the resource is created: Datadog copies the account&#39;s history and archives the Legacy CUR account when the migration completes. Changing it later has no effect. Value must be at least 1.
+     * 
+     */
+    @Import(name="migrateFromCloudAccountId")
+    private @Nullable Output<Integer> migrateFromCloudAccountId;
+
+    /**
+     * @return ID of the Legacy CUR cloud account (the `id` of its `datadog.AwsCurConfig` resource) to migrate to this CUR 2.0 configuration. Only used when the resource is created: Datadog copies the account&#39;s history and archives the Legacy CUR account when the migration completes. Changing it later has no effect. Value must be at least 1.
+     * 
+     */
+    public Optional<Output<Integer>> migrateFromCloudAccountId() {
+        return Optional.ofNullable(this.migrateFromCloudAccountId);
+    }
+
     private IntegrationAccountCcmConfigState() {}
 
     private IntegrationAccountCcmConfigState(IntegrationAccountCcmConfigState $) {
         this.awsAccountConfigId = $.awsAccountConfigId;
         this.ccmConfig = $.ccmConfig;
+        this.migrateFromCloudAccountId = $.migrateFromCloudAccountId;
     }
 
     public static Builder builder() {
@@ -91,6 +108,27 @@ public final class IntegrationAccountCcmConfigState extends com.pulumi.resources
 
         public Builder ccmConfig(IntegrationAccountCcmConfigCcmConfigArgs ccmConfig) {
             return ccmConfig(Output.of(ccmConfig));
+        }
+
+        /**
+         * @param migrateFromCloudAccountId ID of the Legacy CUR cloud account (the `id` of its `datadog.AwsCurConfig` resource) to migrate to this CUR 2.0 configuration. Only used when the resource is created: Datadog copies the account&#39;s history and archives the Legacy CUR account when the migration completes. Changing it later has no effect. Value must be at least 1.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder migrateFromCloudAccountId(@Nullable Output<Integer> migrateFromCloudAccountId) {
+            $.migrateFromCloudAccountId = migrateFromCloudAccountId;
+            return this;
+        }
+
+        /**
+         * @param migrateFromCloudAccountId ID of the Legacy CUR cloud account (the `id` of its `datadog.AwsCurConfig` resource) to migrate to this CUR 2.0 configuration. Only used when the resource is created: Datadog copies the account&#39;s history and archives the Legacy CUR account when the migration completes. Changing it later has no effect. Value must be at least 1.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder migrateFromCloudAccountId(Integer migrateFromCloudAccountId) {
+            return migrateFromCloudAccountId(Output.of(migrateFromCloudAccountId));
         }
 
         public IntegrationAccountCcmConfigState build() {

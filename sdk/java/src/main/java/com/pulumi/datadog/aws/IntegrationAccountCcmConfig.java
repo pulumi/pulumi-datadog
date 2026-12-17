@@ -11,55 +11,13 @@ import com.pulumi.datadog.Utilities;
 import com.pulumi.datadog.aws.IntegrationAccountCcmConfigArgs;
 import com.pulumi.datadog.aws.inputs.IntegrationAccountCcmConfigState;
 import com.pulumi.datadog.aws.outputs.IntegrationAccountCcmConfigCcmConfig;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
  * Provides a Datadog IntegrationAwsAccountCcmConfig resource. This can be used to create and manage Cloud Cost Management configuration for an AWS Account Integration.
- * 
- * ## Example Usage
- * 
- * <pre>
- * {@code
- * package generated_program;
- * 
- * import com.pulumi.Context;
- * import com.pulumi.Pulumi;
- * import com.pulumi.core.Output;
- * import com.pulumi.datadog.aws.IntegrationAccountCcmConfig;
- * import com.pulumi.datadog.aws.IntegrationAccountCcmConfigArgs;
- * import java.util.ArrayList;
- * import java.util.Arrays;
- * import java.util.Map;
- * import java.io.File;
- * import java.nio.file.Files;
- * import java.nio.file.Paths;
- * 
- * public class App {
- *     public static void main(String[] args) {
- *         Pulumi.run(App::stack);
- *     }
- * 
- *     public static void stack(Context ctx) {
- *         // Create new integration_aws_account_ccm_config resource
- *         var foo = new IntegrationAccountCcmConfig("foo", IntegrationAccountCcmConfigArgs.builder()
- *             .awsAccountConfigId("00000000-0000-0000-0000-000000000000")
- *             .ccmConfig(com.pulumi.datadog.aws.inputs.IntegrationAccountCcmConfigCcmConfigArgs.builder()
- *                 .dataExportConfigs(com.pulumi.datadog.aws.inputs.IntegrationAccountCcmConfigCcmConfigDataExportConfigArgs.builder()
- *                     .reportName("cost-and-usage-report")
- *                     .reportPrefix("reports")
- *                     .reportType("CUR2.0")
- *                     .bucketName("billing")
- *                     .bucketRegion("us-east-1")
- *                     .build())
- *                 .build())
- *             .build());
- * 
- *     }
- * }
- * }
- * </pre>
  * 
  * ## Import
  * 
@@ -91,6 +49,20 @@ public class IntegrationAccountCcmConfig extends com.pulumi.resources.CustomReso
 
     public Output<Optional<IntegrationAccountCcmConfigCcmConfig>> ccmConfig() {
         return Codegen.optional(this.ccmConfig);
+    }
+    /**
+     * ID of the Legacy CUR cloud account (the `id` of its `datadog.AwsCurConfig` resource) to migrate to this CUR 2.0 configuration. Only used when the resource is created: Datadog copies the account&#39;s history and archives the Legacy CUR account when the migration completes. Changing it later has no effect. Value must be at least 1.
+     * 
+     */
+    @Export(name="migrateFromCloudAccountId", refs={Integer.class}, tree="[0]")
+    private Output</* @Nullable */ Integer> migrateFromCloudAccountId;
+
+    /**
+     * @return ID of the Legacy CUR cloud account (the `id` of its `datadog.AwsCurConfig` resource) to migrate to this CUR 2.0 configuration. Only used when the resource is created: Datadog copies the account&#39;s history and archives the Legacy CUR account when the migration completes. Changing it later has no effect. Value must be at least 1.
+     * 
+     */
+    public Output<Optional<Integer>> migrateFromCloudAccountId() {
+        return Codegen.optional(this.migrateFromCloudAccountId);
     }
 
     /**

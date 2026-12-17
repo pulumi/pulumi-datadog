@@ -60,7 +60,7 @@ export interface GetRumApplicationResult {
      */
     readonly nameFilter?: string;
     /**
-     * Type of the RUM application. Supported values are `browser`, `ios`, `android`, `react-native`, `flutter`.
+     * Type of the RUM application. Supported values are `browser`, `ios`, `android`, `react-native`, `flutter`, `roku`, `electron`, `unity`, `kotlin-multiplatform`, `react`, `nextjs`, `angular`, `vuejs`, `nuxt`, `tanstack`, `maui`, `salesforce-lwc`, `shopify`, `cpp`, `unreal`.
      */
     readonly type: string;
     /**

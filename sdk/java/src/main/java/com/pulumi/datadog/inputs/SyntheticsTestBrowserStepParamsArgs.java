@@ -10,6 +10,7 @@ import com.pulumi.datadog.inputs.SyntheticsTestBrowserStepParamsElementUserLocat
 import com.pulumi.datadog.inputs.SyntheticsTestBrowserStepParamsPatternArgs;
 import com.pulumi.datadog.inputs.SyntheticsTestBrowserStepParamsVariableArgs;
 import java.lang.Boolean;
+import java.lang.Double;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
@@ -143,14 +144,14 @@ public final class SyntheticsTestBrowserStepParamsArgs extends com.pulumi.resour
     }
 
     /**
-     * Element to use for the step, JSON encoded string. Refer to the examples for a usage example showing the schema.
+     * Element to use for the step, as a JSON encoded string. Use it to import an element recorded with the browser test recorder, including its `multiLocator`. Steps that interact with an element (for example `click`, `typeText`, `hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `element` or `elementUserLocator`. Refer to the examples for a usage example showing the schema.
      * 
      */
     @Import(name="element")
     private @Nullable Output<String> element;
 
     /**
-     * @return Element to use for the step, JSON encoded string. Refer to the examples for a usage example showing the schema.
+     * @return Element to use for the step, as a JSON encoded string. Use it to import an element recorded with the browser test recorder, including its `multiLocator`. Steps that interact with an element (for example `click`, `typeText`, `hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `element` or `elementUserLocator`. Refer to the examples for a usage example showing the schema.
      * 
      */
     public Optional<Output<String>> element() {
@@ -158,14 +159,14 @@ public final class SyntheticsTestBrowserStepParamsArgs extends com.pulumi.resour
     }
 
     /**
-     * Custom user selector to use for the step.
+     * Custom user selector (CSS or XPath) to use for the step. This is a shortcut to target an element with your own selector, without a recorded element. Steps that interact with an element (for example `click`, `typeText`, `hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `elementUserLocator` or `element`.
      * 
      */
     @Import(name="elementUserLocator")
     private @Nullable Output<SyntheticsTestBrowserStepParamsElementUserLocatorArgs> elementUserLocator;
 
     /**
-     * @return Custom user selector to use for the step.
+     * @return Custom user selector (CSS or XPath) to use for the step. This is a shortcut to target an element with your own selector, without a recorded element. Steps that interact with an element (for example `click`, `typeText`, `hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `elementUserLocator` or `element`.
      * 
      */
     public Optional<Output<SyntheticsTestBrowserStepParamsElementUserLocatorArgs>> elementUserLocator() {
@@ -215,6 +216,36 @@ public final class SyntheticsTestBrowserStepParamsArgs extends com.pulumi.resour
      */
     public Optional<Output<String>> files() {
         return Optional.ofNullable(this.files);
+    }
+
+    /**
+     * For an &#34;assert video playing&#34; step, how long in seconds the video can stay frozen before the step fails, from 0.5 to 60. Only used when `keepPlayingFor` is greater than 0. Defaults to 1 second.
+     * 
+     */
+    @Import(name="freezeThreshold")
+    private @Nullable Output<Double> freezeThreshold;
+
+    /**
+     * @return For an &#34;assert video playing&#34; step, how long in seconds the video can stay frozen before the step fails, from 0.5 to 60. Only used when `keepPlayingFor` is greater than 0. Defaults to 1 second.
+     * 
+     */
+    public Optional<Output<Double>> freezeThreshold() {
+        return Optional.ofNullable(this.freezeThreshold);
+    }
+
+    /**
+     * For an &#34;assert video playing&#34; step, how long in whole seconds the video must keep playing, from 0 to 60. When 0 or unset, the step only checks that the video is playing.
+     * 
+     */
+    @Import(name="keepPlayingFor")
+    private @Nullable Output<Integer> keepPlayingFor;
+
+    /**
+     * @return For an &#34;assert video playing&#34; step, how long in whole seconds the video must keep playing, from 0 to 60. When 0 or unset, the step only checks that the video is playing.
+     * 
+     */
+    public Optional<Output<Integer>> keepPlayingFor() {
+        return Optional.ofNullable(this.keepPlayingFor);
     }
 
     /**
@@ -398,6 +429,8 @@ public final class SyntheticsTestBrowserStepParamsArgs extends com.pulumi.resour
         this.email = $.email;
         this.file = $.file;
         this.files = $.files;
+        this.freezeThreshold = $.freezeThreshold;
+        this.keepPlayingFor = $.keepPlayingFor;
         this.modifiers = $.modifiers;
         this.pattern = $.pattern;
         this.playingTabId = $.playingTabId;
@@ -598,7 +631,7 @@ public final class SyntheticsTestBrowserStepParamsArgs extends com.pulumi.resour
         }
 
         /**
-         * @param element Element to use for the step, JSON encoded string. Refer to the examples for a usage example showing the schema.
+         * @param element Element to use for the step, as a JSON encoded string. Use it to import an element recorded with the browser test recorder, including its `multiLocator`. Steps that interact with an element (for example `click`, `typeText`, `hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `element` or `elementUserLocator`. Refer to the examples for a usage example showing the schema.
          * 
          * @return builder
          * 
@@ -609,7 +642,7 @@ public final class SyntheticsTestBrowserStepParamsArgs extends com.pulumi.resour
         }
 
         /**
-         * @param element Element to use for the step, JSON encoded string. Refer to the examples for a usage example showing the schema.
+         * @param element Element to use for the step, as a JSON encoded string. Use it to import an element recorded with the browser test recorder, including its `multiLocator`. Steps that interact with an element (for example `click`, `typeText`, `hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `element` or `elementUserLocator`. Refer to the examples for a usage example showing the schema.
          * 
          * @return builder
          * 
@@ -619,7 +652,7 @@ public final class SyntheticsTestBrowserStepParamsArgs extends com.pulumi.resour
         }
 
         /**
-         * @param elementUserLocator Custom user selector to use for the step.
+         * @param elementUserLocator Custom user selector (CSS or XPath) to use for the step. This is a shortcut to target an element with your own selector, without a recorded element. Steps that interact with an element (for example `click`, `typeText`, `hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `elementUserLocator` or `element`.
          * 
          * @return builder
          * 
@@ -630,7 +663,7 @@ public final class SyntheticsTestBrowserStepParamsArgs extends com.pulumi.resour
         }
 
         /**
-         * @param elementUserLocator Custom user selector to use for the step.
+         * @param elementUserLocator Custom user selector (CSS or XPath) to use for the step. This is a shortcut to target an element with your own selector, without a recorded element. Steps that interact with an element (for example `click`, `typeText`, `hover`, `assertElementContent`, `assertElementPresent`) require a locator: set either `elementUserLocator` or `element`.
          * 
          * @return builder
          * 
@@ -700,6 +733,48 @@ public final class SyntheticsTestBrowserStepParamsArgs extends com.pulumi.resour
          */
         public Builder files(String files) {
             return files(Output.of(files));
+        }
+
+        /**
+         * @param freezeThreshold For an &#34;assert video playing&#34; step, how long in seconds the video can stay frozen before the step fails, from 0.5 to 60. Only used when `keepPlayingFor` is greater than 0. Defaults to 1 second.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder freezeThreshold(@Nullable Output<Double> freezeThreshold) {
+            $.freezeThreshold = freezeThreshold;
+            return this;
+        }
+
+        /**
+         * @param freezeThreshold For an &#34;assert video playing&#34; step, how long in seconds the video can stay frozen before the step fails, from 0.5 to 60. Only used when `keepPlayingFor` is greater than 0. Defaults to 1 second.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder freezeThreshold(Double freezeThreshold) {
+            return freezeThreshold(Output.of(freezeThreshold));
+        }
+
+        /**
+         * @param keepPlayingFor For an &#34;assert video playing&#34; step, how long in whole seconds the video must keep playing, from 0 to 60. When 0 or unset, the step only checks that the video is playing.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder keepPlayingFor(@Nullable Output<Integer> keepPlayingFor) {
+            $.keepPlayingFor = keepPlayingFor;
+            return this;
+        }
+
+        /**
+         * @param keepPlayingFor For an &#34;assert video playing&#34; step, how long in whole seconds the video must keep playing, from 0 to 60. When 0 or unset, the step only checks that the video is playing.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder keepPlayingFor(Integer keepPlayingFor) {
+            return keepPlayingFor(Output.of(keepPlayingFor));
         }
 
         /**

@@ -12,42 +12,6 @@ namespace Pulumi.Datadog.Aws
     /// <summary>
     /// Provides a Datadog IntegrationAwsAccountCcmConfig resource. This can be used to create and manage Cloud Cost Management configuration for an AWS Account Integration.
     /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Datadog = Pulumi.Datadog;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     // Create new integration_aws_account_ccm_config resource
-    ///     var foo = new Datadog.Aws.IntegrationAccountCcmConfig("foo", new()
-    ///     {
-    ///         AwsAccountConfigId = "00000000-0000-0000-0000-000000000000",
-    ///         CcmConfig = new[]
-    ///         {
-    ///             
-    ///             {
-    ///                 { "dataExportConfigs", new[]
-    ///                 {
-    ///                     
-    ///                     {
-    ///                         { "reportName", "cost-and-usage-report" },
-    ///                         { "reportPrefix", "reports" },
-    ///                         { "reportType", "CUR2.0" },
-    ///                         { "bucketName", "billing" },
-    ///                         { "bucketRegion", "us-east-1" },
-    ///                     },
-    ///                 } },
-    ///             },
-    ///         },
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
     /// ## Import
     /// 
     /// The `pulumi import` command can be used, for example:
@@ -67,6 +31,12 @@ namespace Pulumi.Datadog.Aws
 
         [Output("ccmConfig")]
         public Output<Outputs.IntegrationAccountCcmConfigCcmConfig?> CcmConfig { get; private set; } = null!;
+
+        /// <summary>
+        /// ID of the Legacy CUR cloud account (the `Id` of its `datadog.AwsCurConfig` resource) to migrate to this CUR 2.0 configuration. Only used when the resource is created: Datadog copies the account's history and archives the Legacy CUR account when the migration completes. Changing it later has no effect. Value must be at least 1.
+        /// </summary>
+        [Output("migrateFromCloudAccountId")]
+        public Output<int?> MigrateFromCloudAccountId { get; private set; } = null!;
 
 
         /// <summary>
@@ -123,6 +93,12 @@ namespace Pulumi.Datadog.Aws
         [Input("ccmConfig")]
         public Input<Inputs.IntegrationAccountCcmConfigCcmConfigArgs>? CcmConfig { get; set; }
 
+        /// <summary>
+        /// ID of the Legacy CUR cloud account (the `Id` of its `datadog.AwsCurConfig` resource) to migrate to this CUR 2.0 configuration. Only used when the resource is created: Datadog copies the account's history and archives the Legacy CUR account when the migration completes. Changing it later has no effect. Value must be at least 1.
+        /// </summary>
+        [Input("migrateFromCloudAccountId")]
+        public Input<int>? MigrateFromCloudAccountId { get; set; }
+
         public IntegrationAccountCcmConfigArgs()
         {
         }
@@ -139,6 +115,12 @@ namespace Pulumi.Datadog.Aws
 
         [Input("ccmConfig")]
         public Input<Inputs.IntegrationAccountCcmConfigCcmConfigGetArgs>? CcmConfig { get; set; }
+
+        /// <summary>
+        /// ID of the Legacy CUR cloud account (the `Id` of its `datadog.AwsCurConfig` resource) to migrate to this CUR 2.0 configuration. Only used when the resource is created: Datadog copies the account's history and archives the Legacy CUR account when the migration completes. Changing it later has no effect. Value must be at least 1.
+        /// </summary>
+        [Input("migrateFromCloudAccountId")]
+        public Input<int>? MigrateFromCloudAccountId { get; set; }
 
         public IntegrationAccountCcmConfigState()
         {

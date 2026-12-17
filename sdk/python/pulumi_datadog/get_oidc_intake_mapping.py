@@ -27,7 +27,10 @@ class GetOidcIntakeMappingResult:
     """
     A collection of values returned by getOidcIntakeMapping.
     """
-    def __init__(__self__, claim_matchers=None, id=None, identity_pattern=None, provider_id=None):
+    def __init__(__self__, capabilities=None, claim_matchers=None, id=None, identity_pattern=None, provider_id=None):
+        if capabilities and not isinstance(capabilities, list):
+            raise TypeError("Expected argument 'capabilities' to be a list")
+        pulumi.set(__self__, "capabilities", capabilities)
         if claim_matchers and not isinstance(claim_matchers, list):
             raise TypeError("Expected argument 'claim_matchers' to be a list")
         pulumi.set(__self__, "claim_matchers", claim_matchers)
@@ -40,6 +43,14 @@ class GetOidcIntakeMappingResult:
         if provider_id and not isinstance(provider_id, str):
             raise TypeError("Expected argument 'provider_id' to be a str")
         pulumi.set(__self__, "provider_id", provider_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def capabilities(self) -> Sequence[_builtins.str]:
+        """
+        Workload capabilities enabled on the intake mapping. Supported values are `par_enrollment` (Private Action Runner enrollment; adding or removing it requires the `on_prem_runner_write` permission in addition to the permission to edit the mapping) and `remote_config` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remote_config` when enabling `par_enrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+        """
+        return pulumi.get(self, "capabilities")
 
     @_builtins.property
     @pulumi.getter(name="claimMatchers")
@@ -81,6 +92,7 @@ class AwaitableGetOidcIntakeMappingResult(GetOidcIntakeMappingResult):
         if False:
             yield self
         return GetOidcIntakeMappingResult(
+            capabilities=self.capabilities,
             claim_matchers=self.claim_matchers,
             id=self.id,
             identity_pattern=self.identity_pattern,
@@ -110,6 +122,7 @@ def get_oidc_intake_mapping(id: Optional[_builtins.str] = None,
     __ret__ = pulumi.runtime.invoke('datadog:index/getOidcIntakeMapping:getOidcIntakeMapping', __args__, opts=opts, typ=GetOidcIntakeMappingResult).value
 
     return AwaitableGetOidcIntakeMappingResult(
+        capabilities=pulumi.get(__ret__, 'capabilities'),
         claim_matchers=pulumi.get(__ret__, 'claim_matchers'),
         id=pulumi.get(__ret__, 'id'),
         identity_pattern=pulumi.get(__ret__, 'identity_pattern'),
@@ -136,6 +149,7 @@ def get_oidc_intake_mapping_output(id: pulumi.Input[Optional[_builtins.str]] = N
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('datadog:index/getOidcIntakeMapping:getOidcIntakeMapping', __args__, opts=opts, typ=GetOidcIntakeMappingResult)
     return __ret__.apply(lambda __response__: GetOidcIntakeMappingResult(
+        capabilities=pulumi.get(__response__, 'capabilities'),
         claim_matchers=pulumi.get(__response__, 'claim_matchers'),
         id=pulumi.get(__response__, 'id'),
         identity_pattern=pulumi.get(__response__, 'identity_pattern'),

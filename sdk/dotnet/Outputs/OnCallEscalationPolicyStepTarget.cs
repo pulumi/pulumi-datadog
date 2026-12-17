@@ -14,6 +14,10 @@ namespace Pulumi.Datadog.Outputs
     public sealed class OnCallEscalationPolicyStepTarget
     {
         /// <summary>
+        /// Agent target configuration. This feature is in preview. Contact Datadog Support for access.
+        /// </summary>
+        public readonly Outputs.OnCallEscalationPolicyStepTargetAgent? Agent;
+        /// <summary>
         /// For schedule targets, specifies which on-call user to page. Valid values: `Current` (default), `Previous`, `Next`. Valid values are `Current`, `Previous`, `Next`.
         /// </summary>
         public readonly string? Position;
@@ -32,6 +36,8 @@ namespace Pulumi.Datadog.Outputs
 
         [OutputConstructor]
         private OnCallEscalationPolicyStepTarget(
+            Outputs.OnCallEscalationPolicyStepTargetAgent? agent,
+
             string? position,
 
             string? schedule,
@@ -40,6 +46,7 @@ namespace Pulumi.Datadog.Outputs
 
             string? user)
         {
+            Agent = agent;
             Position = position;
             Schedule = schedule;
             Team = team;
