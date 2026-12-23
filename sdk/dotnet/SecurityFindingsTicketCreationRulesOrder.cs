@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.Datadog
 {
     /// <summary>
-    /// Provides a resource that manages the evaluation order of ticket creation rules for the security findings in an organization. The `RuleIds` list must contain every ticket creation rule ID; ticket creation rules created outside Terraform appear as drift. **Note:** the ticket creation rule order is a single, organization-wide setting, so only one resource of this type should be declared per organization.
+    /// Provides a resource that manages the evaluation order of ticket creation rules for the security findings in an organization. Datadog checks each finding against the ticket creation rules in this order and applies only the first rule that matches. The `RuleIds` list must contain every ticket creation rule ID exactly once: a missing, unknown, or duplicated ID fails the request with a `422` error and the order doesn't change. Datadog adds rules created later to the end of the order, so ticket creation rules created outside Terraform appear as drift. **Note:** the ticket creation rule order is a single, organization-wide setting, so only one resource of this type should be declared per organization.
     /// 
     /// ## Example Usage
     /// 
@@ -54,7 +54,7 @@ namespace Pulumi.Datadog
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The ordered list of all ticket creation rule IDs. The order of IDs in this attribute defines the evaluation order of the ticket creation rules.
+        /// The ordered list of all ticket creation rule IDs. The first ID is evaluated first. Every ticket creation rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
         /// </summary>
         [Output("ruleIds")]
         public Output<ImmutableArray<string>> RuleIds { get; private set; } = null!;
@@ -115,7 +115,7 @@ namespace Pulumi.Datadog
         private InputList<string>? _ruleIds;
 
         /// <summary>
-        /// The ordered list of all ticket creation rule IDs. The order of IDs in this attribute defines the evaluation order of the ticket creation rules.
+        /// The ordered list of all ticket creation rule IDs. The first ID is evaluated first. Every ticket creation rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
         /// </summary>
         public InputList<string> RuleIds
         {
@@ -141,7 +141,7 @@ namespace Pulumi.Datadog
         private InputList<string>? _ruleIds;
 
         /// <summary>
-        /// The ordered list of all ticket creation rule IDs. The order of IDs in this attribute defines the evaluation order of the ticket creation rules.
+        /// The ordered list of all ticket creation rule IDs. The first ID is evaluated first. Every ticket creation rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
         /// </summary>
         public InputList<string> RuleIds
         {

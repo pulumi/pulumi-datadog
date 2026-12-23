@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Provides a Datadog security findings automation inbox rule resource. This can be used to create and manage inbox rules that push matching security findings into the Security Inbox triage view. Use the `SecurityFindingsInboxRulesOrder` resource to manage the evaluation order of inbox rules.
+// Provides a Datadog security findings automation inbox rule resource. This can be used to create and manage inbox rules that push matching security findings into the Security Inbox triage view. Use the `SecurityFindingsInboxRulesOrder` resource to manage the evaluation order of inbox rules. The rule applies immediately to new findings; existing findings can take up to two hours to update. Deleting the resource removes the findings the rule added from the Security Inbox, unless another inbox rule matches them. To stop a rule without deleting it, set `enabled` to `false`. An organization can have at most 1,000 inbox rules; creating more fails with a `422` error.
 //
 // ## Example Usage
 //
@@ -63,7 +63,7 @@ type SecurityFindingsInboxRule struct {
 
 	// The action to take when the inbox rule matches a finding.
 	Action SecurityFindingsInboxRuleActionOutput `pulumi:"action"`
-	// Whether the inbox rule is enabled. Defaults to `true`.
+	// Whether the inbox rule is enabled. Defaults to `true`. Defaults to `true`.
 	Enabled pulumi.BoolOutput `pulumi:"enabled"`
 	// The name of the inbox rule.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -112,7 +112,7 @@ func GetSecurityFindingsInboxRule(ctx *pulumi.Context,
 type securityFindingsInboxRuleState struct {
 	// The action to take when the inbox rule matches a finding.
 	Action *SecurityFindingsInboxRuleAction `pulumi:"action"`
-	// Whether the inbox rule is enabled. Defaults to `true`.
+	// Whether the inbox rule is enabled. Defaults to `true`. Defaults to `true`.
 	Enabled *bool `pulumi:"enabled"`
 	// The name of the inbox rule.
 	Name *string `pulumi:"name"`
@@ -123,7 +123,7 @@ type securityFindingsInboxRuleState struct {
 type SecurityFindingsInboxRuleState struct {
 	// The action to take when the inbox rule matches a finding.
 	Action SecurityFindingsInboxRuleActionPtrInput
-	// Whether the inbox rule is enabled. Defaults to `true`.
+	// Whether the inbox rule is enabled. Defaults to `true`. Defaults to `true`.
 	Enabled pulumi.BoolPtrInput
 	// The name of the inbox rule.
 	Name pulumi.StringPtrInput
@@ -144,7 +144,7 @@ func SecurityFindingsInboxRuleExists(ctx *pulumi.Context,
 type securityFindingsInboxRuleArgs struct {
 	// The action to take when the inbox rule matches a finding.
 	Action SecurityFindingsInboxRuleAction `pulumi:"action"`
-	// Whether the inbox rule is enabled. Defaults to `true`.
+	// Whether the inbox rule is enabled. Defaults to `true`. Defaults to `true`.
 	Enabled *bool `pulumi:"enabled"`
 	// The name of the inbox rule.
 	Name string `pulumi:"name"`
@@ -156,7 +156,7 @@ type securityFindingsInboxRuleArgs struct {
 type SecurityFindingsInboxRuleArgs struct {
 	// The action to take when the inbox rule matches a finding.
 	Action SecurityFindingsInboxRuleActionInput
-	// Whether the inbox rule is enabled. Defaults to `true`.
+	// Whether the inbox rule is enabled. Defaults to `true`. Defaults to `true`.
 	Enabled pulumi.BoolPtrInput
 	// The name of the inbox rule.
 	Name pulumi.StringInput
@@ -256,7 +256,7 @@ func (o SecurityFindingsInboxRuleOutput) Action() SecurityFindingsInboxRuleActio
 	return o.ApplyT(func(v *SecurityFindingsInboxRule) SecurityFindingsInboxRuleActionOutput { return v.Action }).(SecurityFindingsInboxRuleActionOutput)
 }
 
-// Whether the inbox rule is enabled. Defaults to `true`.
+// Whether the inbox rule is enabled. Defaults to `true`. Defaults to `true`.
 func (o SecurityFindingsInboxRuleOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *SecurityFindingsInboxRule) pulumi.BoolOutput { return v.Enabled }).(pulumi.BoolOutput)
 }

@@ -46,6 +46,14 @@ export interface GetOidcProviderResult {
      */
     readonly audiences: string[];
     /**
+     * Time the configuration was created.
+     */
+    readonly createdAt: string;
+    /**
+     * UUID of the user who created the configuration.
+     */
+    readonly createdBy: string;
+    /**
      * How the signing keys are discovered.
      */
     readonly discoveryType: string;
@@ -81,6 +89,14 @@ export interface GetOidcProviderResult {
      * Claim matchers required for every token from this provider, in addition to the persona mapping matchers. Shared issuers can require an exact tenant claim.
      */
     readonly requiredClaims: outputs.GetOidcProviderRequiredClaim[];
+    /**
+     * Time the configuration was last updated.
+     */
+    readonly updatedAt: string;
+    /**
+     * UUID of the user who last updated the configuration.
+     */
+    readonly updatedBy: string;
 }
 /**
  * Use this data source to retrieve information about an existing Custom OIDC provider for Datadog workload identity federation. This API is in preview.

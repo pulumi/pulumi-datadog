@@ -13,7 +13,7 @@ namespace Pulumi.Datadog.Inputs
     public sealed class SecurityFindingsDueDateRuleActionDueDaysPerSeverityGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The number of days from the reference point until the finding is due.
+        /// The number of days from the reference point until the finding is due. Value must be between 1 and 365.
         /// </summary>
         [Input("dueInDays", required: true)]
         public Input<int> DueInDays { get; set; } = null!;

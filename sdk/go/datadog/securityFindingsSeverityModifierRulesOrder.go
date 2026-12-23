@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Provides a resource that manages the evaluation order of severity modifier rules for the security findings in an organization. The `ruleIds` list must contain every severity modifier rule ID; severity modifier rules created outside Terraform appear as drift. **Note:** the severity modifier rule order is a single, organization-wide setting, so only one resource of this type should be declared per organization.
+// Provides a resource that manages the evaluation order of severity modifier rules for the security findings in an organization. Datadog checks each finding against the severity modifier rules in this order and applies only the first rule that would change the severity of the finding. The `ruleIds` list must contain every severity modifier rule ID exactly once: a missing, unknown, or duplicated ID fails the request with a `422` error and the order doesn't change. Datadog adds rules created later to the end of the order, so severity modifier rules created outside Terraform appear as drift. **Note:** the severity modifier rule order is a single, organization-wide setting, so only one resource of this type should be declared per organization.
 //
 // ## Example Usage
 //
@@ -57,7 +57,7 @@ type SecurityFindingsSeverityModifierRulesOrder struct {
 
 	// A unique identifier for the order resource. This field has no server-side equivalent; Datadog recommends matching the resource name.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The ordered list of all severity modifier rule IDs. The order of IDs in this attribute defines the evaluation order of the severity modifier rules.
+	// The ordered list of all severity modifier rule IDs. The first ID is evaluated first. Every severity modifier rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
 	RuleIds pulumi.StringArrayOutput `pulumi:"ruleIds"`
 }
 
@@ -99,14 +99,14 @@ func GetSecurityFindingsSeverityModifierRulesOrder(ctx *pulumi.Context,
 type securityFindingsSeverityModifierRulesOrderState struct {
 	// A unique identifier for the order resource. This field has no server-side equivalent; Datadog recommends matching the resource name.
 	Name *string `pulumi:"name"`
-	// The ordered list of all severity modifier rule IDs. The order of IDs in this attribute defines the evaluation order of the severity modifier rules.
+	// The ordered list of all severity modifier rule IDs. The first ID is evaluated first. Every severity modifier rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
 	RuleIds []string `pulumi:"ruleIds"`
 }
 
 type SecurityFindingsSeverityModifierRulesOrderState struct {
 	// A unique identifier for the order resource. This field has no server-side equivalent; Datadog recommends matching the resource name.
 	Name pulumi.StringPtrInput
-	// The ordered list of all severity modifier rule IDs. The order of IDs in this attribute defines the evaluation order of the severity modifier rules.
+	// The ordered list of all severity modifier rule IDs. The first ID is evaluated first. Every severity modifier rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
 	RuleIds pulumi.StringArrayInput
 }
 
@@ -123,7 +123,7 @@ func SecurityFindingsSeverityModifierRulesOrderExists(ctx *pulumi.Context,
 type securityFindingsSeverityModifierRulesOrderArgs struct {
 	// A unique identifier for the order resource. This field has no server-side equivalent; Datadog recommends matching the resource name.
 	Name string `pulumi:"name"`
-	// The ordered list of all severity modifier rule IDs. The order of IDs in this attribute defines the evaluation order of the severity modifier rules.
+	// The ordered list of all severity modifier rule IDs. The first ID is evaluated first. Every severity modifier rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
 	RuleIds []string `pulumi:"ruleIds"`
 }
 
@@ -131,7 +131,7 @@ type securityFindingsSeverityModifierRulesOrderArgs struct {
 type SecurityFindingsSeverityModifierRulesOrderArgs struct {
 	// A unique identifier for the order resource. This field has no server-side equivalent; Datadog recommends matching the resource name.
 	Name pulumi.StringInput
-	// The ordered list of all severity modifier rule IDs. The order of IDs in this attribute defines the evaluation order of the severity modifier rules.
+	// The ordered list of all severity modifier rule IDs. The first ID is evaluated first. Every severity modifier rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
 	RuleIds pulumi.StringArrayInput
 }
 
@@ -227,7 +227,7 @@ func (o SecurityFindingsSeverityModifierRulesOrderOutput) Name() pulumi.StringOu
 	return o.ApplyT(func(v *SecurityFindingsSeverityModifierRulesOrder) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The ordered list of all severity modifier rule IDs. The order of IDs in this attribute defines the evaluation order of the severity modifier rules.
+// The ordered list of all severity modifier rule IDs. The first ID is evaluated first. Every severity modifier rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
 func (o SecurityFindingsSeverityModifierRulesOrderOutput) RuleIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *SecurityFindingsSeverityModifierRulesOrder) pulumi.StringArrayOutput { return v.RuleIds }).(pulumi.StringArrayOutput)
 }

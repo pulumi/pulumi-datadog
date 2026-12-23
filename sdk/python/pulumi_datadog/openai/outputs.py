@@ -31,6 +31,26 @@ __all__ = [
     'IntegrationCodexAccountDataflowsOpenaiCodexTurnMetrics',
     'IntegrationCodexAccountDataflowsOpenaiCodexTurnMetricsStatus',
     'IntegrationCodexAccountSettings',
+    'IntegrationComplianceAccountAuthentication',
+    'IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth',
+    'IntegrationComplianceAccountDataflows',
+    'IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsole',
+    'IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus',
+    'IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogs',
+    'IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus',
+    'IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogs',
+    'IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus',
+    'IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogs',
+    'IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus',
+    'IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogs',
+    'IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus',
+    'IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogs',
+    'IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus',
+    'IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogs',
+    'IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus',
+    'IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessages',
+    'IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus',
+    'IntegrationComplianceAccountSettings',
     'IntegrationModelInferenceAccountAuthentication',
     'IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth',
     'IntegrationModelInferenceAccountDataflows',
@@ -772,6 +792,1009 @@ class IntegrationCodexAccountSettings(dict):
         ID of the Codex workspace to collect data from.
         """
         return pulumi.get(self, "codex_workspace_id")
+
+
+@pulumi.output_type
+class IntegrationComplianceAccountAuthentication(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "openAiComplianceIntegrationAccountBearerTokenAuth":
+            suggest = "open_ai_compliance_integration_account_bearer_token_auth"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationComplianceAccountAuthentication. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationComplianceAccountAuthentication.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationComplianceAccountAuthentication.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 open_ai_compliance_integration_account_bearer_token_auth: Optional['outputs.IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth'] = None):
+        """
+        :param 'IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthArgs' open_ai_compliance_integration_account_bearer_token_auth: The bearer token authentication method configured on the account.
+        """
+        if open_ai_compliance_integration_account_bearer_token_auth is not None:
+            pulumi.set(__self__, "open_ai_compliance_integration_account_bearer_token_auth", open_ai_compliance_integration_account_bearer_token_auth)
+
+    @_builtins.property
+    @pulumi.getter(name="openAiComplianceIntegrationAccountBearerTokenAuth")
+    def open_ai_compliance_integration_account_bearer_token_auth(self) -> Optional['outputs.IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth']:
+        """
+        The bearer token authentication method configured on the account.
+        """
+        return pulumi.get(self, "open_ai_compliance_integration_account_bearer_token_auth")
+
+
+@pulumi.output_type
+class IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "authType":
+            suggest = "auth_type"
+        elif key == "tokenWo":
+            suggest = "token_wo"
+        elif key == "tokenWoVersion":
+            suggest = "token_wo_version"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 auth_type: Optional[_builtins.str] = None,
+                 token: Optional[_builtins.str] = None,
+                 token_wo: Optional[_builtins.str] = None,
+                 token_wo_version: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str auth_type: The authentication method type. Valid values are `bearer_token`. Defaults to `"bearer_token"`.
+        :param _builtins.str token: Admin key for the ChatGPT workspace, created in the [OpenAI Admin Console](https://admin.openai.com) under **Credentials > Admin keys**. Grant the read permission for each log type you enable. When the key expires, collection stops until you update `token`. Exactly one of `token` or `token_wo` must be set. Prefer `token_wo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+        :param _builtins.str token_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Admin key for the ChatGPT workspace, created in the [OpenAI Admin Console](https://admin.openai.com) under **Credentials > Admin keys**. Grant the read permission for each log type you enable. When the key expires, collection stops until you update `token`. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+        :param _builtins.str token_wo_version: Version trigger for token_wo rotation. String length must be at least 1.
+        """
+        if auth_type is not None:
+            pulumi.set(__self__, "auth_type", auth_type)
+        if token is not None:
+            pulumi.set(__self__, "token", token)
+        if token_wo is not None:
+            pulumi.set(__self__, "token_wo", token_wo)
+        if token_wo_version is not None:
+            pulumi.set(__self__, "token_wo_version", token_wo_version)
+
+    @_builtins.property
+    @pulumi.getter(name="authType")
+    def auth_type(self) -> Optional[_builtins.str]:
+        """
+        The authentication method type. Valid values are `bearer_token`. Defaults to `"bearer_token"`.
+        """
+        return pulumi.get(self, "auth_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def token(self) -> Optional[_builtins.str]:
+        """
+        Admin key for the ChatGPT workspace, created in the [OpenAI Admin Console](https://admin.openai.com) under **Credentials > Admin keys**. Grant the read permission for each log type you enable. When the key expires, collection stops until you update `token`. Exactly one of `token` or `token_wo` must be set. Prefer `token_wo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+        """
+        return pulumi.get(self, "token")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenWo")
+    def token_wo(self) -> Optional[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Admin key for the ChatGPT workspace, created in the [OpenAI Admin Console](https://admin.openai.com) under **Credentials > Admin keys**. Grant the read permission for each log type you enable. When the key expires, collection stops until you update `token`. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+        """
+        return pulumi.get(self, "token_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenWoVersion")
+    def token_wo_version(self) -> Optional[_builtins.str]:
+        """
+        Version trigger for token_wo rotation. String length must be at least 1.
+        """
+        return pulumi.get(self, "token_wo_version")
+
+
+@pulumi.output_type
+class IntegrationComplianceAccountDataflows(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "openaiComplianceAgentConsole":
+            suggest = "openai_compliance_agent_console"
+        elif key == "openaiComplianceAppAuthLogs":
+            suggest = "openai_compliance_app_auth_logs"
+        elif key == "openaiComplianceAppLogs":
+            suggest = "openai_compliance_app_logs"
+        elif key == "openaiComplianceAuditLogs":
+            suggest = "openai_compliance_audit_logs"
+        elif key == "openaiComplianceAuthLogs":
+            suggest = "openai_compliance_auth_logs"
+        elif key == "openaiComplianceCodexLogs":
+            suggest = "openai_compliance_codex_logs"
+        elif key == "openaiComplianceCodexSecurityLogs":
+            suggest = "openai_compliance_codex_security_logs"
+        elif key == "openaiComplianceConversationMessages":
+            suggest = "openai_compliance_conversation_messages"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationComplianceAccountDataflows. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationComplianceAccountDataflows.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationComplianceAccountDataflows.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 openai_compliance_agent_console: Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsole'] = None,
+                 openai_compliance_app_auth_logs: Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogs'] = None,
+                 openai_compliance_app_logs: Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogs'] = None,
+                 openai_compliance_audit_logs: Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogs'] = None,
+                 openai_compliance_auth_logs: Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogs'] = None,
+                 openai_compliance_codex_logs: Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogs'] = None,
+                 openai_compliance_codex_security_logs: Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogs'] = None,
+                 openai_compliance_conversation_messages: Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessages'] = None):
+        """
+        :param 'IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleArgs' openai_compliance_agent_console: ChatGPT conversation messages, shown in Agent Console. Requires the `chatgpt.enterprise.compliance_logs_platform.conversation_message.read` scope on the API key. Without it, this dataflow collects no data.
+        :param 'IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsArgs' openai_compliance_app_auth_logs: Connector linking and unlinking activity, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Logs appear only when the corresponding activity occurs in the workspace. Requires the `chatgpt.enterprise.compliance_logs_platform.app_auth_log.read` scope on the API key. Without it, this dataflow collects no data.
+        :param 'IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsArgs' openai_compliance_app_logs: Requests and responses for apps used in ChatGPT, such as MCP connectors, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Logs appear only when the corresponding activity occurs in the workspace. Requires the `chatgpt.enterprise.compliance_logs_platform.app_log.read` scope on the API key. Without it, this dataflow collects no data.
+        :param 'IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsArgs' openai_compliance_audit_logs: Workspace administration and configuration activity, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Requires the `chatgpt.enterprise.compliance_logs_platform.audit_log.read` scope on the API key. Without it, this dataflow collects no data.
+        :param 'IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsArgs' openai_compliance_auth_logs: User sign-in and authentication activity, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Requires the `chatgpt.enterprise.compliance_logs_platform.auth_log.read` scope on the API key. Without it, this dataflow collects no data.
+        :param 'IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsArgs' openai_compliance_codex_logs: Codex activity, including prompts, model responses, and tool and MCP calls, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Logs appear only when the corresponding activity occurs in the workspace. Requires the `chatgpt.enterprise.compliance_logs_platform.codex_log.read` scope on the API key. Without it, this dataflow collects no data.
+        :param 'IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsArgs' openai_compliance_codex_security_logs: Findings from Codex code scanning, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Produces data only for workspaces that run Codex code scanning. Requires the `chatgpt.enterprise.compliance_logs_platform.codex_security_log.read` scope on the API key. Without it, this dataflow collects no data.
+        :param 'IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesArgs' openai_compliance_conversation_messages: User and assistant messages in ChatGPT conversations, including message content, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Requires the `chatgpt.enterprise.compliance_logs_platform.conversation_message.read` scope on the API key. Without it, this dataflow collects no data.
+        """
+        if openai_compliance_agent_console is not None:
+            pulumi.set(__self__, "openai_compliance_agent_console", openai_compliance_agent_console)
+        if openai_compliance_app_auth_logs is not None:
+            pulumi.set(__self__, "openai_compliance_app_auth_logs", openai_compliance_app_auth_logs)
+        if openai_compliance_app_logs is not None:
+            pulumi.set(__self__, "openai_compliance_app_logs", openai_compliance_app_logs)
+        if openai_compliance_audit_logs is not None:
+            pulumi.set(__self__, "openai_compliance_audit_logs", openai_compliance_audit_logs)
+        if openai_compliance_auth_logs is not None:
+            pulumi.set(__self__, "openai_compliance_auth_logs", openai_compliance_auth_logs)
+        if openai_compliance_codex_logs is not None:
+            pulumi.set(__self__, "openai_compliance_codex_logs", openai_compliance_codex_logs)
+        if openai_compliance_codex_security_logs is not None:
+            pulumi.set(__self__, "openai_compliance_codex_security_logs", openai_compliance_codex_security_logs)
+        if openai_compliance_conversation_messages is not None:
+            pulumi.set(__self__, "openai_compliance_conversation_messages", openai_compliance_conversation_messages)
+
+    @_builtins.property
+    @pulumi.getter(name="openaiComplianceAgentConsole")
+    def openai_compliance_agent_console(self) -> Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsole']:
+        """
+        ChatGPT conversation messages, shown in Agent Console. Requires the `chatgpt.enterprise.compliance_logs_platform.conversation_message.read` scope on the API key. Without it, this dataflow collects no data.
+        """
+        return pulumi.get(self, "openai_compliance_agent_console")
+
+    @_builtins.property
+    @pulumi.getter(name="openaiComplianceAppAuthLogs")
+    def openai_compliance_app_auth_logs(self) -> Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogs']:
+        """
+        Connector linking and unlinking activity, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Logs appear only when the corresponding activity occurs in the workspace. Requires the `chatgpt.enterprise.compliance_logs_platform.app_auth_log.read` scope on the API key. Without it, this dataflow collects no data.
+        """
+        return pulumi.get(self, "openai_compliance_app_auth_logs")
+
+    @_builtins.property
+    @pulumi.getter(name="openaiComplianceAppLogs")
+    def openai_compliance_app_logs(self) -> Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogs']:
+        """
+        Requests and responses for apps used in ChatGPT, such as MCP connectors, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Logs appear only when the corresponding activity occurs in the workspace. Requires the `chatgpt.enterprise.compliance_logs_platform.app_log.read` scope on the API key. Without it, this dataflow collects no data.
+        """
+        return pulumi.get(self, "openai_compliance_app_logs")
+
+    @_builtins.property
+    @pulumi.getter(name="openaiComplianceAuditLogs")
+    def openai_compliance_audit_logs(self) -> Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogs']:
+        """
+        Workspace administration and configuration activity, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Requires the `chatgpt.enterprise.compliance_logs_platform.audit_log.read` scope on the API key. Without it, this dataflow collects no data.
+        """
+        return pulumi.get(self, "openai_compliance_audit_logs")
+
+    @_builtins.property
+    @pulumi.getter(name="openaiComplianceAuthLogs")
+    def openai_compliance_auth_logs(self) -> Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogs']:
+        """
+        User sign-in and authentication activity, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Requires the `chatgpt.enterprise.compliance_logs_platform.auth_log.read` scope on the API key. Without it, this dataflow collects no data.
+        """
+        return pulumi.get(self, "openai_compliance_auth_logs")
+
+    @_builtins.property
+    @pulumi.getter(name="openaiComplianceCodexLogs")
+    def openai_compliance_codex_logs(self) -> Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogs']:
+        """
+        Codex activity, including prompts, model responses, and tool and MCP calls, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Logs appear only when the corresponding activity occurs in the workspace. Requires the `chatgpt.enterprise.compliance_logs_platform.codex_log.read` scope on the API key. Without it, this dataflow collects no data.
+        """
+        return pulumi.get(self, "openai_compliance_codex_logs")
+
+    @_builtins.property
+    @pulumi.getter(name="openaiComplianceCodexSecurityLogs")
+    def openai_compliance_codex_security_logs(self) -> Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogs']:
+        """
+        Findings from Codex code scanning, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Produces data only for workspaces that run Codex code scanning. Requires the `chatgpt.enterprise.compliance_logs_platform.codex_security_log.read` scope on the API key. Without it, this dataflow collects no data.
+        """
+        return pulumi.get(self, "openai_compliance_codex_security_logs")
+
+    @_builtins.property
+    @pulumi.getter(name="openaiComplianceConversationMessages")
+    def openai_compliance_conversation_messages(self) -> Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessages']:
+        """
+        User and assistant messages in ChatGPT conversations, including message content, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Requires the `chatgpt.enterprise.compliance_logs_platform.conversation_message.read` scope on the API key. Without it, this dataflow collects no data.
+        """
+        return pulumi.get(self, "openai_compliance_conversation_messages")
+
+
+@pulumi.output_type
+class IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsole(dict):
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 status: Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus'] = None):
+        """
+        :param _builtins.bool enabled: Whether Datadog collects this data.
+        :param 'IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusArgs' status: Read-only collection status of a dataflow.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether Datadog collects this data.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus']:
+        """
+        Read-only collection status of a dataflow.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "updatedAt":
+            suggest = "updated_at"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 health: Optional[_builtins.str] = None,
+                 message: Optional[_builtins.str] = None,
+                 updated_at: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str health: Collection health of a single dataflow.
+        :param _builtins.str message: Human-readable detail, populated when the dataflow is not healthy.
+        :param _builtins.str updated_at: Time the status was last computed.
+        """
+        if health is not None:
+            pulumi.set(__self__, "health", health)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+        if updated_at is not None:
+            pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter
+    def health(self) -> Optional[_builtins.str]:
+        """
+        Collection health of a single dataflow.
+        """
+        return pulumi.get(self, "health")
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> Optional[_builtins.str]:
+        """
+        Human-readable detail, populated when the dataflow is not healthy.
+        """
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> Optional[_builtins.str]:
+        """
+        Time the status was last computed.
+        """
+        return pulumi.get(self, "updated_at")
+
+
+@pulumi.output_type
+class IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogs(dict):
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 status: Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus'] = None):
+        """
+        :param _builtins.bool enabled: Whether Datadog collects this data.
+        :param 'IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusArgs' status: Read-only collection status of a dataflow.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether Datadog collects this data.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus']:
+        """
+        Read-only collection status of a dataflow.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "updatedAt":
+            suggest = "updated_at"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 health: Optional[_builtins.str] = None,
+                 message: Optional[_builtins.str] = None,
+                 updated_at: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str health: Collection health of a single dataflow.
+        :param _builtins.str message: Human-readable detail, populated when the dataflow is not healthy.
+        :param _builtins.str updated_at: Time the status was last computed.
+        """
+        if health is not None:
+            pulumi.set(__self__, "health", health)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+        if updated_at is not None:
+            pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter
+    def health(self) -> Optional[_builtins.str]:
+        """
+        Collection health of a single dataflow.
+        """
+        return pulumi.get(self, "health")
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> Optional[_builtins.str]:
+        """
+        Human-readable detail, populated when the dataflow is not healthy.
+        """
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> Optional[_builtins.str]:
+        """
+        Time the status was last computed.
+        """
+        return pulumi.get(self, "updated_at")
+
+
+@pulumi.output_type
+class IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogs(dict):
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 status: Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus'] = None):
+        """
+        :param _builtins.bool enabled: Whether Datadog collects this data.
+        :param 'IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusArgs' status: Read-only collection status of a dataflow.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether Datadog collects this data.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus']:
+        """
+        Read-only collection status of a dataflow.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "updatedAt":
+            suggest = "updated_at"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 health: Optional[_builtins.str] = None,
+                 message: Optional[_builtins.str] = None,
+                 updated_at: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str health: Collection health of a single dataflow.
+        :param _builtins.str message: Human-readable detail, populated when the dataflow is not healthy.
+        :param _builtins.str updated_at: Time the status was last computed.
+        """
+        if health is not None:
+            pulumi.set(__self__, "health", health)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+        if updated_at is not None:
+            pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter
+    def health(self) -> Optional[_builtins.str]:
+        """
+        Collection health of a single dataflow.
+        """
+        return pulumi.get(self, "health")
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> Optional[_builtins.str]:
+        """
+        Human-readable detail, populated when the dataflow is not healthy.
+        """
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> Optional[_builtins.str]:
+        """
+        Time the status was last computed.
+        """
+        return pulumi.get(self, "updated_at")
+
+
+@pulumi.output_type
+class IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogs(dict):
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 status: Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus'] = None):
+        """
+        :param _builtins.bool enabled: Whether Datadog collects this data.
+        :param 'IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusArgs' status: Read-only collection status of a dataflow.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether Datadog collects this data.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus']:
+        """
+        Read-only collection status of a dataflow.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "updatedAt":
+            suggest = "updated_at"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 health: Optional[_builtins.str] = None,
+                 message: Optional[_builtins.str] = None,
+                 updated_at: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str health: Collection health of a single dataflow.
+        :param _builtins.str message: Human-readable detail, populated when the dataflow is not healthy.
+        :param _builtins.str updated_at: Time the status was last computed.
+        """
+        if health is not None:
+            pulumi.set(__self__, "health", health)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+        if updated_at is not None:
+            pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter
+    def health(self) -> Optional[_builtins.str]:
+        """
+        Collection health of a single dataflow.
+        """
+        return pulumi.get(self, "health")
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> Optional[_builtins.str]:
+        """
+        Human-readable detail, populated when the dataflow is not healthy.
+        """
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> Optional[_builtins.str]:
+        """
+        Time the status was last computed.
+        """
+        return pulumi.get(self, "updated_at")
+
+
+@pulumi.output_type
+class IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogs(dict):
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 status: Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus'] = None):
+        """
+        :param _builtins.bool enabled: Whether Datadog collects this data.
+        :param 'IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusArgs' status: Read-only collection status of a dataflow.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether Datadog collects this data.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus']:
+        """
+        Read-only collection status of a dataflow.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "updatedAt":
+            suggest = "updated_at"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 health: Optional[_builtins.str] = None,
+                 message: Optional[_builtins.str] = None,
+                 updated_at: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str health: Collection health of a single dataflow.
+        :param _builtins.str message: Human-readable detail, populated when the dataflow is not healthy.
+        :param _builtins.str updated_at: Time the status was last computed.
+        """
+        if health is not None:
+            pulumi.set(__self__, "health", health)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+        if updated_at is not None:
+            pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter
+    def health(self) -> Optional[_builtins.str]:
+        """
+        Collection health of a single dataflow.
+        """
+        return pulumi.get(self, "health")
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> Optional[_builtins.str]:
+        """
+        Human-readable detail, populated when the dataflow is not healthy.
+        """
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> Optional[_builtins.str]:
+        """
+        Time the status was last computed.
+        """
+        return pulumi.get(self, "updated_at")
+
+
+@pulumi.output_type
+class IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogs(dict):
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 status: Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus'] = None):
+        """
+        :param _builtins.bool enabled: Whether Datadog collects this data.
+        :param 'IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusArgs' status: Read-only collection status of a dataflow.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether Datadog collects this data.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus']:
+        """
+        Read-only collection status of a dataflow.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "updatedAt":
+            suggest = "updated_at"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 health: Optional[_builtins.str] = None,
+                 message: Optional[_builtins.str] = None,
+                 updated_at: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str health: Collection health of a single dataflow.
+        :param _builtins.str message: Human-readable detail, populated when the dataflow is not healthy.
+        :param _builtins.str updated_at: Time the status was last computed.
+        """
+        if health is not None:
+            pulumi.set(__self__, "health", health)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+        if updated_at is not None:
+            pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter
+    def health(self) -> Optional[_builtins.str]:
+        """
+        Collection health of a single dataflow.
+        """
+        return pulumi.get(self, "health")
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> Optional[_builtins.str]:
+        """
+        Human-readable detail, populated when the dataflow is not healthy.
+        """
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> Optional[_builtins.str]:
+        """
+        Time the status was last computed.
+        """
+        return pulumi.get(self, "updated_at")
+
+
+@pulumi.output_type
+class IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogs(dict):
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 status: Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus'] = None):
+        """
+        :param _builtins.bool enabled: Whether Datadog collects this data.
+        :param 'IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusArgs' status: Read-only collection status of a dataflow.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether Datadog collects this data.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus']:
+        """
+        Read-only collection status of a dataflow.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "updatedAt":
+            suggest = "updated_at"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 health: Optional[_builtins.str] = None,
+                 message: Optional[_builtins.str] = None,
+                 updated_at: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str health: Collection health of a single dataflow.
+        :param _builtins.str message: Human-readable detail, populated when the dataflow is not healthy.
+        :param _builtins.str updated_at: Time the status was last computed.
+        """
+        if health is not None:
+            pulumi.set(__self__, "health", health)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+        if updated_at is not None:
+            pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter
+    def health(self) -> Optional[_builtins.str]:
+        """
+        Collection health of a single dataflow.
+        """
+        return pulumi.get(self, "health")
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> Optional[_builtins.str]:
+        """
+        Human-readable detail, populated when the dataflow is not healthy.
+        """
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> Optional[_builtins.str]:
+        """
+        Time the status was last computed.
+        """
+        return pulumi.get(self, "updated_at")
+
+
+@pulumi.output_type
+class IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessages(dict):
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 status: Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus'] = None):
+        """
+        :param _builtins.bool enabled: Whether Datadog collects this data.
+        :param 'IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusArgs' status: Read-only collection status of a dataflow.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether Datadog collects this data.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional['outputs.IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus']:
+        """
+        Read-only collection status of a dataflow.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "updatedAt":
+            suggest = "updated_at"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 health: Optional[_builtins.str] = None,
+                 message: Optional[_builtins.str] = None,
+                 updated_at: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str health: Collection health of a single dataflow.
+        :param _builtins.str message: Human-readable detail, populated when the dataflow is not healthy.
+        :param _builtins.str updated_at: Time the status was last computed.
+        """
+        if health is not None:
+            pulumi.set(__self__, "health", health)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+        if updated_at is not None:
+            pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter
+    def health(self) -> Optional[_builtins.str]:
+        """
+        Collection health of a single dataflow.
+        """
+        return pulumi.get(self, "health")
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> Optional[_builtins.str]:
+        """
+        Human-readable detail, populated when the dataflow is not healthy.
+        """
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> Optional[_builtins.str]:
+        """
+        Time the status was last computed.
+        """
+        return pulumi.get(self, "updated_at")
+
+
+@pulumi.output_type
+class IntegrationComplianceAccountSettings(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "openaiComplianceWorkspaceId":
+            suggest = "openai_compliance_workspace_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationComplianceAccountSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationComplianceAccountSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationComplianceAccountSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 openai_compliance_workspace_id: _builtins.str):
+        """
+        :param _builtins.str openai_compliance_workspace_id: ID of the ChatGPT workspace (a UUID), shown under **Workspace details** in the ChatGPT workspace settings. Use the workspace ID, not the organization ID.
+        """
+        pulumi.set(__self__, "openai_compliance_workspace_id", openai_compliance_workspace_id)
+
+    @_builtins.property
+    @pulumi.getter(name="openaiComplianceWorkspaceId")
+    def openai_compliance_workspace_id(self) -> _builtins.str:
+        """
+        ID of the ChatGPT workspace (a UUID), shown under **Workspace details** in the ChatGPT workspace settings. Use the workspace ID, not the organization ID.
+        """
+        return pulumi.get(self, "openai_compliance_workspace_id")
 
 
 @pulumi.output_type

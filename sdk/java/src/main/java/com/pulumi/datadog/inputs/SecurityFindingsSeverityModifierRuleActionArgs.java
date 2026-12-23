@@ -32,14 +32,14 @@ public final class SecurityFindingsSeverityModifierRuleActionArgs extends com.pu
     }
 
     /**
-     * Shifts matched findings up or down by one severity rank.
+     * Shifts matched findings up or down by one severity rank. Shifting down stops at the lowest severity available for the finding type, for example `low` for `iacMisconfiguration`, `runtimeCodeVulnerability`, `secret`, and `staticCodeVulnerability` findings. A rule that wouldn&#39;t change the severity of the matched finding doesn&#39;t match it, so Datadog checks the next rule.
      * 
      */
     @Import(name="shift")
     private @Nullable Output<SecurityFindingsSeverityModifierRuleActionShiftArgs> shift;
 
     /**
-     * @return Shifts matched findings up or down by one severity rank.
+     * @return Shifts matched findings up or down by one severity rank. Shifting down stops at the lowest severity available for the finding type, for example `low` for `iacMisconfiguration`, `runtimeCodeVulnerability`, `secret`, and `staticCodeVulnerability` findings. A rule that wouldn&#39;t change the severity of the matched finding doesn&#39;t match it, so Datadog checks the next rule.
      * 
      */
     public Optional<Output<SecurityFindingsSeverityModifierRuleActionShiftArgs>> shift() {
@@ -93,7 +93,7 @@ public final class SecurityFindingsSeverityModifierRuleActionArgs extends com.pu
         }
 
         /**
-         * @param shift Shifts matched findings up or down by one severity rank.
+         * @param shift Shifts matched findings up or down by one severity rank. Shifting down stops at the lowest severity available for the finding type, for example `low` for `iacMisconfiguration`, `runtimeCodeVulnerability`, `secret`, and `staticCodeVulnerability` findings. A rule that wouldn&#39;t change the severity of the matched finding doesn&#39;t match it, so Datadog checks the next rule.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class SecurityFindingsSeverityModifierRuleActionArgs extends com.pu
         }
 
         /**
-         * @param shift Shifts matched findings up or down by one severity rank.
+         * @param shift Shifts matched findings up or down by one severity rank. Shifting down stops at the lowest severity available for the finding type, for example `low` for `iacMisconfiguration`, `runtimeCodeVulnerability`, `secret`, and `staticCodeVulnerability` findings. A rule that wouldn&#39;t change the severity of the matched finding doesn&#39;t match it, so Datadog checks the next rule.
          * 
          * @return builder
          * 

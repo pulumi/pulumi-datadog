@@ -16,14 +16,14 @@ public final class IntegrationAccountDataflowsSnowflakeCloudCostMetricsSettingsA
     public static final IntegrationAccountDataflowsSnowflakeCloudCostMetricsSettingsArgs Empty = new IntegrationAccountDataflowsSnowflakeCloudCostMetricsSettingsArgs();
 
     /**
-     * Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management.
+     * Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management. Value must match regular expression &#39;^([a-zA-Z0-9*.-]+(,[a-zA-Z0-9*.-]+)*)?$&#39;.
      * 
      */
     @Import(name="queryTags")
     private @Nullable Output<String> queryTags;
 
     /**
-     * @return Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management.
+     * @return Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management. Value must match regular expression &#39;^([a-zA-Z0-9*.-]+(,[a-zA-Z0-9*.-]+)*)?$&#39;.
      * 
      */
     public Optional<Output<String>> queryTags() {
@@ -55,7 +55,7 @@ public final class IntegrationAccountDataflowsSnowflakeCloudCostMetricsSettingsA
         }
 
         /**
-         * @param queryTags Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management.
+         * @param queryTags Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management. Value must match regular expression &#39;^([a-zA-Z0-9*.-]+(,[a-zA-Z0-9*.-]+)*)?$&#39;.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class IntegrationAccountDataflowsSnowflakeCloudCostMetricsSettingsA
         }
 
         /**
-         * @param queryTags Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management.
+         * @param queryTags Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management. Value must match regular expression &#39;^([a-zA-Z0-9*.-]+(,[a-zA-Z0-9*.-]+)*)?$&#39;.
          * 
          * @return builder
          * 

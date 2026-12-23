@@ -78,14 +78,14 @@ public final class SecurityFindingsTicketCreationRuleActionArgs extends com.pulu
     }
 
     /**
-     * The UUID of the case management project. Must be a valid UUID.
+     * The UUID of the Datadog Work Management (formerly Case Management) project. Must be a valid UUID.
      * 
      */
     @Import(name="projectId", required=true)
     private Output<String> projectId;
 
     /**
-     * @return The UUID of the case management project. Must be a valid UUID.
+     * @return The UUID of the Datadog Work Management (formerly Case Management) project. Must be a valid UUID.
      * 
      */
     public Output<String> projectId() {
@@ -93,14 +93,14 @@ public final class SecurityFindingsTicketCreationRuleActionArgs extends com.pulu
     }
 
     /**
-     * The ticketing system to create tickets in. Valid values are `jira`, `caseManagement`, `linear`.
+     * The ticketing system to create tickets in. `caseManagement` is Datadog Work Management, formerly called Case Management. Valid values are `jira`, `caseManagement`, `linear`.
      * 
      */
     @Import(name="target", required=true)
     private Output<String> target;
 
     /**
-     * @return The ticketing system to create tickets in. Valid values are `jira`, `caseManagement`, `linear`.
+     * @return The ticketing system to create tickets in. `caseManagement` is Datadog Work Management, formerly called Case Management. Valid values are `jira`, `caseManagement`, `linear`.
      * 
      */
     public Output<String> target() {
@@ -221,7 +221,7 @@ public final class SecurityFindingsTicketCreationRuleActionArgs extends com.pulu
         }
 
         /**
-         * @param projectId The UUID of the case management project. Must be a valid UUID.
+         * @param projectId The UUID of the Datadog Work Management (formerly Case Management) project. Must be a valid UUID.
          * 
          * @return builder
          * 
@@ -232,7 +232,7 @@ public final class SecurityFindingsTicketCreationRuleActionArgs extends com.pulu
         }
 
         /**
-         * @param projectId The UUID of the case management project. Must be a valid UUID.
+         * @param projectId The UUID of the Datadog Work Management (formerly Case Management) project. Must be a valid UUID.
          * 
          * @return builder
          * 
@@ -242,7 +242,7 @@ public final class SecurityFindingsTicketCreationRuleActionArgs extends com.pulu
         }
 
         /**
-         * @param target The ticketing system to create tickets in. Valid values are `jira`, `caseManagement`, `linear`.
+         * @param target The ticketing system to create tickets in. `caseManagement` is Datadog Work Management, formerly called Case Management. Valid values are `jira`, `caseManagement`, `linear`.
          * 
          * @return builder
          * 
@@ -253,7 +253,7 @@ public final class SecurityFindingsTicketCreationRuleActionArgs extends com.pulu
         }
 
         /**
-         * @param target The ticketing system to create tickets in. Valid values are `jira`, `caseManagement`, `linear`.
+         * @param target The ticketing system to create tickets in. `caseManagement` is Datadog Work Management, formerly called Case Management. Valid values are `jira`, `caseManagement`, `linear`.
          * 
          * @return builder
          * 

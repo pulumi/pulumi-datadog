@@ -8,6 +8,7 @@ import com.pulumi.core.annotations.Import;
 import com.pulumi.datadog.inputs.DowntimeScheduleMonitorIdentifierArgs;
 import com.pulumi.datadog.inputs.DowntimeScheduleOneTimeScheduleArgs;
 import com.pulumi.datadog.inputs.DowntimeScheduleRecurringScheduleArgs;
+import com.pulumi.datadog.inputs.DowntimeScheduleRunAArgs;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.String;
@@ -118,6 +119,21 @@ public final class DowntimeScheduleArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
+     * The user the downtime runs as. Defaults to the user who creates or last updates the downtime. Only available to organizations in the `downtimes-dac-preview` preview; other organizations get a 400 error. Only service accounts can set a user other than themselves.
+     * 
+     */
+    @Import(name="runAs")
+    private @Nullable Output<List<DowntimeScheduleRunAArgs>> runAs;
+
+    /**
+     * @return The user the downtime runs as. Defaults to the user who creates or last updates the downtime. Only available to organizations in the `downtimes-dac-preview` preview; other organizations get a 400 error. Only service accounts can set a user other than themselves.
+     * 
+     */
+    public Optional<Output<List<DowntimeScheduleRunAArgs>>> runAs() {
+        return Optional.ofNullable(this.runAs);
+    }
+
+    /**
      * The scope to which the downtime applies. Must follow the [common search syntax](https://docs.datadoghq.com/logs/explorer/search_syntax/).
      * 
      */
@@ -143,6 +159,7 @@ public final class DowntimeScheduleArgs extends com.pulumi.resources.ResourceArg
         this.notifyEndTypes = $.notifyEndTypes;
         this.oneTimeSchedule = $.oneTimeSchedule;
         this.recurringSchedule = $.recurringSchedule;
+        this.runAs = $.runAs;
         this.scope = $.scope;
     }
 
@@ -314,6 +331,37 @@ public final class DowntimeScheduleArgs extends com.pulumi.resources.ResourceArg
 
         public Builder recurringSchedule(DowntimeScheduleRecurringScheduleArgs recurringSchedule) {
             return recurringSchedule(Output.of(recurringSchedule));
+        }
+
+        /**
+         * @param runAs The user the downtime runs as. Defaults to the user who creates or last updates the downtime. Only available to organizations in the `downtimes-dac-preview` preview; other organizations get a 400 error. Only service accounts can set a user other than themselves.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder runAs(@Nullable Output<List<DowntimeScheduleRunAArgs>> runAs) {
+            $.runAs = runAs;
+            return this;
+        }
+
+        /**
+         * @param runAs The user the downtime runs as. Defaults to the user who creates or last updates the downtime. Only available to organizations in the `downtimes-dac-preview` preview; other organizations get a 400 error. Only service accounts can set a user other than themselves.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder runAs(List<DowntimeScheduleRunAArgs> runAs) {
+            return runAs(Output.of(runAs));
+        }
+
+        /**
+         * @param runAs The user the downtime runs as. Defaults to the user who creates or last updates the downtime. Only available to organizations in the `downtimes-dac-preview` preview; other organizations get a 400 error. Only service accounts can set a user other than themselves.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder runAs(DowntimeScheduleRunAArgs... runAs) {
+            return runAs(List.of(runAs));
         }
 
         /**

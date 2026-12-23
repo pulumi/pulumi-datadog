@@ -18,6 +18,16 @@ public final class GetOidcProvidersOidcProvider {
      */
     private List<String> audiences;
     /**
+     * @return Time the configuration was created.
+     * 
+     */
+    private String createdAt;
+    /**
+     * @return UUID of the user who created the configuration.
+     * 
+     */
+    private String createdBy;
+    /**
      * @return How the signing keys are discovered.
      * 
      */
@@ -62,6 +72,16 @@ public final class GetOidcProvidersOidcProvider {
      * 
      */
     private List<GetOidcProvidersOidcProviderRequiredClaim> requiredClaims;
+    /**
+     * @return Time the configuration was last updated.
+     * 
+     */
+    private String updatedAt;
+    /**
+     * @return UUID of the user who last updated the configuration.
+     * 
+     */
+    private String updatedBy;
 
     private GetOidcProvidersOidcProvider() {}
     /**
@@ -70,6 +90,20 @@ public final class GetOidcProvidersOidcProvider {
      */
     public List<String> audiences() {
         return this.audiences;
+    }
+    /**
+     * @return Time the configuration was created.
+     * 
+     */
+    public String createdAt() {
+        return this.createdAt;
+    }
+    /**
+     * @return UUID of the user who created the configuration.
+     * 
+     */
+    public String createdBy() {
+        return this.createdBy;
     }
     /**
      * @return How the signing keys are discovered.
@@ -134,6 +168,20 @@ public final class GetOidcProvidersOidcProvider {
     public List<GetOidcProvidersOidcProviderRequiredClaim> requiredClaims() {
         return this.requiredClaims;
     }
+    /**
+     * @return Time the configuration was last updated.
+     * 
+     */
+    public String updatedAt() {
+        return this.updatedAt;
+    }
+    /**
+     * @return UUID of the user who last updated the configuration.
+     * 
+     */
+    public String updatedBy() {
+        return this.updatedBy;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -145,6 +193,8 @@ public final class GetOidcProvidersOidcProvider {
     @CustomType.Builder
     public static final class Builder {
         private List<String> audiences;
+        private String createdAt;
+        private String createdBy;
         private String discoveryType;
         private String id;
         private String identityClaimName;
@@ -154,10 +204,14 @@ public final class GetOidcProvidersOidcProvider {
         private String orgUuidSource;
         private String providerName;
         private List<GetOidcProvidersOidcProviderRequiredClaim> requiredClaims;
+        private String updatedAt;
+        private String updatedBy;
         public Builder() {}
         public Builder(GetOidcProvidersOidcProvider defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.audiences = defaults.audiences;
+    	      this.createdAt = defaults.createdAt;
+    	      this.createdBy = defaults.createdBy;
     	      this.discoveryType = defaults.discoveryType;
     	      this.id = defaults.id;
     	      this.identityClaimName = defaults.identityClaimName;
@@ -167,6 +221,8 @@ public final class GetOidcProvidersOidcProvider {
     	      this.orgUuidSource = defaults.orgUuidSource;
     	      this.providerName = defaults.providerName;
     	      this.requiredClaims = defaults.requiredClaims;
+    	      this.updatedAt = defaults.updatedAt;
+    	      this.updatedBy = defaults.updatedBy;
         }
 
         @CustomType.Setter
@@ -179,6 +235,22 @@ public final class GetOidcProvidersOidcProvider {
         }
         public Builder audiences(String... audiences) {
             return audiences(List.of(audiences));
+        }
+        @CustomType.Setter
+        public Builder createdAt(String createdAt) {
+            if (createdAt == null) {
+              throw new MissingRequiredPropertyException("GetOidcProvidersOidcProvider", "createdAt");
+            }
+            this.createdAt = createdAt;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder createdBy(String createdBy) {
+            if (createdBy == null) {
+              throw new MissingRequiredPropertyException("GetOidcProvidersOidcProvider", "createdBy");
+            }
+            this.createdBy = createdBy;
+            return this;
         }
         @CustomType.Setter
         public Builder discoveryType(String discoveryType) {
@@ -255,9 +327,27 @@ public final class GetOidcProvidersOidcProvider {
         public Builder requiredClaims(GetOidcProvidersOidcProviderRequiredClaim... requiredClaims) {
             return requiredClaims(List.of(requiredClaims));
         }
+        @CustomType.Setter
+        public Builder updatedAt(String updatedAt) {
+            if (updatedAt == null) {
+              throw new MissingRequiredPropertyException("GetOidcProvidersOidcProvider", "updatedAt");
+            }
+            this.updatedAt = updatedAt;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder updatedBy(String updatedBy) {
+            if (updatedBy == null) {
+              throw new MissingRequiredPropertyException("GetOidcProvidersOidcProvider", "updatedBy");
+            }
+            this.updatedBy = updatedBy;
+            return this;
+        }
         public GetOidcProvidersOidcProvider build() {
             final var _resultValue = new GetOidcProvidersOidcProvider();
             _resultValue.audiences = audiences;
+            _resultValue.createdAt = createdAt;
+            _resultValue.createdBy = createdBy;
             _resultValue.discoveryType = discoveryType;
             _resultValue.id = id;
             _resultValue.identityClaimName = identityClaimName;
@@ -267,6 +357,8 @@ public final class GetOidcProvidersOidcProvider {
             _resultValue.orgUuidSource = orgUuidSource;
             _resultValue.providerName = providerName;
             _resultValue.requiredClaims = requiredClaims;
+            _resultValue.updatedAt = updatedAt;
+            _resultValue.updatedBy = updatedBy;
             return _resultValue;
         }
     }

@@ -5,6 +5,7 @@ package com.pulumi.datadog.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.datadog.inputs.ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityArgs;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.String;
@@ -30,6 +31,21 @@ public final class ObservabilityPipelineConfigSourceSplunkTcpTlsArgs extends com
      */
     public Optional<Output<String>> caFile() {
         return Optional.ofNullable(this.caFile);
+    }
+
+    /**
+     * Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `caFile`, and never relax that validation. Requires `verifyCertificate = true` and `caFile`. Set exactly one of `allowlistFile` or `allowlist`. When `clientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunkTcp` sources, `maxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+     * 
+     */
+    @Import(name="clientIdentity")
+    private @Nullable Output<ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityArgs> clientIdentity;
+
+    /**
+     * @return Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `caFile`, and never relax that validation. Requires `verifyCertificate = true` and `caFile`. Set exactly one of `allowlistFile` or `allowlist`. When `clientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunkTcp` sources, `maxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+     * 
+     */
+    public Optional<Output<ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityArgs>> clientIdentity() {
+        return Optional.ofNullable(this.clientIdentity);
     }
 
     /**
@@ -96,6 +112,7 @@ public final class ObservabilityPipelineConfigSourceSplunkTcpTlsArgs extends com
 
     private ObservabilityPipelineConfigSourceSplunkTcpTlsArgs(ObservabilityPipelineConfigSourceSplunkTcpTlsArgs $) {
         this.caFile = $.caFile;
+        this.clientIdentity = $.clientIdentity;
         this.crtFile = $.crtFile;
         this.keyFile = $.keyFile;
         this.keyPassKey = $.keyPassKey;
@@ -139,6 +156,27 @@ public final class ObservabilityPipelineConfigSourceSplunkTcpTlsArgs extends com
          */
         public Builder caFile(String caFile) {
             return caFile(Output.of(caFile));
+        }
+
+        /**
+         * @param clientIdentity Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `caFile`, and never relax that validation. Requires `verifyCertificate = true` and `caFile`. Set exactly one of `allowlistFile` or `allowlist`. When `clientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunkTcp` sources, `maxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clientIdentity(@Nullable Output<ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityArgs> clientIdentity) {
+            $.clientIdentity = clientIdentity;
+            return this;
+        }
+
+        /**
+         * @param clientIdentity Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `caFile`, and never relax that validation. Requires `verifyCertificate = true` and `caFile`. Set exactly one of `allowlistFile` or `allowlist`. When `clientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunkTcp` sources, `maxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clientIdentity(ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityArgs clientIdentity) {
+            return clientIdentity(Output.of(clientIdentity));
         }
 
         /**

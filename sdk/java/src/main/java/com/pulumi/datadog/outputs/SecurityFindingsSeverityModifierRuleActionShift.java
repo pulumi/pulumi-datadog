@@ -18,7 +18,7 @@ public final class SecurityFindingsSeverityModifierRuleActionShift {
      */
     private @Nullable String description;
     /**
-     * @return The direction in which to shift the severity of matched findings by one rank. Valid values are `upOne`, `downOne`.
+     * @return The direction in which to shift the severity of matched findings by one rank. Shifting down stops at the lowest severity available for the finding type. Valid values are `upOne`, `downOne`.
      * 
      */
     private String severityDelta;
@@ -32,7 +32,7 @@ public final class SecurityFindingsSeverityModifierRuleActionShift {
         return Optional.ofNullable(this.description);
     }
     /**
-     * @return The direction in which to shift the severity of matched findings by one rank. Valid values are `upOne`, `downOne`.
+     * @return The direction in which to shift the severity of matched findings by one rank. Shifting down stops at the lowest severity available for the finding type. Valid values are `upOne`, `downOne`.
      * 
      */
     public String severityDelta() {

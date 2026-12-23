@@ -13,7 +13,7 @@ namespace Pulumi.Datadog.Snowflake.Inputs
     public sealed class IntegrationAccountDataflowsSnowflakeCloudCostMetricsSettingsArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management.
+        /// Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management. Value must match regular expression '^([a-zA-Z0-9*.-]+(,[a-zA-Z0-9*.-]+)*)?$'.
         /// </summary>
         [Input("queryTags")]
         public Input<string>? QueryTags { get; set; }

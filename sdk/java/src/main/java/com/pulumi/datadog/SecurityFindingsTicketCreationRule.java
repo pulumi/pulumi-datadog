@@ -17,7 +17,7 @@ import java.lang.String;
 import javax.annotation.Nullable;
 
 /**
- * Provides a Datadog security findings automation ticket creation rule resource. This can be used to create and manage rules that automatically open tickets for matching security findings. Use the `datadog.SecurityFindingsTicketCreationRulesOrder` resource to manage the evaluation order of ticket creation rules.
+ * Provides a Datadog security findings automation ticket creation rule resource. This can be used to create and manage rules that automatically open tickets for matching security findings. Use the `datadog.SecurityFindingsTicketCreationRulesOrder` resource to manage the evaluation order of ticket creation rules. The rule creates tickets only for findings detected after its creation; it doesn&#39;t create tickets for findings that existed before it. Tickets the rule already created stay attached to their findings when the resource is deleted. To stop a rule without deleting it, set `enabled` to `false`. An organization can have at most 1,000 ticket creation rules; creating more fails with a `422` error.
  * 
  * ## Example Usage
  * 
@@ -116,14 +116,14 @@ public class SecurityFindingsTicketCreationRule extends com.pulumi.resources.Cus
         return this.action;
     }
     /**
-     * Whether the ticket creation rule is enabled. Defaults to `true`.
+     * Whether the ticket creation rule is enabled. Defaults to `true`. Defaults to `true`.
      * 
      */
     @Export(name="enabled", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> enabled;
 
     /**
-     * @return Whether the ticket creation rule is enabled. Defaults to `true`.
+     * @return Whether the ticket creation rule is enabled. Defaults to `true`. Defaults to `true`.
      * 
      */
     public Output<Boolean> enabled() {

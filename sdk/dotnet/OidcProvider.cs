@@ -22,6 +22,18 @@ namespace Pulumi.Datadog
         public Output<ImmutableArray<string>> Audiences { get; private set; } = null!;
 
         /// <summary>
+        /// Time the configuration was created.
+        /// </summary>
+        [Output("createdAt")]
+        public Output<string> CreatedAt { get; private set; } = null!;
+
+        /// <summary>
+        /// UUID of the user who created the configuration.
+        /// </summary>
+        [Output("createdBy")]
+        public Output<string> CreatedBy { get; private set; } = null!;
+
+        /// <summary>
         /// How the signing keys are discovered. Valid values are `DirectJwks`, `OidcDiscovery`.
         /// </summary>
         [Output("discoveryType")]
@@ -68,6 +80,18 @@ namespace Pulumi.Datadog
         /// </summary>
         [Output("requiredClaims")]
         public Output<ImmutableArray<Outputs.OidcProviderRequiredClaim>> RequiredClaims { get; private set; } = null!;
+
+        /// <summary>
+        /// Time the configuration was last updated.
+        /// </summary>
+        [Output("updatedAt")]
+        public Output<string> UpdatedAt { get; private set; } = null!;
+
+        /// <summary>
+        /// UUID of the user who last updated the configuration.
+        /// </summary>
+        [Output("updatedBy")]
+        public Output<string> UpdatedBy { get; private set; } = null!;
 
 
         /// <summary>
@@ -202,6 +226,18 @@ namespace Pulumi.Datadog
         }
 
         /// <summary>
+        /// Time the configuration was created.
+        /// </summary>
+        [Input("createdAt")]
+        public Input<string>? CreatedAt { get; set; }
+
+        /// <summary>
+        /// UUID of the user who created the configuration.
+        /// </summary>
+        [Input("createdBy")]
+        public Input<string>? CreatedBy { get; set; }
+
+        /// <summary>
         /// How the signing keys are discovered. Valid values are `DirectJwks`, `OidcDiscovery`.
         /// </summary>
         [Input("discoveryType")]
@@ -254,6 +290,18 @@ namespace Pulumi.Datadog
             get => _requiredClaims ?? (_requiredClaims = new InputList<Inputs.OidcProviderRequiredClaimGetArgs>());
             set => _requiredClaims = value;
         }
+
+        /// <summary>
+        /// Time the configuration was last updated.
+        /// </summary>
+        [Input("updatedAt")]
+        public Input<string>? UpdatedAt { get; set; }
+
+        /// <summary>
+        /// UUID of the user who last updated the configuration.
+        /// </summary>
+        [Input("updatedBy")]
+        public Input<string>? UpdatedBy { get; set; }
 
         public OidcProviderState()
         {

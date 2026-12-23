@@ -34,6 +34,7 @@ import (
 //				Teams: pulumi.StringArray{
 //					pulumi.String("00000000-aba2-0000-0000-000000000000"),
 //				},
+//				MaxResponders: pulumi.Int(2),
 //				Layers: datadog.OnCallScheduleLayerArray{
 //					&datadog.OnCallScheduleLayerArgs{
 //						Name:          pulumi.String("Primary On-Call Layer"),
@@ -97,6 +98,8 @@ type OnCallSchedule struct {
 
 	// List of layers for the schedule.
 	Layers OnCallScheduleLayerArrayOutput `pulumi:"layers"`
+	// The maximum number of users who can be on call at the same time. Must be no greater than the number of layers. When omitted, the API default (`1`) applies. Value must be between 1 and 10.
+	MaxResponders pulumi.IntOutput `pulumi:"maxResponders"`
 	// A human-readable name for the new schedule.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// A list of team ids associated with the schedule.
@@ -146,6 +149,8 @@ func GetOnCallSchedule(ctx *pulumi.Context,
 type onCallScheduleState struct {
 	// List of layers for the schedule.
 	Layers []OnCallScheduleLayer `pulumi:"layers"`
+	// The maximum number of users who can be on call at the same time. Must be no greater than the number of layers. When omitted, the API default (`1`) applies. Value must be between 1 and 10.
+	MaxResponders *int `pulumi:"maxResponders"`
 	// A human-readable name for the new schedule.
 	Name *string `pulumi:"name"`
 	// A list of team ids associated with the schedule.
@@ -157,6 +162,8 @@ type onCallScheduleState struct {
 type OnCallScheduleState struct {
 	// List of layers for the schedule.
 	Layers OnCallScheduleLayerArrayInput
+	// The maximum number of users who can be on call at the same time. Must be no greater than the number of layers. When omitted, the API default (`1`) applies. Value must be between 1 and 10.
+	MaxResponders pulumi.IntPtrInput
 	// A human-readable name for the new schedule.
 	Name pulumi.StringPtrInput
 	// A list of team ids associated with the schedule.
@@ -178,6 +185,8 @@ func OnCallScheduleExists(ctx *pulumi.Context,
 type onCallScheduleArgs struct {
 	// List of layers for the schedule.
 	Layers []OnCallScheduleLayer `pulumi:"layers"`
+	// The maximum number of users who can be on call at the same time. Must be no greater than the number of layers. When omitted, the API default (`1`) applies. Value must be between 1 and 10.
+	MaxResponders *int `pulumi:"maxResponders"`
 	// A human-readable name for the new schedule.
 	Name string `pulumi:"name"`
 	// A list of team ids associated with the schedule.
@@ -190,6 +199,8 @@ type onCallScheduleArgs struct {
 type OnCallScheduleArgs struct {
 	// List of layers for the schedule.
 	Layers OnCallScheduleLayerArrayInput
+	// The maximum number of users who can be on call at the same time. Must be no greater than the number of layers. When omitted, the API default (`1`) applies. Value must be between 1 and 10.
+	MaxResponders pulumi.IntPtrInput
 	// A human-readable name for the new schedule.
 	Name pulumi.StringInput
 	// A list of team ids associated with the schedule.
@@ -288,6 +299,11 @@ func (o OnCallScheduleOutput) ToOnCallScheduleOutputWithContext(ctx context.Cont
 // List of layers for the schedule.
 func (o OnCallScheduleOutput) Layers() OnCallScheduleLayerArrayOutput {
 	return o.ApplyT(func(v *OnCallSchedule) OnCallScheduleLayerArrayOutput { return v.Layers }).(OnCallScheduleLayerArrayOutput)
+}
+
+// The maximum number of users who can be on call at the same time. Must be no greater than the number of layers. When omitted, the API default (`1`) applies. Value must be between 1 and 10.
+func (o OnCallScheduleOutput) MaxResponders() pulumi.IntOutput {
+	return o.ApplyT(func(v *OnCallSchedule) pulumi.IntOutput { return v.MaxResponders }).(pulumi.IntOutput)
 }
 
 // A human-readable name for the new schedule.

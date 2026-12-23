@@ -11,6 +11,7 @@ import com.pulumi.datadog.OnCallScheduleArgs;
 import com.pulumi.datadog.Utilities;
 import com.pulumi.datadog.inputs.OnCallScheduleState;
 import com.pulumi.datadog.outputs.OnCallScheduleLayer;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -48,6 +49,7 @@ import javax.annotation.Nullable;
  *             .name("Team A On-Call")
  *             .timeZone("America/New_York")
  *             .teams("00000000-aba2-0000-0000-000000000000")
+ *             .maxResponders(2)
  *             .layers(            
  *                 OnCallScheduleLayerArgs.builder()
  *                     .name("Primary On-Call Layer")
@@ -109,6 +111,20 @@ public class OnCallSchedule extends com.pulumi.resources.CustomResource {
      */
     public Output<List<OnCallScheduleLayer>> layers() {
         return this.layers;
+    }
+    /**
+     * The maximum number of users who can be on call at the same time. Must be no greater than the number of layers. When omitted, the API default (`1`) applies. Value must be between 1 and 10.
+     * 
+     */
+    @Export(name="maxResponders", refs={Integer.class}, tree="[0]")
+    private Output<Integer> maxResponders;
+
+    /**
+     * @return The maximum number of users who can be on call at the same time. Must be no greater than the number of layers. When omitted, the API default (`1`) applies. Value must be between 1 and 10.
+     * 
+     */
+    public Output<Integer> maxResponders() {
+        return this.maxResponders;
     }
     /**
      * A human-readable name for the new schedule.

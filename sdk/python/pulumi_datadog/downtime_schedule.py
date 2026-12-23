@@ -29,7 +29,8 @@ class DowntimeScheduleArgs:
                  notify_end_states: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  notify_end_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  one_time_schedule: pulumi.Input[Optional['DowntimeScheduleOneTimeScheduleArgs']] = None,
-                 recurring_schedule: pulumi.Input[Optional['DowntimeScheduleRecurringScheduleArgs']] = None):
+                 recurring_schedule: pulumi.Input[Optional['DowntimeScheduleRecurringScheduleArgs']] = None,
+                 run_as: pulumi.Input[Optional[Sequence[pulumi.Input['DowntimeScheduleRunAArgs']]]] = None):
         """
         The set of arguments for constructing a DowntimeSchedule resource.
 
@@ -39,6 +40,7 @@ class DowntimeScheduleArgs:
         :param pulumi.Input[_builtins.bool] mute_first_recovery_notification: If the first recovery notification during a downtime should be muted.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] notify_end_states: States that will trigger a monitor notification when the `notify_end_types` action occurs.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] notify_end_types: Actions that will trigger a monitor notification if the downtime is in the `notify_end_types` state.
+        :param pulumi.Input[Sequence[pulumi.Input['DowntimeScheduleRunAArgs']]] run_as: The user the downtime runs as. Defaults to the user who creates or last updates the downtime. Only available to organizations in the `downtimes-dac-preview` preview; other organizations get a 400 error. Only service accounts can set a user other than themselves.
         """
         pulumi.set(__self__, "monitor_identifier", monitor_identifier)
         pulumi.set(__self__, "scope", scope)
@@ -56,6 +58,8 @@ class DowntimeScheduleArgs:
             pulumi.set(__self__, "one_time_schedule", one_time_schedule)
         if recurring_schedule is not None:
             pulumi.set(__self__, "recurring_schedule", recurring_schedule)
+        if run_as is not None:
+            pulumi.set(__self__, "run_as", run_as)
 
     @_builtins.property
     @pulumi.getter(name="monitorIdentifier")
@@ -156,6 +160,18 @@ class DowntimeScheduleArgs:
     def recurring_schedule(self, value: pulumi.Input[Optional['DowntimeScheduleRecurringScheduleArgs']]):
         pulumi.set(self, "recurring_schedule", value)
 
+    @_builtins.property
+    @pulumi.getter(name="runAs")
+    def run_as(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DowntimeScheduleRunAArgs']]]]:
+        """
+        The user the downtime runs as. Defaults to the user who creates or last updates the downtime. Only available to organizations in the `downtimes-dac-preview` preview; other organizations get a 400 error. Only service accounts can set a user other than themselves.
+        """
+        return pulumi.get(self, "run_as")
+
+    @run_as.setter
+    def run_as(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DowntimeScheduleRunAArgs']]]]):
+        pulumi.set(self, "run_as", value)
+
 
 @pulumi.input_type
 class _DowntimeScheduleState:
@@ -168,6 +184,7 @@ class _DowntimeScheduleState:
                  notify_end_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  one_time_schedule: pulumi.Input[Optional['DowntimeScheduleOneTimeScheduleArgs']] = None,
                  recurring_schedule: pulumi.Input[Optional['DowntimeScheduleRecurringScheduleArgs']] = None,
+                 run_as: pulumi.Input[Optional[Sequence[pulumi.Input['DowntimeScheduleRunAArgs']]]] = None,
                  scope: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering DowntimeSchedule resources.
@@ -177,6 +194,7 @@ class _DowntimeScheduleState:
         :param pulumi.Input[_builtins.bool] mute_first_recovery_notification: If the first recovery notification during a downtime should be muted.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] notify_end_states: States that will trigger a monitor notification when the `notify_end_types` action occurs.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] notify_end_types: Actions that will trigger a monitor notification if the downtime is in the `notify_end_types` state.
+        :param pulumi.Input[Sequence[pulumi.Input['DowntimeScheduleRunAArgs']]] run_as: The user the downtime runs as. Defaults to the user who creates or last updates the downtime. Only available to organizations in the `downtimes-dac-preview` preview; other organizations get a 400 error. Only service accounts can set a user other than themselves.
         :param pulumi.Input[_builtins.str] scope: The scope to which the downtime applies. Must follow the [common search syntax](https://docs.datadoghq.com/logs/explorer/search_syntax/).
         """
         if display_timezone is not None:
@@ -195,6 +213,8 @@ class _DowntimeScheduleState:
             pulumi.set(__self__, "one_time_schedule", one_time_schedule)
         if recurring_schedule is not None:
             pulumi.set(__self__, "recurring_schedule", recurring_schedule)
+        if run_as is not None:
+            pulumi.set(__self__, "run_as", run_as)
         if scope is not None:
             pulumi.set(__self__, "scope", scope)
 
@@ -286,6 +306,18 @@ class _DowntimeScheduleState:
         pulumi.set(self, "recurring_schedule", value)
 
     @_builtins.property
+    @pulumi.getter(name="runAs")
+    def run_as(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DowntimeScheduleRunAArgs']]]]:
+        """
+        The user the downtime runs as. Defaults to the user who creates or last updates the downtime. Only available to organizations in the `downtimes-dac-preview` preview; other organizations get a 400 error. Only service accounts can set a user other than themselves.
+        """
+        return pulumi.get(self, "run_as")
+
+    @run_as.setter
+    def run_as(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DowntimeScheduleRunAArgs']]]]):
+        pulumi.set(self, "run_as", value)
+
+    @_builtins.property
     @pulumi.getter
     def scope(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -312,6 +344,7 @@ class DowntimeSchedule(pulumi.CustomResource):
                  notify_end_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  one_time_schedule: pulumi.Input[Optional[Union['DowntimeScheduleOneTimeScheduleArgs', 'DowntimeScheduleOneTimeScheduleArgsDict', 'outputs.DowntimeScheduleOneTimeSchedule']]] = None,
                  recurring_schedule: pulumi.Input[Optional[Union['DowntimeScheduleRecurringScheduleArgs', 'DowntimeScheduleRecurringScheduleArgsDict', 'outputs.DowntimeScheduleRecurringSchedule']]] = None,
+                 run_as: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DowntimeScheduleRunAArgs', 'DowntimeScheduleRunAArgsDict', 'outputs.DowntimeScheduleRunA']]]]] = None,
                  scope: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
@@ -351,6 +384,17 @@ class DowntimeSchedule(pulumi.CustomResource):
                 "canceled",
                 "expired",
             ])
+        downtime_schedule_run_as_example = datadog.DowntimeSchedule("downtime_schedule_run_as_example",
+            scope="env:us9-prod7",
+            monitor_identifier=[{
+                "monitorTags": ["test:123"],
+            }],
+            one_time_schedule=[{
+                "start": "2050-01-02T03:04:05Z",
+            }],
+            run_as=[{
+                "principals": ["user:00000000-0000-0000-0000-000000000000"],
+            }])
         ```
 
         ## Import
@@ -369,6 +413,7 @@ class DowntimeSchedule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] mute_first_recovery_notification: If the first recovery notification during a downtime should be muted.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] notify_end_states: States that will trigger a monitor notification when the `notify_end_types` action occurs.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] notify_end_types: Actions that will trigger a monitor notification if the downtime is in the `notify_end_types` state.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DowntimeScheduleRunAArgs', 'DowntimeScheduleRunAArgsDict', 'outputs.DowntimeScheduleRunA']]]] run_as: The user the downtime runs as. Defaults to the user who creates or last updates the downtime. Only available to organizations in the `downtimes-dac-preview` preview; other organizations get a 400 error. Only service accounts can set a user other than themselves.
         :param pulumi.Input[_builtins.str] scope: The scope to which the downtime applies. Must follow the [common search syntax](https://docs.datadoghq.com/logs/explorer/search_syntax/).
         """
         ...
@@ -414,6 +459,17 @@ class DowntimeSchedule(pulumi.CustomResource):
                 "canceled",
                 "expired",
             ])
+        downtime_schedule_run_as_example = datadog.DowntimeSchedule("downtime_schedule_run_as_example",
+            scope="env:us9-prod7",
+            monitor_identifier=[{
+                "monitorTags": ["test:123"],
+            }],
+            one_time_schedule=[{
+                "start": "2050-01-02T03:04:05Z",
+            }],
+            run_as=[{
+                "principals": ["user:00000000-0000-0000-0000-000000000000"],
+            }])
         ```
 
         ## Import
@@ -448,6 +504,7 @@ class DowntimeSchedule(pulumi.CustomResource):
                  notify_end_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  one_time_schedule: pulumi.Input[Optional[Union['DowntimeScheduleOneTimeScheduleArgs', 'DowntimeScheduleOneTimeScheduleArgsDict', 'outputs.DowntimeScheduleOneTimeSchedule']]] = None,
                  recurring_schedule: pulumi.Input[Optional[Union['DowntimeScheduleRecurringScheduleArgs', 'DowntimeScheduleRecurringScheduleArgsDict', 'outputs.DowntimeScheduleRecurringSchedule']]] = None,
+                 run_as: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DowntimeScheduleRunAArgs', 'DowntimeScheduleRunAArgsDict', 'outputs.DowntimeScheduleRunA']]]]] = None,
                  scope: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -468,6 +525,7 @@ class DowntimeSchedule(pulumi.CustomResource):
             __props__.__dict__["notify_end_types"] = notify_end_types
             __props__.__dict__["one_time_schedule"] = one_time_schedule
             __props__.__dict__["recurring_schedule"] = recurring_schedule
+            __props__.__dict__["run_as"] = run_as
             if scope is None and not opts.urn:
                 raise TypeError("Missing required property 'scope'")
             __props__.__dict__["scope"] = scope
@@ -489,6 +547,7 @@ class DowntimeSchedule(pulumi.CustomResource):
             notify_end_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             one_time_schedule: pulumi.Input[Optional[Union['DowntimeScheduleOneTimeScheduleArgs', 'DowntimeScheduleOneTimeScheduleArgsDict', 'outputs.DowntimeScheduleOneTimeSchedule']]] = None,
             recurring_schedule: pulumi.Input[Optional[Union['DowntimeScheduleRecurringScheduleArgs', 'DowntimeScheduleRecurringScheduleArgsDict', 'outputs.DowntimeScheduleRecurringSchedule']]] = None,
+            run_as: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DowntimeScheduleRunAArgs', 'DowntimeScheduleRunAArgsDict', 'outputs.DowntimeScheduleRunA']]]]] = None,
             scope: pulumi.Input[Optional[_builtins.str]] = None) -> 'DowntimeSchedule':
         """
         Get an existing DowntimeSchedule resource's state with the given name, id, and optional extra
@@ -502,6 +561,7 @@ class DowntimeSchedule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] mute_first_recovery_notification: If the first recovery notification during a downtime should be muted.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] notify_end_states: States that will trigger a monitor notification when the `notify_end_types` action occurs.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] notify_end_types: Actions that will trigger a monitor notification if the downtime is in the `notify_end_types` state.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DowntimeScheduleRunAArgs', 'DowntimeScheduleRunAArgsDict', 'outputs.DowntimeScheduleRunA']]]] run_as: The user the downtime runs as. Defaults to the user who creates or last updates the downtime. Only available to organizations in the `downtimes-dac-preview` preview; other organizations get a 400 error. Only service accounts can set a user other than themselves.
         :param pulumi.Input[_builtins.str] scope: The scope to which the downtime applies. Must follow the [common search syntax](https://docs.datadoghq.com/logs/explorer/search_syntax/).
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -516,6 +576,7 @@ class DowntimeSchedule(pulumi.CustomResource):
         __props__.__dict__["notify_end_types"] = notify_end_types
         __props__.__dict__["one_time_schedule"] = one_time_schedule
         __props__.__dict__["recurring_schedule"] = recurring_schedule
+        __props__.__dict__["run_as"] = run_as
         __props__.__dict__["scope"] = scope
         return DowntimeSchedule(resource_name, opts=opts, __props__=__props__)
 
@@ -530,6 +591,7 @@ class DowntimeSchedule(pulumi.CustomResource):
             notify_end_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             one_time_schedule: pulumi.Input[Optional[Union['DowntimeScheduleOneTimeScheduleArgs', 'DowntimeScheduleOneTimeScheduleArgsDict', 'outputs.DowntimeScheduleOneTimeSchedule']]] = None,
             recurring_schedule: pulumi.Input[Optional[Union['DowntimeScheduleRecurringScheduleArgs', 'DowntimeScheduleRecurringScheduleArgsDict', 'outputs.DowntimeScheduleRecurringSchedule']]] = None,
+            run_as: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DowntimeScheduleRunAArgs', 'DowntimeScheduleRunAArgsDict', 'outputs.DowntimeScheduleRunA']]]]] = None,
             scope: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["displayTimezone"] = display_timezone
@@ -540,6 +602,7 @@ class DowntimeSchedule(pulumi.CustomResource):
         __props__["notifyEndTypes"] = notify_end_types
         __props__["oneTimeSchedule"] = one_time_schedule
         __props__["recurringSchedule"] = recurring_schedule
+        __props__["runAs"] = run_as
         __props__["scope"] = scope
         return pulumi.runtime.exists_resource(None, 'datadog:index/downtimeSchedule:DowntimeSchedule', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -597,6 +660,14 @@ class DowntimeSchedule(pulumi.CustomResource):
     @pulumi.getter(name="recurringSchedule")
     def recurring_schedule(self) -> pulumi.Output[Optional['outputs.DowntimeScheduleRecurringSchedule']]:
         return pulumi.get(self, "recurring_schedule")
+
+    @_builtins.property
+    @pulumi.getter(name="runAs")
+    def run_as(self) -> pulumi.Output[Sequence['outputs.DowntimeScheduleRunA']]:
+        """
+        The user the downtime runs as. Defaults to the user who creates or last updates the downtime. Only available to organizations in the `downtimes-dac-preview` preview; other organizations get a 400 error. Only service accounts can set a user other than themselves.
+        """
+        return pulumi.get(self, "run_as")
 
     @_builtins.property
     @pulumi.getter

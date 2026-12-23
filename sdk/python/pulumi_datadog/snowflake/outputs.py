@@ -465,7 +465,7 @@ class IntegrationAccountDataflowsSnowflakeCloudCostMetricsSettings(dict):
     def __init__(__self__, *,
                  query_tags: Optional[_builtins.str] = None):
         """
-        :param _builtins.str query_tags: Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management.
+        :param _builtins.str query_tags: Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management. Value must match regular expression '^([a-zA-Z0-9*.-]+(,[a-zA-Z0-9*.-]+)*)?$'.
         """
         if query_tags is not None:
             pulumi.set(__self__, "query_tags", query_tags)
@@ -474,7 +474,7 @@ class IntegrationAccountDataflowsSnowflakeCloudCostMetricsSettings(dict):
     @pulumi.getter(name="queryTags")
     def query_tags(self) -> Optional[_builtins.str]:
         """
-        Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management.
+        Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management. Value must match regular expression '^([a-zA-Z0-9*.-]+(,[a-zA-Z0-9*.-]+)*)?$'.
         """
         return pulumi.get(self, "query_tags")
 

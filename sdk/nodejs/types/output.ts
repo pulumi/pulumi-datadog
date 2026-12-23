@@ -56443,6 +56443,382 @@ export interface DowntimeScheduleRecurringScheduleRecurrence {
     start: string;
 }
 
+export interface DowntimeScheduleRunA {
+    /**
+     * Principals the downtime runs as, formatted as `user:<user_uuid>`. Currently supports a single user principal.
+     */
+    principals: string[];
+}
+
+export interface EventPipelineFilter {
+    /**
+     * The event search query that selects which events the pipeline processes. Omit `filter` instead of setting an empty query.
+     */
+    query: string;
+}
+
+export interface EventPipelineProcessor {
+    /**
+     * Aggregation key processor, which computes the event aggregation key from the values of event attributes and tags.
+     */
+    aggregationKeyProcessor?: outputs.EventPipelineProcessorAggregationKeyProcessor;
+    /**
+     * Arithmetic processor, which stores the result of a formula over event attributes in a target attribute.
+     */
+    arithmeticProcessor?: outputs.EventPipelineProcessorArithmeticProcessor;
+    /**
+     * Attribute remapper, which remaps one or more source attributes or tags to a target attribute or tag.
+     */
+    attributeRemapper?: outputs.EventPipelineProcessorAttributeRemapper;
+    /**
+     * Category processor, which assigns a value to the target attribute based on the first category whose filter matches the event.
+     */
+    categoryProcessor?: outputs.EventPipelineProcessorCategoryProcessor;
+    /**
+     * Date remapper, which defines the event timestamp from one of the source attributes.
+     */
+    dateRemapper?: outputs.EventPipelineProcessorDateRemapper;
+    /**
+     * Grok parser, which extracts attributes from a semi-structured text attribute using grok rules.
+     */
+    grokParser?: outputs.EventPipelineProcessorGrokParser;
+    /**
+     * Lookup processor, which maps the value of a source attribute to a target attribute using a static mapping table.
+     */
+    lookupProcessor?: outputs.EventPipelineProcessorLookupProcessor;
+    /**
+     * Reference table lookup processor, which maps the value of a source attribute to a target attribute using a Reference Table.
+     */
+    referenceTableLookupProcessor?: outputs.EventPipelineProcessorReferenceTableLookupProcessor;
+    /**
+     * Service remapper, which defines the event service from one of the source attributes.
+     */
+    serviceRemapper?: outputs.EventPipelineProcessorServiceRemapper;
+    /**
+     * Status remapper, which defines the event status from one of the source attributes.
+     */
+    statusRemapper?: outputs.EventPipelineProcessorStatusRemapper;
+    /**
+     * String builder processor, which stores the result of a template over event attributes and raw text in a target attribute.
+     */
+    stringBuilderProcessor?: outputs.EventPipelineProcessorStringBuilderProcessor;
+    /**
+     * VRL processor, which transforms events with a [Vector Remap Language (VRL)](https://vector.dev/docs/reference/vrl/) program. Available only to organizations that have it enabled; for other organizations, the API rejects pipelines that contain it. The script is compiled when the pipeline is saved, and the API rejects scripts that don't compile or that write to or delete reserved event fields.
+     */
+    vrlProcessor?: outputs.EventPipelineProcessorVrlProcessor;
+}
+
+export interface EventPipelineProcessorAggregationKeyProcessor {
+    /**
+     * Whether the processor is enabled. Defaults to `false`.
+     */
+    isEnabled: boolean;
+    /**
+     * Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+     */
+    name?: string;
+    /**
+     * Whether to replace an aggregation key the event already has. If `false`, events that already have an aggregation key are left unchanged. Defaults to `false`.
+     */
+    overwriteExisting: boolean;
+    /**
+     * Event attributes and tags whose values are hashed into the aggregation key. Prefix a value with `@` to use an event attribute (for example `@check.name`); any other value is a tag key (for example `host`). Between 1 and 5 sources.
+     */
+    sources: string[];
+}
+
+export interface EventPipelineProcessorArithmeticProcessor {
+    /**
+     * Arithmetic operation between one or more event attributes.
+     */
+    expression: string;
+    /**
+     * Whether the processor is enabled. Defaults to `false`.
+     */
+    isEnabled: boolean;
+    /**
+     * If `true`, replaces all missing attributes in `expression` with `0`. If `false`, skips the operation when an attribute is missing. Defaults to `false`.
+     */
+    isReplaceMissing: boolean;
+    /**
+     * Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+     */
+    name?: string;
+    /**
+     * Name of the attribute that contains the result of the arithmetic operation.
+     */
+    target: string;
+}
+
+export interface EventPipelineProcessorAttributeRemapper {
+    /**
+     * Whether the processor is enabled. Defaults to `false`.
+     */
+    isEnabled: boolean;
+    /**
+     * Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+     */
+    name?: string;
+    /**
+     * Whether to override the target element if it is already set. Defaults to `false`.
+     */
+    overrideOnConflict: boolean;
+    /**
+     * Whether to preserve the remapped source element instead of removing it. Defaults to `false`.
+     */
+    preserveSource: boolean;
+    /**
+     * Defines whether the sources are event `attribute`s or `tag`s. Defaults to `"attribute"`.
+     */
+    sourceType: string;
+    /**
+     * List of source attributes or tags.
+     */
+    sources: string[];
+    /**
+     * Final attribute or tag name to remap the sources to.
+     */
+    target: string;
+    /**
+     * If the `targetType` is `attribute`, try to cast the value to this type. If the cast is not possible, the original type is kept. Must not be set when `targetType` is `tag`. Valid values are `auto`, `string`, `integer`, `double`.
+     */
+    targetFormat?: string;
+    /**
+     * Defines whether the target is an event `attribute` or `tag`. Defaults to `"attribute"`.
+     */
+    targetType: string;
+}
+
+export interface EventPipelineProcessorCategoryProcessor {
+    /**
+     * List of categories, each with a filter and the value to assign to events that match it.
+     */
+    categories: outputs.EventPipelineProcessorCategoryProcessorCategory[];
+    /**
+     * Whether the processor is enabled. Defaults to `false`.
+     */
+    isEnabled: boolean;
+    /**
+     * Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+     */
+    name?: string;
+    /**
+     * Name of the target attribute whose value is defined by the matching category.
+     */
+    target: string;
+}
+
+export interface EventPipelineProcessorCategoryProcessorCategory {
+    /**
+     * Filter that selects the events that belong to the category. Omit it for no filter; the API stores an omitted filter as an empty query.
+     */
+    filter?: outputs.EventPipelineProcessorCategoryProcessorCategoryFilter;
+    /**
+     * Value to assign to the target attribute when the category filter matches. Omit it for no value; an empty string isn't accepted. String length must be at least 1.
+     */
+    name?: string;
+}
+
+export interface EventPipelineProcessorCategoryProcessorCategoryFilter {
+    /**
+     * The event search query that selects the events that belong to the category. An empty query isn't accepted; omit `filter` instead.
+     */
+    query: string;
+}
+
+export interface EventPipelineProcessorDateRemapper {
+    /**
+     * Whether the processor is enabled. Defaults to `false`.
+     */
+    isEnabled: boolean;
+    /**
+     * Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+     */
+    name?: string;
+    /**
+     * List of source attributes, in order of precedence.
+     */
+    sources: string[];
+}
+
+export interface EventPipelineProcessorGrokParser {
+    /**
+     * The grok rules of the parser.
+     */
+    grok: outputs.EventPipelineProcessorGrokParserGrok;
+    /**
+     * Whether the processor is enabled. Defaults to `false`.
+     */
+    isEnabled: boolean;
+    /**
+     * Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+     */
+    name?: string;
+    /**
+     * List of sample events used to test the grok parser. At most 5 samples. Omit it for no samples; an empty list isn't accepted.
+     */
+    samples?: string[];
+    /**
+     * Name of the event attribute to parse. Defaults to `"message"`.
+     */
+    source: string;
+}
+
+export interface EventPipelineProcessorGrokParserGrok {
+    /**
+     * Match rules for the grok parser, separated by a new line.
+     */
+    matchRules: string;
+    /**
+     * Support rules for the grok parser, separated by a new line. Defaults to `""`.
+     */
+    supportRules: string;
+}
+
+export interface EventPipelineProcessorLookupProcessor {
+    /**
+     * Value to set the target attribute to if the source value is not found in the mapping table.
+     */
+    defaultLookup?: string;
+    /**
+     * Whether the processor is enabled. Defaults to `false`.
+     */
+    isEnabled: boolean;
+    /**
+     * Mapping table of source values and their associated target values, formatted as `["source_key1,target_value1", "source_key2,target_value2"]`.
+     */
+    lookupTables: string[];
+    /**
+     * Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+     */
+    name?: string;
+    /**
+     * Source attribute used to perform the lookup.
+     */
+    source: string;
+    /**
+     * Name of the attribute that contains the corresponding value in the mapping table, or `defaultLookup` if the value is not found.
+     */
+    target: string;
+}
+
+export interface EventPipelineProcessorReferenceTableLookupProcessor {
+    /**
+     * Whether the processor is enabled. Defaults to `false`.
+     */
+    isEnabled: boolean;
+    /**
+     * Name of the Reference Table that maps source values to target values.
+     */
+    lookupEnrichmentTable: string;
+    /**
+     * Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+     */
+    name?: string;
+    /**
+     * Source attribute used to perform the lookup.
+     */
+    source: string;
+    /**
+     * Name of the attribute that contains the corresponding value from the Reference Table.
+     */
+    target: string;
+}
+
+export interface EventPipelineProcessorServiceRemapper {
+    /**
+     * Whether the processor is enabled. Defaults to `false`.
+     */
+    isEnabled: boolean;
+    /**
+     * Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+     */
+    name?: string;
+    /**
+     * List of source attributes, in order of precedence.
+     */
+    sources: string[];
+}
+
+export interface EventPipelineProcessorStatusRemapper {
+    /**
+     * Whether the processor is enabled. Defaults to `false`.
+     */
+    isEnabled: boolean;
+    /**
+     * Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+     */
+    name?: string;
+    /**
+     * List of source attributes, in order of precedence.
+     */
+    sources: string[];
+}
+
+export interface EventPipelineProcessorStringBuilderProcessor {
+    /**
+     * Whether the processor is enabled. Defaults to `false`.
+     */
+    isEnabled: boolean;
+    /**
+     * If `true`, replaces all missing attributes in `template` with an empty string. If `false`, skips the operation when an attribute is missing. Defaults to `false`.
+     */
+    isReplaceMissing: boolean;
+    /**
+     * Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+     */
+    name?: string;
+    /**
+     * Name of the attribute that contains the result of the template.
+     */
+    target: string;
+    /**
+     * A formula with one or more attributes and raw text. At most 256 characters.
+     */
+    template: string;
+}
+
+export interface EventPipelineProcessorVrlProcessor {
+    /**
+     * Whether the processor is enabled. Defaults to `false`.
+     */
+    isEnabled: boolean;
+    /**
+     * Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+     */
+    name?: string;
+    /**
+     * The VRL program to run against each matching event. At most 9997 bytes. Must contain a non-blank character.
+     */
+    script: string;
+}
+
+export interface FeatureFlagVariants {
+    /**
+     * Server UUID of the variant. Preserved during in-place edits.
+     */
+    id: string;
+    /**
+     * Unique, nonempty display name within the flag, at most 200 UTF-8 bytes.
+     */
+    name: string;
+    /**
+     * JSON-encoded variant value, typically jsonencode(...). JSON flags require an object. STRING values may be empty. Boolean values cannot change in place.
+     */
+    value: string;
+}
+
+export interface FleetAccessScopeFeatures {
+    /**
+     * Whether the scope governs configuration deployments. Defaults to `false`.
+     */
+    configure: boolean;
+    /**
+     * Whether the scope governs Agent upgrade deployments. Defaults to `false`.
+     */
+    upgrade: boolean;
+}
+
 export interface FleetScheduleRule {
     /**
      * Days when the schedule may run. Valid values are `Mon`, `Tue`, `Wed`, `Thu`, `Fri`, `Sat`, and `Sun`.
@@ -57799,29 +58175,6 @@ export interface GetAzureUcConfigAmortizedBillConfig {
     storageContainer: string;
 }
 
-export interface GetCloudWorkloadSecurityAgentRulesAgentRule {
-    /**
-     * The description of the Agent rule.
-     */
-    description: string;
-    /**
-     * Whether the Agent rule is enabled.
-     */
-    enabled: boolean;
-    /**
-     * The SECL expression of the Agent rule.
-     */
-    expression: string;
-    /**
-     * The id of the Agent rule.
-     */
-    id: string;
-    /**
-     * The name of the Agent rule.
-     */
-    name: string;
-}
-
 export interface GetCostBudgetBudgetLine {
     /**
      * Map of month (YYYYMM as string) to budget amount.
@@ -58067,6 +58420,94 @@ export interface GetCustomAllocationRuleStrategyEvaluateGroupedByFilter {
      * The list of tag values used in the filter (for multi-value conditions like `in` or `notIn`).
      */
     values: string[];
+}
+
+export interface GetFeatureFlagsFlag {
+    /**
+     * Description of the flag.
+     */
+    description: string;
+    /**
+     * UUID of the existing flag. Can be used as the ID in an import block.
+     */
+    id: string;
+    /**
+     * Exact, case-sensitive flag key.
+     */
+    key: string;
+    /**
+     * Display name of the flag.
+     */
+    name: string;
+    /**
+     * Tags currently attached to the flag.
+     */
+    tags: string[];
+    /**
+     * Whether the flag is marked as managed by Terraform. Reading this data source does not change ownership.
+     */
+    terraformManaged: boolean;
+    /**
+     * Variant value type of the flag.
+     */
+    valueType: string;
+}
+
+export interface GetFleetAccessScopeFeatures {
+    /**
+     * Whether the scope governs configuration deployments.
+     */
+    configure: boolean;
+    /**
+     * Whether the scope governs Agent upgrade deployments.
+     */
+    upgrade: boolean;
+}
+
+export interface GetFleetAccessScopesScope {
+    /**
+     * Time the access scope was created, in RFC 3339 format.
+     */
+    createdAt: string;
+    /**
+     * Handle of the user who created the access scope.
+     */
+    createdBy: string;
+    /**
+     * Human-readable name of the access scope.
+     */
+    description: string;
+    /**
+     * Deployment types governed by the access scope.
+     */
+    features: outputs.GetFleetAccessScopesScopeFeatures;
+    /**
+     * Unique identifier (UUID) of the access scope.
+     */
+    id: string;
+    /**
+     * Fleet query defining which Agents belong to the scope. An empty string matches every Agent.
+     */
+    query: string;
+    /**
+     * Time the access scope was last updated, in RFC 3339 format.
+     */
+    updatedAt: string;
+    /**
+     * Handle of the user who last updated the access scope.
+     */
+    updatedBy: string;
+}
+
+export interface GetFleetAccessScopesScopeFeatures {
+    /**
+     * Whether the scope governs configuration deployments.
+     */
+    configure: boolean;
+    /**
+     * Whether the scope governs Agent upgrade deployments.
+     */
+    upgrade: boolean;
 }
 
 export interface GetFleetScheduleNotificationRule {
@@ -58570,6 +59011,14 @@ export interface GetOidcIdentityMappingsOidcIdentityMapping {
      */
     claimMatchers: outputs.GetOidcIdentityMappingsOidcIdentityMappingClaimMatcher[];
     /**
+     * Time the configuration was created.
+     */
+    createdAt: string;
+    /**
+     * UUID of the user who created the configuration.
+     */
+    createdBy: string;
+    /**
      * Unique resource identifier.
      */
     id: string;
@@ -58623,6 +59072,14 @@ export interface GetOidcIntakeMappingsOidcIntakeMapping {
      */
     claimMatchers: outputs.GetOidcIntakeMappingsOidcIntakeMappingClaimMatcher[];
     /**
+     * Time the configuration was created.
+     */
+    createdAt: string;
+    /**
+     * UUID of the user who created the configuration.
+     */
+    createdBy: string;
+    /**
      * Unique resource identifier.
      */
     id: string;
@@ -58635,6 +59092,14 @@ export interface GetOidcIntakeMappingsOidcIntakeMapping {
      * UUID of the registered Custom OIDC provider.
      */
     providerId: string;
+    /**
+     * Time the configuration was last updated.
+     */
+    updatedAt: string;
+    /**
+     * UUID of the user who last updated the configuration.
+     */
+    updatedBy: string;
 }
 
 export interface GetOidcIntakeMappingsOidcIntakeMappingClaimMatcher {
@@ -58673,6 +59138,14 @@ export interface GetOidcProvidersOidcProvider {
      */
     audiences: string[];
     /**
+     * Time the configuration was created.
+     */
+    createdAt: string;
+    /**
+     * UUID of the user who created the configuration.
+     */
+    createdBy: string;
+    /**
      * How the signing keys are discovered.
      */
     discoveryType: string;
@@ -58708,6 +59181,14 @@ export interface GetOidcProvidersOidcProvider {
      * Claim matchers required for every token from this provider, in addition to the persona mapping matchers. Shared issuers can require an exact tenant claim.
      */
     requiredClaims: outputs.GetOidcProvidersOidcProviderRequiredClaim[];
+    /**
+     * Time the configuration was last updated.
+     */
+    updatedAt: string;
+    /**
+     * UUID of the user who last updated the configuration.
+     */
+    updatedBy: string;
 }
 
 export interface GetOidcProvidersOidcProviderRequiredClaim {
@@ -58993,6 +59474,61 @@ export interface GetRumRetentionFiltersRetentionFilter {
     name: string;
     query: string;
     sampleRate: number;
+}
+
+export interface GetSecurityFindingsNotificationRuleAggregation {
+    /**
+     * The time window in milliseconds during which new findings are grouped into one notification.
+     */
+    window: number;
+}
+
+export interface GetSecurityFindingsNotificationRuleCreatedBy {
+    /**
+     * The user's identifier.
+     */
+    id: string;
+    /**
+     * The user's name.
+     */
+    name: string;
+}
+
+export interface GetSecurityFindingsNotificationRuleModifiedBy {
+    /**
+     * The user's identifier.
+     */
+    id: string;
+    /**
+     * The user's name.
+     */
+    name: string;
+}
+
+export interface GetSecurityFindingsNotificationRuleRouting {
+    /**
+     * The target notified when the finding cannot be routed to a team.
+     */
+    fallback: string;
+    /**
+     * The routing mode for the notification rule.
+     */
+    mode: string;
+    /**
+     * The targets to notify when the routing mode is `manual`.
+     */
+    targets: string[];
+}
+
+export interface GetSecurityFindingsNotificationRuleRule {
+    /**
+     * The finding types that the notification rule applies to.
+     */
+    findingTypes: string[];
+    /**
+     * The search query following the findings search syntax.
+     */
+    query: string;
 }
 
 export interface GetSecurityMonitoringCriticalAssetsCriticalAsset {
@@ -62774,6 +63310,21 @@ export interface MonitorNotificationRuleConditionalRecipientsCondition {
      * Defines the condition under which the recipients are notified. Supported formats: Monitor status condition using `transition_type:<status>` (for example `transition_type:is_alert`) or a single tag `key:value pair` (for example `env:prod`).
      */
     scope: string;
+}
+
+export interface MonitorNotificationRuleDynamicRecipients {
+    /**
+     * The notification channel types to route to. Each channel type must already be set up for the organization. When omitted, notifications are routed to all channel types, including channel types set up later.
+     */
+    channelTypes?: string[];
+    /**
+     * Recipients to notify when no owner can be resolved from the alert. Uses the same format as the monitor `message` field. Must not start with an '@'.
+     */
+    fallbackRecipients: string[];
+    /**
+     * How owners are resolved: `team` routes to the teams in the alert's `team` tag, and `service` routes to the owners of the service in the alert's `service` tag. Valid values are `team`, `service`.
+     */
+    type: string;
 }
 
 export interface MonitorNotificationRuleFilter {
@@ -68766,7 +69317,7 @@ export interface ObservabilityPipelineConfigSourceHttpServer {
      */
     passwordKey?: string;
     /**
-     * Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+     * Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verifyCertificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
      */
     tls?: outputs.ObservabilityPipelineConfigSourceHttpServerTls;
     /**
@@ -68785,6 +69336,10 @@ export interface ObservabilityPipelineConfigSourceHttpServerTls {
      */
     caFile?: string;
     /**
+     * Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `caFile`, and never relax that validation. Requires `verifyCertificate = true` and `caFile`. Set exactly one of `allowlistFile` or `allowlist`. When `clientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunkTcp` sources, `maxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+     */
+    clientIdentity?: outputs.ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity;
+    /**
      * Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
      */
     crtFile: string;
@@ -68800,6 +69355,47 @@ export interface ObservabilityPipelineConfigSourceHttpServerTls {
      * When `true`, requires client connections to present a valid certificate, enabling mutual TLS authentication.
      */
     verifyCertificate?: boolean;
+}
+
+export interface ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity {
+    /**
+     * An allowlist of client identities. A client is allowed when any rule matches.
+     */
+    allowlist?: outputs.ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlist;
+    /**
+     * Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+     */
+    allowlistFile?: string;
+    /**
+     * What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+     */
+    mode: string;
+}
+
+export interface ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlist {
+    /**
+     * A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `commonNames`, `dnsSans`, or `uriSans`.
+     */
+    rules?: outputs.ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRule[];
+}
+
+export interface ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRule {
+    /**
+     * Patterns for the certificate subject common name. Matching is case-sensitive, and `*` matches any characters, including dots.
+     */
+    commonNames?: string[];
+    /**
+     * Patterns for DNS subject alternative names. Matching is case-insensitive, and `*` matches any characters within one DNS label.
+     */
+    dnsSans?: string[];
+    /**
+     * Unique rule name, reported in metrics. Must contain only letters, digits, `.`, `_`, or `-`.
+     */
+    name: string;
+    /**
+     * Patterns for URI subject alternative names. Matching is case-sensitive. `*` matches any characters within one path segment, and a trailing `/**` matches the path and everything below it. Wildcards are only supported in the path.
+     */
+    uriSans?: string[];
 }
 
 export interface ObservabilityPipelineConfigSourceHttpServerValidToken {
@@ -68959,7 +69555,7 @@ export interface ObservabilityPipelineConfigSourceOpentelemetry {
      */
     httpAddressKey?: string;
     /**
-     * Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+     * Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verifyCertificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
      */
     tls?: outputs.ObservabilityPipelineConfigSourceOpentelemetryTls;
 }
@@ -68969,6 +69565,10 @@ export interface ObservabilityPipelineConfigSourceOpentelemetryTls {
      * Path to the Certificate Authority (CA) file used to validate connecting clients' TLS certificates.
      */
     caFile?: string;
+    /**
+     * Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `caFile`, and never relax that validation. Requires `verifyCertificate = true` and `caFile`. Set exactly one of `allowlistFile` or `allowlist`. When `clientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunkTcp` sources, `maxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+     */
+    clientIdentity?: outputs.ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity;
     /**
      * Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
      */
@@ -68985,6 +69585,47 @@ export interface ObservabilityPipelineConfigSourceOpentelemetryTls {
      * When `true`, requires client connections to present a valid certificate, enabling mutual TLS authentication.
      */
     verifyCertificate?: boolean;
+}
+
+export interface ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity {
+    /**
+     * An allowlist of client identities. A client is allowed when any rule matches.
+     */
+    allowlist?: outputs.ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlist;
+    /**
+     * Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+     */
+    allowlistFile?: string;
+    /**
+     * What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+     */
+    mode: string;
+}
+
+export interface ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlist {
+    /**
+     * A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `commonNames`, `dnsSans`, or `uriSans`.
+     */
+    rules?: outputs.ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRule[];
+}
+
+export interface ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRule {
+    /**
+     * Patterns for the certificate subject common name. Matching is case-sensitive, and `*` matches any characters, including dots.
+     */
+    commonNames?: string[];
+    /**
+     * Patterns for DNS subject alternative names. Matching is case-insensitive, and `*` matches any characters within one DNS label.
+     */
+    dnsSans?: string[];
+    /**
+     * Unique rule name, reported in metrics. Must contain only letters, digits, `.`, `_`, or `-`.
+     */
+    name: string;
+    /**
+     * Patterns for URI subject alternative names. Matching is case-sensitive. `*` matches any characters within one path segment, and a trailing `/**` matches the path and everything below it. Wildcards are only supported in the path.
+     */
+    uriSans?: string[];
 }
 
 export interface ObservabilityPipelineConfigSourcePrometheusRemoteWrite {
@@ -69175,7 +69816,7 @@ export interface ObservabilityPipelineConfigSourceSplunkHec {
      */
     storeHecToken?: boolean;
     /**
-     * Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+     * Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verifyCertificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
      */
     tls?: outputs.ObservabilityPipelineConfigSourceSplunkHecTls;
     /**
@@ -69189,6 +69830,10 @@ export interface ObservabilityPipelineConfigSourceSplunkHecTls {
      * Path to the Certificate Authority (CA) file used to validate connecting clients' TLS certificates.
      */
     caFile?: string;
+    /**
+     * Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `caFile`, and never relax that validation. Requires `verifyCertificate = true` and `caFile`. Set exactly one of `allowlistFile` or `allowlist`. When `clientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunkTcp` sources, `maxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+     */
+    clientIdentity?: outputs.ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity;
     /**
      * Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
      */
@@ -69205,6 +69850,47 @@ export interface ObservabilityPipelineConfigSourceSplunkHecTls {
      * When `true`, requires client connections to present a valid certificate, enabling mutual TLS authentication.
      */
     verifyCertificate?: boolean;
+}
+
+export interface ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity {
+    /**
+     * An allowlist of client identities. A client is allowed when any rule matches.
+     */
+    allowlist?: outputs.ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlist;
+    /**
+     * Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+     */
+    allowlistFile?: string;
+    /**
+     * What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+     */
+    mode: string;
+}
+
+export interface ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlist {
+    /**
+     * A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `commonNames`, `dnsSans`, or `uriSans`.
+     */
+    rules?: outputs.ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRule[];
+}
+
+export interface ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRule {
+    /**
+     * Patterns for the certificate subject common name. Matching is case-sensitive, and `*` matches any characters, including dots.
+     */
+    commonNames?: string[];
+    /**
+     * Patterns for DNS subject alternative names. Matching is case-insensitive, and `*` matches any characters within one DNS label.
+     */
+    dnsSans?: string[];
+    /**
+     * Unique rule name, reported in metrics. Must contain only letters, digits, `.`, `_`, or `-`.
+     */
+    name: string;
+    /**
+     * Patterns for URI subject alternative names. Matching is case-sensitive. `*` matches any characters within one path segment, and a trailing `/**` matches the path and everything below it. Wildcards are only supported in the path.
+     */
+    uriSans?: string[];
 }
 
 export interface ObservabilityPipelineConfigSourceSplunkHecValidToken {
@@ -69243,7 +69929,7 @@ export interface ObservabilityPipelineConfigSourceSplunkTcp {
      */
     maxConnectionDurationSecs?: number;
     /**
-     * Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+     * Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verifyCertificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
      */
     tls?: outputs.ObservabilityPipelineConfigSourceSplunkTcpTls;
 }
@@ -69253,6 +69939,10 @@ export interface ObservabilityPipelineConfigSourceSplunkTcpTls {
      * Path to the Certificate Authority (CA) file used to validate connecting clients' TLS certificates.
      */
     caFile?: string;
+    /**
+     * Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `caFile`, and never relax that validation. Requires `verifyCertificate = true` and `caFile`. Set exactly one of `allowlistFile` or `allowlist`. When `clientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunkTcp` sources, `maxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+     */
+    clientIdentity?: outputs.ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity;
     /**
      * Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
      */
@@ -69269,6 +69959,47 @@ export interface ObservabilityPipelineConfigSourceSplunkTcpTls {
      * When `true`, requires client connections to present a valid certificate, enabling mutual TLS authentication.
      */
     verifyCertificate?: boolean;
+}
+
+export interface ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity {
+    /**
+     * An allowlist of client identities. A client is allowed when any rule matches.
+     */
+    allowlist?: outputs.ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlist;
+    /**
+     * Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+     */
+    allowlistFile?: string;
+    /**
+     * What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+     */
+    mode: string;
+}
+
+export interface ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlist {
+    /**
+     * A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `commonNames`, `dnsSans`, or `uriSans`.
+     */
+    rules?: outputs.ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRule[];
+}
+
+export interface ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRule {
+    /**
+     * Patterns for the certificate subject common name. Matching is case-sensitive, and `*` matches any characters, including dots.
+     */
+    commonNames?: string[];
+    /**
+     * Patterns for DNS subject alternative names. Matching is case-insensitive, and `*` matches any characters within one DNS label.
+     */
+    dnsSans?: string[];
+    /**
+     * Unique rule name, reported in metrics. Must contain only letters, digits, `.`, `_`, or `-`.
+     */
+    name: string;
+    /**
+     * Patterns for URI subject alternative names. Matching is case-sensitive. `*` matches any characters within one path segment, and a trailing `/**` matches the path and everything below it. Wildcards are only supported in the path.
+     */
+    uriSans?: string[];
 }
 
 export interface ObservabilityPipelineConfigSourceSumoLogic {
@@ -100690,7 +101421,7 @@ export interface SecurityFindingsDefaultInboxRuleRule {
 
 export interface SecurityFindingsDueDateRuleAction {
     /**
-     * A list of severity-to-due-date mappings. Each severity may appear at most once.
+     * A list of severity-to-due-date mappings. Each severity may appear at most once. The rule only matches findings whose severity is listed here.
      */
     dueDaysPerSeverities: outputs.SecurityFindingsDueDateRuleActionDueDaysPerSeverity[];
     /**
@@ -100705,7 +101436,7 @@ export interface SecurityFindingsDueDateRuleAction {
 
 export interface SecurityFindingsDueDateRuleActionDueDaysPerSeverity {
     /**
-     * The number of days from the reference point until the finding is due.
+     * The number of days from the reference point until the finding is due. Value must be between 1 and 365.
      */
     dueInDays: number;
     /**
@@ -100716,7 +101447,7 @@ export interface SecurityFindingsDueDateRuleActionDueDaysPerSeverity {
 
 export interface SecurityFindingsDueDateRuleRule {
     /**
-     * The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+     * The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
      */
     findingTypes: string[];
     /**
@@ -100734,7 +101465,7 @@ export interface SecurityFindingsInboxRuleAction {
 
 export interface SecurityFindingsInboxRuleRule {
     /**
-     * The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+     * The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
      */
     findingTypes: string[];
     /**
@@ -100745,7 +101476,7 @@ export interface SecurityFindingsInboxRuleRule {
 
 export interface SecurityFindingsMuteRuleAction {
     /**
-     * The Unix timestamp in milliseconds at which the mute expires. If omitted, the mute does not expire.
+     * The Unix timestamp in milliseconds (UTC) at which the mute expires. It must be in the future. If omitted, the mute does not expire.
      */
     expireAt?: number;
     /**
@@ -100760,7 +101491,7 @@ export interface SecurityFindingsMuteRuleAction {
 
 export interface SecurityFindingsMuteRuleRule {
     /**
-     * The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+     * The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
      */
     findingTypes: string[];
     /**
@@ -100769,13 +101500,68 @@ export interface SecurityFindingsMuteRuleRule {
     query?: string;
 }
 
+export interface SecurityFindingsNotificationRuleAggregation {
+    /**
+     * The time window in milliseconds during which new findings are grouped into one notification. `0` sends one notification per new finding. Any other value must be between `1800000` (30 minutes) and `1209600000` (14 days), both bounds included; values between `1` and `1799999` are not supported. Must be `0` when the routing mode is `dynamic`.
+     */
+    window: number;
+}
+
+export interface SecurityFindingsNotificationRuleCreatedBy {
+    /**
+     * The user's identifier.
+     */
+    id: string;
+    /**
+     * The user's name.
+     */
+    name: string;
+}
+
+export interface SecurityFindingsNotificationRuleModifiedBy {
+    /**
+     * The user's identifier.
+     */
+    id: string;
+    /**
+     * The user's name.
+     */
+    name: string;
+}
+
+export interface SecurityFindingsNotificationRuleRouting {
+    /**
+     * The target notified when the finding cannot be routed to a team. It accepts the same target types as `targets`. Case, incident, Jira, and Linear targets are not supported. Webhook targets are not available to organizations with HIPAA security restrictions enabled: the request returns 403. Datadog can lift the restriction on request. Required when the mode is `dynamic`, not allowed when the mode is `manual`.
+     */
+    fallback?: string;
+    /**
+     * The routing mode for the notification rule: `manual` sends notifications to the configured targets, `dynamic` sends them to the team attached to the finding. Valid values are `manual`, `dynamic`.
+     */
+    mode: string;
+    /**
+     * The targets to notify when the routing mode is `manual`. Target types include email addresses, Slack channels, and PagerDuty services. Targets that rely on an integration only receive notifications when it is set up. Case, incident, Jira, and Linear targets are not supported; to create tickets automatically, use the `datadog.SecurityFindingsTicketCreationRule` resource. Workflow targets are not allowed when the aggregation window is not `0`. Webhook targets are not available to organizations with HIPAA security restrictions enabled: the request returns 403. Datadog can lift the restriction on request. Required when the mode is `manual`, not allowed when the mode is `dynamic`.
+     */
+    targets?: string[];
+}
+
+export interface SecurityFindingsNotificationRuleRule {
+    /**
+     * The finding types that the notification rule applies to. The rule matches any finding whose type is in the list. At least one is required, and each type may appear only once. Allowed values: `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `sensitiveData`, `staticCodeVulnerability`, and `workloadActivity`.
+     */
+    findingTypes: string[];
+    /**
+     * The search query following the findings search syntax. Severity can be filtered directly in the query, for example `@severity:critical`. When empty, the rule matches all findings of the selected finding types. The `@workflow.*` and `@_dd.*` namespaces and the `@compliance.evaluation` and `@status` fields are not permitted. For a reference of available fields, see the [Security Findings schema documentation](https://docs.datadoghq.com/security/guide/findings-schema/). Defaults to `""`.
+     */
+    query: string;
+}
+
 export interface SecurityFindingsSeverityModifierRuleAction {
     /**
      * Sets matched findings to a fixed severity.
      */
     set?: outputs.SecurityFindingsSeverityModifierRuleActionSet;
     /**
-     * Shifts matched findings up or down by one severity rank.
+     * Shifts matched findings up or down by one severity rank. Shifting down stops at the lowest severity available for the finding type, for example `low` for `iacMisconfiguration`, `runtimeCodeVulnerability`, `secret`, and `staticCodeVulnerability` findings. A rule that wouldn't change the severity of the matched finding doesn't match it, so Datadog checks the next rule.
      */
     shift?: outputs.SecurityFindingsSeverityModifierRuleActionShift;
 }
@@ -100797,14 +101583,14 @@ export interface SecurityFindingsSeverityModifierRuleActionShift {
      */
     description?: string;
     /**
-     * The direction in which to shift the severity of matched findings by one rank. Valid values are `upOne`, `downOne`.
+     * The direction in which to shift the severity of matched findings by one rank. Shifting down stops at the lowest severity available for the finding type. Valid values are `upOne`, `downOne`.
      */
     severityDelta: string;
 }
 
 export interface SecurityFindingsSeverityModifierRuleRule {
     /**
-     * The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+     * The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
      */
     findingTypes: string[];
     /**
@@ -100831,18 +101617,18 @@ export interface SecurityFindingsTicketCreationRuleAction {
      */
     maxTicketsPerDay: number;
     /**
-     * The UUID of the case management project. Must be a valid UUID.
+     * The UUID of the Datadog Work Management (formerly Case Management) project. Must be a valid UUID.
      */
     projectId: string;
     /**
-     * The ticketing system to create tickets in. Valid values are `jira`, `caseManagement`, `linear`.
+     * The ticketing system to create tickets in. `caseManagement` is Datadog Work Management, formerly called Case Management. Valid values are `jira`, `caseManagement`, `linear`.
      */
     target: string;
 }
 
 export interface SecurityFindingsTicketCreationRuleRule {
     /**
-     * The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+     * The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
      */
     findingTypes: string[];
     /**
@@ -103621,6 +104407,17 @@ export interface TeamSyncSelectionStateExternalId {
     value: string;
 }
 
+export interface TelemetryQuotaNotificationThreshold {
+    /**
+     * The notification targets, such as `@user@example.com` or `@slack-channel`. Between 1 and 10 targets, each at most 200 characters.
+     */
+    targets: string[];
+    /**
+     * The percentage of the quota limit at which notifications are sent. Value must be between 0 and 150.
+     */
+    threshold: number;
+}
+
 export interface WorkflowAutomationRunAs {
     /**
      * Service account identifier. Required when `type` is `serviceAccount` and omitted otherwise.
@@ -105242,6 +106039,283 @@ export namespace openai {
         codexWorkspaceId: string;
     }
 
+    export interface IntegrationComplianceAccountAuthentication {
+        /**
+         * The bearer token authentication method configured on the account.
+         */
+        openAiComplianceIntegrationAccountBearerTokenAuth?: outputs.openai.IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth;
+    }
+
+    export interface IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth {
+        /**
+         * The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+         */
+        authType: string;
+        /**
+         * Admin key for the ChatGPT workspace, created in the [OpenAI Admin Console](https://admin.openai.com) under **Credentials > Admin keys**. Grant the read permission for each log type you enable. When the key expires, collection stops until you update `token`. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+         */
+        token?: string;
+        /**
+         * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Admin key for the ChatGPT workspace, created in the [OpenAI Admin Console](https://admin.openai.com) under **Credentials > Admin keys**. Grant the read permission for each log type you enable. When the key expires, collection stops until you update `token`. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+         */
+        tokenWo?: string;
+        /**
+         * Version trigger for tokenWo rotation. String length must be at least 1.
+         */
+        tokenWoVersion?: string;
+    }
+
+    export interface IntegrationComplianceAccountDataflows {
+        /**
+         * ChatGPT conversation messages, shown in Agent Console. Requires the `chatgpt.enterprise.compliance_logs_platform.conversation_message.read` scope on the API key. Without it, this dataflow collects no data.
+         */
+        openaiComplianceAgentConsole: outputs.openai.IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsole;
+        /**
+         * Connector linking and unlinking activity, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Logs appear only when the corresponding activity occurs in the workspace. Requires the `chatgpt.enterprise.compliance_logs_platform.app_auth_log.read` scope on the API key. Without it, this dataflow collects no data.
+         */
+        openaiComplianceAppAuthLogs: outputs.openai.IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogs;
+        /**
+         * Requests and responses for apps used in ChatGPT, such as MCP connectors, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Logs appear only when the corresponding activity occurs in the workspace. Requires the `chatgpt.enterprise.compliance_logs_platform.app_log.read` scope on the API key. Without it, this dataflow collects no data.
+         */
+        openaiComplianceAppLogs: outputs.openai.IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogs;
+        /**
+         * Workspace administration and configuration activity, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Requires the `chatgpt.enterprise.compliance_logs_platform.audit_log.read` scope on the API key. Without it, this dataflow collects no data.
+         */
+        openaiComplianceAuditLogs: outputs.openai.IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogs;
+        /**
+         * User sign-in and authentication activity, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Requires the `chatgpt.enterprise.compliance_logs_platform.auth_log.read` scope on the API key. Without it, this dataflow collects no data.
+         */
+        openaiComplianceAuthLogs: outputs.openai.IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogs;
+        /**
+         * Codex activity, including prompts, model responses, and tool and MCP calls, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Logs appear only when the corresponding activity occurs in the workspace. Requires the `chatgpt.enterprise.compliance_logs_platform.codex_log.read` scope on the API key. Without it, this dataflow collects no data.
+         */
+        openaiComplianceCodexLogs: outputs.openai.IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogs;
+        /**
+         * Findings from Codex code scanning, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Produces data only for workspaces that run Codex code scanning. Requires the `chatgpt.enterprise.compliance_logs_platform.codex_security_log.read` scope on the API key. Without it, this dataflow collects no data.
+         */
+        openaiComplianceCodexSecurityLogs: outputs.openai.IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogs;
+        /**
+         * User and assistant messages in ChatGPT conversations, including message content, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Requires the `chatgpt.enterprise.compliance_logs_platform.conversation_message.read` scope on the API key. Without it, this dataflow collects no data.
+         */
+        openaiComplianceConversationMessages: outputs.openai.IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessages;
+    }
+
+    export interface IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsole {
+        /**
+         * Whether Datadog collects this data.
+         */
+        enabled: boolean;
+        /**
+         * Read-only collection status of a dataflow.
+         */
+        status: outputs.openai.IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus;
+    }
+
+    export interface IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus {
+        /**
+         * Collection health of a single dataflow.
+         */
+        health: string;
+        /**
+         * Human-readable detail, populated when the dataflow is not healthy.
+         */
+        message: string;
+        /**
+         * Time the status was last computed.
+         */
+        updatedAt: string;
+    }
+
+    export interface IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogs {
+        /**
+         * Whether Datadog collects this data.
+         */
+        enabled: boolean;
+        /**
+         * Read-only collection status of a dataflow.
+         */
+        status: outputs.openai.IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus;
+    }
+
+    export interface IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus {
+        /**
+         * Collection health of a single dataflow.
+         */
+        health: string;
+        /**
+         * Human-readable detail, populated when the dataflow is not healthy.
+         */
+        message: string;
+        /**
+         * Time the status was last computed.
+         */
+        updatedAt: string;
+    }
+
+    export interface IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogs {
+        /**
+         * Whether Datadog collects this data.
+         */
+        enabled: boolean;
+        /**
+         * Read-only collection status of a dataflow.
+         */
+        status: outputs.openai.IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus;
+    }
+
+    export interface IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus {
+        /**
+         * Collection health of a single dataflow.
+         */
+        health: string;
+        /**
+         * Human-readable detail, populated when the dataflow is not healthy.
+         */
+        message: string;
+        /**
+         * Time the status was last computed.
+         */
+        updatedAt: string;
+    }
+
+    export interface IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogs {
+        /**
+         * Whether Datadog collects this data.
+         */
+        enabled: boolean;
+        /**
+         * Read-only collection status of a dataflow.
+         */
+        status: outputs.openai.IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus;
+    }
+
+    export interface IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus {
+        /**
+         * Collection health of a single dataflow.
+         */
+        health: string;
+        /**
+         * Human-readable detail, populated when the dataflow is not healthy.
+         */
+        message: string;
+        /**
+         * Time the status was last computed.
+         */
+        updatedAt: string;
+    }
+
+    export interface IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogs {
+        /**
+         * Whether Datadog collects this data.
+         */
+        enabled: boolean;
+        /**
+         * Read-only collection status of a dataflow.
+         */
+        status: outputs.openai.IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus;
+    }
+
+    export interface IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus {
+        /**
+         * Collection health of a single dataflow.
+         */
+        health: string;
+        /**
+         * Human-readable detail, populated when the dataflow is not healthy.
+         */
+        message: string;
+        /**
+         * Time the status was last computed.
+         */
+        updatedAt: string;
+    }
+
+    export interface IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogs {
+        /**
+         * Whether Datadog collects this data.
+         */
+        enabled: boolean;
+        /**
+         * Read-only collection status of a dataflow.
+         */
+        status: outputs.openai.IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus;
+    }
+
+    export interface IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus {
+        /**
+         * Collection health of a single dataflow.
+         */
+        health: string;
+        /**
+         * Human-readable detail, populated when the dataflow is not healthy.
+         */
+        message: string;
+        /**
+         * Time the status was last computed.
+         */
+        updatedAt: string;
+    }
+
+    export interface IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogs {
+        /**
+         * Whether Datadog collects this data.
+         */
+        enabled: boolean;
+        /**
+         * Read-only collection status of a dataflow.
+         */
+        status: outputs.openai.IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus;
+    }
+
+    export interface IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus {
+        /**
+         * Collection health of a single dataflow.
+         */
+        health: string;
+        /**
+         * Human-readable detail, populated when the dataflow is not healthy.
+         */
+        message: string;
+        /**
+         * Time the status was last computed.
+         */
+        updatedAt: string;
+    }
+
+    export interface IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessages {
+        /**
+         * Whether Datadog collects this data.
+         */
+        enabled: boolean;
+        /**
+         * Read-only collection status of a dataflow.
+         */
+        status: outputs.openai.IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus;
+    }
+
+    export interface IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus {
+        /**
+         * Collection health of a single dataflow.
+         */
+        health: string;
+        /**
+         * Human-readable detail, populated when the dataflow is not healthy.
+         */
+        message: string;
+        /**
+         * Time the status was last computed.
+         */
+        updatedAt: string;
+    }
+
+    export interface IntegrationComplianceAccountSettings {
+        /**
+         * ID of the ChatGPT workspace (a UUID), shown under **Workspace details** in the ChatGPT workspace settings. Use the workspace ID, not the organization ID.
+         */
+        openaiComplianceWorkspaceId: string;
+    }
+
     export interface IntegrationModelInferenceAccountAuthentication {
         /**
          * The bearer token authentication method configured on the account.
@@ -105609,7 +106683,7 @@ export namespace snowflake {
 
     export interface IntegrationAccountDataflowsSnowflakeCloudCostMetricsSettings {
         /**
-         * Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management.
+         * Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management. Value must match regular expression '^([a-zA-Z0-9*.-]+(,[a-zA-Z0-9*.-]+)*)?$'.
          */
         queryTags: string;
     }

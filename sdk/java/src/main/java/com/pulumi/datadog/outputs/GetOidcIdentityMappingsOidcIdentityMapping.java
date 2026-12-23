@@ -28,6 +28,16 @@ public final class GetOidcIdentityMappingsOidcIdentityMapping {
      */
     private List<GetOidcIdentityMappingsOidcIdentityMappingClaimMatcher> claimMatchers;
     /**
+     * @return Time the configuration was created.
+     * 
+     */
+    private String createdAt;
+    /**
+     * @return UUID of the user who created the configuration.
+     * 
+     */
+    private String createdBy;
+    /**
      * @return Unique resource identifier.
      * 
      */
@@ -66,6 +76,20 @@ public final class GetOidcIdentityMappingsOidcIdentityMapping {
         return this.claimMatchers;
     }
     /**
+     * @return Time the configuration was created.
+     * 
+     */
+    public String createdAt() {
+        return this.createdAt;
+    }
+    /**
+     * @return UUID of the user who created the configuration.
+     * 
+     */
+    public String createdBy() {
+        return this.createdBy;
+    }
+    /**
      * @return Unique resource identifier.
      * 
      */
@@ -99,6 +123,8 @@ public final class GetOidcIdentityMappingsOidcIdentityMapping {
         private String accountIdentifier;
         private String accountUuid;
         private List<GetOidcIdentityMappingsOidcIdentityMappingClaimMatcher> claimMatchers;
+        private String createdAt;
+        private String createdBy;
         private String id;
         private String identityPattern;
         private String providerId;
@@ -108,6 +134,8 @@ public final class GetOidcIdentityMappingsOidcIdentityMapping {
     	      this.accountIdentifier = defaults.accountIdentifier;
     	      this.accountUuid = defaults.accountUuid;
     	      this.claimMatchers = defaults.claimMatchers;
+    	      this.createdAt = defaults.createdAt;
+    	      this.createdBy = defaults.createdBy;
     	      this.id = defaults.id;
     	      this.identityPattern = defaults.identityPattern;
     	      this.providerId = defaults.providerId;
@@ -141,6 +169,22 @@ public final class GetOidcIdentityMappingsOidcIdentityMapping {
             return claimMatchers(List.of(claimMatchers));
         }
         @CustomType.Setter
+        public Builder createdAt(String createdAt) {
+            if (createdAt == null) {
+              throw new MissingRequiredPropertyException("GetOidcIdentityMappingsOidcIdentityMapping", "createdAt");
+            }
+            this.createdAt = createdAt;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder createdBy(String createdBy) {
+            if (createdBy == null) {
+              throw new MissingRequiredPropertyException("GetOidcIdentityMappingsOidcIdentityMapping", "createdBy");
+            }
+            this.createdBy = createdBy;
+            return this;
+        }
+        @CustomType.Setter
         public Builder id(String id) {
             if (id == null) {
               throw new MissingRequiredPropertyException("GetOidcIdentityMappingsOidcIdentityMapping", "id");
@@ -169,6 +213,8 @@ public final class GetOidcIdentityMappingsOidcIdentityMapping {
             _resultValue.accountIdentifier = accountIdentifier;
             _resultValue.accountUuid = accountUuid;
             _resultValue.claimMatchers = claimMatchers;
+            _resultValue.createdAt = createdAt;
+            _resultValue.createdBy = createdBy;
             _resultValue.id = id;
             _resultValue.identityPattern = identityPattern;
             _resultValue.providerId = providerId;

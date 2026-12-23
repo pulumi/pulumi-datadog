@@ -72,7 +72,7 @@ public final class Config {
         return Codegen.stringProp("cloudProviderRegion").config(config).get();
     }
 /**
- * Specifies the cloud provider used for cloud-provider-based authentication, enabling keyless access without API or app keys. Only [`aws`] is supported. This can also be set using the `DD_CLOUD_PROVIDER_TYPE` environment variable. This feature is in Preview. If you&#39;d like to enable it for your organization, contact [support](https://docs.datadoghq.com/help/).
+ * Specifies the cloud provider used for cloud-provider-based authentication, enabling keyless access without API or app keys. Valid values are [`aws`, `github`]; `github` authenticates from a GitHub Actions job. This can also be set using the `DD_CLOUD_PROVIDER_TYPE` environment variable. This feature is in Preview. If you&#39;d like to enable it for your organization, contact [support](https://docs.datadoghq.com/help/).
  * 
  */
     public Optional<String> cloudProviderType() {
@@ -135,7 +135,7 @@ public final class Config {
         return Codegen.objectProp("ignoreTagKeys", TypeShape.<List<String>>builder(List.class).addParameter(String.class).build()).config(config).get();
     }
 /**
- * The organization UUID; required for AWS WIF and for `usePup`. Optional for Terraform Dynamic Provider Credentials, but when configured it must match the organization UUID in the token audience. This can also be set using the `DD_ORG_UUID` environment variable. See the [Datadog API documentation](https://docs.datadoghq.com/api/v1/organizations/) for more information.
+ * The organization UUID; required for AWS WIF, GitHub Actions WIF, and `usePup`. Optional for Terraform Dynamic Provider Credentials, but when configured it must match the organization UUID in the token audience. This can also be set using the `DD_ORG_UUID` environment variable. See the [Datadog API documentation](https://docs.datadoghq.com/api/v1/organizations/) for more information.
  * 
  */
     public Optional<String> orgUuid() {

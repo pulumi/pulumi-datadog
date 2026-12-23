@@ -68,6 +68,38 @@ namespace Pulumi.Datadog
     ///         },
     ///     });
     /// 
+    ///     var downtimeScheduleRunAsExample = new Datadog.DowntimeSchedule("downtime_schedule_run_as_example", new()
+    ///     {
+    ///         Scope = "env:us9-prod7",
+    ///         MonitorIdentifier = new[]
+    ///         {
+    ///             
+    ///             {
+    ///                 { "monitorTags", new[]
+    ///                 {
+    ///                     "test:123",
+    ///                 } },
+    ///             },
+    ///         },
+    ///         OneTimeSchedule = new[]
+    ///         {
+    ///             
+    ///             {
+    ///                 { "start", "2050-01-02T03:04:05Z" },
+    ///             },
+    ///         },
+    ///         RunAs = new[]
+    ///         {
+    ///             new Datadog.Inputs.DowntimeScheduleRunAArgs
+    ///             {
+    ///                 Principals = new[]
+    ///                 {
+    ///                     "user:00000000-0000-0000-0000-000000000000",
+    ///                 },
+    ///             },
+    ///         },
+    ///     });
+    /// 
     /// });
     /// ```
     /// 
@@ -120,6 +152,12 @@ namespace Pulumi.Datadog
 
         [Output("recurringSchedule")]
         public Output<Outputs.DowntimeScheduleRecurringSchedule?> RecurringSchedule { get; private set; } = null!;
+
+        /// <summary>
+        /// The user the downtime runs as. Defaults to the user who creates or last updates the downtime. Only available to organizations in the `downtimes-dac-preview` preview; other organizations get a 400 error. Only service accounts can set a user other than themselves.
+        /// </summary>
+        [Output("runAs")]
+        public Output<ImmutableArray<Outputs.DowntimeScheduleRunA>> RunAs { get; private set; } = null!;
 
         /// <summary>
         /// The scope to which the downtime applies. Must follow the [common search syntax](https://docs.datadoghq.com/logs/explorer/search_syntax/).
@@ -224,6 +262,18 @@ namespace Pulumi.Datadog
         [Input("recurringSchedule")]
         public Input<Inputs.DowntimeScheduleRecurringScheduleArgs>? RecurringSchedule { get; set; }
 
+        [Input("runAs")]
+        private InputList<Inputs.DowntimeScheduleRunAArgs>? _runAs;
+
+        /// <summary>
+        /// The user the downtime runs as. Defaults to the user who creates or last updates the downtime. Only available to organizations in the `downtimes-dac-preview` preview; other organizations get a 400 error. Only service accounts can set a user other than themselves.
+        /// </summary>
+        public InputList<Inputs.DowntimeScheduleRunAArgs> RunAs
+        {
+            get => _runAs ?? (_runAs = new InputList<Inputs.DowntimeScheduleRunAArgs>());
+            set => _runAs = value;
+        }
+
         /// <summary>
         /// The scope to which the downtime applies. Must follow the [common search syntax](https://docs.datadoghq.com/logs/explorer/search_syntax/).
         /// </summary>
@@ -288,6 +338,18 @@ namespace Pulumi.Datadog
 
         [Input("recurringSchedule")]
         public Input<Inputs.DowntimeScheduleRecurringScheduleGetArgs>? RecurringSchedule { get; set; }
+
+        [Input("runAs")]
+        private InputList<Inputs.DowntimeScheduleRunAGetArgs>? _runAs;
+
+        /// <summary>
+        /// The user the downtime runs as. Defaults to the user who creates or last updates the downtime. Only available to organizations in the `downtimes-dac-preview` preview; other organizations get a 400 error. Only service accounts can set a user other than themselves.
+        /// </summary>
+        public InputList<Inputs.DowntimeScheduleRunAGetArgs> RunAs
+        {
+            get => _runAs ?? (_runAs = new InputList<Inputs.DowntimeScheduleRunAGetArgs>());
+            set => _runAs = value;
+        }
 
         /// <summary>
         /// The scope to which the downtime applies. Must follow the [common search syntax](https://docs.datadoghq.com/logs/explorer/search_syntax/).

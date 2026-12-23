@@ -19,6 +19,7 @@ import * as utilities from "./utilities";
  *     name: "Team A On-Call",
  *     timeZone: "America/New_York",
  *     teams: ["00000000-aba2-0000-0000-000000000000"],
+ *     maxResponders: 2,
  *     layers: [
  *         {
  *             name: "Primary On-Call Layer",
@@ -105,6 +106,10 @@ export class OnCallSchedule extends pulumi.CustomResource {
      */
     declare public readonly layers: pulumi.Output<outputs.OnCallScheduleLayer[]>;
     /**
+     * The maximum number of users who can be on call at the same time. Must be no greater than the number of layers. When omitted, the API default (`1`) applies. Value must be between 1 and 10.
+     */
+    declare public readonly maxResponders: pulumi.Output<number>;
+    /**
      * A human-readable name for the new schedule.
      */
     declare public readonly name: pulumi.Output<string>;
@@ -131,6 +136,7 @@ export class OnCallSchedule extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as OnCallScheduleState | undefined;
             resourceInputs["layers"] = state?.layers;
+            resourceInputs["maxResponders"] = state?.maxResponders;
             resourceInputs["name"] = state?.name;
             resourceInputs["teams"] = state?.teams;
             resourceInputs["timeZone"] = state?.timeZone;
@@ -146,6 +152,7 @@ export class OnCallSchedule extends pulumi.CustomResource {
                 throw new Error("Missing required property 'timeZone'");
             }
             resourceInputs["layers"] = args?.layers;
+            resourceInputs["maxResponders"] = args?.maxResponders;
             resourceInputs["name"] = args?.name;
             resourceInputs["teams"] = args?.teams;
             resourceInputs["timeZone"] = args?.timeZone;
@@ -163,6 +170,10 @@ export interface OnCallScheduleState {
      * List of layers for the schedule.
      */
     layers?: pulumi.Input<pulumi.Input<inputs.OnCallScheduleLayer>[] | undefined>;
+    /**
+     * The maximum number of users who can be on call at the same time. Must be no greater than the number of layers. When omitted, the API default (`1`) applies. Value must be between 1 and 10.
+     */
+    maxResponders?: pulumi.Input<number | undefined>;
     /**
      * A human-readable name for the new schedule.
      */
@@ -185,6 +196,10 @@ export interface OnCallScheduleArgs {
      * List of layers for the schedule.
      */
     layers: pulumi.Input<pulumi.Input<inputs.OnCallScheduleLayer>[]>;
+    /**
+     * The maximum number of users who can be on call at the same time. Must be no greater than the number of layers. When omitted, the API default (`1`) applies. Value must be between 1 and 10.
+     */
+    maxResponders?: pulumi.Input<number | undefined>;
     /**
      * A human-readable name for the new schedule.
      */

@@ -64,6 +64,20 @@ import javax.annotation.Nullable;
 @ResourceType(type="datadog:index/historicalMetricsConfiguration:HistoricalMetricsConfiguration")
 public class HistoricalMetricsConfiguration extends com.pulumi.resources.CustomResource {
     /**
+     * Timestamp when historical metrics ingestion was enabled for the metric.
+     * 
+     */
+    @Export(name="createdAt", refs={String.class}, tree="[0]")
+    private Output<String> createdAt;
+
+    /**
+     * @return Timestamp when historical metrics ingestion was enabled for the metric.
+     * 
+     */
+    public Output<String> createdAt() {
+        return this.createdAt;
+    }
+    /**
      * Caller-assigned name sent as the create ID. Changing this value replaces the resource. After import, configure the canonical API ID as the name to avoid replacement. String length must be at least 1.
      * 
      */

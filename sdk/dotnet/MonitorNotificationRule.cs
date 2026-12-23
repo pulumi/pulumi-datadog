@@ -84,6 +84,35 @@ namespace Pulumi.Datadog
     ///         },
     ///     });
     /// 
+    ///     // Route alerts to the owners of the team tagged on the alert, over Slack and email only.
+    ///     var teamOwnerNotificationRule = new Datadog.MonitorNotificationRule("team_owner_notification_rule", new()
+    ///     {
+    ///         Name = "Route alerts to the owning team",
+    ///         Filter = new[]
+    ///         {
+    ///             
+    ///             {
+    ///                 { "tags", new[]
+    ///                 {
+    ///                     "env:prod",
+    ///                 } },
+    ///             },
+    ///         },
+    ///         DynamicRecipients = new Datadog.Inputs.MonitorNotificationRuleDynamicRecipientsArgs
+    ///         {
+    ///             Type = "team",
+    ///             Fallback_recipients = new[]
+    ///             {
+    ///                 "slack-sre",
+    ///             },
+    ///             Channel_types = new[]
+    ///             {
+    ///                 "slack",
+    ///                 "email",
+    ///             },
+    ///         },
+    ///     });
+    /// 
     /// });
     /// ```
     /// 
@@ -105,10 +134,16 @@ namespace Pulumi.Datadog
         public Output<Outputs.MonitorNotificationRuleBundleConfig?> BundleConfig { get; private set; } = null!;
 
         /// <summary>
-        /// Use conditional recipients to define different recipients for different situations. Cannot be used with `Recipients`.
+        /// Use conditional recipients to define different recipients for different situations. Cannot be used with `Recipients` or `DynamicRecipients`.
         /// </summary>
         [Output("conditionalRecipients")]
         public Output<Outputs.MonitorNotificationRuleConditionalRecipients?> ConditionalRecipients { get; private set; } = null!;
+
+        /// <summary>
+        /// Use dynamic recipients to route notifications to the owners of the team or service tagged on the monitor alert, instead of a fixed list of recipients. Cannot be used with `Recipients` or `ConditionalRecipients`, or with an enabled `BundleConfig`.
+        /// </summary>
+        [Output("dynamicRecipients")]
+        public Output<Outputs.MonitorNotificationRuleDynamicRecipients?> DynamicRecipients { get; private set; } = null!;
 
         /// <summary>
         /// Specifies the matching criteria for monitor notifications.
@@ -123,7 +158,7 @@ namespace Pulumi.Datadog
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// List of recipients to notify. Cannot be used with `ConditionalRecipients`.
+        /// List of recipients to notify. Cannot be used with `ConditionalRecipients` or `DynamicRecipients`.
         /// </summary>
         [Output("recipients")]
         public Output<ImmutableArray<string>> Recipients { get; private set; } = null!;
@@ -187,10 +222,16 @@ namespace Pulumi.Datadog
         public Input<Inputs.MonitorNotificationRuleBundleConfigArgs>? BundleConfig { get; set; }
 
         /// <summary>
-        /// Use conditional recipients to define different recipients for different situations. Cannot be used with `Recipients`.
+        /// Use conditional recipients to define different recipients for different situations. Cannot be used with `Recipients` or `DynamicRecipients`.
         /// </summary>
         [Input("conditionalRecipients")]
         public Input<Inputs.MonitorNotificationRuleConditionalRecipientsArgs>? ConditionalRecipients { get; set; }
+
+        /// <summary>
+        /// Use dynamic recipients to route notifications to the owners of the team or service tagged on the monitor alert, instead of a fixed list of recipients. Cannot be used with `Recipients` or `ConditionalRecipients`, or with an enabled `BundleConfig`.
+        /// </summary>
+        [Input("dynamicRecipients")]
+        public Input<Inputs.MonitorNotificationRuleDynamicRecipientsArgs>? DynamicRecipients { get; set; }
 
         /// <summary>
         /// Specifies the matching criteria for monitor notifications.
@@ -208,7 +249,7 @@ namespace Pulumi.Datadog
         private InputList<string>? _recipients;
 
         /// <summary>
-        /// List of recipients to notify. Cannot be used with `ConditionalRecipients`.
+        /// List of recipients to notify. Cannot be used with `ConditionalRecipients` or `DynamicRecipients`.
         /// </summary>
         public InputList<string> Recipients
         {
@@ -237,10 +278,16 @@ namespace Pulumi.Datadog
         public Input<Inputs.MonitorNotificationRuleBundleConfigGetArgs>? BundleConfig { get; set; }
 
         /// <summary>
-        /// Use conditional recipients to define different recipients for different situations. Cannot be used with `Recipients`.
+        /// Use conditional recipients to define different recipients for different situations. Cannot be used with `Recipients` or `DynamicRecipients`.
         /// </summary>
         [Input("conditionalRecipients")]
         public Input<Inputs.MonitorNotificationRuleConditionalRecipientsGetArgs>? ConditionalRecipients { get; set; }
+
+        /// <summary>
+        /// Use dynamic recipients to route notifications to the owners of the team or service tagged on the monitor alert, instead of a fixed list of recipients. Cannot be used with `Recipients` or `ConditionalRecipients`, or with an enabled `BundleConfig`.
+        /// </summary>
+        [Input("dynamicRecipients")]
+        public Input<Inputs.MonitorNotificationRuleDynamicRecipientsGetArgs>? DynamicRecipients { get; set; }
 
         /// <summary>
         /// Specifies the matching criteria for monitor notifications.
@@ -258,7 +305,7 @@ namespace Pulumi.Datadog
         private InputList<string>? _recipients;
 
         /// <summary>
-        /// List of recipients to notify. Cannot be used with `ConditionalRecipients`.
+        /// List of recipients to notify. Cannot be used with `ConditionalRecipients` or `DynamicRecipients`.
         /// </summary>
         public InputList<string> Recipients
         {

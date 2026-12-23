@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Provides a Datadog security findings automation severity modifier rule resource. This can be used to create and manage rules that automatically adjust the severity of matching security findings. Use the `SecurityFindingsSeverityModifierRulesOrder` resource to manage the evaluation order of severity modifier rules.
+// Provides a Datadog security findings automation severity modifier rule resource. This can be used to create and manage rules that automatically adjust the severity of matching security findings. Use the `SecurityFindingsSeverityModifierRulesOrder` resource to manage the evaluation order of severity modifier rules. The rule applies immediately to new findings; existing findings can take up to two hours to update. Deleting the resource reverts the severity of unresolved findings to their Datadog severity, unless another severity modifier rule matches them; resolved findings keep their severity. To stop a rule without deleting it, set `enabled` to `false`. An organization can have at most 1,000 severity modifier rules; creating more fails with a `422` error.
 //
 // ## Example Usage
 //
@@ -84,9 +84,9 @@ import (
 type SecurityFindingsSeverityModifierRule struct {
 	pulumi.CustomResourceState
 
-	// The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
+	// The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A `shift` rule doesn't match findings with an unknown severity. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
 	Action SecurityFindingsSeverityModifierRuleActionOutput `pulumi:"action"`
-	// Whether the severity modifier rule is enabled. Defaults to `true`.
+	// Whether the severity modifier rule is enabled. Defaults to `true`. Defaults to `true`.
 	Enabled pulumi.BoolOutput `pulumi:"enabled"`
 	// The name of the severity modifier rule.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -133,9 +133,9 @@ func GetSecurityFindingsSeverityModifierRule(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering SecurityFindingsSeverityModifierRule resources.
 type securityFindingsSeverityModifierRuleState struct {
-	// The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
+	// The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A `shift` rule doesn't match findings with an unknown severity. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
 	Action *SecurityFindingsSeverityModifierRuleAction `pulumi:"action"`
-	// Whether the severity modifier rule is enabled. Defaults to `true`.
+	// Whether the severity modifier rule is enabled. Defaults to `true`. Defaults to `true`.
 	Enabled *bool `pulumi:"enabled"`
 	// The name of the severity modifier rule.
 	Name *string `pulumi:"name"`
@@ -144,9 +144,9 @@ type securityFindingsSeverityModifierRuleState struct {
 }
 
 type SecurityFindingsSeverityModifierRuleState struct {
-	// The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
+	// The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A `shift` rule doesn't match findings with an unknown severity. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
 	Action SecurityFindingsSeverityModifierRuleActionPtrInput
-	// Whether the severity modifier rule is enabled. Defaults to `true`.
+	// Whether the severity modifier rule is enabled. Defaults to `true`. Defaults to `true`.
 	Enabled pulumi.BoolPtrInput
 	// The name of the severity modifier rule.
 	Name pulumi.StringPtrInput
@@ -165,9 +165,9 @@ func SecurityFindingsSeverityModifierRuleExists(ctx *pulumi.Context,
 }
 
 type securityFindingsSeverityModifierRuleArgs struct {
-	// The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
+	// The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A `shift` rule doesn't match findings with an unknown severity. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
 	Action SecurityFindingsSeverityModifierRuleAction `pulumi:"action"`
-	// Whether the severity modifier rule is enabled. Defaults to `true`.
+	// Whether the severity modifier rule is enabled. Defaults to `true`. Defaults to `true`.
 	Enabled *bool `pulumi:"enabled"`
 	// The name of the severity modifier rule.
 	Name string `pulumi:"name"`
@@ -177,9 +177,9 @@ type securityFindingsSeverityModifierRuleArgs struct {
 
 // The set of arguments for constructing a SecurityFindingsSeverityModifierRule resource.
 type SecurityFindingsSeverityModifierRuleArgs struct {
-	// The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
+	// The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A `shift` rule doesn't match findings with an unknown severity. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
 	Action SecurityFindingsSeverityModifierRuleActionInput
-	// Whether the severity modifier rule is enabled. Defaults to `true`.
+	// Whether the severity modifier rule is enabled. Defaults to `true`. Defaults to `true`.
 	Enabled pulumi.BoolPtrInput
 	// The name of the severity modifier rule.
 	Name pulumi.StringInput
@@ -274,14 +274,14 @@ func (o SecurityFindingsSeverityModifierRuleOutput) ToSecurityFindingsSeverityMo
 	return o
 }
 
-// The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
+// The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A `shift` rule doesn't match findings with an unknown severity. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
 func (o SecurityFindingsSeverityModifierRuleOutput) Action() SecurityFindingsSeverityModifierRuleActionOutput {
 	return o.ApplyT(func(v *SecurityFindingsSeverityModifierRule) SecurityFindingsSeverityModifierRuleActionOutput {
 		return v.Action
 	}).(SecurityFindingsSeverityModifierRuleActionOutput)
 }
 
-// Whether the severity modifier rule is enabled. Defaults to `true`.
+// Whether the severity modifier rule is enabled. Defaults to `true`. Defaults to `true`.
 func (o SecurityFindingsSeverityModifierRuleOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *SecurityFindingsSeverityModifierRule) pulumi.BoolOutput { return v.Enabled }).(pulumi.BoolOutput)
 }

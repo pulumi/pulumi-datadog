@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class IntegrationAccountDataflowsSnowflakeCloudCostMetricsSettings {
     /**
-     * @return Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management.
+     * @return Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management. Value must match regular expression &#39;^([a-zA-Z0-9*.-]+(,[a-zA-Z0-9*.-]+)*)?$&#39;.
      * 
      */
     private @Nullable String queryTags;
 
     private IntegrationAccountDataflowsSnowflakeCloudCostMetricsSettings() {}
     /**
-     * @return Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management.
+     * @return Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management. Value must match regular expression &#39;^([a-zA-Z0-9*.-]+(,[a-zA-Z0-9*.-]+)*)?$&#39;.
      * 
      */
     public Optional<String> queryTags() {

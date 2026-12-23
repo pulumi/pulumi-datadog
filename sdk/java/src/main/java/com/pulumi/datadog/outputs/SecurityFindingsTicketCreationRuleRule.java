@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class SecurityFindingsTicketCreationRuleRule {
     /**
-     * @return The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+     * @return The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
      * 
      */
     private List<String> findingTypes;
@@ -26,7 +26,7 @@ public final class SecurityFindingsTicketCreationRuleRule {
 
     private SecurityFindingsTicketCreationRuleRule() {}
     /**
-     * @return The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+     * @return The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
      * 
      */
     public List<String> findingTypes() {

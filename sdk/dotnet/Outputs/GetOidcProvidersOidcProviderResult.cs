@@ -18,6 +18,14 @@ namespace Pulumi.Datadog.Outputs
         /// </summary>
         public readonly ImmutableArray<string> Audiences;
         /// <summary>
+        /// Time the configuration was created.
+        /// </summary>
+        public readonly string CreatedAt;
+        /// <summary>
+        /// UUID of the user who created the configuration.
+        /// </summary>
+        public readonly string CreatedBy;
+        /// <summary>
         /// How the signing keys are discovered.
         /// </summary>
         public readonly string DiscoveryType;
@@ -53,10 +61,22 @@ namespace Pulumi.Datadog.Outputs
         /// Claim matchers required for every token from this provider, in addition to the persona mapping matchers. Shared issuers can require an exact tenant claim.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetOidcProvidersOidcProviderRequiredClaimResult> RequiredClaims;
+        /// <summary>
+        /// Time the configuration was last updated.
+        /// </summary>
+        public readonly string UpdatedAt;
+        /// <summary>
+        /// UUID of the user who last updated the configuration.
+        /// </summary>
+        public readonly string UpdatedBy;
 
         [OutputConstructor]
         private GetOidcProvidersOidcProviderResult(
             ImmutableArray<string> audiences,
+
+            string createdAt,
+
+            string createdBy,
 
             string discoveryType,
 
@@ -74,9 +94,15 @@ namespace Pulumi.Datadog.Outputs
 
             string providerName,
 
-            ImmutableArray<Outputs.GetOidcProvidersOidcProviderRequiredClaimResult> requiredClaims)
+            ImmutableArray<Outputs.GetOidcProvidersOidcProviderRequiredClaimResult> requiredClaims,
+
+            string updatedAt,
+
+            string updatedBy)
         {
             Audiences = audiences;
+            CreatedAt = createdAt;
+            CreatedBy = createdBy;
             DiscoveryType = discoveryType;
             Id = id;
             IdentityClaimName = identityClaimName;
@@ -86,6 +112,8 @@ namespace Pulumi.Datadog.Outputs
             OrgUuidSource = orgUuidSource;
             ProviderName = providerName;
             RequiredClaims = requiredClaims;
+            UpdatedAt = updatedAt;
+            UpdatedBy = updatedBy;
         }
     }
 }

@@ -19,7 +19,7 @@ namespace Pulumi.Datadog.Inputs
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The direction in which to shift the severity of matched findings by one rank. Valid values are `UpOne`, `DownOne`.
+        /// The direction in which to shift the severity of matched findings by one rank. Shifting down stops at the lowest severity available for the finding type. Valid values are `UpOne`, `DownOne`.
         /// </summary>
         [Input("severityDelta", required: true)]
         public Input<string> SeverityDelta { get; set; } = null!;

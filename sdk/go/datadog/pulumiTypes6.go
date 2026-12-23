@@ -6427,6 +6427,3579 @@ func (o DowntimeScheduleRecurringScheduleRecurrenceArrayOutput) Index(i pulumi.I
 	}).(DowntimeScheduleRecurringScheduleRecurrenceOutput)
 }
 
+type DowntimeScheduleRunA struct {
+	// Principals the downtime runs as, formatted as `user:<user_uuid>`. Currently supports a single user principal.
+	Principals []string `pulumi:"principals"`
+}
+
+// DowntimeScheduleRunAInput is an input type that accepts DowntimeScheduleRunAArgs and DowntimeScheduleRunAOutput values.
+// You can construct a concrete instance of `DowntimeScheduleRunAInput` via:
+//
+//	DowntimeScheduleRunAArgs{...}
+type DowntimeScheduleRunAInput interface {
+	pulumi.Input
+
+	ToDowntimeScheduleRunAOutput() DowntimeScheduleRunAOutput
+	ToDowntimeScheduleRunAOutputWithContext(context.Context) DowntimeScheduleRunAOutput
+}
+
+type DowntimeScheduleRunAArgs struct {
+	// Principals the downtime runs as, formatted as `user:<user_uuid>`. Currently supports a single user principal.
+	Principals pulumi.StringArrayInput `pulumi:"principals"`
+}
+
+func (DowntimeScheduleRunAArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DowntimeScheduleRunA)(nil)).Elem()
+}
+
+func (i DowntimeScheduleRunAArgs) ToDowntimeScheduleRunAOutput() DowntimeScheduleRunAOutput {
+	return i.ToDowntimeScheduleRunAOutputWithContext(context.Background())
+}
+
+func (i DowntimeScheduleRunAArgs) ToDowntimeScheduleRunAOutputWithContext(ctx context.Context) DowntimeScheduleRunAOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DowntimeScheduleRunAOutput)
+}
+
+// DowntimeScheduleRunAArrayInput is an input type that accepts DowntimeScheduleRunAArray and DowntimeScheduleRunAArrayOutput values.
+// You can construct a concrete instance of `DowntimeScheduleRunAArrayInput` via:
+//
+//	DowntimeScheduleRunAArray{ DowntimeScheduleRunAArgs{...} }
+type DowntimeScheduleRunAArrayInput interface {
+	pulumi.Input
+
+	ToDowntimeScheduleRunAArrayOutput() DowntimeScheduleRunAArrayOutput
+	ToDowntimeScheduleRunAArrayOutputWithContext(context.Context) DowntimeScheduleRunAArrayOutput
+}
+
+type DowntimeScheduleRunAArray []DowntimeScheduleRunAInput
+
+func (DowntimeScheduleRunAArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DowntimeScheduleRunA)(nil)).Elem()
+}
+
+func (i DowntimeScheduleRunAArray) ToDowntimeScheduleRunAArrayOutput() DowntimeScheduleRunAArrayOutput {
+	return i.ToDowntimeScheduleRunAArrayOutputWithContext(context.Background())
+}
+
+func (i DowntimeScheduleRunAArray) ToDowntimeScheduleRunAArrayOutputWithContext(ctx context.Context) DowntimeScheduleRunAArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DowntimeScheduleRunAArrayOutput)
+}
+
+type DowntimeScheduleRunAOutput struct{ *pulumi.OutputState }
+
+func (DowntimeScheduleRunAOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DowntimeScheduleRunA)(nil)).Elem()
+}
+
+func (o DowntimeScheduleRunAOutput) ToDowntimeScheduleRunAOutput() DowntimeScheduleRunAOutput {
+	return o
+}
+
+func (o DowntimeScheduleRunAOutput) ToDowntimeScheduleRunAOutputWithContext(ctx context.Context) DowntimeScheduleRunAOutput {
+	return o
+}
+
+// Principals the downtime runs as, formatted as `user:<user_uuid>`. Currently supports a single user principal.
+func (o DowntimeScheduleRunAOutput) Principals() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v DowntimeScheduleRunA) []string { return v.Principals }).(pulumi.StringArrayOutput)
+}
+
+type DowntimeScheduleRunAArrayOutput struct{ *pulumi.OutputState }
+
+func (DowntimeScheduleRunAArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DowntimeScheduleRunA)(nil)).Elem()
+}
+
+func (o DowntimeScheduleRunAArrayOutput) ToDowntimeScheduleRunAArrayOutput() DowntimeScheduleRunAArrayOutput {
+	return o
+}
+
+func (o DowntimeScheduleRunAArrayOutput) ToDowntimeScheduleRunAArrayOutputWithContext(ctx context.Context) DowntimeScheduleRunAArrayOutput {
+	return o
+}
+
+func (o DowntimeScheduleRunAArrayOutput) Index(i pulumi.IntInput) DowntimeScheduleRunAOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DowntimeScheduleRunA {
+		return vs[0].([]DowntimeScheduleRunA)[vs[1].(int)]
+	}).(DowntimeScheduleRunAOutput)
+}
+
+type EventPipelineFilter struct {
+	// The event search query that selects which events the pipeline processes. Omit `filter` instead of setting an empty query.
+	Query string `pulumi:"query"`
+}
+
+// EventPipelineFilterInput is an input type that accepts EventPipelineFilterArgs and EventPipelineFilterOutput values.
+// You can construct a concrete instance of `EventPipelineFilterInput` via:
+//
+//	EventPipelineFilterArgs{...}
+type EventPipelineFilterInput interface {
+	pulumi.Input
+
+	ToEventPipelineFilterOutput() EventPipelineFilterOutput
+	ToEventPipelineFilterOutputWithContext(context.Context) EventPipelineFilterOutput
+}
+
+type EventPipelineFilterArgs struct {
+	// The event search query that selects which events the pipeline processes. Omit `filter` instead of setting an empty query.
+	Query pulumi.StringInput `pulumi:"query"`
+}
+
+func (EventPipelineFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineFilter)(nil)).Elem()
+}
+
+func (i EventPipelineFilterArgs) ToEventPipelineFilterOutput() EventPipelineFilterOutput {
+	return i.ToEventPipelineFilterOutputWithContext(context.Background())
+}
+
+func (i EventPipelineFilterArgs) ToEventPipelineFilterOutputWithContext(ctx context.Context) EventPipelineFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineFilterOutput)
+}
+
+func (i EventPipelineFilterArgs) ToEventPipelineFilterPtrOutput() EventPipelineFilterPtrOutput {
+	return i.ToEventPipelineFilterPtrOutputWithContext(context.Background())
+}
+
+func (i EventPipelineFilterArgs) ToEventPipelineFilterPtrOutputWithContext(ctx context.Context) EventPipelineFilterPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineFilterOutput).ToEventPipelineFilterPtrOutputWithContext(ctx)
+}
+
+// EventPipelineFilterPtrInput is an input type that accepts EventPipelineFilterArgs, EventPipelineFilterPtr and EventPipelineFilterPtrOutput values.
+// You can construct a concrete instance of `EventPipelineFilterPtrInput` via:
+//
+//	        EventPipelineFilterArgs{...}
+//
+//	or:
+//
+//	        nil
+type EventPipelineFilterPtrInput interface {
+	pulumi.Input
+
+	ToEventPipelineFilterPtrOutput() EventPipelineFilterPtrOutput
+	ToEventPipelineFilterPtrOutputWithContext(context.Context) EventPipelineFilterPtrOutput
+}
+
+type eventPipelineFilterPtrType EventPipelineFilterArgs
+
+func EventPipelineFilterPtr(v *EventPipelineFilterArgs) EventPipelineFilterPtrInput {
+	return (*eventPipelineFilterPtrType)(v)
+}
+
+func (*eventPipelineFilterPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineFilter)(nil)).Elem()
+}
+
+func (i *eventPipelineFilterPtrType) ToEventPipelineFilterPtrOutput() EventPipelineFilterPtrOutput {
+	return i.ToEventPipelineFilterPtrOutputWithContext(context.Background())
+}
+
+func (i *eventPipelineFilterPtrType) ToEventPipelineFilterPtrOutputWithContext(ctx context.Context) EventPipelineFilterPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineFilterPtrOutput)
+}
+
+type EventPipelineFilterOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineFilter)(nil)).Elem()
+}
+
+func (o EventPipelineFilterOutput) ToEventPipelineFilterOutput() EventPipelineFilterOutput {
+	return o
+}
+
+func (o EventPipelineFilterOutput) ToEventPipelineFilterOutputWithContext(ctx context.Context) EventPipelineFilterOutput {
+	return o
+}
+
+func (o EventPipelineFilterOutput) ToEventPipelineFilterPtrOutput() EventPipelineFilterPtrOutput {
+	return o.ToEventPipelineFilterPtrOutputWithContext(context.Background())
+}
+
+func (o EventPipelineFilterOutput) ToEventPipelineFilterPtrOutputWithContext(ctx context.Context) EventPipelineFilterPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EventPipelineFilter) *EventPipelineFilter {
+		return &v
+	}).(EventPipelineFilterPtrOutput)
+}
+
+// The event search query that selects which events the pipeline processes. Omit `filter` instead of setting an empty query.
+func (o EventPipelineFilterOutput) Query() pulumi.StringOutput {
+	return o.ApplyT(func(v EventPipelineFilter) string { return v.Query }).(pulumi.StringOutput)
+}
+
+type EventPipelineFilterPtrOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineFilterPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineFilter)(nil)).Elem()
+}
+
+func (o EventPipelineFilterPtrOutput) ToEventPipelineFilterPtrOutput() EventPipelineFilterPtrOutput {
+	return o
+}
+
+func (o EventPipelineFilterPtrOutput) ToEventPipelineFilterPtrOutputWithContext(ctx context.Context) EventPipelineFilterPtrOutput {
+	return o
+}
+
+func (o EventPipelineFilterPtrOutput) Elem() EventPipelineFilterOutput {
+	return o.ApplyT(func(v *EventPipelineFilter) EventPipelineFilter {
+		if v != nil {
+			return *v
+		}
+		var ret EventPipelineFilter
+		return ret
+	}).(EventPipelineFilterOutput)
+}
+
+// The event search query that selects which events the pipeline processes. Omit `filter` instead of setting an empty query.
+func (o EventPipelineFilterPtrOutput) Query() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineFilter) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Query
+	}).(pulumi.StringPtrOutput)
+}
+
+type EventPipelineProcessor struct {
+	// Aggregation key processor, which computes the event aggregation key from the values of event attributes and tags.
+	AggregationKeyProcessor *EventPipelineProcessorAggregationKeyProcessor `pulumi:"aggregationKeyProcessor"`
+	// Arithmetic processor, which stores the result of a formula over event attributes in a target attribute.
+	ArithmeticProcessor *EventPipelineProcessorArithmeticProcessor `pulumi:"arithmeticProcessor"`
+	// Attribute remapper, which remaps one or more source attributes or tags to a target attribute or tag.
+	AttributeRemapper *EventPipelineProcessorAttributeRemapper `pulumi:"attributeRemapper"`
+	// Category processor, which assigns a value to the target attribute based on the first category whose filter matches the event.
+	CategoryProcessor *EventPipelineProcessorCategoryProcessor `pulumi:"categoryProcessor"`
+	// Date remapper, which defines the event timestamp from one of the source attributes.
+	DateRemapper *EventPipelineProcessorDateRemapper `pulumi:"dateRemapper"`
+	// Grok parser, which extracts attributes from a semi-structured text attribute using grok rules.
+	GrokParser *EventPipelineProcessorGrokParser `pulumi:"grokParser"`
+	// Lookup processor, which maps the value of a source attribute to a target attribute using a static mapping table.
+	LookupProcessor *EventPipelineProcessorLookupProcessor `pulumi:"lookupProcessor"`
+	// Reference table lookup processor, which maps the value of a source attribute to a target attribute using a Reference Table.
+	ReferenceTableLookupProcessor *EventPipelineProcessorReferenceTableLookupProcessor `pulumi:"referenceTableLookupProcessor"`
+	// Service remapper, which defines the event service from one of the source attributes.
+	ServiceRemapper *EventPipelineProcessorServiceRemapper `pulumi:"serviceRemapper"`
+	// Status remapper, which defines the event status from one of the source attributes.
+	StatusRemapper *EventPipelineProcessorStatusRemapper `pulumi:"statusRemapper"`
+	// String builder processor, which stores the result of a template over event attributes and raw text in a target attribute.
+	StringBuilderProcessor *EventPipelineProcessorStringBuilderProcessor `pulumi:"stringBuilderProcessor"`
+	// VRL processor, which transforms events with a [Vector Remap Language (VRL)](https://vector.dev/docs/reference/vrl/) program. Available only to organizations that have it enabled; for other organizations, the API rejects pipelines that contain it. The script is compiled when the pipeline is saved, and the API rejects scripts that don't compile or that write to or delete reserved event fields.
+	VrlProcessor *EventPipelineProcessorVrlProcessor `pulumi:"vrlProcessor"`
+}
+
+// EventPipelineProcessorInput is an input type that accepts EventPipelineProcessorArgs and EventPipelineProcessorOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorInput` via:
+//
+//	EventPipelineProcessorArgs{...}
+type EventPipelineProcessorInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorOutput() EventPipelineProcessorOutput
+	ToEventPipelineProcessorOutputWithContext(context.Context) EventPipelineProcessorOutput
+}
+
+type EventPipelineProcessorArgs struct {
+	// Aggregation key processor, which computes the event aggregation key from the values of event attributes and tags.
+	AggregationKeyProcessor EventPipelineProcessorAggregationKeyProcessorPtrInput `pulumi:"aggregationKeyProcessor"`
+	// Arithmetic processor, which stores the result of a formula over event attributes in a target attribute.
+	ArithmeticProcessor EventPipelineProcessorArithmeticProcessorPtrInput `pulumi:"arithmeticProcessor"`
+	// Attribute remapper, which remaps one or more source attributes or tags to a target attribute or tag.
+	AttributeRemapper EventPipelineProcessorAttributeRemapperPtrInput `pulumi:"attributeRemapper"`
+	// Category processor, which assigns a value to the target attribute based on the first category whose filter matches the event.
+	CategoryProcessor EventPipelineProcessorCategoryProcessorPtrInput `pulumi:"categoryProcessor"`
+	// Date remapper, which defines the event timestamp from one of the source attributes.
+	DateRemapper EventPipelineProcessorDateRemapperPtrInput `pulumi:"dateRemapper"`
+	// Grok parser, which extracts attributes from a semi-structured text attribute using grok rules.
+	GrokParser EventPipelineProcessorGrokParserPtrInput `pulumi:"grokParser"`
+	// Lookup processor, which maps the value of a source attribute to a target attribute using a static mapping table.
+	LookupProcessor EventPipelineProcessorLookupProcessorPtrInput `pulumi:"lookupProcessor"`
+	// Reference table lookup processor, which maps the value of a source attribute to a target attribute using a Reference Table.
+	ReferenceTableLookupProcessor EventPipelineProcessorReferenceTableLookupProcessorPtrInput `pulumi:"referenceTableLookupProcessor"`
+	// Service remapper, which defines the event service from one of the source attributes.
+	ServiceRemapper EventPipelineProcessorServiceRemapperPtrInput `pulumi:"serviceRemapper"`
+	// Status remapper, which defines the event status from one of the source attributes.
+	StatusRemapper EventPipelineProcessorStatusRemapperPtrInput `pulumi:"statusRemapper"`
+	// String builder processor, which stores the result of a template over event attributes and raw text in a target attribute.
+	StringBuilderProcessor EventPipelineProcessorStringBuilderProcessorPtrInput `pulumi:"stringBuilderProcessor"`
+	// VRL processor, which transforms events with a [Vector Remap Language (VRL)](https://vector.dev/docs/reference/vrl/) program. Available only to organizations that have it enabled; for other organizations, the API rejects pipelines that contain it. The script is compiled when the pipeline is saved, and the API rejects scripts that don't compile or that write to or delete reserved event fields.
+	VrlProcessor EventPipelineProcessorVrlProcessorPtrInput `pulumi:"vrlProcessor"`
+}
+
+func (EventPipelineProcessorArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessor)(nil)).Elem()
+}
+
+func (i EventPipelineProcessorArgs) ToEventPipelineProcessorOutput() EventPipelineProcessorOutput {
+	return i.ToEventPipelineProcessorOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorArgs) ToEventPipelineProcessorOutputWithContext(ctx context.Context) EventPipelineProcessorOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorOutput)
+}
+
+// EventPipelineProcessorArrayInput is an input type that accepts EventPipelineProcessorArray and EventPipelineProcessorArrayOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorArrayInput` via:
+//
+//	EventPipelineProcessorArray{ EventPipelineProcessorArgs{...} }
+type EventPipelineProcessorArrayInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorArrayOutput() EventPipelineProcessorArrayOutput
+	ToEventPipelineProcessorArrayOutputWithContext(context.Context) EventPipelineProcessorArrayOutput
+}
+
+type EventPipelineProcessorArray []EventPipelineProcessorInput
+
+func (EventPipelineProcessorArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]EventPipelineProcessor)(nil)).Elem()
+}
+
+func (i EventPipelineProcessorArray) ToEventPipelineProcessorArrayOutput() EventPipelineProcessorArrayOutput {
+	return i.ToEventPipelineProcessorArrayOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorArray) ToEventPipelineProcessorArrayOutputWithContext(ctx context.Context) EventPipelineProcessorArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorArrayOutput)
+}
+
+type EventPipelineProcessorOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessor)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorOutput) ToEventPipelineProcessorOutput() EventPipelineProcessorOutput {
+	return o
+}
+
+func (o EventPipelineProcessorOutput) ToEventPipelineProcessorOutputWithContext(ctx context.Context) EventPipelineProcessorOutput {
+	return o
+}
+
+// Aggregation key processor, which computes the event aggregation key from the values of event attributes and tags.
+func (o EventPipelineProcessorOutput) AggregationKeyProcessor() EventPipelineProcessorAggregationKeyProcessorPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessor) *EventPipelineProcessorAggregationKeyProcessor {
+		return v.AggregationKeyProcessor
+	}).(EventPipelineProcessorAggregationKeyProcessorPtrOutput)
+}
+
+// Arithmetic processor, which stores the result of a formula over event attributes in a target attribute.
+func (o EventPipelineProcessorOutput) ArithmeticProcessor() EventPipelineProcessorArithmeticProcessorPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessor) *EventPipelineProcessorArithmeticProcessor {
+		return v.ArithmeticProcessor
+	}).(EventPipelineProcessorArithmeticProcessorPtrOutput)
+}
+
+// Attribute remapper, which remaps one or more source attributes or tags to a target attribute or tag.
+func (o EventPipelineProcessorOutput) AttributeRemapper() EventPipelineProcessorAttributeRemapperPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessor) *EventPipelineProcessorAttributeRemapper { return v.AttributeRemapper }).(EventPipelineProcessorAttributeRemapperPtrOutput)
+}
+
+// Category processor, which assigns a value to the target attribute based on the first category whose filter matches the event.
+func (o EventPipelineProcessorOutput) CategoryProcessor() EventPipelineProcessorCategoryProcessorPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessor) *EventPipelineProcessorCategoryProcessor { return v.CategoryProcessor }).(EventPipelineProcessorCategoryProcessorPtrOutput)
+}
+
+// Date remapper, which defines the event timestamp from one of the source attributes.
+func (o EventPipelineProcessorOutput) DateRemapper() EventPipelineProcessorDateRemapperPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessor) *EventPipelineProcessorDateRemapper { return v.DateRemapper }).(EventPipelineProcessorDateRemapperPtrOutput)
+}
+
+// Grok parser, which extracts attributes from a semi-structured text attribute using grok rules.
+func (o EventPipelineProcessorOutput) GrokParser() EventPipelineProcessorGrokParserPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessor) *EventPipelineProcessorGrokParser { return v.GrokParser }).(EventPipelineProcessorGrokParserPtrOutput)
+}
+
+// Lookup processor, which maps the value of a source attribute to a target attribute using a static mapping table.
+func (o EventPipelineProcessorOutput) LookupProcessor() EventPipelineProcessorLookupProcessorPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessor) *EventPipelineProcessorLookupProcessor { return v.LookupProcessor }).(EventPipelineProcessorLookupProcessorPtrOutput)
+}
+
+// Reference table lookup processor, which maps the value of a source attribute to a target attribute using a Reference Table.
+func (o EventPipelineProcessorOutput) ReferenceTableLookupProcessor() EventPipelineProcessorReferenceTableLookupProcessorPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessor) *EventPipelineProcessorReferenceTableLookupProcessor {
+		return v.ReferenceTableLookupProcessor
+	}).(EventPipelineProcessorReferenceTableLookupProcessorPtrOutput)
+}
+
+// Service remapper, which defines the event service from one of the source attributes.
+func (o EventPipelineProcessorOutput) ServiceRemapper() EventPipelineProcessorServiceRemapperPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessor) *EventPipelineProcessorServiceRemapper { return v.ServiceRemapper }).(EventPipelineProcessorServiceRemapperPtrOutput)
+}
+
+// Status remapper, which defines the event status from one of the source attributes.
+func (o EventPipelineProcessorOutput) StatusRemapper() EventPipelineProcessorStatusRemapperPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessor) *EventPipelineProcessorStatusRemapper { return v.StatusRemapper }).(EventPipelineProcessorStatusRemapperPtrOutput)
+}
+
+// String builder processor, which stores the result of a template over event attributes and raw text in a target attribute.
+func (o EventPipelineProcessorOutput) StringBuilderProcessor() EventPipelineProcessorStringBuilderProcessorPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessor) *EventPipelineProcessorStringBuilderProcessor {
+		return v.StringBuilderProcessor
+	}).(EventPipelineProcessorStringBuilderProcessorPtrOutput)
+}
+
+// VRL processor, which transforms events with a [Vector Remap Language (VRL)](https://vector.dev/docs/reference/vrl/) program. Available only to organizations that have it enabled; for other organizations, the API rejects pipelines that contain it. The script is compiled when the pipeline is saved, and the API rejects scripts that don't compile or that write to or delete reserved event fields.
+func (o EventPipelineProcessorOutput) VrlProcessor() EventPipelineProcessorVrlProcessorPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessor) *EventPipelineProcessorVrlProcessor { return v.VrlProcessor }).(EventPipelineProcessorVrlProcessorPtrOutput)
+}
+
+type EventPipelineProcessorArrayOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]EventPipelineProcessor)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorArrayOutput) ToEventPipelineProcessorArrayOutput() EventPipelineProcessorArrayOutput {
+	return o
+}
+
+func (o EventPipelineProcessorArrayOutput) ToEventPipelineProcessorArrayOutputWithContext(ctx context.Context) EventPipelineProcessorArrayOutput {
+	return o
+}
+
+func (o EventPipelineProcessorArrayOutput) Index(i pulumi.IntInput) EventPipelineProcessorOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) EventPipelineProcessor {
+		return vs[0].([]EventPipelineProcessor)[vs[1].(int)]
+	}).(EventPipelineProcessorOutput)
+}
+
+type EventPipelineProcessorAggregationKeyProcessor struct {
+	// Whether the processor is enabled. Defaults to `false`.
+	IsEnabled *bool `pulumi:"isEnabled"`
+	// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+	Name *string `pulumi:"name"`
+	// Whether to replace an aggregation key the event already has. If `false`, events that already have an aggregation key are left unchanged. Defaults to `false`.
+	OverwriteExisting *bool `pulumi:"overwriteExisting"`
+	// Event attributes and tags whose values are hashed into the aggregation key. Prefix a value with `@` to use an event attribute (for example `@check.name`); any other value is a tag key (for example `host`). Between 1 and 5 sources.
+	Sources []string `pulumi:"sources"`
+}
+
+// EventPipelineProcessorAggregationKeyProcessorInput is an input type that accepts EventPipelineProcessorAggregationKeyProcessorArgs and EventPipelineProcessorAggregationKeyProcessorOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorAggregationKeyProcessorInput` via:
+//
+//	EventPipelineProcessorAggregationKeyProcessorArgs{...}
+type EventPipelineProcessorAggregationKeyProcessorInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorAggregationKeyProcessorOutput() EventPipelineProcessorAggregationKeyProcessorOutput
+	ToEventPipelineProcessorAggregationKeyProcessorOutputWithContext(context.Context) EventPipelineProcessorAggregationKeyProcessorOutput
+}
+
+type EventPipelineProcessorAggregationKeyProcessorArgs struct {
+	// Whether the processor is enabled. Defaults to `false`.
+	IsEnabled pulumi.BoolPtrInput `pulumi:"isEnabled"`
+	// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Whether to replace an aggregation key the event already has. If `false`, events that already have an aggregation key are left unchanged. Defaults to `false`.
+	OverwriteExisting pulumi.BoolPtrInput `pulumi:"overwriteExisting"`
+	// Event attributes and tags whose values are hashed into the aggregation key. Prefix a value with `@` to use an event attribute (for example `@check.name`); any other value is a tag key (for example `host`). Between 1 and 5 sources.
+	Sources pulumi.StringArrayInput `pulumi:"sources"`
+}
+
+func (EventPipelineProcessorAggregationKeyProcessorArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorAggregationKeyProcessor)(nil)).Elem()
+}
+
+func (i EventPipelineProcessorAggregationKeyProcessorArgs) ToEventPipelineProcessorAggregationKeyProcessorOutput() EventPipelineProcessorAggregationKeyProcessorOutput {
+	return i.ToEventPipelineProcessorAggregationKeyProcessorOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorAggregationKeyProcessorArgs) ToEventPipelineProcessorAggregationKeyProcessorOutputWithContext(ctx context.Context) EventPipelineProcessorAggregationKeyProcessorOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorAggregationKeyProcessorOutput)
+}
+
+func (i EventPipelineProcessorAggregationKeyProcessorArgs) ToEventPipelineProcessorAggregationKeyProcessorPtrOutput() EventPipelineProcessorAggregationKeyProcessorPtrOutput {
+	return i.ToEventPipelineProcessorAggregationKeyProcessorPtrOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorAggregationKeyProcessorArgs) ToEventPipelineProcessorAggregationKeyProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorAggregationKeyProcessorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorAggregationKeyProcessorOutput).ToEventPipelineProcessorAggregationKeyProcessorPtrOutputWithContext(ctx)
+}
+
+// EventPipelineProcessorAggregationKeyProcessorPtrInput is an input type that accepts EventPipelineProcessorAggregationKeyProcessorArgs, EventPipelineProcessorAggregationKeyProcessorPtr and EventPipelineProcessorAggregationKeyProcessorPtrOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorAggregationKeyProcessorPtrInput` via:
+//
+//	        EventPipelineProcessorAggregationKeyProcessorArgs{...}
+//
+//	or:
+//
+//	        nil
+type EventPipelineProcessorAggregationKeyProcessorPtrInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorAggregationKeyProcessorPtrOutput() EventPipelineProcessorAggregationKeyProcessorPtrOutput
+	ToEventPipelineProcessorAggregationKeyProcessorPtrOutputWithContext(context.Context) EventPipelineProcessorAggregationKeyProcessorPtrOutput
+}
+
+type eventPipelineProcessorAggregationKeyProcessorPtrType EventPipelineProcessorAggregationKeyProcessorArgs
+
+func EventPipelineProcessorAggregationKeyProcessorPtr(v *EventPipelineProcessorAggregationKeyProcessorArgs) EventPipelineProcessorAggregationKeyProcessorPtrInput {
+	return (*eventPipelineProcessorAggregationKeyProcessorPtrType)(v)
+}
+
+func (*eventPipelineProcessorAggregationKeyProcessorPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorAggregationKeyProcessor)(nil)).Elem()
+}
+
+func (i *eventPipelineProcessorAggregationKeyProcessorPtrType) ToEventPipelineProcessorAggregationKeyProcessorPtrOutput() EventPipelineProcessorAggregationKeyProcessorPtrOutput {
+	return i.ToEventPipelineProcessorAggregationKeyProcessorPtrOutputWithContext(context.Background())
+}
+
+func (i *eventPipelineProcessorAggregationKeyProcessorPtrType) ToEventPipelineProcessorAggregationKeyProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorAggregationKeyProcessorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorAggregationKeyProcessorPtrOutput)
+}
+
+type EventPipelineProcessorAggregationKeyProcessorOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorAggregationKeyProcessorOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorAggregationKeyProcessor)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorAggregationKeyProcessorOutput) ToEventPipelineProcessorAggregationKeyProcessorOutput() EventPipelineProcessorAggregationKeyProcessorOutput {
+	return o
+}
+
+func (o EventPipelineProcessorAggregationKeyProcessorOutput) ToEventPipelineProcessorAggregationKeyProcessorOutputWithContext(ctx context.Context) EventPipelineProcessorAggregationKeyProcessorOutput {
+	return o
+}
+
+func (o EventPipelineProcessorAggregationKeyProcessorOutput) ToEventPipelineProcessorAggregationKeyProcessorPtrOutput() EventPipelineProcessorAggregationKeyProcessorPtrOutput {
+	return o.ToEventPipelineProcessorAggregationKeyProcessorPtrOutputWithContext(context.Background())
+}
+
+func (o EventPipelineProcessorAggregationKeyProcessorOutput) ToEventPipelineProcessorAggregationKeyProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorAggregationKeyProcessorPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EventPipelineProcessorAggregationKeyProcessor) *EventPipelineProcessorAggregationKeyProcessor {
+		return &v
+	}).(EventPipelineProcessorAggregationKeyProcessorPtrOutput)
+}
+
+// Whether the processor is enabled. Defaults to `false`.
+func (o EventPipelineProcessorAggregationKeyProcessorOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorAggregationKeyProcessor) *bool { return v.IsEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+func (o EventPipelineProcessorAggregationKeyProcessorOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorAggregationKeyProcessor) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Whether to replace an aggregation key the event already has. If `false`, events that already have an aggregation key are left unchanged. Defaults to `false`.
+func (o EventPipelineProcessorAggregationKeyProcessorOutput) OverwriteExisting() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorAggregationKeyProcessor) *bool { return v.OverwriteExisting }).(pulumi.BoolPtrOutput)
+}
+
+// Event attributes and tags whose values are hashed into the aggregation key. Prefix a value with `@` to use an event attribute (for example `@check.name`); any other value is a tag key (for example `host`). Between 1 and 5 sources.
+func (o EventPipelineProcessorAggregationKeyProcessorOutput) Sources() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v EventPipelineProcessorAggregationKeyProcessor) []string { return v.Sources }).(pulumi.StringArrayOutput)
+}
+
+type EventPipelineProcessorAggregationKeyProcessorPtrOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorAggregationKeyProcessorPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorAggregationKeyProcessor)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorAggregationKeyProcessorPtrOutput) ToEventPipelineProcessorAggregationKeyProcessorPtrOutput() EventPipelineProcessorAggregationKeyProcessorPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorAggregationKeyProcessorPtrOutput) ToEventPipelineProcessorAggregationKeyProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorAggregationKeyProcessorPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorAggregationKeyProcessorPtrOutput) Elem() EventPipelineProcessorAggregationKeyProcessorOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorAggregationKeyProcessor) EventPipelineProcessorAggregationKeyProcessor {
+		if v != nil {
+			return *v
+		}
+		var ret EventPipelineProcessorAggregationKeyProcessor
+		return ret
+	}).(EventPipelineProcessorAggregationKeyProcessorOutput)
+}
+
+// Whether the processor is enabled. Defaults to `false`.
+func (o EventPipelineProcessorAggregationKeyProcessorPtrOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorAggregationKeyProcessor) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+func (o EventPipelineProcessorAggregationKeyProcessorPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorAggregationKeyProcessor) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to replace an aggregation key the event already has. If `false`, events that already have an aggregation key are left unchanged. Defaults to `false`.
+func (o EventPipelineProcessorAggregationKeyProcessorPtrOutput) OverwriteExisting() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorAggregationKeyProcessor) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.OverwriteExisting
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Event attributes and tags whose values are hashed into the aggregation key. Prefix a value with `@` to use an event attribute (for example `@check.name`); any other value is a tag key (for example `host`). Between 1 and 5 sources.
+func (o EventPipelineProcessorAggregationKeyProcessorPtrOutput) Sources() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorAggregationKeyProcessor) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Sources
+	}).(pulumi.StringArrayOutput)
+}
+
+type EventPipelineProcessorArithmeticProcessor struct {
+	// Arithmetic operation between one or more event attributes.
+	Expression string `pulumi:"expression"`
+	// Whether the processor is enabled. Defaults to `false`.
+	IsEnabled *bool `pulumi:"isEnabled"`
+	// If `true`, replaces all missing attributes in `expression` with `0`. If `false`, skips the operation when an attribute is missing. Defaults to `false`.
+	IsReplaceMissing *bool `pulumi:"isReplaceMissing"`
+	// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+	Name *string `pulumi:"name"`
+	// Name of the attribute that contains the result of the arithmetic operation.
+	Target string `pulumi:"target"`
+}
+
+// EventPipelineProcessorArithmeticProcessorInput is an input type that accepts EventPipelineProcessorArithmeticProcessorArgs and EventPipelineProcessorArithmeticProcessorOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorArithmeticProcessorInput` via:
+//
+//	EventPipelineProcessorArithmeticProcessorArgs{...}
+type EventPipelineProcessorArithmeticProcessorInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorArithmeticProcessorOutput() EventPipelineProcessorArithmeticProcessorOutput
+	ToEventPipelineProcessorArithmeticProcessorOutputWithContext(context.Context) EventPipelineProcessorArithmeticProcessorOutput
+}
+
+type EventPipelineProcessorArithmeticProcessorArgs struct {
+	// Arithmetic operation between one or more event attributes.
+	Expression pulumi.StringInput `pulumi:"expression"`
+	// Whether the processor is enabled. Defaults to `false`.
+	IsEnabled pulumi.BoolPtrInput `pulumi:"isEnabled"`
+	// If `true`, replaces all missing attributes in `expression` with `0`. If `false`, skips the operation when an attribute is missing. Defaults to `false`.
+	IsReplaceMissing pulumi.BoolPtrInput `pulumi:"isReplaceMissing"`
+	// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Name of the attribute that contains the result of the arithmetic operation.
+	Target pulumi.StringInput `pulumi:"target"`
+}
+
+func (EventPipelineProcessorArithmeticProcessorArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorArithmeticProcessor)(nil)).Elem()
+}
+
+func (i EventPipelineProcessorArithmeticProcessorArgs) ToEventPipelineProcessorArithmeticProcessorOutput() EventPipelineProcessorArithmeticProcessorOutput {
+	return i.ToEventPipelineProcessorArithmeticProcessorOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorArithmeticProcessorArgs) ToEventPipelineProcessorArithmeticProcessorOutputWithContext(ctx context.Context) EventPipelineProcessorArithmeticProcessorOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorArithmeticProcessorOutput)
+}
+
+func (i EventPipelineProcessorArithmeticProcessorArgs) ToEventPipelineProcessorArithmeticProcessorPtrOutput() EventPipelineProcessorArithmeticProcessorPtrOutput {
+	return i.ToEventPipelineProcessorArithmeticProcessorPtrOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorArithmeticProcessorArgs) ToEventPipelineProcessorArithmeticProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorArithmeticProcessorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorArithmeticProcessorOutput).ToEventPipelineProcessorArithmeticProcessorPtrOutputWithContext(ctx)
+}
+
+// EventPipelineProcessorArithmeticProcessorPtrInput is an input type that accepts EventPipelineProcessorArithmeticProcessorArgs, EventPipelineProcessorArithmeticProcessorPtr and EventPipelineProcessorArithmeticProcessorPtrOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorArithmeticProcessorPtrInput` via:
+//
+//	        EventPipelineProcessorArithmeticProcessorArgs{...}
+//
+//	or:
+//
+//	        nil
+type EventPipelineProcessorArithmeticProcessorPtrInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorArithmeticProcessorPtrOutput() EventPipelineProcessorArithmeticProcessorPtrOutput
+	ToEventPipelineProcessorArithmeticProcessorPtrOutputWithContext(context.Context) EventPipelineProcessorArithmeticProcessorPtrOutput
+}
+
+type eventPipelineProcessorArithmeticProcessorPtrType EventPipelineProcessorArithmeticProcessorArgs
+
+func EventPipelineProcessorArithmeticProcessorPtr(v *EventPipelineProcessorArithmeticProcessorArgs) EventPipelineProcessorArithmeticProcessorPtrInput {
+	return (*eventPipelineProcessorArithmeticProcessorPtrType)(v)
+}
+
+func (*eventPipelineProcessorArithmeticProcessorPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorArithmeticProcessor)(nil)).Elem()
+}
+
+func (i *eventPipelineProcessorArithmeticProcessorPtrType) ToEventPipelineProcessorArithmeticProcessorPtrOutput() EventPipelineProcessorArithmeticProcessorPtrOutput {
+	return i.ToEventPipelineProcessorArithmeticProcessorPtrOutputWithContext(context.Background())
+}
+
+func (i *eventPipelineProcessorArithmeticProcessorPtrType) ToEventPipelineProcessorArithmeticProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorArithmeticProcessorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorArithmeticProcessorPtrOutput)
+}
+
+type EventPipelineProcessorArithmeticProcessorOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorArithmeticProcessorOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorArithmeticProcessor)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorArithmeticProcessorOutput) ToEventPipelineProcessorArithmeticProcessorOutput() EventPipelineProcessorArithmeticProcessorOutput {
+	return o
+}
+
+func (o EventPipelineProcessorArithmeticProcessorOutput) ToEventPipelineProcessorArithmeticProcessorOutputWithContext(ctx context.Context) EventPipelineProcessorArithmeticProcessorOutput {
+	return o
+}
+
+func (o EventPipelineProcessorArithmeticProcessorOutput) ToEventPipelineProcessorArithmeticProcessorPtrOutput() EventPipelineProcessorArithmeticProcessorPtrOutput {
+	return o.ToEventPipelineProcessorArithmeticProcessorPtrOutputWithContext(context.Background())
+}
+
+func (o EventPipelineProcessorArithmeticProcessorOutput) ToEventPipelineProcessorArithmeticProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorArithmeticProcessorPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EventPipelineProcessorArithmeticProcessor) *EventPipelineProcessorArithmeticProcessor {
+		return &v
+	}).(EventPipelineProcessorArithmeticProcessorPtrOutput)
+}
+
+// Arithmetic operation between one or more event attributes.
+func (o EventPipelineProcessorArithmeticProcessorOutput) Expression() pulumi.StringOutput {
+	return o.ApplyT(func(v EventPipelineProcessorArithmeticProcessor) string { return v.Expression }).(pulumi.StringOutput)
+}
+
+// Whether the processor is enabled. Defaults to `false`.
+func (o EventPipelineProcessorArithmeticProcessorOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorArithmeticProcessor) *bool { return v.IsEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// If `true`, replaces all missing attributes in `expression` with `0`. If `false`, skips the operation when an attribute is missing. Defaults to `false`.
+func (o EventPipelineProcessorArithmeticProcessorOutput) IsReplaceMissing() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorArithmeticProcessor) *bool { return v.IsReplaceMissing }).(pulumi.BoolPtrOutput)
+}
+
+// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+func (o EventPipelineProcessorArithmeticProcessorOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorArithmeticProcessor) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Name of the attribute that contains the result of the arithmetic operation.
+func (o EventPipelineProcessorArithmeticProcessorOutput) Target() pulumi.StringOutput {
+	return o.ApplyT(func(v EventPipelineProcessorArithmeticProcessor) string { return v.Target }).(pulumi.StringOutput)
+}
+
+type EventPipelineProcessorArithmeticProcessorPtrOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorArithmeticProcessorPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorArithmeticProcessor)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorArithmeticProcessorPtrOutput) ToEventPipelineProcessorArithmeticProcessorPtrOutput() EventPipelineProcessorArithmeticProcessorPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorArithmeticProcessorPtrOutput) ToEventPipelineProcessorArithmeticProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorArithmeticProcessorPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorArithmeticProcessorPtrOutput) Elem() EventPipelineProcessorArithmeticProcessorOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorArithmeticProcessor) EventPipelineProcessorArithmeticProcessor {
+		if v != nil {
+			return *v
+		}
+		var ret EventPipelineProcessorArithmeticProcessor
+		return ret
+	}).(EventPipelineProcessorArithmeticProcessorOutput)
+}
+
+// Arithmetic operation between one or more event attributes.
+func (o EventPipelineProcessorArithmeticProcessorPtrOutput) Expression() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorArithmeticProcessor) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Expression
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether the processor is enabled. Defaults to `false`.
+func (o EventPipelineProcessorArithmeticProcessorPtrOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorArithmeticProcessor) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// If `true`, replaces all missing attributes in `expression` with `0`. If `false`, skips the operation when an attribute is missing. Defaults to `false`.
+func (o EventPipelineProcessorArithmeticProcessorPtrOutput) IsReplaceMissing() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorArithmeticProcessor) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsReplaceMissing
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+func (o EventPipelineProcessorArithmeticProcessorPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorArithmeticProcessor) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Name of the attribute that contains the result of the arithmetic operation.
+func (o EventPipelineProcessorArithmeticProcessorPtrOutput) Target() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorArithmeticProcessor) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Target
+	}).(pulumi.StringPtrOutput)
+}
+
+type EventPipelineProcessorAttributeRemapper struct {
+	// Whether the processor is enabled. Defaults to `false`.
+	IsEnabled *bool `pulumi:"isEnabled"`
+	// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+	Name *string `pulumi:"name"`
+	// Whether to override the target element if it is already set. Defaults to `false`.
+	OverrideOnConflict *bool `pulumi:"overrideOnConflict"`
+	// Whether to preserve the remapped source element instead of removing it. Defaults to `false`.
+	PreserveSource *bool `pulumi:"preserveSource"`
+	// Defines whether the sources are event `attribute`s or `tag`s. Defaults to `"attribute"`.
+	SourceType *string `pulumi:"sourceType"`
+	// List of source attributes or tags.
+	Sources []string `pulumi:"sources"`
+	// Final attribute or tag name to remap the sources to.
+	Target string `pulumi:"target"`
+	// If the `targetType` is `attribute`, try to cast the value to this type. If the cast is not possible, the original type is kept. Must not be set when `targetType` is `tag`. Valid values are `auto`, `string`, `integer`, `double`.
+	TargetFormat *string `pulumi:"targetFormat"`
+	// Defines whether the target is an event `attribute` or `tag`. Defaults to `"attribute"`.
+	TargetType *string `pulumi:"targetType"`
+}
+
+// EventPipelineProcessorAttributeRemapperInput is an input type that accepts EventPipelineProcessorAttributeRemapperArgs and EventPipelineProcessorAttributeRemapperOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorAttributeRemapperInput` via:
+//
+//	EventPipelineProcessorAttributeRemapperArgs{...}
+type EventPipelineProcessorAttributeRemapperInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorAttributeRemapperOutput() EventPipelineProcessorAttributeRemapperOutput
+	ToEventPipelineProcessorAttributeRemapperOutputWithContext(context.Context) EventPipelineProcessorAttributeRemapperOutput
+}
+
+type EventPipelineProcessorAttributeRemapperArgs struct {
+	// Whether the processor is enabled. Defaults to `false`.
+	IsEnabled pulumi.BoolPtrInput `pulumi:"isEnabled"`
+	// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Whether to override the target element if it is already set. Defaults to `false`.
+	OverrideOnConflict pulumi.BoolPtrInput `pulumi:"overrideOnConflict"`
+	// Whether to preserve the remapped source element instead of removing it. Defaults to `false`.
+	PreserveSource pulumi.BoolPtrInput `pulumi:"preserveSource"`
+	// Defines whether the sources are event `attribute`s or `tag`s. Defaults to `"attribute"`.
+	SourceType pulumi.StringPtrInput `pulumi:"sourceType"`
+	// List of source attributes or tags.
+	Sources pulumi.StringArrayInput `pulumi:"sources"`
+	// Final attribute or tag name to remap the sources to.
+	Target pulumi.StringInput `pulumi:"target"`
+	// If the `targetType` is `attribute`, try to cast the value to this type. If the cast is not possible, the original type is kept. Must not be set when `targetType` is `tag`. Valid values are `auto`, `string`, `integer`, `double`.
+	TargetFormat pulumi.StringPtrInput `pulumi:"targetFormat"`
+	// Defines whether the target is an event `attribute` or `tag`. Defaults to `"attribute"`.
+	TargetType pulumi.StringPtrInput `pulumi:"targetType"`
+}
+
+func (EventPipelineProcessorAttributeRemapperArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorAttributeRemapper)(nil)).Elem()
+}
+
+func (i EventPipelineProcessorAttributeRemapperArgs) ToEventPipelineProcessorAttributeRemapperOutput() EventPipelineProcessorAttributeRemapperOutput {
+	return i.ToEventPipelineProcessorAttributeRemapperOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorAttributeRemapperArgs) ToEventPipelineProcessorAttributeRemapperOutputWithContext(ctx context.Context) EventPipelineProcessorAttributeRemapperOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorAttributeRemapperOutput)
+}
+
+func (i EventPipelineProcessorAttributeRemapperArgs) ToEventPipelineProcessorAttributeRemapperPtrOutput() EventPipelineProcessorAttributeRemapperPtrOutput {
+	return i.ToEventPipelineProcessorAttributeRemapperPtrOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorAttributeRemapperArgs) ToEventPipelineProcessorAttributeRemapperPtrOutputWithContext(ctx context.Context) EventPipelineProcessorAttributeRemapperPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorAttributeRemapperOutput).ToEventPipelineProcessorAttributeRemapperPtrOutputWithContext(ctx)
+}
+
+// EventPipelineProcessorAttributeRemapperPtrInput is an input type that accepts EventPipelineProcessorAttributeRemapperArgs, EventPipelineProcessorAttributeRemapperPtr and EventPipelineProcessorAttributeRemapperPtrOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorAttributeRemapperPtrInput` via:
+//
+//	        EventPipelineProcessorAttributeRemapperArgs{...}
+//
+//	or:
+//
+//	        nil
+type EventPipelineProcessorAttributeRemapperPtrInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorAttributeRemapperPtrOutput() EventPipelineProcessorAttributeRemapperPtrOutput
+	ToEventPipelineProcessorAttributeRemapperPtrOutputWithContext(context.Context) EventPipelineProcessorAttributeRemapperPtrOutput
+}
+
+type eventPipelineProcessorAttributeRemapperPtrType EventPipelineProcessorAttributeRemapperArgs
+
+func EventPipelineProcessorAttributeRemapperPtr(v *EventPipelineProcessorAttributeRemapperArgs) EventPipelineProcessorAttributeRemapperPtrInput {
+	return (*eventPipelineProcessorAttributeRemapperPtrType)(v)
+}
+
+func (*eventPipelineProcessorAttributeRemapperPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorAttributeRemapper)(nil)).Elem()
+}
+
+func (i *eventPipelineProcessorAttributeRemapperPtrType) ToEventPipelineProcessorAttributeRemapperPtrOutput() EventPipelineProcessorAttributeRemapperPtrOutput {
+	return i.ToEventPipelineProcessorAttributeRemapperPtrOutputWithContext(context.Background())
+}
+
+func (i *eventPipelineProcessorAttributeRemapperPtrType) ToEventPipelineProcessorAttributeRemapperPtrOutputWithContext(ctx context.Context) EventPipelineProcessorAttributeRemapperPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorAttributeRemapperPtrOutput)
+}
+
+type EventPipelineProcessorAttributeRemapperOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorAttributeRemapperOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorAttributeRemapper)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorAttributeRemapperOutput) ToEventPipelineProcessorAttributeRemapperOutput() EventPipelineProcessorAttributeRemapperOutput {
+	return o
+}
+
+func (o EventPipelineProcessorAttributeRemapperOutput) ToEventPipelineProcessorAttributeRemapperOutputWithContext(ctx context.Context) EventPipelineProcessorAttributeRemapperOutput {
+	return o
+}
+
+func (o EventPipelineProcessorAttributeRemapperOutput) ToEventPipelineProcessorAttributeRemapperPtrOutput() EventPipelineProcessorAttributeRemapperPtrOutput {
+	return o.ToEventPipelineProcessorAttributeRemapperPtrOutputWithContext(context.Background())
+}
+
+func (o EventPipelineProcessorAttributeRemapperOutput) ToEventPipelineProcessorAttributeRemapperPtrOutputWithContext(ctx context.Context) EventPipelineProcessorAttributeRemapperPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EventPipelineProcessorAttributeRemapper) *EventPipelineProcessorAttributeRemapper {
+		return &v
+	}).(EventPipelineProcessorAttributeRemapperPtrOutput)
+}
+
+// Whether the processor is enabled. Defaults to `false`.
+func (o EventPipelineProcessorAttributeRemapperOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorAttributeRemapper) *bool { return v.IsEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+func (o EventPipelineProcessorAttributeRemapperOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorAttributeRemapper) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Whether to override the target element if it is already set. Defaults to `false`.
+func (o EventPipelineProcessorAttributeRemapperOutput) OverrideOnConflict() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorAttributeRemapper) *bool { return v.OverrideOnConflict }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to preserve the remapped source element instead of removing it. Defaults to `false`.
+func (o EventPipelineProcessorAttributeRemapperOutput) PreserveSource() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorAttributeRemapper) *bool { return v.PreserveSource }).(pulumi.BoolPtrOutput)
+}
+
+// Defines whether the sources are event `attribute`s or `tag`s. Defaults to `"attribute"`.
+func (o EventPipelineProcessorAttributeRemapperOutput) SourceType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorAttributeRemapper) *string { return v.SourceType }).(pulumi.StringPtrOutput)
+}
+
+// List of source attributes or tags.
+func (o EventPipelineProcessorAttributeRemapperOutput) Sources() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v EventPipelineProcessorAttributeRemapper) []string { return v.Sources }).(pulumi.StringArrayOutput)
+}
+
+// Final attribute or tag name to remap the sources to.
+func (o EventPipelineProcessorAttributeRemapperOutput) Target() pulumi.StringOutput {
+	return o.ApplyT(func(v EventPipelineProcessorAttributeRemapper) string { return v.Target }).(pulumi.StringOutput)
+}
+
+// If the `targetType` is `attribute`, try to cast the value to this type. If the cast is not possible, the original type is kept. Must not be set when `targetType` is `tag`. Valid values are `auto`, `string`, `integer`, `double`.
+func (o EventPipelineProcessorAttributeRemapperOutput) TargetFormat() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorAttributeRemapper) *string { return v.TargetFormat }).(pulumi.StringPtrOutput)
+}
+
+// Defines whether the target is an event `attribute` or `tag`. Defaults to `"attribute"`.
+func (o EventPipelineProcessorAttributeRemapperOutput) TargetType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorAttributeRemapper) *string { return v.TargetType }).(pulumi.StringPtrOutput)
+}
+
+type EventPipelineProcessorAttributeRemapperPtrOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorAttributeRemapperPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorAttributeRemapper)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorAttributeRemapperPtrOutput) ToEventPipelineProcessorAttributeRemapperPtrOutput() EventPipelineProcessorAttributeRemapperPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorAttributeRemapperPtrOutput) ToEventPipelineProcessorAttributeRemapperPtrOutputWithContext(ctx context.Context) EventPipelineProcessorAttributeRemapperPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorAttributeRemapperPtrOutput) Elem() EventPipelineProcessorAttributeRemapperOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorAttributeRemapper) EventPipelineProcessorAttributeRemapper {
+		if v != nil {
+			return *v
+		}
+		var ret EventPipelineProcessorAttributeRemapper
+		return ret
+	}).(EventPipelineProcessorAttributeRemapperOutput)
+}
+
+// Whether the processor is enabled. Defaults to `false`.
+func (o EventPipelineProcessorAttributeRemapperPtrOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorAttributeRemapper) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+func (o EventPipelineProcessorAttributeRemapperPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorAttributeRemapper) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to override the target element if it is already set. Defaults to `false`.
+func (o EventPipelineProcessorAttributeRemapperPtrOutput) OverrideOnConflict() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorAttributeRemapper) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.OverrideOnConflict
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to preserve the remapped source element instead of removing it. Defaults to `false`.
+func (o EventPipelineProcessorAttributeRemapperPtrOutput) PreserveSource() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorAttributeRemapper) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.PreserveSource
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Defines whether the sources are event `attribute`s or `tag`s. Defaults to `"attribute"`.
+func (o EventPipelineProcessorAttributeRemapperPtrOutput) SourceType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorAttributeRemapper) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SourceType
+	}).(pulumi.StringPtrOutput)
+}
+
+// List of source attributes or tags.
+func (o EventPipelineProcessorAttributeRemapperPtrOutput) Sources() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorAttributeRemapper) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Sources
+	}).(pulumi.StringArrayOutput)
+}
+
+// Final attribute or tag name to remap the sources to.
+func (o EventPipelineProcessorAttributeRemapperPtrOutput) Target() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorAttributeRemapper) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Target
+	}).(pulumi.StringPtrOutput)
+}
+
+// If the `targetType` is `attribute`, try to cast the value to this type. If the cast is not possible, the original type is kept. Must not be set when `targetType` is `tag`. Valid values are `auto`, `string`, `integer`, `double`.
+func (o EventPipelineProcessorAttributeRemapperPtrOutput) TargetFormat() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorAttributeRemapper) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TargetFormat
+	}).(pulumi.StringPtrOutput)
+}
+
+// Defines whether the target is an event `attribute` or `tag`. Defaults to `"attribute"`.
+func (o EventPipelineProcessorAttributeRemapperPtrOutput) TargetType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorAttributeRemapper) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TargetType
+	}).(pulumi.StringPtrOutput)
+}
+
+type EventPipelineProcessorCategoryProcessor struct {
+	// List of categories, each with a filter and the value to assign to events that match it.
+	Categories []EventPipelineProcessorCategoryProcessorCategory `pulumi:"categories"`
+	// Whether the processor is enabled. Defaults to `false`.
+	IsEnabled *bool `pulumi:"isEnabled"`
+	// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+	Name *string `pulumi:"name"`
+	// Name of the target attribute whose value is defined by the matching category.
+	Target string `pulumi:"target"`
+}
+
+// EventPipelineProcessorCategoryProcessorInput is an input type that accepts EventPipelineProcessorCategoryProcessorArgs and EventPipelineProcessorCategoryProcessorOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorCategoryProcessorInput` via:
+//
+//	EventPipelineProcessorCategoryProcessorArgs{...}
+type EventPipelineProcessorCategoryProcessorInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorCategoryProcessorOutput() EventPipelineProcessorCategoryProcessorOutput
+	ToEventPipelineProcessorCategoryProcessorOutputWithContext(context.Context) EventPipelineProcessorCategoryProcessorOutput
+}
+
+type EventPipelineProcessorCategoryProcessorArgs struct {
+	// List of categories, each with a filter and the value to assign to events that match it.
+	Categories EventPipelineProcessorCategoryProcessorCategoryArrayInput `pulumi:"categories"`
+	// Whether the processor is enabled. Defaults to `false`.
+	IsEnabled pulumi.BoolPtrInput `pulumi:"isEnabled"`
+	// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Name of the target attribute whose value is defined by the matching category.
+	Target pulumi.StringInput `pulumi:"target"`
+}
+
+func (EventPipelineProcessorCategoryProcessorArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorCategoryProcessor)(nil)).Elem()
+}
+
+func (i EventPipelineProcessorCategoryProcessorArgs) ToEventPipelineProcessorCategoryProcessorOutput() EventPipelineProcessorCategoryProcessorOutput {
+	return i.ToEventPipelineProcessorCategoryProcessorOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorCategoryProcessorArgs) ToEventPipelineProcessorCategoryProcessorOutputWithContext(ctx context.Context) EventPipelineProcessorCategoryProcessorOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorCategoryProcessorOutput)
+}
+
+func (i EventPipelineProcessorCategoryProcessorArgs) ToEventPipelineProcessorCategoryProcessorPtrOutput() EventPipelineProcessorCategoryProcessorPtrOutput {
+	return i.ToEventPipelineProcessorCategoryProcessorPtrOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorCategoryProcessorArgs) ToEventPipelineProcessorCategoryProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorCategoryProcessorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorCategoryProcessorOutput).ToEventPipelineProcessorCategoryProcessorPtrOutputWithContext(ctx)
+}
+
+// EventPipelineProcessorCategoryProcessorPtrInput is an input type that accepts EventPipelineProcessorCategoryProcessorArgs, EventPipelineProcessorCategoryProcessorPtr and EventPipelineProcessorCategoryProcessorPtrOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorCategoryProcessorPtrInput` via:
+//
+//	        EventPipelineProcessorCategoryProcessorArgs{...}
+//
+//	or:
+//
+//	        nil
+type EventPipelineProcessorCategoryProcessorPtrInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorCategoryProcessorPtrOutput() EventPipelineProcessorCategoryProcessorPtrOutput
+	ToEventPipelineProcessorCategoryProcessorPtrOutputWithContext(context.Context) EventPipelineProcessorCategoryProcessorPtrOutput
+}
+
+type eventPipelineProcessorCategoryProcessorPtrType EventPipelineProcessorCategoryProcessorArgs
+
+func EventPipelineProcessorCategoryProcessorPtr(v *EventPipelineProcessorCategoryProcessorArgs) EventPipelineProcessorCategoryProcessorPtrInput {
+	return (*eventPipelineProcessorCategoryProcessorPtrType)(v)
+}
+
+func (*eventPipelineProcessorCategoryProcessorPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorCategoryProcessor)(nil)).Elem()
+}
+
+func (i *eventPipelineProcessorCategoryProcessorPtrType) ToEventPipelineProcessorCategoryProcessorPtrOutput() EventPipelineProcessorCategoryProcessorPtrOutput {
+	return i.ToEventPipelineProcessorCategoryProcessorPtrOutputWithContext(context.Background())
+}
+
+func (i *eventPipelineProcessorCategoryProcessorPtrType) ToEventPipelineProcessorCategoryProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorCategoryProcessorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorCategoryProcessorPtrOutput)
+}
+
+type EventPipelineProcessorCategoryProcessorOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorCategoryProcessorOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorCategoryProcessor)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorCategoryProcessorOutput) ToEventPipelineProcessorCategoryProcessorOutput() EventPipelineProcessorCategoryProcessorOutput {
+	return o
+}
+
+func (o EventPipelineProcessorCategoryProcessorOutput) ToEventPipelineProcessorCategoryProcessorOutputWithContext(ctx context.Context) EventPipelineProcessorCategoryProcessorOutput {
+	return o
+}
+
+func (o EventPipelineProcessorCategoryProcessorOutput) ToEventPipelineProcessorCategoryProcessorPtrOutput() EventPipelineProcessorCategoryProcessorPtrOutput {
+	return o.ToEventPipelineProcessorCategoryProcessorPtrOutputWithContext(context.Background())
+}
+
+func (o EventPipelineProcessorCategoryProcessorOutput) ToEventPipelineProcessorCategoryProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorCategoryProcessorPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EventPipelineProcessorCategoryProcessor) *EventPipelineProcessorCategoryProcessor {
+		return &v
+	}).(EventPipelineProcessorCategoryProcessorPtrOutput)
+}
+
+// List of categories, each with a filter and the value to assign to events that match it.
+func (o EventPipelineProcessorCategoryProcessorOutput) Categories() EventPipelineProcessorCategoryProcessorCategoryArrayOutput {
+	return o.ApplyT(func(v EventPipelineProcessorCategoryProcessor) []EventPipelineProcessorCategoryProcessorCategory {
+		return v.Categories
+	}).(EventPipelineProcessorCategoryProcessorCategoryArrayOutput)
+}
+
+// Whether the processor is enabled. Defaults to `false`.
+func (o EventPipelineProcessorCategoryProcessorOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorCategoryProcessor) *bool { return v.IsEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+func (o EventPipelineProcessorCategoryProcessorOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorCategoryProcessor) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Name of the target attribute whose value is defined by the matching category.
+func (o EventPipelineProcessorCategoryProcessorOutput) Target() pulumi.StringOutput {
+	return o.ApplyT(func(v EventPipelineProcessorCategoryProcessor) string { return v.Target }).(pulumi.StringOutput)
+}
+
+type EventPipelineProcessorCategoryProcessorPtrOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorCategoryProcessorPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorCategoryProcessor)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorCategoryProcessorPtrOutput) ToEventPipelineProcessorCategoryProcessorPtrOutput() EventPipelineProcessorCategoryProcessorPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorCategoryProcessorPtrOutput) ToEventPipelineProcessorCategoryProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorCategoryProcessorPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorCategoryProcessorPtrOutput) Elem() EventPipelineProcessorCategoryProcessorOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorCategoryProcessor) EventPipelineProcessorCategoryProcessor {
+		if v != nil {
+			return *v
+		}
+		var ret EventPipelineProcessorCategoryProcessor
+		return ret
+	}).(EventPipelineProcessorCategoryProcessorOutput)
+}
+
+// List of categories, each with a filter and the value to assign to events that match it.
+func (o EventPipelineProcessorCategoryProcessorPtrOutput) Categories() EventPipelineProcessorCategoryProcessorCategoryArrayOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorCategoryProcessor) []EventPipelineProcessorCategoryProcessorCategory {
+		if v == nil {
+			return nil
+		}
+		return v.Categories
+	}).(EventPipelineProcessorCategoryProcessorCategoryArrayOutput)
+}
+
+// Whether the processor is enabled. Defaults to `false`.
+func (o EventPipelineProcessorCategoryProcessorPtrOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorCategoryProcessor) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+func (o EventPipelineProcessorCategoryProcessorPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorCategoryProcessor) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Name of the target attribute whose value is defined by the matching category.
+func (o EventPipelineProcessorCategoryProcessorPtrOutput) Target() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorCategoryProcessor) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Target
+	}).(pulumi.StringPtrOutput)
+}
+
+type EventPipelineProcessorCategoryProcessorCategory struct {
+	// Filter that selects the events that belong to the category. Omit it for no filter; the API stores an omitted filter as an empty query.
+	Filter *EventPipelineProcessorCategoryProcessorCategoryFilter `pulumi:"filter"`
+	// Value to assign to the target attribute when the category filter matches. Omit it for no value; an empty string isn't accepted. String length must be at least 1.
+	Name *string `pulumi:"name"`
+}
+
+// EventPipelineProcessorCategoryProcessorCategoryInput is an input type that accepts EventPipelineProcessorCategoryProcessorCategoryArgs and EventPipelineProcessorCategoryProcessorCategoryOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorCategoryProcessorCategoryInput` via:
+//
+//	EventPipelineProcessorCategoryProcessorCategoryArgs{...}
+type EventPipelineProcessorCategoryProcessorCategoryInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorCategoryProcessorCategoryOutput() EventPipelineProcessorCategoryProcessorCategoryOutput
+	ToEventPipelineProcessorCategoryProcessorCategoryOutputWithContext(context.Context) EventPipelineProcessorCategoryProcessorCategoryOutput
+}
+
+type EventPipelineProcessorCategoryProcessorCategoryArgs struct {
+	// Filter that selects the events that belong to the category. Omit it for no filter; the API stores an omitted filter as an empty query.
+	Filter EventPipelineProcessorCategoryProcessorCategoryFilterPtrInput `pulumi:"filter"`
+	// Value to assign to the target attribute when the category filter matches. Omit it for no value; an empty string isn't accepted. String length must be at least 1.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+}
+
+func (EventPipelineProcessorCategoryProcessorCategoryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorCategoryProcessorCategory)(nil)).Elem()
+}
+
+func (i EventPipelineProcessorCategoryProcessorCategoryArgs) ToEventPipelineProcessorCategoryProcessorCategoryOutput() EventPipelineProcessorCategoryProcessorCategoryOutput {
+	return i.ToEventPipelineProcessorCategoryProcessorCategoryOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorCategoryProcessorCategoryArgs) ToEventPipelineProcessorCategoryProcessorCategoryOutputWithContext(ctx context.Context) EventPipelineProcessorCategoryProcessorCategoryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorCategoryProcessorCategoryOutput)
+}
+
+// EventPipelineProcessorCategoryProcessorCategoryArrayInput is an input type that accepts EventPipelineProcessorCategoryProcessorCategoryArray and EventPipelineProcessorCategoryProcessorCategoryArrayOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorCategoryProcessorCategoryArrayInput` via:
+//
+//	EventPipelineProcessorCategoryProcessorCategoryArray{ EventPipelineProcessorCategoryProcessorCategoryArgs{...} }
+type EventPipelineProcessorCategoryProcessorCategoryArrayInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorCategoryProcessorCategoryArrayOutput() EventPipelineProcessorCategoryProcessorCategoryArrayOutput
+	ToEventPipelineProcessorCategoryProcessorCategoryArrayOutputWithContext(context.Context) EventPipelineProcessorCategoryProcessorCategoryArrayOutput
+}
+
+type EventPipelineProcessorCategoryProcessorCategoryArray []EventPipelineProcessorCategoryProcessorCategoryInput
+
+func (EventPipelineProcessorCategoryProcessorCategoryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]EventPipelineProcessorCategoryProcessorCategory)(nil)).Elem()
+}
+
+func (i EventPipelineProcessorCategoryProcessorCategoryArray) ToEventPipelineProcessorCategoryProcessorCategoryArrayOutput() EventPipelineProcessorCategoryProcessorCategoryArrayOutput {
+	return i.ToEventPipelineProcessorCategoryProcessorCategoryArrayOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorCategoryProcessorCategoryArray) ToEventPipelineProcessorCategoryProcessorCategoryArrayOutputWithContext(ctx context.Context) EventPipelineProcessorCategoryProcessorCategoryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorCategoryProcessorCategoryArrayOutput)
+}
+
+type EventPipelineProcessorCategoryProcessorCategoryOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorCategoryProcessorCategoryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorCategoryProcessorCategory)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorCategoryProcessorCategoryOutput) ToEventPipelineProcessorCategoryProcessorCategoryOutput() EventPipelineProcessorCategoryProcessorCategoryOutput {
+	return o
+}
+
+func (o EventPipelineProcessorCategoryProcessorCategoryOutput) ToEventPipelineProcessorCategoryProcessorCategoryOutputWithContext(ctx context.Context) EventPipelineProcessorCategoryProcessorCategoryOutput {
+	return o
+}
+
+// Filter that selects the events that belong to the category. Omit it for no filter; the API stores an omitted filter as an empty query.
+func (o EventPipelineProcessorCategoryProcessorCategoryOutput) Filter() EventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorCategoryProcessorCategory) *EventPipelineProcessorCategoryProcessorCategoryFilter {
+		return v.Filter
+	}).(EventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput)
+}
+
+// Value to assign to the target attribute when the category filter matches. Omit it for no value; an empty string isn't accepted. String length must be at least 1.
+func (o EventPipelineProcessorCategoryProcessorCategoryOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorCategoryProcessorCategory) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+type EventPipelineProcessorCategoryProcessorCategoryArrayOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorCategoryProcessorCategoryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]EventPipelineProcessorCategoryProcessorCategory)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorCategoryProcessorCategoryArrayOutput) ToEventPipelineProcessorCategoryProcessorCategoryArrayOutput() EventPipelineProcessorCategoryProcessorCategoryArrayOutput {
+	return o
+}
+
+func (o EventPipelineProcessorCategoryProcessorCategoryArrayOutput) ToEventPipelineProcessorCategoryProcessorCategoryArrayOutputWithContext(ctx context.Context) EventPipelineProcessorCategoryProcessorCategoryArrayOutput {
+	return o
+}
+
+func (o EventPipelineProcessorCategoryProcessorCategoryArrayOutput) Index(i pulumi.IntInput) EventPipelineProcessorCategoryProcessorCategoryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) EventPipelineProcessorCategoryProcessorCategory {
+		return vs[0].([]EventPipelineProcessorCategoryProcessorCategory)[vs[1].(int)]
+	}).(EventPipelineProcessorCategoryProcessorCategoryOutput)
+}
+
+type EventPipelineProcessorCategoryProcessorCategoryFilter struct {
+	// The event search query that selects the events that belong to the category. An empty query isn't accepted; omit `filter` instead.
+	Query string `pulumi:"query"`
+}
+
+// EventPipelineProcessorCategoryProcessorCategoryFilterInput is an input type that accepts EventPipelineProcessorCategoryProcessorCategoryFilterArgs and EventPipelineProcessorCategoryProcessorCategoryFilterOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorCategoryProcessorCategoryFilterInput` via:
+//
+//	EventPipelineProcessorCategoryProcessorCategoryFilterArgs{...}
+type EventPipelineProcessorCategoryProcessorCategoryFilterInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorCategoryProcessorCategoryFilterOutput() EventPipelineProcessorCategoryProcessorCategoryFilterOutput
+	ToEventPipelineProcessorCategoryProcessorCategoryFilterOutputWithContext(context.Context) EventPipelineProcessorCategoryProcessorCategoryFilterOutput
+}
+
+type EventPipelineProcessorCategoryProcessorCategoryFilterArgs struct {
+	// The event search query that selects the events that belong to the category. An empty query isn't accepted; omit `filter` instead.
+	Query pulumi.StringInput `pulumi:"query"`
+}
+
+func (EventPipelineProcessorCategoryProcessorCategoryFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorCategoryProcessorCategoryFilter)(nil)).Elem()
+}
+
+func (i EventPipelineProcessorCategoryProcessorCategoryFilterArgs) ToEventPipelineProcessorCategoryProcessorCategoryFilterOutput() EventPipelineProcessorCategoryProcessorCategoryFilterOutput {
+	return i.ToEventPipelineProcessorCategoryProcessorCategoryFilterOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorCategoryProcessorCategoryFilterArgs) ToEventPipelineProcessorCategoryProcessorCategoryFilterOutputWithContext(ctx context.Context) EventPipelineProcessorCategoryProcessorCategoryFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorCategoryProcessorCategoryFilterOutput)
+}
+
+func (i EventPipelineProcessorCategoryProcessorCategoryFilterArgs) ToEventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput() EventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput {
+	return i.ToEventPipelineProcessorCategoryProcessorCategoryFilterPtrOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorCategoryProcessorCategoryFilterArgs) ToEventPipelineProcessorCategoryProcessorCategoryFilterPtrOutputWithContext(ctx context.Context) EventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorCategoryProcessorCategoryFilterOutput).ToEventPipelineProcessorCategoryProcessorCategoryFilterPtrOutputWithContext(ctx)
+}
+
+// EventPipelineProcessorCategoryProcessorCategoryFilterPtrInput is an input type that accepts EventPipelineProcessorCategoryProcessorCategoryFilterArgs, EventPipelineProcessorCategoryProcessorCategoryFilterPtr and EventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorCategoryProcessorCategoryFilterPtrInput` via:
+//
+//	        EventPipelineProcessorCategoryProcessorCategoryFilterArgs{...}
+//
+//	or:
+//
+//	        nil
+type EventPipelineProcessorCategoryProcessorCategoryFilterPtrInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput() EventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput
+	ToEventPipelineProcessorCategoryProcessorCategoryFilterPtrOutputWithContext(context.Context) EventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput
+}
+
+type eventPipelineProcessorCategoryProcessorCategoryFilterPtrType EventPipelineProcessorCategoryProcessorCategoryFilterArgs
+
+func EventPipelineProcessorCategoryProcessorCategoryFilterPtr(v *EventPipelineProcessorCategoryProcessorCategoryFilterArgs) EventPipelineProcessorCategoryProcessorCategoryFilterPtrInput {
+	return (*eventPipelineProcessorCategoryProcessorCategoryFilterPtrType)(v)
+}
+
+func (*eventPipelineProcessorCategoryProcessorCategoryFilterPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorCategoryProcessorCategoryFilter)(nil)).Elem()
+}
+
+func (i *eventPipelineProcessorCategoryProcessorCategoryFilterPtrType) ToEventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput() EventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput {
+	return i.ToEventPipelineProcessorCategoryProcessorCategoryFilterPtrOutputWithContext(context.Background())
+}
+
+func (i *eventPipelineProcessorCategoryProcessorCategoryFilterPtrType) ToEventPipelineProcessorCategoryProcessorCategoryFilterPtrOutputWithContext(ctx context.Context) EventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput)
+}
+
+type EventPipelineProcessorCategoryProcessorCategoryFilterOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorCategoryProcessorCategoryFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorCategoryProcessorCategoryFilter)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorCategoryProcessorCategoryFilterOutput) ToEventPipelineProcessorCategoryProcessorCategoryFilterOutput() EventPipelineProcessorCategoryProcessorCategoryFilterOutput {
+	return o
+}
+
+func (o EventPipelineProcessorCategoryProcessorCategoryFilterOutput) ToEventPipelineProcessorCategoryProcessorCategoryFilterOutputWithContext(ctx context.Context) EventPipelineProcessorCategoryProcessorCategoryFilterOutput {
+	return o
+}
+
+func (o EventPipelineProcessorCategoryProcessorCategoryFilterOutput) ToEventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput() EventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput {
+	return o.ToEventPipelineProcessorCategoryProcessorCategoryFilterPtrOutputWithContext(context.Background())
+}
+
+func (o EventPipelineProcessorCategoryProcessorCategoryFilterOutput) ToEventPipelineProcessorCategoryProcessorCategoryFilterPtrOutputWithContext(ctx context.Context) EventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EventPipelineProcessorCategoryProcessorCategoryFilter) *EventPipelineProcessorCategoryProcessorCategoryFilter {
+		return &v
+	}).(EventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput)
+}
+
+// The event search query that selects the events that belong to the category. An empty query isn't accepted; omit `filter` instead.
+func (o EventPipelineProcessorCategoryProcessorCategoryFilterOutput) Query() pulumi.StringOutput {
+	return o.ApplyT(func(v EventPipelineProcessorCategoryProcessorCategoryFilter) string { return v.Query }).(pulumi.StringOutput)
+}
+
+type EventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorCategoryProcessorCategoryFilter)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput) ToEventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput() EventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput) ToEventPipelineProcessorCategoryProcessorCategoryFilterPtrOutputWithContext(ctx context.Context) EventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput) Elem() EventPipelineProcessorCategoryProcessorCategoryFilterOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorCategoryProcessorCategoryFilter) EventPipelineProcessorCategoryProcessorCategoryFilter {
+		if v != nil {
+			return *v
+		}
+		var ret EventPipelineProcessorCategoryProcessorCategoryFilter
+		return ret
+	}).(EventPipelineProcessorCategoryProcessorCategoryFilterOutput)
+}
+
+// The event search query that selects the events that belong to the category. An empty query isn't accepted; omit `filter` instead.
+func (o EventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput) Query() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorCategoryProcessorCategoryFilter) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Query
+	}).(pulumi.StringPtrOutput)
+}
+
+type EventPipelineProcessorDateRemapper struct {
+	// Whether the processor is enabled. Defaults to `false`.
+	IsEnabled *bool `pulumi:"isEnabled"`
+	// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+	Name *string `pulumi:"name"`
+	// List of source attributes, in order of precedence.
+	Sources []string `pulumi:"sources"`
+}
+
+// EventPipelineProcessorDateRemapperInput is an input type that accepts EventPipelineProcessorDateRemapperArgs and EventPipelineProcessorDateRemapperOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorDateRemapperInput` via:
+//
+//	EventPipelineProcessorDateRemapperArgs{...}
+type EventPipelineProcessorDateRemapperInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorDateRemapperOutput() EventPipelineProcessorDateRemapperOutput
+	ToEventPipelineProcessorDateRemapperOutputWithContext(context.Context) EventPipelineProcessorDateRemapperOutput
+}
+
+type EventPipelineProcessorDateRemapperArgs struct {
+	// Whether the processor is enabled. Defaults to `false`.
+	IsEnabled pulumi.BoolPtrInput `pulumi:"isEnabled"`
+	// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// List of source attributes, in order of precedence.
+	Sources pulumi.StringArrayInput `pulumi:"sources"`
+}
+
+func (EventPipelineProcessorDateRemapperArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorDateRemapper)(nil)).Elem()
+}
+
+func (i EventPipelineProcessorDateRemapperArgs) ToEventPipelineProcessorDateRemapperOutput() EventPipelineProcessorDateRemapperOutput {
+	return i.ToEventPipelineProcessorDateRemapperOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorDateRemapperArgs) ToEventPipelineProcessorDateRemapperOutputWithContext(ctx context.Context) EventPipelineProcessorDateRemapperOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorDateRemapperOutput)
+}
+
+func (i EventPipelineProcessorDateRemapperArgs) ToEventPipelineProcessorDateRemapperPtrOutput() EventPipelineProcessorDateRemapperPtrOutput {
+	return i.ToEventPipelineProcessorDateRemapperPtrOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorDateRemapperArgs) ToEventPipelineProcessorDateRemapperPtrOutputWithContext(ctx context.Context) EventPipelineProcessorDateRemapperPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorDateRemapperOutput).ToEventPipelineProcessorDateRemapperPtrOutputWithContext(ctx)
+}
+
+// EventPipelineProcessorDateRemapperPtrInput is an input type that accepts EventPipelineProcessorDateRemapperArgs, EventPipelineProcessorDateRemapperPtr and EventPipelineProcessorDateRemapperPtrOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorDateRemapperPtrInput` via:
+//
+//	        EventPipelineProcessorDateRemapperArgs{...}
+//
+//	or:
+//
+//	        nil
+type EventPipelineProcessorDateRemapperPtrInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorDateRemapperPtrOutput() EventPipelineProcessorDateRemapperPtrOutput
+	ToEventPipelineProcessorDateRemapperPtrOutputWithContext(context.Context) EventPipelineProcessorDateRemapperPtrOutput
+}
+
+type eventPipelineProcessorDateRemapperPtrType EventPipelineProcessorDateRemapperArgs
+
+func EventPipelineProcessorDateRemapperPtr(v *EventPipelineProcessorDateRemapperArgs) EventPipelineProcessorDateRemapperPtrInput {
+	return (*eventPipelineProcessorDateRemapperPtrType)(v)
+}
+
+func (*eventPipelineProcessorDateRemapperPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorDateRemapper)(nil)).Elem()
+}
+
+func (i *eventPipelineProcessorDateRemapperPtrType) ToEventPipelineProcessorDateRemapperPtrOutput() EventPipelineProcessorDateRemapperPtrOutput {
+	return i.ToEventPipelineProcessorDateRemapperPtrOutputWithContext(context.Background())
+}
+
+func (i *eventPipelineProcessorDateRemapperPtrType) ToEventPipelineProcessorDateRemapperPtrOutputWithContext(ctx context.Context) EventPipelineProcessorDateRemapperPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorDateRemapperPtrOutput)
+}
+
+type EventPipelineProcessorDateRemapperOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorDateRemapperOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorDateRemapper)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorDateRemapperOutput) ToEventPipelineProcessorDateRemapperOutput() EventPipelineProcessorDateRemapperOutput {
+	return o
+}
+
+func (o EventPipelineProcessorDateRemapperOutput) ToEventPipelineProcessorDateRemapperOutputWithContext(ctx context.Context) EventPipelineProcessorDateRemapperOutput {
+	return o
+}
+
+func (o EventPipelineProcessorDateRemapperOutput) ToEventPipelineProcessorDateRemapperPtrOutput() EventPipelineProcessorDateRemapperPtrOutput {
+	return o.ToEventPipelineProcessorDateRemapperPtrOutputWithContext(context.Background())
+}
+
+func (o EventPipelineProcessorDateRemapperOutput) ToEventPipelineProcessorDateRemapperPtrOutputWithContext(ctx context.Context) EventPipelineProcessorDateRemapperPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EventPipelineProcessorDateRemapper) *EventPipelineProcessorDateRemapper {
+		return &v
+	}).(EventPipelineProcessorDateRemapperPtrOutput)
+}
+
+// Whether the processor is enabled. Defaults to `false`.
+func (o EventPipelineProcessorDateRemapperOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorDateRemapper) *bool { return v.IsEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+func (o EventPipelineProcessorDateRemapperOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorDateRemapper) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// List of source attributes, in order of precedence.
+func (o EventPipelineProcessorDateRemapperOutput) Sources() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v EventPipelineProcessorDateRemapper) []string { return v.Sources }).(pulumi.StringArrayOutput)
+}
+
+type EventPipelineProcessorDateRemapperPtrOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorDateRemapperPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorDateRemapper)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorDateRemapperPtrOutput) ToEventPipelineProcessorDateRemapperPtrOutput() EventPipelineProcessorDateRemapperPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorDateRemapperPtrOutput) ToEventPipelineProcessorDateRemapperPtrOutputWithContext(ctx context.Context) EventPipelineProcessorDateRemapperPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorDateRemapperPtrOutput) Elem() EventPipelineProcessorDateRemapperOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorDateRemapper) EventPipelineProcessorDateRemapper {
+		if v != nil {
+			return *v
+		}
+		var ret EventPipelineProcessorDateRemapper
+		return ret
+	}).(EventPipelineProcessorDateRemapperOutput)
+}
+
+// Whether the processor is enabled. Defaults to `false`.
+func (o EventPipelineProcessorDateRemapperPtrOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorDateRemapper) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+func (o EventPipelineProcessorDateRemapperPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorDateRemapper) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// List of source attributes, in order of precedence.
+func (o EventPipelineProcessorDateRemapperPtrOutput) Sources() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorDateRemapper) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Sources
+	}).(pulumi.StringArrayOutput)
+}
+
+type EventPipelineProcessorGrokParser struct {
+	// The grok rules of the parser.
+	Grok EventPipelineProcessorGrokParserGrok `pulumi:"grok"`
+	// Whether the processor is enabled. Defaults to `false`.
+	IsEnabled *bool `pulumi:"isEnabled"`
+	// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+	Name *string `pulumi:"name"`
+	// List of sample events used to test the grok parser. At most 5 samples. Omit it for no samples; an empty list isn't accepted.
+	Samples []string `pulumi:"samples"`
+	// Name of the event attribute to parse. Defaults to `"message"`.
+	Source *string `pulumi:"source"`
+}
+
+// EventPipelineProcessorGrokParserInput is an input type that accepts EventPipelineProcessorGrokParserArgs and EventPipelineProcessorGrokParserOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorGrokParserInput` via:
+//
+//	EventPipelineProcessorGrokParserArgs{...}
+type EventPipelineProcessorGrokParserInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorGrokParserOutput() EventPipelineProcessorGrokParserOutput
+	ToEventPipelineProcessorGrokParserOutputWithContext(context.Context) EventPipelineProcessorGrokParserOutput
+}
+
+type EventPipelineProcessorGrokParserArgs struct {
+	// The grok rules of the parser.
+	Grok EventPipelineProcessorGrokParserGrokInput `pulumi:"grok"`
+	// Whether the processor is enabled. Defaults to `false`.
+	IsEnabled pulumi.BoolPtrInput `pulumi:"isEnabled"`
+	// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// List of sample events used to test the grok parser. At most 5 samples. Omit it for no samples; an empty list isn't accepted.
+	Samples pulumi.StringArrayInput `pulumi:"samples"`
+	// Name of the event attribute to parse. Defaults to `"message"`.
+	Source pulumi.StringPtrInput `pulumi:"source"`
+}
+
+func (EventPipelineProcessorGrokParserArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorGrokParser)(nil)).Elem()
+}
+
+func (i EventPipelineProcessorGrokParserArgs) ToEventPipelineProcessorGrokParserOutput() EventPipelineProcessorGrokParserOutput {
+	return i.ToEventPipelineProcessorGrokParserOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorGrokParserArgs) ToEventPipelineProcessorGrokParserOutputWithContext(ctx context.Context) EventPipelineProcessorGrokParserOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorGrokParserOutput)
+}
+
+func (i EventPipelineProcessorGrokParserArgs) ToEventPipelineProcessorGrokParserPtrOutput() EventPipelineProcessorGrokParserPtrOutput {
+	return i.ToEventPipelineProcessorGrokParserPtrOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorGrokParserArgs) ToEventPipelineProcessorGrokParserPtrOutputWithContext(ctx context.Context) EventPipelineProcessorGrokParserPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorGrokParserOutput).ToEventPipelineProcessorGrokParserPtrOutputWithContext(ctx)
+}
+
+// EventPipelineProcessorGrokParserPtrInput is an input type that accepts EventPipelineProcessorGrokParserArgs, EventPipelineProcessorGrokParserPtr and EventPipelineProcessorGrokParserPtrOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorGrokParserPtrInput` via:
+//
+//	        EventPipelineProcessorGrokParserArgs{...}
+//
+//	or:
+//
+//	        nil
+type EventPipelineProcessorGrokParserPtrInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorGrokParserPtrOutput() EventPipelineProcessorGrokParserPtrOutput
+	ToEventPipelineProcessorGrokParserPtrOutputWithContext(context.Context) EventPipelineProcessorGrokParserPtrOutput
+}
+
+type eventPipelineProcessorGrokParserPtrType EventPipelineProcessorGrokParserArgs
+
+func EventPipelineProcessorGrokParserPtr(v *EventPipelineProcessorGrokParserArgs) EventPipelineProcessorGrokParserPtrInput {
+	return (*eventPipelineProcessorGrokParserPtrType)(v)
+}
+
+func (*eventPipelineProcessorGrokParserPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorGrokParser)(nil)).Elem()
+}
+
+func (i *eventPipelineProcessorGrokParserPtrType) ToEventPipelineProcessorGrokParserPtrOutput() EventPipelineProcessorGrokParserPtrOutput {
+	return i.ToEventPipelineProcessorGrokParserPtrOutputWithContext(context.Background())
+}
+
+func (i *eventPipelineProcessorGrokParserPtrType) ToEventPipelineProcessorGrokParserPtrOutputWithContext(ctx context.Context) EventPipelineProcessorGrokParserPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorGrokParserPtrOutput)
+}
+
+type EventPipelineProcessorGrokParserOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorGrokParserOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorGrokParser)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorGrokParserOutput) ToEventPipelineProcessorGrokParserOutput() EventPipelineProcessorGrokParserOutput {
+	return o
+}
+
+func (o EventPipelineProcessorGrokParserOutput) ToEventPipelineProcessorGrokParserOutputWithContext(ctx context.Context) EventPipelineProcessorGrokParserOutput {
+	return o
+}
+
+func (o EventPipelineProcessorGrokParserOutput) ToEventPipelineProcessorGrokParserPtrOutput() EventPipelineProcessorGrokParserPtrOutput {
+	return o.ToEventPipelineProcessorGrokParserPtrOutputWithContext(context.Background())
+}
+
+func (o EventPipelineProcessorGrokParserOutput) ToEventPipelineProcessorGrokParserPtrOutputWithContext(ctx context.Context) EventPipelineProcessorGrokParserPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EventPipelineProcessorGrokParser) *EventPipelineProcessorGrokParser {
+		return &v
+	}).(EventPipelineProcessorGrokParserPtrOutput)
+}
+
+// The grok rules of the parser.
+func (o EventPipelineProcessorGrokParserOutput) Grok() EventPipelineProcessorGrokParserGrokOutput {
+	return o.ApplyT(func(v EventPipelineProcessorGrokParser) EventPipelineProcessorGrokParserGrok { return v.Grok }).(EventPipelineProcessorGrokParserGrokOutput)
+}
+
+// Whether the processor is enabled. Defaults to `false`.
+func (o EventPipelineProcessorGrokParserOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorGrokParser) *bool { return v.IsEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+func (o EventPipelineProcessorGrokParserOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorGrokParser) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// List of sample events used to test the grok parser. At most 5 samples. Omit it for no samples; an empty list isn't accepted.
+func (o EventPipelineProcessorGrokParserOutput) Samples() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v EventPipelineProcessorGrokParser) []string { return v.Samples }).(pulumi.StringArrayOutput)
+}
+
+// Name of the event attribute to parse. Defaults to `"message"`.
+func (o EventPipelineProcessorGrokParserOutput) Source() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorGrokParser) *string { return v.Source }).(pulumi.StringPtrOutput)
+}
+
+type EventPipelineProcessorGrokParserPtrOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorGrokParserPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorGrokParser)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorGrokParserPtrOutput) ToEventPipelineProcessorGrokParserPtrOutput() EventPipelineProcessorGrokParserPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorGrokParserPtrOutput) ToEventPipelineProcessorGrokParserPtrOutputWithContext(ctx context.Context) EventPipelineProcessorGrokParserPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorGrokParserPtrOutput) Elem() EventPipelineProcessorGrokParserOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorGrokParser) EventPipelineProcessorGrokParser {
+		if v != nil {
+			return *v
+		}
+		var ret EventPipelineProcessorGrokParser
+		return ret
+	}).(EventPipelineProcessorGrokParserOutput)
+}
+
+// The grok rules of the parser.
+func (o EventPipelineProcessorGrokParserPtrOutput) Grok() EventPipelineProcessorGrokParserGrokPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorGrokParser) *EventPipelineProcessorGrokParserGrok {
+		if v == nil {
+			return nil
+		}
+		return &v.Grok
+	}).(EventPipelineProcessorGrokParserGrokPtrOutput)
+}
+
+// Whether the processor is enabled. Defaults to `false`.
+func (o EventPipelineProcessorGrokParserPtrOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorGrokParser) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+func (o EventPipelineProcessorGrokParserPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorGrokParser) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// List of sample events used to test the grok parser. At most 5 samples. Omit it for no samples; an empty list isn't accepted.
+func (o EventPipelineProcessorGrokParserPtrOutput) Samples() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorGrokParser) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Samples
+	}).(pulumi.StringArrayOutput)
+}
+
+// Name of the event attribute to parse. Defaults to `"message"`.
+func (o EventPipelineProcessorGrokParserPtrOutput) Source() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorGrokParser) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Source
+	}).(pulumi.StringPtrOutput)
+}
+
+type EventPipelineProcessorGrokParserGrok struct {
+	// Match rules for the grok parser, separated by a new line.
+	MatchRules string `pulumi:"matchRules"`
+	// Support rules for the grok parser, separated by a new line. Defaults to `""`.
+	SupportRules *string `pulumi:"supportRules"`
+}
+
+// EventPipelineProcessorGrokParserGrokInput is an input type that accepts EventPipelineProcessorGrokParserGrokArgs and EventPipelineProcessorGrokParserGrokOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorGrokParserGrokInput` via:
+//
+//	EventPipelineProcessorGrokParserGrokArgs{...}
+type EventPipelineProcessorGrokParserGrokInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorGrokParserGrokOutput() EventPipelineProcessorGrokParserGrokOutput
+	ToEventPipelineProcessorGrokParserGrokOutputWithContext(context.Context) EventPipelineProcessorGrokParserGrokOutput
+}
+
+type EventPipelineProcessorGrokParserGrokArgs struct {
+	// Match rules for the grok parser, separated by a new line.
+	MatchRules pulumi.StringInput `pulumi:"matchRules"`
+	// Support rules for the grok parser, separated by a new line. Defaults to `""`.
+	SupportRules pulumi.StringPtrInput `pulumi:"supportRules"`
+}
+
+func (EventPipelineProcessorGrokParserGrokArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorGrokParserGrok)(nil)).Elem()
+}
+
+func (i EventPipelineProcessorGrokParserGrokArgs) ToEventPipelineProcessorGrokParserGrokOutput() EventPipelineProcessorGrokParserGrokOutput {
+	return i.ToEventPipelineProcessorGrokParserGrokOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorGrokParserGrokArgs) ToEventPipelineProcessorGrokParserGrokOutputWithContext(ctx context.Context) EventPipelineProcessorGrokParserGrokOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorGrokParserGrokOutput)
+}
+
+func (i EventPipelineProcessorGrokParserGrokArgs) ToEventPipelineProcessorGrokParserGrokPtrOutput() EventPipelineProcessorGrokParserGrokPtrOutput {
+	return i.ToEventPipelineProcessorGrokParserGrokPtrOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorGrokParserGrokArgs) ToEventPipelineProcessorGrokParserGrokPtrOutputWithContext(ctx context.Context) EventPipelineProcessorGrokParserGrokPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorGrokParserGrokOutput).ToEventPipelineProcessorGrokParserGrokPtrOutputWithContext(ctx)
+}
+
+// EventPipelineProcessorGrokParserGrokPtrInput is an input type that accepts EventPipelineProcessorGrokParserGrokArgs, EventPipelineProcessorGrokParserGrokPtr and EventPipelineProcessorGrokParserGrokPtrOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorGrokParserGrokPtrInput` via:
+//
+//	        EventPipelineProcessorGrokParserGrokArgs{...}
+//
+//	or:
+//
+//	        nil
+type EventPipelineProcessorGrokParserGrokPtrInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorGrokParserGrokPtrOutput() EventPipelineProcessorGrokParserGrokPtrOutput
+	ToEventPipelineProcessorGrokParserGrokPtrOutputWithContext(context.Context) EventPipelineProcessorGrokParserGrokPtrOutput
+}
+
+type eventPipelineProcessorGrokParserGrokPtrType EventPipelineProcessorGrokParserGrokArgs
+
+func EventPipelineProcessorGrokParserGrokPtr(v *EventPipelineProcessorGrokParserGrokArgs) EventPipelineProcessorGrokParserGrokPtrInput {
+	return (*eventPipelineProcessorGrokParserGrokPtrType)(v)
+}
+
+func (*eventPipelineProcessorGrokParserGrokPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorGrokParserGrok)(nil)).Elem()
+}
+
+func (i *eventPipelineProcessorGrokParserGrokPtrType) ToEventPipelineProcessorGrokParserGrokPtrOutput() EventPipelineProcessorGrokParserGrokPtrOutput {
+	return i.ToEventPipelineProcessorGrokParserGrokPtrOutputWithContext(context.Background())
+}
+
+func (i *eventPipelineProcessorGrokParserGrokPtrType) ToEventPipelineProcessorGrokParserGrokPtrOutputWithContext(ctx context.Context) EventPipelineProcessorGrokParserGrokPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorGrokParserGrokPtrOutput)
+}
+
+type EventPipelineProcessorGrokParserGrokOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorGrokParserGrokOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorGrokParserGrok)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorGrokParserGrokOutput) ToEventPipelineProcessorGrokParserGrokOutput() EventPipelineProcessorGrokParserGrokOutput {
+	return o
+}
+
+func (o EventPipelineProcessorGrokParserGrokOutput) ToEventPipelineProcessorGrokParserGrokOutputWithContext(ctx context.Context) EventPipelineProcessorGrokParserGrokOutput {
+	return o
+}
+
+func (o EventPipelineProcessorGrokParserGrokOutput) ToEventPipelineProcessorGrokParserGrokPtrOutput() EventPipelineProcessorGrokParserGrokPtrOutput {
+	return o.ToEventPipelineProcessorGrokParserGrokPtrOutputWithContext(context.Background())
+}
+
+func (o EventPipelineProcessorGrokParserGrokOutput) ToEventPipelineProcessorGrokParserGrokPtrOutputWithContext(ctx context.Context) EventPipelineProcessorGrokParserGrokPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EventPipelineProcessorGrokParserGrok) *EventPipelineProcessorGrokParserGrok {
+		return &v
+	}).(EventPipelineProcessorGrokParserGrokPtrOutput)
+}
+
+// Match rules for the grok parser, separated by a new line.
+func (o EventPipelineProcessorGrokParserGrokOutput) MatchRules() pulumi.StringOutput {
+	return o.ApplyT(func(v EventPipelineProcessorGrokParserGrok) string { return v.MatchRules }).(pulumi.StringOutput)
+}
+
+// Support rules for the grok parser, separated by a new line. Defaults to `""`.
+func (o EventPipelineProcessorGrokParserGrokOutput) SupportRules() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorGrokParserGrok) *string { return v.SupportRules }).(pulumi.StringPtrOutput)
+}
+
+type EventPipelineProcessorGrokParserGrokPtrOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorGrokParserGrokPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorGrokParserGrok)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorGrokParserGrokPtrOutput) ToEventPipelineProcessorGrokParserGrokPtrOutput() EventPipelineProcessorGrokParserGrokPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorGrokParserGrokPtrOutput) ToEventPipelineProcessorGrokParserGrokPtrOutputWithContext(ctx context.Context) EventPipelineProcessorGrokParserGrokPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorGrokParserGrokPtrOutput) Elem() EventPipelineProcessorGrokParserGrokOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorGrokParserGrok) EventPipelineProcessorGrokParserGrok {
+		if v != nil {
+			return *v
+		}
+		var ret EventPipelineProcessorGrokParserGrok
+		return ret
+	}).(EventPipelineProcessorGrokParserGrokOutput)
+}
+
+// Match rules for the grok parser, separated by a new line.
+func (o EventPipelineProcessorGrokParserGrokPtrOutput) MatchRules() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorGrokParserGrok) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.MatchRules
+	}).(pulumi.StringPtrOutput)
+}
+
+// Support rules for the grok parser, separated by a new line. Defaults to `""`.
+func (o EventPipelineProcessorGrokParserGrokPtrOutput) SupportRules() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorGrokParserGrok) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SupportRules
+	}).(pulumi.StringPtrOutput)
+}
+
+type EventPipelineProcessorLookupProcessor struct {
+	// Value to set the target attribute to if the source value is not found in the mapping table.
+	DefaultLookup *string `pulumi:"defaultLookup"`
+	// Whether the processor is enabled. Defaults to `false`.
+	IsEnabled *bool `pulumi:"isEnabled"`
+	// Mapping table of source values and their associated target values, formatted as `["source_key1,target_value1", "source_key2,target_value2"]`.
+	LookupTables []string `pulumi:"lookupTables"`
+	// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+	Name *string `pulumi:"name"`
+	// Source attribute used to perform the lookup.
+	Source string `pulumi:"source"`
+	// Name of the attribute that contains the corresponding value in the mapping table, or `defaultLookup` if the value is not found.
+	Target string `pulumi:"target"`
+}
+
+// EventPipelineProcessorLookupProcessorInput is an input type that accepts EventPipelineProcessorLookupProcessorArgs and EventPipelineProcessorLookupProcessorOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorLookupProcessorInput` via:
+//
+//	EventPipelineProcessorLookupProcessorArgs{...}
+type EventPipelineProcessorLookupProcessorInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorLookupProcessorOutput() EventPipelineProcessorLookupProcessorOutput
+	ToEventPipelineProcessorLookupProcessorOutputWithContext(context.Context) EventPipelineProcessorLookupProcessorOutput
+}
+
+type EventPipelineProcessorLookupProcessorArgs struct {
+	// Value to set the target attribute to if the source value is not found in the mapping table.
+	DefaultLookup pulumi.StringPtrInput `pulumi:"defaultLookup"`
+	// Whether the processor is enabled. Defaults to `false`.
+	IsEnabled pulumi.BoolPtrInput `pulumi:"isEnabled"`
+	// Mapping table of source values and their associated target values, formatted as `["source_key1,target_value1", "source_key2,target_value2"]`.
+	LookupTables pulumi.StringArrayInput `pulumi:"lookupTables"`
+	// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Source attribute used to perform the lookup.
+	Source pulumi.StringInput `pulumi:"source"`
+	// Name of the attribute that contains the corresponding value in the mapping table, or `defaultLookup` if the value is not found.
+	Target pulumi.StringInput `pulumi:"target"`
+}
+
+func (EventPipelineProcessorLookupProcessorArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorLookupProcessor)(nil)).Elem()
+}
+
+func (i EventPipelineProcessorLookupProcessorArgs) ToEventPipelineProcessorLookupProcessorOutput() EventPipelineProcessorLookupProcessorOutput {
+	return i.ToEventPipelineProcessorLookupProcessorOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorLookupProcessorArgs) ToEventPipelineProcessorLookupProcessorOutputWithContext(ctx context.Context) EventPipelineProcessorLookupProcessorOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorLookupProcessorOutput)
+}
+
+func (i EventPipelineProcessorLookupProcessorArgs) ToEventPipelineProcessorLookupProcessorPtrOutput() EventPipelineProcessorLookupProcessorPtrOutput {
+	return i.ToEventPipelineProcessorLookupProcessorPtrOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorLookupProcessorArgs) ToEventPipelineProcessorLookupProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorLookupProcessorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorLookupProcessorOutput).ToEventPipelineProcessorLookupProcessorPtrOutputWithContext(ctx)
+}
+
+// EventPipelineProcessorLookupProcessorPtrInput is an input type that accepts EventPipelineProcessorLookupProcessorArgs, EventPipelineProcessorLookupProcessorPtr and EventPipelineProcessorLookupProcessorPtrOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorLookupProcessorPtrInput` via:
+//
+//	        EventPipelineProcessorLookupProcessorArgs{...}
+//
+//	or:
+//
+//	        nil
+type EventPipelineProcessorLookupProcessorPtrInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorLookupProcessorPtrOutput() EventPipelineProcessorLookupProcessorPtrOutput
+	ToEventPipelineProcessorLookupProcessorPtrOutputWithContext(context.Context) EventPipelineProcessorLookupProcessorPtrOutput
+}
+
+type eventPipelineProcessorLookupProcessorPtrType EventPipelineProcessorLookupProcessorArgs
+
+func EventPipelineProcessorLookupProcessorPtr(v *EventPipelineProcessorLookupProcessorArgs) EventPipelineProcessorLookupProcessorPtrInput {
+	return (*eventPipelineProcessorLookupProcessorPtrType)(v)
+}
+
+func (*eventPipelineProcessorLookupProcessorPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorLookupProcessor)(nil)).Elem()
+}
+
+func (i *eventPipelineProcessorLookupProcessorPtrType) ToEventPipelineProcessorLookupProcessorPtrOutput() EventPipelineProcessorLookupProcessorPtrOutput {
+	return i.ToEventPipelineProcessorLookupProcessorPtrOutputWithContext(context.Background())
+}
+
+func (i *eventPipelineProcessorLookupProcessorPtrType) ToEventPipelineProcessorLookupProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorLookupProcessorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorLookupProcessorPtrOutput)
+}
+
+type EventPipelineProcessorLookupProcessorOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorLookupProcessorOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorLookupProcessor)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorLookupProcessorOutput) ToEventPipelineProcessorLookupProcessorOutput() EventPipelineProcessorLookupProcessorOutput {
+	return o
+}
+
+func (o EventPipelineProcessorLookupProcessorOutput) ToEventPipelineProcessorLookupProcessorOutputWithContext(ctx context.Context) EventPipelineProcessorLookupProcessorOutput {
+	return o
+}
+
+func (o EventPipelineProcessorLookupProcessorOutput) ToEventPipelineProcessorLookupProcessorPtrOutput() EventPipelineProcessorLookupProcessorPtrOutput {
+	return o.ToEventPipelineProcessorLookupProcessorPtrOutputWithContext(context.Background())
+}
+
+func (o EventPipelineProcessorLookupProcessorOutput) ToEventPipelineProcessorLookupProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorLookupProcessorPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EventPipelineProcessorLookupProcessor) *EventPipelineProcessorLookupProcessor {
+		return &v
+	}).(EventPipelineProcessorLookupProcessorPtrOutput)
+}
+
+// Value to set the target attribute to if the source value is not found in the mapping table.
+func (o EventPipelineProcessorLookupProcessorOutput) DefaultLookup() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorLookupProcessor) *string { return v.DefaultLookup }).(pulumi.StringPtrOutput)
+}
+
+// Whether the processor is enabled. Defaults to `false`.
+func (o EventPipelineProcessorLookupProcessorOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorLookupProcessor) *bool { return v.IsEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Mapping table of source values and their associated target values, formatted as `["source_key1,target_value1", "source_key2,target_value2"]`.
+func (o EventPipelineProcessorLookupProcessorOutput) LookupTables() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v EventPipelineProcessorLookupProcessor) []string { return v.LookupTables }).(pulumi.StringArrayOutput)
+}
+
+// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+func (o EventPipelineProcessorLookupProcessorOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorLookupProcessor) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Source attribute used to perform the lookup.
+func (o EventPipelineProcessorLookupProcessorOutput) Source() pulumi.StringOutput {
+	return o.ApplyT(func(v EventPipelineProcessorLookupProcessor) string { return v.Source }).(pulumi.StringOutput)
+}
+
+// Name of the attribute that contains the corresponding value in the mapping table, or `defaultLookup` if the value is not found.
+func (o EventPipelineProcessorLookupProcessorOutput) Target() pulumi.StringOutput {
+	return o.ApplyT(func(v EventPipelineProcessorLookupProcessor) string { return v.Target }).(pulumi.StringOutput)
+}
+
+type EventPipelineProcessorLookupProcessorPtrOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorLookupProcessorPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorLookupProcessor)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorLookupProcessorPtrOutput) ToEventPipelineProcessorLookupProcessorPtrOutput() EventPipelineProcessorLookupProcessorPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorLookupProcessorPtrOutput) ToEventPipelineProcessorLookupProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorLookupProcessorPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorLookupProcessorPtrOutput) Elem() EventPipelineProcessorLookupProcessorOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorLookupProcessor) EventPipelineProcessorLookupProcessor {
+		if v != nil {
+			return *v
+		}
+		var ret EventPipelineProcessorLookupProcessor
+		return ret
+	}).(EventPipelineProcessorLookupProcessorOutput)
+}
+
+// Value to set the target attribute to if the source value is not found in the mapping table.
+func (o EventPipelineProcessorLookupProcessorPtrOutput) DefaultLookup() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorLookupProcessor) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DefaultLookup
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether the processor is enabled. Defaults to `false`.
+func (o EventPipelineProcessorLookupProcessorPtrOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorLookupProcessor) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Mapping table of source values and their associated target values, formatted as `["source_key1,target_value1", "source_key2,target_value2"]`.
+func (o EventPipelineProcessorLookupProcessorPtrOutput) LookupTables() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorLookupProcessor) []string {
+		if v == nil {
+			return nil
+		}
+		return v.LookupTables
+	}).(pulumi.StringArrayOutput)
+}
+
+// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+func (o EventPipelineProcessorLookupProcessorPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorLookupProcessor) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Source attribute used to perform the lookup.
+func (o EventPipelineProcessorLookupProcessorPtrOutput) Source() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorLookupProcessor) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Source
+	}).(pulumi.StringPtrOutput)
+}
+
+// Name of the attribute that contains the corresponding value in the mapping table, or `defaultLookup` if the value is not found.
+func (o EventPipelineProcessorLookupProcessorPtrOutput) Target() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorLookupProcessor) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Target
+	}).(pulumi.StringPtrOutput)
+}
+
+type EventPipelineProcessorReferenceTableLookupProcessor struct {
+	// Whether the processor is enabled. Defaults to `false`.
+	IsEnabled *bool `pulumi:"isEnabled"`
+	// Name of the Reference Table that maps source values to target values.
+	LookupEnrichmentTable string `pulumi:"lookupEnrichmentTable"`
+	// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+	Name *string `pulumi:"name"`
+	// Source attribute used to perform the lookup.
+	Source string `pulumi:"source"`
+	// Name of the attribute that contains the corresponding value from the Reference Table.
+	Target string `pulumi:"target"`
+}
+
+// EventPipelineProcessorReferenceTableLookupProcessorInput is an input type that accepts EventPipelineProcessorReferenceTableLookupProcessorArgs and EventPipelineProcessorReferenceTableLookupProcessorOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorReferenceTableLookupProcessorInput` via:
+//
+//	EventPipelineProcessorReferenceTableLookupProcessorArgs{...}
+type EventPipelineProcessorReferenceTableLookupProcessorInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorReferenceTableLookupProcessorOutput() EventPipelineProcessorReferenceTableLookupProcessorOutput
+	ToEventPipelineProcessorReferenceTableLookupProcessorOutputWithContext(context.Context) EventPipelineProcessorReferenceTableLookupProcessorOutput
+}
+
+type EventPipelineProcessorReferenceTableLookupProcessorArgs struct {
+	// Whether the processor is enabled. Defaults to `false`.
+	IsEnabled pulumi.BoolPtrInput `pulumi:"isEnabled"`
+	// Name of the Reference Table that maps source values to target values.
+	LookupEnrichmentTable pulumi.StringInput `pulumi:"lookupEnrichmentTable"`
+	// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Source attribute used to perform the lookup.
+	Source pulumi.StringInput `pulumi:"source"`
+	// Name of the attribute that contains the corresponding value from the Reference Table.
+	Target pulumi.StringInput `pulumi:"target"`
+}
+
+func (EventPipelineProcessorReferenceTableLookupProcessorArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorReferenceTableLookupProcessor)(nil)).Elem()
+}
+
+func (i EventPipelineProcessorReferenceTableLookupProcessorArgs) ToEventPipelineProcessorReferenceTableLookupProcessorOutput() EventPipelineProcessorReferenceTableLookupProcessorOutput {
+	return i.ToEventPipelineProcessorReferenceTableLookupProcessorOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorReferenceTableLookupProcessorArgs) ToEventPipelineProcessorReferenceTableLookupProcessorOutputWithContext(ctx context.Context) EventPipelineProcessorReferenceTableLookupProcessorOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorReferenceTableLookupProcessorOutput)
+}
+
+func (i EventPipelineProcessorReferenceTableLookupProcessorArgs) ToEventPipelineProcessorReferenceTableLookupProcessorPtrOutput() EventPipelineProcessorReferenceTableLookupProcessorPtrOutput {
+	return i.ToEventPipelineProcessorReferenceTableLookupProcessorPtrOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorReferenceTableLookupProcessorArgs) ToEventPipelineProcessorReferenceTableLookupProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorReferenceTableLookupProcessorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorReferenceTableLookupProcessorOutput).ToEventPipelineProcessorReferenceTableLookupProcessorPtrOutputWithContext(ctx)
+}
+
+// EventPipelineProcessorReferenceTableLookupProcessorPtrInput is an input type that accepts EventPipelineProcessorReferenceTableLookupProcessorArgs, EventPipelineProcessorReferenceTableLookupProcessorPtr and EventPipelineProcessorReferenceTableLookupProcessorPtrOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorReferenceTableLookupProcessorPtrInput` via:
+//
+//	        EventPipelineProcessorReferenceTableLookupProcessorArgs{...}
+//
+//	or:
+//
+//	        nil
+type EventPipelineProcessorReferenceTableLookupProcessorPtrInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorReferenceTableLookupProcessorPtrOutput() EventPipelineProcessorReferenceTableLookupProcessorPtrOutput
+	ToEventPipelineProcessorReferenceTableLookupProcessorPtrOutputWithContext(context.Context) EventPipelineProcessorReferenceTableLookupProcessorPtrOutput
+}
+
+type eventPipelineProcessorReferenceTableLookupProcessorPtrType EventPipelineProcessorReferenceTableLookupProcessorArgs
+
+func EventPipelineProcessorReferenceTableLookupProcessorPtr(v *EventPipelineProcessorReferenceTableLookupProcessorArgs) EventPipelineProcessorReferenceTableLookupProcessorPtrInput {
+	return (*eventPipelineProcessorReferenceTableLookupProcessorPtrType)(v)
+}
+
+func (*eventPipelineProcessorReferenceTableLookupProcessorPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorReferenceTableLookupProcessor)(nil)).Elem()
+}
+
+func (i *eventPipelineProcessorReferenceTableLookupProcessorPtrType) ToEventPipelineProcessorReferenceTableLookupProcessorPtrOutput() EventPipelineProcessorReferenceTableLookupProcessorPtrOutput {
+	return i.ToEventPipelineProcessorReferenceTableLookupProcessorPtrOutputWithContext(context.Background())
+}
+
+func (i *eventPipelineProcessorReferenceTableLookupProcessorPtrType) ToEventPipelineProcessorReferenceTableLookupProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorReferenceTableLookupProcessorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorReferenceTableLookupProcessorPtrOutput)
+}
+
+type EventPipelineProcessorReferenceTableLookupProcessorOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorReferenceTableLookupProcessorOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorReferenceTableLookupProcessor)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorReferenceTableLookupProcessorOutput) ToEventPipelineProcessorReferenceTableLookupProcessorOutput() EventPipelineProcessorReferenceTableLookupProcessorOutput {
+	return o
+}
+
+func (o EventPipelineProcessorReferenceTableLookupProcessorOutput) ToEventPipelineProcessorReferenceTableLookupProcessorOutputWithContext(ctx context.Context) EventPipelineProcessorReferenceTableLookupProcessorOutput {
+	return o
+}
+
+func (o EventPipelineProcessorReferenceTableLookupProcessorOutput) ToEventPipelineProcessorReferenceTableLookupProcessorPtrOutput() EventPipelineProcessorReferenceTableLookupProcessorPtrOutput {
+	return o.ToEventPipelineProcessorReferenceTableLookupProcessorPtrOutputWithContext(context.Background())
+}
+
+func (o EventPipelineProcessorReferenceTableLookupProcessorOutput) ToEventPipelineProcessorReferenceTableLookupProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorReferenceTableLookupProcessorPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EventPipelineProcessorReferenceTableLookupProcessor) *EventPipelineProcessorReferenceTableLookupProcessor {
+		return &v
+	}).(EventPipelineProcessorReferenceTableLookupProcessorPtrOutput)
+}
+
+// Whether the processor is enabled. Defaults to `false`.
+func (o EventPipelineProcessorReferenceTableLookupProcessorOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorReferenceTableLookupProcessor) *bool { return v.IsEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Name of the Reference Table that maps source values to target values.
+func (o EventPipelineProcessorReferenceTableLookupProcessorOutput) LookupEnrichmentTable() pulumi.StringOutput {
+	return o.ApplyT(func(v EventPipelineProcessorReferenceTableLookupProcessor) string { return v.LookupEnrichmentTable }).(pulumi.StringOutput)
+}
+
+// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+func (o EventPipelineProcessorReferenceTableLookupProcessorOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorReferenceTableLookupProcessor) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Source attribute used to perform the lookup.
+func (o EventPipelineProcessorReferenceTableLookupProcessorOutput) Source() pulumi.StringOutput {
+	return o.ApplyT(func(v EventPipelineProcessorReferenceTableLookupProcessor) string { return v.Source }).(pulumi.StringOutput)
+}
+
+// Name of the attribute that contains the corresponding value from the Reference Table.
+func (o EventPipelineProcessorReferenceTableLookupProcessorOutput) Target() pulumi.StringOutput {
+	return o.ApplyT(func(v EventPipelineProcessorReferenceTableLookupProcessor) string { return v.Target }).(pulumi.StringOutput)
+}
+
+type EventPipelineProcessorReferenceTableLookupProcessorPtrOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorReferenceTableLookupProcessorPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorReferenceTableLookupProcessor)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorReferenceTableLookupProcessorPtrOutput) ToEventPipelineProcessorReferenceTableLookupProcessorPtrOutput() EventPipelineProcessorReferenceTableLookupProcessorPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorReferenceTableLookupProcessorPtrOutput) ToEventPipelineProcessorReferenceTableLookupProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorReferenceTableLookupProcessorPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorReferenceTableLookupProcessorPtrOutput) Elem() EventPipelineProcessorReferenceTableLookupProcessorOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorReferenceTableLookupProcessor) EventPipelineProcessorReferenceTableLookupProcessor {
+		if v != nil {
+			return *v
+		}
+		var ret EventPipelineProcessorReferenceTableLookupProcessor
+		return ret
+	}).(EventPipelineProcessorReferenceTableLookupProcessorOutput)
+}
+
+// Whether the processor is enabled. Defaults to `false`.
+func (o EventPipelineProcessorReferenceTableLookupProcessorPtrOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorReferenceTableLookupProcessor) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Name of the Reference Table that maps source values to target values.
+func (o EventPipelineProcessorReferenceTableLookupProcessorPtrOutput) LookupEnrichmentTable() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorReferenceTableLookupProcessor) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.LookupEnrichmentTable
+	}).(pulumi.StringPtrOutput)
+}
+
+// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+func (o EventPipelineProcessorReferenceTableLookupProcessorPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorReferenceTableLookupProcessor) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Source attribute used to perform the lookup.
+func (o EventPipelineProcessorReferenceTableLookupProcessorPtrOutput) Source() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorReferenceTableLookupProcessor) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Source
+	}).(pulumi.StringPtrOutput)
+}
+
+// Name of the attribute that contains the corresponding value from the Reference Table.
+func (o EventPipelineProcessorReferenceTableLookupProcessorPtrOutput) Target() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorReferenceTableLookupProcessor) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Target
+	}).(pulumi.StringPtrOutput)
+}
+
+type EventPipelineProcessorServiceRemapper struct {
+	// Whether the processor is enabled. Defaults to `false`.
+	IsEnabled *bool `pulumi:"isEnabled"`
+	// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+	Name *string `pulumi:"name"`
+	// List of source attributes, in order of precedence.
+	Sources []string `pulumi:"sources"`
+}
+
+// EventPipelineProcessorServiceRemapperInput is an input type that accepts EventPipelineProcessorServiceRemapperArgs and EventPipelineProcessorServiceRemapperOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorServiceRemapperInput` via:
+//
+//	EventPipelineProcessorServiceRemapperArgs{...}
+type EventPipelineProcessorServiceRemapperInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorServiceRemapperOutput() EventPipelineProcessorServiceRemapperOutput
+	ToEventPipelineProcessorServiceRemapperOutputWithContext(context.Context) EventPipelineProcessorServiceRemapperOutput
+}
+
+type EventPipelineProcessorServiceRemapperArgs struct {
+	// Whether the processor is enabled. Defaults to `false`.
+	IsEnabled pulumi.BoolPtrInput `pulumi:"isEnabled"`
+	// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// List of source attributes, in order of precedence.
+	Sources pulumi.StringArrayInput `pulumi:"sources"`
+}
+
+func (EventPipelineProcessorServiceRemapperArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorServiceRemapper)(nil)).Elem()
+}
+
+func (i EventPipelineProcessorServiceRemapperArgs) ToEventPipelineProcessorServiceRemapperOutput() EventPipelineProcessorServiceRemapperOutput {
+	return i.ToEventPipelineProcessorServiceRemapperOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorServiceRemapperArgs) ToEventPipelineProcessorServiceRemapperOutputWithContext(ctx context.Context) EventPipelineProcessorServiceRemapperOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorServiceRemapperOutput)
+}
+
+func (i EventPipelineProcessorServiceRemapperArgs) ToEventPipelineProcessorServiceRemapperPtrOutput() EventPipelineProcessorServiceRemapperPtrOutput {
+	return i.ToEventPipelineProcessorServiceRemapperPtrOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorServiceRemapperArgs) ToEventPipelineProcessorServiceRemapperPtrOutputWithContext(ctx context.Context) EventPipelineProcessorServiceRemapperPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorServiceRemapperOutput).ToEventPipelineProcessorServiceRemapperPtrOutputWithContext(ctx)
+}
+
+// EventPipelineProcessorServiceRemapperPtrInput is an input type that accepts EventPipelineProcessorServiceRemapperArgs, EventPipelineProcessorServiceRemapperPtr and EventPipelineProcessorServiceRemapperPtrOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorServiceRemapperPtrInput` via:
+//
+//	        EventPipelineProcessorServiceRemapperArgs{...}
+//
+//	or:
+//
+//	        nil
+type EventPipelineProcessorServiceRemapperPtrInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorServiceRemapperPtrOutput() EventPipelineProcessorServiceRemapperPtrOutput
+	ToEventPipelineProcessorServiceRemapperPtrOutputWithContext(context.Context) EventPipelineProcessorServiceRemapperPtrOutput
+}
+
+type eventPipelineProcessorServiceRemapperPtrType EventPipelineProcessorServiceRemapperArgs
+
+func EventPipelineProcessorServiceRemapperPtr(v *EventPipelineProcessorServiceRemapperArgs) EventPipelineProcessorServiceRemapperPtrInput {
+	return (*eventPipelineProcessorServiceRemapperPtrType)(v)
+}
+
+func (*eventPipelineProcessorServiceRemapperPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorServiceRemapper)(nil)).Elem()
+}
+
+func (i *eventPipelineProcessorServiceRemapperPtrType) ToEventPipelineProcessorServiceRemapperPtrOutput() EventPipelineProcessorServiceRemapperPtrOutput {
+	return i.ToEventPipelineProcessorServiceRemapperPtrOutputWithContext(context.Background())
+}
+
+func (i *eventPipelineProcessorServiceRemapperPtrType) ToEventPipelineProcessorServiceRemapperPtrOutputWithContext(ctx context.Context) EventPipelineProcessorServiceRemapperPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorServiceRemapperPtrOutput)
+}
+
+type EventPipelineProcessorServiceRemapperOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorServiceRemapperOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorServiceRemapper)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorServiceRemapperOutput) ToEventPipelineProcessorServiceRemapperOutput() EventPipelineProcessorServiceRemapperOutput {
+	return o
+}
+
+func (o EventPipelineProcessorServiceRemapperOutput) ToEventPipelineProcessorServiceRemapperOutputWithContext(ctx context.Context) EventPipelineProcessorServiceRemapperOutput {
+	return o
+}
+
+func (o EventPipelineProcessorServiceRemapperOutput) ToEventPipelineProcessorServiceRemapperPtrOutput() EventPipelineProcessorServiceRemapperPtrOutput {
+	return o.ToEventPipelineProcessorServiceRemapperPtrOutputWithContext(context.Background())
+}
+
+func (o EventPipelineProcessorServiceRemapperOutput) ToEventPipelineProcessorServiceRemapperPtrOutputWithContext(ctx context.Context) EventPipelineProcessorServiceRemapperPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EventPipelineProcessorServiceRemapper) *EventPipelineProcessorServiceRemapper {
+		return &v
+	}).(EventPipelineProcessorServiceRemapperPtrOutput)
+}
+
+// Whether the processor is enabled. Defaults to `false`.
+func (o EventPipelineProcessorServiceRemapperOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorServiceRemapper) *bool { return v.IsEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+func (o EventPipelineProcessorServiceRemapperOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorServiceRemapper) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// List of source attributes, in order of precedence.
+func (o EventPipelineProcessorServiceRemapperOutput) Sources() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v EventPipelineProcessorServiceRemapper) []string { return v.Sources }).(pulumi.StringArrayOutput)
+}
+
+type EventPipelineProcessorServiceRemapperPtrOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorServiceRemapperPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorServiceRemapper)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorServiceRemapperPtrOutput) ToEventPipelineProcessorServiceRemapperPtrOutput() EventPipelineProcessorServiceRemapperPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorServiceRemapperPtrOutput) ToEventPipelineProcessorServiceRemapperPtrOutputWithContext(ctx context.Context) EventPipelineProcessorServiceRemapperPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorServiceRemapperPtrOutput) Elem() EventPipelineProcessorServiceRemapperOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorServiceRemapper) EventPipelineProcessorServiceRemapper {
+		if v != nil {
+			return *v
+		}
+		var ret EventPipelineProcessorServiceRemapper
+		return ret
+	}).(EventPipelineProcessorServiceRemapperOutput)
+}
+
+// Whether the processor is enabled. Defaults to `false`.
+func (o EventPipelineProcessorServiceRemapperPtrOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorServiceRemapper) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+func (o EventPipelineProcessorServiceRemapperPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorServiceRemapper) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// List of source attributes, in order of precedence.
+func (o EventPipelineProcessorServiceRemapperPtrOutput) Sources() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorServiceRemapper) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Sources
+	}).(pulumi.StringArrayOutput)
+}
+
+type EventPipelineProcessorStatusRemapper struct {
+	// Whether the processor is enabled. Defaults to `false`.
+	IsEnabled *bool `pulumi:"isEnabled"`
+	// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+	Name *string `pulumi:"name"`
+	// List of source attributes, in order of precedence.
+	Sources []string `pulumi:"sources"`
+}
+
+// EventPipelineProcessorStatusRemapperInput is an input type that accepts EventPipelineProcessorStatusRemapperArgs and EventPipelineProcessorStatusRemapperOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorStatusRemapperInput` via:
+//
+//	EventPipelineProcessorStatusRemapperArgs{...}
+type EventPipelineProcessorStatusRemapperInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorStatusRemapperOutput() EventPipelineProcessorStatusRemapperOutput
+	ToEventPipelineProcessorStatusRemapperOutputWithContext(context.Context) EventPipelineProcessorStatusRemapperOutput
+}
+
+type EventPipelineProcessorStatusRemapperArgs struct {
+	// Whether the processor is enabled. Defaults to `false`.
+	IsEnabled pulumi.BoolPtrInput `pulumi:"isEnabled"`
+	// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// List of source attributes, in order of precedence.
+	Sources pulumi.StringArrayInput `pulumi:"sources"`
+}
+
+func (EventPipelineProcessorStatusRemapperArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorStatusRemapper)(nil)).Elem()
+}
+
+func (i EventPipelineProcessorStatusRemapperArgs) ToEventPipelineProcessorStatusRemapperOutput() EventPipelineProcessorStatusRemapperOutput {
+	return i.ToEventPipelineProcessorStatusRemapperOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorStatusRemapperArgs) ToEventPipelineProcessorStatusRemapperOutputWithContext(ctx context.Context) EventPipelineProcessorStatusRemapperOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorStatusRemapperOutput)
+}
+
+func (i EventPipelineProcessorStatusRemapperArgs) ToEventPipelineProcessorStatusRemapperPtrOutput() EventPipelineProcessorStatusRemapperPtrOutput {
+	return i.ToEventPipelineProcessorStatusRemapperPtrOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorStatusRemapperArgs) ToEventPipelineProcessorStatusRemapperPtrOutputWithContext(ctx context.Context) EventPipelineProcessorStatusRemapperPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorStatusRemapperOutput).ToEventPipelineProcessorStatusRemapperPtrOutputWithContext(ctx)
+}
+
+// EventPipelineProcessorStatusRemapperPtrInput is an input type that accepts EventPipelineProcessorStatusRemapperArgs, EventPipelineProcessorStatusRemapperPtr and EventPipelineProcessorStatusRemapperPtrOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorStatusRemapperPtrInput` via:
+//
+//	        EventPipelineProcessorStatusRemapperArgs{...}
+//
+//	or:
+//
+//	        nil
+type EventPipelineProcessorStatusRemapperPtrInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorStatusRemapperPtrOutput() EventPipelineProcessorStatusRemapperPtrOutput
+	ToEventPipelineProcessorStatusRemapperPtrOutputWithContext(context.Context) EventPipelineProcessorStatusRemapperPtrOutput
+}
+
+type eventPipelineProcessorStatusRemapperPtrType EventPipelineProcessorStatusRemapperArgs
+
+func EventPipelineProcessorStatusRemapperPtr(v *EventPipelineProcessorStatusRemapperArgs) EventPipelineProcessorStatusRemapperPtrInput {
+	return (*eventPipelineProcessorStatusRemapperPtrType)(v)
+}
+
+func (*eventPipelineProcessorStatusRemapperPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorStatusRemapper)(nil)).Elem()
+}
+
+func (i *eventPipelineProcessorStatusRemapperPtrType) ToEventPipelineProcessorStatusRemapperPtrOutput() EventPipelineProcessorStatusRemapperPtrOutput {
+	return i.ToEventPipelineProcessorStatusRemapperPtrOutputWithContext(context.Background())
+}
+
+func (i *eventPipelineProcessorStatusRemapperPtrType) ToEventPipelineProcessorStatusRemapperPtrOutputWithContext(ctx context.Context) EventPipelineProcessorStatusRemapperPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorStatusRemapperPtrOutput)
+}
+
+type EventPipelineProcessorStatusRemapperOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorStatusRemapperOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorStatusRemapper)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorStatusRemapperOutput) ToEventPipelineProcessorStatusRemapperOutput() EventPipelineProcessorStatusRemapperOutput {
+	return o
+}
+
+func (o EventPipelineProcessorStatusRemapperOutput) ToEventPipelineProcessorStatusRemapperOutputWithContext(ctx context.Context) EventPipelineProcessorStatusRemapperOutput {
+	return o
+}
+
+func (o EventPipelineProcessorStatusRemapperOutput) ToEventPipelineProcessorStatusRemapperPtrOutput() EventPipelineProcessorStatusRemapperPtrOutput {
+	return o.ToEventPipelineProcessorStatusRemapperPtrOutputWithContext(context.Background())
+}
+
+func (o EventPipelineProcessorStatusRemapperOutput) ToEventPipelineProcessorStatusRemapperPtrOutputWithContext(ctx context.Context) EventPipelineProcessorStatusRemapperPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EventPipelineProcessorStatusRemapper) *EventPipelineProcessorStatusRemapper {
+		return &v
+	}).(EventPipelineProcessorStatusRemapperPtrOutput)
+}
+
+// Whether the processor is enabled. Defaults to `false`.
+func (o EventPipelineProcessorStatusRemapperOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorStatusRemapper) *bool { return v.IsEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+func (o EventPipelineProcessorStatusRemapperOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorStatusRemapper) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// List of source attributes, in order of precedence.
+func (o EventPipelineProcessorStatusRemapperOutput) Sources() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v EventPipelineProcessorStatusRemapper) []string { return v.Sources }).(pulumi.StringArrayOutput)
+}
+
+type EventPipelineProcessorStatusRemapperPtrOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorStatusRemapperPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorStatusRemapper)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorStatusRemapperPtrOutput) ToEventPipelineProcessorStatusRemapperPtrOutput() EventPipelineProcessorStatusRemapperPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorStatusRemapperPtrOutput) ToEventPipelineProcessorStatusRemapperPtrOutputWithContext(ctx context.Context) EventPipelineProcessorStatusRemapperPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorStatusRemapperPtrOutput) Elem() EventPipelineProcessorStatusRemapperOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorStatusRemapper) EventPipelineProcessorStatusRemapper {
+		if v != nil {
+			return *v
+		}
+		var ret EventPipelineProcessorStatusRemapper
+		return ret
+	}).(EventPipelineProcessorStatusRemapperOutput)
+}
+
+// Whether the processor is enabled. Defaults to `false`.
+func (o EventPipelineProcessorStatusRemapperPtrOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorStatusRemapper) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+func (o EventPipelineProcessorStatusRemapperPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorStatusRemapper) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// List of source attributes, in order of precedence.
+func (o EventPipelineProcessorStatusRemapperPtrOutput) Sources() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorStatusRemapper) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Sources
+	}).(pulumi.StringArrayOutput)
+}
+
+type EventPipelineProcessorStringBuilderProcessor struct {
+	// Whether the processor is enabled. Defaults to `false`.
+	IsEnabled *bool `pulumi:"isEnabled"`
+	// If `true`, replaces all missing attributes in `template` with an empty string. If `false`, skips the operation when an attribute is missing. Defaults to `false`.
+	IsReplaceMissing *bool `pulumi:"isReplaceMissing"`
+	// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+	Name *string `pulumi:"name"`
+	// Name of the attribute that contains the result of the template.
+	Target string `pulumi:"target"`
+	// A formula with one or more attributes and raw text. At most 256 characters.
+	Template string `pulumi:"template"`
+}
+
+// EventPipelineProcessorStringBuilderProcessorInput is an input type that accepts EventPipelineProcessorStringBuilderProcessorArgs and EventPipelineProcessorStringBuilderProcessorOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorStringBuilderProcessorInput` via:
+//
+//	EventPipelineProcessorStringBuilderProcessorArgs{...}
+type EventPipelineProcessorStringBuilderProcessorInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorStringBuilderProcessorOutput() EventPipelineProcessorStringBuilderProcessorOutput
+	ToEventPipelineProcessorStringBuilderProcessorOutputWithContext(context.Context) EventPipelineProcessorStringBuilderProcessorOutput
+}
+
+type EventPipelineProcessorStringBuilderProcessorArgs struct {
+	// Whether the processor is enabled. Defaults to `false`.
+	IsEnabled pulumi.BoolPtrInput `pulumi:"isEnabled"`
+	// If `true`, replaces all missing attributes in `template` with an empty string. If `false`, skips the operation when an attribute is missing. Defaults to `false`.
+	IsReplaceMissing pulumi.BoolPtrInput `pulumi:"isReplaceMissing"`
+	// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Name of the attribute that contains the result of the template.
+	Target pulumi.StringInput `pulumi:"target"`
+	// A formula with one or more attributes and raw text. At most 256 characters.
+	Template pulumi.StringInput `pulumi:"template"`
+}
+
+func (EventPipelineProcessorStringBuilderProcessorArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorStringBuilderProcessor)(nil)).Elem()
+}
+
+func (i EventPipelineProcessorStringBuilderProcessorArgs) ToEventPipelineProcessorStringBuilderProcessorOutput() EventPipelineProcessorStringBuilderProcessorOutput {
+	return i.ToEventPipelineProcessorStringBuilderProcessorOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorStringBuilderProcessorArgs) ToEventPipelineProcessorStringBuilderProcessorOutputWithContext(ctx context.Context) EventPipelineProcessorStringBuilderProcessorOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorStringBuilderProcessorOutput)
+}
+
+func (i EventPipelineProcessorStringBuilderProcessorArgs) ToEventPipelineProcessorStringBuilderProcessorPtrOutput() EventPipelineProcessorStringBuilderProcessorPtrOutput {
+	return i.ToEventPipelineProcessorStringBuilderProcessorPtrOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorStringBuilderProcessorArgs) ToEventPipelineProcessorStringBuilderProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorStringBuilderProcessorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorStringBuilderProcessorOutput).ToEventPipelineProcessorStringBuilderProcessorPtrOutputWithContext(ctx)
+}
+
+// EventPipelineProcessorStringBuilderProcessorPtrInput is an input type that accepts EventPipelineProcessorStringBuilderProcessorArgs, EventPipelineProcessorStringBuilderProcessorPtr and EventPipelineProcessorStringBuilderProcessorPtrOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorStringBuilderProcessorPtrInput` via:
+//
+//	        EventPipelineProcessorStringBuilderProcessorArgs{...}
+//
+//	or:
+//
+//	        nil
+type EventPipelineProcessorStringBuilderProcessorPtrInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorStringBuilderProcessorPtrOutput() EventPipelineProcessorStringBuilderProcessorPtrOutput
+	ToEventPipelineProcessorStringBuilderProcessorPtrOutputWithContext(context.Context) EventPipelineProcessorStringBuilderProcessorPtrOutput
+}
+
+type eventPipelineProcessorStringBuilderProcessorPtrType EventPipelineProcessorStringBuilderProcessorArgs
+
+func EventPipelineProcessorStringBuilderProcessorPtr(v *EventPipelineProcessorStringBuilderProcessorArgs) EventPipelineProcessorStringBuilderProcessorPtrInput {
+	return (*eventPipelineProcessorStringBuilderProcessorPtrType)(v)
+}
+
+func (*eventPipelineProcessorStringBuilderProcessorPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorStringBuilderProcessor)(nil)).Elem()
+}
+
+func (i *eventPipelineProcessorStringBuilderProcessorPtrType) ToEventPipelineProcessorStringBuilderProcessorPtrOutput() EventPipelineProcessorStringBuilderProcessorPtrOutput {
+	return i.ToEventPipelineProcessorStringBuilderProcessorPtrOutputWithContext(context.Background())
+}
+
+func (i *eventPipelineProcessorStringBuilderProcessorPtrType) ToEventPipelineProcessorStringBuilderProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorStringBuilderProcessorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorStringBuilderProcessorPtrOutput)
+}
+
+type EventPipelineProcessorStringBuilderProcessorOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorStringBuilderProcessorOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorStringBuilderProcessor)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorStringBuilderProcessorOutput) ToEventPipelineProcessorStringBuilderProcessorOutput() EventPipelineProcessorStringBuilderProcessorOutput {
+	return o
+}
+
+func (o EventPipelineProcessorStringBuilderProcessorOutput) ToEventPipelineProcessorStringBuilderProcessorOutputWithContext(ctx context.Context) EventPipelineProcessorStringBuilderProcessorOutput {
+	return o
+}
+
+func (o EventPipelineProcessorStringBuilderProcessorOutput) ToEventPipelineProcessorStringBuilderProcessorPtrOutput() EventPipelineProcessorStringBuilderProcessorPtrOutput {
+	return o.ToEventPipelineProcessorStringBuilderProcessorPtrOutputWithContext(context.Background())
+}
+
+func (o EventPipelineProcessorStringBuilderProcessorOutput) ToEventPipelineProcessorStringBuilderProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorStringBuilderProcessorPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EventPipelineProcessorStringBuilderProcessor) *EventPipelineProcessorStringBuilderProcessor {
+		return &v
+	}).(EventPipelineProcessorStringBuilderProcessorPtrOutput)
+}
+
+// Whether the processor is enabled. Defaults to `false`.
+func (o EventPipelineProcessorStringBuilderProcessorOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorStringBuilderProcessor) *bool { return v.IsEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// If `true`, replaces all missing attributes in `template` with an empty string. If `false`, skips the operation when an attribute is missing. Defaults to `false`.
+func (o EventPipelineProcessorStringBuilderProcessorOutput) IsReplaceMissing() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorStringBuilderProcessor) *bool { return v.IsReplaceMissing }).(pulumi.BoolPtrOutput)
+}
+
+// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+func (o EventPipelineProcessorStringBuilderProcessorOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorStringBuilderProcessor) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Name of the attribute that contains the result of the template.
+func (o EventPipelineProcessorStringBuilderProcessorOutput) Target() pulumi.StringOutput {
+	return o.ApplyT(func(v EventPipelineProcessorStringBuilderProcessor) string { return v.Target }).(pulumi.StringOutput)
+}
+
+// A formula with one or more attributes and raw text. At most 256 characters.
+func (o EventPipelineProcessorStringBuilderProcessorOutput) Template() pulumi.StringOutput {
+	return o.ApplyT(func(v EventPipelineProcessorStringBuilderProcessor) string { return v.Template }).(pulumi.StringOutput)
+}
+
+type EventPipelineProcessorStringBuilderProcessorPtrOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorStringBuilderProcessorPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorStringBuilderProcessor)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorStringBuilderProcessorPtrOutput) ToEventPipelineProcessorStringBuilderProcessorPtrOutput() EventPipelineProcessorStringBuilderProcessorPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorStringBuilderProcessorPtrOutput) ToEventPipelineProcessorStringBuilderProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorStringBuilderProcessorPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorStringBuilderProcessorPtrOutput) Elem() EventPipelineProcessorStringBuilderProcessorOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorStringBuilderProcessor) EventPipelineProcessorStringBuilderProcessor {
+		if v != nil {
+			return *v
+		}
+		var ret EventPipelineProcessorStringBuilderProcessor
+		return ret
+	}).(EventPipelineProcessorStringBuilderProcessorOutput)
+}
+
+// Whether the processor is enabled. Defaults to `false`.
+func (o EventPipelineProcessorStringBuilderProcessorPtrOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorStringBuilderProcessor) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// If `true`, replaces all missing attributes in `template` with an empty string. If `false`, skips the operation when an attribute is missing. Defaults to `false`.
+func (o EventPipelineProcessorStringBuilderProcessorPtrOutput) IsReplaceMissing() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorStringBuilderProcessor) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsReplaceMissing
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+func (o EventPipelineProcessorStringBuilderProcessorPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorStringBuilderProcessor) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Name of the attribute that contains the result of the template.
+func (o EventPipelineProcessorStringBuilderProcessorPtrOutput) Target() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorStringBuilderProcessor) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Target
+	}).(pulumi.StringPtrOutput)
+}
+
+// A formula with one or more attributes and raw text. At most 256 characters.
+func (o EventPipelineProcessorStringBuilderProcessorPtrOutput) Template() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorStringBuilderProcessor) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Template
+	}).(pulumi.StringPtrOutput)
+}
+
+type EventPipelineProcessorVrlProcessor struct {
+	// Whether the processor is enabled. Defaults to `false`.
+	IsEnabled *bool `pulumi:"isEnabled"`
+	// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+	Name *string `pulumi:"name"`
+	// The VRL program to run against each matching event. At most 9997 bytes. Must contain a non-blank character.
+	Script string `pulumi:"script"`
+}
+
+// EventPipelineProcessorVrlProcessorInput is an input type that accepts EventPipelineProcessorVrlProcessorArgs and EventPipelineProcessorVrlProcessorOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorVrlProcessorInput` via:
+//
+//	EventPipelineProcessorVrlProcessorArgs{...}
+type EventPipelineProcessorVrlProcessorInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorVrlProcessorOutput() EventPipelineProcessorVrlProcessorOutput
+	ToEventPipelineProcessorVrlProcessorOutputWithContext(context.Context) EventPipelineProcessorVrlProcessorOutput
+}
+
+type EventPipelineProcessorVrlProcessorArgs struct {
+	// Whether the processor is enabled. Defaults to `false`.
+	IsEnabled pulumi.BoolPtrInput `pulumi:"isEnabled"`
+	// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// The VRL program to run against each matching event. At most 9997 bytes. Must contain a non-blank character.
+	Script pulumi.StringInput `pulumi:"script"`
+}
+
+func (EventPipelineProcessorVrlProcessorArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorVrlProcessor)(nil)).Elem()
+}
+
+func (i EventPipelineProcessorVrlProcessorArgs) ToEventPipelineProcessorVrlProcessorOutput() EventPipelineProcessorVrlProcessorOutput {
+	return i.ToEventPipelineProcessorVrlProcessorOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorVrlProcessorArgs) ToEventPipelineProcessorVrlProcessorOutputWithContext(ctx context.Context) EventPipelineProcessorVrlProcessorOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorVrlProcessorOutput)
+}
+
+func (i EventPipelineProcessorVrlProcessorArgs) ToEventPipelineProcessorVrlProcessorPtrOutput() EventPipelineProcessorVrlProcessorPtrOutput {
+	return i.ToEventPipelineProcessorVrlProcessorPtrOutputWithContext(context.Background())
+}
+
+func (i EventPipelineProcessorVrlProcessorArgs) ToEventPipelineProcessorVrlProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorVrlProcessorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorVrlProcessorOutput).ToEventPipelineProcessorVrlProcessorPtrOutputWithContext(ctx)
+}
+
+// EventPipelineProcessorVrlProcessorPtrInput is an input type that accepts EventPipelineProcessorVrlProcessorArgs, EventPipelineProcessorVrlProcessorPtr and EventPipelineProcessorVrlProcessorPtrOutput values.
+// You can construct a concrete instance of `EventPipelineProcessorVrlProcessorPtrInput` via:
+//
+//	        EventPipelineProcessorVrlProcessorArgs{...}
+//
+//	or:
+//
+//	        nil
+type EventPipelineProcessorVrlProcessorPtrInput interface {
+	pulumi.Input
+
+	ToEventPipelineProcessorVrlProcessorPtrOutput() EventPipelineProcessorVrlProcessorPtrOutput
+	ToEventPipelineProcessorVrlProcessorPtrOutputWithContext(context.Context) EventPipelineProcessorVrlProcessorPtrOutput
+}
+
+type eventPipelineProcessorVrlProcessorPtrType EventPipelineProcessorVrlProcessorArgs
+
+func EventPipelineProcessorVrlProcessorPtr(v *EventPipelineProcessorVrlProcessorArgs) EventPipelineProcessorVrlProcessorPtrInput {
+	return (*eventPipelineProcessorVrlProcessorPtrType)(v)
+}
+
+func (*eventPipelineProcessorVrlProcessorPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorVrlProcessor)(nil)).Elem()
+}
+
+func (i *eventPipelineProcessorVrlProcessorPtrType) ToEventPipelineProcessorVrlProcessorPtrOutput() EventPipelineProcessorVrlProcessorPtrOutput {
+	return i.ToEventPipelineProcessorVrlProcessorPtrOutputWithContext(context.Background())
+}
+
+func (i *eventPipelineProcessorVrlProcessorPtrType) ToEventPipelineProcessorVrlProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorVrlProcessorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EventPipelineProcessorVrlProcessorPtrOutput)
+}
+
+type EventPipelineProcessorVrlProcessorOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorVrlProcessorOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventPipelineProcessorVrlProcessor)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorVrlProcessorOutput) ToEventPipelineProcessorVrlProcessorOutput() EventPipelineProcessorVrlProcessorOutput {
+	return o
+}
+
+func (o EventPipelineProcessorVrlProcessorOutput) ToEventPipelineProcessorVrlProcessorOutputWithContext(ctx context.Context) EventPipelineProcessorVrlProcessorOutput {
+	return o
+}
+
+func (o EventPipelineProcessorVrlProcessorOutput) ToEventPipelineProcessorVrlProcessorPtrOutput() EventPipelineProcessorVrlProcessorPtrOutput {
+	return o.ToEventPipelineProcessorVrlProcessorPtrOutputWithContext(context.Background())
+}
+
+func (o EventPipelineProcessorVrlProcessorOutput) ToEventPipelineProcessorVrlProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorVrlProcessorPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EventPipelineProcessorVrlProcessor) *EventPipelineProcessorVrlProcessor {
+		return &v
+	}).(EventPipelineProcessorVrlProcessorPtrOutput)
+}
+
+// Whether the processor is enabled. Defaults to `false`.
+func (o EventPipelineProcessorVrlProcessorOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorVrlProcessor) *bool { return v.IsEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+func (o EventPipelineProcessorVrlProcessorOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EventPipelineProcessorVrlProcessor) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// The VRL program to run against each matching event. At most 9997 bytes. Must contain a non-blank character.
+func (o EventPipelineProcessorVrlProcessorOutput) Script() pulumi.StringOutput {
+	return o.ApplyT(func(v EventPipelineProcessorVrlProcessor) string { return v.Script }).(pulumi.StringOutput)
+}
+
+type EventPipelineProcessorVrlProcessorPtrOutput struct{ *pulumi.OutputState }
+
+func (EventPipelineProcessorVrlProcessorPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventPipelineProcessorVrlProcessor)(nil)).Elem()
+}
+
+func (o EventPipelineProcessorVrlProcessorPtrOutput) ToEventPipelineProcessorVrlProcessorPtrOutput() EventPipelineProcessorVrlProcessorPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorVrlProcessorPtrOutput) ToEventPipelineProcessorVrlProcessorPtrOutputWithContext(ctx context.Context) EventPipelineProcessorVrlProcessorPtrOutput {
+	return o
+}
+
+func (o EventPipelineProcessorVrlProcessorPtrOutput) Elem() EventPipelineProcessorVrlProcessorOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorVrlProcessor) EventPipelineProcessorVrlProcessor {
+		if v != nil {
+			return *v
+		}
+		var ret EventPipelineProcessorVrlProcessor
+		return ret
+	}).(EventPipelineProcessorVrlProcessorOutput)
+}
+
+// Whether the processor is enabled. Defaults to `false`.
+func (o EventPipelineProcessorVrlProcessorPtrOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorVrlProcessor) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+func (o EventPipelineProcessorVrlProcessorPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorVrlProcessor) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// The VRL program to run against each matching event. At most 9997 bytes. Must contain a non-blank character.
+func (o EventPipelineProcessorVrlProcessorPtrOutput) Script() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EventPipelineProcessorVrlProcessor) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Script
+	}).(pulumi.StringPtrOutput)
+}
+
+type FeatureFlagVariants struct {
+	// Server UUID of the variant. Preserved during in-place edits.
+	Id *string `pulumi:"id"`
+	// Unique, nonempty display name within the flag, at most 200 UTF-8 bytes.
+	Name string `pulumi:"name"`
+	// JSON-encoded variant value, typically jsonencode(...). JSON flags require an object. STRING values may be empty. Boolean values cannot change in place.
+	Value string `pulumi:"value"`
+}
+
+// FeatureFlagVariantsInput is an input type that accepts FeatureFlagVariantsArgs and FeatureFlagVariantsOutput values.
+// You can construct a concrete instance of `FeatureFlagVariantsInput` via:
+//
+//	FeatureFlagVariantsArgs{...}
+type FeatureFlagVariantsInput interface {
+	pulumi.Input
+
+	ToFeatureFlagVariantsOutput() FeatureFlagVariantsOutput
+	ToFeatureFlagVariantsOutputWithContext(context.Context) FeatureFlagVariantsOutput
+}
+
+type FeatureFlagVariantsArgs struct {
+	// Server UUID of the variant. Preserved during in-place edits.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// Unique, nonempty display name within the flag, at most 200 UTF-8 bytes.
+	Name pulumi.StringInput `pulumi:"name"`
+	// JSON-encoded variant value, typically jsonencode(...). JSON flags require an object. STRING values may be empty. Boolean values cannot change in place.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (FeatureFlagVariantsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FeatureFlagVariants)(nil)).Elem()
+}
+
+func (i FeatureFlagVariantsArgs) ToFeatureFlagVariantsOutput() FeatureFlagVariantsOutput {
+	return i.ToFeatureFlagVariantsOutputWithContext(context.Background())
+}
+
+func (i FeatureFlagVariantsArgs) ToFeatureFlagVariantsOutputWithContext(ctx context.Context) FeatureFlagVariantsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FeatureFlagVariantsOutput)
+}
+
+// FeatureFlagVariantsMapInput is an input type that accepts FeatureFlagVariantsMap and FeatureFlagVariantsMapOutput values.
+// You can construct a concrete instance of `FeatureFlagVariantsMapInput` via:
+//
+//	FeatureFlagVariantsMap{ "key": FeatureFlagVariantsArgs{...} }
+type FeatureFlagVariantsMapInput interface {
+	pulumi.Input
+
+	ToFeatureFlagVariantsMapOutput() FeatureFlagVariantsMapOutput
+	ToFeatureFlagVariantsMapOutputWithContext(context.Context) FeatureFlagVariantsMapOutput
+}
+
+type FeatureFlagVariantsMap map[string]FeatureFlagVariantsInput
+
+func (FeatureFlagVariantsMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]FeatureFlagVariants)(nil)).Elem()
+}
+
+func (i FeatureFlagVariantsMap) ToFeatureFlagVariantsMapOutput() FeatureFlagVariantsMapOutput {
+	return i.ToFeatureFlagVariantsMapOutputWithContext(context.Background())
+}
+
+func (i FeatureFlagVariantsMap) ToFeatureFlagVariantsMapOutputWithContext(ctx context.Context) FeatureFlagVariantsMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FeatureFlagVariantsMapOutput)
+}
+
+type FeatureFlagVariantsOutput struct{ *pulumi.OutputState }
+
+func (FeatureFlagVariantsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FeatureFlagVariants)(nil)).Elem()
+}
+
+func (o FeatureFlagVariantsOutput) ToFeatureFlagVariantsOutput() FeatureFlagVariantsOutput {
+	return o
+}
+
+func (o FeatureFlagVariantsOutput) ToFeatureFlagVariantsOutputWithContext(ctx context.Context) FeatureFlagVariantsOutput {
+	return o
+}
+
+// Server UUID of the variant. Preserved during in-place edits.
+func (o FeatureFlagVariantsOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FeatureFlagVariants) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// Unique, nonempty display name within the flag, at most 200 UTF-8 bytes.
+func (o FeatureFlagVariantsOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v FeatureFlagVariants) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// JSON-encoded variant value, typically jsonencode(...). JSON flags require an object. STRING values may be empty. Boolean values cannot change in place.
+func (o FeatureFlagVariantsOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v FeatureFlagVariants) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type FeatureFlagVariantsMapOutput struct{ *pulumi.OutputState }
+
+func (FeatureFlagVariantsMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]FeatureFlagVariants)(nil)).Elem()
+}
+
+func (o FeatureFlagVariantsMapOutput) ToFeatureFlagVariantsMapOutput() FeatureFlagVariantsMapOutput {
+	return o
+}
+
+func (o FeatureFlagVariantsMapOutput) ToFeatureFlagVariantsMapOutputWithContext(ctx context.Context) FeatureFlagVariantsMapOutput {
+	return o
+}
+
+func (o FeatureFlagVariantsMapOutput) MapIndex(k pulumi.StringInput) FeatureFlagVariantsOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) FeatureFlagVariants {
+		return vs[0].(map[string]FeatureFlagVariants)[vs[1].(string)]
+	}).(FeatureFlagVariantsOutput)
+}
+
+type FleetAccessScopeFeatures struct {
+	// Whether the scope governs configuration deployments. Defaults to `false`.
+	Configure *bool `pulumi:"configure"`
+	// Whether the scope governs Agent upgrade deployments. Defaults to `false`.
+	Upgrade *bool `pulumi:"upgrade"`
+}
+
+// FleetAccessScopeFeaturesInput is an input type that accepts FleetAccessScopeFeaturesArgs and FleetAccessScopeFeaturesOutput values.
+// You can construct a concrete instance of `FleetAccessScopeFeaturesInput` via:
+//
+//	FleetAccessScopeFeaturesArgs{...}
+type FleetAccessScopeFeaturesInput interface {
+	pulumi.Input
+
+	ToFleetAccessScopeFeaturesOutput() FleetAccessScopeFeaturesOutput
+	ToFleetAccessScopeFeaturesOutputWithContext(context.Context) FleetAccessScopeFeaturesOutput
+}
+
+type FleetAccessScopeFeaturesArgs struct {
+	// Whether the scope governs configuration deployments. Defaults to `false`.
+	Configure pulumi.BoolPtrInput `pulumi:"configure"`
+	// Whether the scope governs Agent upgrade deployments. Defaults to `false`.
+	Upgrade pulumi.BoolPtrInput `pulumi:"upgrade"`
+}
+
+func (FleetAccessScopeFeaturesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FleetAccessScopeFeatures)(nil)).Elem()
+}
+
+func (i FleetAccessScopeFeaturesArgs) ToFleetAccessScopeFeaturesOutput() FleetAccessScopeFeaturesOutput {
+	return i.ToFleetAccessScopeFeaturesOutputWithContext(context.Background())
+}
+
+func (i FleetAccessScopeFeaturesArgs) ToFleetAccessScopeFeaturesOutputWithContext(ctx context.Context) FleetAccessScopeFeaturesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FleetAccessScopeFeaturesOutput)
+}
+
+func (i FleetAccessScopeFeaturesArgs) ToFleetAccessScopeFeaturesPtrOutput() FleetAccessScopeFeaturesPtrOutput {
+	return i.ToFleetAccessScopeFeaturesPtrOutputWithContext(context.Background())
+}
+
+func (i FleetAccessScopeFeaturesArgs) ToFleetAccessScopeFeaturesPtrOutputWithContext(ctx context.Context) FleetAccessScopeFeaturesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FleetAccessScopeFeaturesOutput).ToFleetAccessScopeFeaturesPtrOutputWithContext(ctx)
+}
+
+// FleetAccessScopeFeaturesPtrInput is an input type that accepts FleetAccessScopeFeaturesArgs, FleetAccessScopeFeaturesPtr and FleetAccessScopeFeaturesPtrOutput values.
+// You can construct a concrete instance of `FleetAccessScopeFeaturesPtrInput` via:
+//
+//	        FleetAccessScopeFeaturesArgs{...}
+//
+//	or:
+//
+//	        nil
+type FleetAccessScopeFeaturesPtrInput interface {
+	pulumi.Input
+
+	ToFleetAccessScopeFeaturesPtrOutput() FleetAccessScopeFeaturesPtrOutput
+	ToFleetAccessScopeFeaturesPtrOutputWithContext(context.Context) FleetAccessScopeFeaturesPtrOutput
+}
+
+type fleetAccessScopeFeaturesPtrType FleetAccessScopeFeaturesArgs
+
+func FleetAccessScopeFeaturesPtr(v *FleetAccessScopeFeaturesArgs) FleetAccessScopeFeaturesPtrInput {
+	return (*fleetAccessScopeFeaturesPtrType)(v)
+}
+
+func (*fleetAccessScopeFeaturesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FleetAccessScopeFeatures)(nil)).Elem()
+}
+
+func (i *fleetAccessScopeFeaturesPtrType) ToFleetAccessScopeFeaturesPtrOutput() FleetAccessScopeFeaturesPtrOutput {
+	return i.ToFleetAccessScopeFeaturesPtrOutputWithContext(context.Background())
+}
+
+func (i *fleetAccessScopeFeaturesPtrType) ToFleetAccessScopeFeaturesPtrOutputWithContext(ctx context.Context) FleetAccessScopeFeaturesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FleetAccessScopeFeaturesPtrOutput)
+}
+
+type FleetAccessScopeFeaturesOutput struct{ *pulumi.OutputState }
+
+func (FleetAccessScopeFeaturesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FleetAccessScopeFeatures)(nil)).Elem()
+}
+
+func (o FleetAccessScopeFeaturesOutput) ToFleetAccessScopeFeaturesOutput() FleetAccessScopeFeaturesOutput {
+	return o
+}
+
+func (o FleetAccessScopeFeaturesOutput) ToFleetAccessScopeFeaturesOutputWithContext(ctx context.Context) FleetAccessScopeFeaturesOutput {
+	return o
+}
+
+func (o FleetAccessScopeFeaturesOutput) ToFleetAccessScopeFeaturesPtrOutput() FleetAccessScopeFeaturesPtrOutput {
+	return o.ToFleetAccessScopeFeaturesPtrOutputWithContext(context.Background())
+}
+
+func (o FleetAccessScopeFeaturesOutput) ToFleetAccessScopeFeaturesPtrOutputWithContext(ctx context.Context) FleetAccessScopeFeaturesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FleetAccessScopeFeatures) *FleetAccessScopeFeatures {
+		return &v
+	}).(FleetAccessScopeFeaturesPtrOutput)
+}
+
+// Whether the scope governs configuration deployments. Defaults to `false`.
+func (o FleetAccessScopeFeaturesOutput) Configure() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v FleetAccessScopeFeatures) *bool { return v.Configure }).(pulumi.BoolPtrOutput)
+}
+
+// Whether the scope governs Agent upgrade deployments. Defaults to `false`.
+func (o FleetAccessScopeFeaturesOutput) Upgrade() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v FleetAccessScopeFeatures) *bool { return v.Upgrade }).(pulumi.BoolPtrOutput)
+}
+
+type FleetAccessScopeFeaturesPtrOutput struct{ *pulumi.OutputState }
+
+func (FleetAccessScopeFeaturesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FleetAccessScopeFeatures)(nil)).Elem()
+}
+
+func (o FleetAccessScopeFeaturesPtrOutput) ToFleetAccessScopeFeaturesPtrOutput() FleetAccessScopeFeaturesPtrOutput {
+	return o
+}
+
+func (o FleetAccessScopeFeaturesPtrOutput) ToFleetAccessScopeFeaturesPtrOutputWithContext(ctx context.Context) FleetAccessScopeFeaturesPtrOutput {
+	return o
+}
+
+func (o FleetAccessScopeFeaturesPtrOutput) Elem() FleetAccessScopeFeaturesOutput {
+	return o.ApplyT(func(v *FleetAccessScopeFeatures) FleetAccessScopeFeatures {
+		if v != nil {
+			return *v
+		}
+		var ret FleetAccessScopeFeatures
+		return ret
+	}).(FleetAccessScopeFeaturesOutput)
+}
+
+// Whether the scope governs configuration deployments. Defaults to `false`.
+func (o FleetAccessScopeFeaturesPtrOutput) Configure() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *FleetAccessScopeFeatures) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Configure
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether the scope governs Agent upgrade deployments. Defaults to `false`.
+func (o FleetAccessScopeFeaturesPtrOutput) Upgrade() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *FleetAccessScopeFeatures) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Upgrade
+	}).(pulumi.BoolPtrOutput)
+}
+
 type FleetScheduleRule struct {
 	// Days when the schedule may run. Valid values are `Mon`, `Tue`, `Wed`, `Thu`, `Fri`, `Sat`, and `Sun`.
 	DaysOfWeeks []string `pulumi:"daysOfWeeks"`
@@ -29995,6 +33568,181 @@ func (o MonitorNotificationRuleConditionalRecipientsConditionArrayOutput) Index(
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) MonitorNotificationRuleConditionalRecipientsCondition {
 		return vs[0].([]MonitorNotificationRuleConditionalRecipientsCondition)[vs[1].(int)]
 	}).(MonitorNotificationRuleConditionalRecipientsConditionOutput)
+}
+
+type MonitorNotificationRuleDynamicRecipients struct {
+	// The notification channel types to route to. Each channel type must already be set up for the organization. When omitted, notifications are routed to all channel types, including channel types set up later.
+	ChannelTypes []string `pulumi:"channelTypes"`
+	// Recipients to notify when no owner can be resolved from the alert. Uses the same format as the monitor `message` field. Must not start with an '@'.
+	FallbackRecipients []string `pulumi:"fallbackRecipients"`
+	// How owners are resolved: `team` routes to the teams in the alert's `team` tag, and `service` routes to the owners of the service in the alert's `service` tag. Valid values are `team`, `service`.
+	Type string `pulumi:"type"`
+}
+
+// MonitorNotificationRuleDynamicRecipientsInput is an input type that accepts MonitorNotificationRuleDynamicRecipientsArgs and MonitorNotificationRuleDynamicRecipientsOutput values.
+// You can construct a concrete instance of `MonitorNotificationRuleDynamicRecipientsInput` via:
+//
+//	MonitorNotificationRuleDynamicRecipientsArgs{...}
+type MonitorNotificationRuleDynamicRecipientsInput interface {
+	pulumi.Input
+
+	ToMonitorNotificationRuleDynamicRecipientsOutput() MonitorNotificationRuleDynamicRecipientsOutput
+	ToMonitorNotificationRuleDynamicRecipientsOutputWithContext(context.Context) MonitorNotificationRuleDynamicRecipientsOutput
+}
+
+type MonitorNotificationRuleDynamicRecipientsArgs struct {
+	// The notification channel types to route to. Each channel type must already be set up for the organization. When omitted, notifications are routed to all channel types, including channel types set up later.
+	ChannelTypes pulumi.StringArrayInput `pulumi:"channelTypes"`
+	// Recipients to notify when no owner can be resolved from the alert. Uses the same format as the monitor `message` field. Must not start with an '@'.
+	FallbackRecipients pulumi.StringArrayInput `pulumi:"fallbackRecipients"`
+	// How owners are resolved: `team` routes to the teams in the alert's `team` tag, and `service` routes to the owners of the service in the alert's `service` tag. Valid values are `team`, `service`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (MonitorNotificationRuleDynamicRecipientsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MonitorNotificationRuleDynamicRecipients)(nil)).Elem()
+}
+
+func (i MonitorNotificationRuleDynamicRecipientsArgs) ToMonitorNotificationRuleDynamicRecipientsOutput() MonitorNotificationRuleDynamicRecipientsOutput {
+	return i.ToMonitorNotificationRuleDynamicRecipientsOutputWithContext(context.Background())
+}
+
+func (i MonitorNotificationRuleDynamicRecipientsArgs) ToMonitorNotificationRuleDynamicRecipientsOutputWithContext(ctx context.Context) MonitorNotificationRuleDynamicRecipientsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitorNotificationRuleDynamicRecipientsOutput)
+}
+
+func (i MonitorNotificationRuleDynamicRecipientsArgs) ToMonitorNotificationRuleDynamicRecipientsPtrOutput() MonitorNotificationRuleDynamicRecipientsPtrOutput {
+	return i.ToMonitorNotificationRuleDynamicRecipientsPtrOutputWithContext(context.Background())
+}
+
+func (i MonitorNotificationRuleDynamicRecipientsArgs) ToMonitorNotificationRuleDynamicRecipientsPtrOutputWithContext(ctx context.Context) MonitorNotificationRuleDynamicRecipientsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitorNotificationRuleDynamicRecipientsOutput).ToMonitorNotificationRuleDynamicRecipientsPtrOutputWithContext(ctx)
+}
+
+// MonitorNotificationRuleDynamicRecipientsPtrInput is an input type that accepts MonitorNotificationRuleDynamicRecipientsArgs, MonitorNotificationRuleDynamicRecipientsPtr and MonitorNotificationRuleDynamicRecipientsPtrOutput values.
+// You can construct a concrete instance of `MonitorNotificationRuleDynamicRecipientsPtrInput` via:
+//
+//	        MonitorNotificationRuleDynamicRecipientsArgs{...}
+//
+//	or:
+//
+//	        nil
+type MonitorNotificationRuleDynamicRecipientsPtrInput interface {
+	pulumi.Input
+
+	ToMonitorNotificationRuleDynamicRecipientsPtrOutput() MonitorNotificationRuleDynamicRecipientsPtrOutput
+	ToMonitorNotificationRuleDynamicRecipientsPtrOutputWithContext(context.Context) MonitorNotificationRuleDynamicRecipientsPtrOutput
+}
+
+type monitorNotificationRuleDynamicRecipientsPtrType MonitorNotificationRuleDynamicRecipientsArgs
+
+func MonitorNotificationRuleDynamicRecipientsPtr(v *MonitorNotificationRuleDynamicRecipientsArgs) MonitorNotificationRuleDynamicRecipientsPtrInput {
+	return (*monitorNotificationRuleDynamicRecipientsPtrType)(v)
+}
+
+func (*monitorNotificationRuleDynamicRecipientsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**MonitorNotificationRuleDynamicRecipients)(nil)).Elem()
+}
+
+func (i *monitorNotificationRuleDynamicRecipientsPtrType) ToMonitorNotificationRuleDynamicRecipientsPtrOutput() MonitorNotificationRuleDynamicRecipientsPtrOutput {
+	return i.ToMonitorNotificationRuleDynamicRecipientsPtrOutputWithContext(context.Background())
+}
+
+func (i *monitorNotificationRuleDynamicRecipientsPtrType) ToMonitorNotificationRuleDynamicRecipientsPtrOutputWithContext(ctx context.Context) MonitorNotificationRuleDynamicRecipientsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitorNotificationRuleDynamicRecipientsPtrOutput)
+}
+
+type MonitorNotificationRuleDynamicRecipientsOutput struct{ *pulumi.OutputState }
+
+func (MonitorNotificationRuleDynamicRecipientsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MonitorNotificationRuleDynamicRecipients)(nil)).Elem()
+}
+
+func (o MonitorNotificationRuleDynamicRecipientsOutput) ToMonitorNotificationRuleDynamicRecipientsOutput() MonitorNotificationRuleDynamicRecipientsOutput {
+	return o
+}
+
+func (o MonitorNotificationRuleDynamicRecipientsOutput) ToMonitorNotificationRuleDynamicRecipientsOutputWithContext(ctx context.Context) MonitorNotificationRuleDynamicRecipientsOutput {
+	return o
+}
+
+func (o MonitorNotificationRuleDynamicRecipientsOutput) ToMonitorNotificationRuleDynamicRecipientsPtrOutput() MonitorNotificationRuleDynamicRecipientsPtrOutput {
+	return o.ToMonitorNotificationRuleDynamicRecipientsPtrOutputWithContext(context.Background())
+}
+
+func (o MonitorNotificationRuleDynamicRecipientsOutput) ToMonitorNotificationRuleDynamicRecipientsPtrOutputWithContext(ctx context.Context) MonitorNotificationRuleDynamicRecipientsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MonitorNotificationRuleDynamicRecipients) *MonitorNotificationRuleDynamicRecipients {
+		return &v
+	}).(MonitorNotificationRuleDynamicRecipientsPtrOutput)
+}
+
+// The notification channel types to route to. Each channel type must already be set up for the organization. When omitted, notifications are routed to all channel types, including channel types set up later.
+func (o MonitorNotificationRuleDynamicRecipientsOutput) ChannelTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v MonitorNotificationRuleDynamicRecipients) []string { return v.ChannelTypes }).(pulumi.StringArrayOutput)
+}
+
+// Recipients to notify when no owner can be resolved from the alert. Uses the same format as the monitor `message` field. Must not start with an '@'.
+func (o MonitorNotificationRuleDynamicRecipientsOutput) FallbackRecipients() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v MonitorNotificationRuleDynamicRecipients) []string { return v.FallbackRecipients }).(pulumi.StringArrayOutput)
+}
+
+// How owners are resolved: `team` routes to the teams in the alert's `team` tag, and `service` routes to the owners of the service in the alert's `service` tag. Valid values are `team`, `service`.
+func (o MonitorNotificationRuleDynamicRecipientsOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v MonitorNotificationRuleDynamicRecipients) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type MonitorNotificationRuleDynamicRecipientsPtrOutput struct{ *pulumi.OutputState }
+
+func (MonitorNotificationRuleDynamicRecipientsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MonitorNotificationRuleDynamicRecipients)(nil)).Elem()
+}
+
+func (o MonitorNotificationRuleDynamicRecipientsPtrOutput) ToMonitorNotificationRuleDynamicRecipientsPtrOutput() MonitorNotificationRuleDynamicRecipientsPtrOutput {
+	return o
+}
+
+func (o MonitorNotificationRuleDynamicRecipientsPtrOutput) ToMonitorNotificationRuleDynamicRecipientsPtrOutputWithContext(ctx context.Context) MonitorNotificationRuleDynamicRecipientsPtrOutput {
+	return o
+}
+
+func (o MonitorNotificationRuleDynamicRecipientsPtrOutput) Elem() MonitorNotificationRuleDynamicRecipientsOutput {
+	return o.ApplyT(func(v *MonitorNotificationRuleDynamicRecipients) MonitorNotificationRuleDynamicRecipients {
+		if v != nil {
+			return *v
+		}
+		var ret MonitorNotificationRuleDynamicRecipients
+		return ret
+	}).(MonitorNotificationRuleDynamicRecipientsOutput)
+}
+
+// The notification channel types to route to. Each channel type must already be set up for the organization. When omitted, notifications are routed to all channel types, including channel types set up later.
+func (o MonitorNotificationRuleDynamicRecipientsPtrOutput) ChannelTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *MonitorNotificationRuleDynamicRecipients) []string {
+		if v == nil {
+			return nil
+		}
+		return v.ChannelTypes
+	}).(pulumi.StringArrayOutput)
+}
+
+// Recipients to notify when no owner can be resolved from the alert. Uses the same format as the monitor `message` field. Must not start with an '@'.
+func (o MonitorNotificationRuleDynamicRecipientsPtrOutput) FallbackRecipients() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *MonitorNotificationRuleDynamicRecipients) []string {
+		if v == nil {
+			return nil
+		}
+		return v.FallbackRecipients
+	}).(pulumi.StringArrayOutput)
+}
+
+// How owners are resolved: `team` routes to the teams in the alert's `team` tag, and `service` routes to the owners of the service in the alert's `service` tag. Valid values are `team`, `service`.
+func (o MonitorNotificationRuleDynamicRecipientsPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MonitorNotificationRuleDynamicRecipients) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Type
+	}).(pulumi.StringPtrOutput)
 }
 
 type MonitorNotificationRuleFilter struct {
@@ -80448,2800 +84196,6 @@ func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameFieldsFieldArray
 	}).(ObservabilityPipelineConfigProcessorGroupProcessorRenameFieldsFieldOutput)
 }
 
-type ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTags struct {
-	// A list of rename rules. Up to 15 tags may be defined.
-	Tags []ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTag `pulumi:"tags"`
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs and ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs{...}
-type ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs struct {
-	// A list of rename rules. Up to 15 tags may be defined.
-	Tags ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayInput `pulumi:"tags"`
-}
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTags)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput)
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput).ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutputWithContext(ctx)
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs, ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtr and ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrInput` via:
-//
-//	        ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs{...}
-//
-//	or:
-//
-//	        nil
-type ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput
-}
-
-type observabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrType ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs
-
-func ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtr(v *ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrInput {
-	return (*observabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrType)(v)
-}
-
-func (*observabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTags)(nil)).Elem()
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutputWithContext(context.Background())
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTags)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput {
-	return o.ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutputWithContext(context.Background())
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTags) *ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTags {
-		return &v
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput)
-}
-
-// A list of rename rules. Up to 15 tags may be defined.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput) Tags() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTags) []ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTag {
-		return v.Tags
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTags)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTags) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTags {
-		if v != nil {
-			return *v
-		}
-		var ret ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTags
-		return ret
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput)
-}
-
-// A list of rename rules. Up to 15 tags may be defined.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput) Tags() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTags) []ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTag {
-		if v == nil {
-			return nil
-		}
-		return v.Tags
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTag struct {
-	// The new tag key to assign in place of the original.
-	RenameTo string `pulumi:"renameTo"`
-	// The original tag key on the metric event.
-	Tag string `pulumi:"tag"`
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArgs and ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArgs{...}
-type ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArgs struct {
-	// The new tag key to assign in place of the original.
-	RenameTo pulumi.StringInput `pulumi:"renameTo"`
-	// The original tag key on the metric event.
-	Tag pulumi.StringInput `pulumi:"tag"`
-}
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTag)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArgs) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArgs) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput)
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArray and ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArray{ ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArgs{...} }
-type ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArray []ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagInput
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTag)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArray) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArray) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTag)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput {
-	return o
-}
-
-// The new tag key to assign in place of the original.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput) RenameTo() pulumi.StringOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTag) string {
-		return v.RenameTo
-	}).(pulumi.StringOutput)
-}
-
-// The original tag key on the metric event.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput) Tag() pulumi.StringOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTag) string { return v.Tag }).(pulumi.StringOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTag)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput) Index(i pulumi.IntInput) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTag {
-		return vs[0].([]ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTag)[vs[1].(int)]
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSample struct {
-	// Optional list of fields to group events by. Each group is sampled independently.
-	GroupBies []string `pulumi:"groupBies"`
-	// The percentage of logs to sample.
-	Percentage float64 `pulumi:"percentage"`
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSampleInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs and ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSampleInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs{...}
-type ObservabilityPipelineConfigProcessorGroupProcessorSampleInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSampleOutput() ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSampleOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs struct {
-	// Optional list of fields to group events by. Each group is sampled independently.
-	GroupBies pulumi.StringArrayInput `pulumi:"groupBies"`
-	// The percentage of logs to sample.
-	Percentage pulumi.Float64Input `pulumi:"percentage"`
-}
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSample)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSampleOutput() ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSampleOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSampleOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput)
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput).ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutputWithContext(ctx)
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs, ObservabilityPipelineConfigProcessorGroupProcessorSamplePtr and ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrInput` via:
-//
-//	        ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs{...}
-//
-//	or:
-//
-//	        nil
-type ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput
-}
-
-type observabilityPipelineConfigProcessorGroupProcessorSamplePtrType ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs
-
-func ObservabilityPipelineConfigProcessorGroupProcessorSamplePtr(v *ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs) ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrInput {
-	return (*observabilityPipelineConfigProcessorGroupProcessorSamplePtrType)(v)
-}
-
-func (*observabilityPipelineConfigProcessorGroupProcessorSamplePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSample)(nil)).Elem()
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorSamplePtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutputWithContext(context.Background())
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorSamplePtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSample)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSampleOutput() ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSampleOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput {
-	return o.ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutputWithContext(context.Background())
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorSample) *ObservabilityPipelineConfigProcessorGroupProcessorSample {
-		return &v
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput)
-}
-
-// Optional list of fields to group events by. Each group is sampled independently.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput) GroupBies() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSample) []string { return v.GroupBies }).(pulumi.StringArrayOutput)
-}
-
-// The percentage of logs to sample.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput) Percentage() pulumi.Float64Output {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSample) float64 { return v.Percentage }).(pulumi.Float64Output)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSample)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSample) ObservabilityPipelineConfigProcessorGroupProcessorSample {
-		if v != nil {
-			return *v
-		}
-		var ret ObservabilityPipelineConfigProcessorGroupProcessorSample
-		return ret
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput)
-}
-
-// Optional list of fields to group events by. Each group is sampled independently.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput) GroupBies() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSample) []string {
-		if v == nil {
-			return nil
-		}
-		return v.GroupBies
-	}).(pulumi.StringArrayOutput)
-}
-
-// The percentage of logs to sample.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput) Percentage() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSample) *float64 {
-		if v == nil {
-			return nil
-		}
-		return &v.Percentage
-	}).(pulumi.Float64PtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScanner struct {
-	// A list of rules for identifying and acting on sensitive data patterns.
-	Rules []ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule `pulumi:"rules"`
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs{...}
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs struct {
-	// A list of rules for identifying and acting on sensitive data patterns.
-	Rules ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayInput `pulumi:"rules"`
-}
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScanner)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput)
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput).ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutputWithContext(ctx)
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs, ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtr and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrInput` via:
-//
-//	        ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs{...}
-//
-//	or:
-//
-//	        nil
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput
-}
-
-type observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrType ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs
-
-func ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtr(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrInput {
-	return (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrType)(v)
-}
-
-func (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScanner)(nil)).Elem()
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutputWithContext(context.Background())
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScanner)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput {
-	return o.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutputWithContext(context.Background())
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScanner) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScanner {
-		return &v
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput)
-}
-
-// A list of rules for identifying and acting on sensitive data patterns.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput) Rules() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScanner) []ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule {
-		return v.Rules
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScanner)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScanner) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScanner {
-		if v != nil {
-			return *v
-		}
-		var ret ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScanner
-		return ret
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput)
-}
-
-// A list of rules for identifying and acting on sensitive data patterns.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput) Rules() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScanner) []ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule {
-		if v == nil {
-			return nil
-		}
-		return v.Rules
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule struct {
-	// Keyword-based proximity matching for sensitive data.
-	KeywordOptions *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions `pulumi:"keywordOptions"`
-	// A name identifying the rule.
-	Name string `pulumi:"name"`
-	// The action to take when a sensitive value is found.
-	OnMatch ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatch `pulumi:"onMatch"`
-	// Pattern detection configuration for identifying sensitive data using either a custom regex or a library reference.
-	Pattern ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePattern `pulumi:"pattern"`
-	// Field-level targeting options that determine where the scanner should operate.
-	Scope ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScope `pulumi:"scope"`
-	// Tags assigned to this rule for filtering and classification.
-	Tags []string `pulumi:"tags"`
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArgs and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArgs{...}
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArgs struct {
-	// Keyword-based proximity matching for sensitive data.
-	KeywordOptions ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrInput `pulumi:"keywordOptions"`
-	// A name identifying the rule.
-	Name pulumi.StringInput `pulumi:"name"`
-	// The action to take when a sensitive value is found.
-	OnMatch ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchInput `pulumi:"onMatch"`
-	// Pattern detection configuration for identifying sensitive data using either a custom regex or a library reference.
-	Pattern ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternInput `pulumi:"pattern"`
-	// Field-level targeting options that determine where the scanner should operate.
-	Scope ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInput `pulumi:"scope"`
-	// Tags assigned to this rule for filtering and classification.
-	Tags pulumi.StringArrayInput `pulumi:"tags"`
-}
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput)
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArray and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArray{ ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArgs{...} }
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArray []ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleInput
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArray) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArray) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput {
-	return o
-}
-
-// Keyword-based proximity matching for sensitive data.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput) KeywordOptions() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions {
-		return v.KeywordOptions
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput)
-}
-
-// A name identifying the rule.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule) string {
-		return v.Name
-	}).(pulumi.StringOutput)
-}
-
-// The action to take when a sensitive value is found.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput) OnMatch() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatch {
-		return v.OnMatch
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput)
-}
-
-// Pattern detection configuration for identifying sensitive data using either a custom regex or a library reference.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput) Pattern() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePattern {
-		return v.Pattern
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput)
-}
-
-// Field-level targeting options that determine where the scanner should operate.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput) Scope() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScope {
-		return v.Scope
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput)
-}
-
-// Tags assigned to this rule for filtering and classification.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput) Tags() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule) []string {
-		return v.Tags
-	}).(pulumi.StringArrayOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput) Index(i pulumi.IntInput) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule {
-		return vs[0].([]ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule)[vs[1].(int)]
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions struct {
-	// A list of keywords to match near the sensitive pattern.
-	Keywords []string `pulumi:"keywords"`
-	// Maximum number of tokens between a keyword and a sensitive value match.
-	Proximity *int `pulumi:"proximity"`
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs{...}
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs struct {
-	// A list of keywords to match near the sensitive pattern.
-	Keywords pulumi.StringArrayInput `pulumi:"keywords"`
-	// Maximum number of tokens between a keyword and a sensitive value match.
-	Proximity pulumi.IntPtrInput `pulumi:"proximity"`
-}
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput)
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput).ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutputWithContext(ctx)
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs, ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtr and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrInput` via:
-//
-//	        ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs{...}
-//
-//	or:
-//
-//	        nil
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput
-}
-
-type observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrType ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs
-
-func ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtr(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrInput {
-	return (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrType)(v)
-}
-
-func (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions)(nil)).Elem()
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutputWithContext(context.Background())
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput {
-	return o.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutputWithContext(context.Background())
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions {
-		return &v
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput)
-}
-
-// A list of keywords to match near the sensitive pattern.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput) Keywords() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions) []string {
-		return v.Keywords
-	}).(pulumi.StringArrayOutput)
-}
-
-// Maximum number of tokens between a keyword and a sensitive value match.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput) Proximity() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions) *int {
-		return v.Proximity
-	}).(pulumi.IntPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions {
-		if v != nil {
-			return *v
-		}
-		var ret ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions
-		return ret
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput)
-}
-
-// A list of keywords to match near the sensitive pattern.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput) Keywords() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions) []string {
-		if v == nil {
-			return nil
-		}
-		return v.Keywords
-	}).(pulumi.StringArrayOutput)
-}
-
-// Maximum number of tokens between a keyword and a sensitive value match.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput) Proximity() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions) *int {
-		if v == nil {
-			return nil
-		}
-		return v.Proximity
-	}).(pulumi.IntPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatch struct {
-	// Hashes the matched value.
-	Hash *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHash `pulumi:"hash"`
-	// Redacts part of the matched value (e.g., keep last 4 characters).
-	PartialRedact *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact `pulumi:"partialRedact"`
-	// Redacts the matched value. Exactly one of `redact`, `hash`, or `partialRedact` must be specified.
-	Redact *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact `pulumi:"redact"`
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchArgs and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchArgs{...}
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchArgs struct {
-	// Hashes the matched value.
-	Hash ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrInput `pulumi:"hash"`
-	// Redacts part of the matched value (e.g., keep last 4 characters).
-	PartialRedact ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrInput `pulumi:"partialRedact"`
-	// Redacts the matched value. Exactly one of `redact`, `hash`, or `partialRedact` must be specified.
-	Redact ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrInput `pulumi:"redact"`
-}
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatch)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatch)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput {
-	return o
-}
-
-// Hashes the matched value.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput) Hash() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatch) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHash {
-		return v.Hash
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput)
-}
-
-// Redacts part of the matched value (e.g., keep last 4 characters).
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput) PartialRedact() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatch) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact {
-		return v.PartialRedact
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput)
-}
-
-// Redacts the matched value. Exactly one of `redact`, `hash`, or `partialRedact` must be specified.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput) Redact() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatch) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact {
-		return v.Redact
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHash struct {
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs{...}
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs struct {
-}
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHash)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput)
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput).ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutputWithContext(ctx)
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs, ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtr and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrInput` via:
-//
-//	        ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs{...}
-//
-//	or:
-//
-//	        nil
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput
-}
-
-type observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrType ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs
-
-func ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtr(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrInput {
-	return (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrType)(v)
-}
-
-func (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHash)(nil)).Elem()
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutputWithContext(context.Background())
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHash)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput {
-	return o.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutputWithContext(context.Background())
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHash) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHash {
-		return &v
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHash)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHash) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHash {
-		if v != nil {
-			return *v
-		}
-		var ret ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHash
-		return ret
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact struct {
-	// Number of characters to keep.
-	Characters *int `pulumi:"characters"`
-	// Direction from which to keep characters: `first` or `last`.
-	Direction *string `pulumi:"direction"`
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs{...}
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs struct {
-	// Number of characters to keep.
-	Characters pulumi.IntPtrInput `pulumi:"characters"`
-	// Direction from which to keep characters: `first` or `last`.
-	Direction pulumi.StringPtrInput `pulumi:"direction"`
-}
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput)
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput).ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutputWithContext(ctx)
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs, ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtr and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrInput` via:
-//
-//	        ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs{...}
-//
-//	or:
-//
-//	        nil
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput
-}
-
-type observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrType ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs
-
-func ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtr(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrInput {
-	return (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrType)(v)
-}
-
-func (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact)(nil)).Elem()
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutputWithContext(context.Background())
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput {
-	return o.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutputWithContext(context.Background())
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact {
-		return &v
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput)
-}
-
-// Number of characters to keep.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput) Characters() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact) *int {
-		return v.Characters
-	}).(pulumi.IntPtrOutput)
-}
-
-// Direction from which to keep characters: `first` or `last`.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput) Direction() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact) *string {
-		return v.Direction
-	}).(pulumi.StringPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact {
-		if v != nil {
-			return *v
-		}
-		var ret ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact
-		return ret
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput)
-}
-
-// Number of characters to keep.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput) Characters() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact) *int {
-		if v == nil {
-			return nil
-		}
-		return v.Characters
-	}).(pulumi.IntPtrOutput)
-}
-
-// Direction from which to keep characters: `first` or `last`.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput) Direction() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Direction
-	}).(pulumi.StringPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact struct {
-	// Replacement string for redacted values (e.g., `***`).
-	Replace *string `pulumi:"replace"`
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs{...}
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs struct {
-	// Replacement string for redacted values (e.g., `***`).
-	Replace pulumi.StringPtrInput `pulumi:"replace"`
-}
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput)
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput).ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutputWithContext(ctx)
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs, ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtr and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrInput` via:
-//
-//	        ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs{...}
-//
-//	or:
-//
-//	        nil
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput
-}
-
-type observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrType ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs
-
-func ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtr(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrInput {
-	return (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrType)(v)
-}
-
-func (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact)(nil)).Elem()
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutputWithContext(context.Background())
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput {
-	return o.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutputWithContext(context.Background())
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact {
-		return &v
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput)
-}
-
-// Replacement string for redacted values (e.g., `***`).
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput) Replace() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact) *string {
-		return v.Replace
-	}).(pulumi.StringPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact {
-		if v != nil {
-			return *v
-		}
-		var ret ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact
-		return ret
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput)
-}
-
-// Replacement string for redacted values (e.g., `***`).
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput) Replace() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Replace
-	}).(pulumi.StringPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePattern struct {
-	// Pattern detection using a custom regular expression. Exactly one of `custom` or `library` must be specified.
-	Custom *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom `pulumi:"custom"`
-	// Pattern detection using a predefined pattern from the Sensitive Data Scanner library. For Terraform setup (standard pattern data source and library rules), see the Sensitive Data Scanner processor documentation.
-	Library *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary `pulumi:"library"`
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternArgs and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternArgs{...}
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternArgs struct {
-	// Pattern detection using a custom regular expression. Exactly one of `custom` or `library` must be specified.
-	Custom ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrInput `pulumi:"custom"`
-	// Pattern detection using a predefined pattern from the Sensitive Data Scanner library. For Terraform setup (standard pattern data source and library rules), see the Sensitive Data Scanner processor documentation.
-	Library ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrInput `pulumi:"library"`
-}
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePattern)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePattern)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput {
-	return o
-}
-
-// Pattern detection using a custom regular expression. Exactly one of `custom` or `library` must be specified.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput) Custom() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePattern) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom {
-		return v.Custom
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput)
-}
-
-// Pattern detection using a predefined pattern from the Sensitive Data Scanner library. For Terraform setup (standard pattern data source and library rules), see the Sensitive Data Scanner processor documentation.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput) Library() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePattern) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary {
-		return v.Library
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom struct {
-	// Human-readable description providing context about a sensitive data scanner rule.
-	Description *string `pulumi:"description"`
-	// A regular expression used to detect sensitive values. Must be a valid regex.
-	Rule *string `pulumi:"rule"`
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs{...}
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs struct {
-	// Human-readable description providing context about a sensitive data scanner rule.
-	Description pulumi.StringPtrInput `pulumi:"description"`
-	// A regular expression used to detect sensitive values. Must be a valid regex.
-	Rule pulumi.StringPtrInput `pulumi:"rule"`
-}
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput)
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput).ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutputWithContext(ctx)
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs, ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtr and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrInput` via:
-//
-//	        ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs{...}
-//
-//	or:
-//
-//	        nil
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput
-}
-
-type observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrType ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs
-
-func ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtr(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrInput {
-	return (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrType)(v)
-}
-
-func (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom)(nil)).Elem()
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutputWithContext(context.Background())
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput {
-	return o.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutputWithContext(context.Background())
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom {
-		return &v
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput)
-}
-
-// Human-readable description providing context about a sensitive data scanner rule.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom) *string {
-		return v.Description
-	}).(pulumi.StringPtrOutput)
-}
-
-// A regular expression used to detect sensitive values. Must be a valid regex.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput) Rule() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom) *string {
-		return v.Rule
-	}).(pulumi.StringPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom {
-		if v != nil {
-			return *v
-		}
-		var ret ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom
-		return ret
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput)
-}
-
-// Human-readable description providing context about a sensitive data scanner rule.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Description
-	}).(pulumi.StringPtrOutput)
-}
-
-// A regular expression used to detect sensitive values. Must be a valid regex.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput) Rule() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Rule
-	}).(pulumi.StringPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary struct {
-	// Human-readable description providing context about a sensitive data scanner rule.
-	Description *string `pulumi:"description"`
-	// Identifier for a predefined pattern from the sensitive data scanner pattern library.
-	Id *string `pulumi:"id"`
-	// Whether to augment the pattern with recommended keywords (optional).
-	UseRecommendedKeywords *bool `pulumi:"useRecommendedKeywords"`
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs{...}
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs struct {
-	// Human-readable description providing context about a sensitive data scanner rule.
-	Description pulumi.StringPtrInput `pulumi:"description"`
-	// Identifier for a predefined pattern from the sensitive data scanner pattern library.
-	Id pulumi.StringPtrInput `pulumi:"id"`
-	// Whether to augment the pattern with recommended keywords (optional).
-	UseRecommendedKeywords pulumi.BoolPtrInput `pulumi:"useRecommendedKeywords"`
-}
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput)
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput).ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutputWithContext(ctx)
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs, ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtr and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrInput` via:
-//
-//	        ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs{...}
-//
-//	or:
-//
-//	        nil
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput
-}
-
-type observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrType ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs
-
-func ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtr(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrInput {
-	return (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrType)(v)
-}
-
-func (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary)(nil)).Elem()
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutputWithContext(context.Background())
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput {
-	return o.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutputWithContext(context.Background())
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary {
-		return &v
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput)
-}
-
-// Human-readable description providing context about a sensitive data scanner rule.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary) *string {
-		return v.Description
-	}).(pulumi.StringPtrOutput)
-}
-
-// Identifier for a predefined pattern from the sensitive data scanner pattern library.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput) Id() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary) *string {
-		return v.Id
-	}).(pulumi.StringPtrOutput)
-}
-
-// Whether to augment the pattern with recommended keywords (optional).
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput) UseRecommendedKeywords() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary) *bool {
-		return v.UseRecommendedKeywords
-	}).(pulumi.BoolPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary {
-		if v != nil {
-			return *v
-		}
-		var ret ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary
-		return ret
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput)
-}
-
-// Human-readable description providing context about a sensitive data scanner rule.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Description
-	}).(pulumi.StringPtrOutput)
-}
-
-// Identifier for a predefined pattern from the sensitive data scanner pattern library.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput) Id() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Id
-	}).(pulumi.StringPtrOutput)
-}
-
-// Whether to augment the pattern with recommended keywords (optional).
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput) UseRecommendedKeywords() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.UseRecommendedKeywords
-	}).(pulumi.BoolPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScope struct {
-	// Scan all fields.
-	All *bool `pulumi:"all"`
-	// Explicitly exclude these fields from scanning.
-	Exclude *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude `pulumi:"exclude"`
-	// Explicitly include these fields for scanning. Exactly one of `include`, `exclude`, or `all` must be specified.
-	Include *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude `pulumi:"include"`
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeArgs and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeArgs{...}
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeArgs struct {
-	// Scan all fields.
-	All pulumi.BoolPtrInput `pulumi:"all"`
-	// Explicitly exclude these fields from scanning.
-	Exclude ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrInput `pulumi:"exclude"`
-	// Explicitly include these fields for scanning. Exactly one of `include`, `exclude`, or `all` must be specified.
-	Include ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrInput `pulumi:"include"`
-}
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScope)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScope)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput {
-	return o
-}
-
-// Scan all fields.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput) All() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScope) *bool {
-		return v.All
-	}).(pulumi.BoolPtrOutput)
-}
-
-// Explicitly exclude these fields from scanning.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput) Exclude() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScope) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude {
-		return v.Exclude
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput)
-}
-
-// Explicitly include these fields for scanning. Exactly one of `include`, `exclude`, or `all` must be specified.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput) Include() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScope) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude {
-		return v.Include
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude struct {
-	// The fields to exclude from scanning.
-	Fields []string `pulumi:"fields"`
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs{...}
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs struct {
-	// The fields to exclude from scanning.
-	Fields pulumi.StringArrayInput `pulumi:"fields"`
-}
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput)
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput).ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutputWithContext(ctx)
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs, ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtr and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrInput` via:
-//
-//	        ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs{...}
-//
-//	or:
-//
-//	        nil
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput
-}
-
-type observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrType ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs
-
-func ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtr(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrInput {
-	return (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrType)(v)
-}
-
-func (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude)(nil)).Elem()
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutputWithContext(context.Background())
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput {
-	return o.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutputWithContext(context.Background())
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude {
-		return &v
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput)
-}
-
-// The fields to exclude from scanning.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput) Fields() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude) []string {
-		return v.Fields
-	}).(pulumi.StringArrayOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude {
-		if v != nil {
-			return *v
-		}
-		var ret ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude
-		return ret
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput)
-}
-
-// The fields to exclude from scanning.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput) Fields() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude) []string {
-		if v == nil {
-			return nil
-		}
-		return v.Fields
-	}).(pulumi.StringArrayOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude struct {
-	// The fields to include in scanning.
-	Fields []string `pulumi:"fields"`
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs{...}
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs struct {
-	// The fields to include in scanning.
-	Fields pulumi.StringArrayInput `pulumi:"fields"`
-}
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput)
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput).ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutputWithContext(ctx)
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs, ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtr and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrInput` via:
-//
-//	        ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs{...}
-//
-//	or:
-//
-//	        nil
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput
-}
-
-type observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrType ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs
-
-func ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtr(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrInput {
-	return (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrType)(v)
-}
-
-func (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude)(nil)).Elem()
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutputWithContext(context.Background())
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput {
-	return o.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutputWithContext(context.Background())
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude {
-		return &v
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput)
-}
-
-// The fields to include in scanning.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput) Fields() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude) []string {
-		return v.Fields
-	}).(pulumi.StringArrayOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude {
-		if v != nil {
-			return *v
-		}
-		var ret ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude
-		return ret
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput)
-}
-
-// The fields to include in scanning.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput) Fields() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude) []string {
-		if v == nil {
-			return nil
-		}
-		return v.Fields
-	}).(pulumi.StringArrayOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection struct {
-	// The action to take when an event is missing one of the `partitionFields`. One of `ignore`, `defaultBucket`. Valid values are `ignore`, `defaultBucket`. Defaults to `"ignore"`.
-	ActionWhenMissingPartitions *string `pulumi:"actionWhenMissingPartitions"`
-	// The minimum volume, in bytes, that must be observed within 24 hours before spike protection can activate. Defaults to 100 GiB.
-	MinimalThreshold *int `pulumi:"minimalThreshold"`
-	// A list of per-partition overrides for the minimal threshold, identified by matching field values. Requires `partitionFields` to be set.
-	MinimalThresholdOverrides []ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverride `pulumi:"minimalThresholdOverrides"`
-	// Name of the spike protection rule.
-	Name string `pulumi:"name"`
-	// A list of fields used to segment log traffic. Volume is learned and evaluated independently for each unique combination of these field values. A maximum of five fields is supported.
-	PartitionFields []string `pulumi:"partitionFields"`
-	// The action to take when a spike is detected. One of `drop`, `noAction`, `overflowRouting`. When `overflowRouting` is used, there must be a destination whose `inputs` reference this processor with the `<processor-id>.overflow_events` suffix to route the overflowing events. Valid values are `drop`, `noAction`, `overflowRouting`.
-	SpikeAction string `pulumi:"spikeAction"`
-	// The number of standard deviations above the learned mean volume that must be exceeded before a spike is detected. Defaults to `5`.
-	SpikeThreshold *float64 `pulumi:"spikeThreshold"`
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs and ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs{...}
-type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs struct {
-	// The action to take when an event is missing one of the `partitionFields`. One of `ignore`, `defaultBucket`. Valid values are `ignore`, `defaultBucket`. Defaults to `"ignore"`.
-	ActionWhenMissingPartitions pulumi.StringPtrInput `pulumi:"actionWhenMissingPartitions"`
-	// The minimum volume, in bytes, that must be observed within 24 hours before spike protection can activate. Defaults to 100 GiB.
-	MinimalThreshold pulumi.IntPtrInput `pulumi:"minimalThreshold"`
-	// A list of per-partition overrides for the minimal threshold, identified by matching field values. Requires `partitionFields` to be set.
-	MinimalThresholdOverrides ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayInput `pulumi:"minimalThresholdOverrides"`
-	// Name of the spike protection rule.
-	Name pulumi.StringInput `pulumi:"name"`
-	// A list of fields used to segment log traffic. Volume is learned and evaluated independently for each unique combination of these field values. A maximum of five fields is supported.
-	PartitionFields pulumi.StringArrayInput `pulumi:"partitionFields"`
-	// The action to take when a spike is detected. One of `drop`, `noAction`, `overflowRouting`. When `overflowRouting` is used, there must be a destination whose `inputs` reference this processor with the `<processor-id>.overflow_events` suffix to route the overflowing events. Valid values are `drop`, `noAction`, `overflowRouting`.
-	SpikeAction pulumi.StringInput `pulumi:"spikeAction"`
-	// The number of standard deviations above the learned mean volume that must be exceeded before a spike is detected. Defaults to `5`.
-	SpikeThreshold pulumi.Float64PtrInput `pulumi:"spikeThreshold"`
-}
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput)
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput).ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutputWithContext(ctx)
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs, ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtr and ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrInput` via:
-//
-//	        ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs{...}
-//
-//	or:
-//
-//	        nil
-type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput
-}
-
-type observabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrType ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs
-
-func ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtr(v *ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrInput {
-	return (*observabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrType)(v)
-}
-
-func (*observabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection)(nil)).Elem()
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutputWithContext(context.Background())
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput {
-	return o.ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutputWithContext(context.Background())
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) *ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection {
-		return &v
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput)
-}
-
-// The action to take when an event is missing one of the `partitionFields`. One of `ignore`, `defaultBucket`. Valid values are `ignore`, `defaultBucket`. Defaults to `"ignore"`.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput) ActionWhenMissingPartitions() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) *string {
-		return v.ActionWhenMissingPartitions
-	}).(pulumi.StringPtrOutput)
-}
-
-// The minimum volume, in bytes, that must be observed within 24 hours before spike protection can activate. Defaults to 100 GiB.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput) MinimalThreshold() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) *int {
-		return v.MinimalThreshold
-	}).(pulumi.IntPtrOutput)
-}
-
-// A list of per-partition overrides for the minimal threshold, identified by matching field values. Requires `partitionFields` to be set.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput) MinimalThresholdOverrides() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) []ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverride {
-		return v.MinimalThresholdOverrides
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput)
-}
-
-// Name of the spike protection rule.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) string { return v.Name }).(pulumi.StringOutput)
-}
-
-// A list of fields used to segment log traffic. Volume is learned and evaluated independently for each unique combination of these field values. A maximum of five fields is supported.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput) PartitionFields() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) []string {
-		return v.PartitionFields
-	}).(pulumi.StringArrayOutput)
-}
-
-// The action to take when a spike is detected. One of `drop`, `noAction`, `overflowRouting`. When `overflowRouting` is used, there must be a destination whose `inputs` reference this processor with the `<processor-id>.overflow_events` suffix to route the overflowing events. Valid values are `drop`, `noAction`, `overflowRouting`.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput) SpikeAction() pulumi.StringOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) string { return v.SpikeAction }).(pulumi.StringOutput)
-}
-
-// The number of standard deviations above the learned mean volume that must be exceeded before a spike is detected. Defaults to `5`.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput) SpikeThreshold() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) *float64 {
-		return v.SpikeThreshold
-	}).(pulumi.Float64PtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection {
-		if v != nil {
-			return *v
-		}
-		var ret ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection
-		return ret
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput)
-}
-
-// The action to take when an event is missing one of the `partitionFields`. One of `ignore`, `defaultBucket`. Valid values are `ignore`, `defaultBucket`. Defaults to `"ignore"`.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput) ActionWhenMissingPartitions() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) *string {
-		if v == nil {
-			return nil
-		}
-		return v.ActionWhenMissingPartitions
-	}).(pulumi.StringPtrOutput)
-}
-
-// The minimum volume, in bytes, that must be observed within 24 hours before spike protection can activate. Defaults to 100 GiB.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput) MinimalThreshold() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) *int {
-		if v == nil {
-			return nil
-		}
-		return v.MinimalThreshold
-	}).(pulumi.IntPtrOutput)
-}
-
-// A list of per-partition overrides for the minimal threshold, identified by matching field values. Requires `partitionFields` to be set.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput) MinimalThresholdOverrides() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) []ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverride {
-		if v == nil {
-			return nil
-		}
-		return v.MinimalThresholdOverrides
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput)
-}
-
-// Name of the spike protection rule.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Name
-	}).(pulumi.StringPtrOutput)
-}
-
-// A list of fields used to segment log traffic. Volume is learned and evaluated independently for each unique combination of these field values. A maximum of five fields is supported.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput) PartitionFields() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) []string {
-		if v == nil {
-			return nil
-		}
-		return v.PartitionFields
-	}).(pulumi.StringArrayOutput)
-}
-
-// The action to take when a spike is detected. One of `drop`, `noAction`, `overflowRouting`. When `overflowRouting` is used, there must be a destination whose `inputs` reference this processor with the `<processor-id>.overflow_events` suffix to route the overflowing events. Valid values are `drop`, `noAction`, `overflowRouting`.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput) SpikeAction() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.SpikeAction
-	}).(pulumi.StringPtrOutput)
-}
-
-// The number of standard deviations above the learned mean volume that must be exceeded before a spike is detected. Defaults to `5`.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput) SpikeThreshold() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) *float64 {
-		if v == nil {
-			return nil
-		}
-		return v.SpikeThreshold
-	}).(pulumi.Float64PtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverride struct {
-	// The set of field matchers that identifies the partition this override applies to. Every field name listed must also appear in `partitionFields`.
-	Fields []ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideField `pulumi:"fields"`
-	// The minimal threshold to apply to the matching partition.
-	MinimalThreshold ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThreshold `pulumi:"minimalThreshold"`
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArgs and ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArgs{...}
-type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArgs struct {
-	// The set of field matchers that identifies the partition this override applies to. Every field name listed must also appear in `partitionFields`.
-	Fields ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayInput `pulumi:"fields"`
-	// The minimal threshold to apply to the matching partition.
-	MinimalThreshold ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdInput `pulumi:"minimalThreshold"`
-}
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverride)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput)
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArray and ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArray{ ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArgs{...} }
-type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArray []ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideInput
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverride)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArray) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArray) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverride)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput {
-	return o
-}
-
-// The set of field matchers that identifies the partition this override applies to. Every field name listed must also appear in `partitionFields`.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput) Fields() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverride) []ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideField {
-		return v.Fields
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput)
-}
-
-// The minimal threshold to apply to the matching partition.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput) MinimalThreshold() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverride) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThreshold {
-		return v.MinimalThreshold
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverride)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput) Index(i pulumi.IntInput) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverride {
-		return vs[0].([]ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverride)[vs[1].(int)]
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideField struct {
-	// The field name.
-	Name string `pulumi:"name"`
-	// The field value.
-	Value string `pulumi:"value"`
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArgs and ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArgs{...}
-type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArgs struct {
-	// The field name.
-	Name pulumi.StringInput `pulumi:"name"`
-	// The field value.
-	Value pulumi.StringInput `pulumi:"value"`
-}
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideField)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput)
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArray and ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArray{ ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArgs{...} }
-type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArray []ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldInput
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideField)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArray) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArray) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideField)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput {
-	return o
-}
-
-// The field name.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideField) string {
-		return v.Name
-	}).(pulumi.StringOutput)
-}
-
-// The field value.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput) Value() pulumi.StringOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideField) string {
-		return v.Value
-	}).(pulumi.StringOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideField)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput) Index(i pulumi.IntInput) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideField {
-		return vs[0].([]ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideField)[vs[1].(int)]
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThreshold struct {
-	// The minimum volume, in bytes, that must be observed within 24 hours before spike protection can activate for the matching partition. Used only when `type` is `threshold`.
-	Bytes *int `pulumi:"bytes"`
-	// The minimal threshold type. One of `threshold`, `alwaysKeep`. `alwaysKeep` exempts the matching partition from spike protection. Valid values are `threshold`, `alwaysKeep`.
-	Type string `pulumi:"type"`
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdArgs and ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdArgs{...}
-type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdArgs struct {
-	// The minimum volume, in bytes, that must be observed within 24 hours before spike protection can activate for the matching partition. Used only when `type` is `threshold`.
-	Bytes pulumi.IntPtrInput `pulumi:"bytes"`
-	// The minimal threshold type. One of `threshold`, `alwaysKeep`. `alwaysKeep` exempts the matching partition from spike protection. Valid values are `threshold`, `alwaysKeep`.
-	Type pulumi.StringInput `pulumi:"type"`
-}
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThreshold)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThreshold)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput {
-	return o
-}
-
-// The minimum volume, in bytes, that must be observed within 24 hours before spike protection can activate for the matching partition. Used only when `type` is `threshold`.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput) Bytes() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThreshold) *int {
-		return v.Bytes
-	}).(pulumi.IntPtrOutput)
-}
-
-// The minimal threshold type. One of `threshold`, `alwaysKeep`. `alwaysKeep` exempts the matching partition from spike protection. Valid values are `threshold`, `alwaysKeep`.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput) Type() pulumi.StringOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThreshold) string {
-		return v.Type
-	}).(pulumi.StringOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSplitArray struct {
-	// A list of array split configurations.
-	Arrays []ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray `pulumi:"arrays"`
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSplitArray and ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayInput` via:
-//
-//	ObservabilityPipelineConfigProcessorGroupProcessorSplitArray{ ObservabilityPipelineConfigProcessorGroupProcessorSplitArgs{...} }
-type ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs struct {
-	// A list of array split configurations.
-	Arrays ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayInput `pulumi:"arrays"`
-}
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSplitArray)(nil)).Elem()
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput)
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutputWithContext(context.Background())
-}
-
-func (i ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput).ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutputWithContext(ctx)
-}
-
-// ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs, ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtr and ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput values.
-// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrInput` via:
-//
-//	        ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs{...}
-//
-//	or:
-//
-//	        nil
-type ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrInput interface {
-	pulumi.Input
-
-	ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput
-	ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput
-}
-
-type observabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrType ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs
-
-func ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtr(v *ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrInput {
-	return (*observabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrType)(v)
-}
-
-func (*observabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSplitArray)(nil)).Elem()
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput {
-	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutputWithContext(context.Background())
-}
-
-func (i *observabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSplitArray)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput {
-	return o.ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutputWithContext(context.Background())
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorSplitArray) *ObservabilityPipelineConfigProcessorGroupProcessorSplitArray {
-		return &v
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput)
-}
-
-// A list of array split configurations.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput) Arrays() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput {
-	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSplitArray) []ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray {
-		return v.Arrays
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput)
-}
-
-type ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput struct{ *pulumi.OutputState }
-
-func (ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSplitArray)(nil)).Elem()
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput {
-	return o
-}
-
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSplitArray) ObservabilityPipelineConfigProcessorGroupProcessorSplitArray {
-		if v != nil {
-			return *v
-		}
-		var ret ObservabilityPipelineConfigProcessorGroupProcessorSplitArray
-		return ret
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput)
-}
-
-// A list of array split configurations.
-func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput) Arrays() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput {
-	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSplitArray) []ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray {
-		if v == nil {
-			return nil
-		}
-		return v.Arrays
-	}).(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput)
-}
-
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryInput)(nil)).Elem(), DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrInput)(nil)).Elem(), DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryArgs{})
@@ -83321,6 +84275,46 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DowntimeScheduleRecurringSchedulePtrInput)(nil)).Elem(), DowntimeScheduleRecurringScheduleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DowntimeScheduleRecurringScheduleRecurrenceInput)(nil)).Elem(), DowntimeScheduleRecurringScheduleRecurrenceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DowntimeScheduleRecurringScheduleRecurrenceArrayInput)(nil)).Elem(), DowntimeScheduleRecurringScheduleRecurrenceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DowntimeScheduleRunAInput)(nil)).Elem(), DowntimeScheduleRunAArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DowntimeScheduleRunAArrayInput)(nil)).Elem(), DowntimeScheduleRunAArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineFilterInput)(nil)).Elem(), EventPipelineFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineFilterPtrInput)(nil)).Elem(), EventPipelineFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorInput)(nil)).Elem(), EventPipelineProcessorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorArrayInput)(nil)).Elem(), EventPipelineProcessorArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorAggregationKeyProcessorInput)(nil)).Elem(), EventPipelineProcessorAggregationKeyProcessorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorAggregationKeyProcessorPtrInput)(nil)).Elem(), EventPipelineProcessorAggregationKeyProcessorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorArithmeticProcessorInput)(nil)).Elem(), EventPipelineProcessorArithmeticProcessorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorArithmeticProcessorPtrInput)(nil)).Elem(), EventPipelineProcessorArithmeticProcessorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorAttributeRemapperInput)(nil)).Elem(), EventPipelineProcessorAttributeRemapperArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorAttributeRemapperPtrInput)(nil)).Elem(), EventPipelineProcessorAttributeRemapperArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorCategoryProcessorInput)(nil)).Elem(), EventPipelineProcessorCategoryProcessorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorCategoryProcessorPtrInput)(nil)).Elem(), EventPipelineProcessorCategoryProcessorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorCategoryProcessorCategoryInput)(nil)).Elem(), EventPipelineProcessorCategoryProcessorCategoryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorCategoryProcessorCategoryArrayInput)(nil)).Elem(), EventPipelineProcessorCategoryProcessorCategoryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorCategoryProcessorCategoryFilterInput)(nil)).Elem(), EventPipelineProcessorCategoryProcessorCategoryFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorCategoryProcessorCategoryFilterPtrInput)(nil)).Elem(), EventPipelineProcessorCategoryProcessorCategoryFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorDateRemapperInput)(nil)).Elem(), EventPipelineProcessorDateRemapperArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorDateRemapperPtrInput)(nil)).Elem(), EventPipelineProcessorDateRemapperArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorGrokParserInput)(nil)).Elem(), EventPipelineProcessorGrokParserArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorGrokParserPtrInput)(nil)).Elem(), EventPipelineProcessorGrokParserArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorGrokParserGrokInput)(nil)).Elem(), EventPipelineProcessorGrokParserGrokArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorGrokParserGrokPtrInput)(nil)).Elem(), EventPipelineProcessorGrokParserGrokArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorLookupProcessorInput)(nil)).Elem(), EventPipelineProcessorLookupProcessorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorLookupProcessorPtrInput)(nil)).Elem(), EventPipelineProcessorLookupProcessorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorReferenceTableLookupProcessorInput)(nil)).Elem(), EventPipelineProcessorReferenceTableLookupProcessorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorReferenceTableLookupProcessorPtrInput)(nil)).Elem(), EventPipelineProcessorReferenceTableLookupProcessorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorServiceRemapperInput)(nil)).Elem(), EventPipelineProcessorServiceRemapperArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorServiceRemapperPtrInput)(nil)).Elem(), EventPipelineProcessorServiceRemapperArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorStatusRemapperInput)(nil)).Elem(), EventPipelineProcessorStatusRemapperArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorStatusRemapperPtrInput)(nil)).Elem(), EventPipelineProcessorStatusRemapperArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorStringBuilderProcessorInput)(nil)).Elem(), EventPipelineProcessorStringBuilderProcessorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorStringBuilderProcessorPtrInput)(nil)).Elem(), EventPipelineProcessorStringBuilderProcessorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorVrlProcessorInput)(nil)).Elem(), EventPipelineProcessorVrlProcessorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EventPipelineProcessorVrlProcessorPtrInput)(nil)).Elem(), EventPipelineProcessorVrlProcessorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FeatureFlagVariantsInput)(nil)).Elem(), FeatureFlagVariantsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FeatureFlagVariantsMapInput)(nil)).Elem(), FeatureFlagVariantsMap{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FleetAccessScopeFeaturesInput)(nil)).Elem(), FleetAccessScopeFeaturesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FleetAccessScopeFeaturesPtrInput)(nil)).Elem(), FleetAccessScopeFeaturesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FleetScheduleRuleInput)(nil)).Elem(), FleetScheduleRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FleetScheduleRulePtrInput)(nil)).Elem(), FleetScheduleRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GcpUcConfigCudMetadataConfigInput)(nil)).Elem(), GcpUcConfigCudMetadataConfigArgs{})
@@ -83581,6 +84575,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*MonitorNotificationRuleConditionalRecipientsPtrInput)(nil)).Elem(), MonitorNotificationRuleConditionalRecipientsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MonitorNotificationRuleConditionalRecipientsConditionInput)(nil)).Elem(), MonitorNotificationRuleConditionalRecipientsConditionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MonitorNotificationRuleConditionalRecipientsConditionArrayInput)(nil)).Elem(), MonitorNotificationRuleConditionalRecipientsConditionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MonitorNotificationRuleDynamicRecipientsInput)(nil)).Elem(), MonitorNotificationRuleDynamicRecipientsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MonitorNotificationRuleDynamicRecipientsPtrInput)(nil)).Elem(), MonitorNotificationRuleDynamicRecipientsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MonitorNotificationRuleFilterInput)(nil)).Elem(), MonitorNotificationRuleFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MonitorNotificationRuleFilterPtrInput)(nil)).Elem(), MonitorNotificationRuleFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MonitorNotificationRuleRuleOptionsInput)(nil)).Elem(), MonitorNotificationRuleRuleOptionsArgs{})
@@ -84187,44 +85183,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorRenameFieldsPtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorRenameFieldsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorRenameFieldsFieldInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorRenameFieldsFieldArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorRenameFieldsFieldArrayInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorRenameFieldsFieldArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSampleInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs{})
 	pulumi.RegisterOutputType(DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryOutput{})
 	pulumi.RegisterOutputType(DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQueryPtrOutput{})
 	pulumi.RegisterOutputType(DashboardWidgetWildcardDefinitionRequestTreemapRequestQueryRetentionQuerySearchReturnCriteriaBaseQuerySearchOutput{})
@@ -84303,6 +85261,46 @@ func init() {
 	pulumi.RegisterOutputType(DowntimeScheduleRecurringSchedulePtrOutput{})
 	pulumi.RegisterOutputType(DowntimeScheduleRecurringScheduleRecurrenceOutput{})
 	pulumi.RegisterOutputType(DowntimeScheduleRecurringScheduleRecurrenceArrayOutput{})
+	pulumi.RegisterOutputType(DowntimeScheduleRunAOutput{})
+	pulumi.RegisterOutputType(DowntimeScheduleRunAArrayOutput{})
+	pulumi.RegisterOutputType(EventPipelineFilterOutput{})
+	pulumi.RegisterOutputType(EventPipelineFilterPtrOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorArrayOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorAggregationKeyProcessorOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorAggregationKeyProcessorPtrOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorArithmeticProcessorOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorArithmeticProcessorPtrOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorAttributeRemapperOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorAttributeRemapperPtrOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorCategoryProcessorOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorCategoryProcessorPtrOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorCategoryProcessorCategoryOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorCategoryProcessorCategoryArrayOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorCategoryProcessorCategoryFilterOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorCategoryProcessorCategoryFilterPtrOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorDateRemapperOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorDateRemapperPtrOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorGrokParserOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorGrokParserPtrOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorGrokParserGrokOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorGrokParserGrokPtrOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorLookupProcessorOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorLookupProcessorPtrOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorReferenceTableLookupProcessorOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorReferenceTableLookupProcessorPtrOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorServiceRemapperOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorServiceRemapperPtrOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorStatusRemapperOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorStatusRemapperPtrOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorStringBuilderProcessorOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorStringBuilderProcessorPtrOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorVrlProcessorOutput{})
+	pulumi.RegisterOutputType(EventPipelineProcessorVrlProcessorPtrOutput{})
+	pulumi.RegisterOutputType(FeatureFlagVariantsOutput{})
+	pulumi.RegisterOutputType(FeatureFlagVariantsMapOutput{})
+	pulumi.RegisterOutputType(FleetAccessScopeFeaturesOutput{})
+	pulumi.RegisterOutputType(FleetAccessScopeFeaturesPtrOutput{})
 	pulumi.RegisterOutputType(FleetScheduleRuleOutput{})
 	pulumi.RegisterOutputType(FleetScheduleRulePtrOutput{})
 	pulumi.RegisterOutputType(GcpUcConfigCudMetadataConfigOutput{})
@@ -84563,6 +85561,8 @@ func init() {
 	pulumi.RegisterOutputType(MonitorNotificationRuleConditionalRecipientsPtrOutput{})
 	pulumi.RegisterOutputType(MonitorNotificationRuleConditionalRecipientsConditionOutput{})
 	pulumi.RegisterOutputType(MonitorNotificationRuleConditionalRecipientsConditionArrayOutput{})
+	pulumi.RegisterOutputType(MonitorNotificationRuleDynamicRecipientsOutput{})
+	pulumi.RegisterOutputType(MonitorNotificationRuleDynamicRecipientsPtrOutput{})
 	pulumi.RegisterOutputType(MonitorNotificationRuleFilterOutput{})
 	pulumi.RegisterOutputType(MonitorNotificationRuleFilterPtrOutput{})
 	pulumi.RegisterOutputType(MonitorNotificationRuleRuleOptionsOutput{})
@@ -85169,42 +86169,4 @@ func init() {
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorRenameFieldsPtrOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorRenameFieldsFieldOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorRenameFieldsFieldArrayOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput{})
-	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput{})
 }

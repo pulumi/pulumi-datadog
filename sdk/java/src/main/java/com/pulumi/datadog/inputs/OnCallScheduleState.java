@@ -6,6 +6,7 @@ package com.pulumi.datadog.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.datadog.inputs.OnCallScheduleLayerArgs;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -30,6 +31,21 @@ public final class OnCallScheduleState extends com.pulumi.resources.ResourceArgs
      */
     public Optional<Output<List<OnCallScheduleLayerArgs>>> layers() {
         return Optional.ofNullable(this.layers);
+    }
+
+    /**
+     * The maximum number of users who can be on call at the same time. Must be no greater than the number of layers. When omitted, the API default (`1`) applies. Value must be between 1 and 10.
+     * 
+     */
+    @Import(name="maxResponders")
+    private @Nullable Output<Integer> maxResponders;
+
+    /**
+     * @return The maximum number of users who can be on call at the same time. Must be no greater than the number of layers. When omitted, the API default (`1`) applies. Value must be between 1 and 10.
+     * 
+     */
+    public Optional<Output<Integer>> maxResponders() {
+        return Optional.ofNullable(this.maxResponders);
     }
 
     /**
@@ -81,6 +97,7 @@ public final class OnCallScheduleState extends com.pulumi.resources.ResourceArgs
 
     private OnCallScheduleState(OnCallScheduleState $) {
         this.layers = $.layers;
+        this.maxResponders = $.maxResponders;
         this.name = $.name;
         this.teams = $.teams;
         this.timeZone = $.timeZone;
@@ -133,6 +150,27 @@ public final class OnCallScheduleState extends com.pulumi.resources.ResourceArgs
          */
         public Builder layers(OnCallScheduleLayerArgs... layers) {
             return layers(List.of(layers));
+        }
+
+        /**
+         * @param maxResponders The maximum number of users who can be on call at the same time. Must be no greater than the number of layers. When omitted, the API default (`1`) applies. Value must be between 1 and 10.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder maxResponders(@Nullable Output<Integer> maxResponders) {
+            $.maxResponders = maxResponders;
+            return this;
+        }
+
+        /**
+         * @param maxResponders The maximum number of users who can be on call at the same time. Must be no greater than the number of layers. When omitted, the API default (`1`) applies. Value must be between 1 and 10.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder maxResponders(Integer maxResponders) {
+            return maxResponders(Output.of(maxResponders));
         }
 
         /**

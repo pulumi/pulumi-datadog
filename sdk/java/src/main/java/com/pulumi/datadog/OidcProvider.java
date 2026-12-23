@@ -36,6 +36,34 @@ public class OidcProvider extends com.pulumi.resources.CustomResource {
         return this.audiences;
     }
     /**
+     * Time the configuration was created.
+     * 
+     */
+    @Export(name="createdAt", refs={String.class}, tree="[0]")
+    private Output<String> createdAt;
+
+    /**
+     * @return Time the configuration was created.
+     * 
+     */
+    public Output<String> createdAt() {
+        return this.createdAt;
+    }
+    /**
+     * UUID of the user who created the configuration.
+     * 
+     */
+    @Export(name="createdBy", refs={String.class}, tree="[0]")
+    private Output<String> createdBy;
+
+    /**
+     * @return UUID of the user who created the configuration.
+     * 
+     */
+    public Output<String> createdBy() {
+        return this.createdBy;
+    }
+    /**
      * How the signing keys are discovered. Valid values are `directJwks`, `oidcDiscovery`.
      * 
      */
@@ -146,6 +174,34 @@ public class OidcProvider extends com.pulumi.resources.CustomResource {
      */
     public Output<List<OidcProviderRequiredClaim>> requiredClaims() {
         return this.requiredClaims;
+    }
+    /**
+     * Time the configuration was last updated.
+     * 
+     */
+    @Export(name="updatedAt", refs={String.class}, tree="[0]")
+    private Output<String> updatedAt;
+
+    /**
+     * @return Time the configuration was last updated.
+     * 
+     */
+    public Output<String> updatedAt() {
+        return this.updatedAt;
+    }
+    /**
+     * UUID of the user who last updated the configuration.
+     * 
+     */
+    @Export(name="updatedBy", refs={String.class}, tree="[0]")
+    private Output<String> updatedBy;
+
+    /**
+     * @return UUID of the user who last updated the configuration.
+     * 
+     */
+    public Output<String> updatedBy() {
+        return this.updatedBy;
     }
 
     /**

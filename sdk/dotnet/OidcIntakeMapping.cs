@@ -28,6 +28,18 @@ namespace Pulumi.Datadog
         public Output<ImmutableArray<Outputs.OidcIntakeMappingClaimMatcher>> ClaimMatchers { get; private set; } = null!;
 
         /// <summary>
+        /// Time the configuration was created.
+        /// </summary>
+        [Output("createdAt")]
+        public Output<string> CreatedAt { get; private set; } = null!;
+
+        /// <summary>
+        /// UUID of the user who created the configuration.
+        /// </summary>
+        [Output("createdBy")]
+        public Output<string> CreatedBy { get; private set; } = null!;
+
+        /// <summary>
         /// Legacy glob pattern matched against the provider identity claim. A mapping uses either
         /// `IdentityPattern` or `ClaimMatchers`.
         /// </summary>
@@ -39,6 +51,18 @@ namespace Pulumi.Datadog
         /// </summary>
         [Output("providerId")]
         public Output<string> ProviderId { get; private set; } = null!;
+
+        /// <summary>
+        /// Time the configuration was last updated.
+        /// </summary>
+        [Output("updatedAt")]
+        public Output<string> UpdatedAt { get; private set; } = null!;
+
+        /// <summary>
+        /// UUID of the user who last updated the configuration.
+        /// </summary>
+        [Output("updatedBy")]
+        public Output<string> UpdatedBy { get; private set; } = null!;
 
 
         /// <summary>
@@ -156,6 +180,18 @@ namespace Pulumi.Datadog
         }
 
         /// <summary>
+        /// Time the configuration was created.
+        /// </summary>
+        [Input("createdAt")]
+        public Input<string>? CreatedAt { get; set; }
+
+        /// <summary>
+        /// UUID of the user who created the configuration.
+        /// </summary>
+        [Input("createdBy")]
+        public Input<string>? CreatedBy { get; set; }
+
+        /// <summary>
         /// Legacy glob pattern matched against the provider identity claim. A mapping uses either
         /// `IdentityPattern` or `ClaimMatchers`.
         /// </summary>
@@ -167,6 +203,18 @@ namespace Pulumi.Datadog
         /// </summary>
         [Input("providerId")]
         public Input<string>? ProviderId { get; set; }
+
+        /// <summary>
+        /// Time the configuration was last updated.
+        /// </summary>
+        [Input("updatedAt")]
+        public Input<string>? UpdatedAt { get; set; }
+
+        /// <summary>
+        /// UUID of the user who last updated the configuration.
+        /// </summary>
+        [Input("updatedBy")]
+        public Input<string>? UpdatedBy { get; set; }
 
         public OidcIntakeMappingState()
         {

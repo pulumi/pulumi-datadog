@@ -3055,6 +3055,26 @@ __all__ = [
     'DowntimeScheduleOneTimeSchedule',
     'DowntimeScheduleRecurringSchedule',
     'DowntimeScheduleRecurringScheduleRecurrence',
+    'DowntimeScheduleRunA',
+    'EventPipelineFilter',
+    'EventPipelineProcessor',
+    'EventPipelineProcessorAggregationKeyProcessor',
+    'EventPipelineProcessorArithmeticProcessor',
+    'EventPipelineProcessorAttributeRemapper',
+    'EventPipelineProcessorCategoryProcessor',
+    'EventPipelineProcessorCategoryProcessorCategory',
+    'EventPipelineProcessorCategoryProcessorCategoryFilter',
+    'EventPipelineProcessorDateRemapper',
+    'EventPipelineProcessorGrokParser',
+    'EventPipelineProcessorGrokParserGrok',
+    'EventPipelineProcessorLookupProcessor',
+    'EventPipelineProcessorReferenceTableLookupProcessor',
+    'EventPipelineProcessorServiceRemapper',
+    'EventPipelineProcessorStatusRemapper',
+    'EventPipelineProcessorStringBuilderProcessor',
+    'EventPipelineProcessorVrlProcessor',
+    'FeatureFlagVariants',
+    'FleetAccessScopeFeatures',
     'FleetScheduleRule',
     'GcpUcConfigCudMetadataConfig',
     'GithubOidcIdentityMappingClaimMatchers',
@@ -3189,6 +3209,7 @@ __all__ = [
     'MonitorNotificationRuleBundleConfig',
     'MonitorNotificationRuleConditionalRecipients',
     'MonitorNotificationRuleConditionalRecipientsCondition',
+    'MonitorNotificationRuleDynamicRecipients',
     'MonitorNotificationRuleFilter',
     'MonitorNotificationRuleRuleOptions',
     'MonitorSchedulingOptions',
@@ -3544,6 +3565,9 @@ __all__ = [
     'ObservabilityPipelineConfigSourceHttpClientTls',
     'ObservabilityPipelineConfigSourceHttpServer',
     'ObservabilityPipelineConfigSourceHttpServerTls',
+    'ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity',
+    'ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlist',
+    'ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRule',
     'ObservabilityPipelineConfigSourceHttpServerValidToken',
     'ObservabilityPipelineConfigSourceHttpServerValidTokenFieldToAdd',
     'ObservabilityPipelineConfigSourceHttpServerValidTokenPathToToken',
@@ -3555,6 +3579,9 @@ __all__ = [
     'ObservabilityPipelineConfigSourceLogstashTls',
     'ObservabilityPipelineConfigSourceOpentelemetry',
     'ObservabilityPipelineConfigSourceOpentelemetryTls',
+    'ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity',
+    'ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlist',
+    'ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRule',
     'ObservabilityPipelineConfigSourcePrometheusRemoteWrite',
     'ObservabilityPipelineConfigSourcePrometheusRemoteWriteTls',
     'ObservabilityPipelineConfigSourcePrometheusRemoteWriteValidToken',
@@ -3567,10 +3594,16 @@ __all__ = [
     'ObservabilityPipelineConfigSourceSocketTls',
     'ObservabilityPipelineConfigSourceSplunkHec',
     'ObservabilityPipelineConfigSourceSplunkHecTls',
+    'ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity',
+    'ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlist',
+    'ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRule',
     'ObservabilityPipelineConfigSourceSplunkHecValidToken',
     'ObservabilityPipelineConfigSourceSplunkHecValidTokenFieldToAdd',
     'ObservabilityPipelineConfigSourceSplunkTcp',
     'ObservabilityPipelineConfigSourceSplunkTcpTls',
+    'ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity',
+    'ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlist',
+    'ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRule',
     'ObservabilityPipelineConfigSourceSumoLogic',
     'ObservabilityPipelineConfigSourceSyslogNg',
     'ObservabilityPipelineConfigSourceSyslogNgTls',
@@ -5186,6 +5219,11 @@ __all__ = [
     'SecurityFindingsInboxRuleRule',
     'SecurityFindingsMuteRuleAction',
     'SecurityFindingsMuteRuleRule',
+    'SecurityFindingsNotificationRuleAggregation',
+    'SecurityFindingsNotificationRuleCreatedBy',
+    'SecurityFindingsNotificationRuleModifiedBy',
+    'SecurityFindingsNotificationRuleRouting',
+    'SecurityFindingsNotificationRuleRule',
     'SecurityFindingsSeverityModifierRuleAction',
     'SecurityFindingsSeverityModifierRuleActionSet',
     'SecurityFindingsSeverityModifierRuleActionShift',
@@ -5327,6 +5365,7 @@ __all__ = [
     'TeamNotificationRuleSlack',
     'TeamSyncSelectionState',
     'TeamSyncSelectionStateExternalId',
+    'TelemetryQuotaNotificationThreshold',
     'WorkflowAutomationRunAs',
     'GetActionConnectionAnthropicResult',
     'GetActionConnectionAnthropicApiKeyResult',
@@ -5419,7 +5458,6 @@ __all__ = [
     'GetAwsCurConfigAccountFiltersResult',
     'GetAzureUcConfigActualBillConfigResult',
     'GetAzureUcConfigAmortizedBillConfigResult',
-    'GetCloudWorkloadSecurityAgentRulesAgentRuleResult',
     'GetCostBudgetBudgetLineResult',
     'GetCostBudgetBudgetLineChildTagFilterResult',
     'GetCostBudgetBudgetLineParentTagFilterResult',
@@ -5443,6 +5481,10 @@ __all__ = [
     'GetCustomAllocationRuleStrategyBasedOnCostResult',
     'GetCustomAllocationRuleStrategyBasedOnTimeseriesResult',
     'GetCustomAllocationRuleStrategyEvaluateGroupedByFilterResult',
+    'GetFeatureFlagsFlagResult',
+    'GetFleetAccessScopeFeaturesResult',
+    'GetFleetAccessScopesScopeResult',
+    'GetFleetAccessScopesScopeFeaturesResult',
     'GetFleetScheduleNotificationRuleResult',
     'GetFleetScheduleRuleResult',
     'GetFleetSchedulesScheduleResult',
@@ -5502,6 +5544,11 @@ __all__ = [
     'GetRoleUsersRoleUserResult',
     'GetRolesRoleResult',
     'GetRumRetentionFiltersRetentionFilterResult',
+    'GetSecurityFindingsNotificationRuleAggregationResult',
+    'GetSecurityFindingsNotificationRuleCreatedByResult',
+    'GetSecurityFindingsNotificationRuleModifiedByResult',
+    'GetSecurityFindingsNotificationRuleRoutingResult',
+    'GetSecurityFindingsNotificationRuleRuleResult',
     'GetSecurityMonitoringCriticalAssetsCriticalAssetResult',
     'GetSecurityMonitoringFiltersFilterResult',
     'GetSecurityMonitoringFiltersFilterExclusionFilterResult',
@@ -199523,6 +199570,1353 @@ class DowntimeScheduleRecurringScheduleRecurrence(dict):
 
 
 @pulumi.output_type
+class DowntimeScheduleRunA(dict):
+    def __init__(__self__, *,
+                 principals: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] principals: Principals the downtime runs as, formatted as `user:<user_uuid>`. Currently supports a single user principal.
+        """
+        if principals is not None:
+            pulumi.set(__self__, "principals", principals)
+
+    @_builtins.property
+    @pulumi.getter
+    def principals(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Principals the downtime runs as, formatted as `user:<user_uuid>`. Currently supports a single user principal.
+        """
+        return pulumi.get(self, "principals")
+
+
+@pulumi.output_type
+class EventPipelineFilter(dict):
+    def __init__(__self__, *,
+                 query: _builtins.str):
+        """
+        :param _builtins.str query: The event search query that selects which events the pipeline processes. Omit `filter` instead of setting an empty query.
+        """
+        pulumi.set(__self__, "query", query)
+
+    @_builtins.property
+    @pulumi.getter
+    def query(self) -> _builtins.str:
+        """
+        The event search query that selects which events the pipeline processes. Omit `filter` instead of setting an empty query.
+        """
+        return pulumi.get(self, "query")
+
+
+@pulumi.output_type
+class EventPipelineProcessor(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "aggregationKeyProcessor":
+            suggest = "aggregation_key_processor"
+        elif key == "arithmeticProcessor":
+            suggest = "arithmetic_processor"
+        elif key == "attributeRemapper":
+            suggest = "attribute_remapper"
+        elif key == "categoryProcessor":
+            suggest = "category_processor"
+        elif key == "dateRemapper":
+            suggest = "date_remapper"
+        elif key == "grokParser":
+            suggest = "grok_parser"
+        elif key == "lookupProcessor":
+            suggest = "lookup_processor"
+        elif key == "referenceTableLookupProcessor":
+            suggest = "reference_table_lookup_processor"
+        elif key == "serviceRemapper":
+            suggest = "service_remapper"
+        elif key == "statusRemapper":
+            suggest = "status_remapper"
+        elif key == "stringBuilderProcessor":
+            suggest = "string_builder_processor"
+        elif key == "vrlProcessor":
+            suggest = "vrl_processor"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EventPipelineProcessor. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EventPipelineProcessor.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EventPipelineProcessor.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 aggregation_key_processor: Optional['outputs.EventPipelineProcessorAggregationKeyProcessor'] = None,
+                 arithmetic_processor: Optional['outputs.EventPipelineProcessorArithmeticProcessor'] = None,
+                 attribute_remapper: Optional['outputs.EventPipelineProcessorAttributeRemapper'] = None,
+                 category_processor: Optional['outputs.EventPipelineProcessorCategoryProcessor'] = None,
+                 date_remapper: Optional['outputs.EventPipelineProcessorDateRemapper'] = None,
+                 grok_parser: Optional['outputs.EventPipelineProcessorGrokParser'] = None,
+                 lookup_processor: Optional['outputs.EventPipelineProcessorLookupProcessor'] = None,
+                 reference_table_lookup_processor: Optional['outputs.EventPipelineProcessorReferenceTableLookupProcessor'] = None,
+                 service_remapper: Optional['outputs.EventPipelineProcessorServiceRemapper'] = None,
+                 status_remapper: Optional['outputs.EventPipelineProcessorStatusRemapper'] = None,
+                 string_builder_processor: Optional['outputs.EventPipelineProcessorStringBuilderProcessor'] = None,
+                 vrl_processor: Optional['outputs.EventPipelineProcessorVrlProcessor'] = None):
+        """
+        :param 'EventPipelineProcessorAggregationKeyProcessorArgs' aggregation_key_processor: Aggregation key processor, which computes the event aggregation key from the values of event attributes and tags.
+        :param 'EventPipelineProcessorArithmeticProcessorArgs' arithmetic_processor: Arithmetic processor, which stores the result of a formula over event attributes in a target attribute.
+        :param 'EventPipelineProcessorAttributeRemapperArgs' attribute_remapper: Attribute remapper, which remaps one or more source attributes or tags to a target attribute or tag.
+        :param 'EventPipelineProcessorCategoryProcessorArgs' category_processor: Category processor, which assigns a value to the target attribute based on the first category whose filter matches the event.
+        :param 'EventPipelineProcessorDateRemapperArgs' date_remapper: Date remapper, which defines the event timestamp from one of the source attributes.
+        :param 'EventPipelineProcessorGrokParserArgs' grok_parser: Grok parser, which extracts attributes from a semi-structured text attribute using grok rules.
+        :param 'EventPipelineProcessorLookupProcessorArgs' lookup_processor: Lookup processor, which maps the value of a source attribute to a target attribute using a static mapping table.
+        :param 'EventPipelineProcessorReferenceTableLookupProcessorArgs' reference_table_lookup_processor: Reference table lookup processor, which maps the value of a source attribute to a target attribute using a Reference Table.
+        :param 'EventPipelineProcessorServiceRemapperArgs' service_remapper: Service remapper, which defines the event service from one of the source attributes.
+        :param 'EventPipelineProcessorStatusRemapperArgs' status_remapper: Status remapper, which defines the event status from one of the source attributes.
+        :param 'EventPipelineProcessorStringBuilderProcessorArgs' string_builder_processor: String builder processor, which stores the result of a template over event attributes and raw text in a target attribute.
+        :param 'EventPipelineProcessorVrlProcessorArgs' vrl_processor: VRL processor, which transforms events with a [Vector Remap Language (VRL)](https://vector.dev/docs/reference/vrl/) program. Available only to organizations that have it enabled; for other organizations, the API rejects pipelines that contain it. The script is compiled when the pipeline is saved, and the API rejects scripts that don't compile or that write to or delete reserved event fields.
+        """
+        if aggregation_key_processor is not None:
+            pulumi.set(__self__, "aggregation_key_processor", aggregation_key_processor)
+        if arithmetic_processor is not None:
+            pulumi.set(__self__, "arithmetic_processor", arithmetic_processor)
+        if attribute_remapper is not None:
+            pulumi.set(__self__, "attribute_remapper", attribute_remapper)
+        if category_processor is not None:
+            pulumi.set(__self__, "category_processor", category_processor)
+        if date_remapper is not None:
+            pulumi.set(__self__, "date_remapper", date_remapper)
+        if grok_parser is not None:
+            pulumi.set(__self__, "grok_parser", grok_parser)
+        if lookup_processor is not None:
+            pulumi.set(__self__, "lookup_processor", lookup_processor)
+        if reference_table_lookup_processor is not None:
+            pulumi.set(__self__, "reference_table_lookup_processor", reference_table_lookup_processor)
+        if service_remapper is not None:
+            pulumi.set(__self__, "service_remapper", service_remapper)
+        if status_remapper is not None:
+            pulumi.set(__self__, "status_remapper", status_remapper)
+        if string_builder_processor is not None:
+            pulumi.set(__self__, "string_builder_processor", string_builder_processor)
+        if vrl_processor is not None:
+            pulumi.set(__self__, "vrl_processor", vrl_processor)
+
+    @_builtins.property
+    @pulumi.getter(name="aggregationKeyProcessor")
+    def aggregation_key_processor(self) -> Optional['outputs.EventPipelineProcessorAggregationKeyProcessor']:
+        """
+        Aggregation key processor, which computes the event aggregation key from the values of event attributes and tags.
+        """
+        return pulumi.get(self, "aggregation_key_processor")
+
+    @_builtins.property
+    @pulumi.getter(name="arithmeticProcessor")
+    def arithmetic_processor(self) -> Optional['outputs.EventPipelineProcessorArithmeticProcessor']:
+        """
+        Arithmetic processor, which stores the result of a formula over event attributes in a target attribute.
+        """
+        return pulumi.get(self, "arithmetic_processor")
+
+    @_builtins.property
+    @pulumi.getter(name="attributeRemapper")
+    def attribute_remapper(self) -> Optional['outputs.EventPipelineProcessorAttributeRemapper']:
+        """
+        Attribute remapper, which remaps one or more source attributes or tags to a target attribute or tag.
+        """
+        return pulumi.get(self, "attribute_remapper")
+
+    @_builtins.property
+    @pulumi.getter(name="categoryProcessor")
+    def category_processor(self) -> Optional['outputs.EventPipelineProcessorCategoryProcessor']:
+        """
+        Category processor, which assigns a value to the target attribute based on the first category whose filter matches the event.
+        """
+        return pulumi.get(self, "category_processor")
+
+    @_builtins.property
+    @pulumi.getter(name="dateRemapper")
+    def date_remapper(self) -> Optional['outputs.EventPipelineProcessorDateRemapper']:
+        """
+        Date remapper, which defines the event timestamp from one of the source attributes.
+        """
+        return pulumi.get(self, "date_remapper")
+
+    @_builtins.property
+    @pulumi.getter(name="grokParser")
+    def grok_parser(self) -> Optional['outputs.EventPipelineProcessorGrokParser']:
+        """
+        Grok parser, which extracts attributes from a semi-structured text attribute using grok rules.
+        """
+        return pulumi.get(self, "grok_parser")
+
+    @_builtins.property
+    @pulumi.getter(name="lookupProcessor")
+    def lookup_processor(self) -> Optional['outputs.EventPipelineProcessorLookupProcessor']:
+        """
+        Lookup processor, which maps the value of a source attribute to a target attribute using a static mapping table.
+        """
+        return pulumi.get(self, "lookup_processor")
+
+    @_builtins.property
+    @pulumi.getter(name="referenceTableLookupProcessor")
+    def reference_table_lookup_processor(self) -> Optional['outputs.EventPipelineProcessorReferenceTableLookupProcessor']:
+        """
+        Reference table lookup processor, which maps the value of a source attribute to a target attribute using a Reference Table.
+        """
+        return pulumi.get(self, "reference_table_lookup_processor")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceRemapper")
+    def service_remapper(self) -> Optional['outputs.EventPipelineProcessorServiceRemapper']:
+        """
+        Service remapper, which defines the event service from one of the source attributes.
+        """
+        return pulumi.get(self, "service_remapper")
+
+    @_builtins.property
+    @pulumi.getter(name="statusRemapper")
+    def status_remapper(self) -> Optional['outputs.EventPipelineProcessorStatusRemapper']:
+        """
+        Status remapper, which defines the event status from one of the source attributes.
+        """
+        return pulumi.get(self, "status_remapper")
+
+    @_builtins.property
+    @pulumi.getter(name="stringBuilderProcessor")
+    def string_builder_processor(self) -> Optional['outputs.EventPipelineProcessorStringBuilderProcessor']:
+        """
+        String builder processor, which stores the result of a template over event attributes and raw text in a target attribute.
+        """
+        return pulumi.get(self, "string_builder_processor")
+
+    @_builtins.property
+    @pulumi.getter(name="vrlProcessor")
+    def vrl_processor(self) -> Optional['outputs.EventPipelineProcessorVrlProcessor']:
+        """
+        VRL processor, which transforms events with a [Vector Remap Language (VRL)](https://vector.dev/docs/reference/vrl/) program. Available only to organizations that have it enabled; for other organizations, the API rejects pipelines that contain it. The script is compiled when the pipeline is saved, and the API rejects scripts that don't compile or that write to or delete reserved event fields.
+        """
+        return pulumi.get(self, "vrl_processor")
+
+
+@pulumi.output_type
+class EventPipelineProcessorAggregationKeyProcessor(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "isEnabled":
+            suggest = "is_enabled"
+        elif key == "overwriteExisting":
+            suggest = "overwrite_existing"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EventPipelineProcessorAggregationKeyProcessor. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EventPipelineProcessorAggregationKeyProcessor.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EventPipelineProcessorAggregationKeyProcessor.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 sources: Sequence[_builtins.str],
+                 is_enabled: Optional[_builtins.bool] = None,
+                 name: Optional[_builtins.str] = None,
+                 overwrite_existing: Optional[_builtins.bool] = None):
+        """
+        :param Sequence[_builtins.str] sources: Event attributes and tags whose values are hashed into the aggregation key. Prefix a value with `@` to use an event attribute (for example `@check.name`); any other value is a tag key (for example `host`). Between 1 and 5 sources.
+        :param _builtins.bool is_enabled: Whether the processor is enabled. Defaults to `false`.
+        :param _builtins.str name: Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+        :param _builtins.bool overwrite_existing: Whether to replace an aggregation key the event already has. If `false`, events that already have an aggregation key are left unchanged. Defaults to `false`.
+        """
+        pulumi.set(__self__, "sources", sources)
+        if is_enabled is not None:
+            pulumi.set(__self__, "is_enabled", is_enabled)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if overwrite_existing is not None:
+            pulumi.set(__self__, "overwrite_existing", overwrite_existing)
+
+    @_builtins.property
+    @pulumi.getter
+    def sources(self) -> Sequence[_builtins.str]:
+        """
+        Event attributes and tags whose values are hashed into the aggregation key. Prefix a value with `@` to use an event attribute (for example `@check.name`); any other value is a tag key (for example `host`). Between 1 and 5 sources.
+        """
+        return pulumi.get(self, "sources")
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether the processor is enabled. Defaults to `false`.
+        """
+        return pulumi.get(self, "is_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="overwriteExisting")
+    def overwrite_existing(self) -> Optional[_builtins.bool]:
+        """
+        Whether to replace an aggregation key the event already has. If `false`, events that already have an aggregation key are left unchanged. Defaults to `false`.
+        """
+        return pulumi.get(self, "overwrite_existing")
+
+
+@pulumi.output_type
+class EventPipelineProcessorArithmeticProcessor(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "isEnabled":
+            suggest = "is_enabled"
+        elif key == "isReplaceMissing":
+            suggest = "is_replace_missing"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EventPipelineProcessorArithmeticProcessor. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EventPipelineProcessorArithmeticProcessor.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EventPipelineProcessorArithmeticProcessor.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 expression: _builtins.str,
+                 target: _builtins.str,
+                 is_enabled: Optional[_builtins.bool] = None,
+                 is_replace_missing: Optional[_builtins.bool] = None,
+                 name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str expression: Arithmetic operation between one or more event attributes.
+        :param _builtins.str target: Name of the attribute that contains the result of the arithmetic operation.
+        :param _builtins.bool is_enabled: Whether the processor is enabled. Defaults to `false`.
+        :param _builtins.bool is_replace_missing: If `true`, replaces all missing attributes in `expression` with `0`. If `false`, skips the operation when an attribute is missing. Defaults to `false`.
+        :param _builtins.str name: Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+        """
+        pulumi.set(__self__, "expression", expression)
+        pulumi.set(__self__, "target", target)
+        if is_enabled is not None:
+            pulumi.set(__self__, "is_enabled", is_enabled)
+        if is_replace_missing is not None:
+            pulumi.set(__self__, "is_replace_missing", is_replace_missing)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def expression(self) -> _builtins.str:
+        """
+        Arithmetic operation between one or more event attributes.
+        """
+        return pulumi.get(self, "expression")
+
+    @_builtins.property
+    @pulumi.getter
+    def target(self) -> _builtins.str:
+        """
+        Name of the attribute that contains the result of the arithmetic operation.
+        """
+        return pulumi.get(self, "target")
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether the processor is enabled. Defaults to `false`.
+        """
+        return pulumi.get(self, "is_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="isReplaceMissing")
+    def is_replace_missing(self) -> Optional[_builtins.bool]:
+        """
+        If `true`, replaces all missing attributes in `expression` with `0`. If `false`, skips the operation when an attribute is missing. Defaults to `false`.
+        """
+        return pulumi.get(self, "is_replace_missing")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class EventPipelineProcessorAttributeRemapper(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "isEnabled":
+            suggest = "is_enabled"
+        elif key == "overrideOnConflict":
+            suggest = "override_on_conflict"
+        elif key == "preserveSource":
+            suggest = "preserve_source"
+        elif key == "sourceType":
+            suggest = "source_type"
+        elif key == "targetFormat":
+            suggest = "target_format"
+        elif key == "targetType":
+            suggest = "target_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EventPipelineProcessorAttributeRemapper. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EventPipelineProcessorAttributeRemapper.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EventPipelineProcessorAttributeRemapper.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 sources: Sequence[_builtins.str],
+                 target: _builtins.str,
+                 is_enabled: Optional[_builtins.bool] = None,
+                 name: Optional[_builtins.str] = None,
+                 override_on_conflict: Optional[_builtins.bool] = None,
+                 preserve_source: Optional[_builtins.bool] = None,
+                 source_type: Optional[_builtins.str] = None,
+                 target_format: Optional[_builtins.str] = None,
+                 target_type: Optional[_builtins.str] = None):
+        """
+        :param Sequence[_builtins.str] sources: List of source attributes or tags.
+        :param _builtins.str target: Final attribute or tag name to remap the sources to.
+        :param _builtins.bool is_enabled: Whether the processor is enabled. Defaults to `false`.
+        :param _builtins.str name: Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+        :param _builtins.bool override_on_conflict: Whether to override the target element if it is already set. Defaults to `false`.
+        :param _builtins.bool preserve_source: Whether to preserve the remapped source element instead of removing it. Defaults to `false`.
+        :param _builtins.str source_type: Defines whether the sources are event `attribute`s or `tag`s. Defaults to `"attribute"`.
+        :param _builtins.str target_format: If the `target_type` is `attribute`, try to cast the value to this type. If the cast is not possible, the original type is kept. Must not be set when `target_type` is `tag`. Valid values are `auto`, `string`, `integer`, `double`.
+        :param _builtins.str target_type: Defines whether the target is an event `attribute` or `tag`. Defaults to `"attribute"`.
+        """
+        pulumi.set(__self__, "sources", sources)
+        pulumi.set(__self__, "target", target)
+        if is_enabled is not None:
+            pulumi.set(__self__, "is_enabled", is_enabled)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if override_on_conflict is not None:
+            pulumi.set(__self__, "override_on_conflict", override_on_conflict)
+        if preserve_source is not None:
+            pulumi.set(__self__, "preserve_source", preserve_source)
+        if source_type is not None:
+            pulumi.set(__self__, "source_type", source_type)
+        if target_format is not None:
+            pulumi.set(__self__, "target_format", target_format)
+        if target_type is not None:
+            pulumi.set(__self__, "target_type", target_type)
+
+    @_builtins.property
+    @pulumi.getter
+    def sources(self) -> Sequence[_builtins.str]:
+        """
+        List of source attributes or tags.
+        """
+        return pulumi.get(self, "sources")
+
+    @_builtins.property
+    @pulumi.getter
+    def target(self) -> _builtins.str:
+        """
+        Final attribute or tag name to remap the sources to.
+        """
+        return pulumi.get(self, "target")
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether the processor is enabled. Defaults to `false`.
+        """
+        return pulumi.get(self, "is_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="overrideOnConflict")
+    def override_on_conflict(self) -> Optional[_builtins.bool]:
+        """
+        Whether to override the target element if it is already set. Defaults to `false`.
+        """
+        return pulumi.get(self, "override_on_conflict")
+
+    @_builtins.property
+    @pulumi.getter(name="preserveSource")
+    def preserve_source(self) -> Optional[_builtins.bool]:
+        """
+        Whether to preserve the remapped source element instead of removing it. Defaults to `false`.
+        """
+        return pulumi.get(self, "preserve_source")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceType")
+    def source_type(self) -> Optional[_builtins.str]:
+        """
+        Defines whether the sources are event `attribute`s or `tag`s. Defaults to `"attribute"`.
+        """
+        return pulumi.get(self, "source_type")
+
+    @_builtins.property
+    @pulumi.getter(name="targetFormat")
+    def target_format(self) -> Optional[_builtins.str]:
+        """
+        If the `target_type` is `attribute`, try to cast the value to this type. If the cast is not possible, the original type is kept. Must not be set when `target_type` is `tag`. Valid values are `auto`, `string`, `integer`, `double`.
+        """
+        return pulumi.get(self, "target_format")
+
+    @_builtins.property
+    @pulumi.getter(name="targetType")
+    def target_type(self) -> Optional[_builtins.str]:
+        """
+        Defines whether the target is an event `attribute` or `tag`. Defaults to `"attribute"`.
+        """
+        return pulumi.get(self, "target_type")
+
+
+@pulumi.output_type
+class EventPipelineProcessorCategoryProcessor(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "isEnabled":
+            suggest = "is_enabled"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EventPipelineProcessorCategoryProcessor. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EventPipelineProcessorCategoryProcessor.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EventPipelineProcessorCategoryProcessor.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 categories: Sequence['outputs.EventPipelineProcessorCategoryProcessorCategory'],
+                 target: _builtins.str,
+                 is_enabled: Optional[_builtins.bool] = None,
+                 name: Optional[_builtins.str] = None):
+        """
+        :param Sequence['EventPipelineProcessorCategoryProcessorCategoryArgs'] categories: List of categories, each with a filter and the value to assign to events that match it.
+        :param _builtins.str target: Name of the target attribute whose value is defined by the matching category.
+        :param _builtins.bool is_enabled: Whether the processor is enabled. Defaults to `false`.
+        :param _builtins.str name: Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+        """
+        pulumi.set(__self__, "categories", categories)
+        pulumi.set(__self__, "target", target)
+        if is_enabled is not None:
+            pulumi.set(__self__, "is_enabled", is_enabled)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def categories(self) -> Sequence['outputs.EventPipelineProcessorCategoryProcessorCategory']:
+        """
+        List of categories, each with a filter and the value to assign to events that match it.
+        """
+        return pulumi.get(self, "categories")
+
+    @_builtins.property
+    @pulumi.getter
+    def target(self) -> _builtins.str:
+        """
+        Name of the target attribute whose value is defined by the matching category.
+        """
+        return pulumi.get(self, "target")
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether the processor is enabled. Defaults to `false`.
+        """
+        return pulumi.get(self, "is_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class EventPipelineProcessorCategoryProcessorCategory(dict):
+    def __init__(__self__, *,
+                 filter: Optional['outputs.EventPipelineProcessorCategoryProcessorCategoryFilter'] = None,
+                 name: Optional[_builtins.str] = None):
+        """
+        :param 'EventPipelineProcessorCategoryProcessorCategoryFilterArgs' filter: Filter that selects the events that belong to the category. Omit it for no filter; the API stores an omitted filter as an empty query.
+        :param _builtins.str name: Value to assign to the target attribute when the category filter matches. Omit it for no value; an empty string isn't accepted. String length must be at least 1.
+        """
+        if filter is not None:
+            pulumi.set(__self__, "filter", filter)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def filter(self) -> Optional['outputs.EventPipelineProcessorCategoryProcessorCategoryFilter']:
+        """
+        Filter that selects the events that belong to the category. Omit it for no filter; the API stores an omitted filter as an empty query.
+        """
+        return pulumi.get(self, "filter")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Value to assign to the target attribute when the category filter matches. Omit it for no value; an empty string isn't accepted. String length must be at least 1.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class EventPipelineProcessorCategoryProcessorCategoryFilter(dict):
+    def __init__(__self__, *,
+                 query: _builtins.str):
+        """
+        :param _builtins.str query: The event search query that selects the events that belong to the category. An empty query isn't accepted; omit `filter` instead.
+        """
+        pulumi.set(__self__, "query", query)
+
+    @_builtins.property
+    @pulumi.getter
+    def query(self) -> _builtins.str:
+        """
+        The event search query that selects the events that belong to the category. An empty query isn't accepted; omit `filter` instead.
+        """
+        return pulumi.get(self, "query")
+
+
+@pulumi.output_type
+class EventPipelineProcessorDateRemapper(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "isEnabled":
+            suggest = "is_enabled"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EventPipelineProcessorDateRemapper. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EventPipelineProcessorDateRemapper.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EventPipelineProcessorDateRemapper.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 sources: Sequence[_builtins.str],
+                 is_enabled: Optional[_builtins.bool] = None,
+                 name: Optional[_builtins.str] = None):
+        """
+        :param Sequence[_builtins.str] sources: List of source attributes, in order of precedence.
+        :param _builtins.bool is_enabled: Whether the processor is enabled. Defaults to `false`.
+        :param _builtins.str name: Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+        """
+        pulumi.set(__self__, "sources", sources)
+        if is_enabled is not None:
+            pulumi.set(__self__, "is_enabled", is_enabled)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def sources(self) -> Sequence[_builtins.str]:
+        """
+        List of source attributes, in order of precedence.
+        """
+        return pulumi.get(self, "sources")
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether the processor is enabled. Defaults to `false`.
+        """
+        return pulumi.get(self, "is_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class EventPipelineProcessorGrokParser(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "isEnabled":
+            suggest = "is_enabled"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EventPipelineProcessorGrokParser. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EventPipelineProcessorGrokParser.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EventPipelineProcessorGrokParser.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 grok: 'outputs.EventPipelineProcessorGrokParserGrok',
+                 is_enabled: Optional[_builtins.bool] = None,
+                 name: Optional[_builtins.str] = None,
+                 samples: Optional[Sequence[_builtins.str]] = None,
+                 source: Optional[_builtins.str] = None):
+        """
+        :param 'EventPipelineProcessorGrokParserGrokArgs' grok: The grok rules of the parser.
+        :param _builtins.bool is_enabled: Whether the processor is enabled. Defaults to `false`.
+        :param _builtins.str name: Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+        :param Sequence[_builtins.str] samples: List of sample events used to test the grok parser. At most 5 samples. Omit it for no samples; an empty list isn't accepted.
+        :param _builtins.str source: Name of the event attribute to parse. Defaults to `"message"`.
+        """
+        pulumi.set(__self__, "grok", grok)
+        if is_enabled is not None:
+            pulumi.set(__self__, "is_enabled", is_enabled)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if samples is not None:
+            pulumi.set(__self__, "samples", samples)
+        if source is not None:
+            pulumi.set(__self__, "source", source)
+
+    @_builtins.property
+    @pulumi.getter
+    def grok(self) -> 'outputs.EventPipelineProcessorGrokParserGrok':
+        """
+        The grok rules of the parser.
+        """
+        return pulumi.get(self, "grok")
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether the processor is enabled. Defaults to `false`.
+        """
+        return pulumi.get(self, "is_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def samples(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        List of sample events used to test the grok parser. At most 5 samples. Omit it for no samples; an empty list isn't accepted.
+        """
+        return pulumi.get(self, "samples")
+
+    @_builtins.property
+    @pulumi.getter
+    def source(self) -> Optional[_builtins.str]:
+        """
+        Name of the event attribute to parse. Defaults to `"message"`.
+        """
+        return pulumi.get(self, "source")
+
+
+@pulumi.output_type
+class EventPipelineProcessorGrokParserGrok(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "matchRules":
+            suggest = "match_rules"
+        elif key == "supportRules":
+            suggest = "support_rules"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EventPipelineProcessorGrokParserGrok. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EventPipelineProcessorGrokParserGrok.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EventPipelineProcessorGrokParserGrok.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 match_rules: _builtins.str,
+                 support_rules: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str match_rules: Match rules for the grok parser, separated by a new line.
+        :param _builtins.str support_rules: Support rules for the grok parser, separated by a new line. Defaults to `""`.
+        """
+        pulumi.set(__self__, "match_rules", match_rules)
+        if support_rules is not None:
+            pulumi.set(__self__, "support_rules", support_rules)
+
+    @_builtins.property
+    @pulumi.getter(name="matchRules")
+    def match_rules(self) -> _builtins.str:
+        """
+        Match rules for the grok parser, separated by a new line.
+        """
+        return pulumi.get(self, "match_rules")
+
+    @_builtins.property
+    @pulumi.getter(name="supportRules")
+    def support_rules(self) -> Optional[_builtins.str]:
+        """
+        Support rules for the grok parser, separated by a new line. Defaults to `""`.
+        """
+        return pulumi.get(self, "support_rules")
+
+
+@pulumi.output_type
+class EventPipelineProcessorLookupProcessor(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "lookupTables":
+            suggest = "lookup_tables"
+        elif key == "defaultLookup":
+            suggest = "default_lookup"
+        elif key == "isEnabled":
+            suggest = "is_enabled"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EventPipelineProcessorLookupProcessor. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EventPipelineProcessorLookupProcessor.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EventPipelineProcessorLookupProcessor.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 lookup_tables: Sequence[_builtins.str],
+                 source: _builtins.str,
+                 target: _builtins.str,
+                 default_lookup: Optional[_builtins.str] = None,
+                 is_enabled: Optional[_builtins.bool] = None,
+                 name: Optional[_builtins.str] = None):
+        """
+        :param Sequence[_builtins.str] lookup_tables: Mapping table of source values and their associated target values, formatted as `["source_key1,target_value1", "source_key2,target_value2"]`.
+        :param _builtins.str source: Source attribute used to perform the lookup.
+        :param _builtins.str target: Name of the attribute that contains the corresponding value in the mapping table, or `default_lookup` if the value is not found.
+        :param _builtins.str default_lookup: Value to set the target attribute to if the source value is not found in the mapping table.
+        :param _builtins.bool is_enabled: Whether the processor is enabled. Defaults to `false`.
+        :param _builtins.str name: Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+        """
+        pulumi.set(__self__, "lookup_tables", lookup_tables)
+        pulumi.set(__self__, "source", source)
+        pulumi.set(__self__, "target", target)
+        if default_lookup is not None:
+            pulumi.set(__self__, "default_lookup", default_lookup)
+        if is_enabled is not None:
+            pulumi.set(__self__, "is_enabled", is_enabled)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter(name="lookupTables")
+    def lookup_tables(self) -> Sequence[_builtins.str]:
+        """
+        Mapping table of source values and their associated target values, formatted as `["source_key1,target_value1", "source_key2,target_value2"]`.
+        """
+        return pulumi.get(self, "lookup_tables")
+
+    @_builtins.property
+    @pulumi.getter
+    def source(self) -> _builtins.str:
+        """
+        Source attribute used to perform the lookup.
+        """
+        return pulumi.get(self, "source")
+
+    @_builtins.property
+    @pulumi.getter
+    def target(self) -> _builtins.str:
+        """
+        Name of the attribute that contains the corresponding value in the mapping table, or `default_lookup` if the value is not found.
+        """
+        return pulumi.get(self, "target")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultLookup")
+    def default_lookup(self) -> Optional[_builtins.str]:
+        """
+        Value to set the target attribute to if the source value is not found in the mapping table.
+        """
+        return pulumi.get(self, "default_lookup")
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether the processor is enabled. Defaults to `false`.
+        """
+        return pulumi.get(self, "is_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class EventPipelineProcessorReferenceTableLookupProcessor(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "lookupEnrichmentTable":
+            suggest = "lookup_enrichment_table"
+        elif key == "isEnabled":
+            suggest = "is_enabled"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EventPipelineProcessorReferenceTableLookupProcessor. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EventPipelineProcessorReferenceTableLookupProcessor.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EventPipelineProcessorReferenceTableLookupProcessor.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 lookup_enrichment_table: _builtins.str,
+                 source: _builtins.str,
+                 target: _builtins.str,
+                 is_enabled: Optional[_builtins.bool] = None,
+                 name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str lookup_enrichment_table: Name of the Reference Table that maps source values to target values.
+        :param _builtins.str source: Source attribute used to perform the lookup.
+        :param _builtins.str target: Name of the attribute that contains the corresponding value from the Reference Table.
+        :param _builtins.bool is_enabled: Whether the processor is enabled. Defaults to `false`.
+        :param _builtins.str name: Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+        """
+        pulumi.set(__self__, "lookup_enrichment_table", lookup_enrichment_table)
+        pulumi.set(__self__, "source", source)
+        pulumi.set(__self__, "target", target)
+        if is_enabled is not None:
+            pulumi.set(__self__, "is_enabled", is_enabled)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter(name="lookupEnrichmentTable")
+    def lookup_enrichment_table(self) -> _builtins.str:
+        """
+        Name of the Reference Table that maps source values to target values.
+        """
+        return pulumi.get(self, "lookup_enrichment_table")
+
+    @_builtins.property
+    @pulumi.getter
+    def source(self) -> _builtins.str:
+        """
+        Source attribute used to perform the lookup.
+        """
+        return pulumi.get(self, "source")
+
+    @_builtins.property
+    @pulumi.getter
+    def target(self) -> _builtins.str:
+        """
+        Name of the attribute that contains the corresponding value from the Reference Table.
+        """
+        return pulumi.get(self, "target")
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether the processor is enabled. Defaults to `false`.
+        """
+        return pulumi.get(self, "is_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class EventPipelineProcessorServiceRemapper(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "isEnabled":
+            suggest = "is_enabled"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EventPipelineProcessorServiceRemapper. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EventPipelineProcessorServiceRemapper.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EventPipelineProcessorServiceRemapper.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 sources: Sequence[_builtins.str],
+                 is_enabled: Optional[_builtins.bool] = None,
+                 name: Optional[_builtins.str] = None):
+        """
+        :param Sequence[_builtins.str] sources: List of source attributes, in order of precedence.
+        :param _builtins.bool is_enabled: Whether the processor is enabled. Defaults to `false`.
+        :param _builtins.str name: Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+        """
+        pulumi.set(__self__, "sources", sources)
+        if is_enabled is not None:
+            pulumi.set(__self__, "is_enabled", is_enabled)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def sources(self) -> Sequence[_builtins.str]:
+        """
+        List of source attributes, in order of precedence.
+        """
+        return pulumi.get(self, "sources")
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether the processor is enabled. Defaults to `false`.
+        """
+        return pulumi.get(self, "is_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class EventPipelineProcessorStatusRemapper(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "isEnabled":
+            suggest = "is_enabled"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EventPipelineProcessorStatusRemapper. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EventPipelineProcessorStatusRemapper.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EventPipelineProcessorStatusRemapper.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 sources: Sequence[_builtins.str],
+                 is_enabled: Optional[_builtins.bool] = None,
+                 name: Optional[_builtins.str] = None):
+        """
+        :param Sequence[_builtins.str] sources: List of source attributes, in order of precedence.
+        :param _builtins.bool is_enabled: Whether the processor is enabled. Defaults to `false`.
+        :param _builtins.str name: Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+        """
+        pulumi.set(__self__, "sources", sources)
+        if is_enabled is not None:
+            pulumi.set(__self__, "is_enabled", is_enabled)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def sources(self) -> Sequence[_builtins.str]:
+        """
+        List of source attributes, in order of precedence.
+        """
+        return pulumi.get(self, "sources")
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether the processor is enabled. Defaults to `false`.
+        """
+        return pulumi.get(self, "is_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class EventPipelineProcessorStringBuilderProcessor(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "isEnabled":
+            suggest = "is_enabled"
+        elif key == "isReplaceMissing":
+            suggest = "is_replace_missing"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EventPipelineProcessorStringBuilderProcessor. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EventPipelineProcessorStringBuilderProcessor.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EventPipelineProcessorStringBuilderProcessor.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 target: _builtins.str,
+                 template: _builtins.str,
+                 is_enabled: Optional[_builtins.bool] = None,
+                 is_replace_missing: Optional[_builtins.bool] = None,
+                 name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str target: Name of the attribute that contains the result of the template.
+        :param _builtins.str template: A formula with one or more attributes and raw text. At most 256 characters.
+        :param _builtins.bool is_enabled: Whether the processor is enabled. Defaults to `false`.
+        :param _builtins.bool is_replace_missing: If `true`, replaces all missing attributes in `template` with an empty string. If `false`, skips the operation when an attribute is missing. Defaults to `false`.
+        :param _builtins.str name: Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+        """
+        pulumi.set(__self__, "target", target)
+        pulumi.set(__self__, "template", template)
+        if is_enabled is not None:
+            pulumi.set(__self__, "is_enabled", is_enabled)
+        if is_replace_missing is not None:
+            pulumi.set(__self__, "is_replace_missing", is_replace_missing)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def target(self) -> _builtins.str:
+        """
+        Name of the attribute that contains the result of the template.
+        """
+        return pulumi.get(self, "target")
+
+    @_builtins.property
+    @pulumi.getter
+    def template(self) -> _builtins.str:
+        """
+        A formula with one or more attributes and raw text. At most 256 characters.
+        """
+        return pulumi.get(self, "template")
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether the processor is enabled. Defaults to `false`.
+        """
+        return pulumi.get(self, "is_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="isReplaceMissing")
+    def is_replace_missing(self) -> Optional[_builtins.bool]:
+        """
+        If `true`, replaces all missing attributes in `template` with an empty string. If `false`, skips the operation when an attribute is missing. Defaults to `false`.
+        """
+        return pulumi.get(self, "is_replace_missing")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class EventPipelineProcessorVrlProcessor(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "isEnabled":
+            suggest = "is_enabled"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EventPipelineProcessorVrlProcessor. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EventPipelineProcessorVrlProcessor.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EventPipelineProcessorVrlProcessor.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 script: _builtins.str,
+                 is_enabled: Optional[_builtins.bool] = None,
+                 name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str script: The VRL program to run against each matching event. At most 9997 bytes. Must contain a non-blank character.
+        :param _builtins.bool is_enabled: Whether the processor is enabled. Defaults to `false`.
+        :param _builtins.str name: Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+        """
+        pulumi.set(__self__, "script", script)
+        if is_enabled is not None:
+            pulumi.set(__self__, "is_enabled", is_enabled)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def script(self) -> _builtins.str:
+        """
+        The VRL program to run against each matching event. At most 9997 bytes. Must contain a non-blank character.
+        """
+        return pulumi.get(self, "script")
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether the processor is enabled. Defaults to `false`.
+        """
+        return pulumi.get(self, "is_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Name of the processor. Omit it for no name; an empty string isn't accepted. String length must be at least 1.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class FeatureFlagVariants(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 value: _builtins.str,
+                 id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: Unique, nonempty display name within the flag, at most 200 UTF-8 bytes.
+        :param _builtins.str value: JSON-encoded variant value, typically jsonencode(...). JSON flags require an object. STRING values may be empty. Boolean values cannot change in place.
+        :param _builtins.str id: Server UUID of the variant. Preserved during in-place edits.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "value", value)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Unique, nonempty display name within the flag, at most 200 UTF-8 bytes.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        JSON-encoded variant value, typically jsonencode(...). JSON flags require an object. STRING values may be empty. Boolean values cannot change in place.
+        """
+        return pulumi.get(self, "value")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> Optional[_builtins.str]:
+        """
+        Server UUID of the variant. Preserved during in-place edits.
+        """
+        return pulumi.get(self, "id")
+
+
+@pulumi.output_type
+class FleetAccessScopeFeatures(dict):
+    def __init__(__self__, *,
+                 configure: Optional[_builtins.bool] = None,
+                 upgrade: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.bool configure: Whether the scope governs configuration deployments. Defaults to `false`.
+        :param _builtins.bool upgrade: Whether the scope governs Agent upgrade deployments. Defaults to `false`.
+        """
+        if configure is not None:
+            pulumi.set(__self__, "configure", configure)
+        if upgrade is not None:
+            pulumi.set(__self__, "upgrade", upgrade)
+
+    @_builtins.property
+    @pulumi.getter
+    def configure(self) -> Optional[_builtins.bool]:
+        """
+        Whether the scope governs configuration deployments. Defaults to `false`.
+        """
+        return pulumi.get(self, "configure")
+
+    @_builtins.property
+    @pulumi.getter
+    def upgrade(self) -> Optional[_builtins.bool]:
+        """
+        Whether the scope governs Agent upgrade deployments. Defaults to `false`.
+        """
+        return pulumi.get(self, "upgrade")
+
+
+@pulumi.output_type
 class FleetScheduleRule(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -208674,6 +210068,66 @@ class MonitorNotificationRuleConditionalRecipientsCondition(dict):
         Defines the condition under which the recipients are notified. Supported formats: Monitor status condition using `transition_type:<status>` (for example `transition_type:is_alert`) or a single tag `key:value pair` (for example `env:prod`).
         """
         return pulumi.get(self, "scope")
+
+
+@pulumi.output_type
+class MonitorNotificationRuleDynamicRecipients(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "fallbackRecipients":
+            suggest = "fallback_recipients"
+        elif key == "channelTypes":
+            suggest = "channel_types"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MonitorNotificationRuleDynamicRecipients. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MonitorNotificationRuleDynamicRecipients.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MonitorNotificationRuleDynamicRecipients.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 fallback_recipients: Sequence[_builtins.str],
+                 type: _builtins.str,
+                 channel_types: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] fallback_recipients: Recipients to notify when no owner can be resolved from the alert. Uses the same format as the monitor `message` field. Must not start with an '@'.
+        :param _builtins.str type: How owners are resolved: `team` routes to the teams in the alert's `team` tag, and `service` routes to the owners of the service in the alert's `service` tag. Valid values are `team`, `service`.
+        :param Sequence[_builtins.str] channel_types: The notification channel types to route to. Each channel type must already be set up for the organization. When omitted, notifications are routed to all channel types, including channel types set up later.
+        """
+        pulumi.set(__self__, "fallback_recipients", fallback_recipients)
+        pulumi.set(__self__, "type", type)
+        if channel_types is not None:
+            pulumi.set(__self__, "channel_types", channel_types)
+
+    @_builtins.property
+    @pulumi.getter(name="fallbackRecipients")
+    def fallback_recipients(self) -> Sequence[_builtins.str]:
+        """
+        Recipients to notify when no owner can be resolved from the alert. Uses the same format as the monitor `message` field. Must not start with an '@'.
+        """
+        return pulumi.get(self, "fallback_recipients")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        How owners are resolved: `team` routes to the teams in the alert's `team` tag, and `service` routes to the owners of the service in the alert's `service` tag. Valid values are `team`, `service`.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="channelTypes")
+    def channel_types(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The notification channel types to route to. Each channel type must already be set up for the organization. When omitted, notifications are routed to all channel types, including channel types set up later.
+        """
+        return pulumi.get(self, "channel_types")
 
 
 @pulumi.output_type
@@ -230140,7 +231594,7 @@ class ObservabilityPipelineConfigSourceHttpServer(dict):
         :param _builtins.str decoding: The decoding format used to interpret incoming logs. Valid values are `json`, `gelf`, `syslog`, `bytes`.
         :param _builtins.str address_key: Name of the environment variable or secret that holds the listen address.
         :param _builtins.str password_key: Name of the environment variable or secret that holds the password.
-        :param 'ObservabilityPipelineConfigSourceHttpServerTlsArgs' tls: Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+        :param 'ObservabilityPipelineConfigSourceHttpServerTlsArgs' tls: Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verify_certificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
         :param _builtins.str username_key: Name of the environment variable or secret that holds the username.
         :param Sequence['ObservabilityPipelineConfigSourceHttpServerValidTokenArgs'] valid_tokens: A token accepted for authenticating incoming HTTP requests. Cannot be combined with the `plain` auth strategy.
         """
@@ -230193,7 +231647,7 @@ class ObservabilityPipelineConfigSourceHttpServer(dict):
     @pulumi.getter
     def tls(self) -> Optional['outputs.ObservabilityPipelineConfigSourceHttpServerTls']:
         """
-        Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+        Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verify_certificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
         """
         return pulumi.get(self, "tls")
 
@@ -230223,6 +231677,8 @@ class ObservabilityPipelineConfigSourceHttpServerTls(dict):
             suggest = "crt_file"
         elif key == "caFile":
             suggest = "ca_file"
+        elif key == "clientIdentity":
+            suggest = "client_identity"
         elif key == "keyFile":
             suggest = "key_file"
         elif key == "keyPassKey":
@@ -230244,12 +231700,14 @@ class ObservabilityPipelineConfigSourceHttpServerTls(dict):
     def __init__(__self__, *,
                  crt_file: _builtins.str,
                  ca_file: Optional[_builtins.str] = None,
+                 client_identity: Optional['outputs.ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity'] = None,
                  key_file: Optional[_builtins.str] = None,
                  key_pass_key: Optional[_builtins.str] = None,
                  verify_certificate: Optional[_builtins.bool] = None):
         """
         :param _builtins.str crt_file: Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
         :param _builtins.str ca_file: Path to the Certificate Authority (CA) file used to validate connecting clients' TLS certificates.
+        :param 'ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityArgs' client_identity: Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `ca_file`, and never relax that validation. Requires `verify_certificate = true` and `ca_file`. Set exactly one of `allowlist_file` or `allowlist`. When `client_identity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunk_tcp` sources, `max_connection_duration_secs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
         :param _builtins.str key_file: Path to the private key file associated with the TLS server certificate.
         :param _builtins.str key_pass_key: Name of the environment variable or secret that holds the passphrase for the private key file.
         :param _builtins.bool verify_certificate: When `true`, requires client connections to present a valid certificate, enabling mutual TLS authentication.
@@ -230257,6 +231715,8 @@ class ObservabilityPipelineConfigSourceHttpServerTls(dict):
         pulumi.set(__self__, "crt_file", crt_file)
         if ca_file is not None:
             pulumi.set(__self__, "ca_file", ca_file)
+        if client_identity is not None:
+            pulumi.set(__self__, "client_identity", client_identity)
         if key_file is not None:
             pulumi.set(__self__, "key_file", key_file)
         if key_pass_key is not None:
@@ -230281,6 +231741,14 @@ class ObservabilityPipelineConfigSourceHttpServerTls(dict):
         return pulumi.get(self, "ca_file")
 
     @_builtins.property
+    @pulumi.getter(name="clientIdentity")
+    def client_identity(self) -> Optional['outputs.ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity']:
+        """
+        Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `ca_file`, and never relax that validation. Requires `verify_certificate = true` and `ca_file`. Set exactly one of `allowlist_file` or `allowlist`. When `client_identity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunk_tcp` sources, `max_connection_duration_secs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+        """
+        return pulumi.get(self, "client_identity")
+
+    @_builtins.property
     @pulumi.getter(name="keyFile")
     def key_file(self) -> Optional[_builtins.str]:
         """
@@ -230303,6 +231771,160 @@ class ObservabilityPipelineConfigSourceHttpServerTls(dict):
         When `true`, requires client connections to present a valid certificate, enabling mutual TLS authentication.
         """
         return pulumi.get(self, "verify_certificate")
+
+
+@pulumi.output_type
+class ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "allowlistFile":
+            suggest = "allowlist_file"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 allowlist: Optional['outputs.ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlist'] = None,
+                 allowlist_file: Optional[_builtins.str] = None,
+                 mode: Optional[_builtins.str] = None):
+        """
+        :param 'ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistArgs' allowlist: An allowlist of client identities. A client is allowed when any rule matches.
+        :param _builtins.str allowlist_file: Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+        :param _builtins.str mode: What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+        """
+        if allowlist is not None:
+            pulumi.set(__self__, "allowlist", allowlist)
+        if allowlist_file is not None:
+            pulumi.set(__self__, "allowlist_file", allowlist_file)
+        if mode is not None:
+            pulumi.set(__self__, "mode", mode)
+
+    @_builtins.property
+    @pulumi.getter
+    def allowlist(self) -> Optional['outputs.ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlist']:
+        """
+        An allowlist of client identities. A client is allowed when any rule matches.
+        """
+        return pulumi.get(self, "allowlist")
+
+    @_builtins.property
+    @pulumi.getter(name="allowlistFile")
+    def allowlist_file(self) -> Optional[_builtins.str]:
+        """
+        Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+        """
+        return pulumi.get(self, "allowlist_file")
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> Optional[_builtins.str]:
+        """
+        What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+        """
+        return pulumi.get(self, "mode")
+
+
+@pulumi.output_type
+class ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlist(dict):
+    def __init__(__self__, *,
+                 rules: Optional[Sequence['outputs.ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRule']] = None):
+        """
+        :param Sequence['ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArgs'] rules: A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `common_names`, `dns_sans`, or `uri_sans`.
+        """
+        if rules is not None:
+            pulumi.set(__self__, "rules", rules)
+
+    @_builtins.property
+    @pulumi.getter
+    def rules(self) -> Optional[Sequence['outputs.ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRule']]:
+        """
+        A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `common_names`, `dns_sans`, or `uri_sans`.
+        """
+        return pulumi.get(self, "rules")
+
+
+@pulumi.output_type
+class ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "commonNames":
+            suggest = "common_names"
+        elif key == "dnsSans":
+            suggest = "dns_sans"
+        elif key == "uriSans":
+            suggest = "uri_sans"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 common_names: Optional[Sequence[_builtins.str]] = None,
+                 dns_sans: Optional[Sequence[_builtins.str]] = None,
+                 uri_sans: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str name: Unique rule name, reported in metrics. Must contain only letters, digits, `.`, `_`, or `-`.
+        :param Sequence[_builtins.str] common_names: Patterns for the certificate subject common name. Matching is case-sensitive, and `*` matches any characters, including dots.
+        :param Sequence[_builtins.str] dns_sans: Patterns for DNS subject alternative names. Matching is case-insensitive, and `*` matches any characters within one DNS label.
+        :param Sequence[_builtins.str] uri_sans: Patterns for URI subject alternative names. Matching is case-sensitive. `*` matches any characters within one path segment, and a trailing `/**` matches the path and everything below it. Wildcards are only supported in the path.
+        """
+        pulumi.set(__self__, "name", name)
+        if common_names is not None:
+            pulumi.set(__self__, "common_names", common_names)
+        if dns_sans is not None:
+            pulumi.set(__self__, "dns_sans", dns_sans)
+        if uri_sans is not None:
+            pulumi.set(__self__, "uri_sans", uri_sans)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Unique rule name, reported in metrics. Must contain only letters, digits, `.`, `_`, or `-`.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="commonNames")
+    def common_names(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Patterns for the certificate subject common name. Matching is case-sensitive, and `*` matches any characters, including dots.
+        """
+        return pulumi.get(self, "common_names")
+
+    @_builtins.property
+    @pulumi.getter(name="dnsSans")
+    def dns_sans(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Patterns for DNS subject alternative names. Matching is case-insensitive, and `*` matches any characters within one DNS label.
+        """
+        return pulumi.get(self, "dns_sans")
+
+    @_builtins.property
+    @pulumi.getter(name="uriSans")
+    def uri_sans(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Patterns for URI subject alternative names. Matching is case-sensitive. `*` matches any characters within one path segment, and a trailing `/**` matches the path and everything below it. Wildcards are only supported in the path.
+        """
+        return pulumi.get(self, "uri_sans")
 
 
 @pulumi.output_type
@@ -230872,7 +232494,7 @@ class ObservabilityPipelineConfigSourceOpentelemetry(dict):
         """
         :param _builtins.str grpc_address_key: Environment variable name containing the gRPC server address for receiving OTLP data.
         :param _builtins.str http_address_key: Environment variable name containing the HTTP server address for receiving OTLP data.
-        :param 'ObservabilityPipelineConfigSourceOpentelemetryTlsArgs' tls: Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+        :param 'ObservabilityPipelineConfigSourceOpentelemetryTlsArgs' tls: Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verify_certificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
         """
         if grpc_address_key is not None:
             pulumi.set(__self__, "grpc_address_key", grpc_address_key)
@@ -230901,7 +232523,7 @@ class ObservabilityPipelineConfigSourceOpentelemetry(dict):
     @pulumi.getter
     def tls(self) -> Optional['outputs.ObservabilityPipelineConfigSourceOpentelemetryTls']:
         """
-        Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+        Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verify_certificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
         """
         return pulumi.get(self, "tls")
 
@@ -230915,6 +232537,8 @@ class ObservabilityPipelineConfigSourceOpentelemetryTls(dict):
             suggest = "crt_file"
         elif key == "caFile":
             suggest = "ca_file"
+        elif key == "clientIdentity":
+            suggest = "client_identity"
         elif key == "keyFile":
             suggest = "key_file"
         elif key == "keyPassKey":
@@ -230936,12 +232560,14 @@ class ObservabilityPipelineConfigSourceOpentelemetryTls(dict):
     def __init__(__self__, *,
                  crt_file: _builtins.str,
                  ca_file: Optional[_builtins.str] = None,
+                 client_identity: Optional['outputs.ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity'] = None,
                  key_file: Optional[_builtins.str] = None,
                  key_pass_key: Optional[_builtins.str] = None,
                  verify_certificate: Optional[_builtins.bool] = None):
         """
         :param _builtins.str crt_file: Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
         :param _builtins.str ca_file: Path to the Certificate Authority (CA) file used to validate connecting clients' TLS certificates.
+        :param 'ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityArgs' client_identity: Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `ca_file`, and never relax that validation. Requires `verify_certificate = true` and `ca_file`. Set exactly one of `allowlist_file` or `allowlist`. When `client_identity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunk_tcp` sources, `max_connection_duration_secs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
         :param _builtins.str key_file: Path to the private key file associated with the TLS server certificate.
         :param _builtins.str key_pass_key: Name of the environment variable or secret that holds the passphrase for the private key file.
         :param _builtins.bool verify_certificate: When `true`, requires client connections to present a valid certificate, enabling mutual TLS authentication.
@@ -230949,6 +232575,8 @@ class ObservabilityPipelineConfigSourceOpentelemetryTls(dict):
         pulumi.set(__self__, "crt_file", crt_file)
         if ca_file is not None:
             pulumi.set(__self__, "ca_file", ca_file)
+        if client_identity is not None:
+            pulumi.set(__self__, "client_identity", client_identity)
         if key_file is not None:
             pulumi.set(__self__, "key_file", key_file)
         if key_pass_key is not None:
@@ -230973,6 +232601,14 @@ class ObservabilityPipelineConfigSourceOpentelemetryTls(dict):
         return pulumi.get(self, "ca_file")
 
     @_builtins.property
+    @pulumi.getter(name="clientIdentity")
+    def client_identity(self) -> Optional['outputs.ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity']:
+        """
+        Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `ca_file`, and never relax that validation. Requires `verify_certificate = true` and `ca_file`. Set exactly one of `allowlist_file` or `allowlist`. When `client_identity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunk_tcp` sources, `max_connection_duration_secs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+        """
+        return pulumi.get(self, "client_identity")
+
+    @_builtins.property
     @pulumi.getter(name="keyFile")
     def key_file(self) -> Optional[_builtins.str]:
         """
@@ -230995,6 +232631,160 @@ class ObservabilityPipelineConfigSourceOpentelemetryTls(dict):
         When `true`, requires client connections to present a valid certificate, enabling mutual TLS authentication.
         """
         return pulumi.get(self, "verify_certificate")
+
+
+@pulumi.output_type
+class ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "allowlistFile":
+            suggest = "allowlist_file"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 allowlist: Optional['outputs.ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlist'] = None,
+                 allowlist_file: Optional[_builtins.str] = None,
+                 mode: Optional[_builtins.str] = None):
+        """
+        :param 'ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistArgs' allowlist: An allowlist of client identities. A client is allowed when any rule matches.
+        :param _builtins.str allowlist_file: Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+        :param _builtins.str mode: What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+        """
+        if allowlist is not None:
+            pulumi.set(__self__, "allowlist", allowlist)
+        if allowlist_file is not None:
+            pulumi.set(__self__, "allowlist_file", allowlist_file)
+        if mode is not None:
+            pulumi.set(__self__, "mode", mode)
+
+    @_builtins.property
+    @pulumi.getter
+    def allowlist(self) -> Optional['outputs.ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlist']:
+        """
+        An allowlist of client identities. A client is allowed when any rule matches.
+        """
+        return pulumi.get(self, "allowlist")
+
+    @_builtins.property
+    @pulumi.getter(name="allowlistFile")
+    def allowlist_file(self) -> Optional[_builtins.str]:
+        """
+        Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+        """
+        return pulumi.get(self, "allowlist_file")
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> Optional[_builtins.str]:
+        """
+        What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+        """
+        return pulumi.get(self, "mode")
+
+
+@pulumi.output_type
+class ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlist(dict):
+    def __init__(__self__, *,
+                 rules: Optional[Sequence['outputs.ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRule']] = None):
+        """
+        :param Sequence['ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArgs'] rules: A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `common_names`, `dns_sans`, or `uri_sans`.
+        """
+        if rules is not None:
+            pulumi.set(__self__, "rules", rules)
+
+    @_builtins.property
+    @pulumi.getter
+    def rules(self) -> Optional[Sequence['outputs.ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRule']]:
+        """
+        A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `common_names`, `dns_sans`, or `uri_sans`.
+        """
+        return pulumi.get(self, "rules")
+
+
+@pulumi.output_type
+class ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "commonNames":
+            suggest = "common_names"
+        elif key == "dnsSans":
+            suggest = "dns_sans"
+        elif key == "uriSans":
+            suggest = "uri_sans"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 common_names: Optional[Sequence[_builtins.str]] = None,
+                 dns_sans: Optional[Sequence[_builtins.str]] = None,
+                 uri_sans: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str name: Unique rule name, reported in metrics. Must contain only letters, digits, `.`, `_`, or `-`.
+        :param Sequence[_builtins.str] common_names: Patterns for the certificate subject common name. Matching is case-sensitive, and `*` matches any characters, including dots.
+        :param Sequence[_builtins.str] dns_sans: Patterns for DNS subject alternative names. Matching is case-insensitive, and `*` matches any characters within one DNS label.
+        :param Sequence[_builtins.str] uri_sans: Patterns for URI subject alternative names. Matching is case-sensitive. `*` matches any characters within one path segment, and a trailing `/**` matches the path and everything below it. Wildcards are only supported in the path.
+        """
+        pulumi.set(__self__, "name", name)
+        if common_names is not None:
+            pulumi.set(__self__, "common_names", common_names)
+        if dns_sans is not None:
+            pulumi.set(__self__, "dns_sans", dns_sans)
+        if uri_sans is not None:
+            pulumi.set(__self__, "uri_sans", uri_sans)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Unique rule name, reported in metrics. Must contain only letters, digits, `.`, `_`, or `-`.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="commonNames")
+    def common_names(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Patterns for the certificate subject common name. Matching is case-sensitive, and `*` matches any characters, including dots.
+        """
+        return pulumi.get(self, "common_names")
+
+    @_builtins.property
+    @pulumi.getter(name="dnsSans")
+    def dns_sans(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Patterns for DNS subject alternative names. Matching is case-insensitive, and `*` matches any characters within one DNS label.
+        """
+        return pulumi.get(self, "dns_sans")
+
+    @_builtins.property
+    @pulumi.getter(name="uriSans")
+    def uri_sans(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Patterns for URI subject alternative names. Matching is case-sensitive. `*` matches any characters within one path segment, and a trailing `/**` matches the path and everything below it. Wildcards are only supported in the path.
+        """
+        return pulumi.get(self, "uri_sans")
 
 
 @pulumi.output_type
@@ -231702,7 +233492,7 @@ class ObservabilityPipelineConfigSourceSplunkHec(dict):
         """
         :param _builtins.str address_key: Name of the environment variable or secret that holds the listen address for the HEC API.
         :param _builtins.bool store_hec_token: When `true`, the Splunk HEC token from the incoming request is stored in the event, allowing downstream components to forward it to other Splunk HEC destinations.
-        :param 'ObservabilityPipelineConfigSourceSplunkHecTlsArgs' tls: Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+        :param 'ObservabilityPipelineConfigSourceSplunkHecTlsArgs' tls: Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verify_certificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
         :param Sequence['ObservabilityPipelineConfigSourceSplunkHecValidTokenArgs'] valid_tokens: A HEC token accepted for authenticating incoming Splunk HEC requests.
         """
         if address_key is not None:
@@ -231734,7 +233524,7 @@ class ObservabilityPipelineConfigSourceSplunkHec(dict):
     @pulumi.getter
     def tls(self) -> Optional['outputs.ObservabilityPipelineConfigSourceSplunkHecTls']:
         """
-        Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+        Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verify_certificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
         """
         return pulumi.get(self, "tls")
 
@@ -231756,6 +233546,8 @@ class ObservabilityPipelineConfigSourceSplunkHecTls(dict):
             suggest = "crt_file"
         elif key == "caFile":
             suggest = "ca_file"
+        elif key == "clientIdentity":
+            suggest = "client_identity"
         elif key == "keyFile":
             suggest = "key_file"
         elif key == "keyPassKey":
@@ -231777,12 +233569,14 @@ class ObservabilityPipelineConfigSourceSplunkHecTls(dict):
     def __init__(__self__, *,
                  crt_file: _builtins.str,
                  ca_file: Optional[_builtins.str] = None,
+                 client_identity: Optional['outputs.ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity'] = None,
                  key_file: Optional[_builtins.str] = None,
                  key_pass_key: Optional[_builtins.str] = None,
                  verify_certificate: Optional[_builtins.bool] = None):
         """
         :param _builtins.str crt_file: Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
         :param _builtins.str ca_file: Path to the Certificate Authority (CA) file used to validate connecting clients' TLS certificates.
+        :param 'ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityArgs' client_identity: Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `ca_file`, and never relax that validation. Requires `verify_certificate = true` and `ca_file`. Set exactly one of `allowlist_file` or `allowlist`. When `client_identity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunk_tcp` sources, `max_connection_duration_secs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
         :param _builtins.str key_file: Path to the private key file associated with the TLS server certificate.
         :param _builtins.str key_pass_key: Name of the environment variable or secret that holds the passphrase for the private key file.
         :param _builtins.bool verify_certificate: When `true`, requires client connections to present a valid certificate, enabling mutual TLS authentication.
@@ -231790,6 +233584,8 @@ class ObservabilityPipelineConfigSourceSplunkHecTls(dict):
         pulumi.set(__self__, "crt_file", crt_file)
         if ca_file is not None:
             pulumi.set(__self__, "ca_file", ca_file)
+        if client_identity is not None:
+            pulumi.set(__self__, "client_identity", client_identity)
         if key_file is not None:
             pulumi.set(__self__, "key_file", key_file)
         if key_pass_key is not None:
@@ -231814,6 +233610,14 @@ class ObservabilityPipelineConfigSourceSplunkHecTls(dict):
         return pulumi.get(self, "ca_file")
 
     @_builtins.property
+    @pulumi.getter(name="clientIdentity")
+    def client_identity(self) -> Optional['outputs.ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity']:
+        """
+        Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `ca_file`, and never relax that validation. Requires `verify_certificate = true` and `ca_file`. Set exactly one of `allowlist_file` or `allowlist`. When `client_identity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunk_tcp` sources, `max_connection_duration_secs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+        """
+        return pulumi.get(self, "client_identity")
+
+    @_builtins.property
     @pulumi.getter(name="keyFile")
     def key_file(self) -> Optional[_builtins.str]:
         """
@@ -231836,6 +233640,160 @@ class ObservabilityPipelineConfigSourceSplunkHecTls(dict):
         When `true`, requires client connections to present a valid certificate, enabling mutual TLS authentication.
         """
         return pulumi.get(self, "verify_certificate")
+
+
+@pulumi.output_type
+class ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "allowlistFile":
+            suggest = "allowlist_file"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 allowlist: Optional['outputs.ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlist'] = None,
+                 allowlist_file: Optional[_builtins.str] = None,
+                 mode: Optional[_builtins.str] = None):
+        """
+        :param 'ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistArgs' allowlist: An allowlist of client identities. A client is allowed when any rule matches.
+        :param _builtins.str allowlist_file: Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+        :param _builtins.str mode: What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+        """
+        if allowlist is not None:
+            pulumi.set(__self__, "allowlist", allowlist)
+        if allowlist_file is not None:
+            pulumi.set(__self__, "allowlist_file", allowlist_file)
+        if mode is not None:
+            pulumi.set(__self__, "mode", mode)
+
+    @_builtins.property
+    @pulumi.getter
+    def allowlist(self) -> Optional['outputs.ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlist']:
+        """
+        An allowlist of client identities. A client is allowed when any rule matches.
+        """
+        return pulumi.get(self, "allowlist")
+
+    @_builtins.property
+    @pulumi.getter(name="allowlistFile")
+    def allowlist_file(self) -> Optional[_builtins.str]:
+        """
+        Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+        """
+        return pulumi.get(self, "allowlist_file")
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> Optional[_builtins.str]:
+        """
+        What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+        """
+        return pulumi.get(self, "mode")
+
+
+@pulumi.output_type
+class ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlist(dict):
+    def __init__(__self__, *,
+                 rules: Optional[Sequence['outputs.ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRule']] = None):
+        """
+        :param Sequence['ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArgs'] rules: A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `common_names`, `dns_sans`, or `uri_sans`.
+        """
+        if rules is not None:
+            pulumi.set(__self__, "rules", rules)
+
+    @_builtins.property
+    @pulumi.getter
+    def rules(self) -> Optional[Sequence['outputs.ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRule']]:
+        """
+        A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `common_names`, `dns_sans`, or `uri_sans`.
+        """
+        return pulumi.get(self, "rules")
+
+
+@pulumi.output_type
+class ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "commonNames":
+            suggest = "common_names"
+        elif key == "dnsSans":
+            suggest = "dns_sans"
+        elif key == "uriSans":
+            suggest = "uri_sans"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 common_names: Optional[Sequence[_builtins.str]] = None,
+                 dns_sans: Optional[Sequence[_builtins.str]] = None,
+                 uri_sans: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str name: Unique rule name, reported in metrics. Must contain only letters, digits, `.`, `_`, or `-`.
+        :param Sequence[_builtins.str] common_names: Patterns for the certificate subject common name. Matching is case-sensitive, and `*` matches any characters, including dots.
+        :param Sequence[_builtins.str] dns_sans: Patterns for DNS subject alternative names. Matching is case-insensitive, and `*` matches any characters within one DNS label.
+        :param Sequence[_builtins.str] uri_sans: Patterns for URI subject alternative names. Matching is case-sensitive. `*` matches any characters within one path segment, and a trailing `/**` matches the path and everything below it. Wildcards are only supported in the path.
+        """
+        pulumi.set(__self__, "name", name)
+        if common_names is not None:
+            pulumi.set(__self__, "common_names", common_names)
+        if dns_sans is not None:
+            pulumi.set(__self__, "dns_sans", dns_sans)
+        if uri_sans is not None:
+            pulumi.set(__self__, "uri_sans", uri_sans)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Unique rule name, reported in metrics. Must contain only letters, digits, `.`, `_`, or `-`.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="commonNames")
+    def common_names(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Patterns for the certificate subject common name. Matching is case-sensitive, and `*` matches any characters, including dots.
+        """
+        return pulumi.get(self, "common_names")
+
+    @_builtins.property
+    @pulumi.getter(name="dnsSans")
+    def dns_sans(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Patterns for DNS subject alternative names. Matching is case-insensitive, and `*` matches any characters within one DNS label.
+        """
+        return pulumi.get(self, "dns_sans")
+
+    @_builtins.property
+    @pulumi.getter(name="uriSans")
+    def uri_sans(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Patterns for URI subject alternative names. Matching is case-sensitive. `*` matches any characters within one path segment, and a trailing `/**` matches the path and everything below it. Wildcards are only supported in the path.
+        """
+        return pulumi.get(self, "uri_sans")
 
 
 @pulumi.output_type
@@ -231956,7 +233914,7 @@ class ObservabilityPipelineConfigSourceSplunkTcp(dict):
         """
         :param _builtins.str address_key: Name of the environment variable or secret that holds the listen address for the Splunk TCP receiver.
         :param _builtins.int max_connection_duration_secs: Maximum duration, in seconds, that a connection can remain open before it is closed. When unset, connections can remain open indefinitely.
-        :param 'ObservabilityPipelineConfigSourceSplunkTcpTlsArgs' tls: Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+        :param 'ObservabilityPipelineConfigSourceSplunkTcpTlsArgs' tls: Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verify_certificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
         """
         if address_key is not None:
             pulumi.set(__self__, "address_key", address_key)
@@ -231985,7 +233943,7 @@ class ObservabilityPipelineConfigSourceSplunkTcp(dict):
     @pulumi.getter
     def tls(self) -> Optional['outputs.ObservabilityPipelineConfigSourceSplunkTcpTls']:
         """
-        Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+        Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verify_certificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
         """
         return pulumi.get(self, "tls")
 
@@ -231999,6 +233957,8 @@ class ObservabilityPipelineConfigSourceSplunkTcpTls(dict):
             suggest = "crt_file"
         elif key == "caFile":
             suggest = "ca_file"
+        elif key == "clientIdentity":
+            suggest = "client_identity"
         elif key == "keyFile":
             suggest = "key_file"
         elif key == "keyPassKey":
@@ -232020,12 +233980,14 @@ class ObservabilityPipelineConfigSourceSplunkTcpTls(dict):
     def __init__(__self__, *,
                  crt_file: _builtins.str,
                  ca_file: Optional[_builtins.str] = None,
+                 client_identity: Optional['outputs.ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity'] = None,
                  key_file: Optional[_builtins.str] = None,
                  key_pass_key: Optional[_builtins.str] = None,
                  verify_certificate: Optional[_builtins.bool] = None):
         """
         :param _builtins.str crt_file: Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
         :param _builtins.str ca_file: Path to the Certificate Authority (CA) file used to validate connecting clients' TLS certificates.
+        :param 'ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityArgs' client_identity: Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `ca_file`, and never relax that validation. Requires `verify_certificate = true` and `ca_file`. Set exactly one of `allowlist_file` or `allowlist`. When `client_identity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunk_tcp` sources, `max_connection_duration_secs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
         :param _builtins.str key_file: Path to the private key file associated with the TLS server certificate.
         :param _builtins.str key_pass_key: Name of the environment variable or secret that holds the passphrase for the private key file.
         :param _builtins.bool verify_certificate: When `true`, requires client connections to present a valid certificate, enabling mutual TLS authentication.
@@ -232033,6 +233995,8 @@ class ObservabilityPipelineConfigSourceSplunkTcpTls(dict):
         pulumi.set(__self__, "crt_file", crt_file)
         if ca_file is not None:
             pulumi.set(__self__, "ca_file", ca_file)
+        if client_identity is not None:
+            pulumi.set(__self__, "client_identity", client_identity)
         if key_file is not None:
             pulumi.set(__self__, "key_file", key_file)
         if key_pass_key is not None:
@@ -232057,6 +234021,14 @@ class ObservabilityPipelineConfigSourceSplunkTcpTls(dict):
         return pulumi.get(self, "ca_file")
 
     @_builtins.property
+    @pulumi.getter(name="clientIdentity")
+    def client_identity(self) -> Optional['outputs.ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity']:
+        """
+        Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `ca_file`, and never relax that validation. Requires `verify_certificate = true` and `ca_file`. Set exactly one of `allowlist_file` or `allowlist`. When `client_identity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunk_tcp` sources, `max_connection_duration_secs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+        """
+        return pulumi.get(self, "client_identity")
+
+    @_builtins.property
     @pulumi.getter(name="keyFile")
     def key_file(self) -> Optional[_builtins.str]:
         """
@@ -232079,6 +234051,160 @@ class ObservabilityPipelineConfigSourceSplunkTcpTls(dict):
         When `true`, requires client connections to present a valid certificate, enabling mutual TLS authentication.
         """
         return pulumi.get(self, "verify_certificate")
+
+
+@pulumi.output_type
+class ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "allowlistFile":
+            suggest = "allowlist_file"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 allowlist: Optional['outputs.ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlist'] = None,
+                 allowlist_file: Optional[_builtins.str] = None,
+                 mode: Optional[_builtins.str] = None):
+        """
+        :param 'ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistArgs' allowlist: An allowlist of client identities. A client is allowed when any rule matches.
+        :param _builtins.str allowlist_file: Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+        :param _builtins.str mode: What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+        """
+        if allowlist is not None:
+            pulumi.set(__self__, "allowlist", allowlist)
+        if allowlist_file is not None:
+            pulumi.set(__self__, "allowlist_file", allowlist_file)
+        if mode is not None:
+            pulumi.set(__self__, "mode", mode)
+
+    @_builtins.property
+    @pulumi.getter
+    def allowlist(self) -> Optional['outputs.ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlist']:
+        """
+        An allowlist of client identities. A client is allowed when any rule matches.
+        """
+        return pulumi.get(self, "allowlist")
+
+    @_builtins.property
+    @pulumi.getter(name="allowlistFile")
+    def allowlist_file(self) -> Optional[_builtins.str]:
+        """
+        Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+        """
+        return pulumi.get(self, "allowlist_file")
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> Optional[_builtins.str]:
+        """
+        What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+        """
+        return pulumi.get(self, "mode")
+
+
+@pulumi.output_type
+class ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlist(dict):
+    def __init__(__self__, *,
+                 rules: Optional[Sequence['outputs.ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRule']] = None):
+        """
+        :param Sequence['ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArgs'] rules: A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `common_names`, `dns_sans`, or `uri_sans`.
+        """
+        if rules is not None:
+            pulumi.set(__self__, "rules", rules)
+
+    @_builtins.property
+    @pulumi.getter
+    def rules(self) -> Optional[Sequence['outputs.ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRule']]:
+        """
+        A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `common_names`, `dns_sans`, or `uri_sans`.
+        """
+        return pulumi.get(self, "rules")
+
+
+@pulumi.output_type
+class ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "commonNames":
+            suggest = "common_names"
+        elif key == "dnsSans":
+            suggest = "dns_sans"
+        elif key == "uriSans":
+            suggest = "uri_sans"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 common_names: Optional[Sequence[_builtins.str]] = None,
+                 dns_sans: Optional[Sequence[_builtins.str]] = None,
+                 uri_sans: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str name: Unique rule name, reported in metrics. Must contain only letters, digits, `.`, `_`, or `-`.
+        :param Sequence[_builtins.str] common_names: Patterns for the certificate subject common name. Matching is case-sensitive, and `*` matches any characters, including dots.
+        :param Sequence[_builtins.str] dns_sans: Patterns for DNS subject alternative names. Matching is case-insensitive, and `*` matches any characters within one DNS label.
+        :param Sequence[_builtins.str] uri_sans: Patterns for URI subject alternative names. Matching is case-sensitive. `*` matches any characters within one path segment, and a trailing `/**` matches the path and everything below it. Wildcards are only supported in the path.
+        """
+        pulumi.set(__self__, "name", name)
+        if common_names is not None:
+            pulumi.set(__self__, "common_names", common_names)
+        if dns_sans is not None:
+            pulumi.set(__self__, "dns_sans", dns_sans)
+        if uri_sans is not None:
+            pulumi.set(__self__, "uri_sans", uri_sans)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Unique rule name, reported in metrics. Must contain only letters, digits, `.`, `_`, or `-`.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="commonNames")
+    def common_names(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Patterns for the certificate subject common name. Matching is case-sensitive, and `*` matches any characters, including dots.
+        """
+        return pulumi.get(self, "common_names")
+
+    @_builtins.property
+    @pulumi.getter(name="dnsSans")
+    def dns_sans(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Patterns for DNS subject alternative names. Matching is case-insensitive, and `*` matches any characters within one DNS label.
+        """
+        return pulumi.get(self, "dns_sans")
+
+    @_builtins.property
+    @pulumi.getter(name="uriSans")
+    def uri_sans(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Patterns for URI subject alternative names. Matching is case-sensitive. `*` matches any characters within one path segment, and a trailing `/**` matches the path and everything below it. Wildcards are only supported in the path.
+        """
+        return pulumi.get(self, "uri_sans")
 
 
 @pulumi.output_type
@@ -340160,7 +342286,7 @@ class SecurityFindingsDueDateRuleAction(dict):
                  due_from: _builtins.str,
                  reason_description: Optional[_builtins.str] = None):
         """
-        :param Sequence['SecurityFindingsDueDateRuleActionDueDaysPerSeverityArgs'] due_days_per_severities: A list of severity-to-due-date mappings. Each severity may appear at most once.
+        :param Sequence['SecurityFindingsDueDateRuleActionDueDaysPerSeverityArgs'] due_days_per_severities: A list of severity-to-due-date mappings. Each severity may appear at most once. The rule only matches findings whose severity is listed here.
         :param _builtins.str due_from: The reference point from which the due date is calculated. When `fix_available` is selected but not applicable to the finding type, `first_seen` is used instead. Valid values are `first_seen`, `fix_available`.
         :param _builtins.str reason_description: An optional description providing more context for the due date assignment.
         """
@@ -340173,7 +342299,7 @@ class SecurityFindingsDueDateRuleAction(dict):
     @pulumi.getter(name="dueDaysPerSeverities")
     def due_days_per_severities(self) -> Sequence['outputs.SecurityFindingsDueDateRuleActionDueDaysPerSeverity']:
         """
-        A list of severity-to-due-date mappings. Each severity may appear at most once.
+        A list of severity-to-due-date mappings. Each severity may appear at most once. The rule only matches findings whose severity is listed here.
         """
         return pulumi.get(self, "due_days_per_severities")
 
@@ -340217,7 +342343,7 @@ class SecurityFindingsDueDateRuleActionDueDaysPerSeverity(dict):
                  due_in_days: _builtins.int,
                  severity: _builtins.str):
         """
-        :param _builtins.int due_in_days: The number of days from the reference point until the finding is due.
+        :param _builtins.int due_in_days: The number of days from the reference point until the finding is due. Value must be between 1 and 365.
         :param _builtins.str severity: A severity level used to configure due date thresholds. Valid values are `critical`, `high`, `medium`, `low`, `info`, `none`, `unknown`.
         """
         pulumi.set(__self__, "due_in_days", due_in_days)
@@ -340227,7 +342353,7 @@ class SecurityFindingsDueDateRuleActionDueDaysPerSeverity(dict):
     @pulumi.getter(name="dueInDays")
     def due_in_days(self) -> _builtins.int:
         """
-        The number of days from the reference point until the finding is due.
+        The number of days from the reference point until the finding is due. Value must be between 1 and 365.
         """
         return pulumi.get(self, "due_in_days")
 
@@ -340263,7 +342389,7 @@ class SecurityFindingsDueDateRuleRule(dict):
                  finding_types: Sequence[_builtins.str],
                  query: Optional[_builtins.str] = None):
         """
-        :param Sequence[_builtins.str] finding_types: The list of security finding types that the automation rule applies to. Valid values are `api_security`, `attack_path`, `host_and_container_vulnerability`, `iac_misconfiguration`, `identity_risk`, `library_vulnerability`, `misconfiguration`, `runtime_code_vulnerability`, `secret`, `static_code_vulnerability`, `workload_activity`.
+        :param Sequence[_builtins.str] finding_types: The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `api_security`, `attack_path`, `host_and_container_vulnerability`, `iac_misconfiguration`, `identity_risk`, `library_vulnerability`, `misconfiguration`, `runtime_code_vulnerability`, `secret`, `static_code_vulnerability`, `workload_activity`.
         :param _builtins.str query: A search query to further filter the findings matched by this rule. The `@workflow.*` namespace and `@status` fields are not permitted. For a reference of available fields, see the [Security Findings schema documentation](https://docs.datadoghq.com/security/guide/findings-schema/).
         """
         pulumi.set(__self__, "finding_types", finding_types)
@@ -340274,7 +342400,7 @@ class SecurityFindingsDueDateRuleRule(dict):
     @pulumi.getter(name="findingTypes")
     def finding_types(self) -> Sequence[_builtins.str]:
         """
-        The list of security finding types that the automation rule applies to. Valid values are `api_security`, `attack_path`, `host_and_container_vulnerability`, `iac_misconfiguration`, `identity_risk`, `library_vulnerability`, `misconfiguration`, `runtime_code_vulnerability`, `secret`, `static_code_vulnerability`, `workload_activity`.
+        The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `api_security`, `attack_path`, `host_and_container_vulnerability`, `iac_misconfiguration`, `identity_risk`, `library_vulnerability`, `misconfiguration`, `runtime_code_vulnerability`, `secret`, `static_code_vulnerability`, `workload_activity`.
         """
         return pulumi.get(self, "finding_types")
 
@@ -340329,7 +342455,7 @@ class SecurityFindingsInboxRuleRule(dict):
                  finding_types: Sequence[_builtins.str],
                  query: Optional[_builtins.str] = None):
         """
-        :param Sequence[_builtins.str] finding_types: The list of security finding types that the automation rule applies to. Valid values are `api_security`, `attack_path`, `host_and_container_vulnerability`, `iac_misconfiguration`, `identity_risk`, `library_vulnerability`, `misconfiguration`, `runtime_code_vulnerability`, `secret`, `static_code_vulnerability`, `workload_activity`.
+        :param Sequence[_builtins.str] finding_types: The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `api_security`, `attack_path`, `host_and_container_vulnerability`, `iac_misconfiguration`, `identity_risk`, `library_vulnerability`, `misconfiguration`, `runtime_code_vulnerability`, `secret`, `static_code_vulnerability`, `workload_activity`.
         :param _builtins.str query: A search query to further filter the findings matched by this rule. The `@workflow.*` namespace and `@status` fields are not permitted. For a reference of available fields, see the [Security Findings schema documentation](https://docs.datadoghq.com/security/guide/findings-schema/).
         """
         pulumi.set(__self__, "finding_types", finding_types)
@@ -340340,7 +342466,7 @@ class SecurityFindingsInboxRuleRule(dict):
     @pulumi.getter(name="findingTypes")
     def finding_types(self) -> Sequence[_builtins.str]:
         """
-        The list of security finding types that the automation rule applies to. Valid values are `api_security`, `attack_path`, `host_and_container_vulnerability`, `iac_misconfiguration`, `identity_risk`, `library_vulnerability`, `misconfiguration`, `runtime_code_vulnerability`, `secret`, `static_code_vulnerability`, `workload_activity`.
+        The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `api_security`, `attack_path`, `host_and_container_vulnerability`, `iac_misconfiguration`, `identity_risk`, `library_vulnerability`, `misconfiguration`, `runtime_code_vulnerability`, `secret`, `static_code_vulnerability`, `workload_activity`.
         """
         return pulumi.get(self, "finding_types")
 
@@ -340380,7 +342506,7 @@ class SecurityFindingsMuteRuleAction(dict):
                  reason_description: Optional[_builtins.str] = None):
         """
         :param _builtins.str reason: The reason for muting a security finding. Valid values are `duplicate`, `false_positive`, `no_fix`, `other`, `pending_fix`, `risk_accepted`.
-        :param _builtins.int expire_at: The Unix timestamp in milliseconds at which the mute expires. If omitted, the mute does not expire.
+        :param _builtins.int expire_at: The Unix timestamp in milliseconds (UTC) at which the mute expires. It must be in the future. If omitted, the mute does not expire.
         :param _builtins.str reason_description: An optional description providing more context for the mute reason.
         """
         pulumi.set(__self__, "reason", reason)
@@ -340401,7 +342527,7 @@ class SecurityFindingsMuteRuleAction(dict):
     @pulumi.getter(name="expireAt")
     def expire_at(self) -> Optional[_builtins.int]:
         """
-        The Unix timestamp in milliseconds at which the mute expires. If omitted, the mute does not expire.
+        The Unix timestamp in milliseconds (UTC) at which the mute expires. It must be in the future. If omitted, the mute does not expire.
         """
         return pulumi.get(self, "expire_at")
 
@@ -340437,7 +342563,7 @@ class SecurityFindingsMuteRuleRule(dict):
                  finding_types: Sequence[_builtins.str],
                  query: Optional[_builtins.str] = None):
         """
-        :param Sequence[_builtins.str] finding_types: The list of security finding types that the automation rule applies to. Valid values are `api_security`, `attack_path`, `host_and_container_vulnerability`, `iac_misconfiguration`, `identity_risk`, `library_vulnerability`, `misconfiguration`, `runtime_code_vulnerability`, `secret`, `static_code_vulnerability`, `workload_activity`.
+        :param Sequence[_builtins.str] finding_types: The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `api_security`, `attack_path`, `host_and_container_vulnerability`, `iac_misconfiguration`, `identity_risk`, `library_vulnerability`, `misconfiguration`, `runtime_code_vulnerability`, `secret`, `static_code_vulnerability`, `workload_activity`.
         :param _builtins.str query: A search query to further filter the findings matched by this rule. The `@workflow.*` namespace and `@status` fields are not permitted. For a reference of available fields, see the [Security Findings schema documentation](https://docs.datadoghq.com/security/guide/findings-schema/).
         """
         pulumi.set(__self__, "finding_types", finding_types)
@@ -340448,7 +342574,7 @@ class SecurityFindingsMuteRuleRule(dict):
     @pulumi.getter(name="findingTypes")
     def finding_types(self) -> Sequence[_builtins.str]:
         """
-        The list of security finding types that the automation rule applies to. Valid values are `api_security`, `attack_path`, `host_and_container_vulnerability`, `iac_misconfiguration`, `identity_risk`, `library_vulnerability`, `misconfiguration`, `runtime_code_vulnerability`, `secret`, `static_code_vulnerability`, `workload_activity`.
+        The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `api_security`, `attack_path`, `host_and_container_vulnerability`, `iac_misconfiguration`, `identity_risk`, `library_vulnerability`, `misconfiguration`, `runtime_code_vulnerability`, `secret`, `static_code_vulnerability`, `workload_activity`.
         """
         return pulumi.get(self, "finding_types")
 
@@ -340462,13 +342588,182 @@ class SecurityFindingsMuteRuleRule(dict):
 
 
 @pulumi.output_type
+class SecurityFindingsNotificationRuleAggregation(dict):
+    def __init__(__self__, *,
+                 window: _builtins.int):
+        """
+        :param _builtins.int window: The time window in milliseconds during which new findings are grouped into one notification. `0` sends one notification per new finding. Any other value must be between `1800000` (30 minutes) and `1209600000` (14 days), both bounds included; values between `1` and `1799999` are not supported. Must be `0` when the routing mode is `dynamic`.
+        """
+        pulumi.set(__self__, "window", window)
+
+    @_builtins.property
+    @pulumi.getter
+    def window(self) -> _builtins.int:
+        """
+        The time window in milliseconds during which new findings are grouped into one notification. `0` sends one notification per new finding. Any other value must be between `1800000` (30 minutes) and `1209600000` (14 days), both bounds included; values between `1` and `1799999` are not supported. Must be `0` when the routing mode is `dynamic`.
+        """
+        return pulumi.get(self, "window")
+
+
+@pulumi.output_type
+class SecurityFindingsNotificationRuleCreatedBy(dict):
+    def __init__(__self__, *,
+                 id: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str id: The user's identifier.
+        :param _builtins.str name: The user's name.
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> Optional[_builtins.str]:
+        """
+        The user's identifier.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The user's name.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class SecurityFindingsNotificationRuleModifiedBy(dict):
+    def __init__(__self__, *,
+                 id: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str id: The user's identifier.
+        :param _builtins.str name: The user's name.
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> Optional[_builtins.str]:
+        """
+        The user's identifier.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The user's name.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class SecurityFindingsNotificationRuleRouting(dict):
+    def __init__(__self__, *,
+                 mode: _builtins.str,
+                 fallback: Optional[_builtins.str] = None,
+                 targets: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str mode: The routing mode for the notification rule: `manual` sends notifications to the configured targets, `dynamic` sends them to the team attached to the finding. Valid values are `manual`, `dynamic`.
+        :param _builtins.str fallback: The target notified when the finding cannot be routed to a team. It accepts the same target types as `targets`. Case, incident, Jira, and Linear targets are not supported. Webhook targets are not available to organizations with HIPAA security restrictions enabled: the request returns 403. Datadog can lift the restriction on request. Required when the mode is `dynamic`, not allowed when the mode is `manual`.
+        :param Sequence[_builtins.str] targets: The targets to notify when the routing mode is `manual`. Target types include email addresses, Slack channels, and PagerDuty services. Targets that rely on an integration only receive notifications when it is set up. Case, incident, Jira, and Linear targets are not supported; to create tickets automatically, use the `SecurityFindingsTicketCreationRule` resource. Workflow targets are not allowed when the aggregation window is not `0`. Webhook targets are not available to organizations with HIPAA security restrictions enabled: the request returns 403. Datadog can lift the restriction on request. Required when the mode is `manual`, not allowed when the mode is `dynamic`.
+        """
+        pulumi.set(__self__, "mode", mode)
+        if fallback is not None:
+            pulumi.set(__self__, "fallback", fallback)
+        if targets is not None:
+            pulumi.set(__self__, "targets", targets)
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> _builtins.str:
+        """
+        The routing mode for the notification rule: `manual` sends notifications to the configured targets, `dynamic` sends them to the team attached to the finding. Valid values are `manual`, `dynamic`.
+        """
+        return pulumi.get(self, "mode")
+
+    @_builtins.property
+    @pulumi.getter
+    def fallback(self) -> Optional[_builtins.str]:
+        """
+        The target notified when the finding cannot be routed to a team. It accepts the same target types as `targets`. Case, incident, Jira, and Linear targets are not supported. Webhook targets are not available to organizations with HIPAA security restrictions enabled: the request returns 403. Datadog can lift the restriction on request. Required when the mode is `dynamic`, not allowed when the mode is `manual`.
+        """
+        return pulumi.get(self, "fallback")
+
+    @_builtins.property
+    @pulumi.getter
+    def targets(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The targets to notify when the routing mode is `manual`. Target types include email addresses, Slack channels, and PagerDuty services. Targets that rely on an integration only receive notifications when it is set up. Case, incident, Jira, and Linear targets are not supported; to create tickets automatically, use the `SecurityFindingsTicketCreationRule` resource. Workflow targets are not allowed when the aggregation window is not `0`. Webhook targets are not available to organizations with HIPAA security restrictions enabled: the request returns 403. Datadog can lift the restriction on request. Required when the mode is `manual`, not allowed when the mode is `dynamic`.
+        """
+        return pulumi.get(self, "targets")
+
+
+@pulumi.output_type
+class SecurityFindingsNotificationRuleRule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "findingTypes":
+            suggest = "finding_types"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SecurityFindingsNotificationRuleRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SecurityFindingsNotificationRuleRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SecurityFindingsNotificationRuleRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 finding_types: Sequence[_builtins.str],
+                 query: Optional[_builtins.str] = None):
+        """
+        :param Sequence[_builtins.str] finding_types: The finding types that the notification rule applies to. The rule matches any finding whose type is in the list. At least one is required, and each type may appear only once. Allowed values: `api_security`, `attack_path`, `host_and_container_vulnerability`, `iac_misconfiguration`, `identity_risk`, `library_vulnerability`, `misconfiguration`, `runtime_code_vulnerability`, `secret`, `sensitive_data`, `static_code_vulnerability`, and `workload_activity`.
+        :param _builtins.str query: The search query following the findings search syntax. Severity can be filtered directly in the query, for example `@severity:critical`. When empty, the rule matches all findings of the selected finding types. The `@workflow.*` and `@_dd.*` namespaces and the `@compliance.evaluation` and `@status` fields are not permitted. For a reference of available fields, see the [Security Findings schema documentation](https://docs.datadoghq.com/security/guide/findings-schema/). Defaults to `""`.
+        """
+        pulumi.set(__self__, "finding_types", finding_types)
+        if query is not None:
+            pulumi.set(__self__, "query", query)
+
+    @_builtins.property
+    @pulumi.getter(name="findingTypes")
+    def finding_types(self) -> Sequence[_builtins.str]:
+        """
+        The finding types that the notification rule applies to. The rule matches any finding whose type is in the list. At least one is required, and each type may appear only once. Allowed values: `api_security`, `attack_path`, `host_and_container_vulnerability`, `iac_misconfiguration`, `identity_risk`, `library_vulnerability`, `misconfiguration`, `runtime_code_vulnerability`, `secret`, `sensitive_data`, `static_code_vulnerability`, and `workload_activity`.
+        """
+        return pulumi.get(self, "finding_types")
+
+    @_builtins.property
+    @pulumi.getter
+    def query(self) -> Optional[_builtins.str]:
+        """
+        The search query following the findings search syntax. Severity can be filtered directly in the query, for example `@severity:critical`. When empty, the rule matches all findings of the selected finding types. The `@workflow.*` and `@_dd.*` namespaces and the `@compliance.evaluation` and `@status` fields are not permitted. For a reference of available fields, see the [Security Findings schema documentation](https://docs.datadoghq.com/security/guide/findings-schema/). Defaults to `""`.
+        """
+        return pulumi.get(self, "query")
+
+
+@pulumi.output_type
 class SecurityFindingsSeverityModifierRuleAction(dict):
     def __init__(__self__, *,
                  set: Optional['outputs.SecurityFindingsSeverityModifierRuleActionSet'] = None,
                  shift: Optional['outputs.SecurityFindingsSeverityModifierRuleActionShift'] = None):
         """
         :param 'SecurityFindingsSeverityModifierRuleActionSetArgs' set: Sets matched findings to a fixed severity.
-        :param 'SecurityFindingsSeverityModifierRuleActionShiftArgs' shift: Shifts matched findings up or down by one severity rank.
+        :param 'SecurityFindingsSeverityModifierRuleActionShiftArgs' shift: Shifts matched findings up or down by one severity rank. Shifting down stops at the lowest severity available for the finding type, for example `low` for `iac_misconfiguration`, `runtime_code_vulnerability`, `secret`, and `static_code_vulnerability` findings. A rule that wouldn't change the severity of the matched finding doesn't match it, so Datadog checks the next rule.
         """
         if set is not None:
             pulumi.set(__self__, "set", set)
@@ -340487,7 +342782,7 @@ class SecurityFindingsSeverityModifierRuleAction(dict):
     @pulumi.getter
     def shift(self) -> Optional['outputs.SecurityFindingsSeverityModifierRuleActionShift']:
         """
-        Shifts matched findings up or down by one severity rank.
+        Shifts matched findings up or down by one severity rank. Shifting down stops at the lowest severity available for the finding type, for example `low` for `iac_misconfiguration`, `runtime_code_vulnerability`, `secret`, and `static_code_vulnerability` findings. A rule that wouldn't change the severity of the matched finding doesn't match it, so Datadog checks the next rule.
         """
         return pulumi.get(self, "shift")
 
@@ -340545,7 +342840,7 @@ class SecurityFindingsSeverityModifierRuleActionShift(dict):
                  severity_delta: _builtins.str,
                  description: Optional[_builtins.str] = None):
         """
-        :param _builtins.str severity_delta: The direction in which to shift the severity of matched findings by one rank. Valid values are `up_one`, `down_one`.
+        :param _builtins.str severity_delta: The direction in which to shift the severity of matched findings by one rank. Shifting down stops at the lowest severity available for the finding type. Valid values are `up_one`, `down_one`.
         :param _builtins.str description: An optional free-form explanation for the severity change.
         """
         pulumi.set(__self__, "severity_delta", severity_delta)
@@ -340556,7 +342851,7 @@ class SecurityFindingsSeverityModifierRuleActionShift(dict):
     @pulumi.getter(name="severityDelta")
     def severity_delta(self) -> _builtins.str:
         """
-        The direction in which to shift the severity of matched findings by one rank. Valid values are `up_one`, `down_one`.
+        The direction in which to shift the severity of matched findings by one rank. Shifting down stops at the lowest severity available for the finding type. Valid values are `up_one`, `down_one`.
         """
         return pulumi.get(self, "severity_delta")
 
@@ -340592,7 +342887,7 @@ class SecurityFindingsSeverityModifierRuleRule(dict):
                  finding_types: Sequence[_builtins.str],
                  query: Optional[_builtins.str] = None):
         """
-        :param Sequence[_builtins.str] finding_types: The list of security finding types that the automation rule applies to. Valid values are `api_security`, `attack_path`, `host_and_container_vulnerability`, `iac_misconfiguration`, `identity_risk`, `library_vulnerability`, `misconfiguration`, `runtime_code_vulnerability`, `secret`, `static_code_vulnerability`, `workload_activity`.
+        :param Sequence[_builtins.str] finding_types: The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `api_security`, `attack_path`, `host_and_container_vulnerability`, `iac_misconfiguration`, `identity_risk`, `library_vulnerability`, `misconfiguration`, `runtime_code_vulnerability`, `secret`, `static_code_vulnerability`, `workload_activity`.
         :param _builtins.str query: A search query to further filter the findings matched by this rule. The `@workflow.*` namespace and `@status` fields are not permitted. For a reference of available fields, see the [Security Findings schema documentation](https://docs.datadoghq.com/security/guide/findings-schema/).
         """
         pulumi.set(__self__, "finding_types", finding_types)
@@ -340603,7 +342898,7 @@ class SecurityFindingsSeverityModifierRuleRule(dict):
     @pulumi.getter(name="findingTypes")
     def finding_types(self) -> Sequence[_builtins.str]:
         """
-        The list of security finding types that the automation rule applies to. Valid values are `api_security`, `attack_path`, `host_and_container_vulnerability`, `iac_misconfiguration`, `identity_risk`, `library_vulnerability`, `misconfiguration`, `runtime_code_vulnerability`, `secret`, `static_code_vulnerability`, `workload_activity`.
+        The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `api_security`, `attack_path`, `host_and_container_vulnerability`, `iac_misconfiguration`, `identity_risk`, `library_vulnerability`, `misconfiguration`, `runtime_code_vulnerability`, `secret`, `static_code_vulnerability`, `workload_activity`.
         """
         return pulumi.get(self, "finding_types")
 
@@ -340650,8 +342945,8 @@ class SecurityFindingsTicketCreationRuleAction(dict):
                  fields: Optional[_builtins.str] = None):
         """
         :param _builtins.int max_tickets_per_day: The maximum number of tickets the rule may create per day. If exceeded, one final ticket will be created, explaining the limit was hit and link back to the responsible rule. Value must be between 1 and 500.
-        :param _builtins.str project_id: The UUID of the case management project. Must be a valid UUID.
-        :param _builtins.str target: The ticketing system to create tickets in. Valid values are `jira`, `case_management`, `linear`.
+        :param _builtins.str project_id: The UUID of the Datadog Work Management (formerly Case Management) project. Must be a valid UUID.
+        :param _builtins.str target: The ticketing system to create tickets in. `case_management` is Datadog Work Management, formerly called Case Management. Valid values are `jira`, `case_management`, `linear`.
         :param _builtins.str assignee_id: The UUID of the default assignee for created tickets. Must be a valid UUID.
         :param _builtins.str auto_disabled_reason: The reason the rule was automatically disabled by the system due to a ticketing integration error.
         :param _builtins.str fields: A JSON-encoded object of target-specific fields for the ticket to create. For `target: jira`, the custom fields of the Jira issue. For the list of available fields, see the [Jira documentation](https://developer.atlassian.com/cloud/jira/platform/rest/v2/api-group-issues/#api-rest-api-2-issue-createmeta-projectidorkey-issuetypes-issuetypeid-get). For `target: linear`, the optional keys `linear_project_id` (string, the identifier of the Linear project the issue is created in) and `linear_label_ids` (array of strings, the identifiers of the Linear labels applied to the issue).
@@ -340678,7 +342973,7 @@ class SecurityFindingsTicketCreationRuleAction(dict):
     @pulumi.getter(name="projectId")
     def project_id(self) -> _builtins.str:
         """
-        The UUID of the case management project. Must be a valid UUID.
+        The UUID of the Datadog Work Management (formerly Case Management) project. Must be a valid UUID.
         """
         return pulumi.get(self, "project_id")
 
@@ -340686,7 +342981,7 @@ class SecurityFindingsTicketCreationRuleAction(dict):
     @pulumi.getter
     def target(self) -> _builtins.str:
         """
-        The ticketing system to create tickets in. Valid values are `jira`, `case_management`, `linear`.
+        The ticketing system to create tickets in. `case_management` is Datadog Work Management, formerly called Case Management. Valid values are `jira`, `case_management`, `linear`.
         """
         return pulumi.get(self, "target")
 
@@ -340738,7 +343033,7 @@ class SecurityFindingsTicketCreationRuleRule(dict):
                  finding_types: Sequence[_builtins.str],
                  query: Optional[_builtins.str] = None):
         """
-        :param Sequence[_builtins.str] finding_types: The list of security finding types that the automation rule applies to. Valid values are `api_security`, `attack_path`, `host_and_container_vulnerability`, `iac_misconfiguration`, `identity_risk`, `library_vulnerability`, `misconfiguration`, `runtime_code_vulnerability`, `secret`, `static_code_vulnerability`, `workload_activity`.
+        :param Sequence[_builtins.str] finding_types: The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `api_security`, `attack_path`, `host_and_container_vulnerability`, `iac_misconfiguration`, `identity_risk`, `library_vulnerability`, `misconfiguration`, `runtime_code_vulnerability`, `secret`, `static_code_vulnerability`, `workload_activity`.
         :param _builtins.str query: A search query to further filter the findings matched by this rule. The `@workflow.*` namespace and `@status` fields are not permitted. For a reference of available fields, see the [Security Findings schema documentation](https://docs.datadoghq.com/security/guide/findings-schema/).
         """
         pulumi.set(__self__, "finding_types", finding_types)
@@ -340749,7 +343044,7 @@ class SecurityFindingsTicketCreationRuleRule(dict):
     @pulumi.getter(name="findingTypes")
     def finding_types(self) -> Sequence[_builtins.str]:
         """
-        The list of security finding types that the automation rule applies to. Valid values are `api_security`, `attack_path`, `host_and_container_vulnerability`, `iac_misconfiguration`, `identity_risk`, `library_vulnerability`, `misconfiguration`, `runtime_code_vulnerability`, `secret`, `static_code_vulnerability`, `workload_activity`.
+        The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `api_security`, `attack_path`, `host_and_container_vulnerability`, `iac_misconfiguration`, `identity_risk`, `library_vulnerability`, `misconfiguration`, `runtime_code_vulnerability`, `secret`, `static_code_vulnerability`, `workload_activity`.
         """
         return pulumi.get(self, "finding_types")
 
@@ -350509,6 +352804,35 @@ class TeamSyncSelectionStateExternalId(dict):
 
 
 @pulumi.output_type
+class TelemetryQuotaNotificationThreshold(dict):
+    def __init__(__self__, *,
+                 targets: Sequence[_builtins.str],
+                 threshold: _builtins.int):
+        """
+        :param Sequence[_builtins.str] targets: The notification targets, such as `@user@example.com` or `@slack-channel`. Between 1 and 10 targets, each at most 200 characters.
+        :param _builtins.int threshold: The percentage of the quota limit at which notifications are sent. Value must be between 0 and 150.
+        """
+        pulumi.set(__self__, "targets", targets)
+        pulumi.set(__self__, "threshold", threshold)
+
+    @_builtins.property
+    @pulumi.getter
+    def targets(self) -> Sequence[_builtins.str]:
+        """
+        The notification targets, such as `@user@example.com` or `@slack-channel`. Between 1 and 10 targets, each at most 200 characters.
+        """
+        return pulumi.get(self, "targets")
+
+    @_builtins.property
+    @pulumi.getter
+    def threshold(self) -> _builtins.int:
+        """
+        The percentage of the quota limit at which notifications are sent. Value must be between 0 and 150.
+        """
+        return pulumi.get(self, "threshold")
+
+
+@pulumi.output_type
 class WorkflowAutomationRunAs(dict):
     def __init__(__self__, *,
                  id: Optional[_builtins.str] = None,
@@ -354129,68 +356453,6 @@ class GetAzureUcConfigAmortizedBillConfigResult(dict):
 
 
 @pulumi.output_type
-class GetCloudWorkloadSecurityAgentRulesAgentRuleResult(dict):
-    def __init__(__self__, *,
-                 description: _builtins.str,
-                 enabled: _builtins.bool,
-                 expression: _builtins.str,
-                 id: _builtins.str,
-                 name: _builtins.str):
-        """
-        :param _builtins.str description: The description of the Agent rule.
-        :param _builtins.bool enabled: Whether the Agent rule is enabled.
-        :param _builtins.str expression: The SECL expression of the Agent rule.
-        :param _builtins.str id: The id of the Agent rule.
-        :param _builtins.str name: The name of the Agent rule.
-        """
-        pulumi.set(__self__, "description", description)
-        pulumi.set(__self__, "enabled", enabled)
-        pulumi.set(__self__, "expression", expression)
-        pulumi.set(__self__, "id", id)
-        pulumi.set(__self__, "name", name)
-
-    @_builtins.property
-    @pulumi.getter
-    def description(self) -> _builtins.str:
-        """
-        The description of the Agent rule.
-        """
-        return pulumi.get(self, "description")
-
-    @_builtins.property
-    @pulumi.getter
-    def enabled(self) -> _builtins.bool:
-        """
-        Whether the Agent rule is enabled.
-        """
-        return pulumi.get(self, "enabled")
-
-    @_builtins.property
-    @pulumi.getter
-    def expression(self) -> _builtins.str:
-        """
-        The SECL expression of the Agent rule.
-        """
-        return pulumi.get(self, "expression")
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> _builtins.str:
-        """
-        The id of the Agent rule.
-        """
-        return pulumi.get(self, "id")
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> _builtins.str:
-        """
-        The name of the Agent rule.
-        """
-        return pulumi.get(self, "name")
-
-
-@pulumi.output_type
 class GetCostBudgetBudgetLineResult(dict):
     def __init__(__self__, *,
                  amounts: Mapping[str, _builtins.float],
@@ -355053,6 +357315,243 @@ class GetCustomAllocationRuleStrategyEvaluateGroupedByFilterResult(dict):
         The list of tag values used in the filter (for multi-value conditions like `in` or `not_in`).
         """
         return pulumi.get(self, "values")
+
+
+@pulumi.output_type
+class GetFeatureFlagsFlagResult(dict):
+    def __init__(__self__, *,
+                 description: _builtins.str,
+                 id: _builtins.str,
+                 key: _builtins.str,
+                 name: _builtins.str,
+                 tags: Sequence[_builtins.str],
+                 terraform_managed: _builtins.bool,
+                 value_type: _builtins.str):
+        """
+        :param _builtins.str description: Description of the flag.
+        :param _builtins.str id: UUID of the existing flag. Can be used as the ID in an import block.
+        :param _builtins.str key: Exact, case-sensitive flag key.
+        :param _builtins.str name: Display name of the flag.
+        :param Sequence[_builtins.str] tags: Tags currently attached to the flag.
+        :param _builtins.bool terraform_managed: Whether the flag is marked as managed by Terraform. Reading this data source does not change ownership.
+        :param _builtins.str value_type: Variant value type of the flag.
+        """
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "tags", tags)
+        pulumi.set(__self__, "terraform_managed", terraform_managed)
+        pulumi.set(__self__, "value_type", value_type)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        Description of the flag.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        UUID of the existing flag. Can be used as the ID in an import block.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        Exact, case-sensitive flag key.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Display name of the flag.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Sequence[_builtins.str]:
+        """
+        Tags currently attached to the flag.
+        """
+        return pulumi.get(self, "tags")
+
+    @_builtins.property
+    @pulumi.getter(name="terraformManaged")
+    def terraform_managed(self) -> _builtins.bool:
+        """
+        Whether the flag is marked as managed by Terraform. Reading this data source does not change ownership.
+        """
+        return pulumi.get(self, "terraform_managed")
+
+    @_builtins.property
+    @pulumi.getter(name="valueType")
+    def value_type(self) -> _builtins.str:
+        """
+        Variant value type of the flag.
+        """
+        return pulumi.get(self, "value_type")
+
+
+@pulumi.output_type
+class GetFleetAccessScopeFeaturesResult(dict):
+    def __init__(__self__, *,
+                 configure: _builtins.bool,
+                 upgrade: _builtins.bool):
+        """
+        :param _builtins.bool configure: Whether the scope governs configuration deployments.
+        :param _builtins.bool upgrade: Whether the scope governs Agent upgrade deployments.
+        """
+        pulumi.set(__self__, "configure", configure)
+        pulumi.set(__self__, "upgrade", upgrade)
+
+    @_builtins.property
+    @pulumi.getter
+    def configure(self) -> _builtins.bool:
+        """
+        Whether the scope governs configuration deployments.
+        """
+        return pulumi.get(self, "configure")
+
+    @_builtins.property
+    @pulumi.getter
+    def upgrade(self) -> _builtins.bool:
+        """
+        Whether the scope governs Agent upgrade deployments.
+        """
+        return pulumi.get(self, "upgrade")
+
+
+@pulumi.output_type
+class GetFleetAccessScopesScopeResult(dict):
+    def __init__(__self__, *,
+                 created_at: _builtins.str,
+                 created_by: _builtins.str,
+                 description: _builtins.str,
+                 features: 'outputs.GetFleetAccessScopesScopeFeaturesResult',
+                 id: _builtins.str,
+                 query: _builtins.str,
+                 updated_at: _builtins.str,
+                 updated_by: _builtins.str):
+        """
+        :param _builtins.str created_at: Time the access scope was created, in RFC 3339 format.
+        :param _builtins.str created_by: Handle of the user who created the access scope.
+        :param _builtins.str description: Human-readable name of the access scope.
+        :param 'GetFleetAccessScopesScopeFeaturesArgs' features: Deployment types governed by the access scope.
+        :param _builtins.str id: Unique identifier (UUID) of the access scope.
+        :param _builtins.str query: Fleet query defining which Agents belong to the scope. An empty string matches every Agent.
+        :param _builtins.str updated_at: Time the access scope was last updated, in RFC 3339 format.
+        :param _builtins.str updated_by: Handle of the user who last updated the access scope.
+        """
+        pulumi.set(__self__, "created_at", created_at)
+        pulumi.set(__self__, "created_by", created_by)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "features", features)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "query", query)
+        pulumi.set(__self__, "updated_at", updated_at)
+        pulumi.set(__self__, "updated_by", updated_by)
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> _builtins.str:
+        """
+        Time the access scope was created, in RFC 3339 format.
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter(name="createdBy")
+    def created_by(self) -> _builtins.str:
+        """
+        Handle of the user who created the access scope.
+        """
+        return pulumi.get(self, "created_by")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        Human-readable name of the access scope.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def features(self) -> 'outputs.GetFleetAccessScopesScopeFeaturesResult':
+        """
+        Deployment types governed by the access scope.
+        """
+        return pulumi.get(self, "features")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        Unique identifier (UUID) of the access scope.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def query(self) -> _builtins.str:
+        """
+        Fleet query defining which Agents belong to the scope. An empty string matches every Agent.
+        """
+        return pulumi.get(self, "query")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> _builtins.str:
+        """
+        Time the access scope was last updated, in RFC 3339 format.
+        """
+        return pulumi.get(self, "updated_at")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedBy")
+    def updated_by(self) -> _builtins.str:
+        """
+        Handle of the user who last updated the access scope.
+        """
+        return pulumi.get(self, "updated_by")
+
+
+@pulumi.output_type
+class GetFleetAccessScopesScopeFeaturesResult(dict):
+    def __init__(__self__, *,
+                 configure: _builtins.bool,
+                 upgrade: _builtins.bool):
+        """
+        :param _builtins.bool configure: Whether the scope governs configuration deployments.
+        :param _builtins.bool upgrade: Whether the scope governs Agent upgrade deployments.
+        """
+        pulumi.set(__self__, "configure", configure)
+        pulumi.set(__self__, "upgrade", upgrade)
+
+    @_builtins.property
+    @pulumi.getter
+    def configure(self) -> _builtins.bool:
+        """
+        Whether the scope governs configuration deployments.
+        """
+        return pulumi.get(self, "configure")
+
+    @_builtins.property
+    @pulumi.getter
+    def upgrade(self) -> _builtins.bool:
+        """
+        Whether the scope governs Agent upgrade deployments.
+        """
+        return pulumi.get(self, "upgrade")
 
 
 @pulumi.output_type
@@ -356509,6 +359008,8 @@ class GetOidcIdentityMappingsOidcIdentityMappingResult(dict):
                  account_identifier: _builtins.str,
                  account_uuid: _builtins.str,
                  claim_matchers: Sequence['outputs.GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherResult'],
+                 created_at: _builtins.str,
+                 created_by: _builtins.str,
                  id: _builtins.str,
                  identity_pattern: _builtins.str,
                  provider_id: _builtins.str):
@@ -356516,6 +359017,8 @@ class GetOidcIdentityMappingsOidcIdentityMappingResult(dict):
         :param _builtins.str account_identifier: Handle resolved when the mapping was created; not updated if the account handle changes.
         :param _builtins.str account_uuid: UUID of the Datadog user or service account to authenticate as.
         :param Sequence['GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArgs'] claim_matchers: Every claim condition must match. Supply claim*matchers or identity*pattern, but not both.
+        :param _builtins.str created_at: Time the configuration was created.
+        :param _builtins.str created_by: UUID of the user who created the configuration.
         :param _builtins.str id: Unique resource identifier.
         :param _builtins.str identity_pattern: Legacy glob pattern matched against the provider identity claim. Supply this or claim*matchers, but not both. Prefer claim*matchers with exact mode for a single Kubernetes service account.
         :param _builtins.str provider_id: UUID of the registered Custom OIDC provider.
@@ -356523,6 +359026,8 @@ class GetOidcIdentityMappingsOidcIdentityMappingResult(dict):
         pulumi.set(__self__, "account_identifier", account_identifier)
         pulumi.set(__self__, "account_uuid", account_uuid)
         pulumi.set(__self__, "claim_matchers", claim_matchers)
+        pulumi.set(__self__, "created_at", created_at)
+        pulumi.set(__self__, "created_by", created_by)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "identity_pattern", identity_pattern)
         pulumi.set(__self__, "provider_id", provider_id)
@@ -356550,6 +359055,22 @@ class GetOidcIdentityMappingsOidcIdentityMappingResult(dict):
         Every claim condition must match. Supply claim*matchers or identity*pattern, but not both.
         """
         return pulumi.get(self, "claim_matchers")
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> _builtins.str:
+        """
+        Time the configuration was created.
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter(name="createdBy")
+    def created_by(self) -> _builtins.str:
+        """
+        UUID of the user who created the configuration.
+        """
+        return pulumi.get(self, "created_by")
 
     @_builtins.property
     @pulumi.getter
@@ -356661,22 +359182,34 @@ class GetOidcIntakeMappingsOidcIntakeMappingResult(dict):
     def __init__(__self__, *,
                  capabilities: Sequence[_builtins.str],
                  claim_matchers: Sequence['outputs.GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherResult'],
+                 created_at: _builtins.str,
+                 created_by: _builtins.str,
                  id: _builtins.str,
                  identity_pattern: _builtins.str,
-                 provider_id: _builtins.str):
+                 provider_id: _builtins.str,
+                 updated_at: _builtins.str,
+                 updated_by: _builtins.str):
         """
         :param Sequence[_builtins.str] capabilities: Workload capabilities enabled on the intake mapping. Supported values are `par_enrollment` (Private Action Runner enrollment; adding or removing it requires the `on_prem_runner_write` permission in addition to the permission to edit the mapping) and `remote_config` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remote_config` when enabling `par_enrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
         :param Sequence['GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArgs'] claim_matchers: Claim conditions that a token must match. A mapping uses either `claim_matchers` or `identity_pattern`.
+        :param _builtins.str created_at: Time the configuration was created.
+        :param _builtins.str created_by: UUID of the user who created the configuration.
         :param _builtins.str id: Unique resource identifier.
         :param _builtins.str identity_pattern: Legacy glob pattern matched against the provider identity claim. A mapping uses either
                `identity_pattern` or `claim_matchers`.
         :param _builtins.str provider_id: UUID of the registered Custom OIDC provider.
+        :param _builtins.str updated_at: Time the configuration was last updated.
+        :param _builtins.str updated_by: UUID of the user who last updated the configuration.
         """
         pulumi.set(__self__, "capabilities", capabilities)
         pulumi.set(__self__, "claim_matchers", claim_matchers)
+        pulumi.set(__self__, "created_at", created_at)
+        pulumi.set(__self__, "created_by", created_by)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "identity_pattern", identity_pattern)
         pulumi.set(__self__, "provider_id", provider_id)
+        pulumi.set(__self__, "updated_at", updated_at)
+        pulumi.set(__self__, "updated_by", updated_by)
 
     @_builtins.property
     @pulumi.getter
@@ -356693,6 +359226,22 @@ class GetOidcIntakeMappingsOidcIntakeMappingResult(dict):
         Claim conditions that a token must match. A mapping uses either `claim_matchers` or `identity_pattern`.
         """
         return pulumi.get(self, "claim_matchers")
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> _builtins.str:
+        """
+        Time the configuration was created.
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter(name="createdBy")
+    def created_by(self) -> _builtins.str:
+        """
+        UUID of the user who created the configuration.
+        """
+        return pulumi.get(self, "created_by")
 
     @_builtins.property
     @pulumi.getter
@@ -356718,6 +359267,22 @@ class GetOidcIntakeMappingsOidcIntakeMappingResult(dict):
         UUID of the registered Custom OIDC provider.
         """
         return pulumi.get(self, "provider_id")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> _builtins.str:
+        """
+        Time the configuration was last updated.
+        """
+        return pulumi.get(self, "updated_at")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedBy")
+    def updated_by(self) -> _builtins.str:
+        """
+        UUID of the user who last updated the configuration.
+        """
+        return pulumi.get(self, "updated_by")
 
 
 @pulumi.output_type
@@ -356804,6 +359369,8 @@ class GetOidcProviderRequiredClaimResult(dict):
 class GetOidcProvidersOidcProviderResult(dict):
     def __init__(__self__, *,
                  audiences: Sequence[_builtins.str],
+                 created_at: _builtins.str,
+                 created_by: _builtins.str,
                  discovery_type: _builtins.str,
                  id: _builtins.str,
                  identity_claim_name: _builtins.str,
@@ -356812,9 +359379,13 @@ class GetOidcProvidersOidcProviderResult(dict):
                  org_uuid_claim_name: _builtins.str,
                  org_uuid_source: _builtins.str,
                  provider_name: _builtins.str,
-                 required_claims: Sequence['outputs.GetOidcProvidersOidcProviderRequiredClaimResult']):
+                 required_claims: Sequence['outputs.GetOidcProvidersOidcProviderRequiredClaimResult'],
+                 updated_at: _builtins.str,
+                 updated_by: _builtins.str):
         """
         :param Sequence[_builtins.str] audiences: Expected token audiences. At least one audience is required. When `org_uuid_source` is `aud`, include datadog/{org_uuid} for the organization creating the provider.
+        :param _builtins.str created_at: Time the configuration was created.
+        :param _builtins.str created_by: UUID of the user who created the configuration.
         :param _builtins.str discovery_type: How the signing keys are discovered.
         :param _builtins.str id: Unique resource identifier.
         :param _builtins.str identity_claim_name: Claim used by legacy identity_pattern mappings and in identity logs.
@@ -356824,8 +359395,12 @@ class GetOidcProvidersOidcProviderResult(dict):
         :param _builtins.str org_uuid_source: Source of the organization UUID in the signed token. The `aud` source accepts a datadog/{org_uuid} audience.
         :param _builtins.str provider_name: Name identifying the provider within the organization.
         :param Sequence['GetOidcProvidersOidcProviderRequiredClaimArgs'] required_claims: Claim matchers required for every token from this provider, in addition to the persona mapping matchers. Shared issuers can require an exact tenant claim.
+        :param _builtins.str updated_at: Time the configuration was last updated.
+        :param _builtins.str updated_by: UUID of the user who last updated the configuration.
         """
         pulumi.set(__self__, "audiences", audiences)
+        pulumi.set(__self__, "created_at", created_at)
+        pulumi.set(__self__, "created_by", created_by)
         pulumi.set(__self__, "discovery_type", discovery_type)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "identity_claim_name", identity_claim_name)
@@ -356835,6 +359410,8 @@ class GetOidcProvidersOidcProviderResult(dict):
         pulumi.set(__self__, "org_uuid_source", org_uuid_source)
         pulumi.set(__self__, "provider_name", provider_name)
         pulumi.set(__self__, "required_claims", required_claims)
+        pulumi.set(__self__, "updated_at", updated_at)
+        pulumi.set(__self__, "updated_by", updated_by)
 
     @_builtins.property
     @pulumi.getter
@@ -356843,6 +359420,22 @@ class GetOidcProvidersOidcProviderResult(dict):
         Expected token audiences. At least one audience is required. When `org_uuid_source` is `aud`, include datadog/{org_uuid} for the organization creating the provider.
         """
         return pulumi.get(self, "audiences")
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> _builtins.str:
+        """
+        Time the configuration was created.
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter(name="createdBy")
+    def created_by(self) -> _builtins.str:
+        """
+        UUID of the user who created the configuration.
+        """
+        return pulumi.get(self, "created_by")
 
     @_builtins.property
     @pulumi.getter(name="discoveryType")
@@ -356915,6 +359508,22 @@ class GetOidcProvidersOidcProviderResult(dict):
         Claim matchers required for every token from this provider, in addition to the persona mapping matchers. Shared issuers can require an exact tenant claim.
         """
         return pulumi.get(self, "required_claims")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> _builtins.str:
+        """
+        Time the configuration was last updated.
+        """
+        return pulumi.get(self, "updated_at")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedBy")
+    def updated_by(self) -> _builtins.str:
+        """
+        UUID of the user who last updated the configuration.
+        """
+        return pulumi.get(self, "updated_by")
 
 
 @pulumi.output_type
@@ -357798,6 +360407,151 @@ class GetRumRetentionFiltersRetentionFilterResult(dict):
     @pulumi.getter(name="sampleRate")
     def sample_rate(self) -> _builtins.float:
         return pulumi.get(self, "sample_rate")
+
+
+@pulumi.output_type
+class GetSecurityFindingsNotificationRuleAggregationResult(dict):
+    def __init__(__self__, *,
+                 window: _builtins.int):
+        """
+        :param _builtins.int window: The time window in milliseconds during which new findings are grouped into one notification.
+        """
+        pulumi.set(__self__, "window", window)
+
+    @_builtins.property
+    @pulumi.getter
+    def window(self) -> _builtins.int:
+        """
+        The time window in milliseconds during which new findings are grouped into one notification.
+        """
+        return pulumi.get(self, "window")
+
+
+@pulumi.output_type
+class GetSecurityFindingsNotificationRuleCreatedByResult(dict):
+    def __init__(__self__, *,
+                 id: _builtins.str,
+                 name: _builtins.str):
+        """
+        :param _builtins.str id: The user's identifier.
+        :param _builtins.str name: The user's name.
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        The user's identifier.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The user's name.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class GetSecurityFindingsNotificationRuleModifiedByResult(dict):
+    def __init__(__self__, *,
+                 id: _builtins.str,
+                 name: _builtins.str):
+        """
+        :param _builtins.str id: The user's identifier.
+        :param _builtins.str name: The user's name.
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        The user's identifier.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The user's name.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class GetSecurityFindingsNotificationRuleRoutingResult(dict):
+    def __init__(__self__, *,
+                 fallback: _builtins.str,
+                 mode: _builtins.str,
+                 targets: Sequence[_builtins.str]):
+        """
+        :param _builtins.str fallback: The target notified when the finding cannot be routed to a team.
+        :param _builtins.str mode: The routing mode for the notification rule.
+        :param Sequence[_builtins.str] targets: The targets to notify when the routing mode is `manual`.
+        """
+        pulumi.set(__self__, "fallback", fallback)
+        pulumi.set(__self__, "mode", mode)
+        pulumi.set(__self__, "targets", targets)
+
+    @_builtins.property
+    @pulumi.getter
+    def fallback(self) -> _builtins.str:
+        """
+        The target notified when the finding cannot be routed to a team.
+        """
+        return pulumi.get(self, "fallback")
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> _builtins.str:
+        """
+        The routing mode for the notification rule.
+        """
+        return pulumi.get(self, "mode")
+
+    @_builtins.property
+    @pulumi.getter
+    def targets(self) -> Sequence[_builtins.str]:
+        """
+        The targets to notify when the routing mode is `manual`.
+        """
+        return pulumi.get(self, "targets")
+
+
+@pulumi.output_type
+class GetSecurityFindingsNotificationRuleRuleResult(dict):
+    def __init__(__self__, *,
+                 finding_types: Sequence[_builtins.str],
+                 query: _builtins.str):
+        """
+        :param Sequence[_builtins.str] finding_types: The finding types that the notification rule applies to.
+        :param _builtins.str query: The search query following the findings search syntax.
+        """
+        pulumi.set(__self__, "finding_types", finding_types)
+        pulumi.set(__self__, "query", query)
+
+    @_builtins.property
+    @pulumi.getter(name="findingTypes")
+    def finding_types(self) -> Sequence[_builtins.str]:
+        """
+        The finding types that the notification rule applies to.
+        """
+        return pulumi.get(self, "finding_types")
+
+    @_builtins.property
+    @pulumi.getter
+    def query(self) -> _builtins.str:
+        """
+        The search query following the findings search syntax.
+        """
+        return pulumi.get(self, "query")
 
 
 @pulumi.output_type

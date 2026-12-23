@@ -53,6 +53,8 @@ import (
 type HistoricalMetricsConfiguration struct {
 	pulumi.CustomResourceState
 
+	// Timestamp when historical metrics ingestion was enabled for the metric.
+	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Caller-assigned name sent as the create ID. Changing this value replaces the resource. After import, configure the canonical API ID as the name to avoid replacement. String length must be at least 1.
 	Name pulumi.StringOutput `pulumi:"name"`
 }
@@ -90,11 +92,15 @@ func GetHistoricalMetricsConfiguration(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering HistoricalMetricsConfiguration resources.
 type historicalMetricsConfigurationState struct {
+	// Timestamp when historical metrics ingestion was enabled for the metric.
+	CreatedAt *string `pulumi:"createdAt"`
 	// Caller-assigned name sent as the create ID. Changing this value replaces the resource. After import, configure the canonical API ID as the name to avoid replacement. String length must be at least 1.
 	Name *string `pulumi:"name"`
 }
 
 type HistoricalMetricsConfigurationState struct {
+	// Timestamp when historical metrics ingestion was enabled for the metric.
+	CreatedAt pulumi.StringPtrInput
 	// Caller-assigned name sent as the create ID. Changing this value replaces the resource. After import, configure the canonical API ID as the name to avoid replacement. String length must be at least 1.
 	Name pulumi.StringPtrInput
 }
@@ -205,6 +211,11 @@ func (o HistoricalMetricsConfigurationOutput) ToHistoricalMetricsConfigurationOu
 
 func (o HistoricalMetricsConfigurationOutput) ToHistoricalMetricsConfigurationOutputWithContext(ctx context.Context) HistoricalMetricsConfigurationOutput {
 	return o
+}
+
+// Timestamp when historical metrics ingestion was enabled for the metric.
+func (o HistoricalMetricsConfigurationOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v *HistoricalMetricsConfiguration) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
 // Caller-assigned name sent as the create ID. Changing this value replaces the resource. After import, configure the canonical API ID as the name to avoid replacement. String length must be at least 1.

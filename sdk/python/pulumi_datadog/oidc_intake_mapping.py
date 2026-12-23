@@ -97,25 +97,41 @@ class _OidcIntakeMappingState:
     def __init__(__self__, *,
                  capabilities: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  claim_matchers: pulumi.Input[Optional[Sequence[pulumi.Input['OidcIntakeMappingClaimMatcherArgs']]]] = None,
+                 created_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_by: pulumi.Input[Optional[_builtins.str]] = None,
                  identity_pattern: pulumi.Input[Optional[_builtins.str]] = None,
-                 provider_id: pulumi.Input[Optional[_builtins.str]] = None):
+                 provider_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 updated_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering OidcIntakeMapping resources.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] capabilities: Workload capabilities enabled on the intake mapping. Supported values are `par_enrollment` (Private Action Runner enrollment; adding or removing it requires the `on_prem_runner_write` permission in addition to the permission to edit the mapping) and `remote_config` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remote_config` when enabling `par_enrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
         :param pulumi.Input[Sequence[pulumi.Input['OidcIntakeMappingClaimMatcherArgs']]] claim_matchers: Claim conditions that a token must match. A mapping uses either `claim_matchers` or `identity_pattern`.
+        :param pulumi.Input[_builtins.str] created_at: Time the configuration was created.
+        :param pulumi.Input[_builtins.str] created_by: UUID of the user who created the configuration.
         :param pulumi.Input[_builtins.str] identity_pattern: Legacy glob pattern matched against the provider identity claim. A mapping uses either
                `identity_pattern` or `claim_matchers`.
         :param pulumi.Input[_builtins.str] provider_id: UUID of the registered Custom OIDC provider.
+        :param pulumi.Input[_builtins.str] updated_at: Time the configuration was last updated.
+        :param pulumi.Input[_builtins.str] updated_by: UUID of the user who last updated the configuration.
         """
         if capabilities is not None:
             pulumi.set(__self__, "capabilities", capabilities)
         if claim_matchers is not None:
             pulumi.set(__self__, "claim_matchers", claim_matchers)
+        if created_at is not None:
+            pulumi.set(__self__, "created_at", created_at)
+        if created_by is not None:
+            pulumi.set(__self__, "created_by", created_by)
         if identity_pattern is not None:
             pulumi.set(__self__, "identity_pattern", identity_pattern)
         if provider_id is not None:
             pulumi.set(__self__, "provider_id", provider_id)
+        if updated_at is not None:
+            pulumi.set(__self__, "updated_at", updated_at)
+        if updated_by is not None:
+            pulumi.set(__self__, "updated_by", updated_by)
 
     @_builtins.property
     @pulumi.getter
@@ -142,6 +158,30 @@ class _OidcIntakeMappingState:
         pulumi.set(self, "claim_matchers", value)
 
     @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Time the configuration was created.
+        """
+        return pulumi.get(self, "created_at")
+
+    @created_at.setter
+    def created_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdBy")
+    def created_by(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        UUID of the user who created the configuration.
+        """
+        return pulumi.get(self, "created_by")
+
+    @created_by.setter
+    def created_by(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_by", value)
+
+    @_builtins.property
     @pulumi.getter(name="identityPattern")
     def identity_pattern(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -165,6 +205,30 @@ class _OidcIntakeMappingState:
     @provider_id.setter
     def provider_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "provider_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Time the configuration was last updated.
+        """
+        return pulumi.get(self, "updated_at")
+
+    @updated_at.setter
+    def updated_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "updated_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="updatedBy")
+    def updated_by(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        UUID of the user who last updated the configuration.
+        """
+        return pulumi.get(self, "updated_by")
+
+    @updated_by.setter
+    def updated_by(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "updated_by", value)
 
 
 @pulumi.type_token("datadog:index/oidcIntakeMapping:OidcIntakeMapping")
@@ -234,6 +298,10 @@ class OidcIntakeMapping(pulumi.CustomResource):
             if provider_id is None and not opts.urn:
                 raise TypeError("Missing required property 'provider_id'")
             __props__.__dict__["provider_id"] = provider_id
+            __props__.__dict__["created_at"] = None
+            __props__.__dict__["created_by"] = None
+            __props__.__dict__["updated_at"] = None
+            __props__.__dict__["updated_by"] = None
         super(OidcIntakeMapping, __self__).__init__(
             'datadog:index/oidcIntakeMapping:OidcIntakeMapping',
             resource_name,
@@ -246,8 +314,12 @@ class OidcIntakeMapping(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             capabilities: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             claim_matchers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OidcIntakeMappingClaimMatcherArgs', 'OidcIntakeMappingClaimMatcherArgsDict', 'outputs.OidcIntakeMappingClaimMatcher']]]]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            created_by: pulumi.Input[Optional[_builtins.str]] = None,
             identity_pattern: pulumi.Input[Optional[_builtins.str]] = None,
-            provider_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'OidcIntakeMapping':
+            provider_id: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_by: pulumi.Input[Optional[_builtins.str]] = None) -> 'OidcIntakeMapping':
         """
         Get an existing OidcIntakeMapping resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -257,9 +329,13 @@ class OidcIntakeMapping(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] capabilities: Workload capabilities enabled on the intake mapping. Supported values are `par_enrollment` (Private Action Runner enrollment; adding or removing it requires the `on_prem_runner_write` permission in addition to the permission to edit the mapping) and `remote_config` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remote_config` when enabling `par_enrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
         :param pulumi.Input[Sequence[pulumi.Input[Union['OidcIntakeMappingClaimMatcherArgs', 'OidcIntakeMappingClaimMatcherArgsDict', 'outputs.OidcIntakeMappingClaimMatcher']]]] claim_matchers: Claim conditions that a token must match. A mapping uses either `claim_matchers` or `identity_pattern`.
+        :param pulumi.Input[_builtins.str] created_at: Time the configuration was created.
+        :param pulumi.Input[_builtins.str] created_by: UUID of the user who created the configuration.
         :param pulumi.Input[_builtins.str] identity_pattern: Legacy glob pattern matched against the provider identity claim. A mapping uses either
                `identity_pattern` or `claim_matchers`.
         :param pulumi.Input[_builtins.str] provider_id: UUID of the registered Custom OIDC provider.
+        :param pulumi.Input[_builtins.str] updated_at: Time the configuration was last updated.
+        :param pulumi.Input[_builtins.str] updated_by: UUID of the user who last updated the configuration.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -267,8 +343,12 @@ class OidcIntakeMapping(pulumi.CustomResource):
 
         __props__.__dict__["capabilities"] = capabilities
         __props__.__dict__["claim_matchers"] = claim_matchers
+        __props__.__dict__["created_at"] = created_at
+        __props__.__dict__["created_by"] = created_by
         __props__.__dict__["identity_pattern"] = identity_pattern
         __props__.__dict__["provider_id"] = provider_id
+        __props__.__dict__["updated_at"] = updated_at
+        __props__.__dict__["updated_by"] = updated_by
         return OidcIntakeMapping(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -276,13 +356,21 @@ class OidcIntakeMapping(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             capabilities: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             claim_matchers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OidcIntakeMappingClaimMatcherArgs', 'OidcIntakeMappingClaimMatcherArgsDict', 'outputs.OidcIntakeMappingClaimMatcher']]]]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            created_by: pulumi.Input[Optional[_builtins.str]] = None,
             identity_pattern: pulumi.Input[Optional[_builtins.str]] = None,
-            provider_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            provider_id: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_by: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["capabilities"] = capabilities
         __props__["claimMatchers"] = claim_matchers
+        __props__["createdAt"] = created_at
+        __props__["createdBy"] = created_by
         __props__["identityPattern"] = identity_pattern
         __props__["providerId"] = provider_id
+        __props__["updatedAt"] = updated_at
+        __props__["updatedBy"] = updated_by
         return pulumi.runtime.exists_resource(None, 'datadog:index/oidcIntakeMapping:OidcIntakeMapping', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -302,6 +390,22 @@ class OidcIntakeMapping(pulumi.CustomResource):
         return pulumi.get(self, "claim_matchers")
 
     @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> pulumi.Output[_builtins.str]:
+        """
+        Time the configuration was created.
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter(name="createdBy")
+    def created_by(self) -> pulumi.Output[_builtins.str]:
+        """
+        UUID of the user who created the configuration.
+        """
+        return pulumi.get(self, "created_by")
+
+    @_builtins.property
     @pulumi.getter(name="identityPattern")
     def identity_pattern(self) -> pulumi.Output[_builtins.str]:
         """
@@ -317,4 +421,20 @@ class OidcIntakeMapping(pulumi.CustomResource):
         UUID of the registered Custom OIDC provider.
         """
         return pulumi.get(self, "provider_id")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> pulumi.Output[_builtins.str]:
+        """
+        Time the configuration was last updated.
+        """
+        return pulumi.get(self, "updated_at")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedBy")
+    def updated_by(self) -> pulumi.Output[_builtins.str]:
+        """
+        UUID of the user who last updated the configuration.
+        """
+        return pulumi.get(self, "updated_by")
 

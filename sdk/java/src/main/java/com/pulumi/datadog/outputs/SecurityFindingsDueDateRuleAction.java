@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class SecurityFindingsDueDateRuleAction {
     /**
-     * @return A list of severity-to-due-date mappings. Each severity may appear at most once.
+     * @return A list of severity-to-due-date mappings. Each severity may appear at most once. The rule only matches findings whose severity is listed here.
      * 
      */
     private List<SecurityFindingsDueDateRuleActionDueDaysPerSeverity> dueDaysPerSeverities;
@@ -32,7 +32,7 @@ public final class SecurityFindingsDueDateRuleAction {
 
     private SecurityFindingsDueDateRuleAction() {}
     /**
-     * @return A list of severity-to-due-date mappings. Each severity may appear at most once.
+     * @return A list of severity-to-due-date mappings. Each severity may appear at most once. The rule only matches findings whose severity is listed here.
      * 
      */
     public List<SecurityFindingsDueDateRuleActionDueDaysPerSeverity> dueDaysPerSeverities() {

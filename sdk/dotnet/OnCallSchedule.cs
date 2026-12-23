@@ -30,6 +30,7 @@ namespace Pulumi.Datadog
     ///         {
     ///             "00000000-aba2-0000-0000-000000000000",
     ///         },
+    ///         MaxResponders = 2,
     ///         Layers = new[]
     ///         {
     ///             new Datadog.Inputs.OnCallScheduleLayerArgs
@@ -103,6 +104,12 @@ namespace Pulumi.Datadog
         /// </summary>
         [Output("layers")]
         public Output<ImmutableArray<Outputs.OnCallScheduleLayer>> Layers { get; private set; } = null!;
+
+        /// <summary>
+        /// The maximum number of users who can be on call at the same time. Must be no greater than the number of layers. When omitted, the API default (`1`) applies. Value must be between 1 and 10.
+        /// </summary>
+        [Output("maxResponders")]
+        public Output<int> MaxResponders { get; private set; } = null!;
 
         /// <summary>
         /// A human-readable name for the new schedule.
@@ -181,6 +188,12 @@ namespace Pulumi.Datadog
         }
 
         /// <summary>
+        /// The maximum number of users who can be on call at the same time. Must be no greater than the number of layers. When omitted, the API default (`1`) applies. Value must be between 1 and 10.
+        /// </summary>
+        [Input("maxResponders")]
+        public Input<int>? MaxResponders { get; set; }
+
+        /// <summary>
         /// A human-readable name for the new schedule.
         /// </summary>
         [Input("name", required: true)]
@@ -223,6 +236,12 @@ namespace Pulumi.Datadog
             get => _layers ?? (_layers = new InputList<Inputs.OnCallScheduleLayerGetArgs>());
             set => _layers = value;
         }
+
+        /// <summary>
+        /// The maximum number of users who can be on call at the same time. Must be no greater than the number of layers. When omitted, the API default (`1`) applies. Value must be between 1 and 10.
+        /// </summary>
+        [Input("maxResponders")]
+        public Input<int>? MaxResponders { get; set; }
 
         /// <summary>
         /// A human-readable name for the new schedule.

@@ -28,10 +28,10 @@ class SecurityFindingsSeverityModifierRuleArgs:
         """
         The set of arguments for constructing a SecurityFindingsSeverityModifierRule resource.
 
-        :param pulumi.Input['SecurityFindingsSeverityModifierRuleActionArgs'] action: The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
+        :param pulumi.Input['SecurityFindingsSeverityModifierRuleActionArgs'] action: The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A `shift` rule doesn't match findings with an unknown severity. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
         :param pulumi.Input[_builtins.str] name: The name of the severity modifier rule.
         :param pulumi.Input['SecurityFindingsSeverityModifierRuleRuleArgs'] rule: Defines the scope of findings to which the automation rule applies.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the severity modifier rule is enabled. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the severity modifier rule is enabled. Defaults to `true`. Defaults to `true`.
         """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "name", name)
@@ -43,7 +43,7 @@ class SecurityFindingsSeverityModifierRuleArgs:
     @pulumi.getter
     def action(self) -> pulumi.Input['SecurityFindingsSeverityModifierRuleActionArgs']:
         """
-        The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
+        The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A `shift` rule doesn't match findings with an unknown severity. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
         """
         return pulumi.get(self, "action")
 
@@ -79,7 +79,7 @@ class SecurityFindingsSeverityModifierRuleArgs:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the severity modifier rule is enabled. Defaults to `true`.
+        Whether the severity modifier rule is enabled. Defaults to `true`. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
@@ -98,8 +98,8 @@ class _SecurityFindingsSeverityModifierRuleState:
         """
         Input properties used for looking up and filtering SecurityFindingsSeverityModifierRule resources.
 
-        :param pulumi.Input['SecurityFindingsSeverityModifierRuleActionArgs'] action: The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the severity modifier rule is enabled. Defaults to `true`.
+        :param pulumi.Input['SecurityFindingsSeverityModifierRuleActionArgs'] action: The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A `shift` rule doesn't match findings with an unknown severity. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the severity modifier rule is enabled. Defaults to `true`. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: The name of the severity modifier rule.
         :param pulumi.Input['SecurityFindingsSeverityModifierRuleRuleArgs'] rule: Defines the scope of findings to which the automation rule applies.
         """
@@ -116,7 +116,7 @@ class _SecurityFindingsSeverityModifierRuleState:
     @pulumi.getter
     def action(self) -> pulumi.Input[Optional['SecurityFindingsSeverityModifierRuleActionArgs']]:
         """
-        The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
+        The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A `shift` rule doesn't match findings with an unknown severity. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
         """
         return pulumi.get(self, "action")
 
@@ -128,7 +128,7 @@ class _SecurityFindingsSeverityModifierRuleState:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the severity modifier rule is enabled. Defaults to `true`.
+        Whether the severity modifier rule is enabled. Defaults to `true`. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
@@ -173,7 +173,7 @@ class SecurityFindingsSeverityModifierRule(pulumi.CustomResource):
                  rule: pulumi.Input[Optional[Union['SecurityFindingsSeverityModifierRuleRuleArgs', 'SecurityFindingsSeverityModifierRuleRuleArgsDict', 'outputs.SecurityFindingsSeverityModifierRuleRule']]] = None,
                  __props__=None):
         """
-        Provides a Datadog security findings automation severity modifier rule resource. This can be used to create and manage rules that automatically adjust the severity of matching security findings. Use the `SecurityFindingsSeverityModifierRulesOrder` resource to manage the evaluation order of severity modifier rules.
+        Provides a Datadog security findings automation severity modifier rule resource. This can be used to create and manage rules that automatically adjust the severity of matching security findings. Use the `SecurityFindingsSeverityModifierRulesOrder` resource to manage the evaluation order of severity modifier rules. The rule applies immediately to new findings; existing findings can take up to two hours to update. Deleting the resource reverts the severity of unresolved findings to their Datadog severity, unless another severity modifier rule matches them; resolved findings keep their severity. To stop a rule without deleting it, set `enabled` to `false`. An organization can have at most 1,000 severity modifier rules; creating more fails with a `422` error.
 
         ## Example Usage
 
@@ -222,8 +222,8 @@ class SecurityFindingsSeverityModifierRule(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['SecurityFindingsSeverityModifierRuleActionArgs', 'SecurityFindingsSeverityModifierRuleActionArgsDict', 'outputs.SecurityFindingsSeverityModifierRuleAction']] action: The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the severity modifier rule is enabled. Defaults to `true`.
+        :param pulumi.Input[Union['SecurityFindingsSeverityModifierRuleActionArgs', 'SecurityFindingsSeverityModifierRuleActionArgsDict', 'outputs.SecurityFindingsSeverityModifierRuleAction']] action: The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A `shift` rule doesn't match findings with an unknown severity. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the severity modifier rule is enabled. Defaults to `true`. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: The name of the severity modifier rule.
         :param pulumi.Input[Union['SecurityFindingsSeverityModifierRuleRuleArgs', 'SecurityFindingsSeverityModifierRuleRuleArgsDict', 'outputs.SecurityFindingsSeverityModifierRuleRule']] rule: Defines the scope of findings to which the automation rule applies.
         """
@@ -234,7 +234,7 @@ class SecurityFindingsSeverityModifierRule(pulumi.CustomResource):
                  args: SecurityFindingsSeverityModifierRuleArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Provides a Datadog security findings automation severity modifier rule resource. This can be used to create and manage rules that automatically adjust the severity of matching security findings. Use the `SecurityFindingsSeverityModifierRulesOrder` resource to manage the evaluation order of severity modifier rules.
+        Provides a Datadog security findings automation severity modifier rule resource. This can be used to create and manage rules that automatically adjust the severity of matching security findings. Use the `SecurityFindingsSeverityModifierRulesOrder` resource to manage the evaluation order of severity modifier rules. The rule applies immediately to new findings; existing findings can take up to two hours to update. Deleting the resource reverts the severity of unresolved findings to their Datadog severity, unless another severity modifier rule matches them; resolved findings keep their severity. To stop a rule without deleting it, set `enabled` to `false`. An organization can have at most 1,000 severity modifier rules; creating more fails with a `422` error.
 
         ## Example Usage
 
@@ -340,8 +340,8 @@ class SecurityFindingsSeverityModifierRule(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['SecurityFindingsSeverityModifierRuleActionArgs', 'SecurityFindingsSeverityModifierRuleActionArgsDict', 'outputs.SecurityFindingsSeverityModifierRuleAction']] action: The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the severity modifier rule is enabled. Defaults to `true`.
+        :param pulumi.Input[Union['SecurityFindingsSeverityModifierRuleActionArgs', 'SecurityFindingsSeverityModifierRuleActionArgsDict', 'outputs.SecurityFindingsSeverityModifierRuleAction']] action: The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A `shift` rule doesn't match findings with an unknown severity. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the severity modifier rule is enabled. Defaults to `true`. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: The name of the severity modifier rule.
         :param pulumi.Input[Union['SecurityFindingsSeverityModifierRuleRuleArgs', 'SecurityFindingsSeverityModifierRuleRuleArgsDict', 'outputs.SecurityFindingsSeverityModifierRuleRule']] rule: Defines the scope of findings to which the automation rule applies.
         """
@@ -373,7 +373,7 @@ class SecurityFindingsSeverityModifierRule(pulumi.CustomResource):
     @pulumi.getter
     def action(self) -> pulumi.Output['outputs.SecurityFindingsSeverityModifierRuleAction']:
         """
-        The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
+        The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A `shift` rule doesn't match findings with an unknown severity. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
         """
         return pulumi.get(self, "action")
 
@@ -381,7 +381,7 @@ class SecurityFindingsSeverityModifierRule(pulumi.CustomResource):
     @pulumi.getter
     def enabled(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the severity modifier rule is enabled. Defaults to `true`.
+        Whether the severity modifier rule is enabled. Defaults to `true`. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 

@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Provides a Datadog security findings automation due date rule resource. This can be used to create and manage due date rules that automatically assign remediation deadlines to matching security findings. Use the `SecurityFindingsDueDateRulesOrder` resource to manage the evaluation order of due date rules.
+// Provides a Datadog security findings automation due date rule resource. This can be used to create and manage due date rules that automatically assign remediation deadlines to matching security findings. Use the `SecurityFindingsDueDateRulesOrder` resource to manage the evaluation order of due date rules. The rule applies immediately to new findings; existing findings can take up to two hours to update. Deleting the resource removes the due dates the rule set, unless another due date rule matches them. To stop a rule without deleting it, set `enabled` to `false`. An organization can have at most 1,000 due date rules; creating more fails with a `422` error.
 //
 // ## Example Usage
 //
@@ -77,7 +77,7 @@ type SecurityFindingsDueDateRule struct {
 
 	// The action to take when the due date rule matches a finding.
 	Action SecurityFindingsDueDateRuleActionOutput `pulumi:"action"`
-	// Whether the due date rule is enabled. Defaults to `true`.
+	// Whether the due date rule is enabled. Defaults to `true`. Defaults to `true`.
 	Enabled pulumi.BoolOutput `pulumi:"enabled"`
 	// The name of the due date rule.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -126,7 +126,7 @@ func GetSecurityFindingsDueDateRule(ctx *pulumi.Context,
 type securityFindingsDueDateRuleState struct {
 	// The action to take when the due date rule matches a finding.
 	Action *SecurityFindingsDueDateRuleAction `pulumi:"action"`
-	// Whether the due date rule is enabled. Defaults to `true`.
+	// Whether the due date rule is enabled. Defaults to `true`. Defaults to `true`.
 	Enabled *bool `pulumi:"enabled"`
 	// The name of the due date rule.
 	Name *string `pulumi:"name"`
@@ -137,7 +137,7 @@ type securityFindingsDueDateRuleState struct {
 type SecurityFindingsDueDateRuleState struct {
 	// The action to take when the due date rule matches a finding.
 	Action SecurityFindingsDueDateRuleActionPtrInput
-	// Whether the due date rule is enabled. Defaults to `true`.
+	// Whether the due date rule is enabled. Defaults to `true`. Defaults to `true`.
 	Enabled pulumi.BoolPtrInput
 	// The name of the due date rule.
 	Name pulumi.StringPtrInput
@@ -158,7 +158,7 @@ func SecurityFindingsDueDateRuleExists(ctx *pulumi.Context,
 type securityFindingsDueDateRuleArgs struct {
 	// The action to take when the due date rule matches a finding.
 	Action SecurityFindingsDueDateRuleAction `pulumi:"action"`
-	// Whether the due date rule is enabled. Defaults to `true`.
+	// Whether the due date rule is enabled. Defaults to `true`. Defaults to `true`.
 	Enabled *bool `pulumi:"enabled"`
 	// The name of the due date rule.
 	Name string `pulumi:"name"`
@@ -170,7 +170,7 @@ type securityFindingsDueDateRuleArgs struct {
 type SecurityFindingsDueDateRuleArgs struct {
 	// The action to take when the due date rule matches a finding.
 	Action SecurityFindingsDueDateRuleActionInput
-	// Whether the due date rule is enabled. Defaults to `true`.
+	// Whether the due date rule is enabled. Defaults to `true`. Defaults to `true`.
 	Enabled pulumi.BoolPtrInput
 	// The name of the due date rule.
 	Name pulumi.StringInput
@@ -270,7 +270,7 @@ func (o SecurityFindingsDueDateRuleOutput) Action() SecurityFindingsDueDateRuleA
 	return o.ApplyT(func(v *SecurityFindingsDueDateRule) SecurityFindingsDueDateRuleActionOutput { return v.Action }).(SecurityFindingsDueDateRuleActionOutput)
 }
 
-// Whether the due date rule is enabled. Defaults to `true`.
+// Whether the due date rule is enabled. Defaults to `true`. Defaults to `true`.
 func (o SecurityFindingsDueDateRuleOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *SecurityFindingsDueDateRule) pulumi.BoolOutput { return v.Enabled }).(pulumi.BoolOutput)
 }

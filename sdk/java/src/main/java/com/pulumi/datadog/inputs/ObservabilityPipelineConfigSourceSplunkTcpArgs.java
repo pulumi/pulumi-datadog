@@ -48,14 +48,14 @@ public final class ObservabilityPipelineConfigSourceSplunkTcpArgs extends com.pu
     }
 
     /**
-     * Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+     * Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verifyCertificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
      * 
      */
     @Import(name="tls")
     private @Nullable Output<ObservabilityPipelineConfigSourceSplunkTcpTlsArgs> tls;
 
     /**
-     * @return Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+     * @return Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verifyCertificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
      * 
      */
     public Optional<Output<ObservabilityPipelineConfigSourceSplunkTcpTlsArgs>> tls() {
@@ -131,7 +131,7 @@ public final class ObservabilityPipelineConfigSourceSplunkTcpArgs extends com.pu
         }
 
         /**
-         * @param tls Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+         * @param tls Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verifyCertificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
          * 
          * @return builder
          * 
@@ -142,7 +142,7 @@ public final class ObservabilityPipelineConfigSourceSplunkTcpArgs extends com.pu
         }
 
         /**
-         * @param tls Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+         * @param tls Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verifyCertificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
          * 
          * @return builder
          * 

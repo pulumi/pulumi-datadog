@@ -23,6 +23,16 @@ public final class GetOidcIntakeMappingsOidcIntakeMapping {
      */
     private List<GetOidcIntakeMappingsOidcIntakeMappingClaimMatcher> claimMatchers;
     /**
+     * @return Time the configuration was created.
+     * 
+     */
+    private String createdAt;
+    /**
+     * @return UUID of the user who created the configuration.
+     * 
+     */
+    private String createdBy;
+    /**
      * @return Unique resource identifier.
      * 
      */
@@ -38,6 +48,16 @@ public final class GetOidcIntakeMappingsOidcIntakeMapping {
      * 
      */
     private String providerId;
+    /**
+     * @return Time the configuration was last updated.
+     * 
+     */
+    private String updatedAt;
+    /**
+     * @return UUID of the user who last updated the configuration.
+     * 
+     */
+    private String updatedBy;
 
     private GetOidcIntakeMappingsOidcIntakeMapping() {}
     /**
@@ -53,6 +73,20 @@ public final class GetOidcIntakeMappingsOidcIntakeMapping {
      */
     public List<GetOidcIntakeMappingsOidcIntakeMappingClaimMatcher> claimMatchers() {
         return this.claimMatchers;
+    }
+    /**
+     * @return Time the configuration was created.
+     * 
+     */
+    public String createdAt() {
+        return this.createdAt;
+    }
+    /**
+     * @return UUID of the user who created the configuration.
+     * 
+     */
+    public String createdBy() {
+        return this.createdBy;
     }
     /**
      * @return Unique resource identifier.
@@ -76,6 +110,20 @@ public final class GetOidcIntakeMappingsOidcIntakeMapping {
     public String providerId() {
         return this.providerId;
     }
+    /**
+     * @return Time the configuration was last updated.
+     * 
+     */
+    public String updatedAt() {
+        return this.updatedAt;
+    }
+    /**
+     * @return UUID of the user who last updated the configuration.
+     * 
+     */
+    public String updatedBy() {
+        return this.updatedBy;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -88,17 +136,25 @@ public final class GetOidcIntakeMappingsOidcIntakeMapping {
     public static final class Builder {
         private List<String> capabilities;
         private List<GetOidcIntakeMappingsOidcIntakeMappingClaimMatcher> claimMatchers;
+        private String createdAt;
+        private String createdBy;
         private String id;
         private String identityPattern;
         private String providerId;
+        private String updatedAt;
+        private String updatedBy;
         public Builder() {}
         public Builder(GetOidcIntakeMappingsOidcIntakeMapping defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.capabilities = defaults.capabilities;
     	      this.claimMatchers = defaults.claimMatchers;
+    	      this.createdAt = defaults.createdAt;
+    	      this.createdBy = defaults.createdBy;
     	      this.id = defaults.id;
     	      this.identityPattern = defaults.identityPattern;
     	      this.providerId = defaults.providerId;
+    	      this.updatedAt = defaults.updatedAt;
+    	      this.updatedBy = defaults.updatedBy;
         }
 
         @CustomType.Setter
@@ -124,6 +180,22 @@ public final class GetOidcIntakeMappingsOidcIntakeMapping {
             return claimMatchers(List.of(claimMatchers));
         }
         @CustomType.Setter
+        public Builder createdAt(String createdAt) {
+            if (createdAt == null) {
+              throw new MissingRequiredPropertyException("GetOidcIntakeMappingsOidcIntakeMapping", "createdAt");
+            }
+            this.createdAt = createdAt;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder createdBy(String createdBy) {
+            if (createdBy == null) {
+              throw new MissingRequiredPropertyException("GetOidcIntakeMappingsOidcIntakeMapping", "createdBy");
+            }
+            this.createdBy = createdBy;
+            return this;
+        }
+        @CustomType.Setter
         public Builder id(String id) {
             if (id == null) {
               throw new MissingRequiredPropertyException("GetOidcIntakeMappingsOidcIntakeMapping", "id");
@@ -147,13 +219,33 @@ public final class GetOidcIntakeMappingsOidcIntakeMapping {
             this.providerId = providerId;
             return this;
         }
+        @CustomType.Setter
+        public Builder updatedAt(String updatedAt) {
+            if (updatedAt == null) {
+              throw new MissingRequiredPropertyException("GetOidcIntakeMappingsOidcIntakeMapping", "updatedAt");
+            }
+            this.updatedAt = updatedAt;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder updatedBy(String updatedBy) {
+            if (updatedBy == null) {
+              throw new MissingRequiredPropertyException("GetOidcIntakeMappingsOidcIntakeMapping", "updatedBy");
+            }
+            this.updatedBy = updatedBy;
+            return this;
+        }
         public GetOidcIntakeMappingsOidcIntakeMapping build() {
             final var _resultValue = new GetOidcIntakeMappingsOidcIntakeMapping();
             _resultValue.capabilities = capabilities;
             _resultValue.claimMatchers = claimMatchers;
+            _resultValue.createdAt = createdAt;
+            _resultValue.createdBy = createdBy;
             _resultValue.id = id;
             _resultValue.identityPattern = identityPattern;
             _resultValue.providerId = providerId;
+            _resultValue.updatedAt = updatedAt;
+            _resultValue.updatedBy = updatedBy;
             return _resultValue;
         }
     }

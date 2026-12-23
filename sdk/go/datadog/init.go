@@ -79,8 +79,6 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &CloudConfigurationRule{}
 	case "datadog:index/cloudInventorySyncConfig:CloudInventorySyncConfig":
 		r = &CloudInventorySyncConfig{}
-	case "datadog:index/cloudWorkloadSecurityAgentRule:CloudWorkloadSecurityAgentRule":
-		r = &CloudWorkloadSecurityAgentRule{}
 	case "datadog:index/complianceCustomFramework:ComplianceCustomFramework":
 		r = &ComplianceCustomFramework{}
 	case "datadog:index/complianceResourceEvaluationFilter:ComplianceResourceEvaluationFilter":
@@ -121,6 +119,16 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Downtime{}
 	case "datadog:index/downtimeSchedule:DowntimeSchedule":
 		r = &DowntimeSchedule{}
+	case "datadog:index/eventPipeline:EventPipeline":
+		r = &EventPipeline{}
+	case "datadog:index/eventPipelineOrder:EventPipelineOrder":
+		r = &EventPipelineOrder{}
+	case "datadog:index/featureFlag:FeatureFlag":
+		r = &FeatureFlag{}
+	case "datadog:index/featureFlagEnvironment:FeatureFlagEnvironment":
+		r = &FeatureFlagEnvironment{}
+	case "datadog:index/fleetAccessScope:FleetAccessScope":
+		r = &FleetAccessScope{}
 	case "datadog:index/fleetSchedule:FleetSchedule":
 		r = &FleetSchedule{}
 	case "datadog:index/gcpUcConfig:GcpUcConfig":
@@ -243,6 +251,12 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &SamlIdpMetadata{}
 	case "datadog:index/secureEmbedDashboard:SecureEmbedDashboard":
 		r = &SecureEmbedDashboard{}
+	case "datadog:index/securityAnalystGlobalKnowledge:SecurityAnalystGlobalKnowledge":
+		r = &SecurityAnalystGlobalKnowledge{}
+	case "datadog:index/securityAnalystSituationalKnowledge:SecurityAnalystSituationalKnowledge":
+		r = &SecurityAnalystSituationalKnowledge{}
+	case "datadog:index/securityAnalystSkill:SecurityAnalystSkill":
+		r = &SecurityAnalystSkill{}
 	case "datadog:index/securityFindingsDefaultInboxRule:SecurityFindingsDefaultInboxRule":
 		r = &SecurityFindingsDefaultInboxRule{}
 	case "datadog:index/securityFindingsDueDateRule:SecurityFindingsDueDateRule":
@@ -257,6 +271,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &SecurityFindingsMuteRule{}
 	case "datadog:index/securityFindingsMuteRulesOrder:SecurityFindingsMuteRulesOrder":
 		r = &SecurityFindingsMuteRulesOrder{}
+	case "datadog:index/securityFindingsNotificationRule:SecurityFindingsNotificationRule":
+		r = &SecurityFindingsNotificationRule{}
 	case "datadog:index/securityFindingsSeverityModifierRule:SecurityFindingsSeverityModifierRule":
 		r = &SecurityFindingsSeverityModifierRule{}
 	case "datadog:index/securityFindingsSeverityModifierRulesOrder:SecurityFindingsSeverityModifierRulesOrder":
@@ -349,6 +365,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &TeamPermissionSetting{}
 	case "datadog:index/teamSync:TeamSync":
 		r = &TeamSync{}
+	case "datadog:index/telemetryQuota:TelemetryQuota":
+		r = &TelemetryQuota{}
 	case "datadog:index/usageQuota:UsageQuota":
 		r = &UsageQuota{}
 	case "datadog:index/user:User":
@@ -541,11 +559,6 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"datadog",
-		"index/cloudWorkloadSecurityAgentRule",
-		&module{version},
-	)
-	pulumi.RegisterResourceModule(
-		"datadog",
 		"index/complianceCustomFramework",
 		&module{version},
 	)
@@ -642,6 +655,31 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"datadog",
 		"index/downtimeSchedule",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"datadog",
+		"index/eventPipeline",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"datadog",
+		"index/eventPipelineOrder",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"datadog",
+		"index/featureFlag",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"datadog",
+		"index/featureFlagEnvironment",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"datadog",
+		"index/fleetAccessScope",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -951,6 +989,21 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"datadog",
+		"index/securityAnalystGlobalKnowledge",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"datadog",
+		"index/securityAnalystSituationalKnowledge",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"datadog",
+		"index/securityAnalystSkill",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"datadog",
 		"index/securityFindingsDefaultInboxRule",
 		&module{version},
 	)
@@ -982,6 +1035,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"datadog",
 		"index/securityFindingsMuteRulesOrder",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"datadog",
+		"index/securityFindingsNotificationRule",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -1212,6 +1270,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"datadog",
 		"index/teamSync",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"datadog",
+		"index/telemetryQuota",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

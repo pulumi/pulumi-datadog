@@ -47,6 +47,21 @@ import * as utilities from "./utilities";
  *         fallbackRecipients: ["slack-payment"],
  *     }],
  * });
+ * // Route alerts to the owners of the team tagged on the alert, over Slack and email only.
+ * const teamOwnerNotificationRule = new datadog.MonitorNotificationRule("team_owner_notification_rule", {
+ *     name: "Route alerts to the owning team",
+ *     filter: [{
+ *         tags: ["env:prod"],
+ *     }],
+ *     dynamicRecipients: {
+ *         type: "team",
+ *         fallback_recipients: ["slack-sre"],
+ *         channel_types: [
+ *             "slack",
+ *             "email",
+ *         ],
+ *     },
+ * });
  * ```
  *
  * ## Import
@@ -101,9 +116,13 @@ export class MonitorNotificationRule extends pulumi.CustomResource {
      */
     declare public readonly bundleConfig: pulumi.Output<outputs.MonitorNotificationRuleBundleConfig | undefined>;
     /**
-     * Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients`.
+     * Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients` or `dynamicRecipients`.
      */
     declare public readonly conditionalRecipients: pulumi.Output<outputs.MonitorNotificationRuleConditionalRecipients | undefined>;
+    /**
+     * Use dynamic recipients to route notifications to the owners of the team or service tagged on the monitor alert, instead of a fixed list of recipients. Cannot be used with `recipients` or `conditionalRecipients`, or with an enabled `bundleConfig`.
+     */
+    declare public readonly dynamicRecipients: pulumi.Output<outputs.MonitorNotificationRuleDynamicRecipients | undefined>;
     /**
      * Specifies the matching criteria for monitor notifications.
      */
@@ -113,7 +132,7 @@ export class MonitorNotificationRule extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * List of recipients to notify. Cannot be used with `conditionalRecipients`.
+     * List of recipients to notify. Cannot be used with `conditionalRecipients` or `dynamicRecipients`.
      */
     declare public readonly recipients: pulumi.Output<string[] | undefined>;
     /**
@@ -136,6 +155,7 @@ export class MonitorNotificationRule extends pulumi.CustomResource {
             const state = argsOrState as MonitorNotificationRuleState | undefined;
             resourceInputs["bundleConfig"] = state?.bundleConfig;
             resourceInputs["conditionalRecipients"] = state?.conditionalRecipients;
+            resourceInputs["dynamicRecipients"] = state?.dynamicRecipients;
             resourceInputs["filter"] = state?.filter;
             resourceInputs["name"] = state?.name;
             resourceInputs["recipients"] = state?.recipients;
@@ -150,6 +170,7 @@ export class MonitorNotificationRule extends pulumi.CustomResource {
             }
             resourceInputs["bundleConfig"] = args?.bundleConfig;
             resourceInputs["conditionalRecipients"] = args?.conditionalRecipients;
+            resourceInputs["dynamicRecipients"] = args?.dynamicRecipients;
             resourceInputs["filter"] = args?.filter;
             resourceInputs["name"] = args?.name;
             resourceInputs["recipients"] = args?.recipients;
@@ -169,9 +190,13 @@ export interface MonitorNotificationRuleState {
      */
     bundleConfig?: pulumi.Input<inputs.MonitorNotificationRuleBundleConfig | undefined>;
     /**
-     * Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients`.
+     * Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients` or `dynamicRecipients`.
      */
     conditionalRecipients?: pulumi.Input<inputs.MonitorNotificationRuleConditionalRecipients | undefined>;
+    /**
+     * Use dynamic recipients to route notifications to the owners of the team or service tagged on the monitor alert, instead of a fixed list of recipients. Cannot be used with `recipients` or `conditionalRecipients`, or with an enabled `bundleConfig`.
+     */
+    dynamicRecipients?: pulumi.Input<inputs.MonitorNotificationRuleDynamicRecipients | undefined>;
     /**
      * Specifies the matching criteria for monitor notifications.
      */
@@ -181,7 +206,7 @@ export interface MonitorNotificationRuleState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * List of recipients to notify. Cannot be used with `conditionalRecipients`.
+     * List of recipients to notify. Cannot be used with `conditionalRecipients` or `dynamicRecipients`.
      */
     recipients?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -199,9 +224,13 @@ export interface MonitorNotificationRuleArgs {
      */
     bundleConfig?: pulumi.Input<inputs.MonitorNotificationRuleBundleConfig | undefined>;
     /**
-     * Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients`.
+     * Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients` or `dynamicRecipients`.
      */
     conditionalRecipients?: pulumi.Input<inputs.MonitorNotificationRuleConditionalRecipients | undefined>;
+    /**
+     * Use dynamic recipients to route notifications to the owners of the team or service tagged on the monitor alert, instead of a fixed list of recipients. Cannot be used with `recipients` or `conditionalRecipients`, or with an enabled `bundleConfig`.
+     */
+    dynamicRecipients?: pulumi.Input<inputs.MonitorNotificationRuleDynamicRecipients | undefined>;
     /**
      * Specifies the matching criteria for monitor notifications.
      */
@@ -211,7 +240,7 @@ export interface MonitorNotificationRuleArgs {
      */
     name: pulumi.Input<string>;
     /**
-     * List of recipients to notify. Cannot be used with `conditionalRecipients`.
+     * List of recipients to notify. Cannot be used with `conditionalRecipients` or `dynamicRecipients`.
      */
     recipients?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

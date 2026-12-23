@@ -50,6 +50,34 @@ public class OidcIntakeMapping extends com.pulumi.resources.CustomResource {
         return this.claimMatchers;
     }
     /**
+     * Time the configuration was created.
+     * 
+     */
+    @Export(name="createdAt", refs={String.class}, tree="[0]")
+    private Output<String> createdAt;
+
+    /**
+     * @return Time the configuration was created.
+     * 
+     */
+    public Output<String> createdAt() {
+        return this.createdAt;
+    }
+    /**
+     * UUID of the user who created the configuration.
+     * 
+     */
+    @Export(name="createdBy", refs={String.class}, tree="[0]")
+    private Output<String> createdBy;
+
+    /**
+     * @return UUID of the user who created the configuration.
+     * 
+     */
+    public Output<String> createdBy() {
+        return this.createdBy;
+    }
+    /**
      * Legacy glob pattern matched against the provider identity claim. A mapping uses either
      * `identityPattern` or `claimMatchers`.
      * 
@@ -78,6 +106,34 @@ public class OidcIntakeMapping extends com.pulumi.resources.CustomResource {
      */
     public Output<String> providerId() {
         return this.providerId;
+    }
+    /**
+     * Time the configuration was last updated.
+     * 
+     */
+    @Export(name="updatedAt", refs={String.class}, tree="[0]")
+    private Output<String> updatedAt;
+
+    /**
+     * @return Time the configuration was last updated.
+     * 
+     */
+    public Output<String> updatedAt() {
+        return this.updatedAt;
+    }
+    /**
+     * UUID of the user who last updated the configuration.
+     * 
+     */
+    @Export(name="updatedBy", refs={String.class}, tree="[0]")
+    private Output<String> updatedBy;
+
+    /**
+     * @return UUID of the user who last updated the configuration.
+     * 
+     */
+    public Output<String> updatedBy() {
+        return this.updatedBy;
     }
 
     /**

@@ -78,6 +78,30 @@ import (
 //			if err != nil {
 //				return err
 //			}
+//			// Route alerts to the owners of the team tagged on the alert, over Slack and email only.
+//			_, err = datadog.NewMonitorNotificationRule(ctx, "team_owner_notification_rule", &datadog.MonitorNotificationRuleArgs{
+//				Name: pulumi.String("Route alerts to the owning team"),
+//				Filter: datadog.MonitorNotificationRuleFilterArgs{
+//					map[string][]string{
+//						"tags": []string{
+//							"env:prod",
+//						},
+//					},
+//				},
+//				DynamicRecipients: &datadog.MonitorNotificationRuleDynamicRecipientsArgs{
+//					Type: pulumi.String("team"),
+//					Fallback_recipients: []string{
+//						"slack-sre",
+//					},
+//					Channel_types: []string{
+//						"slack",
+//						"email",
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
 //			return nil
 //		})
 //	}
@@ -96,13 +120,15 @@ type MonitorNotificationRule struct {
 
 	// Use bundle config to enable alert bundling to reduce monitor signal noises. **Note**: This feature is in preview and is subject to change. If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
 	BundleConfig MonitorNotificationRuleBundleConfigPtrOutput `pulumi:"bundleConfig"`
-	// Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients`.
+	// Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients` or `dynamicRecipients`.
 	ConditionalRecipients MonitorNotificationRuleConditionalRecipientsPtrOutput `pulumi:"conditionalRecipients"`
+	// Use dynamic recipients to route notifications to the owners of the team or service tagged on the monitor alert, instead of a fixed list of recipients. Cannot be used with `recipients` or `conditionalRecipients`, or with an enabled `bundleConfig`.
+	DynamicRecipients MonitorNotificationRuleDynamicRecipientsPtrOutput `pulumi:"dynamicRecipients"`
 	// Specifies the matching criteria for monitor notifications.
 	Filter MonitorNotificationRuleFilterOutput `pulumi:"filter"`
 	// The name of the monitor notification rule.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// List of recipients to notify. Cannot be used with `conditionalRecipients`.
+	// List of recipients to notify. Cannot be used with `conditionalRecipients` or `dynamicRecipients`.
 	Recipients pulumi.StringArrayOutput `pulumi:"recipients"`
 	// Additional options for the monitor notification rule. If omitted, the value stored in Datadog is kept.
 	RuleOptions MonitorNotificationRuleRuleOptionsOutput `pulumi:"ruleOptions"`
@@ -146,13 +172,15 @@ func GetMonitorNotificationRule(ctx *pulumi.Context,
 type monitorNotificationRuleState struct {
 	// Use bundle config to enable alert bundling to reduce monitor signal noises. **Note**: This feature is in preview and is subject to change. If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
 	BundleConfig *MonitorNotificationRuleBundleConfig `pulumi:"bundleConfig"`
-	// Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients`.
+	// Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients` or `dynamicRecipients`.
 	ConditionalRecipients *MonitorNotificationRuleConditionalRecipients `pulumi:"conditionalRecipients"`
+	// Use dynamic recipients to route notifications to the owners of the team or service tagged on the monitor alert, instead of a fixed list of recipients. Cannot be used with `recipients` or `conditionalRecipients`, or with an enabled `bundleConfig`.
+	DynamicRecipients *MonitorNotificationRuleDynamicRecipients `pulumi:"dynamicRecipients"`
 	// Specifies the matching criteria for monitor notifications.
 	Filter *MonitorNotificationRuleFilter `pulumi:"filter"`
 	// The name of the monitor notification rule.
 	Name *string `pulumi:"name"`
-	// List of recipients to notify. Cannot be used with `conditionalRecipients`.
+	// List of recipients to notify. Cannot be used with `conditionalRecipients` or `dynamicRecipients`.
 	Recipients []string `pulumi:"recipients"`
 	// Additional options for the monitor notification rule. If omitted, the value stored in Datadog is kept.
 	RuleOptions *MonitorNotificationRuleRuleOptions `pulumi:"ruleOptions"`
@@ -161,13 +189,15 @@ type monitorNotificationRuleState struct {
 type MonitorNotificationRuleState struct {
 	// Use bundle config to enable alert bundling to reduce monitor signal noises. **Note**: This feature is in preview and is subject to change. If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
 	BundleConfig MonitorNotificationRuleBundleConfigPtrInput
-	// Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients`.
+	// Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients` or `dynamicRecipients`.
 	ConditionalRecipients MonitorNotificationRuleConditionalRecipientsPtrInput
+	// Use dynamic recipients to route notifications to the owners of the team or service tagged on the monitor alert, instead of a fixed list of recipients. Cannot be used with `recipients` or `conditionalRecipients`, or with an enabled `bundleConfig`.
+	DynamicRecipients MonitorNotificationRuleDynamicRecipientsPtrInput
 	// Specifies the matching criteria for monitor notifications.
 	Filter MonitorNotificationRuleFilterPtrInput
 	// The name of the monitor notification rule.
 	Name pulumi.StringPtrInput
-	// List of recipients to notify. Cannot be used with `conditionalRecipients`.
+	// List of recipients to notify. Cannot be used with `conditionalRecipients` or `dynamicRecipients`.
 	Recipients pulumi.StringArrayInput
 	// Additional options for the monitor notification rule. If omitted, the value stored in Datadog is kept.
 	RuleOptions MonitorNotificationRuleRuleOptionsPtrInput
@@ -186,13 +216,15 @@ func MonitorNotificationRuleExists(ctx *pulumi.Context,
 type monitorNotificationRuleArgs struct {
 	// Use bundle config to enable alert bundling to reduce monitor signal noises. **Note**: This feature is in preview and is subject to change. If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
 	BundleConfig *MonitorNotificationRuleBundleConfig `pulumi:"bundleConfig"`
-	// Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients`.
+	// Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients` or `dynamicRecipients`.
 	ConditionalRecipients *MonitorNotificationRuleConditionalRecipients `pulumi:"conditionalRecipients"`
+	// Use dynamic recipients to route notifications to the owners of the team or service tagged on the monitor alert, instead of a fixed list of recipients. Cannot be used with `recipients` or `conditionalRecipients`, or with an enabled `bundleConfig`.
+	DynamicRecipients *MonitorNotificationRuleDynamicRecipients `pulumi:"dynamicRecipients"`
 	// Specifies the matching criteria for monitor notifications.
 	Filter MonitorNotificationRuleFilter `pulumi:"filter"`
 	// The name of the monitor notification rule.
 	Name string `pulumi:"name"`
-	// List of recipients to notify. Cannot be used with `conditionalRecipients`.
+	// List of recipients to notify. Cannot be used with `conditionalRecipients` or `dynamicRecipients`.
 	Recipients []string `pulumi:"recipients"`
 	// Additional options for the monitor notification rule. If omitted, the value stored in Datadog is kept.
 	RuleOptions *MonitorNotificationRuleRuleOptions `pulumi:"ruleOptions"`
@@ -202,13 +234,15 @@ type monitorNotificationRuleArgs struct {
 type MonitorNotificationRuleArgs struct {
 	// Use bundle config to enable alert bundling to reduce monitor signal noises. **Note**: This feature is in preview and is subject to change. If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
 	BundleConfig MonitorNotificationRuleBundleConfigPtrInput
-	// Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients`.
+	// Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients` or `dynamicRecipients`.
 	ConditionalRecipients MonitorNotificationRuleConditionalRecipientsPtrInput
+	// Use dynamic recipients to route notifications to the owners of the team or service tagged on the monitor alert, instead of a fixed list of recipients. Cannot be used with `recipients` or `conditionalRecipients`, or with an enabled `bundleConfig`.
+	DynamicRecipients MonitorNotificationRuleDynamicRecipientsPtrInput
 	// Specifies the matching criteria for monitor notifications.
 	Filter MonitorNotificationRuleFilterInput
 	// The name of the monitor notification rule.
 	Name pulumi.StringInput
-	// List of recipients to notify. Cannot be used with `conditionalRecipients`.
+	// List of recipients to notify. Cannot be used with `conditionalRecipients` or `dynamicRecipients`.
 	Recipients pulumi.StringArrayInput
 	// Additional options for the monitor notification rule. If omitted, the value stored in Datadog is kept.
 	RuleOptions MonitorNotificationRuleRuleOptionsPtrInput
@@ -306,11 +340,18 @@ func (o MonitorNotificationRuleOutput) BundleConfig() MonitorNotificationRuleBun
 	return o.ApplyT(func(v *MonitorNotificationRule) MonitorNotificationRuleBundleConfigPtrOutput { return v.BundleConfig }).(MonitorNotificationRuleBundleConfigPtrOutput)
 }
 
-// Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients`.
+// Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients` or `dynamicRecipients`.
 func (o MonitorNotificationRuleOutput) ConditionalRecipients() MonitorNotificationRuleConditionalRecipientsPtrOutput {
 	return o.ApplyT(func(v *MonitorNotificationRule) MonitorNotificationRuleConditionalRecipientsPtrOutput {
 		return v.ConditionalRecipients
 	}).(MonitorNotificationRuleConditionalRecipientsPtrOutput)
+}
+
+// Use dynamic recipients to route notifications to the owners of the team or service tagged on the monitor alert, instead of a fixed list of recipients. Cannot be used with `recipients` or `conditionalRecipients`, or with an enabled `bundleConfig`.
+func (o MonitorNotificationRuleOutput) DynamicRecipients() MonitorNotificationRuleDynamicRecipientsPtrOutput {
+	return o.ApplyT(func(v *MonitorNotificationRule) MonitorNotificationRuleDynamicRecipientsPtrOutput {
+		return v.DynamicRecipients
+	}).(MonitorNotificationRuleDynamicRecipientsPtrOutput)
 }
 
 // Specifies the matching criteria for monitor notifications.
@@ -323,7 +364,7 @@ func (o MonitorNotificationRuleOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *MonitorNotificationRule) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// List of recipients to notify. Cannot be used with `conditionalRecipients`.
+// List of recipients to notify. Cannot be used with `conditionalRecipients` or `dynamicRecipients`.
 func (o MonitorNotificationRuleOutput) Recipients() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *MonitorNotificationRule) pulumi.StringArrayOutput { return v.Recipients }).(pulumi.StringArrayOutput)
 }

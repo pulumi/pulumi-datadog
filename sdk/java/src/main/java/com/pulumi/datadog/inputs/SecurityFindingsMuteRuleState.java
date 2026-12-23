@@ -34,14 +34,14 @@ public final class SecurityFindingsMuteRuleState extends com.pulumi.resources.Re
     }
 
     /**
-     * Whether the mute rule is enabled. Defaults to `true`.
+     * Whether the mute rule is enabled. Defaults to `true`. Defaults to `true`.
      * 
      */
     @Import(name="enabled")
     private @Nullable Output<Boolean> enabled;
 
     /**
-     * @return Whether the mute rule is enabled. Defaults to `true`.
+     * @return Whether the mute rule is enabled. Defaults to `true`. Defaults to `true`.
      * 
      */
     public Optional<Output<Boolean>> enabled() {
@@ -127,7 +127,7 @@ public final class SecurityFindingsMuteRuleState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param enabled Whether the mute rule is enabled. Defaults to `true`.
+         * @param enabled Whether the mute rule is enabled. Defaults to `true`. Defaults to `true`.
          * 
          * @return builder
          * 
@@ -138,7 +138,7 @@ public final class SecurityFindingsMuteRuleState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param enabled Whether the mute rule is enabled. Defaults to `true`.
+         * @param enabled Whether the mute rule is enabled. Defaults to `true`. Defaults to `true`.
          * 
          * @return builder
          * 

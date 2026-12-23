@@ -25,7 +25,7 @@ namespace Pulumi.Datadog.Inputs
         public Input<int>? MaxConnectionDurationSecs { get; set; }
 
         /// <summary>
-        /// Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+        /// Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `VerifyCertificate` is `True`. Mutual TLS also enables an optional allowlist of client certificate identities.
         /// </summary>
         [Input("tls")]
         public Input<Inputs.ObservabilityPipelineConfigSourceSplunkTcpTlsGetArgs>? Tls { get; set; }

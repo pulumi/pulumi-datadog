@@ -13,6 +13,6120 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery struct {
+	// The source organization UUID for cross organization queries. Feature in Private Beta.
+	CrossOrgUuids *string `pulumi:"crossOrgUuids"`
+	// The data source for APM Resource Stats queries. Valid values are `apmResourceStats`.
+	DataSource string `pulumi:"dataSource"`
+	// APM environment.
+	Env string `pulumi:"env"`
+	// Array of fields to group results by.
+	GroupBies []string `pulumi:"groupBies"`
+	// The name of query for use in formulas.
+	Name string `pulumi:"name"`
+	// Name of operation on service.
+	OperationName *string `pulumi:"operationName"`
+	// The name of the second primary tag used within APM; required when `primaryTagValue` is specified. See https://docs.datadoghq.com/tracing/guide/setting*primary*tags*to*scope/#add-a-second-primary-tag-in-datadog.
+	PrimaryTagName *string `pulumi:"primaryTagName"`
+	// Filter APM data by the second primary tag. `primaryTagName` must also be specified.
+	PrimaryTagValue *string `pulumi:"primaryTagValue"`
+	// APM resource.
+	ResourceName *string `pulumi:"resourceName"`
+	// APM service.
+	Service string `pulumi:"service"`
+	// APM statistic. Valid values are `errors`, `errorRate`, `hits`, `latencyAvg`, `latencyDistribution`, `latencyMax`, `latencyP50`, `latencyP75`, `latencyP90`, `latencyP95`, `latencyP99`.
+	Stat string `pulumi:"stat"`
+}
+
+// PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryArgs and PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryArgs{...}
+type PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput() PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput
+	ToPowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryArgs struct {
+	// The source organization UUID for cross organization queries. Feature in Private Beta.
+	CrossOrgUuids pulumi.StringPtrInput `pulumi:"crossOrgUuids"`
+	// The data source for APM Resource Stats queries. Valid values are `apmResourceStats`.
+	DataSource pulumi.StringInput `pulumi:"dataSource"`
+	// APM environment.
+	Env pulumi.StringInput `pulumi:"env"`
+	// Array of fields to group results by.
+	GroupBies pulumi.StringArrayInput `pulumi:"groupBies"`
+	// The name of query for use in formulas.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Name of operation on service.
+	OperationName pulumi.StringPtrInput `pulumi:"operationName"`
+	// The name of the second primary tag used within APM; required when `primaryTagValue` is specified. See https://docs.datadoghq.com/tracing/guide/setting*primary*tags*to*scope/#add-a-second-primary-tag-in-datadog.
+	PrimaryTagName pulumi.StringPtrInput `pulumi:"primaryTagName"`
+	// Filter APM data by the second primary tag. `primaryTagName` must also be specified.
+	PrimaryTagValue pulumi.StringPtrInput `pulumi:"primaryTagValue"`
+	// APM resource.
+	ResourceName pulumi.StringPtrInput `pulumi:"resourceName"`
+	// APM service.
+	Service pulumi.StringInput `pulumi:"service"`
+	// APM statistic. Valid values are `errors`, `errorRate`, `hits`, `latencyAvg`, `latencyDistribution`, `latencyMax`, `latencyP50`, `latencyP75`, `latencyP90`, `latencyP95`, `latencyP99`.
+	Stat pulumi.StringInput `pulumi:"stat"`
+}
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput() PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput)
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput).ToPowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutputWithContext(ctx)
+}
+
+// PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryArgs, PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtr and PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrInput` via:
+//
+//	        PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput
+	ToPowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput
+}
+
+type powerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrType PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryArgs
+
+func PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtr(v *PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryArgs) PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrInput {
+	return (*powerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrType)(v)
+}
+
+func (*powerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery)(nil)).Elem()
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrType) ToPowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrType) ToPowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput() PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput {
+	return o.ToPowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery) *PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery {
+		return &v
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput)
+}
+
+// The source organization UUID for cross organization queries. Feature in Private Beta.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput) CrossOrgUuids() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery) *string {
+		return v.CrossOrgUuids
+	}).(pulumi.StringPtrOutput)
+}
+
+// The data source for APM Resource Stats queries. Valid values are `apmResourceStats`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput) DataSource() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery) string { return v.DataSource }).(pulumi.StringOutput)
+}
+
+// APM environment.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput) Env() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery) string { return v.Env }).(pulumi.StringOutput)
+}
+
+// Array of fields to group results by.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput) GroupBies() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery) []string {
+		return v.GroupBies
+	}).(pulumi.StringArrayOutput)
+}
+
+// The name of query for use in formulas.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Name of operation on service.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput) OperationName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery) *string {
+		return v.OperationName
+	}).(pulumi.StringPtrOutput)
+}
+
+// The name of the second primary tag used within APM; required when `primaryTagValue` is specified. See https://docs.datadoghq.com/tracing/guide/setting*primary*tags*to*scope/#add-a-second-primary-tag-in-datadog.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput) PrimaryTagName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery) *string {
+		return v.PrimaryTagName
+	}).(pulumi.StringPtrOutput)
+}
+
+// Filter APM data by the second primary tag. `primaryTagName` must also be specified.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput) PrimaryTagValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery) *string {
+		return v.PrimaryTagValue
+	}).(pulumi.StringPtrOutput)
+}
+
+// APM resource.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput) ResourceName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery) *string {
+		return v.ResourceName
+	}).(pulumi.StringPtrOutput)
+}
+
+// APM service.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput) Service() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery) string { return v.Service }).(pulumi.StringOutput)
+}
+
+// APM statistic. Valid values are `errors`, `errorRate`, `hits`, `latencyAvg`, `latencyDistribution`, `latencyMax`, `latencyP50`, `latencyP75`, `latencyP90`, `latencyP95`, `latencyP99`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput) Stat() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery) string { return v.Stat }).(pulumi.StringOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput) Elem() PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery) PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery
+		return ret
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput)
+}
+
+// The source organization UUID for cross organization queries. Feature in Private Beta.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput) CrossOrgUuids() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CrossOrgUuids
+	}).(pulumi.StringPtrOutput)
+}
+
+// The data source for APM Resource Stats queries. Valid values are `apmResourceStats`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput) DataSource() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.DataSource
+	}).(pulumi.StringPtrOutput)
+}
+
+// APM environment.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput) Env() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Env
+	}).(pulumi.StringPtrOutput)
+}
+
+// Array of fields to group results by.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput) GroupBies() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery) []string {
+		if v == nil {
+			return nil
+		}
+		return v.GroupBies
+	}).(pulumi.StringArrayOutput)
+}
+
+// The name of query for use in formulas.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Name of operation on service.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput) OperationName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.OperationName
+	}).(pulumi.StringPtrOutput)
+}
+
+// The name of the second primary tag used within APM; required when `primaryTagValue` is specified. See https://docs.datadoghq.com/tracing/guide/setting*primary*tags*to*scope/#add-a-second-primary-tag-in-datadog.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput) PrimaryTagName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PrimaryTagName
+	}).(pulumi.StringPtrOutput)
+}
+
+// Filter APM data by the second primary tag. `primaryTagName` must also be specified.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput) PrimaryTagValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PrimaryTagValue
+	}).(pulumi.StringPtrOutput)
+}
+
+// APM resource.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput) ResourceName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ResourceName
+	}).(pulumi.StringPtrOutput)
+}
+
+// APM service.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput) Service() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Service
+	}).(pulumi.StringPtrOutput)
+}
+
+// APM statistic. Valid values are `errors`, `errorRate`, `hits`, `latencyAvg`, `latencyDistribution`, `latencyMax`, `latencyP50`, `latencyP75`, `latencyP90`, `latencyP95`, `latencyP99`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput) Stat() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Stat
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQuery struct {
+	// The aggregation methods available for cloud cost queries. Valid values are `avg`, `last`, `max`, `min`, `sum`, `percentile`.
+	Aggregator *string `pulumi:"aggregator"`
+	// The source organization UUID for cross organization queries. Feature in Private Beta.
+	CrossOrgUuids *string `pulumi:"crossOrgUuids"`
+	// The data source for cloud cost queries. Valid values are `cloudCost`.
+	DataSource string `pulumi:"dataSource"`
+	// The name of the query for use in formulas.
+	Name string `pulumi:"name"`
+	// The cloud cost query definition.
+	Query string `pulumi:"query"`
+}
+
+// PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryArgs and PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryArgs{...}
+type PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutput() PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutput
+	ToPowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryArgs struct {
+	// The aggregation methods available for cloud cost queries. Valid values are `avg`, `last`, `max`, `min`, `sum`, `percentile`.
+	Aggregator pulumi.StringPtrInput `pulumi:"aggregator"`
+	// The source organization UUID for cross organization queries. Feature in Private Beta.
+	CrossOrgUuids pulumi.StringPtrInput `pulumi:"crossOrgUuids"`
+	// The data source for cloud cost queries. Valid values are `cloudCost`.
+	DataSource pulumi.StringInput `pulumi:"dataSource"`
+	// The name of the query for use in formulas.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The cloud cost query definition.
+	Query pulumi.StringInput `pulumi:"query"`
+}
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQuery)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutput() PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutput)
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutput).ToPowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutputWithContext(ctx)
+}
+
+// PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryArgs, PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtr and PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrInput` via:
+//
+//	        PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput
+	ToPowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput
+}
+
+type powerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrType PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryArgs
+
+func PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtr(v *PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryArgs) PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrInput {
+	return (*powerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrType)(v)
+}
+
+func (*powerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQuery)(nil)).Elem()
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrType) ToPowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrType) ToPowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutput() PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput {
+	return o.ToPowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQuery) *PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQuery {
+		return &v
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput)
+}
+
+// The aggregation methods available for cloud cost queries. Valid values are `avg`, `last`, `max`, `min`, `sum`, `percentile`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutput) Aggregator() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQuery) *string { return v.Aggregator }).(pulumi.StringPtrOutput)
+}
+
+// The source organization UUID for cross organization queries. Feature in Private Beta.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutput) CrossOrgUuids() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQuery) *string { return v.CrossOrgUuids }).(pulumi.StringPtrOutput)
+}
+
+// The data source for cloud cost queries. Valid values are `cloudCost`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutput) DataSource() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQuery) string { return v.DataSource }).(pulumi.StringOutput)
+}
+
+// The name of the query for use in formulas.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQuery) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The cloud cost query definition.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutput) Query() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQuery) string { return v.Query }).(pulumi.StringOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput) Elem() PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQuery) PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQuery {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQuery
+		return ret
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutput)
+}
+
+// The aggregation methods available for cloud cost queries. Valid values are `avg`, `last`, `max`, `min`, `sum`, `percentile`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput) Aggregator() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Aggregator
+	}).(pulumi.StringPtrOutput)
+}
+
+// The source organization UUID for cross organization queries. Feature in Private Beta.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput) CrossOrgUuids() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CrossOrgUuids
+	}).(pulumi.StringPtrOutput)
+}
+
+// The data source for cloud cost queries. Valid values are `cloudCost`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput) DataSource() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.DataSource
+	}).(pulumi.StringPtrOutput)
+}
+
+// The name of the query for use in formulas.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// The cloud cost query definition.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput) Query() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Query
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQuery struct {
+	// The compute options.
+	Computes []PowerpackWidgetSunburstDefinitionRequestQueryEventQueryCompute `pulumi:"computes"`
+	// The source organization UUID for cross organization queries. Feature in Private Beta.
+	CrossOrgUuids *string `pulumi:"crossOrgUuids"`
+	// The data source for event platform-based queries. Valid values are `logs`, `spans`, `network`, `networkDeviceFlows`, `rum`, `securitySignals`, `profiles`, `audit`, `events`, `ciTests`, `ciPipelines`, `incidentAnalytics`, `productAnalytics`, `onCallEvents`, `errors`, `llmObservability`.
+	DataSource string `pulumi:"dataSource"`
+	// Group by options.
+	GroupBies []PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBy `pulumi:"groupBies"`
+	// Alternative group-by configuration that groups by multiple event facet fields. Use this or `groupBy`, not both.
+	GroupByFields *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields `pulumi:"groupByFields"`
+	// An array of index names to query in the stream.
+	Indexes []string `pulumi:"indexes"`
+	// The name of query for use in formulas.
+	Name string `pulumi:"name"`
+	// The search options.
+	Search *PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearch `pulumi:"search"`
+	// Storage location (private beta).
+	Storage *string `pulumi:"storage"`
+}
+
+// PowerpackWidgetSunburstDefinitionRequestQueryEventQueryInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestQueryEventQueryArgs and PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestQueryEventQueryInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestQueryEventQueryArgs{...}
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryArgs struct {
+	// The compute options.
+	Computes PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayInput `pulumi:"computes"`
+	// The source organization UUID for cross organization queries. Feature in Private Beta.
+	CrossOrgUuids pulumi.StringPtrInput `pulumi:"crossOrgUuids"`
+	// The data source for event platform-based queries. Valid values are `logs`, `spans`, `network`, `networkDeviceFlows`, `rum`, `securitySignals`, `profiles`, `audit`, `events`, `ciTests`, `ciPipelines`, `incidentAnalytics`, `productAnalytics`, `onCallEvents`, `errors`, `llmObservability`.
+	DataSource pulumi.StringInput `pulumi:"dataSource"`
+	// Group by options.
+	GroupBies PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayInput `pulumi:"groupBies"`
+	// Alternative group-by configuration that groups by multiple event facet fields. Use this or `groupBy`, not both.
+	GroupByFields PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrInput `pulumi:"groupByFields"`
+	// An array of index names to query in the stream.
+	Indexes pulumi.StringArrayInput `pulumi:"indexes"`
+	// The name of query for use in formulas.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The search options.
+	Search PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrInput `pulumi:"search"`
+	// Storage location (private beta).
+	Storage pulumi.StringPtrInput `pulumi:"storage"`
+}
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryEventQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQuery)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput)
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput).ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutputWithContext(ctx)
+}
+
+// PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestQueryEventQueryArgs, PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtr and PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrInput` via:
+//
+//	        PowerpackWidgetSunburstDefinitionRequestQueryEventQueryArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput
+}
+
+type powerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrType PowerpackWidgetSunburstDefinitionRequestQueryEventQueryArgs
+
+func PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtr(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryArgs) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrInput {
+	return (*powerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrType)(v)
+}
+
+func (*powerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestQueryEventQuery)(nil)).Elem()
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrType) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrType) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput {
+	return o.ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackWidgetSunburstDefinitionRequestQueryEventQuery) *PowerpackWidgetSunburstDefinitionRequestQueryEventQuery {
+		return &v
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput)
+}
+
+// The compute options.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput) Computes() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryEventQuery) []PowerpackWidgetSunburstDefinitionRequestQueryEventQueryCompute {
+		return v.Computes
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutput)
+}
+
+// The source organization UUID for cross organization queries. Feature in Private Beta.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput) CrossOrgUuids() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryEventQuery) *string { return v.CrossOrgUuids }).(pulumi.StringPtrOutput)
+}
+
+// The data source for event platform-based queries. Valid values are `logs`, `spans`, `network`, `networkDeviceFlows`, `rum`, `securitySignals`, `profiles`, `audit`, `events`, `ciTests`, `ciPipelines`, `incidentAnalytics`, `productAnalytics`, `onCallEvents`, `errors`, `llmObservability`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput) DataSource() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryEventQuery) string { return v.DataSource }).(pulumi.StringOutput)
+}
+
+// Group by options.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput) GroupBies() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryEventQuery) []PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBy {
+		return v.GroupBies
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput)
+}
+
+// Alternative group-by configuration that groups by multiple event facet fields. Use this or `groupBy`, not both.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput) GroupByFields() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryEventQuery) *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields {
+		return v.GroupByFields
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput)
+}
+
+// An array of index names to query in the stream.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput) Indexes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryEventQuery) []string { return v.Indexes }).(pulumi.StringArrayOutput)
+}
+
+// The name of query for use in formulas.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryEventQuery) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The search options.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput) Search() PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryEventQuery) *PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearch {
+		return v.Search
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput)
+}
+
+// Storage location (private beta).
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput) Storage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryEventQuery) *string { return v.Storage }).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestQueryEventQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput) Elem() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQuery) PowerpackWidgetSunburstDefinitionRequestQueryEventQuery {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackWidgetSunburstDefinitionRequestQueryEventQuery
+		return ret
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput)
+}
+
+// The compute options.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput) Computes() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQuery) []PowerpackWidgetSunburstDefinitionRequestQueryEventQueryCompute {
+		if v == nil {
+			return nil
+		}
+		return v.Computes
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutput)
+}
+
+// The source organization UUID for cross organization queries. Feature in Private Beta.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput) CrossOrgUuids() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CrossOrgUuids
+	}).(pulumi.StringPtrOutput)
+}
+
+// The data source for event platform-based queries. Valid values are `logs`, `spans`, `network`, `networkDeviceFlows`, `rum`, `securitySignals`, `profiles`, `audit`, `events`, `ciTests`, `ciPipelines`, `incidentAnalytics`, `productAnalytics`, `onCallEvents`, `errors`, `llmObservability`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput) DataSource() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.DataSource
+	}).(pulumi.StringPtrOutput)
+}
+
+// Group by options.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput) GroupBies() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQuery) []PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBy {
+		if v == nil {
+			return nil
+		}
+		return v.GroupBies
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput)
+}
+
+// Alternative group-by configuration that groups by multiple event facet fields. Use this or `groupBy`, not both.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput) GroupByFields() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQuery) *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields {
+		if v == nil {
+			return nil
+		}
+		return v.GroupByFields
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput)
+}
+
+// An array of index names to query in the stream.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput) Indexes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQuery) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Indexes
+	}).(pulumi.StringArrayOutput)
+}
+
+// The name of query for use in formulas.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// The search options.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput) Search() PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQuery) *PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearch {
+		if v == nil {
+			return nil
+		}
+		return v.Search
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput)
+}
+
+// Storage location (private beta).
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput) Storage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Storage
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryCompute struct {
+	// The aggregation methods for event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
+	Aggregation string `pulumi:"aggregation"`
+	// A time interval in milliseconds.
+	Interval *int `pulumi:"interval"`
+	// The measurable attribute to compute.
+	Metric *string `pulumi:"metric"`
+}
+
+// PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArgs and PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArgs{...}
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeOutput
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArgs struct {
+	// The aggregation methods for event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
+	Aggregation pulumi.StringInput `pulumi:"aggregation"`
+	// A time interval in milliseconds.
+	Interval pulumi.IntPtrInput `pulumi:"interval"`
+	// The measurable attribute to compute.
+	Metric pulumi.StringPtrInput `pulumi:"metric"`
+}
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQueryCompute)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeOutput)
+}
+
+// PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArray and PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArray{ PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArgs{...} }
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutput
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArray []PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeInput
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackWidgetSunburstDefinitionRequestQueryEventQueryCompute)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArray) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArray) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQueryCompute)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeOutput {
+	return o
+}
+
+// The aggregation methods for event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeOutput) Aggregation() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryEventQueryCompute) string { return v.Aggregation }).(pulumi.StringOutput)
+}
+
+// A time interval in milliseconds.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeOutput) Interval() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryEventQueryCompute) *int { return v.Interval }).(pulumi.IntPtrOutput)
+}
+
+// The measurable attribute to compute.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeOutput) Metric() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryEventQueryCompute) *string { return v.Metric }).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackWidgetSunburstDefinitionRequestQueryEventQueryCompute)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutput) Index(i pulumi.IntInput) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryCompute {
+		return vs[0].([]PowerpackWidgetSunburstDefinitionRequestQueryEventQueryCompute)[vs[1].(int)]
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBy struct {
+	// The event facet.
+	Facet string `pulumi:"facet"`
+	// The number of groups to return.
+	Limit *int `pulumi:"limit"`
+	// The options for sorting group by results.
+	Sort *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySort `pulumi:"sort"`
+}
+
+// PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArgs and PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArgs{...}
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArgs struct {
+	// The event facet.
+	Facet pulumi.StringInput `pulumi:"facet"`
+	// The number of groups to return.
+	Limit pulumi.IntPtrInput `pulumi:"limit"`
+	// The options for sorting group by results.
+	Sort PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrInput `pulumi:"sort"`
+}
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBy)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput)
+}
+
+// PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArray and PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArray{ PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArgs{...} }
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArray []PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByInput
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBy)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArray) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArray) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBy)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput {
+	return o
+}
+
+// The event facet.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput) Facet() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBy) string { return v.Facet }).(pulumi.StringOutput)
+}
+
+// The number of groups to return.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput) Limit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBy) *int { return v.Limit }).(pulumi.IntPtrOutput)
+}
+
+// The options for sorting group by results.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput) Sort() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBy) *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySort {
+		return v.Sort
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBy)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput) Index(i pulumi.IntInput) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBy {
+		return vs[0].([]PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBy)[vs[1].(int)]
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields struct {
+	// List of event facets to group by.
+	Fields []string `pulumi:"fields"`
+	// The number of groups to return.
+	Limit *int `pulumi:"limit"`
+	// The options for sorting group by results.
+	Sort *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSort `pulumi:"sort"`
+}
+
+// PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs and PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs{...}
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs struct {
+	// List of event facets to group by.
+	Fields pulumi.StringArrayInput `pulumi:"fields"`
+	// The number of groups to return.
+	Limit pulumi.IntPtrInput `pulumi:"limit"`
+	// The options for sorting group by results.
+	Sort PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrInput `pulumi:"sort"`
+}
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput)
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput).ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(ctx)
+}
+
+// PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs, PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtr and PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrInput` via:
+//
+//	        PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput
+}
+
+type powerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrType PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs
+
+func PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtr(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrInput {
+	return (*powerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrType)(v)
+}
+
+func (*powerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields)(nil)).Elem()
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrType) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrType) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput {
+	return o.ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields) *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields {
+		return &v
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput)
+}
+
+// List of event facets to group by.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput) Fields() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields) []string { return v.Fields }).(pulumi.StringArrayOutput)
+}
+
+// The number of groups to return.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput) Limit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields) *int { return v.Limit }).(pulumi.IntPtrOutput)
+}
+
+// The options for sorting group by results.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput) Sort() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields) *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSort {
+		return v.Sort
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput) Elem() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields
+		return ret
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput)
+}
+
+// List of event facets to group by.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput) Fields() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Fields
+	}).(pulumi.StringArrayOutput)
+}
+
+// The number of groups to return.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput) Limit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Limit
+	}).(pulumi.IntPtrOutput)
+}
+
+// The options for sorting group by results.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput) Sort() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFields) *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSort {
+		if v == nil {
+			return nil
+		}
+		return v.Sort
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSort struct {
+	// The aggregation method for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
+	Aggregation string `pulumi:"aggregation"`
+	// The metric used for sorting group by results.
+	Metric *string `pulumi:"metric"`
+	// Direction of sort. Valid values are `asc`, `desc`.
+	Order *string `pulumi:"order"`
+}
+
+// PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortArgs and PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortArgs{...}
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutput
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortArgs struct {
+	// The aggregation method for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
+	Aggregation pulumi.StringInput `pulumi:"aggregation"`
+	// The metric used for sorting group by results.
+	Metric pulumi.StringPtrInput `pulumi:"metric"`
+	// Direction of sort. Valid values are `asc`, `desc`.
+	Order pulumi.StringPtrInput `pulumi:"order"`
+}
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSort)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutput)
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutput).ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(ctx)
+}
+
+// PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortArgs, PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtr and PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrInput` via:
+//
+//	        PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput
+}
+
+type powerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrType PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortArgs
+
+func PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtr(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortArgs) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrInput {
+	return (*powerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrType)(v)
+}
+
+func (*powerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSort)(nil)).Elem()
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrType) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrType) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSort)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput {
+	return o.ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSort) *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSort {
+		return &v
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput)
+}
+
+// The aggregation method for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutput) Aggregation() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSort) string {
+		return v.Aggregation
+	}).(pulumi.StringOutput)
+}
+
+// The metric used for sorting group by results.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutput) Metric() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSort) *string {
+		return v.Metric
+	}).(pulumi.StringPtrOutput)
+}
+
+// Direction of sort. Valid values are `asc`, `desc`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutput) Order() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSort) *string {
+		return v.Order
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSort)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput) Elem() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSort) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSort {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSort
+		return ret
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutput)
+}
+
+// The aggregation method for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput) Aggregation() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSort) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Aggregation
+	}).(pulumi.StringPtrOutput)
+}
+
+// The metric used for sorting group by results.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput) Metric() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSort) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Metric
+	}).(pulumi.StringPtrOutput)
+}
+
+// Direction of sort. Valid values are `asc`, `desc`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput) Order() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSort) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Order
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySort struct {
+	// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
+	Aggregation string `pulumi:"aggregation"`
+	// The metric used for sorting group by results.
+	Metric *string `pulumi:"metric"`
+	// Direction of sort. Valid values are `asc`, `desc`.
+	Order *string `pulumi:"order"`
+}
+
+// PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortArgs and PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortArgs{...}
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutput
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortArgs struct {
+	// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
+	Aggregation pulumi.StringInput `pulumi:"aggregation"`
+	// The metric used for sorting group by results.
+	Metric pulumi.StringPtrInput `pulumi:"metric"`
+	// Direction of sort. Valid values are `asc`, `desc`.
+	Order pulumi.StringPtrInput `pulumi:"order"`
+}
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySort)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutput)
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutput).ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutputWithContext(ctx)
+}
+
+// PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortArgs, PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtr and PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrInput` via:
+//
+//	        PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput
+}
+
+type powerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrType PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortArgs
+
+func PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtr(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortArgs) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrInput {
+	return (*powerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrType)(v)
+}
+
+func (*powerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySort)(nil)).Elem()
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrType) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrType) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySort)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput {
+	return o.ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySort) *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySort {
+		return &v
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput)
+}
+
+// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutput) Aggregation() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySort) string {
+		return v.Aggregation
+	}).(pulumi.StringOutput)
+}
+
+// The metric used for sorting group by results.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutput) Metric() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySort) *string { return v.Metric }).(pulumi.StringPtrOutput)
+}
+
+// Direction of sort. Valid values are `asc`, `desc`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutput) Order() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySort) *string { return v.Order }).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySort)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput) Elem() PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySort) PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySort {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySort
+		return ret
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutput)
+}
+
+// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput) Aggregation() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySort) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Aggregation
+	}).(pulumi.StringPtrOutput)
+}
+
+// The metric used for sorting group by results.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput) Metric() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySort) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Metric
+	}).(pulumi.StringPtrOutput)
+}
+
+// Direction of sort. Valid values are `asc`, `desc`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput) Order() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySort) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Order
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearch struct {
+	// The events search string.
+	Query string `pulumi:"query"`
+}
+
+// PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchArgs and PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchArgs{...}
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchOutput
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchArgs struct {
+	// The events search string.
+	Query pulumi.StringInput `pulumi:"query"`
+}
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearch)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchOutput)
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchOutput).ToPowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutputWithContext(ctx)
+}
+
+// PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchArgs, PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtr and PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrInput` via:
+//
+//	        PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput
+	ToPowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput
+}
+
+type powerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrType PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchArgs
+
+func PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtr(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchArgs) PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrInput {
+	return (*powerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrType)(v)
+}
+
+func (*powerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearch)(nil)).Elem()
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrType) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrType) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearch)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput {
+	return o.ToPowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearch) *PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearch {
+		return &v
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput)
+}
+
+// The events search string.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchOutput) Query() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearch) string { return v.Query }).(pulumi.StringOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearch)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput) Elem() PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearch) PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearch {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearch
+		return ret
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchOutput)
+}
+
+// The events search string.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput) Query() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearch) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Query
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryMetricQuery struct {
+	// The aggregation methods available for metrics queries. Valid values are `avg`, `min`, `max`, `sum`, `last`, `area`, `l2norm`, `percentile`.
+	Aggregator *string `pulumi:"aggregator"`
+	// The source organization UUID for cross organization queries. Feature in Private Beta.
+	CrossOrgUuids *string `pulumi:"crossOrgUuids"`
+	// The data source for metrics queries. Defaults to `"metrics"`.
+	DataSource *string `pulumi:"dataSource"`
+	// The name of the query for use in formulas.
+	Name string `pulumi:"name"`
+	// The metrics query definition.
+	Query string `pulumi:"query"`
+	// Semantic mode for metrics queries. This determines how metrics from different sources are combined or displayed. Valid values are `combined`, `native`.
+	SemanticMode *string `pulumi:"semanticMode"`
+}
+
+// PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryArgs and PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryArgs{...}
+type PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput() PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput
+	ToPowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryArgs struct {
+	// The aggregation methods available for metrics queries. Valid values are `avg`, `min`, `max`, `sum`, `last`, `area`, `l2norm`, `percentile`.
+	Aggregator pulumi.StringPtrInput `pulumi:"aggregator"`
+	// The source organization UUID for cross organization queries. Feature in Private Beta.
+	CrossOrgUuids pulumi.StringPtrInput `pulumi:"crossOrgUuids"`
+	// The data source for metrics queries. Defaults to `"metrics"`.
+	DataSource pulumi.StringPtrInput `pulumi:"dataSource"`
+	// The name of the query for use in formulas.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The metrics query definition.
+	Query pulumi.StringInput `pulumi:"query"`
+	// Semantic mode for metrics queries. This determines how metrics from different sources are combined or displayed. Valid values are `combined`, `native`.
+	SemanticMode pulumi.StringPtrInput `pulumi:"semanticMode"`
+}
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryMetricQuery)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput() PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput)
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput).ToPowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutputWithContext(ctx)
+}
+
+// PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryArgs, PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtr and PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrInput` via:
+//
+//	        PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput
+	ToPowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput
+}
+
+type powerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrType PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryArgs
+
+func PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtr(v *PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryArgs) PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrInput {
+	return (*powerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrType)(v)
+}
+
+func (*powerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestQueryMetricQuery)(nil)).Elem()
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrType) ToPowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrType) ToPowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryMetricQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput() PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput {
+	return o.ToPowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackWidgetSunburstDefinitionRequestQueryMetricQuery) *PowerpackWidgetSunburstDefinitionRequestQueryMetricQuery {
+		return &v
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput)
+}
+
+// The aggregation methods available for metrics queries. Valid values are `avg`, `min`, `max`, `sum`, `last`, `area`, `l2norm`, `percentile`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput) Aggregator() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryMetricQuery) *string { return v.Aggregator }).(pulumi.StringPtrOutput)
+}
+
+// The source organization UUID for cross organization queries. Feature in Private Beta.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput) CrossOrgUuids() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryMetricQuery) *string { return v.CrossOrgUuids }).(pulumi.StringPtrOutput)
+}
+
+// The data source for metrics queries. Defaults to `"metrics"`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput) DataSource() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryMetricQuery) *string { return v.DataSource }).(pulumi.StringPtrOutput)
+}
+
+// The name of the query for use in formulas.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryMetricQuery) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The metrics query definition.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput) Query() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryMetricQuery) string { return v.Query }).(pulumi.StringOutput)
+}
+
+// Semantic mode for metrics queries. This determines how metrics from different sources are combined or displayed. Valid values are `combined`, `native`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput) SemanticMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryMetricQuery) *string { return v.SemanticMode }).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestQueryMetricQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput) Elem() PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryMetricQuery) PowerpackWidgetSunburstDefinitionRequestQueryMetricQuery {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackWidgetSunburstDefinitionRequestQueryMetricQuery
+		return ret
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput)
+}
+
+// The aggregation methods available for metrics queries. Valid values are `avg`, `min`, `max`, `sum`, `last`, `area`, `l2norm`, `percentile`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput) Aggregator() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryMetricQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Aggregator
+	}).(pulumi.StringPtrOutput)
+}
+
+// The source organization UUID for cross organization queries. Feature in Private Beta.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput) CrossOrgUuids() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryMetricQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CrossOrgUuids
+	}).(pulumi.StringPtrOutput)
+}
+
+// The data source for metrics queries. Defaults to `"metrics"`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput) DataSource() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryMetricQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DataSource
+	}).(pulumi.StringPtrOutput)
+}
+
+// The name of the query for use in formulas.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryMetricQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// The metrics query definition.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput) Query() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryMetricQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Query
+	}).(pulumi.StringPtrOutput)
+}
+
+// Semantic mode for metrics queries. This determines how metrics from different sources are combined or displayed. Valid values are `combined`, `native`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput) SemanticMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryMetricQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SemanticMode
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery struct {
+	// The aggregation methods available for metrics queries. Valid values are `avg`, `min`, `max`, `sum`, `last`, `area`, `l2norm`, `percentile`.
+	Aggregator *string `pulumi:"aggregator"`
+	// The source organization UUID for cross organization queries. Feature in Private Beta.
+	CrossOrgUuids *string `pulumi:"crossOrgUuids"`
+	// The data source for process queries. Valid values are `process`, `container`.
+	DataSource string `pulumi:"dataSource"`
+	// Whether to normalize the CPU percentages.
+	IsNormalizedCpu *bool `pulumi:"isNormalizedCpu"`
+	// The number of hits to return.
+	Limit *int `pulumi:"limit"`
+	// The process metric name.
+	Metric string `pulumi:"metric"`
+	// The name of query for use in formulas.
+	Name string `pulumi:"name"`
+	// The direction of the sort. Valid values are `asc`, `desc`. Defaults to `"desc"`.
+	Sort *string `pulumi:"sort"`
+	// An array of tags to filter by.
+	TagFilters []string `pulumi:"tagFilters"`
+	// The text to use as a filter.
+	TextFilter *string `pulumi:"textFilter"`
+}
+
+// PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryArgs and PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryArgs{...}
+type PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput() PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput
+	ToPowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryArgs struct {
+	// The aggregation methods available for metrics queries. Valid values are `avg`, `min`, `max`, `sum`, `last`, `area`, `l2norm`, `percentile`.
+	Aggregator pulumi.StringPtrInput `pulumi:"aggregator"`
+	// The source organization UUID for cross organization queries. Feature in Private Beta.
+	CrossOrgUuids pulumi.StringPtrInput `pulumi:"crossOrgUuids"`
+	// The data source for process queries. Valid values are `process`, `container`.
+	DataSource pulumi.StringInput `pulumi:"dataSource"`
+	// Whether to normalize the CPU percentages.
+	IsNormalizedCpu pulumi.BoolPtrInput `pulumi:"isNormalizedCpu"`
+	// The number of hits to return.
+	Limit pulumi.IntPtrInput `pulumi:"limit"`
+	// The process metric name.
+	Metric pulumi.StringInput `pulumi:"metric"`
+	// The name of query for use in formulas.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The direction of the sort. Valid values are `asc`, `desc`. Defaults to `"desc"`.
+	Sort pulumi.StringPtrInput `pulumi:"sort"`
+	// An array of tags to filter by.
+	TagFilters pulumi.StringArrayInput `pulumi:"tagFilters"`
+	// The text to use as a filter.
+	TextFilter pulumi.StringPtrInput `pulumi:"textFilter"`
+}
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput() PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput)
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput).ToPowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutputWithContext(ctx)
+}
+
+// PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryArgs, PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtr and PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrInput` via:
+//
+//	        PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput
+	ToPowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput
+}
+
+type powerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrType PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryArgs
+
+func PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtr(v *PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryArgs) PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrInput {
+	return (*powerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrType)(v)
+}
+
+func (*powerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery)(nil)).Elem()
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrType) ToPowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrType) ToPowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput() PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput {
+	return o.ToPowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery) *PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery {
+		return &v
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput)
+}
+
+// The aggregation methods available for metrics queries. Valid values are `avg`, `min`, `max`, `sum`, `last`, `area`, `l2norm`, `percentile`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput) Aggregator() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery) *string { return v.Aggregator }).(pulumi.StringPtrOutput)
+}
+
+// The source organization UUID for cross organization queries. Feature in Private Beta.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput) CrossOrgUuids() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery) *string { return v.CrossOrgUuids }).(pulumi.StringPtrOutput)
+}
+
+// The data source for process queries. Valid values are `process`, `container`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput) DataSource() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery) string { return v.DataSource }).(pulumi.StringOutput)
+}
+
+// Whether to normalize the CPU percentages.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput) IsNormalizedCpu() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery) *bool { return v.IsNormalizedCpu }).(pulumi.BoolPtrOutput)
+}
+
+// The number of hits to return.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput) Limit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery) *int { return v.Limit }).(pulumi.IntPtrOutput)
+}
+
+// The process metric name.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput) Metric() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery) string { return v.Metric }).(pulumi.StringOutput)
+}
+
+// The name of query for use in formulas.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The direction of the sort. Valid values are `asc`, `desc`. Defaults to `"desc"`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput) Sort() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery) *string { return v.Sort }).(pulumi.StringPtrOutput)
+}
+
+// An array of tags to filter by.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput) TagFilters() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery) []string { return v.TagFilters }).(pulumi.StringArrayOutput)
+}
+
+// The text to use as a filter.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput) TextFilter() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery) *string { return v.TextFilter }).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput) Elem() PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery) PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery
+		return ret
+	}).(PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput)
+}
+
+// The aggregation methods available for metrics queries. Valid values are `avg`, `min`, `max`, `sum`, `last`, `area`, `l2norm`, `percentile`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput) Aggregator() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Aggregator
+	}).(pulumi.StringPtrOutput)
+}
+
+// The source organization UUID for cross organization queries. Feature in Private Beta.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput) CrossOrgUuids() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CrossOrgUuids
+	}).(pulumi.StringPtrOutput)
+}
+
+// The data source for process queries. Valid values are `process`, `container`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput) DataSource() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.DataSource
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to normalize the CPU percentages.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput) IsNormalizedCpu() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsNormalizedCpu
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The number of hits to return.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput) Limit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Limit
+	}).(pulumi.IntPtrOutput)
+}
+
+// The process metric name.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput) Metric() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Metric
+	}).(pulumi.StringPtrOutput)
+}
+
+// The name of query for use in formulas.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// The direction of the sort. Valid values are `asc`, `desc`. Defaults to `"desc"`.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput) Sort() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Sort
+	}).(pulumi.StringPtrOutput)
+}
+
+// An array of tags to filter by.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput) TagFilters() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery) []string {
+		if v == nil {
+			return nil
+		}
+		return v.TagFilters
+	}).(pulumi.StringArrayOutput)
+}
+
+// The text to use as a filter.
+func (o PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput) TextFilter() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQueryProcessQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TextFilter
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQuerySloQuery struct {
+	// Additional filters applied to the SLO query.
+	AdditionalQueryFilters *string `pulumi:"additionalQueryFilters"`
+	// The source organization UUID for cross organization queries. Feature in Private Beta.
+	CrossOrgUuids *string `pulumi:"crossOrgUuids"`
+	// The data source for SLO queries. Valid values are `slo`.
+	DataSource string `pulumi:"dataSource"`
+	// Group mode to query measures. Valid values are `overall`, `components`. Defaults to `"overall"`.
+	GroupMode *string `pulumi:"groupMode"`
+	// SLO measures queries. Valid values are `goodEvents`, `badEvents`, `goodMinutes`, `badMinutes`, `sloStatus`, `errorBudgetRemaining`, `burnRate`, `errorBudgetBurndown`.
+	Measure string `pulumi:"measure"`
+	// The name of query for use in formulas.
+	Name *string `pulumi:"name"`
+	// ID of an SLO to query.
+	SloId string `pulumi:"sloId"`
+	// type of the SLO to query. Valid values are `metric`, `monitor`, `timeSlice`. Defaults to `"metric"`.
+	SloQueryType *string `pulumi:"sloQueryType"`
+}
+
+// PowerpackWidgetSunburstDefinitionRequestQuerySloQueryInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestQuerySloQueryArgs and PowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestQuerySloQueryInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestQuerySloQueryArgs{...}
+type PowerpackWidgetSunburstDefinitionRequestQuerySloQueryInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput() PowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput
+	ToPowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQuerySloQueryArgs struct {
+	// Additional filters applied to the SLO query.
+	AdditionalQueryFilters pulumi.StringPtrInput `pulumi:"additionalQueryFilters"`
+	// The source organization UUID for cross organization queries. Feature in Private Beta.
+	CrossOrgUuids pulumi.StringPtrInput `pulumi:"crossOrgUuids"`
+	// The data source for SLO queries. Valid values are `slo`.
+	DataSource pulumi.StringInput `pulumi:"dataSource"`
+	// Group mode to query measures. Valid values are `overall`, `components`. Defaults to `"overall"`.
+	GroupMode pulumi.StringPtrInput `pulumi:"groupMode"`
+	// SLO measures queries. Valid values are `goodEvents`, `badEvents`, `goodMinutes`, `badMinutes`, `sloStatus`, `errorBudgetRemaining`, `burnRate`, `errorBudgetBurndown`.
+	Measure pulumi.StringInput `pulumi:"measure"`
+	// The name of query for use in formulas.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// ID of an SLO to query.
+	SloId pulumi.StringInput `pulumi:"sloId"`
+	// type of the SLO to query. Valid values are `metric`, `monitor`, `timeSlice`. Defaults to `"metric"`.
+	SloQueryType pulumi.StringPtrInput `pulumi:"sloQueryType"`
+}
+
+func (PowerpackWidgetSunburstDefinitionRequestQuerySloQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQuerySloQuery)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQuerySloQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput() PowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQuerySloQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput)
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQuerySloQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestQuerySloQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput).ToPowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutputWithContext(ctx)
+}
+
+// PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestQuerySloQueryArgs, PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtr and PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrInput` via:
+//
+//	        PowerpackWidgetSunburstDefinitionRequestQuerySloQueryArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput
+	ToPowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput
+}
+
+type powerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrType PowerpackWidgetSunburstDefinitionRequestQuerySloQueryArgs
+
+func PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtr(v *PowerpackWidgetSunburstDefinitionRequestQuerySloQueryArgs) PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrInput {
+	return (*powerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrType)(v)
+}
+
+func (*powerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestQuerySloQuery)(nil)).Elem()
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrType) ToPowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrType) ToPowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQuerySloQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput() PowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput {
+	return o.ToPowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackWidgetSunburstDefinitionRequestQuerySloQuery) *PowerpackWidgetSunburstDefinitionRequestQuerySloQuery {
+		return &v
+	}).(PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput)
+}
+
+// Additional filters applied to the SLO query.
+func (o PowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput) AdditionalQueryFilters() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQuerySloQuery) *string { return v.AdditionalQueryFilters }).(pulumi.StringPtrOutput)
+}
+
+// The source organization UUID for cross organization queries. Feature in Private Beta.
+func (o PowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput) CrossOrgUuids() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQuerySloQuery) *string { return v.CrossOrgUuids }).(pulumi.StringPtrOutput)
+}
+
+// The data source for SLO queries. Valid values are `slo`.
+func (o PowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput) DataSource() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQuerySloQuery) string { return v.DataSource }).(pulumi.StringOutput)
+}
+
+// Group mode to query measures. Valid values are `overall`, `components`. Defaults to `"overall"`.
+func (o PowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput) GroupMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQuerySloQuery) *string { return v.GroupMode }).(pulumi.StringPtrOutput)
+}
+
+// SLO measures queries. Valid values are `goodEvents`, `badEvents`, `goodMinutes`, `badMinutes`, `sloStatus`, `errorBudgetRemaining`, `burnRate`, `errorBudgetBurndown`.
+func (o PowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput) Measure() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQuerySloQuery) string { return v.Measure }).(pulumi.StringOutput)
+}
+
+// The name of query for use in formulas.
+func (o PowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQuerySloQuery) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// ID of an SLO to query.
+func (o PowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput) SloId() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQuerySloQuery) string { return v.SloId }).(pulumi.StringOutput)
+}
+
+// type of the SLO to query. Valid values are `metric`, `monitor`, `timeSlice`. Defaults to `"metric"`.
+func (o PowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput) SloQueryType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestQuerySloQuery) *string { return v.SloQueryType }).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestQuerySloQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput) Elem() PowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQuerySloQuery) PowerpackWidgetSunburstDefinitionRequestQuerySloQuery {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackWidgetSunburstDefinitionRequestQuerySloQuery
+		return ret
+	}).(PowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput)
+}
+
+// Additional filters applied to the SLO query.
+func (o PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput) AdditionalQueryFilters() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQuerySloQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalQueryFilters
+	}).(pulumi.StringPtrOutput)
+}
+
+// The source organization UUID for cross organization queries. Feature in Private Beta.
+func (o PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput) CrossOrgUuids() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQuerySloQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CrossOrgUuids
+	}).(pulumi.StringPtrOutput)
+}
+
+// The data source for SLO queries. Valid values are `slo`.
+func (o PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput) DataSource() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQuerySloQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.DataSource
+	}).(pulumi.StringPtrOutput)
+}
+
+// Group mode to query measures. Valid values are `overall`, `components`. Defaults to `"overall"`.
+func (o PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput) GroupMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQuerySloQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.GroupMode
+	}).(pulumi.StringPtrOutput)
+}
+
+// SLO measures queries. Valid values are `goodEvents`, `badEvents`, `goodMinutes`, `badMinutes`, `sloStatus`, `errorBudgetRemaining`, `burnRate`, `errorBudgetBurndown`.
+func (o PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput) Measure() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQuerySloQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Measure
+	}).(pulumi.StringPtrOutput)
+}
+
+// The name of query for use in formulas.
+func (o PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQuerySloQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// ID of an SLO to query.
+func (o PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput) SloId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQuerySloQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.SloId
+	}).(pulumi.StringPtrOutput)
+}
+
+// type of the SLO to query. Valid values are `metric`, `monitor`, `timeSlice`. Defaults to `"metric"`.
+func (o PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput) SloQueryType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestQuerySloQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SloQueryType
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestRumQuery struct {
+	// `computeQuery` or `multiCompute` is required. The map keys are listed below.
+	ComputeQuery *PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQuery `pulumi:"computeQuery"`
+	// Multiple `groupBy` blocks are allowed using the structure below.
+	GroupBies []PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBy `pulumi:"groupBies"`
+	// The name of the index to query.
+	Index string `pulumi:"index"`
+	// `computeQuery` or `multiCompute` is required. Multiple `multiCompute` blocks are allowed using the structure below.
+	MultiComputes []PowerpackWidgetSunburstDefinitionRequestRumQueryMultiCompute `pulumi:"multiComputes"`
+	// The search query to use.
+	SearchQuery *string `pulumi:"searchQuery"`
+}
+
+// PowerpackWidgetSunburstDefinitionRequestRumQueryInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestRumQueryArgs and PowerpackWidgetSunburstDefinitionRequestRumQueryOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestRumQueryInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestRumQueryArgs{...}
+type PowerpackWidgetSunburstDefinitionRequestRumQueryInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestRumQueryOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryOutput
+	ToPowerpackWidgetSunburstDefinitionRequestRumQueryOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestRumQueryArgs struct {
+	// `computeQuery` or `multiCompute` is required. The map keys are listed below.
+	ComputeQuery PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrInput `pulumi:"computeQuery"`
+	// Multiple `groupBy` blocks are allowed using the structure below.
+	GroupBies PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayInput `pulumi:"groupBies"`
+	// The name of the index to query.
+	Index pulumi.StringInput `pulumi:"index"`
+	// `computeQuery` or `multiCompute` is required. Multiple `multiCompute` blocks are allowed using the structure below.
+	MultiComputes PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayInput `pulumi:"multiComputes"`
+	// The search query to use.
+	SearchQuery pulumi.StringPtrInput `pulumi:"searchQuery"`
+}
+
+func (PowerpackWidgetSunburstDefinitionRequestRumQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestRumQuery)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestRumQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestRumQueryOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestRumQueryOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestRumQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestRumQueryOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestRumQueryOutput)
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestRumQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestRumQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestRumQueryOutput).ToPowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutputWithContext(ctx)
+}
+
+// PowerpackWidgetSunburstDefinitionRequestRumQueryPtrInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestRumQueryArgs, PowerpackWidgetSunburstDefinitionRequestRumQueryPtr and PowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestRumQueryPtrInput` via:
+//
+//	        PowerpackWidgetSunburstDefinitionRequestRumQueryArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackWidgetSunburstDefinitionRequestRumQueryPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput
+	ToPowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput
+}
+
+type powerpackWidgetSunburstDefinitionRequestRumQueryPtrType PowerpackWidgetSunburstDefinitionRequestRumQueryArgs
+
+func PowerpackWidgetSunburstDefinitionRequestRumQueryPtr(v *PowerpackWidgetSunburstDefinitionRequestRumQueryArgs) PowerpackWidgetSunburstDefinitionRequestRumQueryPtrInput {
+	return (*powerpackWidgetSunburstDefinitionRequestRumQueryPtrType)(v)
+}
+
+func (*powerpackWidgetSunburstDefinitionRequestRumQueryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestRumQuery)(nil)).Elem()
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestRumQueryPtrType) ToPowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestRumQueryPtrType) ToPowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestRumQueryOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestRumQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestRumQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestRumQueryOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestRumQueryOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput {
+	return o.ToPowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackWidgetSunburstDefinitionRequestRumQuery) *PowerpackWidgetSunburstDefinitionRequestRumQuery {
+		return &v
+	}).(PowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput)
+}
+
+// `computeQuery` or `multiCompute` is required. The map keys are listed below.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryOutput) ComputeQuery() PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestRumQuery) *PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQuery {
+		return v.ComputeQuery
+	}).(PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput)
+}
+
+// Multiple `groupBy` blocks are allowed using the structure below.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryOutput) GroupBies() PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestRumQuery) []PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBy {
+		return v.GroupBies
+	}).(PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayOutput)
+}
+
+// The name of the index to query.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryOutput) Index() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestRumQuery) string { return v.Index }).(pulumi.StringOutput)
+}
+
+// `computeQuery` or `multiCompute` is required. Multiple `multiCompute` blocks are allowed using the structure below.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryOutput) MultiComputes() PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestRumQuery) []PowerpackWidgetSunburstDefinitionRequestRumQueryMultiCompute {
+		return v.MultiComputes
+	}).(PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayOutput)
+}
+
+// The search query to use.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryOutput) SearchQuery() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestRumQuery) *string { return v.SearchQuery }).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestRumQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput) Elem() PowerpackWidgetSunburstDefinitionRequestRumQueryOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestRumQuery) PowerpackWidgetSunburstDefinitionRequestRumQuery {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackWidgetSunburstDefinitionRequestRumQuery
+		return ret
+	}).(PowerpackWidgetSunburstDefinitionRequestRumQueryOutput)
+}
+
+// `computeQuery` or `multiCompute` is required. The map keys are listed below.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput) ComputeQuery() PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestRumQuery) *PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQuery {
+		if v == nil {
+			return nil
+		}
+		return v.ComputeQuery
+	}).(PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput)
+}
+
+// Multiple `groupBy` blocks are allowed using the structure below.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput) GroupBies() PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestRumQuery) []PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBy {
+		if v == nil {
+			return nil
+		}
+		return v.GroupBies
+	}).(PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayOutput)
+}
+
+// The name of the index to query.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput) Index() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestRumQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Index
+	}).(pulumi.StringPtrOutput)
+}
+
+// `computeQuery` or `multiCompute` is required. Multiple `multiCompute` blocks are allowed using the structure below.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput) MultiComputes() PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestRumQuery) []PowerpackWidgetSunburstDefinitionRequestRumQueryMultiCompute {
+		if v == nil {
+			return nil
+		}
+		return v.MultiComputes
+	}).(PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayOutput)
+}
+
+// The search query to use.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput) SearchQuery() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestRumQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SearchQuery
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQuery struct {
+	// The aggregation method.
+	Aggregation string `pulumi:"aggregation"`
+	// The facet name.
+	Facet *string `pulumi:"facet"`
+	// Define the time interval in seconds.
+	Interval *int `pulumi:"interval"`
+}
+
+// PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryArgs and PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryArgs{...}
+type PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutput
+	ToPowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryArgs struct {
+	// The aggregation method.
+	Aggregation pulumi.StringInput `pulumi:"aggregation"`
+	// The facet name.
+	Facet pulumi.StringPtrInput `pulumi:"facet"`
+	// Define the time interval in seconds.
+	Interval pulumi.IntPtrInput `pulumi:"interval"`
+}
+
+func (PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQuery)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutput)
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutput).ToPowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutputWithContext(ctx)
+}
+
+// PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryArgs, PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtr and PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrInput` via:
+//
+//	        PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput
+	ToPowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput
+}
+
+type powerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrType PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryArgs
+
+func PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtr(v *PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryArgs) PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrInput {
+	return (*powerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrType)(v)
+}
+
+func (*powerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQuery)(nil)).Elem()
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrType) ToPowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrType) ToPowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput {
+	return o.ToPowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQuery) *PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQuery {
+		return &v
+	}).(PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput)
+}
+
+// The aggregation method.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutput) Aggregation() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQuery) string { return v.Aggregation }).(pulumi.StringOutput)
+}
+
+// The facet name.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutput) Facet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQuery) *string { return v.Facet }).(pulumi.StringPtrOutput)
+}
+
+// Define the time interval in seconds.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutput) Interval() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQuery) *int { return v.Interval }).(pulumi.IntPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput) Elem() PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQuery) PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQuery {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQuery
+		return ret
+	}).(PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutput)
+}
+
+// The aggregation method.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput) Aggregation() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Aggregation
+	}).(pulumi.StringPtrOutput)
+}
+
+// The facet name.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput) Facet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Facet
+	}).(pulumi.StringPtrOutput)
+}
+
+// Define the time interval in seconds.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput) Interval() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQuery) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Interval
+	}).(pulumi.IntPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBy struct {
+	// The facet name.
+	Facet *string `pulumi:"facet"`
+	// The maximum number of items in the group.
+	Limit *int `pulumi:"limit"`
+	// A list of exactly one element describing the sort query to use.
+	SortQuery *PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQuery `pulumi:"sortQuery"`
+}
+
+// PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArgs and PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArgs{...}
+type PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupByOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByOutput
+	ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupByOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArgs struct {
+	// The facet name.
+	Facet pulumi.StringPtrInput `pulumi:"facet"`
+	// The maximum number of items in the group.
+	Limit pulumi.IntPtrInput `pulumi:"limit"`
+	// A list of exactly one element describing the sort query to use.
+	SortQuery PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrInput `pulumi:"sortQuery"`
+}
+
+func (PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBy)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArgs) ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupByOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupByOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArgs) ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupByOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByOutput)
+}
+
+// PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArray and PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArray{ PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArgs{...} }
+type PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayOutput
+	ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArray []PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByInput
+
+func (PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBy)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArray) ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArray) ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBy)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByOutput) ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupByOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByOutput) ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupByOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByOutput {
+	return o
+}
+
+// The facet name.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByOutput) Facet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBy) *string { return v.Facet }).(pulumi.StringPtrOutput)
+}
+
+// The maximum number of items in the group.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByOutput) Limit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBy) *int { return v.Limit }).(pulumi.IntPtrOutput)
+}
+
+// A list of exactly one element describing the sort query to use.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByOutput) SortQuery() PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBy) *PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQuery {
+		return v.SortQuery
+	}).(PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBy)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayOutput) ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayOutput) ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayOutput) Index(i pulumi.IntInput) PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBy {
+		return vs[0].([]PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBy)[vs[1].(int)]
+	}).(PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQuery struct {
+	// The aggregation method.
+	Aggregation string `pulumi:"aggregation"`
+	// The facet name.
+	Facet *string `pulumi:"facet"`
+	// Widget sorting methods. Valid values are `asc`, `desc`.
+	Order string `pulumi:"order"`
+}
+
+// PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryArgs and PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryArgs{...}
+type PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutput
+	ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryArgs struct {
+	// The aggregation method.
+	Aggregation pulumi.StringInput `pulumi:"aggregation"`
+	// The facet name.
+	Facet pulumi.StringPtrInput `pulumi:"facet"`
+	// Widget sorting methods. Valid values are `asc`, `desc`.
+	Order pulumi.StringInput `pulumi:"order"`
+}
+
+func (PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQuery)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutput)
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutput).ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutputWithContext(ctx)
+}
+
+// PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryArgs, PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtr and PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrInput` via:
+//
+//	        PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput
+	ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput
+}
+
+type powerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrType PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryArgs
+
+func PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtr(v *PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryArgs) PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrInput {
+	return (*powerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrType)(v)
+}
+
+func (*powerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQuery)(nil)).Elem()
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrType) ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrType) ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput {
+	return o.ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQuery) *PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQuery {
+		return &v
+	}).(PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput)
+}
+
+// The aggregation method.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutput) Aggregation() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQuery) string { return v.Aggregation }).(pulumi.StringOutput)
+}
+
+// The facet name.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutput) Facet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQuery) *string { return v.Facet }).(pulumi.StringPtrOutput)
+}
+
+// Widget sorting methods. Valid values are `asc`, `desc`.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutput) Order() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQuery) string { return v.Order }).(pulumi.StringOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput) Elem() PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQuery) PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQuery {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQuery
+		return ret
+	}).(PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutput)
+}
+
+// The aggregation method.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput) Aggregation() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Aggregation
+	}).(pulumi.StringPtrOutput)
+}
+
+// The facet name.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput) Facet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Facet
+	}).(pulumi.StringPtrOutput)
+}
+
+// Widget sorting methods. Valid values are `asc`, `desc`.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput) Order() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Order
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestRumQueryMultiCompute struct {
+	// The aggregation method.
+	Aggregation string `pulumi:"aggregation"`
+	// The facet name.
+	Facet *string `pulumi:"facet"`
+	// Define the time interval in seconds.
+	Interval *int `pulumi:"interval"`
+}
+
+// PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArgs and PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArgs{...}
+type PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeOutput
+	ToPowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArgs struct {
+	// The aggregation method.
+	Aggregation pulumi.StringInput `pulumi:"aggregation"`
+	// The facet name.
+	Facet pulumi.StringPtrInput `pulumi:"facet"`
+	// Define the time interval in seconds.
+	Interval pulumi.IntPtrInput `pulumi:"interval"`
+}
+
+func (PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestRumQueryMultiCompute)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArgs) ToPowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArgs) ToPowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeOutput)
+}
+
+// PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArray and PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArray{ PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArgs{...} }
+type PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayOutput
+	ToPowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArray []PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeInput
+
+func (PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackWidgetSunburstDefinitionRequestRumQueryMultiCompute)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArray) ToPowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArray) ToPowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestRumQueryMultiCompute)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeOutput) ToPowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeOutput) ToPowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeOutput {
+	return o
+}
+
+// The aggregation method.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeOutput) Aggregation() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestRumQueryMultiCompute) string { return v.Aggregation }).(pulumi.StringOutput)
+}
+
+// The facet name.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeOutput) Facet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestRumQueryMultiCompute) *string { return v.Facet }).(pulumi.StringPtrOutput)
+}
+
+// Define the time interval in seconds.
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeOutput) Interval() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestRumQueryMultiCompute) *int { return v.Interval }).(pulumi.IntPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackWidgetSunburstDefinitionRequestRumQueryMultiCompute)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayOutput) ToPowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayOutput() PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayOutput) ToPowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayOutput) Index(i pulumi.IntInput) PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackWidgetSunburstDefinitionRequestRumQueryMultiCompute {
+		return vs[0].([]PowerpackWidgetSunburstDefinitionRequestRumQueryMultiCompute)[vs[1].(int)]
+	}).(PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestSecurityQuery struct {
+	// `computeQuery` or `multiCompute` is required. The map keys are listed below.
+	ComputeQuery *PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQuery `pulumi:"computeQuery"`
+	// Multiple `groupBy` blocks are allowed using the structure below.
+	GroupBies []PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBy `pulumi:"groupBies"`
+	// The name of the index to query.
+	Index string `pulumi:"index"`
+	// `computeQuery` or `multiCompute` is required. Multiple `multiCompute` blocks are allowed using the structure below.
+	MultiComputes []PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiCompute `pulumi:"multiComputes"`
+	// The search query to use.
+	SearchQuery *string `pulumi:"searchQuery"`
+}
+
+// PowerpackWidgetSunburstDefinitionRequestSecurityQueryInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestSecurityQueryArgs and PowerpackWidgetSunburstDefinitionRequestSecurityQueryOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestSecurityQueryInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestSecurityQueryArgs{...}
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryOutput
+	ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryArgs struct {
+	// `computeQuery` or `multiCompute` is required. The map keys are listed below.
+	ComputeQuery PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrInput `pulumi:"computeQuery"`
+	// Multiple `groupBy` blocks are allowed using the structure below.
+	GroupBies PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayInput `pulumi:"groupBies"`
+	// The name of the index to query.
+	Index pulumi.StringInput `pulumi:"index"`
+	// `computeQuery` or `multiCompute` is required. Multiple `multiCompute` blocks are allowed using the structure below.
+	MultiComputes PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayInput `pulumi:"multiComputes"`
+	// The search query to use.
+	SearchQuery pulumi.StringPtrInput `pulumi:"searchQuery"`
+}
+
+func (PowerpackWidgetSunburstDefinitionRequestSecurityQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestSecurityQuery)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestSecurityQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestSecurityQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryOutput)
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestSecurityQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestSecurityQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryOutput).ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutputWithContext(ctx)
+}
+
+// PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestSecurityQueryArgs, PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtr and PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrInput` via:
+//
+//	        PowerpackWidgetSunburstDefinitionRequestSecurityQueryArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput
+	ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput
+}
+
+type powerpackWidgetSunburstDefinitionRequestSecurityQueryPtrType PowerpackWidgetSunburstDefinitionRequestSecurityQueryArgs
+
+func PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtr(v *PowerpackWidgetSunburstDefinitionRequestSecurityQueryArgs) PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrInput {
+	return (*powerpackWidgetSunburstDefinitionRequestSecurityQueryPtrType)(v)
+}
+
+func (*powerpackWidgetSunburstDefinitionRequestSecurityQueryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestSecurityQuery)(nil)).Elem()
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestSecurityQueryPtrType) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestSecurityQueryPtrType) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestSecurityQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestSecurityQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput {
+	return o.ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackWidgetSunburstDefinitionRequestSecurityQuery) *PowerpackWidgetSunburstDefinitionRequestSecurityQuery {
+		return &v
+	}).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput)
+}
+
+// `computeQuery` or `multiCompute` is required. The map keys are listed below.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryOutput) ComputeQuery() PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestSecurityQuery) *PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQuery {
+		return v.ComputeQuery
+	}).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput)
+}
+
+// Multiple `groupBy` blocks are allowed using the structure below.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryOutput) GroupBies() PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestSecurityQuery) []PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBy {
+		return v.GroupBies
+	}).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayOutput)
+}
+
+// The name of the index to query.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryOutput) Index() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestSecurityQuery) string { return v.Index }).(pulumi.StringOutput)
+}
+
+// `computeQuery` or `multiCompute` is required. Multiple `multiCompute` blocks are allowed using the structure below.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryOutput) MultiComputes() PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestSecurityQuery) []PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiCompute {
+		return v.MultiComputes
+	}).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayOutput)
+}
+
+// The search query to use.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryOutput) SearchQuery() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestSecurityQuery) *string { return v.SearchQuery }).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestSecurityQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput) Elem() PowerpackWidgetSunburstDefinitionRequestSecurityQueryOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestSecurityQuery) PowerpackWidgetSunburstDefinitionRequestSecurityQuery {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackWidgetSunburstDefinitionRequestSecurityQuery
+		return ret
+	}).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryOutput)
+}
+
+// `computeQuery` or `multiCompute` is required. The map keys are listed below.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput) ComputeQuery() PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestSecurityQuery) *PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQuery {
+		if v == nil {
+			return nil
+		}
+		return v.ComputeQuery
+	}).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput)
+}
+
+// Multiple `groupBy` blocks are allowed using the structure below.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput) GroupBies() PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestSecurityQuery) []PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBy {
+		if v == nil {
+			return nil
+		}
+		return v.GroupBies
+	}).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayOutput)
+}
+
+// The name of the index to query.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput) Index() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestSecurityQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Index
+	}).(pulumi.StringPtrOutput)
+}
+
+// `computeQuery` or `multiCompute` is required. Multiple `multiCompute` blocks are allowed using the structure below.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput) MultiComputes() PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestSecurityQuery) []PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiCompute {
+		if v == nil {
+			return nil
+		}
+		return v.MultiComputes
+	}).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayOutput)
+}
+
+// The search query to use.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput) SearchQuery() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestSecurityQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SearchQuery
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQuery struct {
+	// The aggregation method.
+	Aggregation string `pulumi:"aggregation"`
+	// The facet name.
+	Facet *string `pulumi:"facet"`
+	// Define the time interval in seconds.
+	Interval *int `pulumi:"interval"`
+}
+
+// PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryArgs and PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryArgs{...}
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutput
+	ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryArgs struct {
+	// The aggregation method.
+	Aggregation pulumi.StringInput `pulumi:"aggregation"`
+	// The facet name.
+	Facet pulumi.StringPtrInput `pulumi:"facet"`
+	// Define the time interval in seconds.
+	Interval pulumi.IntPtrInput `pulumi:"interval"`
+}
+
+func (PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQuery)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutput)
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutput).ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutputWithContext(ctx)
+}
+
+// PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryArgs, PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtr and PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrInput` via:
+//
+//	        PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput
+	ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput
+}
+
+type powerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrType PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryArgs
+
+func PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtr(v *PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryArgs) PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrInput {
+	return (*powerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrType)(v)
+}
+
+func (*powerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQuery)(nil)).Elem()
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrType) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrType) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput {
+	return o.ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQuery) *PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQuery {
+		return &v
+	}).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput)
+}
+
+// The aggregation method.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutput) Aggregation() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQuery) string { return v.Aggregation }).(pulumi.StringOutput)
+}
+
+// The facet name.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutput) Facet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQuery) *string { return v.Facet }).(pulumi.StringPtrOutput)
+}
+
+// Define the time interval in seconds.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutput) Interval() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQuery) *int { return v.Interval }).(pulumi.IntPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput) Elem() PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQuery) PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQuery {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQuery
+		return ret
+	}).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutput)
+}
+
+// The aggregation method.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput) Aggregation() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Aggregation
+	}).(pulumi.StringPtrOutput)
+}
+
+// The facet name.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput) Facet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Facet
+	}).(pulumi.StringPtrOutput)
+}
+
+// Define the time interval in seconds.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput) Interval() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQuery) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Interval
+	}).(pulumi.IntPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBy struct {
+	// The facet name.
+	Facet *string `pulumi:"facet"`
+	// The maximum number of items in the group.
+	Limit *int `pulumi:"limit"`
+	// A list of exactly one element describing the sort query to use.
+	SortQuery *PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQuery `pulumi:"sortQuery"`
+}
+
+// PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArgs and PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArgs{...}
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByOutput
+	ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArgs struct {
+	// The facet name.
+	Facet pulumi.StringPtrInput `pulumi:"facet"`
+	// The maximum number of items in the group.
+	Limit pulumi.IntPtrInput `pulumi:"limit"`
+	// A list of exactly one element describing the sort query to use.
+	SortQuery PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrInput `pulumi:"sortQuery"`
+}
+
+func (PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBy)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArgs) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArgs) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByOutput)
+}
+
+// PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArray and PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArray{ PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArgs{...} }
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayOutput
+	ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArray []PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByInput
+
+func (PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBy)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArray) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArray) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBy)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByOutput) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByOutput) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByOutput {
+	return o
+}
+
+// The facet name.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByOutput) Facet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBy) *string { return v.Facet }).(pulumi.StringPtrOutput)
+}
+
+// The maximum number of items in the group.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByOutput) Limit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBy) *int { return v.Limit }).(pulumi.IntPtrOutput)
+}
+
+// A list of exactly one element describing the sort query to use.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByOutput) SortQuery() PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBy) *PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQuery {
+		return v.SortQuery
+	}).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBy)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayOutput) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayOutput) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayOutput) Index(i pulumi.IntInput) PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBy {
+		return vs[0].([]PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBy)[vs[1].(int)]
+	}).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQuery struct {
+	// The aggregation method.
+	Aggregation string `pulumi:"aggregation"`
+	// The facet name.
+	Facet *string `pulumi:"facet"`
+	// Widget sorting methods. Valid values are `asc`, `desc`.
+	Order string `pulumi:"order"`
+}
+
+// PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryArgs and PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryArgs{...}
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutput
+	ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryArgs struct {
+	// The aggregation method.
+	Aggregation pulumi.StringInput `pulumi:"aggregation"`
+	// The facet name.
+	Facet pulumi.StringPtrInput `pulumi:"facet"`
+	// Widget sorting methods. Valid values are `asc`, `desc`.
+	Order pulumi.StringInput `pulumi:"order"`
+}
+
+func (PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQuery)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutput)
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryArgs) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutput).ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutputWithContext(ctx)
+}
+
+// PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryArgs, PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtr and PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrInput` via:
+//
+//	        PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput
+	ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput
+}
+
+type powerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrType PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryArgs
+
+func PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtr(v *PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryArgs) PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrInput {
+	return (*powerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrType)(v)
+}
+
+func (*powerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQuery)(nil)).Elem()
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrType) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrType) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput {
+	return o.ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutput) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQuery) *PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQuery {
+		return &v
+	}).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput)
+}
+
+// The aggregation method.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutput) Aggregation() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQuery) string {
+		return v.Aggregation
+	}).(pulumi.StringOutput)
+}
+
+// The facet name.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutput) Facet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQuery) *string { return v.Facet }).(pulumi.StringPtrOutput)
+}
+
+// Widget sorting methods. Valid values are `asc`, `desc`.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutput) Order() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQuery) string { return v.Order }).(pulumi.StringOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput) Elem() PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQuery) PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQuery {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQuery
+		return ret
+	}).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutput)
+}
+
+// The aggregation method.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput) Aggregation() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Aggregation
+	}).(pulumi.StringPtrOutput)
+}
+
+// The facet name.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput) Facet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Facet
+	}).(pulumi.StringPtrOutput)
+}
+
+// Widget sorting methods. Valid values are `asc`, `desc`.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput) Order() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Order
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiCompute struct {
+	// The aggregation method.
+	Aggregation string `pulumi:"aggregation"`
+	// The facet name.
+	Facet *string `pulumi:"facet"`
+	// Define the time interval in seconds.
+	Interval *int `pulumi:"interval"`
+}
+
+// PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArgs and PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArgs{...}
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeOutput
+	ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArgs struct {
+	// The aggregation method.
+	Aggregation pulumi.StringInput `pulumi:"aggregation"`
+	// The facet name.
+	Facet pulumi.StringPtrInput `pulumi:"facet"`
+	// Define the time interval in seconds.
+	Interval pulumi.IntPtrInput `pulumi:"interval"`
+}
+
+func (PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiCompute)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArgs) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArgs) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeOutput)
+}
+
+// PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArray and PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArray{ PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArgs{...} }
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayOutput
+	ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArray []PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeInput
+
+func (PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiCompute)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArray) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArray) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiCompute)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeOutput) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeOutput) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeOutput {
+	return o
+}
+
+// The aggregation method.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeOutput) Aggregation() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiCompute) string { return v.Aggregation }).(pulumi.StringOutput)
+}
+
+// The facet name.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeOutput) Facet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiCompute) *string { return v.Facet }).(pulumi.StringPtrOutput)
+}
+
+// Define the time interval in seconds.
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeOutput) Interval() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiCompute) *int { return v.Interval }).(pulumi.IntPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiCompute)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayOutput) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayOutput() PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayOutput) ToPowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayOutput) Index(i pulumi.IntInput) PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiCompute {
+		return vs[0].([]PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiCompute)[vs[1].(int)]
+	}).(PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestStyle struct {
+	// A color palette to apply to the widget. The available options are available at: https://docs.datadoghq.com/dashboards/widgets/timeseries/#appearance.
+	Palette *string `pulumi:"palette"`
+}
+
+// PowerpackWidgetSunburstDefinitionRequestStyleInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestStyleArgs and PowerpackWidgetSunburstDefinitionRequestStyleOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestStyleInput` via:
+//
+//	PowerpackWidgetSunburstDefinitionRequestStyleArgs{...}
+type PowerpackWidgetSunburstDefinitionRequestStyleInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestStyleOutput() PowerpackWidgetSunburstDefinitionRequestStyleOutput
+	ToPowerpackWidgetSunburstDefinitionRequestStyleOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestStyleOutput
+}
+
+type PowerpackWidgetSunburstDefinitionRequestStyleArgs struct {
+	// A color palette to apply to the widget. The available options are available at: https://docs.datadoghq.com/dashboards/widgets/timeseries/#appearance.
+	Palette pulumi.StringPtrInput `pulumi:"palette"`
+}
+
+func (PowerpackWidgetSunburstDefinitionRequestStyleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestStyle)(nil)).Elem()
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestStyleArgs) ToPowerpackWidgetSunburstDefinitionRequestStyleOutput() PowerpackWidgetSunburstDefinitionRequestStyleOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestStyleOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestStyleArgs) ToPowerpackWidgetSunburstDefinitionRequestStyleOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestStyleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestStyleOutput)
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestStyleArgs) ToPowerpackWidgetSunburstDefinitionRequestStylePtrOutput() PowerpackWidgetSunburstDefinitionRequestStylePtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestStylePtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetSunburstDefinitionRequestStyleArgs) ToPowerpackWidgetSunburstDefinitionRequestStylePtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestStylePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestStyleOutput).ToPowerpackWidgetSunburstDefinitionRequestStylePtrOutputWithContext(ctx)
+}
+
+// PowerpackWidgetSunburstDefinitionRequestStylePtrInput is an input type that accepts PowerpackWidgetSunburstDefinitionRequestStyleArgs, PowerpackWidgetSunburstDefinitionRequestStylePtr and PowerpackWidgetSunburstDefinitionRequestStylePtrOutput values.
+// You can construct a concrete instance of `PowerpackWidgetSunburstDefinitionRequestStylePtrInput` via:
+//
+//	        PowerpackWidgetSunburstDefinitionRequestStyleArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackWidgetSunburstDefinitionRequestStylePtrInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetSunburstDefinitionRequestStylePtrOutput() PowerpackWidgetSunburstDefinitionRequestStylePtrOutput
+	ToPowerpackWidgetSunburstDefinitionRequestStylePtrOutputWithContext(context.Context) PowerpackWidgetSunburstDefinitionRequestStylePtrOutput
+}
+
+type powerpackWidgetSunburstDefinitionRequestStylePtrType PowerpackWidgetSunburstDefinitionRequestStyleArgs
+
+func PowerpackWidgetSunburstDefinitionRequestStylePtr(v *PowerpackWidgetSunburstDefinitionRequestStyleArgs) PowerpackWidgetSunburstDefinitionRequestStylePtrInput {
+	return (*powerpackWidgetSunburstDefinitionRequestStylePtrType)(v)
+}
+
+func (*powerpackWidgetSunburstDefinitionRequestStylePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestStyle)(nil)).Elem()
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestStylePtrType) ToPowerpackWidgetSunburstDefinitionRequestStylePtrOutput() PowerpackWidgetSunburstDefinitionRequestStylePtrOutput {
+	return i.ToPowerpackWidgetSunburstDefinitionRequestStylePtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackWidgetSunburstDefinitionRequestStylePtrType) ToPowerpackWidgetSunburstDefinitionRequestStylePtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestStylePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetSunburstDefinitionRequestStylePtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestStyleOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestStyleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestStyle)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestStyleOutput) ToPowerpackWidgetSunburstDefinitionRequestStyleOutput() PowerpackWidgetSunburstDefinitionRequestStyleOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestStyleOutput) ToPowerpackWidgetSunburstDefinitionRequestStyleOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestStyleOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestStyleOutput) ToPowerpackWidgetSunburstDefinitionRequestStylePtrOutput() PowerpackWidgetSunburstDefinitionRequestStylePtrOutput {
+	return o.ToPowerpackWidgetSunburstDefinitionRequestStylePtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestStyleOutput) ToPowerpackWidgetSunburstDefinitionRequestStylePtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestStylePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackWidgetSunburstDefinitionRequestStyle) *PowerpackWidgetSunburstDefinitionRequestStyle {
+		return &v
+	}).(PowerpackWidgetSunburstDefinitionRequestStylePtrOutput)
+}
+
+// A color palette to apply to the widget. The available options are available at: https://docs.datadoghq.com/dashboards/widgets/timeseries/#appearance.
+func (o PowerpackWidgetSunburstDefinitionRequestStyleOutput) Palette() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetSunburstDefinitionRequestStyle) *string { return v.Palette }).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetSunburstDefinitionRequestStylePtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetSunburstDefinitionRequestStylePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetSunburstDefinitionRequestStyle)(nil)).Elem()
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestStylePtrOutput) ToPowerpackWidgetSunburstDefinitionRequestStylePtrOutput() PowerpackWidgetSunburstDefinitionRequestStylePtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestStylePtrOutput) ToPowerpackWidgetSunburstDefinitionRequestStylePtrOutputWithContext(ctx context.Context) PowerpackWidgetSunburstDefinitionRequestStylePtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetSunburstDefinitionRequestStylePtrOutput) Elem() PowerpackWidgetSunburstDefinitionRequestStyleOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestStyle) PowerpackWidgetSunburstDefinitionRequestStyle {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackWidgetSunburstDefinitionRequestStyle
+		return ret
+	}).(PowerpackWidgetSunburstDefinitionRequestStyleOutput)
+}
+
+// A color palette to apply to the widget. The available options are available at: https://docs.datadoghq.com/dashboards/widgets/timeseries/#appearance.
+func (o PowerpackWidgetSunburstDefinitionRequestStylePtrOutput) Palette() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetSunburstDefinitionRequestStyle) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Palette
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinition struct {
+	// A nested block describing a custom link. Multiple `customLink` blocks are allowed using the structure below.
+	CustomLinks []PowerpackWidgetTimeseriesDefinitionCustomLink `pulumi:"customLinks"`
+	// The description of the widget.
+	Description *string `pulumi:"description"`
+	// The definition of the event to overlay on the graph. Multiple `event` blocks are allowed using the structure below.
+	Events []PowerpackWidgetTimeseriesDefinitionEvent `pulumi:"events"`
+	// Hide any portion of the widget's timeframe that is incomplete due to cost data not being available.
+	HideIncompleteCostData *bool `pulumi:"hideIncompleteCostData"`
+	// A list of columns to display in the legend. Valid values are `value`, `avg`, `sum`, `min`, `max`.
+	LegendColumns []string `pulumi:"legendColumns"`
+	// The layout of the legend displayed in the widget. Valid values are `auto`, `horizontal`, `vertical`.
+	LegendLayout *string `pulumi:"legendLayout"`
+	// The size of the legend displayed in the widget.
+	LegendSize *string `pulumi:"legendSize"`
+	// The timeframe to use when displaying the widget. Valid values are `1m`, `5m`, `10m`, `15m`, `30m`, `1h`, `4h`, `1d`, `2d`, `1w`, `1mo`, `3mo`, `6mo`, `weekToDate`, `monthToDate`, `1y`, `alert`.
+	LiveSpan *string `pulumi:"liveSpan"`
+	// A nested block describing the marker to use when displaying the widget. The structure of this block is described below. Multiple `marker` blocks are allowed within a given `tileDef` block.
+	Markers []PowerpackWidgetTimeseriesDefinitionMarker `pulumi:"markers"`
+	// A nested block describing the request to use when displaying the widget. Multiple `request` blocks are allowed using the structure below (exactly one of `q`, `apmQuery`, `logQuery`, `rumQuery`, `networkQuery`, `securityQuery` or `processQuery` is required within the `request` block).
+	Requests []PowerpackWidgetTimeseriesDefinitionRequest `pulumi:"requests"`
+	// A nested block describing the right Y-Axis Controls. See the `onRightYaxis` property for which request will use this axis. The structure of this block is described below.
+	RightYaxis *PowerpackWidgetTimeseriesDefinitionRightYaxis `pulumi:"rightYaxis"`
+	// Whether or not to show the legend on this widget.
+	ShowLegend *bool `pulumi:"showLegend"`
+	// The title of the widget.
+	Title *string `pulumi:"title"`
+	// The alignment of the widget's title. Valid values are `center`, `left`, `right`.
+	TitleAlign *string `pulumi:"titleAlign"`
+	// The size of the widget's title (defaults to 16).
+	TitleSize *string `pulumi:"titleSize"`
+	// A nested block describing the Y-Axis Controls. The structure of this block is described below.
+	Yaxis *PowerpackWidgetTimeseriesDefinitionYaxis `pulumi:"yaxis"`
+}
+
+// PowerpackWidgetTimeseriesDefinitionInput is an input type that accepts PowerpackWidgetTimeseriesDefinitionArgs and PowerpackWidgetTimeseriesDefinitionOutput values.
+// You can construct a concrete instance of `PowerpackWidgetTimeseriesDefinitionInput` via:
+//
+//	PowerpackWidgetTimeseriesDefinitionArgs{...}
+type PowerpackWidgetTimeseriesDefinitionInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetTimeseriesDefinitionOutput() PowerpackWidgetTimeseriesDefinitionOutput
+	ToPowerpackWidgetTimeseriesDefinitionOutputWithContext(context.Context) PowerpackWidgetTimeseriesDefinitionOutput
+}
+
+type PowerpackWidgetTimeseriesDefinitionArgs struct {
+	// A nested block describing a custom link. Multiple `customLink` blocks are allowed using the structure below.
+	CustomLinks PowerpackWidgetTimeseriesDefinitionCustomLinkArrayInput `pulumi:"customLinks"`
+	// The description of the widget.
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// The definition of the event to overlay on the graph. Multiple `event` blocks are allowed using the structure below.
+	Events PowerpackWidgetTimeseriesDefinitionEventArrayInput `pulumi:"events"`
+	// Hide any portion of the widget's timeframe that is incomplete due to cost data not being available.
+	HideIncompleteCostData pulumi.BoolPtrInput `pulumi:"hideIncompleteCostData"`
+	// A list of columns to display in the legend. Valid values are `value`, `avg`, `sum`, `min`, `max`.
+	LegendColumns pulumi.StringArrayInput `pulumi:"legendColumns"`
+	// The layout of the legend displayed in the widget. Valid values are `auto`, `horizontal`, `vertical`.
+	LegendLayout pulumi.StringPtrInput `pulumi:"legendLayout"`
+	// The size of the legend displayed in the widget.
+	LegendSize pulumi.StringPtrInput `pulumi:"legendSize"`
+	// The timeframe to use when displaying the widget. Valid values are `1m`, `5m`, `10m`, `15m`, `30m`, `1h`, `4h`, `1d`, `2d`, `1w`, `1mo`, `3mo`, `6mo`, `weekToDate`, `monthToDate`, `1y`, `alert`.
+	LiveSpan pulumi.StringPtrInput `pulumi:"liveSpan"`
+	// A nested block describing the marker to use when displaying the widget. The structure of this block is described below. Multiple `marker` blocks are allowed within a given `tileDef` block.
+	Markers PowerpackWidgetTimeseriesDefinitionMarkerArrayInput `pulumi:"markers"`
+	// A nested block describing the request to use when displaying the widget. Multiple `request` blocks are allowed using the structure below (exactly one of `q`, `apmQuery`, `logQuery`, `rumQuery`, `networkQuery`, `securityQuery` or `processQuery` is required within the `request` block).
+	Requests PowerpackWidgetTimeseriesDefinitionRequestArrayInput `pulumi:"requests"`
+	// A nested block describing the right Y-Axis Controls. See the `onRightYaxis` property for which request will use this axis. The structure of this block is described below.
+	RightYaxis PowerpackWidgetTimeseriesDefinitionRightYaxisPtrInput `pulumi:"rightYaxis"`
+	// Whether or not to show the legend on this widget.
+	ShowLegend pulumi.BoolPtrInput `pulumi:"showLegend"`
+	// The title of the widget.
+	Title pulumi.StringPtrInput `pulumi:"title"`
+	// The alignment of the widget's title. Valid values are `center`, `left`, `right`.
+	TitleAlign pulumi.StringPtrInput `pulumi:"titleAlign"`
+	// The size of the widget's title (defaults to 16).
+	TitleSize pulumi.StringPtrInput `pulumi:"titleSize"`
+	// A nested block describing the Y-Axis Controls. The structure of this block is described below.
+	Yaxis PowerpackWidgetTimeseriesDefinitionYaxisPtrInput `pulumi:"yaxis"`
+}
+
+func (PowerpackWidgetTimeseriesDefinitionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetTimeseriesDefinition)(nil)).Elem()
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionArgs) ToPowerpackWidgetTimeseriesDefinitionOutput() PowerpackWidgetTimeseriesDefinitionOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionArgs) ToPowerpackWidgetTimeseriesDefinitionOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionOutput)
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionArgs) ToPowerpackWidgetTimeseriesDefinitionPtrOutput() PowerpackWidgetTimeseriesDefinitionPtrOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionArgs) ToPowerpackWidgetTimeseriesDefinitionPtrOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionOutput).ToPowerpackWidgetTimeseriesDefinitionPtrOutputWithContext(ctx)
+}
+
+// PowerpackWidgetTimeseriesDefinitionPtrInput is an input type that accepts PowerpackWidgetTimeseriesDefinitionArgs, PowerpackWidgetTimeseriesDefinitionPtr and PowerpackWidgetTimeseriesDefinitionPtrOutput values.
+// You can construct a concrete instance of `PowerpackWidgetTimeseriesDefinitionPtrInput` via:
+//
+//	        PowerpackWidgetTimeseriesDefinitionArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackWidgetTimeseriesDefinitionPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetTimeseriesDefinitionPtrOutput() PowerpackWidgetTimeseriesDefinitionPtrOutput
+	ToPowerpackWidgetTimeseriesDefinitionPtrOutputWithContext(context.Context) PowerpackWidgetTimeseriesDefinitionPtrOutput
+}
+
+type powerpackWidgetTimeseriesDefinitionPtrType PowerpackWidgetTimeseriesDefinitionArgs
+
+func PowerpackWidgetTimeseriesDefinitionPtr(v *PowerpackWidgetTimeseriesDefinitionArgs) PowerpackWidgetTimeseriesDefinitionPtrInput {
+	return (*powerpackWidgetTimeseriesDefinitionPtrType)(v)
+}
+
+func (*powerpackWidgetTimeseriesDefinitionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetTimeseriesDefinition)(nil)).Elem()
+}
+
+func (i *powerpackWidgetTimeseriesDefinitionPtrType) ToPowerpackWidgetTimeseriesDefinitionPtrOutput() PowerpackWidgetTimeseriesDefinitionPtrOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackWidgetTimeseriesDefinitionPtrType) ToPowerpackWidgetTimeseriesDefinitionPtrOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionPtrOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetTimeseriesDefinitionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetTimeseriesDefinition)(nil)).Elem()
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionOutput) ToPowerpackWidgetTimeseriesDefinitionOutput() PowerpackWidgetTimeseriesDefinitionOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionOutput) ToPowerpackWidgetTimeseriesDefinitionOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionOutput) ToPowerpackWidgetTimeseriesDefinitionPtrOutput() PowerpackWidgetTimeseriesDefinitionPtrOutput {
+	return o.ToPowerpackWidgetTimeseriesDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionOutput) ToPowerpackWidgetTimeseriesDefinitionPtrOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackWidgetTimeseriesDefinition) *PowerpackWidgetTimeseriesDefinition {
+		return &v
+	}).(PowerpackWidgetTimeseriesDefinitionPtrOutput)
+}
+
+// A nested block describing a custom link. Multiple `customLink` blocks are allowed using the structure below.
+func (o PowerpackWidgetTimeseriesDefinitionOutput) CustomLinks() PowerpackWidgetTimeseriesDefinitionCustomLinkArrayOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinition) []PowerpackWidgetTimeseriesDefinitionCustomLink {
+		return v.CustomLinks
+	}).(PowerpackWidgetTimeseriesDefinitionCustomLinkArrayOutput)
+}
+
+// The description of the widget.
+func (o PowerpackWidgetTimeseriesDefinitionOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinition) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// The definition of the event to overlay on the graph. Multiple `event` blocks are allowed using the structure below.
+func (o PowerpackWidgetTimeseriesDefinitionOutput) Events() PowerpackWidgetTimeseriesDefinitionEventArrayOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinition) []PowerpackWidgetTimeseriesDefinitionEvent {
+		return v.Events
+	}).(PowerpackWidgetTimeseriesDefinitionEventArrayOutput)
+}
+
+// Hide any portion of the widget's timeframe that is incomplete due to cost data not being available.
+func (o PowerpackWidgetTimeseriesDefinitionOutput) HideIncompleteCostData() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinition) *bool { return v.HideIncompleteCostData }).(pulumi.BoolPtrOutput)
+}
+
+// A list of columns to display in the legend. Valid values are `value`, `avg`, `sum`, `min`, `max`.
+func (o PowerpackWidgetTimeseriesDefinitionOutput) LegendColumns() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinition) []string { return v.LegendColumns }).(pulumi.StringArrayOutput)
+}
+
+// The layout of the legend displayed in the widget. Valid values are `auto`, `horizontal`, `vertical`.
+func (o PowerpackWidgetTimeseriesDefinitionOutput) LegendLayout() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinition) *string { return v.LegendLayout }).(pulumi.StringPtrOutput)
+}
+
+// The size of the legend displayed in the widget.
+func (o PowerpackWidgetTimeseriesDefinitionOutput) LegendSize() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinition) *string { return v.LegendSize }).(pulumi.StringPtrOutput)
+}
+
+// The timeframe to use when displaying the widget. Valid values are `1m`, `5m`, `10m`, `15m`, `30m`, `1h`, `4h`, `1d`, `2d`, `1w`, `1mo`, `3mo`, `6mo`, `weekToDate`, `monthToDate`, `1y`, `alert`.
+func (o PowerpackWidgetTimeseriesDefinitionOutput) LiveSpan() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinition) *string { return v.LiveSpan }).(pulumi.StringPtrOutput)
+}
+
+// A nested block describing the marker to use when displaying the widget. The structure of this block is described below. Multiple `marker` blocks are allowed within a given `tileDef` block.
+func (o PowerpackWidgetTimeseriesDefinitionOutput) Markers() PowerpackWidgetTimeseriesDefinitionMarkerArrayOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinition) []PowerpackWidgetTimeseriesDefinitionMarker {
+		return v.Markers
+	}).(PowerpackWidgetTimeseriesDefinitionMarkerArrayOutput)
+}
+
+// A nested block describing the request to use when displaying the widget. Multiple `request` blocks are allowed using the structure below (exactly one of `q`, `apmQuery`, `logQuery`, `rumQuery`, `networkQuery`, `securityQuery` or `processQuery` is required within the `request` block).
+func (o PowerpackWidgetTimeseriesDefinitionOutput) Requests() PowerpackWidgetTimeseriesDefinitionRequestArrayOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinition) []PowerpackWidgetTimeseriesDefinitionRequest {
+		return v.Requests
+	}).(PowerpackWidgetTimeseriesDefinitionRequestArrayOutput)
+}
+
+// A nested block describing the right Y-Axis Controls. See the `onRightYaxis` property for which request will use this axis. The structure of this block is described below.
+func (o PowerpackWidgetTimeseriesDefinitionOutput) RightYaxis() PowerpackWidgetTimeseriesDefinitionRightYaxisPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinition) *PowerpackWidgetTimeseriesDefinitionRightYaxis {
+		return v.RightYaxis
+	}).(PowerpackWidgetTimeseriesDefinitionRightYaxisPtrOutput)
+}
+
+// Whether or not to show the legend on this widget.
+func (o PowerpackWidgetTimeseriesDefinitionOutput) ShowLegend() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinition) *bool { return v.ShowLegend }).(pulumi.BoolPtrOutput)
+}
+
+// The title of the widget.
+func (o PowerpackWidgetTimeseriesDefinitionOutput) Title() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinition) *string { return v.Title }).(pulumi.StringPtrOutput)
+}
+
+// The alignment of the widget's title. Valid values are `center`, `left`, `right`.
+func (o PowerpackWidgetTimeseriesDefinitionOutput) TitleAlign() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinition) *string { return v.TitleAlign }).(pulumi.StringPtrOutput)
+}
+
+// The size of the widget's title (defaults to 16).
+func (o PowerpackWidgetTimeseriesDefinitionOutput) TitleSize() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinition) *string { return v.TitleSize }).(pulumi.StringPtrOutput)
+}
+
+// A nested block describing the Y-Axis Controls. The structure of this block is described below.
+func (o PowerpackWidgetTimeseriesDefinitionOutput) Yaxis() PowerpackWidgetTimeseriesDefinitionYaxisPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinition) *PowerpackWidgetTimeseriesDefinitionYaxis { return v.Yaxis }).(PowerpackWidgetTimeseriesDefinitionYaxisPtrOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetTimeseriesDefinitionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetTimeseriesDefinition)(nil)).Elem()
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionPtrOutput) ToPowerpackWidgetTimeseriesDefinitionPtrOutput() PowerpackWidgetTimeseriesDefinitionPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionPtrOutput) ToPowerpackWidgetTimeseriesDefinitionPtrOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionPtrOutput) Elem() PowerpackWidgetTimeseriesDefinitionOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinition) PowerpackWidgetTimeseriesDefinition {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackWidgetTimeseriesDefinition
+		return ret
+	}).(PowerpackWidgetTimeseriesDefinitionOutput)
+}
+
+// A nested block describing a custom link. Multiple `customLink` blocks are allowed using the structure below.
+func (o PowerpackWidgetTimeseriesDefinitionPtrOutput) CustomLinks() PowerpackWidgetTimeseriesDefinitionCustomLinkArrayOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinition) []PowerpackWidgetTimeseriesDefinitionCustomLink {
+		if v == nil {
+			return nil
+		}
+		return v.CustomLinks
+	}).(PowerpackWidgetTimeseriesDefinitionCustomLinkArrayOutput)
+}
+
+// The description of the widget.
+func (o PowerpackWidgetTimeseriesDefinitionPtrOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Description
+	}).(pulumi.StringPtrOutput)
+}
+
+// The definition of the event to overlay on the graph. Multiple `event` blocks are allowed using the structure below.
+func (o PowerpackWidgetTimeseriesDefinitionPtrOutput) Events() PowerpackWidgetTimeseriesDefinitionEventArrayOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinition) []PowerpackWidgetTimeseriesDefinitionEvent {
+		if v == nil {
+			return nil
+		}
+		return v.Events
+	}).(PowerpackWidgetTimeseriesDefinitionEventArrayOutput)
+}
+
+// Hide any portion of the widget's timeframe that is incomplete due to cost data not being available.
+func (o PowerpackWidgetTimeseriesDefinitionPtrOutput) HideIncompleteCostData() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinition) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.HideIncompleteCostData
+	}).(pulumi.BoolPtrOutput)
+}
+
+// A list of columns to display in the legend. Valid values are `value`, `avg`, `sum`, `min`, `max`.
+func (o PowerpackWidgetTimeseriesDefinitionPtrOutput) LegendColumns() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinition) []string {
+		if v == nil {
+			return nil
+		}
+		return v.LegendColumns
+	}).(pulumi.StringArrayOutput)
+}
+
+// The layout of the legend displayed in the widget. Valid values are `auto`, `horizontal`, `vertical`.
+func (o PowerpackWidgetTimeseriesDefinitionPtrOutput) LegendLayout() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.LegendLayout
+	}).(pulumi.StringPtrOutput)
+}
+
+// The size of the legend displayed in the widget.
+func (o PowerpackWidgetTimeseriesDefinitionPtrOutput) LegendSize() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.LegendSize
+	}).(pulumi.StringPtrOutput)
+}
+
+// The timeframe to use when displaying the widget. Valid values are `1m`, `5m`, `10m`, `15m`, `30m`, `1h`, `4h`, `1d`, `2d`, `1w`, `1mo`, `3mo`, `6mo`, `weekToDate`, `monthToDate`, `1y`, `alert`.
+func (o PowerpackWidgetTimeseriesDefinitionPtrOutput) LiveSpan() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.LiveSpan
+	}).(pulumi.StringPtrOutput)
+}
+
+// A nested block describing the marker to use when displaying the widget. The structure of this block is described below. Multiple `marker` blocks are allowed within a given `tileDef` block.
+func (o PowerpackWidgetTimeseriesDefinitionPtrOutput) Markers() PowerpackWidgetTimeseriesDefinitionMarkerArrayOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinition) []PowerpackWidgetTimeseriesDefinitionMarker {
+		if v == nil {
+			return nil
+		}
+		return v.Markers
+	}).(PowerpackWidgetTimeseriesDefinitionMarkerArrayOutput)
+}
+
+// A nested block describing the request to use when displaying the widget. Multiple `request` blocks are allowed using the structure below (exactly one of `q`, `apmQuery`, `logQuery`, `rumQuery`, `networkQuery`, `securityQuery` or `processQuery` is required within the `request` block).
+func (o PowerpackWidgetTimeseriesDefinitionPtrOutput) Requests() PowerpackWidgetTimeseriesDefinitionRequestArrayOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinition) []PowerpackWidgetTimeseriesDefinitionRequest {
+		if v == nil {
+			return nil
+		}
+		return v.Requests
+	}).(PowerpackWidgetTimeseriesDefinitionRequestArrayOutput)
+}
+
+// A nested block describing the right Y-Axis Controls. See the `onRightYaxis` property for which request will use this axis. The structure of this block is described below.
+func (o PowerpackWidgetTimeseriesDefinitionPtrOutput) RightYaxis() PowerpackWidgetTimeseriesDefinitionRightYaxisPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinition) *PowerpackWidgetTimeseriesDefinitionRightYaxis {
+		if v == nil {
+			return nil
+		}
+		return v.RightYaxis
+	}).(PowerpackWidgetTimeseriesDefinitionRightYaxisPtrOutput)
+}
+
+// Whether or not to show the legend on this widget.
+func (o PowerpackWidgetTimeseriesDefinitionPtrOutput) ShowLegend() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinition) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ShowLegend
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The title of the widget.
+func (o PowerpackWidgetTimeseriesDefinitionPtrOutput) Title() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Title
+	}).(pulumi.StringPtrOutput)
+}
+
+// The alignment of the widget's title. Valid values are `center`, `left`, `right`.
+func (o PowerpackWidgetTimeseriesDefinitionPtrOutput) TitleAlign() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TitleAlign
+	}).(pulumi.StringPtrOutput)
+}
+
+// The size of the widget's title (defaults to 16).
+func (o PowerpackWidgetTimeseriesDefinitionPtrOutput) TitleSize() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TitleSize
+	}).(pulumi.StringPtrOutput)
+}
+
+// A nested block describing the Y-Axis Controls. The structure of this block is described below.
+func (o PowerpackWidgetTimeseriesDefinitionPtrOutput) Yaxis() PowerpackWidgetTimeseriesDefinitionYaxisPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinition) *PowerpackWidgetTimeseriesDefinitionYaxis {
+		if v == nil {
+			return nil
+		}
+		return v.Yaxis
+	}).(PowerpackWidgetTimeseriesDefinitionYaxisPtrOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionCustomLink struct {
+	// The flag for toggling context menu link visibility.
+	IsHidden *bool `pulumi:"isHidden"`
+	// The label for the custom link URL.
+	Label *string `pulumi:"label"`
+	// The URL of the custom link.
+	Link *string `pulumi:"link"`
+	// The label ID that refers to a context menu link item. When `overrideLabel` is provided, the client request omits the label field.
+	OverrideLabel *string `pulumi:"overrideLabel"`
+}
+
+// PowerpackWidgetTimeseriesDefinitionCustomLinkInput is an input type that accepts PowerpackWidgetTimeseriesDefinitionCustomLinkArgs and PowerpackWidgetTimeseriesDefinitionCustomLinkOutput values.
+// You can construct a concrete instance of `PowerpackWidgetTimeseriesDefinitionCustomLinkInput` via:
+//
+//	PowerpackWidgetTimeseriesDefinitionCustomLinkArgs{...}
+type PowerpackWidgetTimeseriesDefinitionCustomLinkInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetTimeseriesDefinitionCustomLinkOutput() PowerpackWidgetTimeseriesDefinitionCustomLinkOutput
+	ToPowerpackWidgetTimeseriesDefinitionCustomLinkOutputWithContext(context.Context) PowerpackWidgetTimeseriesDefinitionCustomLinkOutput
+}
+
+type PowerpackWidgetTimeseriesDefinitionCustomLinkArgs struct {
+	// The flag for toggling context menu link visibility.
+	IsHidden pulumi.BoolPtrInput `pulumi:"isHidden"`
+	// The label for the custom link URL.
+	Label pulumi.StringPtrInput `pulumi:"label"`
+	// The URL of the custom link.
+	Link pulumi.StringPtrInput `pulumi:"link"`
+	// The label ID that refers to a context menu link item. When `overrideLabel` is provided, the client request omits the label field.
+	OverrideLabel pulumi.StringPtrInput `pulumi:"overrideLabel"`
+}
+
+func (PowerpackWidgetTimeseriesDefinitionCustomLinkArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionCustomLink)(nil)).Elem()
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionCustomLinkArgs) ToPowerpackWidgetTimeseriesDefinitionCustomLinkOutput() PowerpackWidgetTimeseriesDefinitionCustomLinkOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionCustomLinkOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionCustomLinkArgs) ToPowerpackWidgetTimeseriesDefinitionCustomLinkOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionCustomLinkOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionCustomLinkOutput)
+}
+
+// PowerpackWidgetTimeseriesDefinitionCustomLinkArrayInput is an input type that accepts PowerpackWidgetTimeseriesDefinitionCustomLinkArray and PowerpackWidgetTimeseriesDefinitionCustomLinkArrayOutput values.
+// You can construct a concrete instance of `PowerpackWidgetTimeseriesDefinitionCustomLinkArrayInput` via:
+//
+//	PowerpackWidgetTimeseriesDefinitionCustomLinkArray{ PowerpackWidgetTimeseriesDefinitionCustomLinkArgs{...} }
+type PowerpackWidgetTimeseriesDefinitionCustomLinkArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetTimeseriesDefinitionCustomLinkArrayOutput() PowerpackWidgetTimeseriesDefinitionCustomLinkArrayOutput
+	ToPowerpackWidgetTimeseriesDefinitionCustomLinkArrayOutputWithContext(context.Context) PowerpackWidgetTimeseriesDefinitionCustomLinkArrayOutput
+}
+
+type PowerpackWidgetTimeseriesDefinitionCustomLinkArray []PowerpackWidgetTimeseriesDefinitionCustomLinkInput
+
+func (PowerpackWidgetTimeseriesDefinitionCustomLinkArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackWidgetTimeseriesDefinitionCustomLink)(nil)).Elem()
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionCustomLinkArray) ToPowerpackWidgetTimeseriesDefinitionCustomLinkArrayOutput() PowerpackWidgetTimeseriesDefinitionCustomLinkArrayOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionCustomLinkArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionCustomLinkArray) ToPowerpackWidgetTimeseriesDefinitionCustomLinkArrayOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionCustomLinkArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionCustomLinkArrayOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionCustomLinkOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetTimeseriesDefinitionCustomLinkOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionCustomLink)(nil)).Elem()
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionCustomLinkOutput) ToPowerpackWidgetTimeseriesDefinitionCustomLinkOutput() PowerpackWidgetTimeseriesDefinitionCustomLinkOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionCustomLinkOutput) ToPowerpackWidgetTimeseriesDefinitionCustomLinkOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionCustomLinkOutput {
+	return o
+}
+
+// The flag for toggling context menu link visibility.
+func (o PowerpackWidgetTimeseriesDefinitionCustomLinkOutput) IsHidden() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionCustomLink) *bool { return v.IsHidden }).(pulumi.BoolPtrOutput)
+}
+
+// The label for the custom link URL.
+func (o PowerpackWidgetTimeseriesDefinitionCustomLinkOutput) Label() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionCustomLink) *string { return v.Label }).(pulumi.StringPtrOutput)
+}
+
+// The URL of the custom link.
+func (o PowerpackWidgetTimeseriesDefinitionCustomLinkOutput) Link() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionCustomLink) *string { return v.Link }).(pulumi.StringPtrOutput)
+}
+
+// The label ID that refers to a context menu link item. When `overrideLabel` is provided, the client request omits the label field.
+func (o PowerpackWidgetTimeseriesDefinitionCustomLinkOutput) OverrideLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionCustomLink) *string { return v.OverrideLabel }).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionCustomLinkArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetTimeseriesDefinitionCustomLinkArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackWidgetTimeseriesDefinitionCustomLink)(nil)).Elem()
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionCustomLinkArrayOutput) ToPowerpackWidgetTimeseriesDefinitionCustomLinkArrayOutput() PowerpackWidgetTimeseriesDefinitionCustomLinkArrayOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionCustomLinkArrayOutput) ToPowerpackWidgetTimeseriesDefinitionCustomLinkArrayOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionCustomLinkArrayOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionCustomLinkArrayOutput) Index(i pulumi.IntInput) PowerpackWidgetTimeseriesDefinitionCustomLinkOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackWidgetTimeseriesDefinitionCustomLink {
+		return vs[0].([]PowerpackWidgetTimeseriesDefinitionCustomLink)[vs[1].(int)]
+	}).(PowerpackWidgetTimeseriesDefinitionCustomLinkOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionEvent struct {
+	// The event query to use in the widget.
+	Q string `pulumi:"q"`
+	// The execution method for multi-value filters.
+	TagsExecution *string `pulumi:"tagsExecution"`
+}
+
+// PowerpackWidgetTimeseriesDefinitionEventInput is an input type that accepts PowerpackWidgetTimeseriesDefinitionEventArgs and PowerpackWidgetTimeseriesDefinitionEventOutput values.
+// You can construct a concrete instance of `PowerpackWidgetTimeseriesDefinitionEventInput` via:
+//
+//	PowerpackWidgetTimeseriesDefinitionEventArgs{...}
+type PowerpackWidgetTimeseriesDefinitionEventInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetTimeseriesDefinitionEventOutput() PowerpackWidgetTimeseriesDefinitionEventOutput
+	ToPowerpackWidgetTimeseriesDefinitionEventOutputWithContext(context.Context) PowerpackWidgetTimeseriesDefinitionEventOutput
+}
+
+type PowerpackWidgetTimeseriesDefinitionEventArgs struct {
+	// The event query to use in the widget.
+	Q pulumi.StringInput `pulumi:"q"`
+	// The execution method for multi-value filters.
+	TagsExecution pulumi.StringPtrInput `pulumi:"tagsExecution"`
+}
+
+func (PowerpackWidgetTimeseriesDefinitionEventArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionEvent)(nil)).Elem()
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionEventArgs) ToPowerpackWidgetTimeseriesDefinitionEventOutput() PowerpackWidgetTimeseriesDefinitionEventOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionEventOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionEventArgs) ToPowerpackWidgetTimeseriesDefinitionEventOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionEventOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionEventOutput)
+}
+
+// PowerpackWidgetTimeseriesDefinitionEventArrayInput is an input type that accepts PowerpackWidgetTimeseriesDefinitionEventArray and PowerpackWidgetTimeseriesDefinitionEventArrayOutput values.
+// You can construct a concrete instance of `PowerpackWidgetTimeseriesDefinitionEventArrayInput` via:
+//
+//	PowerpackWidgetTimeseriesDefinitionEventArray{ PowerpackWidgetTimeseriesDefinitionEventArgs{...} }
+type PowerpackWidgetTimeseriesDefinitionEventArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetTimeseriesDefinitionEventArrayOutput() PowerpackWidgetTimeseriesDefinitionEventArrayOutput
+	ToPowerpackWidgetTimeseriesDefinitionEventArrayOutputWithContext(context.Context) PowerpackWidgetTimeseriesDefinitionEventArrayOutput
+}
+
+type PowerpackWidgetTimeseriesDefinitionEventArray []PowerpackWidgetTimeseriesDefinitionEventInput
+
+func (PowerpackWidgetTimeseriesDefinitionEventArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackWidgetTimeseriesDefinitionEvent)(nil)).Elem()
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionEventArray) ToPowerpackWidgetTimeseriesDefinitionEventArrayOutput() PowerpackWidgetTimeseriesDefinitionEventArrayOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionEventArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionEventArray) ToPowerpackWidgetTimeseriesDefinitionEventArrayOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionEventArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionEventArrayOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionEventOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetTimeseriesDefinitionEventOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionEvent)(nil)).Elem()
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionEventOutput) ToPowerpackWidgetTimeseriesDefinitionEventOutput() PowerpackWidgetTimeseriesDefinitionEventOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionEventOutput) ToPowerpackWidgetTimeseriesDefinitionEventOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionEventOutput {
+	return o
+}
+
+// The event query to use in the widget.
+func (o PowerpackWidgetTimeseriesDefinitionEventOutput) Q() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionEvent) string { return v.Q }).(pulumi.StringOutput)
+}
+
+// The execution method for multi-value filters.
+func (o PowerpackWidgetTimeseriesDefinitionEventOutput) TagsExecution() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionEvent) *string { return v.TagsExecution }).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionEventArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetTimeseriesDefinitionEventArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackWidgetTimeseriesDefinitionEvent)(nil)).Elem()
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionEventArrayOutput) ToPowerpackWidgetTimeseriesDefinitionEventArrayOutput() PowerpackWidgetTimeseriesDefinitionEventArrayOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionEventArrayOutput) ToPowerpackWidgetTimeseriesDefinitionEventArrayOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionEventArrayOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionEventArrayOutput) Index(i pulumi.IntInput) PowerpackWidgetTimeseriesDefinitionEventOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackWidgetTimeseriesDefinitionEvent {
+		return vs[0].([]PowerpackWidgetTimeseriesDefinitionEvent)[vs[1].(int)]
+	}).(PowerpackWidgetTimeseriesDefinitionEventOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionMarker struct {
+	// How the marker lines are displayed, options are one of {`error`, `warning`, `info`, `ok`} combined with one of {`dashed`, `solid`, `bold`}. Example: `error dashed`.
+	DisplayType *string `pulumi:"displayType"`
+	// A label for the line or range.
+	Label *string `pulumi:"label"`
+	// A mathematical expression describing the marker, for example: `y > 1`, `-5 < y < 0`, `y = 19`.
+	Value string `pulumi:"value"`
+}
+
+// PowerpackWidgetTimeseriesDefinitionMarkerInput is an input type that accepts PowerpackWidgetTimeseriesDefinitionMarkerArgs and PowerpackWidgetTimeseriesDefinitionMarkerOutput values.
+// You can construct a concrete instance of `PowerpackWidgetTimeseriesDefinitionMarkerInput` via:
+//
+//	PowerpackWidgetTimeseriesDefinitionMarkerArgs{...}
+type PowerpackWidgetTimeseriesDefinitionMarkerInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetTimeseriesDefinitionMarkerOutput() PowerpackWidgetTimeseriesDefinitionMarkerOutput
+	ToPowerpackWidgetTimeseriesDefinitionMarkerOutputWithContext(context.Context) PowerpackWidgetTimeseriesDefinitionMarkerOutput
+}
+
+type PowerpackWidgetTimeseriesDefinitionMarkerArgs struct {
+	// How the marker lines are displayed, options are one of {`error`, `warning`, `info`, `ok`} combined with one of {`dashed`, `solid`, `bold`}. Example: `error dashed`.
+	DisplayType pulumi.StringPtrInput `pulumi:"displayType"`
+	// A label for the line or range.
+	Label pulumi.StringPtrInput `pulumi:"label"`
+	// A mathematical expression describing the marker, for example: `y > 1`, `-5 < y < 0`, `y = 19`.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (PowerpackWidgetTimeseriesDefinitionMarkerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionMarker)(nil)).Elem()
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionMarkerArgs) ToPowerpackWidgetTimeseriesDefinitionMarkerOutput() PowerpackWidgetTimeseriesDefinitionMarkerOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionMarkerOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionMarkerArgs) ToPowerpackWidgetTimeseriesDefinitionMarkerOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionMarkerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionMarkerOutput)
+}
+
+// PowerpackWidgetTimeseriesDefinitionMarkerArrayInput is an input type that accepts PowerpackWidgetTimeseriesDefinitionMarkerArray and PowerpackWidgetTimeseriesDefinitionMarkerArrayOutput values.
+// You can construct a concrete instance of `PowerpackWidgetTimeseriesDefinitionMarkerArrayInput` via:
+//
+//	PowerpackWidgetTimeseriesDefinitionMarkerArray{ PowerpackWidgetTimeseriesDefinitionMarkerArgs{...} }
+type PowerpackWidgetTimeseriesDefinitionMarkerArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetTimeseriesDefinitionMarkerArrayOutput() PowerpackWidgetTimeseriesDefinitionMarkerArrayOutput
+	ToPowerpackWidgetTimeseriesDefinitionMarkerArrayOutputWithContext(context.Context) PowerpackWidgetTimeseriesDefinitionMarkerArrayOutput
+}
+
+type PowerpackWidgetTimeseriesDefinitionMarkerArray []PowerpackWidgetTimeseriesDefinitionMarkerInput
+
+func (PowerpackWidgetTimeseriesDefinitionMarkerArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackWidgetTimeseriesDefinitionMarker)(nil)).Elem()
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionMarkerArray) ToPowerpackWidgetTimeseriesDefinitionMarkerArrayOutput() PowerpackWidgetTimeseriesDefinitionMarkerArrayOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionMarkerArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionMarkerArray) ToPowerpackWidgetTimeseriesDefinitionMarkerArrayOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionMarkerArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionMarkerArrayOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionMarkerOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetTimeseriesDefinitionMarkerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionMarker)(nil)).Elem()
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionMarkerOutput) ToPowerpackWidgetTimeseriesDefinitionMarkerOutput() PowerpackWidgetTimeseriesDefinitionMarkerOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionMarkerOutput) ToPowerpackWidgetTimeseriesDefinitionMarkerOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionMarkerOutput {
+	return o
+}
+
+// How the marker lines are displayed, options are one of {`error`, `warning`, `info`, `ok`} combined with one of {`dashed`, `solid`, `bold`}. Example: `error dashed`.
+func (o PowerpackWidgetTimeseriesDefinitionMarkerOutput) DisplayType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionMarker) *string { return v.DisplayType }).(pulumi.StringPtrOutput)
+}
+
+// A label for the line or range.
+func (o PowerpackWidgetTimeseriesDefinitionMarkerOutput) Label() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionMarker) *string { return v.Label }).(pulumi.StringPtrOutput)
+}
+
+// A mathematical expression describing the marker, for example: `y > 1`, `-5 < y < 0`, `y = 19`.
+func (o PowerpackWidgetTimeseriesDefinitionMarkerOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionMarker) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionMarkerArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetTimeseriesDefinitionMarkerArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackWidgetTimeseriesDefinitionMarker)(nil)).Elem()
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionMarkerArrayOutput) ToPowerpackWidgetTimeseriesDefinitionMarkerArrayOutput() PowerpackWidgetTimeseriesDefinitionMarkerArrayOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionMarkerArrayOutput) ToPowerpackWidgetTimeseriesDefinitionMarkerArrayOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionMarkerArrayOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionMarkerArrayOutput) Index(i pulumi.IntInput) PowerpackWidgetTimeseriesDefinitionMarkerOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackWidgetTimeseriesDefinitionMarker {
+		return vs[0].([]PowerpackWidgetTimeseriesDefinitionMarker)[vs[1].(int)]
+	}).(PowerpackWidgetTimeseriesDefinitionMarkerOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequest struct {
+	// The query to use for this widget.
+	ApmQuery *PowerpackWidgetTimeseriesDefinitionRequestApmQuery `pulumi:"apmQuery"`
+	// The query to use for this widget.
+	AuditQuery *PowerpackWidgetTimeseriesDefinitionRequestAuditQuery `pulumi:"auditQuery"`
+	// How to display the marker lines. Valid values are `area`, `bars`, `line`, `overlay`.
+	DisplayType *string                                             `pulumi:"displayType"`
+	Formulas    []PowerpackWidgetTimeseriesDefinitionRequestFormula `pulumi:"formulas"`
+	// The query to use for this widget.
+	LogQuery *PowerpackWidgetTimeseriesDefinitionRequestLogQuery `pulumi:"logQuery"`
+	// Used to define expression aliases. Multiple `metadata` blocks are allowed using the structure below.
+	Metadatas []PowerpackWidgetTimeseriesDefinitionRequestMetadata `pulumi:"metadatas"`
+	// The query to use for this widget.
+	NetworkQuery *PowerpackWidgetTimeseriesDefinitionRequestNetworkQuery `pulumi:"networkQuery"`
+	// A Boolean indicating whether the request uses the right or left Y-Axis.
+	OnRightYaxis *bool `pulumi:"onRightYaxis"`
+	// The process query to use in the widget. The structure of this block is described below.
+	ProcessQuery *PowerpackWidgetTimeseriesDefinitionRequestProcessQuery `pulumi:"processQuery"`
+	// The metric query to use for this widget.
+	Q       *string                                           `pulumi:"q"`
+	Queries []PowerpackWidgetTimeseriesDefinitionRequestQuery `pulumi:"queries"`
+	// The query to use for this widget.
+	RumQuery *PowerpackWidgetTimeseriesDefinitionRequestRumQuery `pulumi:"rumQuery"`
+	// The query to use for this widget.
+	SecurityQuery *PowerpackWidgetTimeseriesDefinitionRequestSecurityQuery `pulumi:"securityQuery"`
+	// The style of the widget graph. Exactly one `style` block is allowed using the structure below.
+	Style *PowerpackWidgetTimeseriesDefinitionRequestStyle `pulumi:"style"`
+}
+
+// PowerpackWidgetTimeseriesDefinitionRequestInput is an input type that accepts PowerpackWidgetTimeseriesDefinitionRequestArgs and PowerpackWidgetTimeseriesDefinitionRequestOutput values.
+// You can construct a concrete instance of `PowerpackWidgetTimeseriesDefinitionRequestInput` via:
+//
+//	PowerpackWidgetTimeseriesDefinitionRequestArgs{...}
+type PowerpackWidgetTimeseriesDefinitionRequestInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetTimeseriesDefinitionRequestOutput() PowerpackWidgetTimeseriesDefinitionRequestOutput
+	ToPowerpackWidgetTimeseriesDefinitionRequestOutputWithContext(context.Context) PowerpackWidgetTimeseriesDefinitionRequestOutput
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestArgs struct {
+	// The query to use for this widget.
+	ApmQuery PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrInput `pulumi:"apmQuery"`
+	// The query to use for this widget.
+	AuditQuery PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrInput `pulumi:"auditQuery"`
+	// How to display the marker lines. Valid values are `area`, `bars`, `line`, `overlay`.
+	DisplayType pulumi.StringPtrInput                                       `pulumi:"displayType"`
+	Formulas    PowerpackWidgetTimeseriesDefinitionRequestFormulaArrayInput `pulumi:"formulas"`
+	// The query to use for this widget.
+	LogQuery PowerpackWidgetTimeseriesDefinitionRequestLogQueryPtrInput `pulumi:"logQuery"`
+	// Used to define expression aliases. Multiple `metadata` blocks are allowed using the structure below.
+	Metadatas PowerpackWidgetTimeseriesDefinitionRequestMetadataArrayInput `pulumi:"metadatas"`
+	// The query to use for this widget.
+	NetworkQuery PowerpackWidgetTimeseriesDefinitionRequestNetworkQueryPtrInput `pulumi:"networkQuery"`
+	// A Boolean indicating whether the request uses the right or left Y-Axis.
+	OnRightYaxis pulumi.BoolPtrInput `pulumi:"onRightYaxis"`
+	// The process query to use in the widget. The structure of this block is described below.
+	ProcessQuery PowerpackWidgetTimeseriesDefinitionRequestProcessQueryPtrInput `pulumi:"processQuery"`
+	// The metric query to use for this widget.
+	Q       pulumi.StringPtrInput                                     `pulumi:"q"`
+	Queries PowerpackWidgetTimeseriesDefinitionRequestQueryArrayInput `pulumi:"queries"`
+	// The query to use for this widget.
+	RumQuery PowerpackWidgetTimeseriesDefinitionRequestRumQueryPtrInput `pulumi:"rumQuery"`
+	// The query to use for this widget.
+	SecurityQuery PowerpackWidgetTimeseriesDefinitionRequestSecurityQueryPtrInput `pulumi:"securityQuery"`
+	// The style of the widget graph. Exactly one `style` block is allowed using the structure below.
+	Style PowerpackWidgetTimeseriesDefinitionRequestStylePtrInput `pulumi:"style"`
+}
+
+func (PowerpackWidgetTimeseriesDefinitionRequestArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequest)(nil)).Elem()
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestArgs) ToPowerpackWidgetTimeseriesDefinitionRequestOutput() PowerpackWidgetTimeseriesDefinitionRequestOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionRequestOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestArgs) ToPowerpackWidgetTimeseriesDefinitionRequestOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionRequestOutput)
+}
+
+// PowerpackWidgetTimeseriesDefinitionRequestArrayInput is an input type that accepts PowerpackWidgetTimeseriesDefinitionRequestArray and PowerpackWidgetTimeseriesDefinitionRequestArrayOutput values.
+// You can construct a concrete instance of `PowerpackWidgetTimeseriesDefinitionRequestArrayInput` via:
+//
+//	PowerpackWidgetTimeseriesDefinitionRequestArray{ PowerpackWidgetTimeseriesDefinitionRequestArgs{...} }
+type PowerpackWidgetTimeseriesDefinitionRequestArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetTimeseriesDefinitionRequestArrayOutput() PowerpackWidgetTimeseriesDefinitionRequestArrayOutput
+	ToPowerpackWidgetTimeseriesDefinitionRequestArrayOutputWithContext(context.Context) PowerpackWidgetTimeseriesDefinitionRequestArrayOutput
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestArray []PowerpackWidgetTimeseriesDefinitionRequestInput
+
+func (PowerpackWidgetTimeseriesDefinitionRequestArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackWidgetTimeseriesDefinitionRequest)(nil)).Elem()
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestArray) ToPowerpackWidgetTimeseriesDefinitionRequestArrayOutput() PowerpackWidgetTimeseriesDefinitionRequestArrayOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionRequestArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestArray) ToPowerpackWidgetTimeseriesDefinitionRequestArrayOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionRequestArrayOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetTimeseriesDefinitionRequestOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequest)(nil)).Elem()
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestOutput) ToPowerpackWidgetTimeseriesDefinitionRequestOutput() PowerpackWidgetTimeseriesDefinitionRequestOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestOutput) ToPowerpackWidgetTimeseriesDefinitionRequestOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestOutput {
+	return o
+}
+
+// The query to use for this widget.
+func (o PowerpackWidgetTimeseriesDefinitionRequestOutput) ApmQuery() PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequest) *PowerpackWidgetTimeseriesDefinitionRequestApmQuery {
+		return v.ApmQuery
+	}).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput)
+}
+
+// The query to use for this widget.
+func (o PowerpackWidgetTimeseriesDefinitionRequestOutput) AuditQuery() PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequest) *PowerpackWidgetTimeseriesDefinitionRequestAuditQuery {
+		return v.AuditQuery
+	}).(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput)
+}
+
+// How to display the marker lines. Valid values are `area`, `bars`, `line`, `overlay`.
+func (o PowerpackWidgetTimeseriesDefinitionRequestOutput) DisplayType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequest) *string { return v.DisplayType }).(pulumi.StringPtrOutput)
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestOutput) Formulas() PowerpackWidgetTimeseriesDefinitionRequestFormulaArrayOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequest) []PowerpackWidgetTimeseriesDefinitionRequestFormula {
+		return v.Formulas
+	}).(PowerpackWidgetTimeseriesDefinitionRequestFormulaArrayOutput)
+}
+
+// The query to use for this widget.
+func (o PowerpackWidgetTimeseriesDefinitionRequestOutput) LogQuery() PowerpackWidgetTimeseriesDefinitionRequestLogQueryPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequest) *PowerpackWidgetTimeseriesDefinitionRequestLogQuery {
+		return v.LogQuery
+	}).(PowerpackWidgetTimeseriesDefinitionRequestLogQueryPtrOutput)
+}
+
+// Used to define expression aliases. Multiple `metadata` blocks are allowed using the structure below.
+func (o PowerpackWidgetTimeseriesDefinitionRequestOutput) Metadatas() PowerpackWidgetTimeseriesDefinitionRequestMetadataArrayOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequest) []PowerpackWidgetTimeseriesDefinitionRequestMetadata {
+		return v.Metadatas
+	}).(PowerpackWidgetTimeseriesDefinitionRequestMetadataArrayOutput)
+}
+
+// The query to use for this widget.
+func (o PowerpackWidgetTimeseriesDefinitionRequestOutput) NetworkQuery() PowerpackWidgetTimeseriesDefinitionRequestNetworkQueryPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequest) *PowerpackWidgetTimeseriesDefinitionRequestNetworkQuery {
+		return v.NetworkQuery
+	}).(PowerpackWidgetTimeseriesDefinitionRequestNetworkQueryPtrOutput)
+}
+
+// A Boolean indicating whether the request uses the right or left Y-Axis.
+func (o PowerpackWidgetTimeseriesDefinitionRequestOutput) OnRightYaxis() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequest) *bool { return v.OnRightYaxis }).(pulumi.BoolPtrOutput)
+}
+
+// The process query to use in the widget. The structure of this block is described below.
+func (o PowerpackWidgetTimeseriesDefinitionRequestOutput) ProcessQuery() PowerpackWidgetTimeseriesDefinitionRequestProcessQueryPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequest) *PowerpackWidgetTimeseriesDefinitionRequestProcessQuery {
+		return v.ProcessQuery
+	}).(PowerpackWidgetTimeseriesDefinitionRequestProcessQueryPtrOutput)
+}
+
+// The metric query to use for this widget.
+func (o PowerpackWidgetTimeseriesDefinitionRequestOutput) Q() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequest) *string { return v.Q }).(pulumi.StringPtrOutput)
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestOutput) Queries() PowerpackWidgetTimeseriesDefinitionRequestQueryArrayOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequest) []PowerpackWidgetTimeseriesDefinitionRequestQuery {
+		return v.Queries
+	}).(PowerpackWidgetTimeseriesDefinitionRequestQueryArrayOutput)
+}
+
+// The query to use for this widget.
+func (o PowerpackWidgetTimeseriesDefinitionRequestOutput) RumQuery() PowerpackWidgetTimeseriesDefinitionRequestRumQueryPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequest) *PowerpackWidgetTimeseriesDefinitionRequestRumQuery {
+		return v.RumQuery
+	}).(PowerpackWidgetTimeseriesDefinitionRequestRumQueryPtrOutput)
+}
+
+// The query to use for this widget.
+func (o PowerpackWidgetTimeseriesDefinitionRequestOutput) SecurityQuery() PowerpackWidgetTimeseriesDefinitionRequestSecurityQueryPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequest) *PowerpackWidgetTimeseriesDefinitionRequestSecurityQuery {
+		return v.SecurityQuery
+	}).(PowerpackWidgetTimeseriesDefinitionRequestSecurityQueryPtrOutput)
+}
+
+// The style of the widget graph. Exactly one `style` block is allowed using the structure below.
+func (o PowerpackWidgetTimeseriesDefinitionRequestOutput) Style() PowerpackWidgetTimeseriesDefinitionRequestStylePtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequest) *PowerpackWidgetTimeseriesDefinitionRequestStyle {
+		return v.Style
+	}).(PowerpackWidgetTimeseriesDefinitionRequestStylePtrOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetTimeseriesDefinitionRequestArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackWidgetTimeseriesDefinitionRequest)(nil)).Elem()
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestArrayOutput) ToPowerpackWidgetTimeseriesDefinitionRequestArrayOutput() PowerpackWidgetTimeseriesDefinitionRequestArrayOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestArrayOutput) ToPowerpackWidgetTimeseriesDefinitionRequestArrayOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestArrayOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestArrayOutput) Index(i pulumi.IntInput) PowerpackWidgetTimeseriesDefinitionRequestOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackWidgetTimeseriesDefinitionRequest {
+		return vs[0].([]PowerpackWidgetTimeseriesDefinitionRequest)[vs[1].(int)]
+	}).(PowerpackWidgetTimeseriesDefinitionRequestOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestApmQuery struct {
+	// `computeQuery` or `multiCompute` is required. The map keys are listed below.
+	ComputeQuery *PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQuery `pulumi:"computeQuery"`
+	// Multiple `groupBy` blocks are allowed using the structure below.
+	GroupBies []PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBy `pulumi:"groupBies"`
+	// The name of the index to query.
+	Index string `pulumi:"index"`
+	// `computeQuery` or `multiCompute` is required. Multiple `multiCompute` blocks are allowed using the structure below.
+	MultiComputes []PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiCompute `pulumi:"multiComputes"`
+	// The search query to use.
+	SearchQuery *string `pulumi:"searchQuery"`
+}
+
+// PowerpackWidgetTimeseriesDefinitionRequestApmQueryInput is an input type that accepts PowerpackWidgetTimeseriesDefinitionRequestApmQueryArgs and PowerpackWidgetTimeseriesDefinitionRequestApmQueryOutput values.
+// You can construct a concrete instance of `PowerpackWidgetTimeseriesDefinitionRequestApmQueryInput` via:
+//
+//	PowerpackWidgetTimeseriesDefinitionRequestApmQueryArgs{...}
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryOutput
+	ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryOutputWithContext(context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryOutput
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryArgs struct {
+	// `computeQuery` or `multiCompute` is required. The map keys are listed below.
+	ComputeQuery PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrInput `pulumi:"computeQuery"`
+	// Multiple `groupBy` blocks are allowed using the structure below.
+	GroupBies PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayInput `pulumi:"groupBies"`
+	// The name of the index to query.
+	Index pulumi.StringInput `pulumi:"index"`
+	// `computeQuery` or `multiCompute` is required. Multiple `multiCompute` blocks are allowed using the structure below.
+	MultiComputes PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayInput `pulumi:"multiComputes"`
+	// The search query to use.
+	SearchQuery pulumi.StringPtrInput `pulumi:"searchQuery"`
+}
+
+func (PowerpackWidgetTimeseriesDefinitionRequestApmQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestApmQuery)(nil)).Elem()
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestApmQueryArgs) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestApmQueryArgs) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryOutput)
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestApmQueryArgs) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestApmQueryArgs) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryOutput).ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutputWithContext(ctx)
+}
+
+// PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrInput is an input type that accepts PowerpackWidgetTimeseriesDefinitionRequestApmQueryArgs, PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtr and PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput values.
+// You can construct a concrete instance of `PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrInput` via:
+//
+//	        PowerpackWidgetTimeseriesDefinitionRequestApmQueryArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput
+	ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutputWithContext(context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput
+}
+
+type powerpackWidgetTimeseriesDefinitionRequestApmQueryPtrType PowerpackWidgetTimeseriesDefinitionRequestApmQueryArgs
+
+func PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtr(v *PowerpackWidgetTimeseriesDefinitionRequestApmQueryArgs) PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrInput {
+	return (*powerpackWidgetTimeseriesDefinitionRequestApmQueryPtrType)(v)
+}
+
+func (*powerpackWidgetTimeseriesDefinitionRequestApmQueryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetTimeseriesDefinitionRequestApmQuery)(nil)).Elem()
+}
+
+func (i *powerpackWidgetTimeseriesDefinitionRequestApmQueryPtrType) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackWidgetTimeseriesDefinitionRequestApmQueryPtrType) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetTimeseriesDefinitionRequestApmQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestApmQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryOutput) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryOutput) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryOutput) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput {
+	return o.ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryOutput) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackWidgetTimeseriesDefinitionRequestApmQuery) *PowerpackWidgetTimeseriesDefinitionRequestApmQuery {
+		return &v
+	}).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput)
+}
+
+// `computeQuery` or `multiCompute` is required. The map keys are listed below.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryOutput) ComputeQuery() PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestApmQuery) *PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQuery {
+		return v.ComputeQuery
+	}).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput)
+}
+
+// Multiple `groupBy` blocks are allowed using the structure below.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryOutput) GroupBies() PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestApmQuery) []PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBy {
+		return v.GroupBies
+	}).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayOutput)
+}
+
+// The name of the index to query.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryOutput) Index() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestApmQuery) string { return v.Index }).(pulumi.StringOutput)
+}
+
+// `computeQuery` or `multiCompute` is required. Multiple `multiCompute` blocks are allowed using the structure below.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryOutput) MultiComputes() PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestApmQuery) []PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiCompute {
+		return v.MultiComputes
+	}).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutput)
+}
+
+// The search query to use.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryOutput) SearchQuery() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestApmQuery) *string { return v.SearchQuery }).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetTimeseriesDefinitionRequestApmQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput) Elem() PowerpackWidgetTimeseriesDefinitionRequestApmQueryOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinitionRequestApmQuery) PowerpackWidgetTimeseriesDefinitionRequestApmQuery {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackWidgetTimeseriesDefinitionRequestApmQuery
+		return ret
+	}).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryOutput)
+}
+
+// `computeQuery` or `multiCompute` is required. The map keys are listed below.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput) ComputeQuery() PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinitionRequestApmQuery) *PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQuery {
+		if v == nil {
+			return nil
+		}
+		return v.ComputeQuery
+	}).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput)
+}
+
+// Multiple `groupBy` blocks are allowed using the structure below.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput) GroupBies() PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinitionRequestApmQuery) []PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBy {
+		if v == nil {
+			return nil
+		}
+		return v.GroupBies
+	}).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayOutput)
+}
+
+// The name of the index to query.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput) Index() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinitionRequestApmQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Index
+	}).(pulumi.StringPtrOutput)
+}
+
+// `computeQuery` or `multiCompute` is required. Multiple `multiCompute` blocks are allowed using the structure below.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput) MultiComputes() PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinitionRequestApmQuery) []PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiCompute {
+		if v == nil {
+			return nil
+		}
+		return v.MultiComputes
+	}).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutput)
+}
+
+// The search query to use.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput) SearchQuery() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinitionRequestApmQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SearchQuery
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQuery struct {
+	// The aggregation method.
+	Aggregation string `pulumi:"aggregation"`
+	// The facet name.
+	Facet *string `pulumi:"facet"`
+	// Define the time interval in seconds.
+	Interval *int `pulumi:"interval"`
+}
+
+// PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryInput is an input type that accepts PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryArgs and PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutput values.
+// You can construct a concrete instance of `PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryInput` via:
+//
+//	PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryArgs{...}
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutput
+	ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutputWithContext(context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutput
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryArgs struct {
+	// The aggregation method.
+	Aggregation pulumi.StringInput `pulumi:"aggregation"`
+	// The facet name.
+	Facet pulumi.StringPtrInput `pulumi:"facet"`
+	// Define the time interval in seconds.
+	Interval pulumi.IntPtrInput `pulumi:"interval"`
+}
+
+func (PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQuery)(nil)).Elem()
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryArgs) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryArgs) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutput)
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryArgs) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryArgs) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutput).ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutputWithContext(ctx)
+}
+
+// PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrInput is an input type that accepts PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryArgs, PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtr and PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput values.
+// You can construct a concrete instance of `PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrInput` via:
+//
+//	        PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput
+	ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutputWithContext(context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput
+}
+
+type powerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrType PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryArgs
+
+func PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtr(v *PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryArgs) PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrInput {
+	return (*powerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrType)(v)
+}
+
+func (*powerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQuery)(nil)).Elem()
+}
+
+func (i *powerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrType) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrType) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutput) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutput) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutput) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput {
+	return o.ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutput) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQuery) *PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQuery {
+		return &v
+	}).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput)
+}
+
+// The aggregation method.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutput) Aggregation() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQuery) string { return v.Aggregation }).(pulumi.StringOutput)
+}
+
+// The facet name.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutput) Facet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQuery) *string { return v.Facet }).(pulumi.StringPtrOutput)
+}
+
+// Define the time interval in seconds.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutput) Interval() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQuery) *int { return v.Interval }).(pulumi.IntPtrOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput) Elem() PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQuery) PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQuery {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQuery
+		return ret
+	}).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutput)
+}
+
+// The aggregation method.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput) Aggregation() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Aggregation
+	}).(pulumi.StringPtrOutput)
+}
+
+// The facet name.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput) Facet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Facet
+	}).(pulumi.StringPtrOutput)
+}
+
+// Define the time interval in seconds.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput) Interval() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQuery) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Interval
+	}).(pulumi.IntPtrOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBy struct {
+	// The facet name.
+	Facet *string `pulumi:"facet"`
+	// The maximum number of items in the group.
+	Limit *int `pulumi:"limit"`
+	// A list of exactly one element describing the sort query to use.
+	SortQuery *PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQuery `pulumi:"sortQuery"`
+}
+
+// PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByInput is an input type that accepts PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArgs and PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByOutput values.
+// You can construct a concrete instance of `PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByInput` via:
+//
+//	PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArgs{...}
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByOutput
+	ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByOutputWithContext(context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByOutput
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArgs struct {
+	// The facet name.
+	Facet pulumi.StringPtrInput `pulumi:"facet"`
+	// The maximum number of items in the group.
+	Limit pulumi.IntPtrInput `pulumi:"limit"`
+	// A list of exactly one element describing the sort query to use.
+	SortQuery PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrInput `pulumi:"sortQuery"`
+}
+
+func (PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBy)(nil)).Elem()
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArgs) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArgs) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByOutput)
+}
+
+// PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayInput is an input type that accepts PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArray and PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayOutput values.
+// You can construct a concrete instance of `PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayInput` via:
+//
+//	PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArray{ PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArgs{...} }
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayOutput
+	ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayOutputWithContext(context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayOutput
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArray []PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByInput
+
+func (PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBy)(nil)).Elem()
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArray) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArray) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBy)(nil)).Elem()
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByOutput) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByOutput) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByOutput {
+	return o
+}
+
+// The facet name.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByOutput) Facet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBy) *string { return v.Facet }).(pulumi.StringPtrOutput)
+}
+
+// The maximum number of items in the group.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByOutput) Limit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBy) *int { return v.Limit }).(pulumi.IntPtrOutput)
+}
+
+// A list of exactly one element describing the sort query to use.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByOutput) SortQuery() PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBy) *PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQuery {
+		return v.SortQuery
+	}).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBy)(nil)).Elem()
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayOutput) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayOutput) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayOutput) Index(i pulumi.IntInput) PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBy {
+		return vs[0].([]PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBy)[vs[1].(int)]
+	}).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQuery struct {
+	// The aggregation method.
+	Aggregation string `pulumi:"aggregation"`
+	// The facet name.
+	Facet *string `pulumi:"facet"`
+	// Widget sorting methods. Valid values are `asc`, `desc`.
+	Order string `pulumi:"order"`
+}
+
+// PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryInput is an input type that accepts PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryArgs and PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutput values.
+// You can construct a concrete instance of `PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryInput` via:
+//
+//	PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryArgs{...}
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutput
+	ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutputWithContext(context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutput
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryArgs struct {
+	// The aggregation method.
+	Aggregation pulumi.StringInput `pulumi:"aggregation"`
+	// The facet name.
+	Facet pulumi.StringPtrInput `pulumi:"facet"`
+	// Widget sorting methods. Valid values are `asc`, `desc`.
+	Order pulumi.StringInput `pulumi:"order"`
+}
+
+func (PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQuery)(nil)).Elem()
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryArgs) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryArgs) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutput)
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryArgs) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryArgs) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutput).ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutputWithContext(ctx)
+}
+
+// PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrInput is an input type that accepts PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryArgs, PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtr and PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput values.
+// You can construct a concrete instance of `PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrInput` via:
+//
+//	        PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput
+	ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutputWithContext(context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput
+}
+
+type powerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrType PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryArgs
+
+func PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtr(v *PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryArgs) PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrInput {
+	return (*powerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrType)(v)
+}
+
+func (*powerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQuery)(nil)).Elem()
+}
+
+func (i *powerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrType) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrType) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutput) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutput) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutput) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput {
+	return o.ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutput) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQuery) *PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQuery {
+		return &v
+	}).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput)
+}
+
+// The aggregation method.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutput) Aggregation() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQuery) string {
+		return v.Aggregation
+	}).(pulumi.StringOutput)
+}
+
+// The facet name.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutput) Facet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQuery) *string { return v.Facet }).(pulumi.StringPtrOutput)
+}
+
+// Widget sorting methods. Valid values are `asc`, `desc`.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutput) Order() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQuery) string { return v.Order }).(pulumi.StringOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQuery)(nil)).Elem()
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput) Elem() PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQuery) PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQuery {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQuery
+		return ret
+	}).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutput)
+}
+
+// The aggregation method.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput) Aggregation() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Aggregation
+	}).(pulumi.StringPtrOutput)
+}
+
+// The facet name.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput) Facet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Facet
+	}).(pulumi.StringPtrOutput)
+}
+
+// Widget sorting methods. Valid values are `asc`, `desc`.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput) Order() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Order
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiCompute struct {
+	// The aggregation method.
+	Aggregation string `pulumi:"aggregation"`
+	// The facet name.
+	Facet *string `pulumi:"facet"`
+	// Define the time interval in seconds.
+	Interval *int `pulumi:"interval"`
+}
+
+// PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeInput is an input type that accepts PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArgs and PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutput values.
+// You can construct a concrete instance of `PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeInput` via:
+//
+//	PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArgs{...}
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutput
+	ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutputWithContext(context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutput
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArgs struct {
+	// The aggregation method.
+	Aggregation pulumi.StringInput `pulumi:"aggregation"`
+	// The facet name.
+	Facet pulumi.StringPtrInput `pulumi:"facet"`
+	// Define the time interval in seconds.
+	Interval pulumi.IntPtrInput `pulumi:"interval"`
+}
+
+func (PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiCompute)(nil)).Elem()
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArgs) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArgs) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutput)
+}
+
+// PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayInput is an input type that accepts PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArray and PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutput values.
+// You can construct a concrete instance of `PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayInput` via:
+//
+//	PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArray{ PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArgs{...} }
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutput
+	ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutputWithContext(context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutput
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArray []PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeInput
+
+func (PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiCompute)(nil)).Elem()
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArray) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutput {
+	return i.ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArray) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiCompute)(nil)).Elem()
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutput) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutput) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutput {
+	return o
+}
+
+// The aggregation method.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutput) Aggregation() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiCompute) string { return v.Aggregation }).(pulumi.StringOutput)
+}
+
+// The facet name.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutput) Facet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiCompute) *string { return v.Facet }).(pulumi.StringPtrOutput)
+}
+
+// Define the time interval in seconds.
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutput) Interval() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiCompute) *int { return v.Interval }).(pulumi.IntPtrOutput)
+}
+
+type PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiCompute)(nil)).Elem()
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutput) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutput() PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutput) ToPowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutputWithContext(ctx context.Context) PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutput {
+	return o
+}
+
+func (o PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutput) Index(i pulumi.IntInput) PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiCompute {
+		return vs[0].([]PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiCompute)[vs[1].(int)]
+	}).(PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutput)
+}
+
 type PowerpackWidgetTimeseriesDefinitionRequestAuditQuery struct {
 	// `computeQuery` or `multiCompute` is required. The map keys are listed below.
 	ComputeQuery *PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQuery `pulumi:"computeQuery"`
@@ -28791,7 +34905,7 @@ func (o SecurityFindingsDefaultInboxRuleRulePtrOutput) Query() pulumi.StringPtrO
 }
 
 type SecurityFindingsDueDateRuleAction struct {
-	// A list of severity-to-due-date mappings. Each severity may appear at most once.
+	// A list of severity-to-due-date mappings. Each severity may appear at most once. The rule only matches findings whose severity is listed here.
 	DueDaysPerSeverities []SecurityFindingsDueDateRuleActionDueDaysPerSeverity `pulumi:"dueDaysPerSeverities"`
 	// The reference point from which the due date is calculated. When `fixAvailable` is selected but not applicable to the finding type, `firstSeen` is used instead. Valid values are `firstSeen`, `fixAvailable`.
 	DueFrom string `pulumi:"dueFrom"`
@@ -28811,7 +34925,7 @@ type SecurityFindingsDueDateRuleActionInput interface {
 }
 
 type SecurityFindingsDueDateRuleActionArgs struct {
-	// A list of severity-to-due-date mappings. Each severity may appear at most once.
+	// A list of severity-to-due-date mappings. Each severity may appear at most once. The rule only matches findings whose severity is listed here.
 	DueDaysPerSeverities SecurityFindingsDueDateRuleActionDueDaysPerSeverityArrayInput `pulumi:"dueDaysPerSeverities"`
 	// The reference point from which the due date is calculated. When `fixAvailable` is selected but not applicable to the finding type, `firstSeen` is used instead. Valid values are `firstSeen`, `fixAvailable`.
 	DueFrom pulumi.StringInput `pulumi:"dueFrom"`
@@ -28896,7 +35010,7 @@ func (o SecurityFindingsDueDateRuleActionOutput) ToSecurityFindingsDueDateRuleAc
 	}).(SecurityFindingsDueDateRuleActionPtrOutput)
 }
 
-// A list of severity-to-due-date mappings. Each severity may appear at most once.
+// A list of severity-to-due-date mappings. Each severity may appear at most once. The rule only matches findings whose severity is listed here.
 func (o SecurityFindingsDueDateRuleActionOutput) DueDaysPerSeverities() SecurityFindingsDueDateRuleActionDueDaysPerSeverityArrayOutput {
 	return o.ApplyT(func(v SecurityFindingsDueDateRuleAction) []SecurityFindingsDueDateRuleActionDueDaysPerSeverity {
 		return v.DueDaysPerSeverities
@@ -28937,7 +35051,7 @@ func (o SecurityFindingsDueDateRuleActionPtrOutput) Elem() SecurityFindingsDueDa
 	}).(SecurityFindingsDueDateRuleActionOutput)
 }
 
-// A list of severity-to-due-date mappings. Each severity may appear at most once.
+// A list of severity-to-due-date mappings. Each severity may appear at most once. The rule only matches findings whose severity is listed here.
 func (o SecurityFindingsDueDateRuleActionPtrOutput) DueDaysPerSeverities() SecurityFindingsDueDateRuleActionDueDaysPerSeverityArrayOutput {
 	return o.ApplyT(func(v *SecurityFindingsDueDateRuleAction) []SecurityFindingsDueDateRuleActionDueDaysPerSeverity {
 		if v == nil {
@@ -28968,7 +35082,7 @@ func (o SecurityFindingsDueDateRuleActionPtrOutput) ReasonDescription() pulumi.S
 }
 
 type SecurityFindingsDueDateRuleActionDueDaysPerSeverity struct {
-	// The number of days from the reference point until the finding is due.
+	// The number of days from the reference point until the finding is due. Value must be between 1 and 365.
 	DueInDays int `pulumi:"dueInDays"`
 	// A severity level used to configure due date thresholds. Valid values are `critical`, `high`, `medium`, `low`, `info`, `none`, `unknown`.
 	Severity string `pulumi:"severity"`
@@ -28986,7 +35100,7 @@ type SecurityFindingsDueDateRuleActionDueDaysPerSeverityInput interface {
 }
 
 type SecurityFindingsDueDateRuleActionDueDaysPerSeverityArgs struct {
-	// The number of days from the reference point until the finding is due.
+	// The number of days from the reference point until the finding is due. Value must be between 1 and 365.
 	DueInDays pulumi.IntInput `pulumi:"dueInDays"`
 	// A severity level used to configure due date thresholds. Valid values are `critical`, `high`, `medium`, `low`, `info`, `none`, `unknown`.
 	Severity pulumi.StringInput `pulumi:"severity"`
@@ -29043,7 +35157,7 @@ func (o SecurityFindingsDueDateRuleActionDueDaysPerSeverityOutput) ToSecurityFin
 	return o
 }
 
-// The number of days from the reference point until the finding is due.
+// The number of days from the reference point until the finding is due. Value must be between 1 and 365.
 func (o SecurityFindingsDueDateRuleActionDueDaysPerSeverityOutput) DueInDays() pulumi.IntOutput {
 	return o.ApplyT(func(v SecurityFindingsDueDateRuleActionDueDaysPerSeverity) int { return v.DueInDays }).(pulumi.IntOutput)
 }
@@ -29074,7 +35188,7 @@ func (o SecurityFindingsDueDateRuleActionDueDaysPerSeverityArrayOutput) Index(i 
 }
 
 type SecurityFindingsDueDateRuleRule struct {
-	// The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+	// The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
 	FindingTypes []string `pulumi:"findingTypes"`
 	// A search query to further filter the findings matched by this rule. The `@workflow.*` namespace and `@status` fields are not permitted. For a reference of available fields, see the [Security Findings schema documentation](https://docs.datadoghq.com/security/guide/findings-schema/).
 	Query *string `pulumi:"query"`
@@ -29092,7 +35206,7 @@ type SecurityFindingsDueDateRuleRuleInput interface {
 }
 
 type SecurityFindingsDueDateRuleRuleArgs struct {
-	// The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+	// The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
 	FindingTypes pulumi.StringArrayInput `pulumi:"findingTypes"`
 	// A search query to further filter the findings matched by this rule. The `@workflow.*` namespace and `@status` fields are not permitted. For a reference of available fields, see the [Security Findings schema documentation](https://docs.datadoghq.com/security/guide/findings-schema/).
 	Query pulumi.StringPtrInput `pulumi:"query"`
@@ -29175,7 +35289,7 @@ func (o SecurityFindingsDueDateRuleRuleOutput) ToSecurityFindingsDueDateRuleRule
 	}).(SecurityFindingsDueDateRuleRulePtrOutput)
 }
 
-// The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+// The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
 func (o SecurityFindingsDueDateRuleRuleOutput) FindingTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v SecurityFindingsDueDateRuleRule) []string { return v.FindingTypes }).(pulumi.StringArrayOutput)
 }
@@ -29209,7 +35323,7 @@ func (o SecurityFindingsDueDateRuleRulePtrOutput) Elem() SecurityFindingsDueDate
 	}).(SecurityFindingsDueDateRuleRuleOutput)
 }
 
-// The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+// The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
 func (o SecurityFindingsDueDateRuleRulePtrOutput) FindingTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *SecurityFindingsDueDateRuleRule) []string {
 		if v == nil {
@@ -29367,7 +35481,7 @@ func (o SecurityFindingsInboxRuleActionPtrOutput) Description() pulumi.StringPtr
 }
 
 type SecurityFindingsInboxRuleRule struct {
-	// The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+	// The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
 	FindingTypes []string `pulumi:"findingTypes"`
 	// A search query to further filter the findings matched by this rule. The `@workflow.*` namespace and `@status` fields are not permitted. For a reference of available fields, see the [Security Findings schema documentation](https://docs.datadoghq.com/security/guide/findings-schema/).
 	Query *string `pulumi:"query"`
@@ -29385,7 +35499,7 @@ type SecurityFindingsInboxRuleRuleInput interface {
 }
 
 type SecurityFindingsInboxRuleRuleArgs struct {
-	// The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+	// The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
 	FindingTypes pulumi.StringArrayInput `pulumi:"findingTypes"`
 	// A search query to further filter the findings matched by this rule. The `@workflow.*` namespace and `@status` fields are not permitted. For a reference of available fields, see the [Security Findings schema documentation](https://docs.datadoghq.com/security/guide/findings-schema/).
 	Query pulumi.StringPtrInput `pulumi:"query"`
@@ -29468,7 +35582,7 @@ func (o SecurityFindingsInboxRuleRuleOutput) ToSecurityFindingsInboxRuleRulePtrO
 	}).(SecurityFindingsInboxRuleRulePtrOutput)
 }
 
-// The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+// The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
 func (o SecurityFindingsInboxRuleRuleOutput) FindingTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v SecurityFindingsInboxRuleRule) []string { return v.FindingTypes }).(pulumi.StringArrayOutput)
 }
@@ -29502,7 +35616,7 @@ func (o SecurityFindingsInboxRuleRulePtrOutput) Elem() SecurityFindingsInboxRule
 	}).(SecurityFindingsInboxRuleRuleOutput)
 }
 
-// The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+// The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
 func (o SecurityFindingsInboxRuleRulePtrOutput) FindingTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *SecurityFindingsInboxRuleRule) []string {
 		if v == nil {
@@ -29523,7 +35637,7 @@ func (o SecurityFindingsInboxRuleRulePtrOutput) Query() pulumi.StringPtrOutput {
 }
 
 type SecurityFindingsMuteRuleAction struct {
-	// The Unix timestamp in milliseconds at which the mute expires. If omitted, the mute does not expire.
+	// The Unix timestamp in milliseconds (UTC) at which the mute expires. It must be in the future. If omitted, the mute does not expire.
 	ExpireAt *int `pulumi:"expireAt"`
 	// The reason for muting a security finding. Valid values are `duplicate`, `falsePositive`, `noFix`, `other`, `pendingFix`, `riskAccepted`.
 	Reason string `pulumi:"reason"`
@@ -29543,7 +35657,7 @@ type SecurityFindingsMuteRuleActionInput interface {
 }
 
 type SecurityFindingsMuteRuleActionArgs struct {
-	// The Unix timestamp in milliseconds at which the mute expires. If omitted, the mute does not expire.
+	// The Unix timestamp in milliseconds (UTC) at which the mute expires. It must be in the future. If omitted, the mute does not expire.
 	ExpireAt pulumi.IntPtrInput `pulumi:"expireAt"`
 	// The reason for muting a security finding. Valid values are `duplicate`, `falsePositive`, `noFix`, `other`, `pendingFix`, `riskAccepted`.
 	Reason pulumi.StringInput `pulumi:"reason"`
@@ -29628,7 +35742,7 @@ func (o SecurityFindingsMuteRuleActionOutput) ToSecurityFindingsMuteRuleActionPt
 	}).(SecurityFindingsMuteRuleActionPtrOutput)
 }
 
-// The Unix timestamp in milliseconds at which the mute expires. If omitted, the mute does not expire.
+// The Unix timestamp in milliseconds (UTC) at which the mute expires. It must be in the future. If omitted, the mute does not expire.
 func (o SecurityFindingsMuteRuleActionOutput) ExpireAt() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v SecurityFindingsMuteRuleAction) *int { return v.ExpireAt }).(pulumi.IntPtrOutput)
 }
@@ -29667,7 +35781,7 @@ func (o SecurityFindingsMuteRuleActionPtrOutput) Elem() SecurityFindingsMuteRule
 	}).(SecurityFindingsMuteRuleActionOutput)
 }
 
-// The Unix timestamp in milliseconds at which the mute expires. If omitted, the mute does not expire.
+// The Unix timestamp in milliseconds (UTC) at which the mute expires. It must be in the future. If omitted, the mute does not expire.
 func (o SecurityFindingsMuteRuleActionPtrOutput) ExpireAt() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *SecurityFindingsMuteRuleAction) *int {
 		if v == nil {
@@ -29698,7 +35812,7 @@ func (o SecurityFindingsMuteRuleActionPtrOutput) ReasonDescription() pulumi.Stri
 }
 
 type SecurityFindingsMuteRuleRule struct {
-	// The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+	// The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
 	FindingTypes []string `pulumi:"findingTypes"`
 	// A search query to further filter the findings matched by this rule. The `@workflow.*` namespace and `@status` fields are not permitted. For a reference of available fields, see the [Security Findings schema documentation](https://docs.datadoghq.com/security/guide/findings-schema/).
 	Query *string `pulumi:"query"`
@@ -29716,7 +35830,7 @@ type SecurityFindingsMuteRuleRuleInput interface {
 }
 
 type SecurityFindingsMuteRuleRuleArgs struct {
-	// The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+	// The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
 	FindingTypes pulumi.StringArrayInput `pulumi:"findingTypes"`
 	// A search query to further filter the findings matched by this rule. The `@workflow.*` namespace and `@status` fields are not permitted. For a reference of available fields, see the [Security Findings schema documentation](https://docs.datadoghq.com/security/guide/findings-schema/).
 	Query pulumi.StringPtrInput `pulumi:"query"`
@@ -29799,7 +35913,7 @@ func (o SecurityFindingsMuteRuleRuleOutput) ToSecurityFindingsMuteRuleRulePtrOut
 	}).(SecurityFindingsMuteRuleRulePtrOutput)
 }
 
-// The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+// The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
 func (o SecurityFindingsMuteRuleRuleOutput) FindingTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v SecurityFindingsMuteRuleRule) []string { return v.FindingTypes }).(pulumi.StringArrayOutput)
 }
@@ -29833,7 +35947,7 @@ func (o SecurityFindingsMuteRuleRulePtrOutput) Elem() SecurityFindingsMuteRuleRu
 	}).(SecurityFindingsMuteRuleRuleOutput)
 }
 
-// The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+// The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
 func (o SecurityFindingsMuteRuleRulePtrOutput) FindingTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *SecurityFindingsMuteRuleRule) []string {
 		if v == nil {
@@ -29853,10 +35967,790 @@ func (o SecurityFindingsMuteRuleRulePtrOutput) Query() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type SecurityFindingsNotificationRuleAggregation struct {
+	// The time window in milliseconds during which new findings are grouped into one notification. `0` sends one notification per new finding. Any other value must be between `1800000` (30 minutes) and `1209600000` (14 days), both bounds included; values between `1` and `1799999` are not supported. Must be `0` when the routing mode is `dynamic`.
+	Window int `pulumi:"window"`
+}
+
+// SecurityFindingsNotificationRuleAggregationInput is an input type that accepts SecurityFindingsNotificationRuleAggregationArgs and SecurityFindingsNotificationRuleAggregationOutput values.
+// You can construct a concrete instance of `SecurityFindingsNotificationRuleAggregationInput` via:
+//
+//	SecurityFindingsNotificationRuleAggregationArgs{...}
+type SecurityFindingsNotificationRuleAggregationInput interface {
+	pulumi.Input
+
+	ToSecurityFindingsNotificationRuleAggregationOutput() SecurityFindingsNotificationRuleAggregationOutput
+	ToSecurityFindingsNotificationRuleAggregationOutputWithContext(context.Context) SecurityFindingsNotificationRuleAggregationOutput
+}
+
+type SecurityFindingsNotificationRuleAggregationArgs struct {
+	// The time window in milliseconds during which new findings are grouped into one notification. `0` sends one notification per new finding. Any other value must be between `1800000` (30 minutes) and `1209600000` (14 days), both bounds included; values between `1` and `1799999` are not supported. Must be `0` when the routing mode is `dynamic`.
+	Window pulumi.IntInput `pulumi:"window"`
+}
+
+func (SecurityFindingsNotificationRuleAggregationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityFindingsNotificationRuleAggregation)(nil)).Elem()
+}
+
+func (i SecurityFindingsNotificationRuleAggregationArgs) ToSecurityFindingsNotificationRuleAggregationOutput() SecurityFindingsNotificationRuleAggregationOutput {
+	return i.ToSecurityFindingsNotificationRuleAggregationOutputWithContext(context.Background())
+}
+
+func (i SecurityFindingsNotificationRuleAggregationArgs) ToSecurityFindingsNotificationRuleAggregationOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleAggregationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityFindingsNotificationRuleAggregationOutput)
+}
+
+func (i SecurityFindingsNotificationRuleAggregationArgs) ToSecurityFindingsNotificationRuleAggregationPtrOutput() SecurityFindingsNotificationRuleAggregationPtrOutput {
+	return i.ToSecurityFindingsNotificationRuleAggregationPtrOutputWithContext(context.Background())
+}
+
+func (i SecurityFindingsNotificationRuleAggregationArgs) ToSecurityFindingsNotificationRuleAggregationPtrOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleAggregationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityFindingsNotificationRuleAggregationOutput).ToSecurityFindingsNotificationRuleAggregationPtrOutputWithContext(ctx)
+}
+
+// SecurityFindingsNotificationRuleAggregationPtrInput is an input type that accepts SecurityFindingsNotificationRuleAggregationArgs, SecurityFindingsNotificationRuleAggregationPtr and SecurityFindingsNotificationRuleAggregationPtrOutput values.
+// You can construct a concrete instance of `SecurityFindingsNotificationRuleAggregationPtrInput` via:
+//
+//	        SecurityFindingsNotificationRuleAggregationArgs{...}
+//
+//	or:
+//
+//	        nil
+type SecurityFindingsNotificationRuleAggregationPtrInput interface {
+	pulumi.Input
+
+	ToSecurityFindingsNotificationRuleAggregationPtrOutput() SecurityFindingsNotificationRuleAggregationPtrOutput
+	ToSecurityFindingsNotificationRuleAggregationPtrOutputWithContext(context.Context) SecurityFindingsNotificationRuleAggregationPtrOutput
+}
+
+type securityFindingsNotificationRuleAggregationPtrType SecurityFindingsNotificationRuleAggregationArgs
+
+func SecurityFindingsNotificationRuleAggregationPtr(v *SecurityFindingsNotificationRuleAggregationArgs) SecurityFindingsNotificationRuleAggregationPtrInput {
+	return (*securityFindingsNotificationRuleAggregationPtrType)(v)
+}
+
+func (*securityFindingsNotificationRuleAggregationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityFindingsNotificationRuleAggregation)(nil)).Elem()
+}
+
+func (i *securityFindingsNotificationRuleAggregationPtrType) ToSecurityFindingsNotificationRuleAggregationPtrOutput() SecurityFindingsNotificationRuleAggregationPtrOutput {
+	return i.ToSecurityFindingsNotificationRuleAggregationPtrOutputWithContext(context.Background())
+}
+
+func (i *securityFindingsNotificationRuleAggregationPtrType) ToSecurityFindingsNotificationRuleAggregationPtrOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleAggregationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityFindingsNotificationRuleAggregationPtrOutput)
+}
+
+type SecurityFindingsNotificationRuleAggregationOutput struct{ *pulumi.OutputState }
+
+func (SecurityFindingsNotificationRuleAggregationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityFindingsNotificationRuleAggregation)(nil)).Elem()
+}
+
+func (o SecurityFindingsNotificationRuleAggregationOutput) ToSecurityFindingsNotificationRuleAggregationOutput() SecurityFindingsNotificationRuleAggregationOutput {
+	return o
+}
+
+func (o SecurityFindingsNotificationRuleAggregationOutput) ToSecurityFindingsNotificationRuleAggregationOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleAggregationOutput {
+	return o
+}
+
+func (o SecurityFindingsNotificationRuleAggregationOutput) ToSecurityFindingsNotificationRuleAggregationPtrOutput() SecurityFindingsNotificationRuleAggregationPtrOutput {
+	return o.ToSecurityFindingsNotificationRuleAggregationPtrOutputWithContext(context.Background())
+}
+
+func (o SecurityFindingsNotificationRuleAggregationOutput) ToSecurityFindingsNotificationRuleAggregationPtrOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleAggregationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecurityFindingsNotificationRuleAggregation) *SecurityFindingsNotificationRuleAggregation {
+		return &v
+	}).(SecurityFindingsNotificationRuleAggregationPtrOutput)
+}
+
+// The time window in milliseconds during which new findings are grouped into one notification. `0` sends one notification per new finding. Any other value must be between `1800000` (30 minutes) and `1209600000` (14 days), both bounds included; values between `1` and `1799999` are not supported. Must be `0` when the routing mode is `dynamic`.
+func (o SecurityFindingsNotificationRuleAggregationOutput) Window() pulumi.IntOutput {
+	return o.ApplyT(func(v SecurityFindingsNotificationRuleAggregation) int { return v.Window }).(pulumi.IntOutput)
+}
+
+type SecurityFindingsNotificationRuleAggregationPtrOutput struct{ *pulumi.OutputState }
+
+func (SecurityFindingsNotificationRuleAggregationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityFindingsNotificationRuleAggregation)(nil)).Elem()
+}
+
+func (o SecurityFindingsNotificationRuleAggregationPtrOutput) ToSecurityFindingsNotificationRuleAggregationPtrOutput() SecurityFindingsNotificationRuleAggregationPtrOutput {
+	return o
+}
+
+func (o SecurityFindingsNotificationRuleAggregationPtrOutput) ToSecurityFindingsNotificationRuleAggregationPtrOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleAggregationPtrOutput {
+	return o
+}
+
+func (o SecurityFindingsNotificationRuleAggregationPtrOutput) Elem() SecurityFindingsNotificationRuleAggregationOutput {
+	return o.ApplyT(func(v *SecurityFindingsNotificationRuleAggregation) SecurityFindingsNotificationRuleAggregation {
+		if v != nil {
+			return *v
+		}
+		var ret SecurityFindingsNotificationRuleAggregation
+		return ret
+	}).(SecurityFindingsNotificationRuleAggregationOutput)
+}
+
+// The time window in milliseconds during which new findings are grouped into one notification. `0` sends one notification per new finding. Any other value must be between `1800000` (30 minutes) and `1209600000` (14 days), both bounds included; values between `1` and `1799999` are not supported. Must be `0` when the routing mode is `dynamic`.
+func (o SecurityFindingsNotificationRuleAggregationPtrOutput) Window() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *SecurityFindingsNotificationRuleAggregation) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.Window
+	}).(pulumi.IntPtrOutput)
+}
+
+type SecurityFindingsNotificationRuleCreatedBy struct {
+	// The user's identifier.
+	Id *string `pulumi:"id"`
+	// The user's name.
+	Name *string `pulumi:"name"`
+}
+
+// SecurityFindingsNotificationRuleCreatedByInput is an input type that accepts SecurityFindingsNotificationRuleCreatedByArgs and SecurityFindingsNotificationRuleCreatedByOutput values.
+// You can construct a concrete instance of `SecurityFindingsNotificationRuleCreatedByInput` via:
+//
+//	SecurityFindingsNotificationRuleCreatedByArgs{...}
+type SecurityFindingsNotificationRuleCreatedByInput interface {
+	pulumi.Input
+
+	ToSecurityFindingsNotificationRuleCreatedByOutput() SecurityFindingsNotificationRuleCreatedByOutput
+	ToSecurityFindingsNotificationRuleCreatedByOutputWithContext(context.Context) SecurityFindingsNotificationRuleCreatedByOutput
+}
+
+type SecurityFindingsNotificationRuleCreatedByArgs struct {
+	// The user's identifier.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// The user's name.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+}
+
+func (SecurityFindingsNotificationRuleCreatedByArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityFindingsNotificationRuleCreatedBy)(nil)).Elem()
+}
+
+func (i SecurityFindingsNotificationRuleCreatedByArgs) ToSecurityFindingsNotificationRuleCreatedByOutput() SecurityFindingsNotificationRuleCreatedByOutput {
+	return i.ToSecurityFindingsNotificationRuleCreatedByOutputWithContext(context.Background())
+}
+
+func (i SecurityFindingsNotificationRuleCreatedByArgs) ToSecurityFindingsNotificationRuleCreatedByOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleCreatedByOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityFindingsNotificationRuleCreatedByOutput)
+}
+
+func (i SecurityFindingsNotificationRuleCreatedByArgs) ToSecurityFindingsNotificationRuleCreatedByPtrOutput() SecurityFindingsNotificationRuleCreatedByPtrOutput {
+	return i.ToSecurityFindingsNotificationRuleCreatedByPtrOutputWithContext(context.Background())
+}
+
+func (i SecurityFindingsNotificationRuleCreatedByArgs) ToSecurityFindingsNotificationRuleCreatedByPtrOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleCreatedByPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityFindingsNotificationRuleCreatedByOutput).ToSecurityFindingsNotificationRuleCreatedByPtrOutputWithContext(ctx)
+}
+
+// SecurityFindingsNotificationRuleCreatedByPtrInput is an input type that accepts SecurityFindingsNotificationRuleCreatedByArgs, SecurityFindingsNotificationRuleCreatedByPtr and SecurityFindingsNotificationRuleCreatedByPtrOutput values.
+// You can construct a concrete instance of `SecurityFindingsNotificationRuleCreatedByPtrInput` via:
+//
+//	        SecurityFindingsNotificationRuleCreatedByArgs{...}
+//
+//	or:
+//
+//	        nil
+type SecurityFindingsNotificationRuleCreatedByPtrInput interface {
+	pulumi.Input
+
+	ToSecurityFindingsNotificationRuleCreatedByPtrOutput() SecurityFindingsNotificationRuleCreatedByPtrOutput
+	ToSecurityFindingsNotificationRuleCreatedByPtrOutputWithContext(context.Context) SecurityFindingsNotificationRuleCreatedByPtrOutput
+}
+
+type securityFindingsNotificationRuleCreatedByPtrType SecurityFindingsNotificationRuleCreatedByArgs
+
+func SecurityFindingsNotificationRuleCreatedByPtr(v *SecurityFindingsNotificationRuleCreatedByArgs) SecurityFindingsNotificationRuleCreatedByPtrInput {
+	return (*securityFindingsNotificationRuleCreatedByPtrType)(v)
+}
+
+func (*securityFindingsNotificationRuleCreatedByPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityFindingsNotificationRuleCreatedBy)(nil)).Elem()
+}
+
+func (i *securityFindingsNotificationRuleCreatedByPtrType) ToSecurityFindingsNotificationRuleCreatedByPtrOutput() SecurityFindingsNotificationRuleCreatedByPtrOutput {
+	return i.ToSecurityFindingsNotificationRuleCreatedByPtrOutputWithContext(context.Background())
+}
+
+func (i *securityFindingsNotificationRuleCreatedByPtrType) ToSecurityFindingsNotificationRuleCreatedByPtrOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleCreatedByPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityFindingsNotificationRuleCreatedByPtrOutput)
+}
+
+type SecurityFindingsNotificationRuleCreatedByOutput struct{ *pulumi.OutputState }
+
+func (SecurityFindingsNotificationRuleCreatedByOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityFindingsNotificationRuleCreatedBy)(nil)).Elem()
+}
+
+func (o SecurityFindingsNotificationRuleCreatedByOutput) ToSecurityFindingsNotificationRuleCreatedByOutput() SecurityFindingsNotificationRuleCreatedByOutput {
+	return o
+}
+
+func (o SecurityFindingsNotificationRuleCreatedByOutput) ToSecurityFindingsNotificationRuleCreatedByOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleCreatedByOutput {
+	return o
+}
+
+func (o SecurityFindingsNotificationRuleCreatedByOutput) ToSecurityFindingsNotificationRuleCreatedByPtrOutput() SecurityFindingsNotificationRuleCreatedByPtrOutput {
+	return o.ToSecurityFindingsNotificationRuleCreatedByPtrOutputWithContext(context.Background())
+}
+
+func (o SecurityFindingsNotificationRuleCreatedByOutput) ToSecurityFindingsNotificationRuleCreatedByPtrOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleCreatedByPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecurityFindingsNotificationRuleCreatedBy) *SecurityFindingsNotificationRuleCreatedBy {
+		return &v
+	}).(SecurityFindingsNotificationRuleCreatedByPtrOutput)
+}
+
+// The user's identifier.
+func (o SecurityFindingsNotificationRuleCreatedByOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityFindingsNotificationRuleCreatedBy) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// The user's name.
+func (o SecurityFindingsNotificationRuleCreatedByOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityFindingsNotificationRuleCreatedBy) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+type SecurityFindingsNotificationRuleCreatedByPtrOutput struct{ *pulumi.OutputState }
+
+func (SecurityFindingsNotificationRuleCreatedByPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityFindingsNotificationRuleCreatedBy)(nil)).Elem()
+}
+
+func (o SecurityFindingsNotificationRuleCreatedByPtrOutput) ToSecurityFindingsNotificationRuleCreatedByPtrOutput() SecurityFindingsNotificationRuleCreatedByPtrOutput {
+	return o
+}
+
+func (o SecurityFindingsNotificationRuleCreatedByPtrOutput) ToSecurityFindingsNotificationRuleCreatedByPtrOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleCreatedByPtrOutput {
+	return o
+}
+
+func (o SecurityFindingsNotificationRuleCreatedByPtrOutput) Elem() SecurityFindingsNotificationRuleCreatedByOutput {
+	return o.ApplyT(func(v *SecurityFindingsNotificationRuleCreatedBy) SecurityFindingsNotificationRuleCreatedBy {
+		if v != nil {
+			return *v
+		}
+		var ret SecurityFindingsNotificationRuleCreatedBy
+		return ret
+	}).(SecurityFindingsNotificationRuleCreatedByOutput)
+}
+
+// The user's identifier.
+func (o SecurityFindingsNotificationRuleCreatedByPtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityFindingsNotificationRuleCreatedBy) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// The user's name.
+func (o SecurityFindingsNotificationRuleCreatedByPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityFindingsNotificationRuleCreatedBy) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+type SecurityFindingsNotificationRuleModifiedBy struct {
+	// The user's identifier.
+	Id *string `pulumi:"id"`
+	// The user's name.
+	Name *string `pulumi:"name"`
+}
+
+// SecurityFindingsNotificationRuleModifiedByInput is an input type that accepts SecurityFindingsNotificationRuleModifiedByArgs and SecurityFindingsNotificationRuleModifiedByOutput values.
+// You can construct a concrete instance of `SecurityFindingsNotificationRuleModifiedByInput` via:
+//
+//	SecurityFindingsNotificationRuleModifiedByArgs{...}
+type SecurityFindingsNotificationRuleModifiedByInput interface {
+	pulumi.Input
+
+	ToSecurityFindingsNotificationRuleModifiedByOutput() SecurityFindingsNotificationRuleModifiedByOutput
+	ToSecurityFindingsNotificationRuleModifiedByOutputWithContext(context.Context) SecurityFindingsNotificationRuleModifiedByOutput
+}
+
+type SecurityFindingsNotificationRuleModifiedByArgs struct {
+	// The user's identifier.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// The user's name.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+}
+
+func (SecurityFindingsNotificationRuleModifiedByArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityFindingsNotificationRuleModifiedBy)(nil)).Elem()
+}
+
+func (i SecurityFindingsNotificationRuleModifiedByArgs) ToSecurityFindingsNotificationRuleModifiedByOutput() SecurityFindingsNotificationRuleModifiedByOutput {
+	return i.ToSecurityFindingsNotificationRuleModifiedByOutputWithContext(context.Background())
+}
+
+func (i SecurityFindingsNotificationRuleModifiedByArgs) ToSecurityFindingsNotificationRuleModifiedByOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleModifiedByOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityFindingsNotificationRuleModifiedByOutput)
+}
+
+func (i SecurityFindingsNotificationRuleModifiedByArgs) ToSecurityFindingsNotificationRuleModifiedByPtrOutput() SecurityFindingsNotificationRuleModifiedByPtrOutput {
+	return i.ToSecurityFindingsNotificationRuleModifiedByPtrOutputWithContext(context.Background())
+}
+
+func (i SecurityFindingsNotificationRuleModifiedByArgs) ToSecurityFindingsNotificationRuleModifiedByPtrOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleModifiedByPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityFindingsNotificationRuleModifiedByOutput).ToSecurityFindingsNotificationRuleModifiedByPtrOutputWithContext(ctx)
+}
+
+// SecurityFindingsNotificationRuleModifiedByPtrInput is an input type that accepts SecurityFindingsNotificationRuleModifiedByArgs, SecurityFindingsNotificationRuleModifiedByPtr and SecurityFindingsNotificationRuleModifiedByPtrOutput values.
+// You can construct a concrete instance of `SecurityFindingsNotificationRuleModifiedByPtrInput` via:
+//
+//	        SecurityFindingsNotificationRuleModifiedByArgs{...}
+//
+//	or:
+//
+//	        nil
+type SecurityFindingsNotificationRuleModifiedByPtrInput interface {
+	pulumi.Input
+
+	ToSecurityFindingsNotificationRuleModifiedByPtrOutput() SecurityFindingsNotificationRuleModifiedByPtrOutput
+	ToSecurityFindingsNotificationRuleModifiedByPtrOutputWithContext(context.Context) SecurityFindingsNotificationRuleModifiedByPtrOutput
+}
+
+type securityFindingsNotificationRuleModifiedByPtrType SecurityFindingsNotificationRuleModifiedByArgs
+
+func SecurityFindingsNotificationRuleModifiedByPtr(v *SecurityFindingsNotificationRuleModifiedByArgs) SecurityFindingsNotificationRuleModifiedByPtrInput {
+	return (*securityFindingsNotificationRuleModifiedByPtrType)(v)
+}
+
+func (*securityFindingsNotificationRuleModifiedByPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityFindingsNotificationRuleModifiedBy)(nil)).Elem()
+}
+
+func (i *securityFindingsNotificationRuleModifiedByPtrType) ToSecurityFindingsNotificationRuleModifiedByPtrOutput() SecurityFindingsNotificationRuleModifiedByPtrOutput {
+	return i.ToSecurityFindingsNotificationRuleModifiedByPtrOutputWithContext(context.Background())
+}
+
+func (i *securityFindingsNotificationRuleModifiedByPtrType) ToSecurityFindingsNotificationRuleModifiedByPtrOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleModifiedByPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityFindingsNotificationRuleModifiedByPtrOutput)
+}
+
+type SecurityFindingsNotificationRuleModifiedByOutput struct{ *pulumi.OutputState }
+
+func (SecurityFindingsNotificationRuleModifiedByOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityFindingsNotificationRuleModifiedBy)(nil)).Elem()
+}
+
+func (o SecurityFindingsNotificationRuleModifiedByOutput) ToSecurityFindingsNotificationRuleModifiedByOutput() SecurityFindingsNotificationRuleModifiedByOutput {
+	return o
+}
+
+func (o SecurityFindingsNotificationRuleModifiedByOutput) ToSecurityFindingsNotificationRuleModifiedByOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleModifiedByOutput {
+	return o
+}
+
+func (o SecurityFindingsNotificationRuleModifiedByOutput) ToSecurityFindingsNotificationRuleModifiedByPtrOutput() SecurityFindingsNotificationRuleModifiedByPtrOutput {
+	return o.ToSecurityFindingsNotificationRuleModifiedByPtrOutputWithContext(context.Background())
+}
+
+func (o SecurityFindingsNotificationRuleModifiedByOutput) ToSecurityFindingsNotificationRuleModifiedByPtrOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleModifiedByPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecurityFindingsNotificationRuleModifiedBy) *SecurityFindingsNotificationRuleModifiedBy {
+		return &v
+	}).(SecurityFindingsNotificationRuleModifiedByPtrOutput)
+}
+
+// The user's identifier.
+func (o SecurityFindingsNotificationRuleModifiedByOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityFindingsNotificationRuleModifiedBy) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// The user's name.
+func (o SecurityFindingsNotificationRuleModifiedByOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityFindingsNotificationRuleModifiedBy) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+type SecurityFindingsNotificationRuleModifiedByPtrOutput struct{ *pulumi.OutputState }
+
+func (SecurityFindingsNotificationRuleModifiedByPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityFindingsNotificationRuleModifiedBy)(nil)).Elem()
+}
+
+func (o SecurityFindingsNotificationRuleModifiedByPtrOutput) ToSecurityFindingsNotificationRuleModifiedByPtrOutput() SecurityFindingsNotificationRuleModifiedByPtrOutput {
+	return o
+}
+
+func (o SecurityFindingsNotificationRuleModifiedByPtrOutput) ToSecurityFindingsNotificationRuleModifiedByPtrOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleModifiedByPtrOutput {
+	return o
+}
+
+func (o SecurityFindingsNotificationRuleModifiedByPtrOutput) Elem() SecurityFindingsNotificationRuleModifiedByOutput {
+	return o.ApplyT(func(v *SecurityFindingsNotificationRuleModifiedBy) SecurityFindingsNotificationRuleModifiedBy {
+		if v != nil {
+			return *v
+		}
+		var ret SecurityFindingsNotificationRuleModifiedBy
+		return ret
+	}).(SecurityFindingsNotificationRuleModifiedByOutput)
+}
+
+// The user's identifier.
+func (o SecurityFindingsNotificationRuleModifiedByPtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityFindingsNotificationRuleModifiedBy) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// The user's name.
+func (o SecurityFindingsNotificationRuleModifiedByPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityFindingsNotificationRuleModifiedBy) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+type SecurityFindingsNotificationRuleRouting struct {
+	// The target notified when the finding cannot be routed to a team. It accepts the same target types as `targets`. Case, incident, Jira, and Linear targets are not supported. Webhook targets are not available to organizations with HIPAA security restrictions enabled: the request returns 403. Datadog can lift the restriction on request. Required when the mode is `dynamic`, not allowed when the mode is `manual`.
+	Fallback *string `pulumi:"fallback"`
+	// The routing mode for the notification rule: `manual` sends notifications to the configured targets, `dynamic` sends them to the team attached to the finding. Valid values are `manual`, `dynamic`.
+	Mode string `pulumi:"mode"`
+	// The targets to notify when the routing mode is `manual`. Target types include email addresses, Slack channels, and PagerDuty services. Targets that rely on an integration only receive notifications when it is set up. Case, incident, Jira, and Linear targets are not supported; to create tickets automatically, use the `SecurityFindingsTicketCreationRule` resource. Workflow targets are not allowed when the aggregation window is not `0`. Webhook targets are not available to organizations with HIPAA security restrictions enabled: the request returns 403. Datadog can lift the restriction on request. Required when the mode is `manual`, not allowed when the mode is `dynamic`.
+	Targets []string `pulumi:"targets"`
+}
+
+// SecurityFindingsNotificationRuleRoutingInput is an input type that accepts SecurityFindingsNotificationRuleRoutingArgs and SecurityFindingsNotificationRuleRoutingOutput values.
+// You can construct a concrete instance of `SecurityFindingsNotificationRuleRoutingInput` via:
+//
+//	SecurityFindingsNotificationRuleRoutingArgs{...}
+type SecurityFindingsNotificationRuleRoutingInput interface {
+	pulumi.Input
+
+	ToSecurityFindingsNotificationRuleRoutingOutput() SecurityFindingsNotificationRuleRoutingOutput
+	ToSecurityFindingsNotificationRuleRoutingOutputWithContext(context.Context) SecurityFindingsNotificationRuleRoutingOutput
+}
+
+type SecurityFindingsNotificationRuleRoutingArgs struct {
+	// The target notified when the finding cannot be routed to a team. It accepts the same target types as `targets`. Case, incident, Jira, and Linear targets are not supported. Webhook targets are not available to organizations with HIPAA security restrictions enabled: the request returns 403. Datadog can lift the restriction on request. Required when the mode is `dynamic`, not allowed when the mode is `manual`.
+	Fallback pulumi.StringPtrInput `pulumi:"fallback"`
+	// The routing mode for the notification rule: `manual` sends notifications to the configured targets, `dynamic` sends them to the team attached to the finding. Valid values are `manual`, `dynamic`.
+	Mode pulumi.StringInput `pulumi:"mode"`
+	// The targets to notify when the routing mode is `manual`. Target types include email addresses, Slack channels, and PagerDuty services. Targets that rely on an integration only receive notifications when it is set up. Case, incident, Jira, and Linear targets are not supported; to create tickets automatically, use the `SecurityFindingsTicketCreationRule` resource. Workflow targets are not allowed when the aggregation window is not `0`. Webhook targets are not available to organizations with HIPAA security restrictions enabled: the request returns 403. Datadog can lift the restriction on request. Required when the mode is `manual`, not allowed when the mode is `dynamic`.
+	Targets pulumi.StringArrayInput `pulumi:"targets"`
+}
+
+func (SecurityFindingsNotificationRuleRoutingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityFindingsNotificationRuleRouting)(nil)).Elem()
+}
+
+func (i SecurityFindingsNotificationRuleRoutingArgs) ToSecurityFindingsNotificationRuleRoutingOutput() SecurityFindingsNotificationRuleRoutingOutput {
+	return i.ToSecurityFindingsNotificationRuleRoutingOutputWithContext(context.Background())
+}
+
+func (i SecurityFindingsNotificationRuleRoutingArgs) ToSecurityFindingsNotificationRuleRoutingOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleRoutingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityFindingsNotificationRuleRoutingOutput)
+}
+
+func (i SecurityFindingsNotificationRuleRoutingArgs) ToSecurityFindingsNotificationRuleRoutingPtrOutput() SecurityFindingsNotificationRuleRoutingPtrOutput {
+	return i.ToSecurityFindingsNotificationRuleRoutingPtrOutputWithContext(context.Background())
+}
+
+func (i SecurityFindingsNotificationRuleRoutingArgs) ToSecurityFindingsNotificationRuleRoutingPtrOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleRoutingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityFindingsNotificationRuleRoutingOutput).ToSecurityFindingsNotificationRuleRoutingPtrOutputWithContext(ctx)
+}
+
+// SecurityFindingsNotificationRuleRoutingPtrInput is an input type that accepts SecurityFindingsNotificationRuleRoutingArgs, SecurityFindingsNotificationRuleRoutingPtr and SecurityFindingsNotificationRuleRoutingPtrOutput values.
+// You can construct a concrete instance of `SecurityFindingsNotificationRuleRoutingPtrInput` via:
+//
+//	        SecurityFindingsNotificationRuleRoutingArgs{...}
+//
+//	or:
+//
+//	        nil
+type SecurityFindingsNotificationRuleRoutingPtrInput interface {
+	pulumi.Input
+
+	ToSecurityFindingsNotificationRuleRoutingPtrOutput() SecurityFindingsNotificationRuleRoutingPtrOutput
+	ToSecurityFindingsNotificationRuleRoutingPtrOutputWithContext(context.Context) SecurityFindingsNotificationRuleRoutingPtrOutput
+}
+
+type securityFindingsNotificationRuleRoutingPtrType SecurityFindingsNotificationRuleRoutingArgs
+
+func SecurityFindingsNotificationRuleRoutingPtr(v *SecurityFindingsNotificationRuleRoutingArgs) SecurityFindingsNotificationRuleRoutingPtrInput {
+	return (*securityFindingsNotificationRuleRoutingPtrType)(v)
+}
+
+func (*securityFindingsNotificationRuleRoutingPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityFindingsNotificationRuleRouting)(nil)).Elem()
+}
+
+func (i *securityFindingsNotificationRuleRoutingPtrType) ToSecurityFindingsNotificationRuleRoutingPtrOutput() SecurityFindingsNotificationRuleRoutingPtrOutput {
+	return i.ToSecurityFindingsNotificationRuleRoutingPtrOutputWithContext(context.Background())
+}
+
+func (i *securityFindingsNotificationRuleRoutingPtrType) ToSecurityFindingsNotificationRuleRoutingPtrOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleRoutingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityFindingsNotificationRuleRoutingPtrOutput)
+}
+
+type SecurityFindingsNotificationRuleRoutingOutput struct{ *pulumi.OutputState }
+
+func (SecurityFindingsNotificationRuleRoutingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityFindingsNotificationRuleRouting)(nil)).Elem()
+}
+
+func (o SecurityFindingsNotificationRuleRoutingOutput) ToSecurityFindingsNotificationRuleRoutingOutput() SecurityFindingsNotificationRuleRoutingOutput {
+	return o
+}
+
+func (o SecurityFindingsNotificationRuleRoutingOutput) ToSecurityFindingsNotificationRuleRoutingOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleRoutingOutput {
+	return o
+}
+
+func (o SecurityFindingsNotificationRuleRoutingOutput) ToSecurityFindingsNotificationRuleRoutingPtrOutput() SecurityFindingsNotificationRuleRoutingPtrOutput {
+	return o.ToSecurityFindingsNotificationRuleRoutingPtrOutputWithContext(context.Background())
+}
+
+func (o SecurityFindingsNotificationRuleRoutingOutput) ToSecurityFindingsNotificationRuleRoutingPtrOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleRoutingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecurityFindingsNotificationRuleRouting) *SecurityFindingsNotificationRuleRouting {
+		return &v
+	}).(SecurityFindingsNotificationRuleRoutingPtrOutput)
+}
+
+// The target notified when the finding cannot be routed to a team. It accepts the same target types as `targets`. Case, incident, Jira, and Linear targets are not supported. Webhook targets are not available to organizations with HIPAA security restrictions enabled: the request returns 403. Datadog can lift the restriction on request. Required when the mode is `dynamic`, not allowed when the mode is `manual`.
+func (o SecurityFindingsNotificationRuleRoutingOutput) Fallback() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityFindingsNotificationRuleRouting) *string { return v.Fallback }).(pulumi.StringPtrOutput)
+}
+
+// The routing mode for the notification rule: `manual` sends notifications to the configured targets, `dynamic` sends them to the team attached to the finding. Valid values are `manual`, `dynamic`.
+func (o SecurityFindingsNotificationRuleRoutingOutput) Mode() pulumi.StringOutput {
+	return o.ApplyT(func(v SecurityFindingsNotificationRuleRouting) string { return v.Mode }).(pulumi.StringOutput)
+}
+
+// The targets to notify when the routing mode is `manual`. Target types include email addresses, Slack channels, and PagerDuty services. Targets that rely on an integration only receive notifications when it is set up. Case, incident, Jira, and Linear targets are not supported; to create tickets automatically, use the `SecurityFindingsTicketCreationRule` resource. Workflow targets are not allowed when the aggregation window is not `0`. Webhook targets are not available to organizations with HIPAA security restrictions enabled: the request returns 403. Datadog can lift the restriction on request. Required when the mode is `manual`, not allowed when the mode is `dynamic`.
+func (o SecurityFindingsNotificationRuleRoutingOutput) Targets() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v SecurityFindingsNotificationRuleRouting) []string { return v.Targets }).(pulumi.StringArrayOutput)
+}
+
+type SecurityFindingsNotificationRuleRoutingPtrOutput struct{ *pulumi.OutputState }
+
+func (SecurityFindingsNotificationRuleRoutingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityFindingsNotificationRuleRouting)(nil)).Elem()
+}
+
+func (o SecurityFindingsNotificationRuleRoutingPtrOutput) ToSecurityFindingsNotificationRuleRoutingPtrOutput() SecurityFindingsNotificationRuleRoutingPtrOutput {
+	return o
+}
+
+func (o SecurityFindingsNotificationRuleRoutingPtrOutput) ToSecurityFindingsNotificationRuleRoutingPtrOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleRoutingPtrOutput {
+	return o
+}
+
+func (o SecurityFindingsNotificationRuleRoutingPtrOutput) Elem() SecurityFindingsNotificationRuleRoutingOutput {
+	return o.ApplyT(func(v *SecurityFindingsNotificationRuleRouting) SecurityFindingsNotificationRuleRouting {
+		if v != nil {
+			return *v
+		}
+		var ret SecurityFindingsNotificationRuleRouting
+		return ret
+	}).(SecurityFindingsNotificationRuleRoutingOutput)
+}
+
+// The target notified when the finding cannot be routed to a team. It accepts the same target types as `targets`. Case, incident, Jira, and Linear targets are not supported. Webhook targets are not available to organizations with HIPAA security restrictions enabled: the request returns 403. Datadog can lift the restriction on request. Required when the mode is `dynamic`, not allowed when the mode is `manual`.
+func (o SecurityFindingsNotificationRuleRoutingPtrOutput) Fallback() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityFindingsNotificationRuleRouting) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Fallback
+	}).(pulumi.StringPtrOutput)
+}
+
+// The routing mode for the notification rule: `manual` sends notifications to the configured targets, `dynamic` sends them to the team attached to the finding. Valid values are `manual`, `dynamic`.
+func (o SecurityFindingsNotificationRuleRoutingPtrOutput) Mode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityFindingsNotificationRuleRouting) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Mode
+	}).(pulumi.StringPtrOutput)
+}
+
+// The targets to notify when the routing mode is `manual`. Target types include email addresses, Slack channels, and PagerDuty services. Targets that rely on an integration only receive notifications when it is set up. Case, incident, Jira, and Linear targets are not supported; to create tickets automatically, use the `SecurityFindingsTicketCreationRule` resource. Workflow targets are not allowed when the aggregation window is not `0`. Webhook targets are not available to organizations with HIPAA security restrictions enabled: the request returns 403. Datadog can lift the restriction on request. Required when the mode is `manual`, not allowed when the mode is `dynamic`.
+func (o SecurityFindingsNotificationRuleRoutingPtrOutput) Targets() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *SecurityFindingsNotificationRuleRouting) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Targets
+	}).(pulumi.StringArrayOutput)
+}
+
+type SecurityFindingsNotificationRuleRule struct {
+	// The finding types that the notification rule applies to. The rule matches any finding whose type is in the list. At least one is required, and each type may appear only once. Allowed values: `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `sensitiveData`, `staticCodeVulnerability`, and `workloadActivity`.
+	FindingTypes []string `pulumi:"findingTypes"`
+	// The search query following the findings search syntax. Severity can be filtered directly in the query, for example `@severity:critical`. When empty, the rule matches all findings of the selected finding types. The `@workflow.*` and `@_dd.*` namespaces and the `@compliance.evaluation` and `@status` fields are not permitted. For a reference of available fields, see the [Security Findings schema documentation](https://docs.datadoghq.com/security/guide/findings-schema/). Defaults to `""`.
+	Query *string `pulumi:"query"`
+}
+
+// SecurityFindingsNotificationRuleRuleInput is an input type that accepts SecurityFindingsNotificationRuleRuleArgs and SecurityFindingsNotificationRuleRuleOutput values.
+// You can construct a concrete instance of `SecurityFindingsNotificationRuleRuleInput` via:
+//
+//	SecurityFindingsNotificationRuleRuleArgs{...}
+type SecurityFindingsNotificationRuleRuleInput interface {
+	pulumi.Input
+
+	ToSecurityFindingsNotificationRuleRuleOutput() SecurityFindingsNotificationRuleRuleOutput
+	ToSecurityFindingsNotificationRuleRuleOutputWithContext(context.Context) SecurityFindingsNotificationRuleRuleOutput
+}
+
+type SecurityFindingsNotificationRuleRuleArgs struct {
+	// The finding types that the notification rule applies to. The rule matches any finding whose type is in the list. At least one is required, and each type may appear only once. Allowed values: `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `sensitiveData`, `staticCodeVulnerability`, and `workloadActivity`.
+	FindingTypes pulumi.StringArrayInput `pulumi:"findingTypes"`
+	// The search query following the findings search syntax. Severity can be filtered directly in the query, for example `@severity:critical`. When empty, the rule matches all findings of the selected finding types. The `@workflow.*` and `@_dd.*` namespaces and the `@compliance.evaluation` and `@status` fields are not permitted. For a reference of available fields, see the [Security Findings schema documentation](https://docs.datadoghq.com/security/guide/findings-schema/). Defaults to `""`.
+	Query pulumi.StringPtrInput `pulumi:"query"`
+}
+
+func (SecurityFindingsNotificationRuleRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityFindingsNotificationRuleRule)(nil)).Elem()
+}
+
+func (i SecurityFindingsNotificationRuleRuleArgs) ToSecurityFindingsNotificationRuleRuleOutput() SecurityFindingsNotificationRuleRuleOutput {
+	return i.ToSecurityFindingsNotificationRuleRuleOutputWithContext(context.Background())
+}
+
+func (i SecurityFindingsNotificationRuleRuleArgs) ToSecurityFindingsNotificationRuleRuleOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityFindingsNotificationRuleRuleOutput)
+}
+
+func (i SecurityFindingsNotificationRuleRuleArgs) ToSecurityFindingsNotificationRuleRulePtrOutput() SecurityFindingsNotificationRuleRulePtrOutput {
+	return i.ToSecurityFindingsNotificationRuleRulePtrOutputWithContext(context.Background())
+}
+
+func (i SecurityFindingsNotificationRuleRuleArgs) ToSecurityFindingsNotificationRuleRulePtrOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityFindingsNotificationRuleRuleOutput).ToSecurityFindingsNotificationRuleRulePtrOutputWithContext(ctx)
+}
+
+// SecurityFindingsNotificationRuleRulePtrInput is an input type that accepts SecurityFindingsNotificationRuleRuleArgs, SecurityFindingsNotificationRuleRulePtr and SecurityFindingsNotificationRuleRulePtrOutput values.
+// You can construct a concrete instance of `SecurityFindingsNotificationRuleRulePtrInput` via:
+//
+//	        SecurityFindingsNotificationRuleRuleArgs{...}
+//
+//	or:
+//
+//	        nil
+type SecurityFindingsNotificationRuleRulePtrInput interface {
+	pulumi.Input
+
+	ToSecurityFindingsNotificationRuleRulePtrOutput() SecurityFindingsNotificationRuleRulePtrOutput
+	ToSecurityFindingsNotificationRuleRulePtrOutputWithContext(context.Context) SecurityFindingsNotificationRuleRulePtrOutput
+}
+
+type securityFindingsNotificationRuleRulePtrType SecurityFindingsNotificationRuleRuleArgs
+
+func SecurityFindingsNotificationRuleRulePtr(v *SecurityFindingsNotificationRuleRuleArgs) SecurityFindingsNotificationRuleRulePtrInput {
+	return (*securityFindingsNotificationRuleRulePtrType)(v)
+}
+
+func (*securityFindingsNotificationRuleRulePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityFindingsNotificationRuleRule)(nil)).Elem()
+}
+
+func (i *securityFindingsNotificationRuleRulePtrType) ToSecurityFindingsNotificationRuleRulePtrOutput() SecurityFindingsNotificationRuleRulePtrOutput {
+	return i.ToSecurityFindingsNotificationRuleRulePtrOutputWithContext(context.Background())
+}
+
+func (i *securityFindingsNotificationRuleRulePtrType) ToSecurityFindingsNotificationRuleRulePtrOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityFindingsNotificationRuleRulePtrOutput)
+}
+
+type SecurityFindingsNotificationRuleRuleOutput struct{ *pulumi.OutputState }
+
+func (SecurityFindingsNotificationRuleRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityFindingsNotificationRuleRule)(nil)).Elem()
+}
+
+func (o SecurityFindingsNotificationRuleRuleOutput) ToSecurityFindingsNotificationRuleRuleOutput() SecurityFindingsNotificationRuleRuleOutput {
+	return o
+}
+
+func (o SecurityFindingsNotificationRuleRuleOutput) ToSecurityFindingsNotificationRuleRuleOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleRuleOutput {
+	return o
+}
+
+func (o SecurityFindingsNotificationRuleRuleOutput) ToSecurityFindingsNotificationRuleRulePtrOutput() SecurityFindingsNotificationRuleRulePtrOutput {
+	return o.ToSecurityFindingsNotificationRuleRulePtrOutputWithContext(context.Background())
+}
+
+func (o SecurityFindingsNotificationRuleRuleOutput) ToSecurityFindingsNotificationRuleRulePtrOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleRulePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecurityFindingsNotificationRuleRule) *SecurityFindingsNotificationRuleRule {
+		return &v
+	}).(SecurityFindingsNotificationRuleRulePtrOutput)
+}
+
+// The finding types that the notification rule applies to. The rule matches any finding whose type is in the list. At least one is required, and each type may appear only once. Allowed values: `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `sensitiveData`, `staticCodeVulnerability`, and `workloadActivity`.
+func (o SecurityFindingsNotificationRuleRuleOutput) FindingTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v SecurityFindingsNotificationRuleRule) []string { return v.FindingTypes }).(pulumi.StringArrayOutput)
+}
+
+// The search query following the findings search syntax. Severity can be filtered directly in the query, for example `@severity:critical`. When empty, the rule matches all findings of the selected finding types. The `@workflow.*` and `@_dd.*` namespaces and the `@compliance.evaluation` and `@status` fields are not permitted. For a reference of available fields, see the [Security Findings schema documentation](https://docs.datadoghq.com/security/guide/findings-schema/). Defaults to `""`.
+func (o SecurityFindingsNotificationRuleRuleOutput) Query() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityFindingsNotificationRuleRule) *string { return v.Query }).(pulumi.StringPtrOutput)
+}
+
+type SecurityFindingsNotificationRuleRulePtrOutput struct{ *pulumi.OutputState }
+
+func (SecurityFindingsNotificationRuleRulePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityFindingsNotificationRuleRule)(nil)).Elem()
+}
+
+func (o SecurityFindingsNotificationRuleRulePtrOutput) ToSecurityFindingsNotificationRuleRulePtrOutput() SecurityFindingsNotificationRuleRulePtrOutput {
+	return o
+}
+
+func (o SecurityFindingsNotificationRuleRulePtrOutput) ToSecurityFindingsNotificationRuleRulePtrOutputWithContext(ctx context.Context) SecurityFindingsNotificationRuleRulePtrOutput {
+	return o
+}
+
+func (o SecurityFindingsNotificationRuleRulePtrOutput) Elem() SecurityFindingsNotificationRuleRuleOutput {
+	return o.ApplyT(func(v *SecurityFindingsNotificationRuleRule) SecurityFindingsNotificationRuleRule {
+		if v != nil {
+			return *v
+		}
+		var ret SecurityFindingsNotificationRuleRule
+		return ret
+	}).(SecurityFindingsNotificationRuleRuleOutput)
+}
+
+// The finding types that the notification rule applies to. The rule matches any finding whose type is in the list. At least one is required, and each type may appear only once. Allowed values: `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `sensitiveData`, `staticCodeVulnerability`, and `workloadActivity`.
+func (o SecurityFindingsNotificationRuleRulePtrOutput) FindingTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *SecurityFindingsNotificationRuleRule) []string {
+		if v == nil {
+			return nil
+		}
+		return v.FindingTypes
+	}).(pulumi.StringArrayOutput)
+}
+
+// The search query following the findings search syntax. Severity can be filtered directly in the query, for example `@severity:critical`. When empty, the rule matches all findings of the selected finding types. The `@workflow.*` and `@_dd.*` namespaces and the `@compliance.evaluation` and `@status` fields are not permitted. For a reference of available fields, see the [Security Findings schema documentation](https://docs.datadoghq.com/security/guide/findings-schema/). Defaults to `""`.
+func (o SecurityFindingsNotificationRuleRulePtrOutput) Query() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityFindingsNotificationRuleRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Query
+	}).(pulumi.StringPtrOutput)
+}
+
 type SecurityFindingsSeverityModifierRuleAction struct {
 	// Sets matched findings to a fixed severity.
 	Set *SecurityFindingsSeverityModifierRuleActionSet `pulumi:"set"`
-	// Shifts matched findings up or down by one severity rank.
+	// Shifts matched findings up or down by one severity rank. Shifting down stops at the lowest severity available for the finding type, for example `low` for `iacMisconfiguration`, `runtimeCodeVulnerability`, `secret`, and `staticCodeVulnerability` findings. A rule that wouldn't change the severity of the matched finding doesn't match it, so Datadog checks the next rule.
 	Shift *SecurityFindingsSeverityModifierRuleActionShift `pulumi:"shift"`
 }
 
@@ -29874,7 +36768,7 @@ type SecurityFindingsSeverityModifierRuleActionInput interface {
 type SecurityFindingsSeverityModifierRuleActionArgs struct {
 	// Sets matched findings to a fixed severity.
 	Set SecurityFindingsSeverityModifierRuleActionSetPtrInput `pulumi:"set"`
-	// Shifts matched findings up or down by one severity rank.
+	// Shifts matched findings up or down by one severity rank. Shifting down stops at the lowest severity available for the finding type, for example `low` for `iacMisconfiguration`, `runtimeCodeVulnerability`, `secret`, and `staticCodeVulnerability` findings. A rule that wouldn't change the severity of the matched finding doesn't match it, so Datadog checks the next rule.
 	Shift SecurityFindingsSeverityModifierRuleActionShiftPtrInput `pulumi:"shift"`
 }
 
@@ -29962,7 +36856,7 @@ func (o SecurityFindingsSeverityModifierRuleActionOutput) Set() SecurityFindings
 	}).(SecurityFindingsSeverityModifierRuleActionSetPtrOutput)
 }
 
-// Shifts matched findings up or down by one severity rank.
+// Shifts matched findings up or down by one severity rank. Shifting down stops at the lowest severity available for the finding type, for example `low` for `iacMisconfiguration`, `runtimeCodeVulnerability`, `secret`, and `staticCodeVulnerability` findings. A rule that wouldn't change the severity of the matched finding doesn't match it, so Datadog checks the next rule.
 func (o SecurityFindingsSeverityModifierRuleActionOutput) Shift() SecurityFindingsSeverityModifierRuleActionShiftPtrOutput {
 	return o.ApplyT(func(v SecurityFindingsSeverityModifierRuleAction) *SecurityFindingsSeverityModifierRuleActionShift {
 		return v.Shift
@@ -30003,7 +36897,7 @@ func (o SecurityFindingsSeverityModifierRuleActionPtrOutput) Set() SecurityFindi
 	}).(SecurityFindingsSeverityModifierRuleActionSetPtrOutput)
 }
 
-// Shifts matched findings up or down by one severity rank.
+// Shifts matched findings up or down by one severity rank. Shifting down stops at the lowest severity available for the finding type, for example `low` for `iacMisconfiguration`, `runtimeCodeVulnerability`, `secret`, and `staticCodeVulnerability` findings. A rule that wouldn't change the severity of the matched finding doesn't match it, so Datadog checks the next rule.
 func (o SecurityFindingsSeverityModifierRuleActionPtrOutput) Shift() SecurityFindingsSeverityModifierRuleActionShiftPtrOutput {
 	return o.ApplyT(func(v *SecurityFindingsSeverityModifierRuleAction) *SecurityFindingsSeverityModifierRuleActionShift {
 		if v == nil {
@@ -30172,7 +37066,7 @@ func (o SecurityFindingsSeverityModifierRuleActionSetPtrOutput) Severity() pulum
 type SecurityFindingsSeverityModifierRuleActionShift struct {
 	// An optional free-form explanation for the severity change.
 	Description *string `pulumi:"description"`
-	// The direction in which to shift the severity of matched findings by one rank. Valid values are `upOne`, `downOne`.
+	// The direction in which to shift the severity of matched findings by one rank. Shifting down stops at the lowest severity available for the finding type. Valid values are `upOne`, `downOne`.
 	SeverityDelta string `pulumi:"severityDelta"`
 }
 
@@ -30190,7 +37084,7 @@ type SecurityFindingsSeverityModifierRuleActionShiftInput interface {
 type SecurityFindingsSeverityModifierRuleActionShiftArgs struct {
 	// An optional free-form explanation for the severity change.
 	Description pulumi.StringPtrInput `pulumi:"description"`
-	// The direction in which to shift the severity of matched findings by one rank. Valid values are `upOne`, `downOne`.
+	// The direction in which to shift the severity of matched findings by one rank. Shifting down stops at the lowest severity available for the finding type. Valid values are `upOne`, `downOne`.
 	SeverityDelta pulumi.StringInput `pulumi:"severityDelta"`
 }
 
@@ -30276,7 +37170,7 @@ func (o SecurityFindingsSeverityModifierRuleActionShiftOutput) Description() pul
 	return o.ApplyT(func(v SecurityFindingsSeverityModifierRuleActionShift) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The direction in which to shift the severity of matched findings by one rank. Valid values are `upOne`, `downOne`.
+// The direction in which to shift the severity of matched findings by one rank. Shifting down stops at the lowest severity available for the finding type. Valid values are `upOne`, `downOne`.
 func (o SecurityFindingsSeverityModifierRuleActionShiftOutput) SeverityDelta() pulumi.StringOutput {
 	return o.ApplyT(func(v SecurityFindingsSeverityModifierRuleActionShift) string { return v.SeverityDelta }).(pulumi.StringOutput)
 }
@@ -30315,7 +37209,7 @@ func (o SecurityFindingsSeverityModifierRuleActionShiftPtrOutput) Description() 
 	}).(pulumi.StringPtrOutput)
 }
 
-// The direction in which to shift the severity of matched findings by one rank. Valid values are `upOne`, `downOne`.
+// The direction in which to shift the severity of matched findings by one rank. Shifting down stops at the lowest severity available for the finding type. Valid values are `upOne`, `downOne`.
 func (o SecurityFindingsSeverityModifierRuleActionShiftPtrOutput) SeverityDelta() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SecurityFindingsSeverityModifierRuleActionShift) *string {
 		if v == nil {
@@ -30326,7 +37220,7 @@ func (o SecurityFindingsSeverityModifierRuleActionShiftPtrOutput) SeverityDelta(
 }
 
 type SecurityFindingsSeverityModifierRuleRule struct {
-	// The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+	// The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
 	FindingTypes []string `pulumi:"findingTypes"`
 	// A search query to further filter the findings matched by this rule. The `@workflow.*` namespace and `@status` fields are not permitted. For a reference of available fields, see the [Security Findings schema documentation](https://docs.datadoghq.com/security/guide/findings-schema/).
 	Query *string `pulumi:"query"`
@@ -30344,7 +37238,7 @@ type SecurityFindingsSeverityModifierRuleRuleInput interface {
 }
 
 type SecurityFindingsSeverityModifierRuleRuleArgs struct {
-	// The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+	// The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
 	FindingTypes pulumi.StringArrayInput `pulumi:"findingTypes"`
 	// A search query to further filter the findings matched by this rule. The `@workflow.*` namespace and `@status` fields are not permitted. For a reference of available fields, see the [Security Findings schema documentation](https://docs.datadoghq.com/security/guide/findings-schema/).
 	Query pulumi.StringPtrInput `pulumi:"query"`
@@ -30427,7 +37321,7 @@ func (o SecurityFindingsSeverityModifierRuleRuleOutput) ToSecurityFindingsSeveri
 	}).(SecurityFindingsSeverityModifierRuleRulePtrOutput)
 }
 
-// The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+// The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
 func (o SecurityFindingsSeverityModifierRuleRuleOutput) FindingTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v SecurityFindingsSeverityModifierRuleRule) []string { return v.FindingTypes }).(pulumi.StringArrayOutput)
 }
@@ -30461,7 +37355,7 @@ func (o SecurityFindingsSeverityModifierRuleRulePtrOutput) Elem() SecurityFindin
 	}).(SecurityFindingsSeverityModifierRuleRuleOutput)
 }
 
-// The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+// The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
 func (o SecurityFindingsSeverityModifierRuleRulePtrOutput) FindingTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *SecurityFindingsSeverityModifierRuleRule) []string {
 		if v == nil {
@@ -30490,9 +37384,9 @@ type SecurityFindingsTicketCreationRuleAction struct {
 	Fields *string `pulumi:"fields"`
 	// The maximum number of tickets the rule may create per day. If exceeded, one final ticket will be created, explaining the limit was hit and link back to the responsible rule. Value must be between 1 and 500.
 	MaxTicketsPerDay int `pulumi:"maxTicketsPerDay"`
-	// The UUID of the case management project. Must be a valid UUID.
+	// The UUID of the Datadog Work Management (formerly Case Management) project. Must be a valid UUID.
 	ProjectId string `pulumi:"projectId"`
-	// The ticketing system to create tickets in. Valid values are `jira`, `caseManagement`, `linear`.
+	// The ticketing system to create tickets in. `caseManagement` is Datadog Work Management, formerly called Case Management. Valid values are `jira`, `caseManagement`, `linear`.
 	Target string `pulumi:"target"`
 }
 
@@ -30516,9 +37410,9 @@ type SecurityFindingsTicketCreationRuleActionArgs struct {
 	Fields pulumi.StringPtrInput `pulumi:"fields"`
 	// The maximum number of tickets the rule may create per day. If exceeded, one final ticket will be created, explaining the limit was hit and link back to the responsible rule. Value must be between 1 and 500.
 	MaxTicketsPerDay pulumi.IntInput `pulumi:"maxTicketsPerDay"`
-	// The UUID of the case management project. Must be a valid UUID.
+	// The UUID of the Datadog Work Management (formerly Case Management) project. Must be a valid UUID.
 	ProjectId pulumi.StringInput `pulumi:"projectId"`
-	// The ticketing system to create tickets in. Valid values are `jira`, `caseManagement`, `linear`.
+	// The ticketing system to create tickets in. `caseManagement` is Datadog Work Management, formerly called Case Management. Valid values are `jira`, `caseManagement`, `linear`.
 	Target pulumi.StringInput `pulumi:"target"`
 }
 
@@ -30619,12 +37513,12 @@ func (o SecurityFindingsTicketCreationRuleActionOutput) MaxTicketsPerDay() pulum
 	return o.ApplyT(func(v SecurityFindingsTicketCreationRuleAction) int { return v.MaxTicketsPerDay }).(pulumi.IntOutput)
 }
 
-// The UUID of the case management project. Must be a valid UUID.
+// The UUID of the Datadog Work Management (formerly Case Management) project. Must be a valid UUID.
 func (o SecurityFindingsTicketCreationRuleActionOutput) ProjectId() pulumi.StringOutput {
 	return o.ApplyT(func(v SecurityFindingsTicketCreationRuleAction) string { return v.ProjectId }).(pulumi.StringOutput)
 }
 
-// The ticketing system to create tickets in. Valid values are `jira`, `caseManagement`, `linear`.
+// The ticketing system to create tickets in. `caseManagement` is Datadog Work Management, formerly called Case Management. Valid values are `jira`, `caseManagement`, `linear`.
 func (o SecurityFindingsTicketCreationRuleActionOutput) Target() pulumi.StringOutput {
 	return o.ApplyT(func(v SecurityFindingsTicketCreationRuleAction) string { return v.Target }).(pulumi.StringOutput)
 }
@@ -30693,7 +37587,7 @@ func (o SecurityFindingsTicketCreationRuleActionPtrOutput) MaxTicketsPerDay() pu
 	}).(pulumi.IntPtrOutput)
 }
 
-// The UUID of the case management project. Must be a valid UUID.
+// The UUID of the Datadog Work Management (formerly Case Management) project. Must be a valid UUID.
 func (o SecurityFindingsTicketCreationRuleActionPtrOutput) ProjectId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SecurityFindingsTicketCreationRuleAction) *string {
 		if v == nil {
@@ -30703,7 +37597,7 @@ func (o SecurityFindingsTicketCreationRuleActionPtrOutput) ProjectId() pulumi.St
 	}).(pulumi.StringPtrOutput)
 }
 
-// The ticketing system to create tickets in. Valid values are `jira`, `caseManagement`, `linear`.
+// The ticketing system to create tickets in. `caseManagement` is Datadog Work Management, formerly called Case Management. Valid values are `jira`, `caseManagement`, `linear`.
 func (o SecurityFindingsTicketCreationRuleActionPtrOutput) Target() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SecurityFindingsTicketCreationRuleAction) *string {
 		if v == nil {
@@ -30714,7 +37608,7 @@ func (o SecurityFindingsTicketCreationRuleActionPtrOutput) Target() pulumi.Strin
 }
 
 type SecurityFindingsTicketCreationRuleRule struct {
-	// The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+	// The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
 	FindingTypes []string `pulumi:"findingTypes"`
 	// A search query to further filter the findings matched by this rule. The `@workflow.*` namespace and `@status` fields are not permitted. For a reference of available fields, see the [Security Findings schema documentation](https://docs.datadoghq.com/security/guide/findings-schema/).
 	Query *string `pulumi:"query"`
@@ -30732,7 +37626,7 @@ type SecurityFindingsTicketCreationRuleRuleInput interface {
 }
 
 type SecurityFindingsTicketCreationRuleRuleArgs struct {
-	// The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+	// The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
 	FindingTypes pulumi.StringArrayInput `pulumi:"findingTypes"`
 	// A search query to further filter the findings matched by this rule. The `@workflow.*` namespace and `@status` fields are not permitted. For a reference of available fields, see the [Security Findings schema documentation](https://docs.datadoghq.com/security/guide/findings-schema/).
 	Query pulumi.StringPtrInput `pulumi:"query"`
@@ -30815,7 +37709,7 @@ func (o SecurityFindingsTicketCreationRuleRuleOutput) ToSecurityFindingsTicketCr
 	}).(SecurityFindingsTicketCreationRuleRulePtrOutput)
 }
 
-// The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+// The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
 func (o SecurityFindingsTicketCreationRuleRuleOutput) FindingTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v SecurityFindingsTicketCreationRuleRule) []string { return v.FindingTypes }).(pulumi.StringArrayOutput)
 }
@@ -30849,7 +37743,7 @@ func (o SecurityFindingsTicketCreationRuleRulePtrOutput) Elem() SecurityFindings
 	}).(SecurityFindingsTicketCreationRuleRuleOutput)
 }
 
-// The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+// The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
 func (o SecurityFindingsTicketCreationRuleRulePtrOutput) FindingTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *SecurityFindingsTicketCreationRuleRule) []string {
 		if v == nil {
@@ -54405,6 +61299,112 @@ func (o TeamSyncSelectionStateExternalIdOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v TeamSyncSelectionStateExternalId) string { return v.Value }).(pulumi.StringOutput)
 }
 
+type TelemetryQuotaNotificationThreshold struct {
+	// The notification targets, such as `@user@example.com` or `@slack-channel`. Between 1 and 10 targets, each at most 200 characters.
+	Targets []string `pulumi:"targets"`
+	// The percentage of the quota limit at which notifications are sent. Value must be between 0 and 150.
+	Threshold int `pulumi:"threshold"`
+}
+
+// TelemetryQuotaNotificationThresholdInput is an input type that accepts TelemetryQuotaNotificationThresholdArgs and TelemetryQuotaNotificationThresholdOutput values.
+// You can construct a concrete instance of `TelemetryQuotaNotificationThresholdInput` via:
+//
+//	TelemetryQuotaNotificationThresholdArgs{...}
+type TelemetryQuotaNotificationThresholdInput interface {
+	pulumi.Input
+
+	ToTelemetryQuotaNotificationThresholdOutput() TelemetryQuotaNotificationThresholdOutput
+	ToTelemetryQuotaNotificationThresholdOutputWithContext(context.Context) TelemetryQuotaNotificationThresholdOutput
+}
+
+type TelemetryQuotaNotificationThresholdArgs struct {
+	// The notification targets, such as `@user@example.com` or `@slack-channel`. Between 1 and 10 targets, each at most 200 characters.
+	Targets pulumi.StringArrayInput `pulumi:"targets"`
+	// The percentage of the quota limit at which notifications are sent. Value must be between 0 and 150.
+	Threshold pulumi.IntInput `pulumi:"threshold"`
+}
+
+func (TelemetryQuotaNotificationThresholdArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryQuotaNotificationThreshold)(nil)).Elem()
+}
+
+func (i TelemetryQuotaNotificationThresholdArgs) ToTelemetryQuotaNotificationThresholdOutput() TelemetryQuotaNotificationThresholdOutput {
+	return i.ToTelemetryQuotaNotificationThresholdOutputWithContext(context.Background())
+}
+
+func (i TelemetryQuotaNotificationThresholdArgs) ToTelemetryQuotaNotificationThresholdOutputWithContext(ctx context.Context) TelemetryQuotaNotificationThresholdOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryQuotaNotificationThresholdOutput)
+}
+
+// TelemetryQuotaNotificationThresholdArrayInput is an input type that accepts TelemetryQuotaNotificationThresholdArray and TelemetryQuotaNotificationThresholdArrayOutput values.
+// You can construct a concrete instance of `TelemetryQuotaNotificationThresholdArrayInput` via:
+//
+//	TelemetryQuotaNotificationThresholdArray{ TelemetryQuotaNotificationThresholdArgs{...} }
+type TelemetryQuotaNotificationThresholdArrayInput interface {
+	pulumi.Input
+
+	ToTelemetryQuotaNotificationThresholdArrayOutput() TelemetryQuotaNotificationThresholdArrayOutput
+	ToTelemetryQuotaNotificationThresholdArrayOutputWithContext(context.Context) TelemetryQuotaNotificationThresholdArrayOutput
+}
+
+type TelemetryQuotaNotificationThresholdArray []TelemetryQuotaNotificationThresholdInput
+
+func (TelemetryQuotaNotificationThresholdArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TelemetryQuotaNotificationThreshold)(nil)).Elem()
+}
+
+func (i TelemetryQuotaNotificationThresholdArray) ToTelemetryQuotaNotificationThresholdArrayOutput() TelemetryQuotaNotificationThresholdArrayOutput {
+	return i.ToTelemetryQuotaNotificationThresholdArrayOutputWithContext(context.Background())
+}
+
+func (i TelemetryQuotaNotificationThresholdArray) ToTelemetryQuotaNotificationThresholdArrayOutputWithContext(ctx context.Context) TelemetryQuotaNotificationThresholdArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryQuotaNotificationThresholdArrayOutput)
+}
+
+type TelemetryQuotaNotificationThresholdOutput struct{ *pulumi.OutputState }
+
+func (TelemetryQuotaNotificationThresholdOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryQuotaNotificationThreshold)(nil)).Elem()
+}
+
+func (o TelemetryQuotaNotificationThresholdOutput) ToTelemetryQuotaNotificationThresholdOutput() TelemetryQuotaNotificationThresholdOutput {
+	return o
+}
+
+func (o TelemetryQuotaNotificationThresholdOutput) ToTelemetryQuotaNotificationThresholdOutputWithContext(ctx context.Context) TelemetryQuotaNotificationThresholdOutput {
+	return o
+}
+
+// The notification targets, such as `@user@example.com` or `@slack-channel`. Between 1 and 10 targets, each at most 200 characters.
+func (o TelemetryQuotaNotificationThresholdOutput) Targets() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v TelemetryQuotaNotificationThreshold) []string { return v.Targets }).(pulumi.StringArrayOutput)
+}
+
+// The percentage of the quota limit at which notifications are sent. Value must be between 0 and 150.
+func (o TelemetryQuotaNotificationThresholdOutput) Threshold() pulumi.IntOutput {
+	return o.ApplyT(func(v TelemetryQuotaNotificationThreshold) int { return v.Threshold }).(pulumi.IntOutput)
+}
+
+type TelemetryQuotaNotificationThresholdArrayOutput struct{ *pulumi.OutputState }
+
+func (TelemetryQuotaNotificationThresholdArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TelemetryQuotaNotificationThreshold)(nil)).Elem()
+}
+
+func (o TelemetryQuotaNotificationThresholdArrayOutput) ToTelemetryQuotaNotificationThresholdArrayOutput() TelemetryQuotaNotificationThresholdArrayOutput {
+	return o
+}
+
+func (o TelemetryQuotaNotificationThresholdArrayOutput) ToTelemetryQuotaNotificationThresholdArrayOutputWithContext(ctx context.Context) TelemetryQuotaNotificationThresholdArrayOutput {
+	return o
+}
+
+func (o TelemetryQuotaNotificationThresholdArrayOutput) Index(i pulumi.IntInput) TelemetryQuotaNotificationThresholdOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TelemetryQuotaNotificationThreshold {
+		return vs[0].([]TelemetryQuotaNotificationThreshold)[vs[1].(int)]
+	}).(TelemetryQuotaNotificationThresholdOutput)
+}
+
 type WorkflowAutomationRunAs struct {
 	// Service account identifier. Required when `type` is `serviceAccount` and omitted otherwise.
 	Id *string `pulumi:"id"`
@@ -70118,139 +77118,6 @@ func (o GetAzureUcConfigAmortizedBillConfigPtrOutput) StorageContainer() pulumi.
 	}).(pulumi.StringPtrOutput)
 }
 
-type GetCloudWorkloadSecurityAgentRulesAgentRule struct {
-	// The description of the Agent rule.
-	Description string `pulumi:"description"`
-	// Whether the Agent rule is enabled.
-	Enabled bool `pulumi:"enabled"`
-	// The SECL expression of the Agent rule.
-	Expression string `pulumi:"expression"`
-	// The id of the Agent rule.
-	Id string `pulumi:"id"`
-	// The name of the Agent rule.
-	Name string `pulumi:"name"`
-}
-
-// GetCloudWorkloadSecurityAgentRulesAgentRuleInput is an input type that accepts GetCloudWorkloadSecurityAgentRulesAgentRuleArgs and GetCloudWorkloadSecurityAgentRulesAgentRuleOutput values.
-// You can construct a concrete instance of `GetCloudWorkloadSecurityAgentRulesAgentRuleInput` via:
-//
-//	GetCloudWorkloadSecurityAgentRulesAgentRuleArgs{...}
-type GetCloudWorkloadSecurityAgentRulesAgentRuleInput interface {
-	pulumi.Input
-
-	ToGetCloudWorkloadSecurityAgentRulesAgentRuleOutput() GetCloudWorkloadSecurityAgentRulesAgentRuleOutput
-	ToGetCloudWorkloadSecurityAgentRulesAgentRuleOutputWithContext(context.Context) GetCloudWorkloadSecurityAgentRulesAgentRuleOutput
-}
-
-type GetCloudWorkloadSecurityAgentRulesAgentRuleArgs struct {
-	// The description of the Agent rule.
-	Description pulumi.StringInput `pulumi:"description"`
-	// Whether the Agent rule is enabled.
-	Enabled pulumi.BoolInput `pulumi:"enabled"`
-	// The SECL expression of the Agent rule.
-	Expression pulumi.StringInput `pulumi:"expression"`
-	// The id of the Agent rule.
-	Id pulumi.StringInput `pulumi:"id"`
-	// The name of the Agent rule.
-	Name pulumi.StringInput `pulumi:"name"`
-}
-
-func (GetCloudWorkloadSecurityAgentRulesAgentRuleArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetCloudWorkloadSecurityAgentRulesAgentRule)(nil)).Elem()
-}
-
-func (i GetCloudWorkloadSecurityAgentRulesAgentRuleArgs) ToGetCloudWorkloadSecurityAgentRulesAgentRuleOutput() GetCloudWorkloadSecurityAgentRulesAgentRuleOutput {
-	return i.ToGetCloudWorkloadSecurityAgentRulesAgentRuleOutputWithContext(context.Background())
-}
-
-func (i GetCloudWorkloadSecurityAgentRulesAgentRuleArgs) ToGetCloudWorkloadSecurityAgentRulesAgentRuleOutputWithContext(ctx context.Context) GetCloudWorkloadSecurityAgentRulesAgentRuleOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetCloudWorkloadSecurityAgentRulesAgentRuleOutput)
-}
-
-// GetCloudWorkloadSecurityAgentRulesAgentRuleArrayInput is an input type that accepts GetCloudWorkloadSecurityAgentRulesAgentRuleArray and GetCloudWorkloadSecurityAgentRulesAgentRuleArrayOutput values.
-// You can construct a concrete instance of `GetCloudWorkloadSecurityAgentRulesAgentRuleArrayInput` via:
-//
-//	GetCloudWorkloadSecurityAgentRulesAgentRuleArray{ GetCloudWorkloadSecurityAgentRulesAgentRuleArgs{...} }
-type GetCloudWorkloadSecurityAgentRulesAgentRuleArrayInput interface {
-	pulumi.Input
-
-	ToGetCloudWorkloadSecurityAgentRulesAgentRuleArrayOutput() GetCloudWorkloadSecurityAgentRulesAgentRuleArrayOutput
-	ToGetCloudWorkloadSecurityAgentRulesAgentRuleArrayOutputWithContext(context.Context) GetCloudWorkloadSecurityAgentRulesAgentRuleArrayOutput
-}
-
-type GetCloudWorkloadSecurityAgentRulesAgentRuleArray []GetCloudWorkloadSecurityAgentRulesAgentRuleInput
-
-func (GetCloudWorkloadSecurityAgentRulesAgentRuleArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetCloudWorkloadSecurityAgentRulesAgentRule)(nil)).Elem()
-}
-
-func (i GetCloudWorkloadSecurityAgentRulesAgentRuleArray) ToGetCloudWorkloadSecurityAgentRulesAgentRuleArrayOutput() GetCloudWorkloadSecurityAgentRulesAgentRuleArrayOutput {
-	return i.ToGetCloudWorkloadSecurityAgentRulesAgentRuleArrayOutputWithContext(context.Background())
-}
-
-func (i GetCloudWorkloadSecurityAgentRulesAgentRuleArray) ToGetCloudWorkloadSecurityAgentRulesAgentRuleArrayOutputWithContext(ctx context.Context) GetCloudWorkloadSecurityAgentRulesAgentRuleArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetCloudWorkloadSecurityAgentRulesAgentRuleArrayOutput)
-}
-
-type GetCloudWorkloadSecurityAgentRulesAgentRuleOutput struct{ *pulumi.OutputState }
-
-func (GetCloudWorkloadSecurityAgentRulesAgentRuleOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetCloudWorkloadSecurityAgentRulesAgentRule)(nil)).Elem()
-}
-
-func (o GetCloudWorkloadSecurityAgentRulesAgentRuleOutput) ToGetCloudWorkloadSecurityAgentRulesAgentRuleOutput() GetCloudWorkloadSecurityAgentRulesAgentRuleOutput {
-	return o
-}
-
-func (o GetCloudWorkloadSecurityAgentRulesAgentRuleOutput) ToGetCloudWorkloadSecurityAgentRulesAgentRuleOutputWithContext(ctx context.Context) GetCloudWorkloadSecurityAgentRulesAgentRuleOutput {
-	return o
-}
-
-// The description of the Agent rule.
-func (o GetCloudWorkloadSecurityAgentRulesAgentRuleOutput) Description() pulumi.StringOutput {
-	return o.ApplyT(func(v GetCloudWorkloadSecurityAgentRulesAgentRule) string { return v.Description }).(pulumi.StringOutput)
-}
-
-// Whether the Agent rule is enabled.
-func (o GetCloudWorkloadSecurityAgentRulesAgentRuleOutput) Enabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetCloudWorkloadSecurityAgentRulesAgentRule) bool { return v.Enabled }).(pulumi.BoolOutput)
-}
-
-// The SECL expression of the Agent rule.
-func (o GetCloudWorkloadSecurityAgentRulesAgentRuleOutput) Expression() pulumi.StringOutput {
-	return o.ApplyT(func(v GetCloudWorkloadSecurityAgentRulesAgentRule) string { return v.Expression }).(pulumi.StringOutput)
-}
-
-// The id of the Agent rule.
-func (o GetCloudWorkloadSecurityAgentRulesAgentRuleOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetCloudWorkloadSecurityAgentRulesAgentRule) string { return v.Id }).(pulumi.StringOutput)
-}
-
-// The name of the Agent rule.
-func (o GetCloudWorkloadSecurityAgentRulesAgentRuleOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetCloudWorkloadSecurityAgentRulesAgentRule) string { return v.Name }).(pulumi.StringOutput)
-}
-
-type GetCloudWorkloadSecurityAgentRulesAgentRuleArrayOutput struct{ *pulumi.OutputState }
-
-func (GetCloudWorkloadSecurityAgentRulesAgentRuleArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetCloudWorkloadSecurityAgentRulesAgentRule)(nil)).Elem()
-}
-
-func (o GetCloudWorkloadSecurityAgentRulesAgentRuleArrayOutput) ToGetCloudWorkloadSecurityAgentRulesAgentRuleArrayOutput() GetCloudWorkloadSecurityAgentRulesAgentRuleArrayOutput {
-	return o
-}
-
-func (o GetCloudWorkloadSecurityAgentRulesAgentRuleArrayOutput) ToGetCloudWorkloadSecurityAgentRulesAgentRuleArrayOutputWithContext(ctx context.Context) GetCloudWorkloadSecurityAgentRulesAgentRuleArrayOutput {
-	return o
-}
-
-func (o GetCloudWorkloadSecurityAgentRulesAgentRuleArrayOutput) Index(i pulumi.IntInput) GetCloudWorkloadSecurityAgentRulesAgentRuleOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCloudWorkloadSecurityAgentRulesAgentRule {
-		return vs[0].([]GetCloudWorkloadSecurityAgentRulesAgentRule)[vs[1].(int)]
-	}).(GetCloudWorkloadSecurityAgentRulesAgentRuleOutput)
-}
-
 type GetCostBudgetBudgetLine struct {
 	// Map of month (YYYYMM as string) to budget amount.
 	Amounts map[string]float64 `pulumi:"amounts"`
@@ -72869,6 +79736,439 @@ func (o GetCustomAllocationRuleStrategyEvaluateGroupedByFilterArrayOutput) Index
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCustomAllocationRuleStrategyEvaluateGroupedByFilter {
 		return vs[0].([]GetCustomAllocationRuleStrategyEvaluateGroupedByFilter)[vs[1].(int)]
 	}).(GetCustomAllocationRuleStrategyEvaluateGroupedByFilterOutput)
+}
+
+type GetFeatureFlagsFlag struct {
+	// Description of the flag.
+	Description string `pulumi:"description"`
+	// UUID of the existing flag. Can be used as the ID in an import block.
+	Id string `pulumi:"id"`
+	// Exact, case-sensitive flag key.
+	Key string `pulumi:"key"`
+	// Display name of the flag.
+	Name string `pulumi:"name"`
+	// Tags currently attached to the flag.
+	Tags []string `pulumi:"tags"`
+	// Whether the flag is marked as managed by Terraform. Reading this data source does not change ownership.
+	TerraformManaged bool `pulumi:"terraformManaged"`
+	// Variant value type of the flag.
+	ValueType string `pulumi:"valueType"`
+}
+
+// GetFeatureFlagsFlagInput is an input type that accepts GetFeatureFlagsFlagArgs and GetFeatureFlagsFlagOutput values.
+// You can construct a concrete instance of `GetFeatureFlagsFlagInput` via:
+//
+//	GetFeatureFlagsFlagArgs{...}
+type GetFeatureFlagsFlagInput interface {
+	pulumi.Input
+
+	ToGetFeatureFlagsFlagOutput() GetFeatureFlagsFlagOutput
+	ToGetFeatureFlagsFlagOutputWithContext(context.Context) GetFeatureFlagsFlagOutput
+}
+
+type GetFeatureFlagsFlagArgs struct {
+	// Description of the flag.
+	Description pulumi.StringInput `pulumi:"description"`
+	// UUID of the existing flag. Can be used as the ID in an import block.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Exact, case-sensitive flag key.
+	Key pulumi.StringInput `pulumi:"key"`
+	// Display name of the flag.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Tags currently attached to the flag.
+	Tags pulumi.StringArrayInput `pulumi:"tags"`
+	// Whether the flag is marked as managed by Terraform. Reading this data source does not change ownership.
+	TerraformManaged pulumi.BoolInput `pulumi:"terraformManaged"`
+	// Variant value type of the flag.
+	ValueType pulumi.StringInput `pulumi:"valueType"`
+}
+
+func (GetFeatureFlagsFlagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFeatureFlagsFlag)(nil)).Elem()
+}
+
+func (i GetFeatureFlagsFlagArgs) ToGetFeatureFlagsFlagOutput() GetFeatureFlagsFlagOutput {
+	return i.ToGetFeatureFlagsFlagOutputWithContext(context.Background())
+}
+
+func (i GetFeatureFlagsFlagArgs) ToGetFeatureFlagsFlagOutputWithContext(ctx context.Context) GetFeatureFlagsFlagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFeatureFlagsFlagOutput)
+}
+
+// GetFeatureFlagsFlagArrayInput is an input type that accepts GetFeatureFlagsFlagArray and GetFeatureFlagsFlagArrayOutput values.
+// You can construct a concrete instance of `GetFeatureFlagsFlagArrayInput` via:
+//
+//	GetFeatureFlagsFlagArray{ GetFeatureFlagsFlagArgs{...} }
+type GetFeatureFlagsFlagArrayInput interface {
+	pulumi.Input
+
+	ToGetFeatureFlagsFlagArrayOutput() GetFeatureFlagsFlagArrayOutput
+	ToGetFeatureFlagsFlagArrayOutputWithContext(context.Context) GetFeatureFlagsFlagArrayOutput
+}
+
+type GetFeatureFlagsFlagArray []GetFeatureFlagsFlagInput
+
+func (GetFeatureFlagsFlagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetFeatureFlagsFlag)(nil)).Elem()
+}
+
+func (i GetFeatureFlagsFlagArray) ToGetFeatureFlagsFlagArrayOutput() GetFeatureFlagsFlagArrayOutput {
+	return i.ToGetFeatureFlagsFlagArrayOutputWithContext(context.Background())
+}
+
+func (i GetFeatureFlagsFlagArray) ToGetFeatureFlagsFlagArrayOutputWithContext(ctx context.Context) GetFeatureFlagsFlagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFeatureFlagsFlagArrayOutput)
+}
+
+type GetFeatureFlagsFlagOutput struct{ *pulumi.OutputState }
+
+func (GetFeatureFlagsFlagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFeatureFlagsFlag)(nil)).Elem()
+}
+
+func (o GetFeatureFlagsFlagOutput) ToGetFeatureFlagsFlagOutput() GetFeatureFlagsFlagOutput {
+	return o
+}
+
+func (o GetFeatureFlagsFlagOutput) ToGetFeatureFlagsFlagOutputWithContext(ctx context.Context) GetFeatureFlagsFlagOutput {
+	return o
+}
+
+// Description of the flag.
+func (o GetFeatureFlagsFlagOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFeatureFlagsFlag) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// UUID of the existing flag. Can be used as the ID in an import block.
+func (o GetFeatureFlagsFlagOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFeatureFlagsFlag) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Exact, case-sensitive flag key.
+func (o GetFeatureFlagsFlagOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFeatureFlagsFlag) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// Display name of the flag.
+func (o GetFeatureFlagsFlagOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFeatureFlagsFlag) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Tags currently attached to the flag.
+func (o GetFeatureFlagsFlagOutput) Tags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetFeatureFlagsFlag) []string { return v.Tags }).(pulumi.StringArrayOutput)
+}
+
+// Whether the flag is marked as managed by Terraform. Reading this data source does not change ownership.
+func (o GetFeatureFlagsFlagOutput) TerraformManaged() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetFeatureFlagsFlag) bool { return v.TerraformManaged }).(pulumi.BoolOutput)
+}
+
+// Variant value type of the flag.
+func (o GetFeatureFlagsFlagOutput) ValueType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFeatureFlagsFlag) string { return v.ValueType }).(pulumi.StringOutput)
+}
+
+type GetFeatureFlagsFlagArrayOutput struct{ *pulumi.OutputState }
+
+func (GetFeatureFlagsFlagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetFeatureFlagsFlag)(nil)).Elem()
+}
+
+func (o GetFeatureFlagsFlagArrayOutput) ToGetFeatureFlagsFlagArrayOutput() GetFeatureFlagsFlagArrayOutput {
+	return o
+}
+
+func (o GetFeatureFlagsFlagArrayOutput) ToGetFeatureFlagsFlagArrayOutputWithContext(ctx context.Context) GetFeatureFlagsFlagArrayOutput {
+	return o
+}
+
+func (o GetFeatureFlagsFlagArrayOutput) Index(i pulumi.IntInput) GetFeatureFlagsFlagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetFeatureFlagsFlag {
+		return vs[0].([]GetFeatureFlagsFlag)[vs[1].(int)]
+	}).(GetFeatureFlagsFlagOutput)
+}
+
+type GetFleetAccessScopeFeatures struct {
+	// Whether the scope governs configuration deployments.
+	Configure bool `pulumi:"configure"`
+	// Whether the scope governs Agent upgrade deployments.
+	Upgrade bool `pulumi:"upgrade"`
+}
+
+// GetFleetAccessScopeFeaturesInput is an input type that accepts GetFleetAccessScopeFeaturesArgs and GetFleetAccessScopeFeaturesOutput values.
+// You can construct a concrete instance of `GetFleetAccessScopeFeaturesInput` via:
+//
+//	GetFleetAccessScopeFeaturesArgs{...}
+type GetFleetAccessScopeFeaturesInput interface {
+	pulumi.Input
+
+	ToGetFleetAccessScopeFeaturesOutput() GetFleetAccessScopeFeaturesOutput
+	ToGetFleetAccessScopeFeaturesOutputWithContext(context.Context) GetFleetAccessScopeFeaturesOutput
+}
+
+type GetFleetAccessScopeFeaturesArgs struct {
+	// Whether the scope governs configuration deployments.
+	Configure pulumi.BoolInput `pulumi:"configure"`
+	// Whether the scope governs Agent upgrade deployments.
+	Upgrade pulumi.BoolInput `pulumi:"upgrade"`
+}
+
+func (GetFleetAccessScopeFeaturesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFleetAccessScopeFeatures)(nil)).Elem()
+}
+
+func (i GetFleetAccessScopeFeaturesArgs) ToGetFleetAccessScopeFeaturesOutput() GetFleetAccessScopeFeaturesOutput {
+	return i.ToGetFleetAccessScopeFeaturesOutputWithContext(context.Background())
+}
+
+func (i GetFleetAccessScopeFeaturesArgs) ToGetFleetAccessScopeFeaturesOutputWithContext(ctx context.Context) GetFleetAccessScopeFeaturesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFleetAccessScopeFeaturesOutput)
+}
+
+type GetFleetAccessScopeFeaturesOutput struct{ *pulumi.OutputState }
+
+func (GetFleetAccessScopeFeaturesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFleetAccessScopeFeatures)(nil)).Elem()
+}
+
+func (o GetFleetAccessScopeFeaturesOutput) ToGetFleetAccessScopeFeaturesOutput() GetFleetAccessScopeFeaturesOutput {
+	return o
+}
+
+func (o GetFleetAccessScopeFeaturesOutput) ToGetFleetAccessScopeFeaturesOutputWithContext(ctx context.Context) GetFleetAccessScopeFeaturesOutput {
+	return o
+}
+
+// Whether the scope governs configuration deployments.
+func (o GetFleetAccessScopeFeaturesOutput) Configure() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetFleetAccessScopeFeatures) bool { return v.Configure }).(pulumi.BoolOutput)
+}
+
+// Whether the scope governs Agent upgrade deployments.
+func (o GetFleetAccessScopeFeaturesOutput) Upgrade() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetFleetAccessScopeFeatures) bool { return v.Upgrade }).(pulumi.BoolOutput)
+}
+
+type GetFleetAccessScopesScope struct {
+	// Time the access scope was created, in RFC 3339 format.
+	CreatedAt string `pulumi:"createdAt"`
+	// Handle of the user who created the access scope.
+	CreatedBy string `pulumi:"createdBy"`
+	// Human-readable name of the access scope.
+	Description string `pulumi:"description"`
+	// Deployment types governed by the access scope.
+	Features GetFleetAccessScopesScopeFeatures `pulumi:"features"`
+	// Unique identifier (UUID) of the access scope.
+	Id string `pulumi:"id"`
+	// Fleet query defining which Agents belong to the scope. An empty string matches every Agent.
+	Query string `pulumi:"query"`
+	// Time the access scope was last updated, in RFC 3339 format.
+	UpdatedAt string `pulumi:"updatedAt"`
+	// Handle of the user who last updated the access scope.
+	UpdatedBy string `pulumi:"updatedBy"`
+}
+
+// GetFleetAccessScopesScopeInput is an input type that accepts GetFleetAccessScopesScopeArgs and GetFleetAccessScopesScopeOutput values.
+// You can construct a concrete instance of `GetFleetAccessScopesScopeInput` via:
+//
+//	GetFleetAccessScopesScopeArgs{...}
+type GetFleetAccessScopesScopeInput interface {
+	pulumi.Input
+
+	ToGetFleetAccessScopesScopeOutput() GetFleetAccessScopesScopeOutput
+	ToGetFleetAccessScopesScopeOutputWithContext(context.Context) GetFleetAccessScopesScopeOutput
+}
+
+type GetFleetAccessScopesScopeArgs struct {
+	// Time the access scope was created, in RFC 3339 format.
+	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
+	// Handle of the user who created the access scope.
+	CreatedBy pulumi.StringInput `pulumi:"createdBy"`
+	// Human-readable name of the access scope.
+	Description pulumi.StringInput `pulumi:"description"`
+	// Deployment types governed by the access scope.
+	Features GetFleetAccessScopesScopeFeaturesInput `pulumi:"features"`
+	// Unique identifier (UUID) of the access scope.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Fleet query defining which Agents belong to the scope. An empty string matches every Agent.
+	Query pulumi.StringInput `pulumi:"query"`
+	// Time the access scope was last updated, in RFC 3339 format.
+	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
+	// Handle of the user who last updated the access scope.
+	UpdatedBy pulumi.StringInput `pulumi:"updatedBy"`
+}
+
+func (GetFleetAccessScopesScopeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFleetAccessScopesScope)(nil)).Elem()
+}
+
+func (i GetFleetAccessScopesScopeArgs) ToGetFleetAccessScopesScopeOutput() GetFleetAccessScopesScopeOutput {
+	return i.ToGetFleetAccessScopesScopeOutputWithContext(context.Background())
+}
+
+func (i GetFleetAccessScopesScopeArgs) ToGetFleetAccessScopesScopeOutputWithContext(ctx context.Context) GetFleetAccessScopesScopeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFleetAccessScopesScopeOutput)
+}
+
+// GetFleetAccessScopesScopeArrayInput is an input type that accepts GetFleetAccessScopesScopeArray and GetFleetAccessScopesScopeArrayOutput values.
+// You can construct a concrete instance of `GetFleetAccessScopesScopeArrayInput` via:
+//
+//	GetFleetAccessScopesScopeArray{ GetFleetAccessScopesScopeArgs{...} }
+type GetFleetAccessScopesScopeArrayInput interface {
+	pulumi.Input
+
+	ToGetFleetAccessScopesScopeArrayOutput() GetFleetAccessScopesScopeArrayOutput
+	ToGetFleetAccessScopesScopeArrayOutputWithContext(context.Context) GetFleetAccessScopesScopeArrayOutput
+}
+
+type GetFleetAccessScopesScopeArray []GetFleetAccessScopesScopeInput
+
+func (GetFleetAccessScopesScopeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetFleetAccessScopesScope)(nil)).Elem()
+}
+
+func (i GetFleetAccessScopesScopeArray) ToGetFleetAccessScopesScopeArrayOutput() GetFleetAccessScopesScopeArrayOutput {
+	return i.ToGetFleetAccessScopesScopeArrayOutputWithContext(context.Background())
+}
+
+func (i GetFleetAccessScopesScopeArray) ToGetFleetAccessScopesScopeArrayOutputWithContext(ctx context.Context) GetFleetAccessScopesScopeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFleetAccessScopesScopeArrayOutput)
+}
+
+type GetFleetAccessScopesScopeOutput struct{ *pulumi.OutputState }
+
+func (GetFleetAccessScopesScopeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFleetAccessScopesScope)(nil)).Elem()
+}
+
+func (o GetFleetAccessScopesScopeOutput) ToGetFleetAccessScopesScopeOutput() GetFleetAccessScopesScopeOutput {
+	return o
+}
+
+func (o GetFleetAccessScopesScopeOutput) ToGetFleetAccessScopesScopeOutputWithContext(ctx context.Context) GetFleetAccessScopesScopeOutput {
+	return o
+}
+
+// Time the access scope was created, in RFC 3339 format.
+func (o GetFleetAccessScopesScopeOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFleetAccessScopesScope) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+// Handle of the user who created the access scope.
+func (o GetFleetAccessScopesScopeOutput) CreatedBy() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFleetAccessScopesScope) string { return v.CreatedBy }).(pulumi.StringOutput)
+}
+
+// Human-readable name of the access scope.
+func (o GetFleetAccessScopesScopeOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFleetAccessScopesScope) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// Deployment types governed by the access scope.
+func (o GetFleetAccessScopesScopeOutput) Features() GetFleetAccessScopesScopeFeaturesOutput {
+	return o.ApplyT(func(v GetFleetAccessScopesScope) GetFleetAccessScopesScopeFeatures { return v.Features }).(GetFleetAccessScopesScopeFeaturesOutput)
+}
+
+// Unique identifier (UUID) of the access scope.
+func (o GetFleetAccessScopesScopeOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFleetAccessScopesScope) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Fleet query defining which Agents belong to the scope. An empty string matches every Agent.
+func (o GetFleetAccessScopesScopeOutput) Query() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFleetAccessScopesScope) string { return v.Query }).(pulumi.StringOutput)
+}
+
+// Time the access scope was last updated, in RFC 3339 format.
+func (o GetFleetAccessScopesScopeOutput) UpdatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFleetAccessScopesScope) string { return v.UpdatedAt }).(pulumi.StringOutput)
+}
+
+// Handle of the user who last updated the access scope.
+func (o GetFleetAccessScopesScopeOutput) UpdatedBy() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFleetAccessScopesScope) string { return v.UpdatedBy }).(pulumi.StringOutput)
+}
+
+type GetFleetAccessScopesScopeArrayOutput struct{ *pulumi.OutputState }
+
+func (GetFleetAccessScopesScopeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetFleetAccessScopesScope)(nil)).Elem()
+}
+
+func (o GetFleetAccessScopesScopeArrayOutput) ToGetFleetAccessScopesScopeArrayOutput() GetFleetAccessScopesScopeArrayOutput {
+	return o
+}
+
+func (o GetFleetAccessScopesScopeArrayOutput) ToGetFleetAccessScopesScopeArrayOutputWithContext(ctx context.Context) GetFleetAccessScopesScopeArrayOutput {
+	return o
+}
+
+func (o GetFleetAccessScopesScopeArrayOutput) Index(i pulumi.IntInput) GetFleetAccessScopesScopeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetFleetAccessScopesScope {
+		return vs[0].([]GetFleetAccessScopesScope)[vs[1].(int)]
+	}).(GetFleetAccessScopesScopeOutput)
+}
+
+type GetFleetAccessScopesScopeFeatures struct {
+	// Whether the scope governs configuration deployments.
+	Configure bool `pulumi:"configure"`
+	// Whether the scope governs Agent upgrade deployments.
+	Upgrade bool `pulumi:"upgrade"`
+}
+
+// GetFleetAccessScopesScopeFeaturesInput is an input type that accepts GetFleetAccessScopesScopeFeaturesArgs and GetFleetAccessScopesScopeFeaturesOutput values.
+// You can construct a concrete instance of `GetFleetAccessScopesScopeFeaturesInput` via:
+//
+//	GetFleetAccessScopesScopeFeaturesArgs{...}
+type GetFleetAccessScopesScopeFeaturesInput interface {
+	pulumi.Input
+
+	ToGetFleetAccessScopesScopeFeaturesOutput() GetFleetAccessScopesScopeFeaturesOutput
+	ToGetFleetAccessScopesScopeFeaturesOutputWithContext(context.Context) GetFleetAccessScopesScopeFeaturesOutput
+}
+
+type GetFleetAccessScopesScopeFeaturesArgs struct {
+	// Whether the scope governs configuration deployments.
+	Configure pulumi.BoolInput `pulumi:"configure"`
+	// Whether the scope governs Agent upgrade deployments.
+	Upgrade pulumi.BoolInput `pulumi:"upgrade"`
+}
+
+func (GetFleetAccessScopesScopeFeaturesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFleetAccessScopesScopeFeatures)(nil)).Elem()
+}
+
+func (i GetFleetAccessScopesScopeFeaturesArgs) ToGetFleetAccessScopesScopeFeaturesOutput() GetFleetAccessScopesScopeFeaturesOutput {
+	return i.ToGetFleetAccessScopesScopeFeaturesOutputWithContext(context.Background())
+}
+
+func (i GetFleetAccessScopesScopeFeaturesArgs) ToGetFleetAccessScopesScopeFeaturesOutputWithContext(ctx context.Context) GetFleetAccessScopesScopeFeaturesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFleetAccessScopesScopeFeaturesOutput)
+}
+
+type GetFleetAccessScopesScopeFeaturesOutput struct{ *pulumi.OutputState }
+
+func (GetFleetAccessScopesScopeFeaturesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFleetAccessScopesScopeFeatures)(nil)).Elem()
+}
+
+func (o GetFleetAccessScopesScopeFeaturesOutput) ToGetFleetAccessScopesScopeFeaturesOutput() GetFleetAccessScopesScopeFeaturesOutput {
+	return o
+}
+
+func (o GetFleetAccessScopesScopeFeaturesOutput) ToGetFleetAccessScopesScopeFeaturesOutputWithContext(ctx context.Context) GetFleetAccessScopesScopeFeaturesOutput {
+	return o
+}
+
+// Whether the scope governs configuration deployments.
+func (o GetFleetAccessScopesScopeFeaturesOutput) Configure() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetFleetAccessScopesScopeFeatures) bool { return v.Configure }).(pulumi.BoolOutput)
+}
+
+// Whether the scope governs Agent upgrade deployments.
+func (o GetFleetAccessScopesScopeFeaturesOutput) Upgrade() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetFleetAccessScopesScopeFeatures) bool { return v.Upgrade }).(pulumi.BoolOutput)
 }
 
 type GetFleetScheduleNotificationRule struct {
@@ -76105,6010 +83405,73 @@ func (o GetOidcIdentityMappingClaimMatcherArrayOutput) Index(i pulumi.IntInput) 
 	}).(GetOidcIdentityMappingClaimMatcherOutput)
 }
 
-type GetOidcIdentityMappingsOidcIdentityMapping struct {
-	// Handle resolved when the mapping was created; not updated if the account handle changes.
-	AccountIdentifier string `pulumi:"accountIdentifier"`
-	// UUID of the Datadog user or service account to authenticate as.
-	AccountUuid string `pulumi:"accountUuid"`
-	// Every claim condition must match. Supply claim*matchers or identity*pattern, but not both.
-	ClaimMatchers []GetOidcIdentityMappingsOidcIdentityMappingClaimMatcher `pulumi:"claimMatchers"`
-	// Unique resource identifier.
-	Id string `pulumi:"id"`
-	// Legacy glob pattern matched against the provider identity claim. Supply this or claim*matchers, but not both. Prefer claim*matchers with exact mode for a single Kubernetes service account.
-	IdentityPattern string `pulumi:"identityPattern"`
-	// UUID of the registered Custom OIDC provider.
-	ProviderId string `pulumi:"providerId"`
-}
-
-// GetOidcIdentityMappingsOidcIdentityMappingInput is an input type that accepts GetOidcIdentityMappingsOidcIdentityMappingArgs and GetOidcIdentityMappingsOidcIdentityMappingOutput values.
-// You can construct a concrete instance of `GetOidcIdentityMappingsOidcIdentityMappingInput` via:
-//
-//	GetOidcIdentityMappingsOidcIdentityMappingArgs{...}
-type GetOidcIdentityMappingsOidcIdentityMappingInput interface {
-	pulumi.Input
-
-	ToGetOidcIdentityMappingsOidcIdentityMappingOutput() GetOidcIdentityMappingsOidcIdentityMappingOutput
-	ToGetOidcIdentityMappingsOidcIdentityMappingOutputWithContext(context.Context) GetOidcIdentityMappingsOidcIdentityMappingOutput
-}
-
-type GetOidcIdentityMappingsOidcIdentityMappingArgs struct {
-	// Handle resolved when the mapping was created; not updated if the account handle changes.
-	AccountIdentifier pulumi.StringInput `pulumi:"accountIdentifier"`
-	// UUID of the Datadog user or service account to authenticate as.
-	AccountUuid pulumi.StringInput `pulumi:"accountUuid"`
-	// Every claim condition must match. Supply claim*matchers or identity*pattern, but not both.
-	ClaimMatchers GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayInput `pulumi:"claimMatchers"`
-	// Unique resource identifier.
-	Id pulumi.StringInput `pulumi:"id"`
-	// Legacy glob pattern matched against the provider identity claim. Supply this or claim*matchers, but not both. Prefer claim*matchers with exact mode for a single Kubernetes service account.
-	IdentityPattern pulumi.StringInput `pulumi:"identityPattern"`
-	// UUID of the registered Custom OIDC provider.
-	ProviderId pulumi.StringInput `pulumi:"providerId"`
-}
-
-func (GetOidcIdentityMappingsOidcIdentityMappingArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOidcIdentityMappingsOidcIdentityMapping)(nil)).Elem()
-}
-
-func (i GetOidcIdentityMappingsOidcIdentityMappingArgs) ToGetOidcIdentityMappingsOidcIdentityMappingOutput() GetOidcIdentityMappingsOidcIdentityMappingOutput {
-	return i.ToGetOidcIdentityMappingsOidcIdentityMappingOutputWithContext(context.Background())
-}
-
-func (i GetOidcIdentityMappingsOidcIdentityMappingArgs) ToGetOidcIdentityMappingsOidcIdentityMappingOutputWithContext(ctx context.Context) GetOidcIdentityMappingsOidcIdentityMappingOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOidcIdentityMappingsOidcIdentityMappingOutput)
-}
-
-// GetOidcIdentityMappingsOidcIdentityMappingArrayInput is an input type that accepts GetOidcIdentityMappingsOidcIdentityMappingArray and GetOidcIdentityMappingsOidcIdentityMappingArrayOutput values.
-// You can construct a concrete instance of `GetOidcIdentityMappingsOidcIdentityMappingArrayInput` via:
-//
-//	GetOidcIdentityMappingsOidcIdentityMappingArray{ GetOidcIdentityMappingsOidcIdentityMappingArgs{...} }
-type GetOidcIdentityMappingsOidcIdentityMappingArrayInput interface {
-	pulumi.Input
-
-	ToGetOidcIdentityMappingsOidcIdentityMappingArrayOutput() GetOidcIdentityMappingsOidcIdentityMappingArrayOutput
-	ToGetOidcIdentityMappingsOidcIdentityMappingArrayOutputWithContext(context.Context) GetOidcIdentityMappingsOidcIdentityMappingArrayOutput
-}
-
-type GetOidcIdentityMappingsOidcIdentityMappingArray []GetOidcIdentityMappingsOidcIdentityMappingInput
-
-func (GetOidcIdentityMappingsOidcIdentityMappingArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOidcIdentityMappingsOidcIdentityMapping)(nil)).Elem()
-}
-
-func (i GetOidcIdentityMappingsOidcIdentityMappingArray) ToGetOidcIdentityMappingsOidcIdentityMappingArrayOutput() GetOidcIdentityMappingsOidcIdentityMappingArrayOutput {
-	return i.ToGetOidcIdentityMappingsOidcIdentityMappingArrayOutputWithContext(context.Background())
-}
-
-func (i GetOidcIdentityMappingsOidcIdentityMappingArray) ToGetOidcIdentityMappingsOidcIdentityMappingArrayOutputWithContext(ctx context.Context) GetOidcIdentityMappingsOidcIdentityMappingArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOidcIdentityMappingsOidcIdentityMappingArrayOutput)
-}
-
-type GetOidcIdentityMappingsOidcIdentityMappingOutput struct{ *pulumi.OutputState }
-
-func (GetOidcIdentityMappingsOidcIdentityMappingOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOidcIdentityMappingsOidcIdentityMapping)(nil)).Elem()
-}
-
-func (o GetOidcIdentityMappingsOidcIdentityMappingOutput) ToGetOidcIdentityMappingsOidcIdentityMappingOutput() GetOidcIdentityMappingsOidcIdentityMappingOutput {
-	return o
-}
-
-func (o GetOidcIdentityMappingsOidcIdentityMappingOutput) ToGetOidcIdentityMappingsOidcIdentityMappingOutputWithContext(ctx context.Context) GetOidcIdentityMappingsOidcIdentityMappingOutput {
-	return o
-}
-
-// Handle resolved when the mapping was created; not updated if the account handle changes.
-func (o GetOidcIdentityMappingsOidcIdentityMappingOutput) AccountIdentifier() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOidcIdentityMappingsOidcIdentityMapping) string { return v.AccountIdentifier }).(pulumi.StringOutput)
-}
-
-// UUID of the Datadog user or service account to authenticate as.
-func (o GetOidcIdentityMappingsOidcIdentityMappingOutput) AccountUuid() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOidcIdentityMappingsOidcIdentityMapping) string { return v.AccountUuid }).(pulumi.StringOutput)
-}
-
-// Every claim condition must match. Supply claim*matchers or identity*pattern, but not both.
-func (o GetOidcIdentityMappingsOidcIdentityMappingOutput) ClaimMatchers() GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayOutput {
-	return o.ApplyT(func(v GetOidcIdentityMappingsOidcIdentityMapping) []GetOidcIdentityMappingsOidcIdentityMappingClaimMatcher {
-		return v.ClaimMatchers
-	}).(GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayOutput)
-}
-
-// Unique resource identifier.
-func (o GetOidcIdentityMappingsOidcIdentityMappingOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOidcIdentityMappingsOidcIdentityMapping) string { return v.Id }).(pulumi.StringOutput)
-}
-
-// Legacy glob pattern matched against the provider identity claim. Supply this or claim*matchers, but not both. Prefer claim*matchers with exact mode for a single Kubernetes service account.
-func (o GetOidcIdentityMappingsOidcIdentityMappingOutput) IdentityPattern() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOidcIdentityMappingsOidcIdentityMapping) string { return v.IdentityPattern }).(pulumi.StringOutput)
-}
-
-// UUID of the registered Custom OIDC provider.
-func (o GetOidcIdentityMappingsOidcIdentityMappingOutput) ProviderId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOidcIdentityMappingsOidcIdentityMapping) string { return v.ProviderId }).(pulumi.StringOutput)
-}
-
-type GetOidcIdentityMappingsOidcIdentityMappingArrayOutput struct{ *pulumi.OutputState }
-
-func (GetOidcIdentityMappingsOidcIdentityMappingArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOidcIdentityMappingsOidcIdentityMapping)(nil)).Elem()
-}
-
-func (o GetOidcIdentityMappingsOidcIdentityMappingArrayOutput) ToGetOidcIdentityMappingsOidcIdentityMappingArrayOutput() GetOidcIdentityMappingsOidcIdentityMappingArrayOutput {
-	return o
-}
-
-func (o GetOidcIdentityMappingsOidcIdentityMappingArrayOutput) ToGetOidcIdentityMappingsOidcIdentityMappingArrayOutputWithContext(ctx context.Context) GetOidcIdentityMappingsOidcIdentityMappingArrayOutput {
-	return o
-}
-
-func (o GetOidcIdentityMappingsOidcIdentityMappingArrayOutput) Index(i pulumi.IntInput) GetOidcIdentityMappingsOidcIdentityMappingOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOidcIdentityMappingsOidcIdentityMapping {
-		return vs[0].([]GetOidcIdentityMappingsOidcIdentityMapping)[vs[1].(int)]
-	}).(GetOidcIdentityMappingsOidcIdentityMappingOutput)
-}
-
-type GetOidcIdentityMappingsOidcIdentityMappingClaimMatcher struct {
-	// Name of the token claim.
-	Claim string `pulumi:"claim"`
-	// Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
-	Mode string `pulumi:"mode"`
-	// Accepted values for this claim.
-	Values []string `pulumi:"values"`
-}
-
-// GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherInput is an input type that accepts GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArgs and GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherOutput values.
-// You can construct a concrete instance of `GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherInput` via:
-//
-//	GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArgs{...}
-type GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherInput interface {
-	pulumi.Input
-
-	ToGetOidcIdentityMappingsOidcIdentityMappingClaimMatcherOutput() GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherOutput
-	ToGetOidcIdentityMappingsOidcIdentityMappingClaimMatcherOutputWithContext(context.Context) GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherOutput
-}
-
-type GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArgs struct {
-	// Name of the token claim.
-	Claim pulumi.StringInput `pulumi:"claim"`
-	// Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
-	Mode pulumi.StringInput `pulumi:"mode"`
-	// Accepted values for this claim.
-	Values pulumi.StringArrayInput `pulumi:"values"`
-}
-
-func (GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOidcIdentityMappingsOidcIdentityMappingClaimMatcher)(nil)).Elem()
-}
-
-func (i GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArgs) ToGetOidcIdentityMappingsOidcIdentityMappingClaimMatcherOutput() GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherOutput {
-	return i.ToGetOidcIdentityMappingsOidcIdentityMappingClaimMatcherOutputWithContext(context.Background())
-}
-
-func (i GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArgs) ToGetOidcIdentityMappingsOidcIdentityMappingClaimMatcherOutputWithContext(ctx context.Context) GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherOutput)
-}
-
-// GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayInput is an input type that accepts GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArray and GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayOutput values.
-// You can construct a concrete instance of `GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayInput` via:
-//
-//	GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArray{ GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArgs{...} }
-type GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayInput interface {
-	pulumi.Input
-
-	ToGetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayOutput() GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayOutput
-	ToGetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayOutputWithContext(context.Context) GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayOutput
-}
-
-type GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArray []GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherInput
-
-func (GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOidcIdentityMappingsOidcIdentityMappingClaimMatcher)(nil)).Elem()
-}
-
-func (i GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArray) ToGetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayOutput() GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayOutput {
-	return i.ToGetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayOutputWithContext(context.Background())
-}
-
-func (i GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArray) ToGetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayOutputWithContext(ctx context.Context) GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayOutput)
-}
-
-type GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherOutput struct{ *pulumi.OutputState }
-
-func (GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOidcIdentityMappingsOidcIdentityMappingClaimMatcher)(nil)).Elem()
-}
-
-func (o GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherOutput) ToGetOidcIdentityMappingsOidcIdentityMappingClaimMatcherOutput() GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherOutput {
-	return o
-}
-
-func (o GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherOutput) ToGetOidcIdentityMappingsOidcIdentityMappingClaimMatcherOutputWithContext(ctx context.Context) GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherOutput {
-	return o
-}
-
-// Name of the token claim.
-func (o GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherOutput) Claim() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOidcIdentityMappingsOidcIdentityMappingClaimMatcher) string { return v.Claim }).(pulumi.StringOutput)
-}
-
-// Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
-func (o GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherOutput) Mode() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOidcIdentityMappingsOidcIdentityMappingClaimMatcher) string { return v.Mode }).(pulumi.StringOutput)
-}
-
-// Accepted values for this claim.
-func (o GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherOutput) Values() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetOidcIdentityMappingsOidcIdentityMappingClaimMatcher) []string { return v.Values }).(pulumi.StringArrayOutput)
-}
-
-type GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayOutput struct{ *pulumi.OutputState }
-
-func (GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOidcIdentityMappingsOidcIdentityMappingClaimMatcher)(nil)).Elem()
-}
-
-func (o GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayOutput) ToGetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayOutput() GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayOutput {
-	return o
-}
-
-func (o GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayOutput) ToGetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayOutputWithContext(ctx context.Context) GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayOutput {
-	return o
-}
-
-func (o GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayOutput) Index(i pulumi.IntInput) GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOidcIdentityMappingsOidcIdentityMappingClaimMatcher {
-		return vs[0].([]GetOidcIdentityMappingsOidcIdentityMappingClaimMatcher)[vs[1].(int)]
-	}).(GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherOutput)
-}
-
-type GetOidcIntakeMappingClaimMatcher struct {
-	// Name of the token claim.
-	Claim string `pulumi:"claim"`
-	// Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
-	Mode string `pulumi:"mode"`
-	// Accepted values for this claim.
-	Values []string `pulumi:"values"`
-}
-
-// GetOidcIntakeMappingClaimMatcherInput is an input type that accepts GetOidcIntakeMappingClaimMatcherArgs and GetOidcIntakeMappingClaimMatcherOutput values.
-// You can construct a concrete instance of `GetOidcIntakeMappingClaimMatcherInput` via:
-//
-//	GetOidcIntakeMappingClaimMatcherArgs{...}
-type GetOidcIntakeMappingClaimMatcherInput interface {
-	pulumi.Input
-
-	ToGetOidcIntakeMappingClaimMatcherOutput() GetOidcIntakeMappingClaimMatcherOutput
-	ToGetOidcIntakeMappingClaimMatcherOutputWithContext(context.Context) GetOidcIntakeMappingClaimMatcherOutput
-}
-
-type GetOidcIntakeMappingClaimMatcherArgs struct {
-	// Name of the token claim.
-	Claim pulumi.StringInput `pulumi:"claim"`
-	// Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
-	Mode pulumi.StringInput `pulumi:"mode"`
-	// Accepted values for this claim.
-	Values pulumi.StringArrayInput `pulumi:"values"`
-}
-
-func (GetOidcIntakeMappingClaimMatcherArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOidcIntakeMappingClaimMatcher)(nil)).Elem()
-}
-
-func (i GetOidcIntakeMappingClaimMatcherArgs) ToGetOidcIntakeMappingClaimMatcherOutput() GetOidcIntakeMappingClaimMatcherOutput {
-	return i.ToGetOidcIntakeMappingClaimMatcherOutputWithContext(context.Background())
-}
-
-func (i GetOidcIntakeMappingClaimMatcherArgs) ToGetOidcIntakeMappingClaimMatcherOutputWithContext(ctx context.Context) GetOidcIntakeMappingClaimMatcherOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOidcIntakeMappingClaimMatcherOutput)
-}
-
-// GetOidcIntakeMappingClaimMatcherArrayInput is an input type that accepts GetOidcIntakeMappingClaimMatcherArray and GetOidcIntakeMappingClaimMatcherArrayOutput values.
-// You can construct a concrete instance of `GetOidcIntakeMappingClaimMatcherArrayInput` via:
-//
-//	GetOidcIntakeMappingClaimMatcherArray{ GetOidcIntakeMappingClaimMatcherArgs{...} }
-type GetOidcIntakeMappingClaimMatcherArrayInput interface {
-	pulumi.Input
-
-	ToGetOidcIntakeMappingClaimMatcherArrayOutput() GetOidcIntakeMappingClaimMatcherArrayOutput
-	ToGetOidcIntakeMappingClaimMatcherArrayOutputWithContext(context.Context) GetOidcIntakeMappingClaimMatcherArrayOutput
-}
-
-type GetOidcIntakeMappingClaimMatcherArray []GetOidcIntakeMappingClaimMatcherInput
-
-func (GetOidcIntakeMappingClaimMatcherArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOidcIntakeMappingClaimMatcher)(nil)).Elem()
-}
-
-func (i GetOidcIntakeMappingClaimMatcherArray) ToGetOidcIntakeMappingClaimMatcherArrayOutput() GetOidcIntakeMappingClaimMatcherArrayOutput {
-	return i.ToGetOidcIntakeMappingClaimMatcherArrayOutputWithContext(context.Background())
-}
-
-func (i GetOidcIntakeMappingClaimMatcherArray) ToGetOidcIntakeMappingClaimMatcherArrayOutputWithContext(ctx context.Context) GetOidcIntakeMappingClaimMatcherArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOidcIntakeMappingClaimMatcherArrayOutput)
-}
-
-type GetOidcIntakeMappingClaimMatcherOutput struct{ *pulumi.OutputState }
-
-func (GetOidcIntakeMappingClaimMatcherOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOidcIntakeMappingClaimMatcher)(nil)).Elem()
-}
-
-func (o GetOidcIntakeMappingClaimMatcherOutput) ToGetOidcIntakeMappingClaimMatcherOutput() GetOidcIntakeMappingClaimMatcherOutput {
-	return o
-}
-
-func (o GetOidcIntakeMappingClaimMatcherOutput) ToGetOidcIntakeMappingClaimMatcherOutputWithContext(ctx context.Context) GetOidcIntakeMappingClaimMatcherOutput {
-	return o
-}
-
-// Name of the token claim.
-func (o GetOidcIntakeMappingClaimMatcherOutput) Claim() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOidcIntakeMappingClaimMatcher) string { return v.Claim }).(pulumi.StringOutput)
-}
-
-// Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
-func (o GetOidcIntakeMappingClaimMatcherOutput) Mode() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOidcIntakeMappingClaimMatcher) string { return v.Mode }).(pulumi.StringOutput)
-}
-
-// Accepted values for this claim.
-func (o GetOidcIntakeMappingClaimMatcherOutput) Values() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetOidcIntakeMappingClaimMatcher) []string { return v.Values }).(pulumi.StringArrayOutput)
-}
-
-type GetOidcIntakeMappingClaimMatcherArrayOutput struct{ *pulumi.OutputState }
-
-func (GetOidcIntakeMappingClaimMatcherArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOidcIntakeMappingClaimMatcher)(nil)).Elem()
-}
-
-func (o GetOidcIntakeMappingClaimMatcherArrayOutput) ToGetOidcIntakeMappingClaimMatcherArrayOutput() GetOidcIntakeMappingClaimMatcherArrayOutput {
-	return o
-}
-
-func (o GetOidcIntakeMappingClaimMatcherArrayOutput) ToGetOidcIntakeMappingClaimMatcherArrayOutputWithContext(ctx context.Context) GetOidcIntakeMappingClaimMatcherArrayOutput {
-	return o
-}
-
-func (o GetOidcIntakeMappingClaimMatcherArrayOutput) Index(i pulumi.IntInput) GetOidcIntakeMappingClaimMatcherOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOidcIntakeMappingClaimMatcher {
-		return vs[0].([]GetOidcIntakeMappingClaimMatcher)[vs[1].(int)]
-	}).(GetOidcIntakeMappingClaimMatcherOutput)
-}
-
-type GetOidcIntakeMappingsOidcIntakeMapping struct {
-	// Workload capabilities enabled on the intake mapping. Supported values are `parEnrollment` (Private Action Runner enrollment; adding or removing it requires the `onPremRunnerWrite` permission in addition to the permission to edit the mapping) and `remoteConfig` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remoteConfig` when enabling `parEnrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
-	Capabilities []string `pulumi:"capabilities"`
-	// Claim conditions that a token must match. A mapping uses either `claimMatchers` or `identityPattern`.
-	ClaimMatchers []GetOidcIntakeMappingsOidcIntakeMappingClaimMatcher `pulumi:"claimMatchers"`
-	// Unique resource identifier.
-	Id string `pulumi:"id"`
-	// Legacy glob pattern matched against the provider identity claim. A mapping uses either
-	// `identityPattern` or `claimMatchers`.
-	IdentityPattern string `pulumi:"identityPattern"`
-	// UUID of the registered Custom OIDC provider.
-	ProviderId string `pulumi:"providerId"`
-}
-
-// GetOidcIntakeMappingsOidcIntakeMappingInput is an input type that accepts GetOidcIntakeMappingsOidcIntakeMappingArgs and GetOidcIntakeMappingsOidcIntakeMappingOutput values.
-// You can construct a concrete instance of `GetOidcIntakeMappingsOidcIntakeMappingInput` via:
-//
-//	GetOidcIntakeMappingsOidcIntakeMappingArgs{...}
-type GetOidcIntakeMappingsOidcIntakeMappingInput interface {
-	pulumi.Input
-
-	ToGetOidcIntakeMappingsOidcIntakeMappingOutput() GetOidcIntakeMappingsOidcIntakeMappingOutput
-	ToGetOidcIntakeMappingsOidcIntakeMappingOutputWithContext(context.Context) GetOidcIntakeMappingsOidcIntakeMappingOutput
-}
-
-type GetOidcIntakeMappingsOidcIntakeMappingArgs struct {
-	// Workload capabilities enabled on the intake mapping. Supported values are `parEnrollment` (Private Action Runner enrollment; adding or removing it requires the `onPremRunnerWrite` permission in addition to the permission to edit the mapping) and `remoteConfig` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remoteConfig` when enabling `parEnrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
-	Capabilities pulumi.StringArrayInput `pulumi:"capabilities"`
-	// Claim conditions that a token must match. A mapping uses either `claimMatchers` or `identityPattern`.
-	ClaimMatchers GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayInput `pulumi:"claimMatchers"`
-	// Unique resource identifier.
-	Id pulumi.StringInput `pulumi:"id"`
-	// Legacy glob pattern matched against the provider identity claim. A mapping uses either
-	// `identityPattern` or `claimMatchers`.
-	IdentityPattern pulumi.StringInput `pulumi:"identityPattern"`
-	// UUID of the registered Custom OIDC provider.
-	ProviderId pulumi.StringInput `pulumi:"providerId"`
-}
-
-func (GetOidcIntakeMappingsOidcIntakeMappingArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOidcIntakeMappingsOidcIntakeMapping)(nil)).Elem()
-}
-
-func (i GetOidcIntakeMappingsOidcIntakeMappingArgs) ToGetOidcIntakeMappingsOidcIntakeMappingOutput() GetOidcIntakeMappingsOidcIntakeMappingOutput {
-	return i.ToGetOidcIntakeMappingsOidcIntakeMappingOutputWithContext(context.Background())
-}
-
-func (i GetOidcIntakeMappingsOidcIntakeMappingArgs) ToGetOidcIntakeMappingsOidcIntakeMappingOutputWithContext(ctx context.Context) GetOidcIntakeMappingsOidcIntakeMappingOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOidcIntakeMappingsOidcIntakeMappingOutput)
-}
-
-// GetOidcIntakeMappingsOidcIntakeMappingArrayInput is an input type that accepts GetOidcIntakeMappingsOidcIntakeMappingArray and GetOidcIntakeMappingsOidcIntakeMappingArrayOutput values.
-// You can construct a concrete instance of `GetOidcIntakeMappingsOidcIntakeMappingArrayInput` via:
-//
-//	GetOidcIntakeMappingsOidcIntakeMappingArray{ GetOidcIntakeMappingsOidcIntakeMappingArgs{...} }
-type GetOidcIntakeMappingsOidcIntakeMappingArrayInput interface {
-	pulumi.Input
-
-	ToGetOidcIntakeMappingsOidcIntakeMappingArrayOutput() GetOidcIntakeMappingsOidcIntakeMappingArrayOutput
-	ToGetOidcIntakeMappingsOidcIntakeMappingArrayOutputWithContext(context.Context) GetOidcIntakeMappingsOidcIntakeMappingArrayOutput
-}
-
-type GetOidcIntakeMappingsOidcIntakeMappingArray []GetOidcIntakeMappingsOidcIntakeMappingInput
-
-func (GetOidcIntakeMappingsOidcIntakeMappingArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOidcIntakeMappingsOidcIntakeMapping)(nil)).Elem()
-}
-
-func (i GetOidcIntakeMappingsOidcIntakeMappingArray) ToGetOidcIntakeMappingsOidcIntakeMappingArrayOutput() GetOidcIntakeMappingsOidcIntakeMappingArrayOutput {
-	return i.ToGetOidcIntakeMappingsOidcIntakeMappingArrayOutputWithContext(context.Background())
-}
-
-func (i GetOidcIntakeMappingsOidcIntakeMappingArray) ToGetOidcIntakeMappingsOidcIntakeMappingArrayOutputWithContext(ctx context.Context) GetOidcIntakeMappingsOidcIntakeMappingArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOidcIntakeMappingsOidcIntakeMappingArrayOutput)
-}
-
-type GetOidcIntakeMappingsOidcIntakeMappingOutput struct{ *pulumi.OutputState }
-
-func (GetOidcIntakeMappingsOidcIntakeMappingOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOidcIntakeMappingsOidcIntakeMapping)(nil)).Elem()
-}
-
-func (o GetOidcIntakeMappingsOidcIntakeMappingOutput) ToGetOidcIntakeMappingsOidcIntakeMappingOutput() GetOidcIntakeMappingsOidcIntakeMappingOutput {
-	return o
-}
-
-func (o GetOidcIntakeMappingsOidcIntakeMappingOutput) ToGetOidcIntakeMappingsOidcIntakeMappingOutputWithContext(ctx context.Context) GetOidcIntakeMappingsOidcIntakeMappingOutput {
-	return o
-}
-
-// Workload capabilities enabled on the intake mapping. Supported values are `parEnrollment` (Private Action Runner enrollment; adding or removing it requires the `onPremRunnerWrite` permission in addition to the permission to edit the mapping) and `remoteConfig` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remoteConfig` when enabling `parEnrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
-func (o GetOidcIntakeMappingsOidcIntakeMappingOutput) Capabilities() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetOidcIntakeMappingsOidcIntakeMapping) []string { return v.Capabilities }).(pulumi.StringArrayOutput)
-}
-
-// Claim conditions that a token must match. A mapping uses either `claimMatchers` or `identityPattern`.
-func (o GetOidcIntakeMappingsOidcIntakeMappingOutput) ClaimMatchers() GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayOutput {
-	return o.ApplyT(func(v GetOidcIntakeMappingsOidcIntakeMapping) []GetOidcIntakeMappingsOidcIntakeMappingClaimMatcher {
-		return v.ClaimMatchers
-	}).(GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayOutput)
-}
-
-// Unique resource identifier.
-func (o GetOidcIntakeMappingsOidcIntakeMappingOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOidcIntakeMappingsOidcIntakeMapping) string { return v.Id }).(pulumi.StringOutput)
-}
-
-// Legacy glob pattern matched against the provider identity claim. A mapping uses either
-// `identityPattern` or `claimMatchers`.
-func (o GetOidcIntakeMappingsOidcIntakeMappingOutput) IdentityPattern() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOidcIntakeMappingsOidcIntakeMapping) string { return v.IdentityPattern }).(pulumi.StringOutput)
-}
-
-// UUID of the registered Custom OIDC provider.
-func (o GetOidcIntakeMappingsOidcIntakeMappingOutput) ProviderId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOidcIntakeMappingsOidcIntakeMapping) string { return v.ProviderId }).(pulumi.StringOutput)
-}
-
-type GetOidcIntakeMappingsOidcIntakeMappingArrayOutput struct{ *pulumi.OutputState }
-
-func (GetOidcIntakeMappingsOidcIntakeMappingArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOidcIntakeMappingsOidcIntakeMapping)(nil)).Elem()
-}
-
-func (o GetOidcIntakeMappingsOidcIntakeMappingArrayOutput) ToGetOidcIntakeMappingsOidcIntakeMappingArrayOutput() GetOidcIntakeMappingsOidcIntakeMappingArrayOutput {
-	return o
-}
-
-func (o GetOidcIntakeMappingsOidcIntakeMappingArrayOutput) ToGetOidcIntakeMappingsOidcIntakeMappingArrayOutputWithContext(ctx context.Context) GetOidcIntakeMappingsOidcIntakeMappingArrayOutput {
-	return o
-}
-
-func (o GetOidcIntakeMappingsOidcIntakeMappingArrayOutput) Index(i pulumi.IntInput) GetOidcIntakeMappingsOidcIntakeMappingOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOidcIntakeMappingsOidcIntakeMapping {
-		return vs[0].([]GetOidcIntakeMappingsOidcIntakeMapping)[vs[1].(int)]
-	}).(GetOidcIntakeMappingsOidcIntakeMappingOutput)
-}
-
-type GetOidcIntakeMappingsOidcIntakeMappingClaimMatcher struct {
-	// Name of the token claim.
-	Claim string `pulumi:"claim"`
-	// Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
-	Mode string `pulumi:"mode"`
-	// Accepted values for this claim.
-	Values []string `pulumi:"values"`
-}
-
-// GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherInput is an input type that accepts GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArgs and GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherOutput values.
-// You can construct a concrete instance of `GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherInput` via:
-//
-//	GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArgs{...}
-type GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherInput interface {
-	pulumi.Input
-
-	ToGetOidcIntakeMappingsOidcIntakeMappingClaimMatcherOutput() GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherOutput
-	ToGetOidcIntakeMappingsOidcIntakeMappingClaimMatcherOutputWithContext(context.Context) GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherOutput
-}
-
-type GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArgs struct {
-	// Name of the token claim.
-	Claim pulumi.StringInput `pulumi:"claim"`
-	// Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
-	Mode pulumi.StringInput `pulumi:"mode"`
-	// Accepted values for this claim.
-	Values pulumi.StringArrayInput `pulumi:"values"`
-}
-
-func (GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOidcIntakeMappingsOidcIntakeMappingClaimMatcher)(nil)).Elem()
-}
-
-func (i GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArgs) ToGetOidcIntakeMappingsOidcIntakeMappingClaimMatcherOutput() GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherOutput {
-	return i.ToGetOidcIntakeMappingsOidcIntakeMappingClaimMatcherOutputWithContext(context.Background())
-}
-
-func (i GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArgs) ToGetOidcIntakeMappingsOidcIntakeMappingClaimMatcherOutputWithContext(ctx context.Context) GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherOutput)
-}
-
-// GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayInput is an input type that accepts GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArray and GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayOutput values.
-// You can construct a concrete instance of `GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayInput` via:
-//
-//	GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArray{ GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArgs{...} }
-type GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayInput interface {
-	pulumi.Input
-
-	ToGetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayOutput() GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayOutput
-	ToGetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayOutputWithContext(context.Context) GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayOutput
-}
-
-type GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArray []GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherInput
-
-func (GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOidcIntakeMappingsOidcIntakeMappingClaimMatcher)(nil)).Elem()
-}
-
-func (i GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArray) ToGetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayOutput() GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayOutput {
-	return i.ToGetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayOutputWithContext(context.Background())
-}
-
-func (i GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArray) ToGetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayOutputWithContext(ctx context.Context) GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayOutput)
-}
-
-type GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherOutput struct{ *pulumi.OutputState }
-
-func (GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOidcIntakeMappingsOidcIntakeMappingClaimMatcher)(nil)).Elem()
-}
-
-func (o GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherOutput) ToGetOidcIntakeMappingsOidcIntakeMappingClaimMatcherOutput() GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherOutput {
-	return o
-}
-
-func (o GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherOutput) ToGetOidcIntakeMappingsOidcIntakeMappingClaimMatcherOutputWithContext(ctx context.Context) GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherOutput {
-	return o
-}
-
-// Name of the token claim.
-func (o GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherOutput) Claim() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOidcIntakeMappingsOidcIntakeMappingClaimMatcher) string { return v.Claim }).(pulumi.StringOutput)
-}
-
-// Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
-func (o GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherOutput) Mode() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOidcIntakeMappingsOidcIntakeMappingClaimMatcher) string { return v.Mode }).(pulumi.StringOutput)
-}
-
-// Accepted values for this claim.
-func (o GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherOutput) Values() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetOidcIntakeMappingsOidcIntakeMappingClaimMatcher) []string { return v.Values }).(pulumi.StringArrayOutput)
-}
-
-type GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayOutput struct{ *pulumi.OutputState }
-
-func (GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOidcIntakeMappingsOidcIntakeMappingClaimMatcher)(nil)).Elem()
-}
-
-func (o GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayOutput) ToGetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayOutput() GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayOutput {
-	return o
-}
-
-func (o GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayOutput) ToGetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayOutputWithContext(ctx context.Context) GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayOutput {
-	return o
-}
-
-func (o GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayOutput) Index(i pulumi.IntInput) GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOidcIntakeMappingsOidcIntakeMappingClaimMatcher {
-		return vs[0].([]GetOidcIntakeMappingsOidcIntakeMappingClaimMatcher)[vs[1].(int)]
-	}).(GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherOutput)
-}
-
-type GetOidcProviderRequiredClaim struct {
-	// Name of the token claim.
-	Claim string `pulumi:"claim"`
-	// Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
-	Mode string `pulumi:"mode"`
-	// Accepted values for this claim.
-	Values []string `pulumi:"values"`
-}
-
-// GetOidcProviderRequiredClaimInput is an input type that accepts GetOidcProviderRequiredClaimArgs and GetOidcProviderRequiredClaimOutput values.
-// You can construct a concrete instance of `GetOidcProviderRequiredClaimInput` via:
-//
-//	GetOidcProviderRequiredClaimArgs{...}
-type GetOidcProviderRequiredClaimInput interface {
-	pulumi.Input
-
-	ToGetOidcProviderRequiredClaimOutput() GetOidcProviderRequiredClaimOutput
-	ToGetOidcProviderRequiredClaimOutputWithContext(context.Context) GetOidcProviderRequiredClaimOutput
-}
-
-type GetOidcProviderRequiredClaimArgs struct {
-	// Name of the token claim.
-	Claim pulumi.StringInput `pulumi:"claim"`
-	// Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
-	Mode pulumi.StringInput `pulumi:"mode"`
-	// Accepted values for this claim.
-	Values pulumi.StringArrayInput `pulumi:"values"`
-}
-
-func (GetOidcProviderRequiredClaimArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOidcProviderRequiredClaim)(nil)).Elem()
-}
-
-func (i GetOidcProviderRequiredClaimArgs) ToGetOidcProviderRequiredClaimOutput() GetOidcProviderRequiredClaimOutput {
-	return i.ToGetOidcProviderRequiredClaimOutputWithContext(context.Background())
-}
-
-func (i GetOidcProviderRequiredClaimArgs) ToGetOidcProviderRequiredClaimOutputWithContext(ctx context.Context) GetOidcProviderRequiredClaimOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOidcProviderRequiredClaimOutput)
-}
-
-// GetOidcProviderRequiredClaimArrayInput is an input type that accepts GetOidcProviderRequiredClaimArray and GetOidcProviderRequiredClaimArrayOutput values.
-// You can construct a concrete instance of `GetOidcProviderRequiredClaimArrayInput` via:
-//
-//	GetOidcProviderRequiredClaimArray{ GetOidcProviderRequiredClaimArgs{...} }
-type GetOidcProviderRequiredClaimArrayInput interface {
-	pulumi.Input
-
-	ToGetOidcProviderRequiredClaimArrayOutput() GetOidcProviderRequiredClaimArrayOutput
-	ToGetOidcProviderRequiredClaimArrayOutputWithContext(context.Context) GetOidcProviderRequiredClaimArrayOutput
-}
-
-type GetOidcProviderRequiredClaimArray []GetOidcProviderRequiredClaimInput
-
-func (GetOidcProviderRequiredClaimArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOidcProviderRequiredClaim)(nil)).Elem()
-}
-
-func (i GetOidcProviderRequiredClaimArray) ToGetOidcProviderRequiredClaimArrayOutput() GetOidcProviderRequiredClaimArrayOutput {
-	return i.ToGetOidcProviderRequiredClaimArrayOutputWithContext(context.Background())
-}
-
-func (i GetOidcProviderRequiredClaimArray) ToGetOidcProviderRequiredClaimArrayOutputWithContext(ctx context.Context) GetOidcProviderRequiredClaimArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOidcProviderRequiredClaimArrayOutput)
-}
-
-type GetOidcProviderRequiredClaimOutput struct{ *pulumi.OutputState }
-
-func (GetOidcProviderRequiredClaimOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOidcProviderRequiredClaim)(nil)).Elem()
-}
-
-func (o GetOidcProviderRequiredClaimOutput) ToGetOidcProviderRequiredClaimOutput() GetOidcProviderRequiredClaimOutput {
-	return o
-}
-
-func (o GetOidcProviderRequiredClaimOutput) ToGetOidcProviderRequiredClaimOutputWithContext(ctx context.Context) GetOidcProviderRequiredClaimOutput {
-	return o
-}
-
-// Name of the token claim.
-func (o GetOidcProviderRequiredClaimOutput) Claim() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOidcProviderRequiredClaim) string { return v.Claim }).(pulumi.StringOutput)
-}
-
-// Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
-func (o GetOidcProviderRequiredClaimOutput) Mode() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOidcProviderRequiredClaim) string { return v.Mode }).(pulumi.StringOutput)
-}
-
-// Accepted values for this claim.
-func (o GetOidcProviderRequiredClaimOutput) Values() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetOidcProviderRequiredClaim) []string { return v.Values }).(pulumi.StringArrayOutput)
-}
-
-type GetOidcProviderRequiredClaimArrayOutput struct{ *pulumi.OutputState }
-
-func (GetOidcProviderRequiredClaimArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOidcProviderRequiredClaim)(nil)).Elem()
-}
-
-func (o GetOidcProviderRequiredClaimArrayOutput) ToGetOidcProviderRequiredClaimArrayOutput() GetOidcProviderRequiredClaimArrayOutput {
-	return o
-}
-
-func (o GetOidcProviderRequiredClaimArrayOutput) ToGetOidcProviderRequiredClaimArrayOutputWithContext(ctx context.Context) GetOidcProviderRequiredClaimArrayOutput {
-	return o
-}
-
-func (o GetOidcProviderRequiredClaimArrayOutput) Index(i pulumi.IntInput) GetOidcProviderRequiredClaimOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOidcProviderRequiredClaim {
-		return vs[0].([]GetOidcProviderRequiredClaim)[vs[1].(int)]
-	}).(GetOidcProviderRequiredClaimOutput)
-}
-
-type GetOidcProvidersOidcProvider struct {
-	// Expected token audiences. At least one audience is required. When `orgUuidSource` is `aud`, include datadog/{org_uuid} for the organization creating the provider.
-	Audiences []string `pulumi:"audiences"`
-	// How the signing keys are discovered.
-	DiscoveryType string `pulumi:"discoveryType"`
-	// Unique resource identifier.
-	Id string `pulumi:"id"`
-	// Claim used by legacy identityPattern mappings and in identity logs.
-	IdentityClaimName string `pulumi:"identityClaimName"`
-	// HTTPS issuer URL that must match the token issuer. For oidc_discovery, signing keys are located through the issuer discovery document.
-	IssuerUrl string `pulumi:"issuerUrl"`
-	// HTTPS JSON Web Key Set URL. Required when `discoveryType` is `directJwks`.
-	JwksUrl string `pulumi:"jwksUrl"`
-	// Optional name of the token claim containing the Datadog organization UUID.
-	OrgUuidClaimName string `pulumi:"orgUuidClaimName"`
-	// Source of the organization UUID in the signed token. The `aud` source accepts a datadog/{org_uuid} audience.
-	OrgUuidSource string `pulumi:"orgUuidSource"`
-	// Name identifying the provider within the organization.
-	ProviderName string `pulumi:"providerName"`
-	// Claim matchers required for every token from this provider, in addition to the persona mapping matchers. Shared issuers can require an exact tenant claim.
-	RequiredClaims []GetOidcProvidersOidcProviderRequiredClaim `pulumi:"requiredClaims"`
-}
-
-// GetOidcProvidersOidcProviderInput is an input type that accepts GetOidcProvidersOidcProviderArgs and GetOidcProvidersOidcProviderOutput values.
-// You can construct a concrete instance of `GetOidcProvidersOidcProviderInput` via:
-//
-//	GetOidcProvidersOidcProviderArgs{...}
-type GetOidcProvidersOidcProviderInput interface {
-	pulumi.Input
-
-	ToGetOidcProvidersOidcProviderOutput() GetOidcProvidersOidcProviderOutput
-	ToGetOidcProvidersOidcProviderOutputWithContext(context.Context) GetOidcProvidersOidcProviderOutput
-}
-
-type GetOidcProvidersOidcProviderArgs struct {
-	// Expected token audiences. At least one audience is required. When `orgUuidSource` is `aud`, include datadog/{org_uuid} for the organization creating the provider.
-	Audiences pulumi.StringArrayInput `pulumi:"audiences"`
-	// How the signing keys are discovered.
-	DiscoveryType pulumi.StringInput `pulumi:"discoveryType"`
-	// Unique resource identifier.
-	Id pulumi.StringInput `pulumi:"id"`
-	// Claim used by legacy identityPattern mappings and in identity logs.
-	IdentityClaimName pulumi.StringInput `pulumi:"identityClaimName"`
-	// HTTPS issuer URL that must match the token issuer. For oidc_discovery, signing keys are located through the issuer discovery document.
-	IssuerUrl pulumi.StringInput `pulumi:"issuerUrl"`
-	// HTTPS JSON Web Key Set URL. Required when `discoveryType` is `directJwks`.
-	JwksUrl pulumi.StringInput `pulumi:"jwksUrl"`
-	// Optional name of the token claim containing the Datadog organization UUID.
-	OrgUuidClaimName pulumi.StringInput `pulumi:"orgUuidClaimName"`
-	// Source of the organization UUID in the signed token. The `aud` source accepts a datadog/{org_uuid} audience.
-	OrgUuidSource pulumi.StringInput `pulumi:"orgUuidSource"`
-	// Name identifying the provider within the organization.
-	ProviderName pulumi.StringInput `pulumi:"providerName"`
-	// Claim matchers required for every token from this provider, in addition to the persona mapping matchers. Shared issuers can require an exact tenant claim.
-	RequiredClaims GetOidcProvidersOidcProviderRequiredClaimArrayInput `pulumi:"requiredClaims"`
-}
-
-func (GetOidcProvidersOidcProviderArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOidcProvidersOidcProvider)(nil)).Elem()
-}
-
-func (i GetOidcProvidersOidcProviderArgs) ToGetOidcProvidersOidcProviderOutput() GetOidcProvidersOidcProviderOutput {
-	return i.ToGetOidcProvidersOidcProviderOutputWithContext(context.Background())
-}
-
-func (i GetOidcProvidersOidcProviderArgs) ToGetOidcProvidersOidcProviderOutputWithContext(ctx context.Context) GetOidcProvidersOidcProviderOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOidcProvidersOidcProviderOutput)
-}
-
-// GetOidcProvidersOidcProviderArrayInput is an input type that accepts GetOidcProvidersOidcProviderArray and GetOidcProvidersOidcProviderArrayOutput values.
-// You can construct a concrete instance of `GetOidcProvidersOidcProviderArrayInput` via:
-//
-//	GetOidcProvidersOidcProviderArray{ GetOidcProvidersOidcProviderArgs{...} }
-type GetOidcProvidersOidcProviderArrayInput interface {
-	pulumi.Input
-
-	ToGetOidcProvidersOidcProviderArrayOutput() GetOidcProvidersOidcProviderArrayOutput
-	ToGetOidcProvidersOidcProviderArrayOutputWithContext(context.Context) GetOidcProvidersOidcProviderArrayOutput
-}
-
-type GetOidcProvidersOidcProviderArray []GetOidcProvidersOidcProviderInput
-
-func (GetOidcProvidersOidcProviderArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOidcProvidersOidcProvider)(nil)).Elem()
-}
-
-func (i GetOidcProvidersOidcProviderArray) ToGetOidcProvidersOidcProviderArrayOutput() GetOidcProvidersOidcProviderArrayOutput {
-	return i.ToGetOidcProvidersOidcProviderArrayOutputWithContext(context.Background())
-}
-
-func (i GetOidcProvidersOidcProviderArray) ToGetOidcProvidersOidcProviderArrayOutputWithContext(ctx context.Context) GetOidcProvidersOidcProviderArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOidcProvidersOidcProviderArrayOutput)
-}
-
-type GetOidcProvidersOidcProviderOutput struct{ *pulumi.OutputState }
-
-func (GetOidcProvidersOidcProviderOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOidcProvidersOidcProvider)(nil)).Elem()
-}
-
-func (o GetOidcProvidersOidcProviderOutput) ToGetOidcProvidersOidcProviderOutput() GetOidcProvidersOidcProviderOutput {
-	return o
-}
-
-func (o GetOidcProvidersOidcProviderOutput) ToGetOidcProvidersOidcProviderOutputWithContext(ctx context.Context) GetOidcProvidersOidcProviderOutput {
-	return o
-}
-
-// Expected token audiences. At least one audience is required. When `orgUuidSource` is `aud`, include datadog/{org_uuid} for the organization creating the provider.
-func (o GetOidcProvidersOidcProviderOutput) Audiences() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetOidcProvidersOidcProvider) []string { return v.Audiences }).(pulumi.StringArrayOutput)
-}
-
-// How the signing keys are discovered.
-func (o GetOidcProvidersOidcProviderOutput) DiscoveryType() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOidcProvidersOidcProvider) string { return v.DiscoveryType }).(pulumi.StringOutput)
-}
-
-// Unique resource identifier.
-func (o GetOidcProvidersOidcProviderOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOidcProvidersOidcProvider) string { return v.Id }).(pulumi.StringOutput)
-}
-
-// Claim used by legacy identityPattern mappings and in identity logs.
-func (o GetOidcProvidersOidcProviderOutput) IdentityClaimName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOidcProvidersOidcProvider) string { return v.IdentityClaimName }).(pulumi.StringOutput)
-}
-
-// HTTPS issuer URL that must match the token issuer. For oidc_discovery, signing keys are located through the issuer discovery document.
-func (o GetOidcProvidersOidcProviderOutput) IssuerUrl() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOidcProvidersOidcProvider) string { return v.IssuerUrl }).(pulumi.StringOutput)
-}
-
-// HTTPS JSON Web Key Set URL. Required when `discoveryType` is `directJwks`.
-func (o GetOidcProvidersOidcProviderOutput) JwksUrl() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOidcProvidersOidcProvider) string { return v.JwksUrl }).(pulumi.StringOutput)
-}
-
-// Optional name of the token claim containing the Datadog organization UUID.
-func (o GetOidcProvidersOidcProviderOutput) OrgUuidClaimName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOidcProvidersOidcProvider) string { return v.OrgUuidClaimName }).(pulumi.StringOutput)
-}
-
-// Source of the organization UUID in the signed token. The `aud` source accepts a datadog/{org_uuid} audience.
-func (o GetOidcProvidersOidcProviderOutput) OrgUuidSource() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOidcProvidersOidcProvider) string { return v.OrgUuidSource }).(pulumi.StringOutput)
-}
-
-// Name identifying the provider within the organization.
-func (o GetOidcProvidersOidcProviderOutput) ProviderName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOidcProvidersOidcProvider) string { return v.ProviderName }).(pulumi.StringOutput)
-}
-
-// Claim matchers required for every token from this provider, in addition to the persona mapping matchers. Shared issuers can require an exact tenant claim.
-func (o GetOidcProvidersOidcProviderOutput) RequiredClaims() GetOidcProvidersOidcProviderRequiredClaimArrayOutput {
-	return o.ApplyT(func(v GetOidcProvidersOidcProvider) []GetOidcProvidersOidcProviderRequiredClaim {
-		return v.RequiredClaims
-	}).(GetOidcProvidersOidcProviderRequiredClaimArrayOutput)
-}
-
-type GetOidcProvidersOidcProviderArrayOutput struct{ *pulumi.OutputState }
-
-func (GetOidcProvidersOidcProviderArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOidcProvidersOidcProvider)(nil)).Elem()
-}
-
-func (o GetOidcProvidersOidcProviderArrayOutput) ToGetOidcProvidersOidcProviderArrayOutput() GetOidcProvidersOidcProviderArrayOutput {
-	return o
-}
-
-func (o GetOidcProvidersOidcProviderArrayOutput) ToGetOidcProvidersOidcProviderArrayOutputWithContext(ctx context.Context) GetOidcProvidersOidcProviderArrayOutput {
-	return o
-}
-
-func (o GetOidcProvidersOidcProviderArrayOutput) Index(i pulumi.IntInput) GetOidcProvidersOidcProviderOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOidcProvidersOidcProvider {
-		return vs[0].([]GetOidcProvidersOidcProvider)[vs[1].(int)]
-	}).(GetOidcProvidersOidcProviderOutput)
-}
-
-type GetOidcProvidersOidcProviderRequiredClaim struct {
-	// Name of the token claim.
-	Claim string `pulumi:"claim"`
-	// Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
-	Mode string `pulumi:"mode"`
-	// Accepted values for this claim.
-	Values []string `pulumi:"values"`
-}
-
-// GetOidcProvidersOidcProviderRequiredClaimInput is an input type that accepts GetOidcProvidersOidcProviderRequiredClaimArgs and GetOidcProvidersOidcProviderRequiredClaimOutput values.
-// You can construct a concrete instance of `GetOidcProvidersOidcProviderRequiredClaimInput` via:
-//
-//	GetOidcProvidersOidcProviderRequiredClaimArgs{...}
-type GetOidcProvidersOidcProviderRequiredClaimInput interface {
-	pulumi.Input
-
-	ToGetOidcProvidersOidcProviderRequiredClaimOutput() GetOidcProvidersOidcProviderRequiredClaimOutput
-	ToGetOidcProvidersOidcProviderRequiredClaimOutputWithContext(context.Context) GetOidcProvidersOidcProviderRequiredClaimOutput
-}
-
-type GetOidcProvidersOidcProviderRequiredClaimArgs struct {
-	// Name of the token claim.
-	Claim pulumi.StringInput `pulumi:"claim"`
-	// Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
-	Mode pulumi.StringInput `pulumi:"mode"`
-	// Accepted values for this claim.
-	Values pulumi.StringArrayInput `pulumi:"values"`
-}
-
-func (GetOidcProvidersOidcProviderRequiredClaimArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOidcProvidersOidcProviderRequiredClaim)(nil)).Elem()
-}
-
-func (i GetOidcProvidersOidcProviderRequiredClaimArgs) ToGetOidcProvidersOidcProviderRequiredClaimOutput() GetOidcProvidersOidcProviderRequiredClaimOutput {
-	return i.ToGetOidcProvidersOidcProviderRequiredClaimOutputWithContext(context.Background())
-}
-
-func (i GetOidcProvidersOidcProviderRequiredClaimArgs) ToGetOidcProvidersOidcProviderRequiredClaimOutputWithContext(ctx context.Context) GetOidcProvidersOidcProviderRequiredClaimOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOidcProvidersOidcProviderRequiredClaimOutput)
-}
-
-// GetOidcProvidersOidcProviderRequiredClaimArrayInput is an input type that accepts GetOidcProvidersOidcProviderRequiredClaimArray and GetOidcProvidersOidcProviderRequiredClaimArrayOutput values.
-// You can construct a concrete instance of `GetOidcProvidersOidcProviderRequiredClaimArrayInput` via:
-//
-//	GetOidcProvidersOidcProviderRequiredClaimArray{ GetOidcProvidersOidcProviderRequiredClaimArgs{...} }
-type GetOidcProvidersOidcProviderRequiredClaimArrayInput interface {
-	pulumi.Input
-
-	ToGetOidcProvidersOidcProviderRequiredClaimArrayOutput() GetOidcProvidersOidcProviderRequiredClaimArrayOutput
-	ToGetOidcProvidersOidcProviderRequiredClaimArrayOutputWithContext(context.Context) GetOidcProvidersOidcProviderRequiredClaimArrayOutput
-}
-
-type GetOidcProvidersOidcProviderRequiredClaimArray []GetOidcProvidersOidcProviderRequiredClaimInput
-
-func (GetOidcProvidersOidcProviderRequiredClaimArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOidcProvidersOidcProviderRequiredClaim)(nil)).Elem()
-}
-
-func (i GetOidcProvidersOidcProviderRequiredClaimArray) ToGetOidcProvidersOidcProviderRequiredClaimArrayOutput() GetOidcProvidersOidcProviderRequiredClaimArrayOutput {
-	return i.ToGetOidcProvidersOidcProviderRequiredClaimArrayOutputWithContext(context.Background())
-}
-
-func (i GetOidcProvidersOidcProviderRequiredClaimArray) ToGetOidcProvidersOidcProviderRequiredClaimArrayOutputWithContext(ctx context.Context) GetOidcProvidersOidcProviderRequiredClaimArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOidcProvidersOidcProviderRequiredClaimArrayOutput)
-}
-
-type GetOidcProvidersOidcProviderRequiredClaimOutput struct{ *pulumi.OutputState }
-
-func (GetOidcProvidersOidcProviderRequiredClaimOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOidcProvidersOidcProviderRequiredClaim)(nil)).Elem()
-}
-
-func (o GetOidcProvidersOidcProviderRequiredClaimOutput) ToGetOidcProvidersOidcProviderRequiredClaimOutput() GetOidcProvidersOidcProviderRequiredClaimOutput {
-	return o
-}
-
-func (o GetOidcProvidersOidcProviderRequiredClaimOutput) ToGetOidcProvidersOidcProviderRequiredClaimOutputWithContext(ctx context.Context) GetOidcProvidersOidcProviderRequiredClaimOutput {
-	return o
-}
-
-// Name of the token claim.
-func (o GetOidcProvidersOidcProviderRequiredClaimOutput) Claim() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOidcProvidersOidcProviderRequiredClaim) string { return v.Claim }).(pulumi.StringOutput)
-}
-
-// Case-sensitive matching mode. Exact compares strings. Glob matches the entire value: * matches any number of characters, including /, and ? matches one character. Other characters are literal; escaping is not supported.
-func (o GetOidcProvidersOidcProviderRequiredClaimOutput) Mode() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOidcProvidersOidcProviderRequiredClaim) string { return v.Mode }).(pulumi.StringOutput)
-}
-
-// Accepted values for this claim.
-func (o GetOidcProvidersOidcProviderRequiredClaimOutput) Values() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetOidcProvidersOidcProviderRequiredClaim) []string { return v.Values }).(pulumi.StringArrayOutput)
-}
-
-type GetOidcProvidersOidcProviderRequiredClaimArrayOutput struct{ *pulumi.OutputState }
-
-func (GetOidcProvidersOidcProviderRequiredClaimArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOidcProvidersOidcProviderRequiredClaim)(nil)).Elem()
-}
-
-func (o GetOidcProvidersOidcProviderRequiredClaimArrayOutput) ToGetOidcProvidersOidcProviderRequiredClaimArrayOutput() GetOidcProvidersOidcProviderRequiredClaimArrayOutput {
-	return o
-}
-
-func (o GetOidcProvidersOidcProviderRequiredClaimArrayOutput) ToGetOidcProvidersOidcProviderRequiredClaimArrayOutputWithContext(ctx context.Context) GetOidcProvidersOidcProviderRequiredClaimArrayOutput {
-	return o
-}
-
-func (o GetOidcProvidersOidcProviderRequiredClaimArrayOutput) Index(i pulumi.IntInput) GetOidcProvidersOidcProviderRequiredClaimOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOidcProvidersOidcProviderRequiredClaim {
-		return vs[0].([]GetOidcProvidersOidcProviderRequiredClaim)[vs[1].(int)]
-	}).(GetOidcProvidersOidcProviderRequiredClaimOutput)
-}
-
-type GetOrgGroupMembershipsMembership struct {
-	Id         string `pulumi:"id"`
-	OrgGroupId string `pulumi:"orgGroupId"`
-	OrgName    string `pulumi:"orgName"`
-	OrgSite    string `pulumi:"orgSite"`
-	OrgUuid    string `pulumi:"orgUuid"`
-}
-
-// GetOrgGroupMembershipsMembershipInput is an input type that accepts GetOrgGroupMembershipsMembershipArgs and GetOrgGroupMembershipsMembershipOutput values.
-// You can construct a concrete instance of `GetOrgGroupMembershipsMembershipInput` via:
-//
-//	GetOrgGroupMembershipsMembershipArgs{...}
-type GetOrgGroupMembershipsMembershipInput interface {
-	pulumi.Input
-
-	ToGetOrgGroupMembershipsMembershipOutput() GetOrgGroupMembershipsMembershipOutput
-	ToGetOrgGroupMembershipsMembershipOutputWithContext(context.Context) GetOrgGroupMembershipsMembershipOutput
-}
-
-type GetOrgGroupMembershipsMembershipArgs struct {
-	Id         pulumi.StringInput `pulumi:"id"`
-	OrgGroupId pulumi.StringInput `pulumi:"orgGroupId"`
-	OrgName    pulumi.StringInput `pulumi:"orgName"`
-	OrgSite    pulumi.StringInput `pulumi:"orgSite"`
-	OrgUuid    pulumi.StringInput `pulumi:"orgUuid"`
-}
-
-func (GetOrgGroupMembershipsMembershipArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOrgGroupMembershipsMembership)(nil)).Elem()
-}
-
-func (i GetOrgGroupMembershipsMembershipArgs) ToGetOrgGroupMembershipsMembershipOutput() GetOrgGroupMembershipsMembershipOutput {
-	return i.ToGetOrgGroupMembershipsMembershipOutputWithContext(context.Background())
-}
-
-func (i GetOrgGroupMembershipsMembershipArgs) ToGetOrgGroupMembershipsMembershipOutputWithContext(ctx context.Context) GetOrgGroupMembershipsMembershipOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOrgGroupMembershipsMembershipOutput)
-}
-
-// GetOrgGroupMembershipsMembershipArrayInput is an input type that accepts GetOrgGroupMembershipsMembershipArray and GetOrgGroupMembershipsMembershipArrayOutput values.
-// You can construct a concrete instance of `GetOrgGroupMembershipsMembershipArrayInput` via:
-//
-//	GetOrgGroupMembershipsMembershipArray{ GetOrgGroupMembershipsMembershipArgs{...} }
-type GetOrgGroupMembershipsMembershipArrayInput interface {
-	pulumi.Input
-
-	ToGetOrgGroupMembershipsMembershipArrayOutput() GetOrgGroupMembershipsMembershipArrayOutput
-	ToGetOrgGroupMembershipsMembershipArrayOutputWithContext(context.Context) GetOrgGroupMembershipsMembershipArrayOutput
-}
-
-type GetOrgGroupMembershipsMembershipArray []GetOrgGroupMembershipsMembershipInput
-
-func (GetOrgGroupMembershipsMembershipArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOrgGroupMembershipsMembership)(nil)).Elem()
-}
-
-func (i GetOrgGroupMembershipsMembershipArray) ToGetOrgGroupMembershipsMembershipArrayOutput() GetOrgGroupMembershipsMembershipArrayOutput {
-	return i.ToGetOrgGroupMembershipsMembershipArrayOutputWithContext(context.Background())
-}
-
-func (i GetOrgGroupMembershipsMembershipArray) ToGetOrgGroupMembershipsMembershipArrayOutputWithContext(ctx context.Context) GetOrgGroupMembershipsMembershipArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOrgGroupMembershipsMembershipArrayOutput)
-}
-
-type GetOrgGroupMembershipsMembershipOutput struct{ *pulumi.OutputState }
-
-func (GetOrgGroupMembershipsMembershipOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOrgGroupMembershipsMembership)(nil)).Elem()
-}
-
-func (o GetOrgGroupMembershipsMembershipOutput) ToGetOrgGroupMembershipsMembershipOutput() GetOrgGroupMembershipsMembershipOutput {
-	return o
-}
-
-func (o GetOrgGroupMembershipsMembershipOutput) ToGetOrgGroupMembershipsMembershipOutputWithContext(ctx context.Context) GetOrgGroupMembershipsMembershipOutput {
-	return o
-}
-
-func (o GetOrgGroupMembershipsMembershipOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrgGroupMembershipsMembership) string { return v.Id }).(pulumi.StringOutput)
-}
-
-func (o GetOrgGroupMembershipsMembershipOutput) OrgGroupId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrgGroupMembershipsMembership) string { return v.OrgGroupId }).(pulumi.StringOutput)
-}
-
-func (o GetOrgGroupMembershipsMembershipOutput) OrgName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrgGroupMembershipsMembership) string { return v.OrgName }).(pulumi.StringOutput)
-}
-
-func (o GetOrgGroupMembershipsMembershipOutput) OrgSite() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrgGroupMembershipsMembership) string { return v.OrgSite }).(pulumi.StringOutput)
-}
-
-func (o GetOrgGroupMembershipsMembershipOutput) OrgUuid() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrgGroupMembershipsMembership) string { return v.OrgUuid }).(pulumi.StringOutput)
-}
-
-type GetOrgGroupMembershipsMembershipArrayOutput struct{ *pulumi.OutputState }
-
-func (GetOrgGroupMembershipsMembershipArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOrgGroupMembershipsMembership)(nil)).Elem()
-}
-
-func (o GetOrgGroupMembershipsMembershipArrayOutput) ToGetOrgGroupMembershipsMembershipArrayOutput() GetOrgGroupMembershipsMembershipArrayOutput {
-	return o
-}
-
-func (o GetOrgGroupMembershipsMembershipArrayOutput) ToGetOrgGroupMembershipsMembershipArrayOutputWithContext(ctx context.Context) GetOrgGroupMembershipsMembershipArrayOutput {
-	return o
-}
-
-func (o GetOrgGroupMembershipsMembershipArrayOutput) Index(i pulumi.IntInput) GetOrgGroupMembershipsMembershipOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOrgGroupMembershipsMembership {
-		return vs[0].([]GetOrgGroupMembershipsMembership)[vs[1].(int)]
-	}).(GetOrgGroupMembershipsMembershipOutput)
-}
-
-type GetOrgGroupPoliciesPolicy struct {
-	Content         string `pulumi:"content"`
-	EnforcementTier string `pulumi:"enforcementTier"`
-	Id              string `pulumi:"id"`
-	OrgGroupId      string `pulumi:"orgGroupId"`
-	PolicyName      string `pulumi:"policyName"`
-	PolicyType      string `pulumi:"policyType"`
-}
-
-// GetOrgGroupPoliciesPolicyInput is an input type that accepts GetOrgGroupPoliciesPolicyArgs and GetOrgGroupPoliciesPolicyOutput values.
-// You can construct a concrete instance of `GetOrgGroupPoliciesPolicyInput` via:
-//
-//	GetOrgGroupPoliciesPolicyArgs{...}
-type GetOrgGroupPoliciesPolicyInput interface {
-	pulumi.Input
-
-	ToGetOrgGroupPoliciesPolicyOutput() GetOrgGroupPoliciesPolicyOutput
-	ToGetOrgGroupPoliciesPolicyOutputWithContext(context.Context) GetOrgGroupPoliciesPolicyOutput
-}
-
-type GetOrgGroupPoliciesPolicyArgs struct {
-	Content         pulumi.StringInput `pulumi:"content"`
-	EnforcementTier pulumi.StringInput `pulumi:"enforcementTier"`
-	Id              pulumi.StringInput `pulumi:"id"`
-	OrgGroupId      pulumi.StringInput `pulumi:"orgGroupId"`
-	PolicyName      pulumi.StringInput `pulumi:"policyName"`
-	PolicyType      pulumi.StringInput `pulumi:"policyType"`
-}
-
-func (GetOrgGroupPoliciesPolicyArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOrgGroupPoliciesPolicy)(nil)).Elem()
-}
-
-func (i GetOrgGroupPoliciesPolicyArgs) ToGetOrgGroupPoliciesPolicyOutput() GetOrgGroupPoliciesPolicyOutput {
-	return i.ToGetOrgGroupPoliciesPolicyOutputWithContext(context.Background())
-}
-
-func (i GetOrgGroupPoliciesPolicyArgs) ToGetOrgGroupPoliciesPolicyOutputWithContext(ctx context.Context) GetOrgGroupPoliciesPolicyOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOrgGroupPoliciesPolicyOutput)
-}
-
-// GetOrgGroupPoliciesPolicyArrayInput is an input type that accepts GetOrgGroupPoliciesPolicyArray and GetOrgGroupPoliciesPolicyArrayOutput values.
-// You can construct a concrete instance of `GetOrgGroupPoliciesPolicyArrayInput` via:
-//
-//	GetOrgGroupPoliciesPolicyArray{ GetOrgGroupPoliciesPolicyArgs{...} }
-type GetOrgGroupPoliciesPolicyArrayInput interface {
-	pulumi.Input
-
-	ToGetOrgGroupPoliciesPolicyArrayOutput() GetOrgGroupPoliciesPolicyArrayOutput
-	ToGetOrgGroupPoliciesPolicyArrayOutputWithContext(context.Context) GetOrgGroupPoliciesPolicyArrayOutput
-}
-
-type GetOrgGroupPoliciesPolicyArray []GetOrgGroupPoliciesPolicyInput
-
-func (GetOrgGroupPoliciesPolicyArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOrgGroupPoliciesPolicy)(nil)).Elem()
-}
-
-func (i GetOrgGroupPoliciesPolicyArray) ToGetOrgGroupPoliciesPolicyArrayOutput() GetOrgGroupPoliciesPolicyArrayOutput {
-	return i.ToGetOrgGroupPoliciesPolicyArrayOutputWithContext(context.Background())
-}
-
-func (i GetOrgGroupPoliciesPolicyArray) ToGetOrgGroupPoliciesPolicyArrayOutputWithContext(ctx context.Context) GetOrgGroupPoliciesPolicyArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOrgGroupPoliciesPolicyArrayOutput)
-}
-
-type GetOrgGroupPoliciesPolicyOutput struct{ *pulumi.OutputState }
-
-func (GetOrgGroupPoliciesPolicyOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOrgGroupPoliciesPolicy)(nil)).Elem()
-}
-
-func (o GetOrgGroupPoliciesPolicyOutput) ToGetOrgGroupPoliciesPolicyOutput() GetOrgGroupPoliciesPolicyOutput {
-	return o
-}
-
-func (o GetOrgGroupPoliciesPolicyOutput) ToGetOrgGroupPoliciesPolicyOutputWithContext(ctx context.Context) GetOrgGroupPoliciesPolicyOutput {
-	return o
-}
-
-func (o GetOrgGroupPoliciesPolicyOutput) Content() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrgGroupPoliciesPolicy) string { return v.Content }).(pulumi.StringOutput)
-}
-
-func (o GetOrgGroupPoliciesPolicyOutput) EnforcementTier() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrgGroupPoliciesPolicy) string { return v.EnforcementTier }).(pulumi.StringOutput)
-}
-
-func (o GetOrgGroupPoliciesPolicyOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrgGroupPoliciesPolicy) string { return v.Id }).(pulumi.StringOutput)
-}
-
-func (o GetOrgGroupPoliciesPolicyOutput) OrgGroupId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrgGroupPoliciesPolicy) string { return v.OrgGroupId }).(pulumi.StringOutput)
-}
-
-func (o GetOrgGroupPoliciesPolicyOutput) PolicyName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrgGroupPoliciesPolicy) string { return v.PolicyName }).(pulumi.StringOutput)
-}
-
-func (o GetOrgGroupPoliciesPolicyOutput) PolicyType() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrgGroupPoliciesPolicy) string { return v.PolicyType }).(pulumi.StringOutput)
-}
-
-type GetOrgGroupPoliciesPolicyArrayOutput struct{ *pulumi.OutputState }
-
-func (GetOrgGroupPoliciesPolicyArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOrgGroupPoliciesPolicy)(nil)).Elem()
-}
-
-func (o GetOrgGroupPoliciesPolicyArrayOutput) ToGetOrgGroupPoliciesPolicyArrayOutput() GetOrgGroupPoliciesPolicyArrayOutput {
-	return o
-}
-
-func (o GetOrgGroupPoliciesPolicyArrayOutput) ToGetOrgGroupPoliciesPolicyArrayOutputWithContext(ctx context.Context) GetOrgGroupPoliciesPolicyArrayOutput {
-	return o
-}
-
-func (o GetOrgGroupPoliciesPolicyArrayOutput) Index(i pulumi.IntInput) GetOrgGroupPoliciesPolicyOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOrgGroupPoliciesPolicy {
-		return vs[0].([]GetOrgGroupPoliciesPolicy)[vs[1].(int)]
-	}).(GetOrgGroupPoliciesPolicyOutput)
-}
-
-type GetOrgGroupPolicyOverridesOverride struct {
-	Content    string `pulumi:"content"`
-	Id         string `pulumi:"id"`
-	OrgGroupId string `pulumi:"orgGroupId"`
-	OrgSite    string `pulumi:"orgSite"`
-	OrgUuid    string `pulumi:"orgUuid"`
-	PolicyId   string `pulumi:"policyId"`
-}
-
-// GetOrgGroupPolicyOverridesOverrideInput is an input type that accepts GetOrgGroupPolicyOverridesOverrideArgs and GetOrgGroupPolicyOverridesOverrideOutput values.
-// You can construct a concrete instance of `GetOrgGroupPolicyOverridesOverrideInput` via:
-//
-//	GetOrgGroupPolicyOverridesOverrideArgs{...}
-type GetOrgGroupPolicyOverridesOverrideInput interface {
-	pulumi.Input
-
-	ToGetOrgGroupPolicyOverridesOverrideOutput() GetOrgGroupPolicyOverridesOverrideOutput
-	ToGetOrgGroupPolicyOverridesOverrideOutputWithContext(context.Context) GetOrgGroupPolicyOverridesOverrideOutput
-}
-
-type GetOrgGroupPolicyOverridesOverrideArgs struct {
-	Content    pulumi.StringInput `pulumi:"content"`
-	Id         pulumi.StringInput `pulumi:"id"`
-	OrgGroupId pulumi.StringInput `pulumi:"orgGroupId"`
-	OrgSite    pulumi.StringInput `pulumi:"orgSite"`
-	OrgUuid    pulumi.StringInput `pulumi:"orgUuid"`
-	PolicyId   pulumi.StringInput `pulumi:"policyId"`
-}
-
-func (GetOrgGroupPolicyOverridesOverrideArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOrgGroupPolicyOverridesOverride)(nil)).Elem()
-}
-
-func (i GetOrgGroupPolicyOverridesOverrideArgs) ToGetOrgGroupPolicyOverridesOverrideOutput() GetOrgGroupPolicyOverridesOverrideOutput {
-	return i.ToGetOrgGroupPolicyOverridesOverrideOutputWithContext(context.Background())
-}
-
-func (i GetOrgGroupPolicyOverridesOverrideArgs) ToGetOrgGroupPolicyOverridesOverrideOutputWithContext(ctx context.Context) GetOrgGroupPolicyOverridesOverrideOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOrgGroupPolicyOverridesOverrideOutput)
-}
-
-// GetOrgGroupPolicyOverridesOverrideArrayInput is an input type that accepts GetOrgGroupPolicyOverridesOverrideArray and GetOrgGroupPolicyOverridesOverrideArrayOutput values.
-// You can construct a concrete instance of `GetOrgGroupPolicyOverridesOverrideArrayInput` via:
-//
-//	GetOrgGroupPolicyOverridesOverrideArray{ GetOrgGroupPolicyOverridesOverrideArgs{...} }
-type GetOrgGroupPolicyOverridesOverrideArrayInput interface {
-	pulumi.Input
-
-	ToGetOrgGroupPolicyOverridesOverrideArrayOutput() GetOrgGroupPolicyOverridesOverrideArrayOutput
-	ToGetOrgGroupPolicyOverridesOverrideArrayOutputWithContext(context.Context) GetOrgGroupPolicyOverridesOverrideArrayOutput
-}
-
-type GetOrgGroupPolicyOverridesOverrideArray []GetOrgGroupPolicyOverridesOverrideInput
-
-func (GetOrgGroupPolicyOverridesOverrideArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOrgGroupPolicyOverridesOverride)(nil)).Elem()
-}
-
-func (i GetOrgGroupPolicyOverridesOverrideArray) ToGetOrgGroupPolicyOverridesOverrideArrayOutput() GetOrgGroupPolicyOverridesOverrideArrayOutput {
-	return i.ToGetOrgGroupPolicyOverridesOverrideArrayOutputWithContext(context.Background())
-}
-
-func (i GetOrgGroupPolicyOverridesOverrideArray) ToGetOrgGroupPolicyOverridesOverrideArrayOutputWithContext(ctx context.Context) GetOrgGroupPolicyOverridesOverrideArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOrgGroupPolicyOverridesOverrideArrayOutput)
-}
-
-type GetOrgGroupPolicyOverridesOverrideOutput struct{ *pulumi.OutputState }
-
-func (GetOrgGroupPolicyOverridesOverrideOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOrgGroupPolicyOverridesOverride)(nil)).Elem()
-}
-
-func (o GetOrgGroupPolicyOverridesOverrideOutput) ToGetOrgGroupPolicyOverridesOverrideOutput() GetOrgGroupPolicyOverridesOverrideOutput {
-	return o
-}
-
-func (o GetOrgGroupPolicyOverridesOverrideOutput) ToGetOrgGroupPolicyOverridesOverrideOutputWithContext(ctx context.Context) GetOrgGroupPolicyOverridesOverrideOutput {
-	return o
-}
-
-func (o GetOrgGroupPolicyOverridesOverrideOutput) Content() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrgGroupPolicyOverridesOverride) string { return v.Content }).(pulumi.StringOutput)
-}
-
-func (o GetOrgGroupPolicyOverridesOverrideOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrgGroupPolicyOverridesOverride) string { return v.Id }).(pulumi.StringOutput)
-}
-
-func (o GetOrgGroupPolicyOverridesOverrideOutput) OrgGroupId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrgGroupPolicyOverridesOverride) string { return v.OrgGroupId }).(pulumi.StringOutput)
-}
-
-func (o GetOrgGroupPolicyOverridesOverrideOutput) OrgSite() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrgGroupPolicyOverridesOverride) string { return v.OrgSite }).(pulumi.StringOutput)
-}
-
-func (o GetOrgGroupPolicyOverridesOverrideOutput) OrgUuid() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrgGroupPolicyOverridesOverride) string { return v.OrgUuid }).(pulumi.StringOutput)
-}
-
-func (o GetOrgGroupPolicyOverridesOverrideOutput) PolicyId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrgGroupPolicyOverridesOverride) string { return v.PolicyId }).(pulumi.StringOutput)
-}
-
-type GetOrgGroupPolicyOverridesOverrideArrayOutput struct{ *pulumi.OutputState }
-
-func (GetOrgGroupPolicyOverridesOverrideArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOrgGroupPolicyOverridesOverride)(nil)).Elem()
-}
-
-func (o GetOrgGroupPolicyOverridesOverrideArrayOutput) ToGetOrgGroupPolicyOverridesOverrideArrayOutput() GetOrgGroupPolicyOverridesOverrideArrayOutput {
-	return o
-}
-
-func (o GetOrgGroupPolicyOverridesOverrideArrayOutput) ToGetOrgGroupPolicyOverridesOverrideArrayOutputWithContext(ctx context.Context) GetOrgGroupPolicyOverridesOverrideArrayOutput {
-	return o
-}
-
-func (o GetOrgGroupPolicyOverridesOverrideArrayOutput) Index(i pulumi.IntInput) GetOrgGroupPolicyOverridesOverrideOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOrgGroupPolicyOverridesOverride {
-		return vs[0].([]GetOrgGroupPolicyOverridesOverride)[vs[1].(int)]
-	}).(GetOrgGroupPolicyOverridesOverrideOutput)
-}
-
-type GetOrgGroupsGroup struct {
-	Id           string `pulumi:"id"`
-	Name         string `pulumi:"name"`
-	OwnerOrgSite string `pulumi:"ownerOrgSite"`
-	OwnerOrgUuid string `pulumi:"ownerOrgUuid"`
-}
-
-// GetOrgGroupsGroupInput is an input type that accepts GetOrgGroupsGroupArgs and GetOrgGroupsGroupOutput values.
-// You can construct a concrete instance of `GetOrgGroupsGroupInput` via:
-//
-//	GetOrgGroupsGroupArgs{...}
-type GetOrgGroupsGroupInput interface {
-	pulumi.Input
-
-	ToGetOrgGroupsGroupOutput() GetOrgGroupsGroupOutput
-	ToGetOrgGroupsGroupOutputWithContext(context.Context) GetOrgGroupsGroupOutput
-}
-
-type GetOrgGroupsGroupArgs struct {
-	Id           pulumi.StringInput `pulumi:"id"`
-	Name         pulumi.StringInput `pulumi:"name"`
-	OwnerOrgSite pulumi.StringInput `pulumi:"ownerOrgSite"`
-	OwnerOrgUuid pulumi.StringInput `pulumi:"ownerOrgUuid"`
-}
-
-func (GetOrgGroupsGroupArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOrgGroupsGroup)(nil)).Elem()
-}
-
-func (i GetOrgGroupsGroupArgs) ToGetOrgGroupsGroupOutput() GetOrgGroupsGroupOutput {
-	return i.ToGetOrgGroupsGroupOutputWithContext(context.Background())
-}
-
-func (i GetOrgGroupsGroupArgs) ToGetOrgGroupsGroupOutputWithContext(ctx context.Context) GetOrgGroupsGroupOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOrgGroupsGroupOutput)
-}
-
-// GetOrgGroupsGroupArrayInput is an input type that accepts GetOrgGroupsGroupArray and GetOrgGroupsGroupArrayOutput values.
-// You can construct a concrete instance of `GetOrgGroupsGroupArrayInput` via:
-//
-//	GetOrgGroupsGroupArray{ GetOrgGroupsGroupArgs{...} }
-type GetOrgGroupsGroupArrayInput interface {
-	pulumi.Input
-
-	ToGetOrgGroupsGroupArrayOutput() GetOrgGroupsGroupArrayOutput
-	ToGetOrgGroupsGroupArrayOutputWithContext(context.Context) GetOrgGroupsGroupArrayOutput
-}
-
-type GetOrgGroupsGroupArray []GetOrgGroupsGroupInput
-
-func (GetOrgGroupsGroupArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOrgGroupsGroup)(nil)).Elem()
-}
-
-func (i GetOrgGroupsGroupArray) ToGetOrgGroupsGroupArrayOutput() GetOrgGroupsGroupArrayOutput {
-	return i.ToGetOrgGroupsGroupArrayOutputWithContext(context.Background())
-}
-
-func (i GetOrgGroupsGroupArray) ToGetOrgGroupsGroupArrayOutputWithContext(ctx context.Context) GetOrgGroupsGroupArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOrgGroupsGroupArrayOutput)
-}
-
-type GetOrgGroupsGroupOutput struct{ *pulumi.OutputState }
-
-func (GetOrgGroupsGroupOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOrgGroupsGroup)(nil)).Elem()
-}
-
-func (o GetOrgGroupsGroupOutput) ToGetOrgGroupsGroupOutput() GetOrgGroupsGroupOutput {
-	return o
-}
-
-func (o GetOrgGroupsGroupOutput) ToGetOrgGroupsGroupOutputWithContext(ctx context.Context) GetOrgGroupsGroupOutput {
-	return o
-}
-
-func (o GetOrgGroupsGroupOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrgGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
-}
-
-func (o GetOrgGroupsGroupOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrgGroupsGroup) string { return v.Name }).(pulumi.StringOutput)
-}
-
-func (o GetOrgGroupsGroupOutput) OwnerOrgSite() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrgGroupsGroup) string { return v.OwnerOrgSite }).(pulumi.StringOutput)
-}
-
-func (o GetOrgGroupsGroupOutput) OwnerOrgUuid() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrgGroupsGroup) string { return v.OwnerOrgUuid }).(pulumi.StringOutput)
-}
-
-type GetOrgGroupsGroupArrayOutput struct{ *pulumi.OutputState }
-
-func (GetOrgGroupsGroupArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOrgGroupsGroup)(nil)).Elem()
-}
-
-func (o GetOrgGroupsGroupArrayOutput) ToGetOrgGroupsGroupArrayOutput() GetOrgGroupsGroupArrayOutput {
-	return o
-}
-
-func (o GetOrgGroupsGroupArrayOutput) ToGetOrgGroupsGroupArrayOutputWithContext(ctx context.Context) GetOrgGroupsGroupArrayOutput {
-	return o
-}
-
-func (o GetOrgGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetOrgGroupsGroupOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOrgGroupsGroup {
-		return vs[0].([]GetOrgGroupsGroup)[vs[1].(int)]
-	}).(GetOrgGroupsGroupOutput)
-}
-
-type GetOrganizationSettingsSetting struct {
-	// Whether or not the organization users can share widgets outside of Datadog.
-	PrivateWidgetShare bool `pulumi:"privateWidgetShare"`
-	// The access role of the user. Options are `st` (standard user), `adm` (admin user), or `ro` (read-only user). Allowed enum values: `st`, `adm`, `ro`, `ERROR`.
-	SamlAutocreateAccessRole string `pulumi:"samlAutocreateAccessRole"`
-	// List of domains where the SAML automated user creation is enabled.
-	SamlAutocreateUsersDomains []GetOrganizationSettingsSettingSamlAutocreateUsersDomain `pulumi:"samlAutocreateUsersDomains"`
-	// Whether or not SAML can be enabled for this organization.
-	SamlCanBeEnabled bool `pulumi:"samlCanBeEnabled"`
-	// Identity provider endpoint for SAML authentication.
-	SamlIdpEndpoint string `pulumi:"samlIdpEndpoint"`
-	// Whether or not a SAML identity provider metadata file was provided to the Datadog organization.
-	SamlIdpInitiatedLogins []GetOrganizationSettingsSettingSamlIdpInitiatedLogin `pulumi:"samlIdpInitiatedLogins"`
-	// Whether or not a SAML identity provider metadata file was provided to the Datadog organization.
-	SamlIdpMetadataUploaded bool `pulumi:"samlIdpMetadataUploaded"`
-	// URL for SAML logging.
-	SamlLoginUrl string `pulumi:"samlLoginUrl"`
-	// Whether or not the SAML strict mode is enabled. If true, all users must log in with SAML.
-	SamlStrictModes []GetOrganizationSettingsSettingSamlStrictMode `pulumi:"samlStrictModes"`
-	// SAML properties.
-	Samls []GetOrganizationSettingsSettingSaml `pulumi:"samls"`
-}
-
-// GetOrganizationSettingsSettingInput is an input type that accepts GetOrganizationSettingsSettingArgs and GetOrganizationSettingsSettingOutput values.
-// You can construct a concrete instance of `GetOrganizationSettingsSettingInput` via:
-//
-//	GetOrganizationSettingsSettingArgs{...}
-type GetOrganizationSettingsSettingInput interface {
-	pulumi.Input
-
-	ToGetOrganizationSettingsSettingOutput() GetOrganizationSettingsSettingOutput
-	ToGetOrganizationSettingsSettingOutputWithContext(context.Context) GetOrganizationSettingsSettingOutput
-}
-
-type GetOrganizationSettingsSettingArgs struct {
-	// Whether or not the organization users can share widgets outside of Datadog.
-	PrivateWidgetShare pulumi.BoolInput `pulumi:"privateWidgetShare"`
-	// The access role of the user. Options are `st` (standard user), `adm` (admin user), or `ro` (read-only user). Allowed enum values: `st`, `adm`, `ro`, `ERROR`.
-	SamlAutocreateAccessRole pulumi.StringInput `pulumi:"samlAutocreateAccessRole"`
-	// List of domains where the SAML automated user creation is enabled.
-	SamlAutocreateUsersDomains GetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayInput `pulumi:"samlAutocreateUsersDomains"`
-	// Whether or not SAML can be enabled for this organization.
-	SamlCanBeEnabled pulumi.BoolInput `pulumi:"samlCanBeEnabled"`
-	// Identity provider endpoint for SAML authentication.
-	SamlIdpEndpoint pulumi.StringInput `pulumi:"samlIdpEndpoint"`
-	// Whether or not a SAML identity provider metadata file was provided to the Datadog organization.
-	SamlIdpInitiatedLogins GetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayInput `pulumi:"samlIdpInitiatedLogins"`
-	// Whether or not a SAML identity provider metadata file was provided to the Datadog organization.
-	SamlIdpMetadataUploaded pulumi.BoolInput `pulumi:"samlIdpMetadataUploaded"`
-	// URL for SAML logging.
-	SamlLoginUrl pulumi.StringInput `pulumi:"samlLoginUrl"`
-	// Whether or not the SAML strict mode is enabled. If true, all users must log in with SAML.
-	SamlStrictModes GetOrganizationSettingsSettingSamlStrictModeArrayInput `pulumi:"samlStrictModes"`
-	// SAML properties.
-	Samls GetOrganizationSettingsSettingSamlArrayInput `pulumi:"samls"`
-}
-
-func (GetOrganizationSettingsSettingArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOrganizationSettingsSetting)(nil)).Elem()
-}
-
-func (i GetOrganizationSettingsSettingArgs) ToGetOrganizationSettingsSettingOutput() GetOrganizationSettingsSettingOutput {
-	return i.ToGetOrganizationSettingsSettingOutputWithContext(context.Background())
-}
-
-func (i GetOrganizationSettingsSettingArgs) ToGetOrganizationSettingsSettingOutputWithContext(ctx context.Context) GetOrganizationSettingsSettingOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOrganizationSettingsSettingOutput)
-}
-
-// GetOrganizationSettingsSettingArrayInput is an input type that accepts GetOrganizationSettingsSettingArray and GetOrganizationSettingsSettingArrayOutput values.
-// You can construct a concrete instance of `GetOrganizationSettingsSettingArrayInput` via:
-//
-//	GetOrganizationSettingsSettingArray{ GetOrganizationSettingsSettingArgs{...} }
-type GetOrganizationSettingsSettingArrayInput interface {
-	pulumi.Input
-
-	ToGetOrganizationSettingsSettingArrayOutput() GetOrganizationSettingsSettingArrayOutput
-	ToGetOrganizationSettingsSettingArrayOutputWithContext(context.Context) GetOrganizationSettingsSettingArrayOutput
-}
-
-type GetOrganizationSettingsSettingArray []GetOrganizationSettingsSettingInput
-
-func (GetOrganizationSettingsSettingArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOrganizationSettingsSetting)(nil)).Elem()
-}
-
-func (i GetOrganizationSettingsSettingArray) ToGetOrganizationSettingsSettingArrayOutput() GetOrganizationSettingsSettingArrayOutput {
-	return i.ToGetOrganizationSettingsSettingArrayOutputWithContext(context.Background())
-}
-
-func (i GetOrganizationSettingsSettingArray) ToGetOrganizationSettingsSettingArrayOutputWithContext(ctx context.Context) GetOrganizationSettingsSettingArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOrganizationSettingsSettingArrayOutput)
-}
-
-type GetOrganizationSettingsSettingOutput struct{ *pulumi.OutputState }
-
-func (GetOrganizationSettingsSettingOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOrganizationSettingsSetting)(nil)).Elem()
-}
-
-func (o GetOrganizationSettingsSettingOutput) ToGetOrganizationSettingsSettingOutput() GetOrganizationSettingsSettingOutput {
-	return o
-}
-
-func (o GetOrganizationSettingsSettingOutput) ToGetOrganizationSettingsSettingOutputWithContext(ctx context.Context) GetOrganizationSettingsSettingOutput {
-	return o
-}
-
-// Whether or not the organization users can share widgets outside of Datadog.
-func (o GetOrganizationSettingsSettingOutput) PrivateWidgetShare() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetOrganizationSettingsSetting) bool { return v.PrivateWidgetShare }).(pulumi.BoolOutput)
-}
-
-// The access role of the user. Options are `st` (standard user), `adm` (admin user), or `ro` (read-only user). Allowed enum values: `st`, `adm`, `ro`, `ERROR`.
-func (o GetOrganizationSettingsSettingOutput) SamlAutocreateAccessRole() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrganizationSettingsSetting) string { return v.SamlAutocreateAccessRole }).(pulumi.StringOutput)
-}
-
-// List of domains where the SAML automated user creation is enabled.
-func (o GetOrganizationSettingsSettingOutput) SamlAutocreateUsersDomains() GetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayOutput {
-	return o.ApplyT(func(v GetOrganizationSettingsSetting) []GetOrganizationSettingsSettingSamlAutocreateUsersDomain {
-		return v.SamlAutocreateUsersDomains
-	}).(GetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayOutput)
-}
-
-// Whether or not SAML can be enabled for this organization.
-func (o GetOrganizationSettingsSettingOutput) SamlCanBeEnabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetOrganizationSettingsSetting) bool { return v.SamlCanBeEnabled }).(pulumi.BoolOutput)
-}
-
-// Identity provider endpoint for SAML authentication.
-func (o GetOrganizationSettingsSettingOutput) SamlIdpEndpoint() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrganizationSettingsSetting) string { return v.SamlIdpEndpoint }).(pulumi.StringOutput)
-}
-
-// Whether or not a SAML identity provider metadata file was provided to the Datadog organization.
-func (o GetOrganizationSettingsSettingOutput) SamlIdpInitiatedLogins() GetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayOutput {
-	return o.ApplyT(func(v GetOrganizationSettingsSetting) []GetOrganizationSettingsSettingSamlIdpInitiatedLogin {
-		return v.SamlIdpInitiatedLogins
-	}).(GetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayOutput)
-}
-
-// Whether or not a SAML identity provider metadata file was provided to the Datadog organization.
-func (o GetOrganizationSettingsSettingOutput) SamlIdpMetadataUploaded() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetOrganizationSettingsSetting) bool { return v.SamlIdpMetadataUploaded }).(pulumi.BoolOutput)
-}
-
-// URL for SAML logging.
-func (o GetOrganizationSettingsSettingOutput) SamlLoginUrl() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrganizationSettingsSetting) string { return v.SamlLoginUrl }).(pulumi.StringOutput)
-}
-
-// Whether or not the SAML strict mode is enabled. If true, all users must log in with SAML.
-func (o GetOrganizationSettingsSettingOutput) SamlStrictModes() GetOrganizationSettingsSettingSamlStrictModeArrayOutput {
-	return o.ApplyT(func(v GetOrganizationSettingsSetting) []GetOrganizationSettingsSettingSamlStrictMode {
-		return v.SamlStrictModes
-	}).(GetOrganizationSettingsSettingSamlStrictModeArrayOutput)
-}
-
-// SAML properties.
-func (o GetOrganizationSettingsSettingOutput) Samls() GetOrganizationSettingsSettingSamlArrayOutput {
-	return o.ApplyT(func(v GetOrganizationSettingsSetting) []GetOrganizationSettingsSettingSaml { return v.Samls }).(GetOrganizationSettingsSettingSamlArrayOutput)
-}
-
-type GetOrganizationSettingsSettingArrayOutput struct{ *pulumi.OutputState }
-
-func (GetOrganizationSettingsSettingArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOrganizationSettingsSetting)(nil)).Elem()
-}
-
-func (o GetOrganizationSettingsSettingArrayOutput) ToGetOrganizationSettingsSettingArrayOutput() GetOrganizationSettingsSettingArrayOutput {
-	return o
-}
-
-func (o GetOrganizationSettingsSettingArrayOutput) ToGetOrganizationSettingsSettingArrayOutputWithContext(ctx context.Context) GetOrganizationSettingsSettingArrayOutput {
-	return o
-}
-
-func (o GetOrganizationSettingsSettingArrayOutput) Index(i pulumi.IntInput) GetOrganizationSettingsSettingOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOrganizationSettingsSetting {
-		return vs[0].([]GetOrganizationSettingsSetting)[vs[1].(int)]
-	}).(GetOrganizationSettingsSettingOutput)
-}
-
-type GetOrganizationSettingsSettingSaml struct {
-	// Whether or not SAML is enabled for this organization.
-	Enabled bool `pulumi:"enabled"`
-}
-
-// GetOrganizationSettingsSettingSamlInput is an input type that accepts GetOrganizationSettingsSettingSamlArgs and GetOrganizationSettingsSettingSamlOutput values.
-// You can construct a concrete instance of `GetOrganizationSettingsSettingSamlInput` via:
-//
-//	GetOrganizationSettingsSettingSamlArgs{...}
-type GetOrganizationSettingsSettingSamlInput interface {
-	pulumi.Input
-
-	ToGetOrganizationSettingsSettingSamlOutput() GetOrganizationSettingsSettingSamlOutput
-	ToGetOrganizationSettingsSettingSamlOutputWithContext(context.Context) GetOrganizationSettingsSettingSamlOutput
-}
-
-type GetOrganizationSettingsSettingSamlArgs struct {
-	// Whether or not SAML is enabled for this organization.
-	Enabled pulumi.BoolInput `pulumi:"enabled"`
-}
-
-func (GetOrganizationSettingsSettingSamlArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOrganizationSettingsSettingSaml)(nil)).Elem()
-}
-
-func (i GetOrganizationSettingsSettingSamlArgs) ToGetOrganizationSettingsSettingSamlOutput() GetOrganizationSettingsSettingSamlOutput {
-	return i.ToGetOrganizationSettingsSettingSamlOutputWithContext(context.Background())
-}
-
-func (i GetOrganizationSettingsSettingSamlArgs) ToGetOrganizationSettingsSettingSamlOutputWithContext(ctx context.Context) GetOrganizationSettingsSettingSamlOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOrganizationSettingsSettingSamlOutput)
-}
-
-// GetOrganizationSettingsSettingSamlArrayInput is an input type that accepts GetOrganizationSettingsSettingSamlArray and GetOrganizationSettingsSettingSamlArrayOutput values.
-// You can construct a concrete instance of `GetOrganizationSettingsSettingSamlArrayInput` via:
-//
-//	GetOrganizationSettingsSettingSamlArray{ GetOrganizationSettingsSettingSamlArgs{...} }
-type GetOrganizationSettingsSettingSamlArrayInput interface {
-	pulumi.Input
-
-	ToGetOrganizationSettingsSettingSamlArrayOutput() GetOrganizationSettingsSettingSamlArrayOutput
-	ToGetOrganizationSettingsSettingSamlArrayOutputWithContext(context.Context) GetOrganizationSettingsSettingSamlArrayOutput
-}
-
-type GetOrganizationSettingsSettingSamlArray []GetOrganizationSettingsSettingSamlInput
-
-func (GetOrganizationSettingsSettingSamlArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOrganizationSettingsSettingSaml)(nil)).Elem()
-}
-
-func (i GetOrganizationSettingsSettingSamlArray) ToGetOrganizationSettingsSettingSamlArrayOutput() GetOrganizationSettingsSettingSamlArrayOutput {
-	return i.ToGetOrganizationSettingsSettingSamlArrayOutputWithContext(context.Background())
-}
-
-func (i GetOrganizationSettingsSettingSamlArray) ToGetOrganizationSettingsSettingSamlArrayOutputWithContext(ctx context.Context) GetOrganizationSettingsSettingSamlArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOrganizationSettingsSettingSamlArrayOutput)
-}
-
-type GetOrganizationSettingsSettingSamlOutput struct{ *pulumi.OutputState }
-
-func (GetOrganizationSettingsSettingSamlOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOrganizationSettingsSettingSaml)(nil)).Elem()
-}
-
-func (o GetOrganizationSettingsSettingSamlOutput) ToGetOrganizationSettingsSettingSamlOutput() GetOrganizationSettingsSettingSamlOutput {
-	return o
-}
-
-func (o GetOrganizationSettingsSettingSamlOutput) ToGetOrganizationSettingsSettingSamlOutputWithContext(ctx context.Context) GetOrganizationSettingsSettingSamlOutput {
-	return o
-}
-
-// Whether or not SAML is enabled for this organization.
-func (o GetOrganizationSettingsSettingSamlOutput) Enabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetOrganizationSettingsSettingSaml) bool { return v.Enabled }).(pulumi.BoolOutput)
-}
-
-type GetOrganizationSettingsSettingSamlArrayOutput struct{ *pulumi.OutputState }
-
-func (GetOrganizationSettingsSettingSamlArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOrganizationSettingsSettingSaml)(nil)).Elem()
-}
-
-func (o GetOrganizationSettingsSettingSamlArrayOutput) ToGetOrganizationSettingsSettingSamlArrayOutput() GetOrganizationSettingsSettingSamlArrayOutput {
-	return o
-}
-
-func (o GetOrganizationSettingsSettingSamlArrayOutput) ToGetOrganizationSettingsSettingSamlArrayOutputWithContext(ctx context.Context) GetOrganizationSettingsSettingSamlArrayOutput {
-	return o
-}
-
-func (o GetOrganizationSettingsSettingSamlArrayOutput) Index(i pulumi.IntInput) GetOrganizationSettingsSettingSamlOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOrganizationSettingsSettingSaml {
-		return vs[0].([]GetOrganizationSettingsSettingSaml)[vs[1].(int)]
-	}).(GetOrganizationSettingsSettingSamlOutput)
-}
-
-type GetOrganizationSettingsSettingSamlAutocreateUsersDomain struct {
-	// List of domains where the SAML automated user creation is enabled.
-	Domains []string `pulumi:"domains"`
-	// Whether or not the automated user creation based on SAML domain is enabled.
-	Enabled bool `pulumi:"enabled"`
-}
-
-// GetOrganizationSettingsSettingSamlAutocreateUsersDomainInput is an input type that accepts GetOrganizationSettingsSettingSamlAutocreateUsersDomainArgs and GetOrganizationSettingsSettingSamlAutocreateUsersDomainOutput values.
-// You can construct a concrete instance of `GetOrganizationSettingsSettingSamlAutocreateUsersDomainInput` via:
-//
-//	GetOrganizationSettingsSettingSamlAutocreateUsersDomainArgs{...}
-type GetOrganizationSettingsSettingSamlAutocreateUsersDomainInput interface {
-	pulumi.Input
-
-	ToGetOrganizationSettingsSettingSamlAutocreateUsersDomainOutput() GetOrganizationSettingsSettingSamlAutocreateUsersDomainOutput
-	ToGetOrganizationSettingsSettingSamlAutocreateUsersDomainOutputWithContext(context.Context) GetOrganizationSettingsSettingSamlAutocreateUsersDomainOutput
-}
-
-type GetOrganizationSettingsSettingSamlAutocreateUsersDomainArgs struct {
-	// List of domains where the SAML automated user creation is enabled.
-	Domains pulumi.StringArrayInput `pulumi:"domains"`
-	// Whether or not the automated user creation based on SAML domain is enabled.
-	Enabled pulumi.BoolInput `pulumi:"enabled"`
-}
-
-func (GetOrganizationSettingsSettingSamlAutocreateUsersDomainArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOrganizationSettingsSettingSamlAutocreateUsersDomain)(nil)).Elem()
-}
-
-func (i GetOrganizationSettingsSettingSamlAutocreateUsersDomainArgs) ToGetOrganizationSettingsSettingSamlAutocreateUsersDomainOutput() GetOrganizationSettingsSettingSamlAutocreateUsersDomainOutput {
-	return i.ToGetOrganizationSettingsSettingSamlAutocreateUsersDomainOutputWithContext(context.Background())
-}
-
-func (i GetOrganizationSettingsSettingSamlAutocreateUsersDomainArgs) ToGetOrganizationSettingsSettingSamlAutocreateUsersDomainOutputWithContext(ctx context.Context) GetOrganizationSettingsSettingSamlAutocreateUsersDomainOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOrganizationSettingsSettingSamlAutocreateUsersDomainOutput)
-}
-
-// GetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayInput is an input type that accepts GetOrganizationSettingsSettingSamlAutocreateUsersDomainArray and GetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayOutput values.
-// You can construct a concrete instance of `GetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayInput` via:
-//
-//	GetOrganizationSettingsSettingSamlAutocreateUsersDomainArray{ GetOrganizationSettingsSettingSamlAutocreateUsersDomainArgs{...} }
-type GetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayInput interface {
-	pulumi.Input
-
-	ToGetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayOutput() GetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayOutput
-	ToGetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayOutputWithContext(context.Context) GetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayOutput
-}
-
-type GetOrganizationSettingsSettingSamlAutocreateUsersDomainArray []GetOrganizationSettingsSettingSamlAutocreateUsersDomainInput
-
-func (GetOrganizationSettingsSettingSamlAutocreateUsersDomainArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOrganizationSettingsSettingSamlAutocreateUsersDomain)(nil)).Elem()
-}
-
-func (i GetOrganizationSettingsSettingSamlAutocreateUsersDomainArray) ToGetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayOutput() GetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayOutput {
-	return i.ToGetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayOutputWithContext(context.Background())
-}
-
-func (i GetOrganizationSettingsSettingSamlAutocreateUsersDomainArray) ToGetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayOutputWithContext(ctx context.Context) GetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayOutput)
-}
-
-type GetOrganizationSettingsSettingSamlAutocreateUsersDomainOutput struct{ *pulumi.OutputState }
-
-func (GetOrganizationSettingsSettingSamlAutocreateUsersDomainOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOrganizationSettingsSettingSamlAutocreateUsersDomain)(nil)).Elem()
-}
-
-func (o GetOrganizationSettingsSettingSamlAutocreateUsersDomainOutput) ToGetOrganizationSettingsSettingSamlAutocreateUsersDomainOutput() GetOrganizationSettingsSettingSamlAutocreateUsersDomainOutput {
-	return o
-}
-
-func (o GetOrganizationSettingsSettingSamlAutocreateUsersDomainOutput) ToGetOrganizationSettingsSettingSamlAutocreateUsersDomainOutputWithContext(ctx context.Context) GetOrganizationSettingsSettingSamlAutocreateUsersDomainOutput {
-	return o
-}
-
-// List of domains where the SAML automated user creation is enabled.
-func (o GetOrganizationSettingsSettingSamlAutocreateUsersDomainOutput) Domains() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetOrganizationSettingsSettingSamlAutocreateUsersDomain) []string { return v.Domains }).(pulumi.StringArrayOutput)
-}
-
-// Whether or not the automated user creation based on SAML domain is enabled.
-func (o GetOrganizationSettingsSettingSamlAutocreateUsersDomainOutput) Enabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetOrganizationSettingsSettingSamlAutocreateUsersDomain) bool { return v.Enabled }).(pulumi.BoolOutput)
-}
-
-type GetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayOutput struct{ *pulumi.OutputState }
-
-func (GetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOrganizationSettingsSettingSamlAutocreateUsersDomain)(nil)).Elem()
-}
-
-func (o GetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayOutput) ToGetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayOutput() GetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayOutput {
-	return o
-}
-
-func (o GetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayOutput) ToGetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayOutputWithContext(ctx context.Context) GetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayOutput {
-	return o
-}
-
-func (o GetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayOutput) Index(i pulumi.IntInput) GetOrganizationSettingsSettingSamlAutocreateUsersDomainOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOrganizationSettingsSettingSamlAutocreateUsersDomain {
-		return vs[0].([]GetOrganizationSettingsSettingSamlAutocreateUsersDomain)[vs[1].(int)]
-	}).(GetOrganizationSettingsSettingSamlAutocreateUsersDomainOutput)
-}
-
-type GetOrganizationSettingsSettingSamlIdpInitiatedLogin struct {
-	// Whether or not a SAML identity provider metadata file was provided to the Datadog organization.
-	Enabled bool `pulumi:"enabled"`
-}
-
-// GetOrganizationSettingsSettingSamlIdpInitiatedLoginInput is an input type that accepts GetOrganizationSettingsSettingSamlIdpInitiatedLoginArgs and GetOrganizationSettingsSettingSamlIdpInitiatedLoginOutput values.
-// You can construct a concrete instance of `GetOrganizationSettingsSettingSamlIdpInitiatedLoginInput` via:
-//
-//	GetOrganizationSettingsSettingSamlIdpInitiatedLoginArgs{...}
-type GetOrganizationSettingsSettingSamlIdpInitiatedLoginInput interface {
-	pulumi.Input
-
-	ToGetOrganizationSettingsSettingSamlIdpInitiatedLoginOutput() GetOrganizationSettingsSettingSamlIdpInitiatedLoginOutput
-	ToGetOrganizationSettingsSettingSamlIdpInitiatedLoginOutputWithContext(context.Context) GetOrganizationSettingsSettingSamlIdpInitiatedLoginOutput
-}
-
-type GetOrganizationSettingsSettingSamlIdpInitiatedLoginArgs struct {
-	// Whether or not a SAML identity provider metadata file was provided to the Datadog organization.
-	Enabled pulumi.BoolInput `pulumi:"enabled"`
-}
-
-func (GetOrganizationSettingsSettingSamlIdpInitiatedLoginArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOrganizationSettingsSettingSamlIdpInitiatedLogin)(nil)).Elem()
-}
-
-func (i GetOrganizationSettingsSettingSamlIdpInitiatedLoginArgs) ToGetOrganizationSettingsSettingSamlIdpInitiatedLoginOutput() GetOrganizationSettingsSettingSamlIdpInitiatedLoginOutput {
-	return i.ToGetOrganizationSettingsSettingSamlIdpInitiatedLoginOutputWithContext(context.Background())
-}
-
-func (i GetOrganizationSettingsSettingSamlIdpInitiatedLoginArgs) ToGetOrganizationSettingsSettingSamlIdpInitiatedLoginOutputWithContext(ctx context.Context) GetOrganizationSettingsSettingSamlIdpInitiatedLoginOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOrganizationSettingsSettingSamlIdpInitiatedLoginOutput)
-}
-
-// GetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayInput is an input type that accepts GetOrganizationSettingsSettingSamlIdpInitiatedLoginArray and GetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayOutput values.
-// You can construct a concrete instance of `GetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayInput` via:
-//
-//	GetOrganizationSettingsSettingSamlIdpInitiatedLoginArray{ GetOrganizationSettingsSettingSamlIdpInitiatedLoginArgs{...} }
-type GetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayInput interface {
-	pulumi.Input
-
-	ToGetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayOutput() GetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayOutput
-	ToGetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayOutputWithContext(context.Context) GetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayOutput
-}
-
-type GetOrganizationSettingsSettingSamlIdpInitiatedLoginArray []GetOrganizationSettingsSettingSamlIdpInitiatedLoginInput
-
-func (GetOrganizationSettingsSettingSamlIdpInitiatedLoginArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOrganizationSettingsSettingSamlIdpInitiatedLogin)(nil)).Elem()
-}
-
-func (i GetOrganizationSettingsSettingSamlIdpInitiatedLoginArray) ToGetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayOutput() GetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayOutput {
-	return i.ToGetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayOutputWithContext(context.Background())
-}
-
-func (i GetOrganizationSettingsSettingSamlIdpInitiatedLoginArray) ToGetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayOutputWithContext(ctx context.Context) GetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayOutput)
-}
-
-type GetOrganizationSettingsSettingSamlIdpInitiatedLoginOutput struct{ *pulumi.OutputState }
-
-func (GetOrganizationSettingsSettingSamlIdpInitiatedLoginOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOrganizationSettingsSettingSamlIdpInitiatedLogin)(nil)).Elem()
-}
-
-func (o GetOrganizationSettingsSettingSamlIdpInitiatedLoginOutput) ToGetOrganizationSettingsSettingSamlIdpInitiatedLoginOutput() GetOrganizationSettingsSettingSamlIdpInitiatedLoginOutput {
-	return o
-}
-
-func (o GetOrganizationSettingsSettingSamlIdpInitiatedLoginOutput) ToGetOrganizationSettingsSettingSamlIdpInitiatedLoginOutputWithContext(ctx context.Context) GetOrganizationSettingsSettingSamlIdpInitiatedLoginOutput {
-	return o
-}
-
-// Whether or not a SAML identity provider metadata file was provided to the Datadog organization.
-func (o GetOrganizationSettingsSettingSamlIdpInitiatedLoginOutput) Enabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetOrganizationSettingsSettingSamlIdpInitiatedLogin) bool { return v.Enabled }).(pulumi.BoolOutput)
-}
-
-type GetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayOutput struct{ *pulumi.OutputState }
-
-func (GetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOrganizationSettingsSettingSamlIdpInitiatedLogin)(nil)).Elem()
-}
-
-func (o GetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayOutput) ToGetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayOutput() GetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayOutput {
-	return o
-}
-
-func (o GetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayOutput) ToGetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayOutputWithContext(ctx context.Context) GetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayOutput {
-	return o
-}
-
-func (o GetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayOutput) Index(i pulumi.IntInput) GetOrganizationSettingsSettingSamlIdpInitiatedLoginOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOrganizationSettingsSettingSamlIdpInitiatedLogin {
-		return vs[0].([]GetOrganizationSettingsSettingSamlIdpInitiatedLogin)[vs[1].(int)]
-	}).(GetOrganizationSettingsSettingSamlIdpInitiatedLoginOutput)
-}
-
-type GetOrganizationSettingsSettingSamlStrictMode struct {
-	// Whether or not the SAML strict mode is enabled. If true, all users must log in with SAML.
-	Enabled bool `pulumi:"enabled"`
-}
-
-// GetOrganizationSettingsSettingSamlStrictModeInput is an input type that accepts GetOrganizationSettingsSettingSamlStrictModeArgs and GetOrganizationSettingsSettingSamlStrictModeOutput values.
-// You can construct a concrete instance of `GetOrganizationSettingsSettingSamlStrictModeInput` via:
-//
-//	GetOrganizationSettingsSettingSamlStrictModeArgs{...}
-type GetOrganizationSettingsSettingSamlStrictModeInput interface {
-	pulumi.Input
-
-	ToGetOrganizationSettingsSettingSamlStrictModeOutput() GetOrganizationSettingsSettingSamlStrictModeOutput
-	ToGetOrganizationSettingsSettingSamlStrictModeOutputWithContext(context.Context) GetOrganizationSettingsSettingSamlStrictModeOutput
-}
-
-type GetOrganizationSettingsSettingSamlStrictModeArgs struct {
-	// Whether or not the SAML strict mode is enabled. If true, all users must log in with SAML.
-	Enabled pulumi.BoolInput `pulumi:"enabled"`
-}
-
-func (GetOrganizationSettingsSettingSamlStrictModeArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOrganizationSettingsSettingSamlStrictMode)(nil)).Elem()
-}
-
-func (i GetOrganizationSettingsSettingSamlStrictModeArgs) ToGetOrganizationSettingsSettingSamlStrictModeOutput() GetOrganizationSettingsSettingSamlStrictModeOutput {
-	return i.ToGetOrganizationSettingsSettingSamlStrictModeOutputWithContext(context.Background())
-}
-
-func (i GetOrganizationSettingsSettingSamlStrictModeArgs) ToGetOrganizationSettingsSettingSamlStrictModeOutputWithContext(ctx context.Context) GetOrganizationSettingsSettingSamlStrictModeOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOrganizationSettingsSettingSamlStrictModeOutput)
-}
-
-// GetOrganizationSettingsSettingSamlStrictModeArrayInput is an input type that accepts GetOrganizationSettingsSettingSamlStrictModeArray and GetOrganizationSettingsSettingSamlStrictModeArrayOutput values.
-// You can construct a concrete instance of `GetOrganizationSettingsSettingSamlStrictModeArrayInput` via:
-//
-//	GetOrganizationSettingsSettingSamlStrictModeArray{ GetOrganizationSettingsSettingSamlStrictModeArgs{...} }
-type GetOrganizationSettingsSettingSamlStrictModeArrayInput interface {
-	pulumi.Input
-
-	ToGetOrganizationSettingsSettingSamlStrictModeArrayOutput() GetOrganizationSettingsSettingSamlStrictModeArrayOutput
-	ToGetOrganizationSettingsSettingSamlStrictModeArrayOutputWithContext(context.Context) GetOrganizationSettingsSettingSamlStrictModeArrayOutput
-}
-
-type GetOrganizationSettingsSettingSamlStrictModeArray []GetOrganizationSettingsSettingSamlStrictModeInput
-
-func (GetOrganizationSettingsSettingSamlStrictModeArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOrganizationSettingsSettingSamlStrictMode)(nil)).Elem()
-}
-
-func (i GetOrganizationSettingsSettingSamlStrictModeArray) ToGetOrganizationSettingsSettingSamlStrictModeArrayOutput() GetOrganizationSettingsSettingSamlStrictModeArrayOutput {
-	return i.ToGetOrganizationSettingsSettingSamlStrictModeArrayOutputWithContext(context.Background())
-}
-
-func (i GetOrganizationSettingsSettingSamlStrictModeArray) ToGetOrganizationSettingsSettingSamlStrictModeArrayOutputWithContext(ctx context.Context) GetOrganizationSettingsSettingSamlStrictModeArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOrganizationSettingsSettingSamlStrictModeArrayOutput)
-}
-
-type GetOrganizationSettingsSettingSamlStrictModeOutput struct{ *pulumi.OutputState }
-
-func (GetOrganizationSettingsSettingSamlStrictModeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOrganizationSettingsSettingSamlStrictMode)(nil)).Elem()
-}
-
-func (o GetOrganizationSettingsSettingSamlStrictModeOutput) ToGetOrganizationSettingsSettingSamlStrictModeOutput() GetOrganizationSettingsSettingSamlStrictModeOutput {
-	return o
-}
-
-func (o GetOrganizationSettingsSettingSamlStrictModeOutput) ToGetOrganizationSettingsSettingSamlStrictModeOutputWithContext(ctx context.Context) GetOrganizationSettingsSettingSamlStrictModeOutput {
-	return o
-}
-
-// Whether or not the SAML strict mode is enabled. If true, all users must log in with SAML.
-func (o GetOrganizationSettingsSettingSamlStrictModeOutput) Enabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetOrganizationSettingsSettingSamlStrictMode) bool { return v.Enabled }).(pulumi.BoolOutput)
-}
-
-type GetOrganizationSettingsSettingSamlStrictModeArrayOutput struct{ *pulumi.OutputState }
-
-func (GetOrganizationSettingsSettingSamlStrictModeArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOrganizationSettingsSettingSamlStrictMode)(nil)).Elem()
-}
-
-func (o GetOrganizationSettingsSettingSamlStrictModeArrayOutput) ToGetOrganizationSettingsSettingSamlStrictModeArrayOutput() GetOrganizationSettingsSettingSamlStrictModeArrayOutput {
-	return o
-}
-
-func (o GetOrganizationSettingsSettingSamlStrictModeArrayOutput) ToGetOrganizationSettingsSettingSamlStrictModeArrayOutputWithContext(ctx context.Context) GetOrganizationSettingsSettingSamlStrictModeArrayOutput {
-	return o
-}
-
-func (o GetOrganizationSettingsSettingSamlStrictModeArrayOutput) Index(i pulumi.IntInput) GetOrganizationSettingsSettingSamlStrictModeOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOrganizationSettingsSettingSamlStrictMode {
-		return vs[0].([]GetOrganizationSettingsSettingSamlStrictMode)[vs[1].(int)]
-	}).(GetOrganizationSettingsSettingSamlStrictModeOutput)
-}
-
-type GetReferenceTableFileMetadata struct {
-	// Cloud storage access configuration. Only present for cloud storage sources (S3, GCS, Azure).
-	AccessDetails *GetReferenceTableFileMetadataAccessDetails `pulumi:"accessDetails"`
-	// Error message from the last sync attempt, if any.
-	ErrorMessage string `pulumi:"errorMessage"`
-	// The number of rows that failed to sync.
-	ErrorRowCount int `pulumi:"errorRowCount"`
-	// The type of error that occurred during file processing. Only present for cloud storage sources.
-	ErrorType string `pulumi:"errorType"`
-	// Whether automatic sync is enabled for this table. Only present for cloud storage sources (S3, GCS, Azure).
-	SyncEnabled bool `pulumi:"syncEnabled"`
-}
-
-// GetReferenceTableFileMetadataInput is an input type that accepts GetReferenceTableFileMetadataArgs and GetReferenceTableFileMetadataOutput values.
-// You can construct a concrete instance of `GetReferenceTableFileMetadataInput` via:
-//
-//	GetReferenceTableFileMetadataArgs{...}
-type GetReferenceTableFileMetadataInput interface {
-	pulumi.Input
-
-	ToGetReferenceTableFileMetadataOutput() GetReferenceTableFileMetadataOutput
-	ToGetReferenceTableFileMetadataOutputWithContext(context.Context) GetReferenceTableFileMetadataOutput
-}
-
-type GetReferenceTableFileMetadataArgs struct {
-	// Cloud storage access configuration. Only present for cloud storage sources (S3, GCS, Azure).
-	AccessDetails GetReferenceTableFileMetadataAccessDetailsPtrInput `pulumi:"accessDetails"`
-	// Error message from the last sync attempt, if any.
-	ErrorMessage pulumi.StringInput `pulumi:"errorMessage"`
-	// The number of rows that failed to sync.
-	ErrorRowCount pulumi.IntInput `pulumi:"errorRowCount"`
-	// The type of error that occurred during file processing. Only present for cloud storage sources.
-	ErrorType pulumi.StringInput `pulumi:"errorType"`
-	// Whether automatic sync is enabled for this table. Only present for cloud storage sources (S3, GCS, Azure).
-	SyncEnabled pulumi.BoolInput `pulumi:"syncEnabled"`
-}
-
-func (GetReferenceTableFileMetadataArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetReferenceTableFileMetadata)(nil)).Elem()
-}
-
-func (i GetReferenceTableFileMetadataArgs) ToGetReferenceTableFileMetadataOutput() GetReferenceTableFileMetadataOutput {
-	return i.ToGetReferenceTableFileMetadataOutputWithContext(context.Background())
-}
-
-func (i GetReferenceTableFileMetadataArgs) ToGetReferenceTableFileMetadataOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetReferenceTableFileMetadataOutput)
-}
-
-func (i GetReferenceTableFileMetadataArgs) ToGetReferenceTableFileMetadataPtrOutput() GetReferenceTableFileMetadataPtrOutput {
-	return i.ToGetReferenceTableFileMetadataPtrOutputWithContext(context.Background())
-}
-
-func (i GetReferenceTableFileMetadataArgs) ToGetReferenceTableFileMetadataPtrOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetReferenceTableFileMetadataOutput).ToGetReferenceTableFileMetadataPtrOutputWithContext(ctx)
-}
-
-// GetReferenceTableFileMetadataPtrInput is an input type that accepts GetReferenceTableFileMetadataArgs, GetReferenceTableFileMetadataPtr and GetReferenceTableFileMetadataPtrOutput values.
-// You can construct a concrete instance of `GetReferenceTableFileMetadataPtrInput` via:
-//
-//	        GetReferenceTableFileMetadataArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetReferenceTableFileMetadataPtrInput interface {
-	pulumi.Input
-
-	ToGetReferenceTableFileMetadataPtrOutput() GetReferenceTableFileMetadataPtrOutput
-	ToGetReferenceTableFileMetadataPtrOutputWithContext(context.Context) GetReferenceTableFileMetadataPtrOutput
-}
-
-type getReferenceTableFileMetadataPtrType GetReferenceTableFileMetadataArgs
-
-func GetReferenceTableFileMetadataPtr(v *GetReferenceTableFileMetadataArgs) GetReferenceTableFileMetadataPtrInput {
-	return (*getReferenceTableFileMetadataPtrType)(v)
-}
-
-func (*getReferenceTableFileMetadataPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetReferenceTableFileMetadata)(nil)).Elem()
-}
-
-func (i *getReferenceTableFileMetadataPtrType) ToGetReferenceTableFileMetadataPtrOutput() GetReferenceTableFileMetadataPtrOutput {
-	return i.ToGetReferenceTableFileMetadataPtrOutputWithContext(context.Background())
-}
-
-func (i *getReferenceTableFileMetadataPtrType) ToGetReferenceTableFileMetadataPtrOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetReferenceTableFileMetadataPtrOutput)
-}
-
-type GetReferenceTableFileMetadataOutput struct{ *pulumi.OutputState }
-
-func (GetReferenceTableFileMetadataOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetReferenceTableFileMetadata)(nil)).Elem()
-}
-
-func (o GetReferenceTableFileMetadataOutput) ToGetReferenceTableFileMetadataOutput() GetReferenceTableFileMetadataOutput {
-	return o
-}
-
-func (o GetReferenceTableFileMetadataOutput) ToGetReferenceTableFileMetadataOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataOutput {
-	return o
-}
-
-func (o GetReferenceTableFileMetadataOutput) ToGetReferenceTableFileMetadataPtrOutput() GetReferenceTableFileMetadataPtrOutput {
-	return o.ToGetReferenceTableFileMetadataPtrOutputWithContext(context.Background())
-}
-
-func (o GetReferenceTableFileMetadataOutput) ToGetReferenceTableFileMetadataPtrOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetReferenceTableFileMetadata) *GetReferenceTableFileMetadata {
-		return &v
-	}).(GetReferenceTableFileMetadataPtrOutput)
-}
-
-// Cloud storage access configuration. Only present for cloud storage sources (S3, GCS, Azure).
-func (o GetReferenceTableFileMetadataOutput) AccessDetails() GetReferenceTableFileMetadataAccessDetailsPtrOutput {
-	return o.ApplyT(func(v GetReferenceTableFileMetadata) *GetReferenceTableFileMetadataAccessDetails {
-		return v.AccessDetails
-	}).(GetReferenceTableFileMetadataAccessDetailsPtrOutput)
-}
-
-// Error message from the last sync attempt, if any.
-func (o GetReferenceTableFileMetadataOutput) ErrorMessage() pulumi.StringOutput {
-	return o.ApplyT(func(v GetReferenceTableFileMetadata) string { return v.ErrorMessage }).(pulumi.StringOutput)
-}
-
-// The number of rows that failed to sync.
-func (o GetReferenceTableFileMetadataOutput) ErrorRowCount() pulumi.IntOutput {
-	return o.ApplyT(func(v GetReferenceTableFileMetadata) int { return v.ErrorRowCount }).(pulumi.IntOutput)
-}
-
-// The type of error that occurred during file processing. Only present for cloud storage sources.
-func (o GetReferenceTableFileMetadataOutput) ErrorType() pulumi.StringOutput {
-	return o.ApplyT(func(v GetReferenceTableFileMetadata) string { return v.ErrorType }).(pulumi.StringOutput)
-}
-
-// Whether automatic sync is enabled for this table. Only present for cloud storage sources (S3, GCS, Azure).
-func (o GetReferenceTableFileMetadataOutput) SyncEnabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetReferenceTableFileMetadata) bool { return v.SyncEnabled }).(pulumi.BoolOutput)
-}
-
-type GetReferenceTableFileMetadataPtrOutput struct{ *pulumi.OutputState }
-
-func (GetReferenceTableFileMetadataPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetReferenceTableFileMetadata)(nil)).Elem()
-}
-
-func (o GetReferenceTableFileMetadataPtrOutput) ToGetReferenceTableFileMetadataPtrOutput() GetReferenceTableFileMetadataPtrOutput {
-	return o
-}
-
-func (o GetReferenceTableFileMetadataPtrOutput) ToGetReferenceTableFileMetadataPtrOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataPtrOutput {
-	return o
-}
-
-func (o GetReferenceTableFileMetadataPtrOutput) Elem() GetReferenceTableFileMetadataOutput {
-	return o.ApplyT(func(v *GetReferenceTableFileMetadata) GetReferenceTableFileMetadata {
-		if v != nil {
-			return *v
-		}
-		var ret GetReferenceTableFileMetadata
-		return ret
-	}).(GetReferenceTableFileMetadataOutput)
-}
-
-// Cloud storage access configuration. Only present for cloud storage sources (S3, GCS, Azure).
-func (o GetReferenceTableFileMetadataPtrOutput) AccessDetails() GetReferenceTableFileMetadataAccessDetailsPtrOutput {
-	return o.ApplyT(func(v *GetReferenceTableFileMetadata) *GetReferenceTableFileMetadataAccessDetails {
-		if v == nil {
-			return nil
-		}
-		return v.AccessDetails
-	}).(GetReferenceTableFileMetadataAccessDetailsPtrOutput)
-}
-
-// Error message from the last sync attempt, if any.
-func (o GetReferenceTableFileMetadataPtrOutput) ErrorMessage() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetReferenceTableFileMetadata) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.ErrorMessage
-	}).(pulumi.StringPtrOutput)
-}
-
-// The number of rows that failed to sync.
-func (o GetReferenceTableFileMetadataPtrOutput) ErrorRowCount() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetReferenceTableFileMetadata) *int {
-		if v == nil {
-			return nil
-		}
-		return &v.ErrorRowCount
-	}).(pulumi.IntPtrOutput)
-}
-
-// The type of error that occurred during file processing. Only present for cloud storage sources.
-func (o GetReferenceTableFileMetadataPtrOutput) ErrorType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetReferenceTableFileMetadata) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.ErrorType
-	}).(pulumi.StringPtrOutput)
-}
-
-// Whether automatic sync is enabled for this table. Only present for cloud storage sources (S3, GCS, Azure).
-func (o GetReferenceTableFileMetadataPtrOutput) SyncEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *GetReferenceTableFileMetadata) *bool {
-		if v == nil {
-			return nil
-		}
-		return &v.SyncEnabled
-	}).(pulumi.BoolPtrOutput)
-}
-
-type GetReferenceTableFileMetadataAccessDetails struct {
-	// AWS S3 access configuration.
-	AwsDetail *GetReferenceTableFileMetadataAccessDetailsAwsDetail `pulumi:"awsDetail"`
-	// Azure Blob Storage access configuration.
-	AzureDetail *GetReferenceTableFileMetadataAccessDetailsAzureDetail `pulumi:"azureDetail"`
-	// Google Cloud Storage access configuration.
-	GcpDetail *GetReferenceTableFileMetadataAccessDetailsGcpDetail `pulumi:"gcpDetail"`
-}
-
-// GetReferenceTableFileMetadataAccessDetailsInput is an input type that accepts GetReferenceTableFileMetadataAccessDetailsArgs and GetReferenceTableFileMetadataAccessDetailsOutput values.
-// You can construct a concrete instance of `GetReferenceTableFileMetadataAccessDetailsInput` via:
-//
-//	GetReferenceTableFileMetadataAccessDetailsArgs{...}
-type GetReferenceTableFileMetadataAccessDetailsInput interface {
-	pulumi.Input
-
-	ToGetReferenceTableFileMetadataAccessDetailsOutput() GetReferenceTableFileMetadataAccessDetailsOutput
-	ToGetReferenceTableFileMetadataAccessDetailsOutputWithContext(context.Context) GetReferenceTableFileMetadataAccessDetailsOutput
-}
-
-type GetReferenceTableFileMetadataAccessDetailsArgs struct {
-	// AWS S3 access configuration.
-	AwsDetail GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrInput `pulumi:"awsDetail"`
-	// Azure Blob Storage access configuration.
-	AzureDetail GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrInput `pulumi:"azureDetail"`
-	// Google Cloud Storage access configuration.
-	GcpDetail GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrInput `pulumi:"gcpDetail"`
-}
-
-func (GetReferenceTableFileMetadataAccessDetailsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetReferenceTableFileMetadataAccessDetails)(nil)).Elem()
-}
-
-func (i GetReferenceTableFileMetadataAccessDetailsArgs) ToGetReferenceTableFileMetadataAccessDetailsOutput() GetReferenceTableFileMetadataAccessDetailsOutput {
-	return i.ToGetReferenceTableFileMetadataAccessDetailsOutputWithContext(context.Background())
-}
-
-func (i GetReferenceTableFileMetadataAccessDetailsArgs) ToGetReferenceTableFileMetadataAccessDetailsOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataAccessDetailsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetReferenceTableFileMetadataAccessDetailsOutput)
-}
-
-func (i GetReferenceTableFileMetadataAccessDetailsArgs) ToGetReferenceTableFileMetadataAccessDetailsPtrOutput() GetReferenceTableFileMetadataAccessDetailsPtrOutput {
-	return i.ToGetReferenceTableFileMetadataAccessDetailsPtrOutputWithContext(context.Background())
-}
-
-func (i GetReferenceTableFileMetadataAccessDetailsArgs) ToGetReferenceTableFileMetadataAccessDetailsPtrOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataAccessDetailsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetReferenceTableFileMetadataAccessDetailsOutput).ToGetReferenceTableFileMetadataAccessDetailsPtrOutputWithContext(ctx)
-}
-
-// GetReferenceTableFileMetadataAccessDetailsPtrInput is an input type that accepts GetReferenceTableFileMetadataAccessDetailsArgs, GetReferenceTableFileMetadataAccessDetailsPtr and GetReferenceTableFileMetadataAccessDetailsPtrOutput values.
-// You can construct a concrete instance of `GetReferenceTableFileMetadataAccessDetailsPtrInput` via:
-//
-//	        GetReferenceTableFileMetadataAccessDetailsArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetReferenceTableFileMetadataAccessDetailsPtrInput interface {
-	pulumi.Input
-
-	ToGetReferenceTableFileMetadataAccessDetailsPtrOutput() GetReferenceTableFileMetadataAccessDetailsPtrOutput
-	ToGetReferenceTableFileMetadataAccessDetailsPtrOutputWithContext(context.Context) GetReferenceTableFileMetadataAccessDetailsPtrOutput
-}
-
-type getReferenceTableFileMetadataAccessDetailsPtrType GetReferenceTableFileMetadataAccessDetailsArgs
-
-func GetReferenceTableFileMetadataAccessDetailsPtr(v *GetReferenceTableFileMetadataAccessDetailsArgs) GetReferenceTableFileMetadataAccessDetailsPtrInput {
-	return (*getReferenceTableFileMetadataAccessDetailsPtrType)(v)
-}
-
-func (*getReferenceTableFileMetadataAccessDetailsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetReferenceTableFileMetadataAccessDetails)(nil)).Elem()
-}
-
-func (i *getReferenceTableFileMetadataAccessDetailsPtrType) ToGetReferenceTableFileMetadataAccessDetailsPtrOutput() GetReferenceTableFileMetadataAccessDetailsPtrOutput {
-	return i.ToGetReferenceTableFileMetadataAccessDetailsPtrOutputWithContext(context.Background())
-}
-
-func (i *getReferenceTableFileMetadataAccessDetailsPtrType) ToGetReferenceTableFileMetadataAccessDetailsPtrOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataAccessDetailsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetReferenceTableFileMetadataAccessDetailsPtrOutput)
-}
-
-type GetReferenceTableFileMetadataAccessDetailsOutput struct{ *pulumi.OutputState }
-
-func (GetReferenceTableFileMetadataAccessDetailsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetReferenceTableFileMetadataAccessDetails)(nil)).Elem()
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsOutput) ToGetReferenceTableFileMetadataAccessDetailsOutput() GetReferenceTableFileMetadataAccessDetailsOutput {
-	return o
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsOutput) ToGetReferenceTableFileMetadataAccessDetailsOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataAccessDetailsOutput {
-	return o
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsOutput) ToGetReferenceTableFileMetadataAccessDetailsPtrOutput() GetReferenceTableFileMetadataAccessDetailsPtrOutput {
-	return o.ToGetReferenceTableFileMetadataAccessDetailsPtrOutputWithContext(context.Background())
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsOutput) ToGetReferenceTableFileMetadataAccessDetailsPtrOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataAccessDetailsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetReferenceTableFileMetadataAccessDetails) *GetReferenceTableFileMetadataAccessDetails {
-		return &v
-	}).(GetReferenceTableFileMetadataAccessDetailsPtrOutput)
-}
-
-// AWS S3 access configuration.
-func (o GetReferenceTableFileMetadataAccessDetailsOutput) AwsDetail() GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput {
-	return o.ApplyT(func(v GetReferenceTableFileMetadataAccessDetails) *GetReferenceTableFileMetadataAccessDetailsAwsDetail {
-		return v.AwsDetail
-	}).(GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput)
-}
-
-// Azure Blob Storage access configuration.
-func (o GetReferenceTableFileMetadataAccessDetailsOutput) AzureDetail() GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput {
-	return o.ApplyT(func(v GetReferenceTableFileMetadataAccessDetails) *GetReferenceTableFileMetadataAccessDetailsAzureDetail {
-		return v.AzureDetail
-	}).(GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput)
-}
-
-// Google Cloud Storage access configuration.
-func (o GetReferenceTableFileMetadataAccessDetailsOutput) GcpDetail() GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput {
-	return o.ApplyT(func(v GetReferenceTableFileMetadataAccessDetails) *GetReferenceTableFileMetadataAccessDetailsGcpDetail {
-		return v.GcpDetail
-	}).(GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput)
-}
-
-type GetReferenceTableFileMetadataAccessDetailsPtrOutput struct{ *pulumi.OutputState }
-
-func (GetReferenceTableFileMetadataAccessDetailsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetReferenceTableFileMetadataAccessDetails)(nil)).Elem()
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsPtrOutput) ToGetReferenceTableFileMetadataAccessDetailsPtrOutput() GetReferenceTableFileMetadataAccessDetailsPtrOutput {
-	return o
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsPtrOutput) ToGetReferenceTableFileMetadataAccessDetailsPtrOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataAccessDetailsPtrOutput {
-	return o
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsPtrOutput) Elem() GetReferenceTableFileMetadataAccessDetailsOutput {
-	return o.ApplyT(func(v *GetReferenceTableFileMetadataAccessDetails) GetReferenceTableFileMetadataAccessDetails {
-		if v != nil {
-			return *v
-		}
-		var ret GetReferenceTableFileMetadataAccessDetails
-		return ret
-	}).(GetReferenceTableFileMetadataAccessDetailsOutput)
-}
-
-// AWS S3 access configuration.
-func (o GetReferenceTableFileMetadataAccessDetailsPtrOutput) AwsDetail() GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput {
-	return o.ApplyT(func(v *GetReferenceTableFileMetadataAccessDetails) *GetReferenceTableFileMetadataAccessDetailsAwsDetail {
-		if v == nil {
-			return nil
-		}
-		return v.AwsDetail
-	}).(GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput)
-}
-
-// Azure Blob Storage access configuration.
-func (o GetReferenceTableFileMetadataAccessDetailsPtrOutput) AzureDetail() GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput {
-	return o.ApplyT(func(v *GetReferenceTableFileMetadataAccessDetails) *GetReferenceTableFileMetadataAccessDetailsAzureDetail {
-		if v == nil {
-			return nil
-		}
-		return v.AzureDetail
-	}).(GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput)
-}
-
-// Google Cloud Storage access configuration.
-func (o GetReferenceTableFileMetadataAccessDetailsPtrOutput) GcpDetail() GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput {
-	return o.ApplyT(func(v *GetReferenceTableFileMetadataAccessDetails) *GetReferenceTableFileMetadataAccessDetailsGcpDetail {
-		if v == nil {
-			return nil
-		}
-		return v.GcpDetail
-	}).(GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput)
-}
-
-type GetReferenceTableFileMetadataAccessDetailsAwsDetail struct {
-	// The ID of the AWS account.
-	AwsAccountId string `pulumi:"awsAccountId"`
-	// The name of the AWS S3 bucket.
-	AwsBucketName string `pulumi:"awsBucketName"`
-	// The relative file path from the AWS S3 bucket root to the CSV file.
-	FilePath string `pulumi:"filePath"`
-}
-
-// GetReferenceTableFileMetadataAccessDetailsAwsDetailInput is an input type that accepts GetReferenceTableFileMetadataAccessDetailsAwsDetailArgs and GetReferenceTableFileMetadataAccessDetailsAwsDetailOutput values.
-// You can construct a concrete instance of `GetReferenceTableFileMetadataAccessDetailsAwsDetailInput` via:
-//
-//	GetReferenceTableFileMetadataAccessDetailsAwsDetailArgs{...}
-type GetReferenceTableFileMetadataAccessDetailsAwsDetailInput interface {
-	pulumi.Input
-
-	ToGetReferenceTableFileMetadataAccessDetailsAwsDetailOutput() GetReferenceTableFileMetadataAccessDetailsAwsDetailOutput
-	ToGetReferenceTableFileMetadataAccessDetailsAwsDetailOutputWithContext(context.Context) GetReferenceTableFileMetadataAccessDetailsAwsDetailOutput
-}
-
-type GetReferenceTableFileMetadataAccessDetailsAwsDetailArgs struct {
-	// The ID of the AWS account.
-	AwsAccountId pulumi.StringInput `pulumi:"awsAccountId"`
-	// The name of the AWS S3 bucket.
-	AwsBucketName pulumi.StringInput `pulumi:"awsBucketName"`
-	// The relative file path from the AWS S3 bucket root to the CSV file.
-	FilePath pulumi.StringInput `pulumi:"filePath"`
-}
-
-func (GetReferenceTableFileMetadataAccessDetailsAwsDetailArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetReferenceTableFileMetadataAccessDetailsAwsDetail)(nil)).Elem()
-}
-
-func (i GetReferenceTableFileMetadataAccessDetailsAwsDetailArgs) ToGetReferenceTableFileMetadataAccessDetailsAwsDetailOutput() GetReferenceTableFileMetadataAccessDetailsAwsDetailOutput {
-	return i.ToGetReferenceTableFileMetadataAccessDetailsAwsDetailOutputWithContext(context.Background())
-}
-
-func (i GetReferenceTableFileMetadataAccessDetailsAwsDetailArgs) ToGetReferenceTableFileMetadataAccessDetailsAwsDetailOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataAccessDetailsAwsDetailOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetReferenceTableFileMetadataAccessDetailsAwsDetailOutput)
-}
-
-func (i GetReferenceTableFileMetadataAccessDetailsAwsDetailArgs) ToGetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput() GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput {
-	return i.ToGetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutputWithContext(context.Background())
-}
-
-func (i GetReferenceTableFileMetadataAccessDetailsAwsDetailArgs) ToGetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetReferenceTableFileMetadataAccessDetailsAwsDetailOutput).ToGetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutputWithContext(ctx)
-}
-
-// GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrInput is an input type that accepts GetReferenceTableFileMetadataAccessDetailsAwsDetailArgs, GetReferenceTableFileMetadataAccessDetailsAwsDetailPtr and GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput values.
-// You can construct a concrete instance of `GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrInput` via:
-//
-//	        GetReferenceTableFileMetadataAccessDetailsAwsDetailArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrInput interface {
-	pulumi.Input
-
-	ToGetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput() GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput
-	ToGetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutputWithContext(context.Context) GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput
-}
-
-type getReferenceTableFileMetadataAccessDetailsAwsDetailPtrType GetReferenceTableFileMetadataAccessDetailsAwsDetailArgs
-
-func GetReferenceTableFileMetadataAccessDetailsAwsDetailPtr(v *GetReferenceTableFileMetadataAccessDetailsAwsDetailArgs) GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrInput {
-	return (*getReferenceTableFileMetadataAccessDetailsAwsDetailPtrType)(v)
-}
-
-func (*getReferenceTableFileMetadataAccessDetailsAwsDetailPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetReferenceTableFileMetadataAccessDetailsAwsDetail)(nil)).Elem()
-}
-
-func (i *getReferenceTableFileMetadataAccessDetailsAwsDetailPtrType) ToGetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput() GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput {
-	return i.ToGetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutputWithContext(context.Background())
-}
-
-func (i *getReferenceTableFileMetadataAccessDetailsAwsDetailPtrType) ToGetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput)
-}
-
-type GetReferenceTableFileMetadataAccessDetailsAwsDetailOutput struct{ *pulumi.OutputState }
-
-func (GetReferenceTableFileMetadataAccessDetailsAwsDetailOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetReferenceTableFileMetadataAccessDetailsAwsDetail)(nil)).Elem()
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsAwsDetailOutput) ToGetReferenceTableFileMetadataAccessDetailsAwsDetailOutput() GetReferenceTableFileMetadataAccessDetailsAwsDetailOutput {
-	return o
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsAwsDetailOutput) ToGetReferenceTableFileMetadataAccessDetailsAwsDetailOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataAccessDetailsAwsDetailOutput {
-	return o
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsAwsDetailOutput) ToGetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput() GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput {
-	return o.ToGetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutputWithContext(context.Background())
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsAwsDetailOutput) ToGetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetReferenceTableFileMetadataAccessDetailsAwsDetail) *GetReferenceTableFileMetadataAccessDetailsAwsDetail {
-		return &v
-	}).(GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput)
-}
-
-// The ID of the AWS account.
-func (o GetReferenceTableFileMetadataAccessDetailsAwsDetailOutput) AwsAccountId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetReferenceTableFileMetadataAccessDetailsAwsDetail) string { return v.AwsAccountId }).(pulumi.StringOutput)
-}
-
-// The name of the AWS S3 bucket.
-func (o GetReferenceTableFileMetadataAccessDetailsAwsDetailOutput) AwsBucketName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetReferenceTableFileMetadataAccessDetailsAwsDetail) string { return v.AwsBucketName }).(pulumi.StringOutput)
-}
-
-// The relative file path from the AWS S3 bucket root to the CSV file.
-func (o GetReferenceTableFileMetadataAccessDetailsAwsDetailOutput) FilePath() pulumi.StringOutput {
-	return o.ApplyT(func(v GetReferenceTableFileMetadataAccessDetailsAwsDetail) string { return v.FilePath }).(pulumi.StringOutput)
-}
-
-type GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput struct{ *pulumi.OutputState }
-
-func (GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetReferenceTableFileMetadataAccessDetailsAwsDetail)(nil)).Elem()
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput) ToGetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput() GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput {
-	return o
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput) ToGetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput {
-	return o
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput) Elem() GetReferenceTableFileMetadataAccessDetailsAwsDetailOutput {
-	return o.ApplyT(func(v *GetReferenceTableFileMetadataAccessDetailsAwsDetail) GetReferenceTableFileMetadataAccessDetailsAwsDetail {
-		if v != nil {
-			return *v
-		}
-		var ret GetReferenceTableFileMetadataAccessDetailsAwsDetail
-		return ret
-	}).(GetReferenceTableFileMetadataAccessDetailsAwsDetailOutput)
-}
-
-// The ID of the AWS account.
-func (o GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput) AwsAccountId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetReferenceTableFileMetadataAccessDetailsAwsDetail) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.AwsAccountId
-	}).(pulumi.StringPtrOutput)
-}
-
-// The name of the AWS S3 bucket.
-func (o GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput) AwsBucketName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetReferenceTableFileMetadataAccessDetailsAwsDetail) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.AwsBucketName
-	}).(pulumi.StringPtrOutput)
-}
-
-// The relative file path from the AWS S3 bucket root to the CSV file.
-func (o GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput) FilePath() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetReferenceTableFileMetadataAccessDetailsAwsDetail) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.FilePath
-	}).(pulumi.StringPtrOutput)
-}
-
-type GetReferenceTableFileMetadataAccessDetailsAzureDetail struct {
-	// The Azure client ID (application ID).
-	AzureClientId string `pulumi:"azureClientId"`
-	// The name of the Azure container.
-	AzureContainerName string `pulumi:"azureContainerName"`
-	// The name of the Azure storage account.
-	AzureStorageAccountName string `pulumi:"azureStorageAccountName"`
-	// The ID of the Azure tenant.
-	AzureTenantId string `pulumi:"azureTenantId"`
-	// The relative file path from the Azure container root to the CSV file.
-	FilePath string `pulumi:"filePath"`
-}
-
-// GetReferenceTableFileMetadataAccessDetailsAzureDetailInput is an input type that accepts GetReferenceTableFileMetadataAccessDetailsAzureDetailArgs and GetReferenceTableFileMetadataAccessDetailsAzureDetailOutput values.
-// You can construct a concrete instance of `GetReferenceTableFileMetadataAccessDetailsAzureDetailInput` via:
-//
-//	GetReferenceTableFileMetadataAccessDetailsAzureDetailArgs{...}
-type GetReferenceTableFileMetadataAccessDetailsAzureDetailInput interface {
-	pulumi.Input
-
-	ToGetReferenceTableFileMetadataAccessDetailsAzureDetailOutput() GetReferenceTableFileMetadataAccessDetailsAzureDetailOutput
-	ToGetReferenceTableFileMetadataAccessDetailsAzureDetailOutputWithContext(context.Context) GetReferenceTableFileMetadataAccessDetailsAzureDetailOutput
-}
-
-type GetReferenceTableFileMetadataAccessDetailsAzureDetailArgs struct {
-	// The Azure client ID (application ID).
-	AzureClientId pulumi.StringInput `pulumi:"azureClientId"`
-	// The name of the Azure container.
-	AzureContainerName pulumi.StringInput `pulumi:"azureContainerName"`
-	// The name of the Azure storage account.
-	AzureStorageAccountName pulumi.StringInput `pulumi:"azureStorageAccountName"`
-	// The ID of the Azure tenant.
-	AzureTenantId pulumi.StringInput `pulumi:"azureTenantId"`
-	// The relative file path from the Azure container root to the CSV file.
-	FilePath pulumi.StringInput `pulumi:"filePath"`
-}
-
-func (GetReferenceTableFileMetadataAccessDetailsAzureDetailArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetReferenceTableFileMetadataAccessDetailsAzureDetail)(nil)).Elem()
-}
-
-func (i GetReferenceTableFileMetadataAccessDetailsAzureDetailArgs) ToGetReferenceTableFileMetadataAccessDetailsAzureDetailOutput() GetReferenceTableFileMetadataAccessDetailsAzureDetailOutput {
-	return i.ToGetReferenceTableFileMetadataAccessDetailsAzureDetailOutputWithContext(context.Background())
-}
-
-func (i GetReferenceTableFileMetadataAccessDetailsAzureDetailArgs) ToGetReferenceTableFileMetadataAccessDetailsAzureDetailOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataAccessDetailsAzureDetailOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetReferenceTableFileMetadataAccessDetailsAzureDetailOutput)
-}
-
-func (i GetReferenceTableFileMetadataAccessDetailsAzureDetailArgs) ToGetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput() GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput {
-	return i.ToGetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutputWithContext(context.Background())
-}
-
-func (i GetReferenceTableFileMetadataAccessDetailsAzureDetailArgs) ToGetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetReferenceTableFileMetadataAccessDetailsAzureDetailOutput).ToGetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutputWithContext(ctx)
-}
-
-// GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrInput is an input type that accepts GetReferenceTableFileMetadataAccessDetailsAzureDetailArgs, GetReferenceTableFileMetadataAccessDetailsAzureDetailPtr and GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput values.
-// You can construct a concrete instance of `GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrInput` via:
-//
-//	        GetReferenceTableFileMetadataAccessDetailsAzureDetailArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrInput interface {
-	pulumi.Input
-
-	ToGetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput() GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput
-	ToGetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutputWithContext(context.Context) GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput
-}
-
-type getReferenceTableFileMetadataAccessDetailsAzureDetailPtrType GetReferenceTableFileMetadataAccessDetailsAzureDetailArgs
-
-func GetReferenceTableFileMetadataAccessDetailsAzureDetailPtr(v *GetReferenceTableFileMetadataAccessDetailsAzureDetailArgs) GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrInput {
-	return (*getReferenceTableFileMetadataAccessDetailsAzureDetailPtrType)(v)
-}
-
-func (*getReferenceTableFileMetadataAccessDetailsAzureDetailPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetReferenceTableFileMetadataAccessDetailsAzureDetail)(nil)).Elem()
-}
-
-func (i *getReferenceTableFileMetadataAccessDetailsAzureDetailPtrType) ToGetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput() GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput {
-	return i.ToGetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutputWithContext(context.Background())
-}
-
-func (i *getReferenceTableFileMetadataAccessDetailsAzureDetailPtrType) ToGetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput)
-}
-
-type GetReferenceTableFileMetadataAccessDetailsAzureDetailOutput struct{ *pulumi.OutputState }
-
-func (GetReferenceTableFileMetadataAccessDetailsAzureDetailOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetReferenceTableFileMetadataAccessDetailsAzureDetail)(nil)).Elem()
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsAzureDetailOutput) ToGetReferenceTableFileMetadataAccessDetailsAzureDetailOutput() GetReferenceTableFileMetadataAccessDetailsAzureDetailOutput {
-	return o
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsAzureDetailOutput) ToGetReferenceTableFileMetadataAccessDetailsAzureDetailOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataAccessDetailsAzureDetailOutput {
-	return o
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsAzureDetailOutput) ToGetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput() GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput {
-	return o.ToGetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutputWithContext(context.Background())
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsAzureDetailOutput) ToGetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetReferenceTableFileMetadataAccessDetailsAzureDetail) *GetReferenceTableFileMetadataAccessDetailsAzureDetail {
-		return &v
-	}).(GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput)
-}
-
-// The Azure client ID (application ID).
-func (o GetReferenceTableFileMetadataAccessDetailsAzureDetailOutput) AzureClientId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetReferenceTableFileMetadataAccessDetailsAzureDetail) string { return v.AzureClientId }).(pulumi.StringOutput)
-}
-
-// The name of the Azure container.
-func (o GetReferenceTableFileMetadataAccessDetailsAzureDetailOutput) AzureContainerName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetReferenceTableFileMetadataAccessDetailsAzureDetail) string { return v.AzureContainerName }).(pulumi.StringOutput)
-}
-
-// The name of the Azure storage account.
-func (o GetReferenceTableFileMetadataAccessDetailsAzureDetailOutput) AzureStorageAccountName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetReferenceTableFileMetadataAccessDetailsAzureDetail) string { return v.AzureStorageAccountName }).(pulumi.StringOutput)
-}
-
-// The ID of the Azure tenant.
-func (o GetReferenceTableFileMetadataAccessDetailsAzureDetailOutput) AzureTenantId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetReferenceTableFileMetadataAccessDetailsAzureDetail) string { return v.AzureTenantId }).(pulumi.StringOutput)
-}
-
-// The relative file path from the Azure container root to the CSV file.
-func (o GetReferenceTableFileMetadataAccessDetailsAzureDetailOutput) FilePath() pulumi.StringOutput {
-	return o.ApplyT(func(v GetReferenceTableFileMetadataAccessDetailsAzureDetail) string { return v.FilePath }).(pulumi.StringOutput)
-}
-
-type GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput struct{ *pulumi.OutputState }
-
-func (GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetReferenceTableFileMetadataAccessDetailsAzureDetail)(nil)).Elem()
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput) ToGetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput() GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput {
-	return o
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput) ToGetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput {
-	return o
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput) Elem() GetReferenceTableFileMetadataAccessDetailsAzureDetailOutput {
-	return o.ApplyT(func(v *GetReferenceTableFileMetadataAccessDetailsAzureDetail) GetReferenceTableFileMetadataAccessDetailsAzureDetail {
-		if v != nil {
-			return *v
-		}
-		var ret GetReferenceTableFileMetadataAccessDetailsAzureDetail
-		return ret
-	}).(GetReferenceTableFileMetadataAccessDetailsAzureDetailOutput)
-}
-
-// The Azure client ID (application ID).
-func (o GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput) AzureClientId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetReferenceTableFileMetadataAccessDetailsAzureDetail) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.AzureClientId
-	}).(pulumi.StringPtrOutput)
-}
-
-// The name of the Azure container.
-func (o GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput) AzureContainerName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetReferenceTableFileMetadataAccessDetailsAzureDetail) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.AzureContainerName
-	}).(pulumi.StringPtrOutput)
-}
-
-// The name of the Azure storage account.
-func (o GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput) AzureStorageAccountName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetReferenceTableFileMetadataAccessDetailsAzureDetail) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.AzureStorageAccountName
-	}).(pulumi.StringPtrOutput)
-}
-
-// The ID of the Azure tenant.
-func (o GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput) AzureTenantId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetReferenceTableFileMetadataAccessDetailsAzureDetail) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.AzureTenantId
-	}).(pulumi.StringPtrOutput)
-}
-
-// The relative file path from the Azure container root to the CSV file.
-func (o GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput) FilePath() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetReferenceTableFileMetadataAccessDetailsAzureDetail) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.FilePath
-	}).(pulumi.StringPtrOutput)
-}
-
-type GetReferenceTableFileMetadataAccessDetailsGcpDetail struct {
-	// The relative file path from the GCS bucket root to the CSV file.
-	FilePath string `pulumi:"filePath"`
-	// The name of the GCP bucket.
-	GcpBucketName string `pulumi:"gcpBucketName"`
-	// The ID of the GCP project.
-	GcpProjectId string `pulumi:"gcpProjectId"`
-	// The email of the GCP service account used to access the bucket.
-	GcpServiceAccountEmail string `pulumi:"gcpServiceAccountEmail"`
-}
-
-// GetReferenceTableFileMetadataAccessDetailsGcpDetailInput is an input type that accepts GetReferenceTableFileMetadataAccessDetailsGcpDetailArgs and GetReferenceTableFileMetadataAccessDetailsGcpDetailOutput values.
-// You can construct a concrete instance of `GetReferenceTableFileMetadataAccessDetailsGcpDetailInput` via:
-//
-//	GetReferenceTableFileMetadataAccessDetailsGcpDetailArgs{...}
-type GetReferenceTableFileMetadataAccessDetailsGcpDetailInput interface {
-	pulumi.Input
-
-	ToGetReferenceTableFileMetadataAccessDetailsGcpDetailOutput() GetReferenceTableFileMetadataAccessDetailsGcpDetailOutput
-	ToGetReferenceTableFileMetadataAccessDetailsGcpDetailOutputWithContext(context.Context) GetReferenceTableFileMetadataAccessDetailsGcpDetailOutput
-}
-
-type GetReferenceTableFileMetadataAccessDetailsGcpDetailArgs struct {
-	// The relative file path from the GCS bucket root to the CSV file.
-	FilePath pulumi.StringInput `pulumi:"filePath"`
-	// The name of the GCP bucket.
-	GcpBucketName pulumi.StringInput `pulumi:"gcpBucketName"`
-	// The ID of the GCP project.
-	GcpProjectId pulumi.StringInput `pulumi:"gcpProjectId"`
-	// The email of the GCP service account used to access the bucket.
-	GcpServiceAccountEmail pulumi.StringInput `pulumi:"gcpServiceAccountEmail"`
-}
-
-func (GetReferenceTableFileMetadataAccessDetailsGcpDetailArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetReferenceTableFileMetadataAccessDetailsGcpDetail)(nil)).Elem()
-}
-
-func (i GetReferenceTableFileMetadataAccessDetailsGcpDetailArgs) ToGetReferenceTableFileMetadataAccessDetailsGcpDetailOutput() GetReferenceTableFileMetadataAccessDetailsGcpDetailOutput {
-	return i.ToGetReferenceTableFileMetadataAccessDetailsGcpDetailOutputWithContext(context.Background())
-}
-
-func (i GetReferenceTableFileMetadataAccessDetailsGcpDetailArgs) ToGetReferenceTableFileMetadataAccessDetailsGcpDetailOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataAccessDetailsGcpDetailOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetReferenceTableFileMetadataAccessDetailsGcpDetailOutput)
-}
-
-func (i GetReferenceTableFileMetadataAccessDetailsGcpDetailArgs) ToGetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput() GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput {
-	return i.ToGetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutputWithContext(context.Background())
-}
-
-func (i GetReferenceTableFileMetadataAccessDetailsGcpDetailArgs) ToGetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetReferenceTableFileMetadataAccessDetailsGcpDetailOutput).ToGetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutputWithContext(ctx)
-}
-
-// GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrInput is an input type that accepts GetReferenceTableFileMetadataAccessDetailsGcpDetailArgs, GetReferenceTableFileMetadataAccessDetailsGcpDetailPtr and GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput values.
-// You can construct a concrete instance of `GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrInput` via:
-//
-//	        GetReferenceTableFileMetadataAccessDetailsGcpDetailArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrInput interface {
-	pulumi.Input
-
-	ToGetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput() GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput
-	ToGetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutputWithContext(context.Context) GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput
-}
-
-type getReferenceTableFileMetadataAccessDetailsGcpDetailPtrType GetReferenceTableFileMetadataAccessDetailsGcpDetailArgs
-
-func GetReferenceTableFileMetadataAccessDetailsGcpDetailPtr(v *GetReferenceTableFileMetadataAccessDetailsGcpDetailArgs) GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrInput {
-	return (*getReferenceTableFileMetadataAccessDetailsGcpDetailPtrType)(v)
-}
-
-func (*getReferenceTableFileMetadataAccessDetailsGcpDetailPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetReferenceTableFileMetadataAccessDetailsGcpDetail)(nil)).Elem()
-}
-
-func (i *getReferenceTableFileMetadataAccessDetailsGcpDetailPtrType) ToGetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput() GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput {
-	return i.ToGetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutputWithContext(context.Background())
-}
-
-func (i *getReferenceTableFileMetadataAccessDetailsGcpDetailPtrType) ToGetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput)
-}
-
-type GetReferenceTableFileMetadataAccessDetailsGcpDetailOutput struct{ *pulumi.OutputState }
-
-func (GetReferenceTableFileMetadataAccessDetailsGcpDetailOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetReferenceTableFileMetadataAccessDetailsGcpDetail)(nil)).Elem()
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsGcpDetailOutput) ToGetReferenceTableFileMetadataAccessDetailsGcpDetailOutput() GetReferenceTableFileMetadataAccessDetailsGcpDetailOutput {
-	return o
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsGcpDetailOutput) ToGetReferenceTableFileMetadataAccessDetailsGcpDetailOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataAccessDetailsGcpDetailOutput {
-	return o
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsGcpDetailOutput) ToGetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput() GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput {
-	return o.ToGetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutputWithContext(context.Background())
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsGcpDetailOutput) ToGetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetReferenceTableFileMetadataAccessDetailsGcpDetail) *GetReferenceTableFileMetadataAccessDetailsGcpDetail {
-		return &v
-	}).(GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput)
-}
-
-// The relative file path from the GCS bucket root to the CSV file.
-func (o GetReferenceTableFileMetadataAccessDetailsGcpDetailOutput) FilePath() pulumi.StringOutput {
-	return o.ApplyT(func(v GetReferenceTableFileMetadataAccessDetailsGcpDetail) string { return v.FilePath }).(pulumi.StringOutput)
-}
-
-// The name of the GCP bucket.
-func (o GetReferenceTableFileMetadataAccessDetailsGcpDetailOutput) GcpBucketName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetReferenceTableFileMetadataAccessDetailsGcpDetail) string { return v.GcpBucketName }).(pulumi.StringOutput)
-}
-
-// The ID of the GCP project.
-func (o GetReferenceTableFileMetadataAccessDetailsGcpDetailOutput) GcpProjectId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetReferenceTableFileMetadataAccessDetailsGcpDetail) string { return v.GcpProjectId }).(pulumi.StringOutput)
-}
-
-// The email of the GCP service account used to access the bucket.
-func (o GetReferenceTableFileMetadataAccessDetailsGcpDetailOutput) GcpServiceAccountEmail() pulumi.StringOutput {
-	return o.ApplyT(func(v GetReferenceTableFileMetadataAccessDetailsGcpDetail) string { return v.GcpServiceAccountEmail }).(pulumi.StringOutput)
-}
-
-type GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput struct{ *pulumi.OutputState }
-
-func (GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetReferenceTableFileMetadataAccessDetailsGcpDetail)(nil)).Elem()
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput) ToGetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput() GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput {
-	return o
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput) ToGetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutputWithContext(ctx context.Context) GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput {
-	return o
-}
-
-func (o GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput) Elem() GetReferenceTableFileMetadataAccessDetailsGcpDetailOutput {
-	return o.ApplyT(func(v *GetReferenceTableFileMetadataAccessDetailsGcpDetail) GetReferenceTableFileMetadataAccessDetailsGcpDetail {
-		if v != nil {
-			return *v
-		}
-		var ret GetReferenceTableFileMetadataAccessDetailsGcpDetail
-		return ret
-	}).(GetReferenceTableFileMetadataAccessDetailsGcpDetailOutput)
-}
-
-// The relative file path from the GCS bucket root to the CSV file.
-func (o GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput) FilePath() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetReferenceTableFileMetadataAccessDetailsGcpDetail) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.FilePath
-	}).(pulumi.StringPtrOutput)
-}
-
-// The name of the GCP bucket.
-func (o GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput) GcpBucketName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetReferenceTableFileMetadataAccessDetailsGcpDetail) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.GcpBucketName
-	}).(pulumi.StringPtrOutput)
-}
-
-// The ID of the GCP project.
-func (o GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput) GcpProjectId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetReferenceTableFileMetadataAccessDetailsGcpDetail) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.GcpProjectId
-	}).(pulumi.StringPtrOutput)
-}
-
-// The email of the GCP service account used to access the bucket.
-func (o GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput) GcpServiceAccountEmail() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetReferenceTableFileMetadataAccessDetailsGcpDetail) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.GcpServiceAccountEmail
-	}).(pulumi.StringPtrOutput)
-}
-
-type GetReferenceTableRowsRow struct {
-	// The primary key value of the row.
-	Id string `pulumi:"id"`
-	// Map of field names to row values. Non-null values are returned as strings. API `null` values are represented as Terraform `null`. Empty strings are returned as `""`.
-	Values map[string]string `pulumi:"values"`
-}
-
-// GetReferenceTableRowsRowInput is an input type that accepts GetReferenceTableRowsRowArgs and GetReferenceTableRowsRowOutput values.
-// You can construct a concrete instance of `GetReferenceTableRowsRowInput` via:
-//
-//	GetReferenceTableRowsRowArgs{...}
-type GetReferenceTableRowsRowInput interface {
-	pulumi.Input
-
-	ToGetReferenceTableRowsRowOutput() GetReferenceTableRowsRowOutput
-	ToGetReferenceTableRowsRowOutputWithContext(context.Context) GetReferenceTableRowsRowOutput
-}
-
-type GetReferenceTableRowsRowArgs struct {
-	// The primary key value of the row.
-	Id pulumi.StringInput `pulumi:"id"`
-	// Map of field names to row values. Non-null values are returned as strings. API `null` values are represented as Terraform `null`. Empty strings are returned as `""`.
-	Values pulumi.StringMapInput `pulumi:"values"`
-}
-
-func (GetReferenceTableRowsRowArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetReferenceTableRowsRow)(nil)).Elem()
-}
-
-func (i GetReferenceTableRowsRowArgs) ToGetReferenceTableRowsRowOutput() GetReferenceTableRowsRowOutput {
-	return i.ToGetReferenceTableRowsRowOutputWithContext(context.Background())
-}
-
-func (i GetReferenceTableRowsRowArgs) ToGetReferenceTableRowsRowOutputWithContext(ctx context.Context) GetReferenceTableRowsRowOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetReferenceTableRowsRowOutput)
-}
-
-// GetReferenceTableRowsRowArrayInput is an input type that accepts GetReferenceTableRowsRowArray and GetReferenceTableRowsRowArrayOutput values.
-// You can construct a concrete instance of `GetReferenceTableRowsRowArrayInput` via:
-//
-//	GetReferenceTableRowsRowArray{ GetReferenceTableRowsRowArgs{...} }
-type GetReferenceTableRowsRowArrayInput interface {
-	pulumi.Input
-
-	ToGetReferenceTableRowsRowArrayOutput() GetReferenceTableRowsRowArrayOutput
-	ToGetReferenceTableRowsRowArrayOutputWithContext(context.Context) GetReferenceTableRowsRowArrayOutput
-}
-
-type GetReferenceTableRowsRowArray []GetReferenceTableRowsRowInput
-
-func (GetReferenceTableRowsRowArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetReferenceTableRowsRow)(nil)).Elem()
-}
-
-func (i GetReferenceTableRowsRowArray) ToGetReferenceTableRowsRowArrayOutput() GetReferenceTableRowsRowArrayOutput {
-	return i.ToGetReferenceTableRowsRowArrayOutputWithContext(context.Background())
-}
-
-func (i GetReferenceTableRowsRowArray) ToGetReferenceTableRowsRowArrayOutputWithContext(ctx context.Context) GetReferenceTableRowsRowArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetReferenceTableRowsRowArrayOutput)
-}
-
-type GetReferenceTableRowsRowOutput struct{ *pulumi.OutputState }
-
-func (GetReferenceTableRowsRowOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetReferenceTableRowsRow)(nil)).Elem()
-}
-
-func (o GetReferenceTableRowsRowOutput) ToGetReferenceTableRowsRowOutput() GetReferenceTableRowsRowOutput {
-	return o
-}
-
-func (o GetReferenceTableRowsRowOutput) ToGetReferenceTableRowsRowOutputWithContext(ctx context.Context) GetReferenceTableRowsRowOutput {
-	return o
-}
-
-// The primary key value of the row.
-func (o GetReferenceTableRowsRowOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetReferenceTableRowsRow) string { return v.Id }).(pulumi.StringOutput)
-}
-
-// Map of field names to row values. Non-null values are returned as strings. API `null` values are represented as Terraform `null`. Empty strings are returned as `""`.
-func (o GetReferenceTableRowsRowOutput) Values() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetReferenceTableRowsRow) map[string]string { return v.Values }).(pulumi.StringMapOutput)
-}
-
-type GetReferenceTableRowsRowArrayOutput struct{ *pulumi.OutputState }
-
-func (GetReferenceTableRowsRowArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetReferenceTableRowsRow)(nil)).Elem()
-}
-
-func (o GetReferenceTableRowsRowArrayOutput) ToGetReferenceTableRowsRowArrayOutput() GetReferenceTableRowsRowArrayOutput {
-	return o
-}
-
-func (o GetReferenceTableRowsRowArrayOutput) ToGetReferenceTableRowsRowArrayOutputWithContext(ctx context.Context) GetReferenceTableRowsRowArrayOutput {
-	return o
-}
-
-func (o GetReferenceTableRowsRowArrayOutput) Index(i pulumi.IntInput) GetReferenceTableRowsRowOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetReferenceTableRowsRow {
-		return vs[0].([]GetReferenceTableRowsRow)[vs[1].(int)]
-	}).(GetReferenceTableRowsRowOutput)
-}
-
-type GetReferenceTableSchema struct {
-	// List of fields in the table schema.
-	Fields []GetReferenceTableSchemaField `pulumi:"fields"`
-	// List of field names that serve as primary keys for the table.
-	PrimaryKeys []string `pulumi:"primaryKeys"`
-}
-
-// GetReferenceTableSchemaInput is an input type that accepts GetReferenceTableSchemaArgs and GetReferenceTableSchemaOutput values.
-// You can construct a concrete instance of `GetReferenceTableSchemaInput` via:
-//
-//	GetReferenceTableSchemaArgs{...}
-type GetReferenceTableSchemaInput interface {
-	pulumi.Input
-
-	ToGetReferenceTableSchemaOutput() GetReferenceTableSchemaOutput
-	ToGetReferenceTableSchemaOutputWithContext(context.Context) GetReferenceTableSchemaOutput
-}
-
-type GetReferenceTableSchemaArgs struct {
-	// List of fields in the table schema.
-	Fields GetReferenceTableSchemaFieldArrayInput `pulumi:"fields"`
-	// List of field names that serve as primary keys for the table.
-	PrimaryKeys pulumi.StringArrayInput `pulumi:"primaryKeys"`
-}
-
-func (GetReferenceTableSchemaArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetReferenceTableSchema)(nil)).Elem()
-}
-
-func (i GetReferenceTableSchemaArgs) ToGetReferenceTableSchemaOutput() GetReferenceTableSchemaOutput {
-	return i.ToGetReferenceTableSchemaOutputWithContext(context.Background())
-}
-
-func (i GetReferenceTableSchemaArgs) ToGetReferenceTableSchemaOutputWithContext(ctx context.Context) GetReferenceTableSchemaOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetReferenceTableSchemaOutput)
-}
-
-func (i GetReferenceTableSchemaArgs) ToGetReferenceTableSchemaPtrOutput() GetReferenceTableSchemaPtrOutput {
-	return i.ToGetReferenceTableSchemaPtrOutputWithContext(context.Background())
-}
-
-func (i GetReferenceTableSchemaArgs) ToGetReferenceTableSchemaPtrOutputWithContext(ctx context.Context) GetReferenceTableSchemaPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetReferenceTableSchemaOutput).ToGetReferenceTableSchemaPtrOutputWithContext(ctx)
-}
-
-// GetReferenceTableSchemaPtrInput is an input type that accepts GetReferenceTableSchemaArgs, GetReferenceTableSchemaPtr and GetReferenceTableSchemaPtrOutput values.
-// You can construct a concrete instance of `GetReferenceTableSchemaPtrInput` via:
-//
-//	        GetReferenceTableSchemaArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetReferenceTableSchemaPtrInput interface {
-	pulumi.Input
-
-	ToGetReferenceTableSchemaPtrOutput() GetReferenceTableSchemaPtrOutput
-	ToGetReferenceTableSchemaPtrOutputWithContext(context.Context) GetReferenceTableSchemaPtrOutput
-}
-
-type getReferenceTableSchemaPtrType GetReferenceTableSchemaArgs
-
-func GetReferenceTableSchemaPtr(v *GetReferenceTableSchemaArgs) GetReferenceTableSchemaPtrInput {
-	return (*getReferenceTableSchemaPtrType)(v)
-}
-
-func (*getReferenceTableSchemaPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetReferenceTableSchema)(nil)).Elem()
-}
-
-func (i *getReferenceTableSchemaPtrType) ToGetReferenceTableSchemaPtrOutput() GetReferenceTableSchemaPtrOutput {
-	return i.ToGetReferenceTableSchemaPtrOutputWithContext(context.Background())
-}
-
-func (i *getReferenceTableSchemaPtrType) ToGetReferenceTableSchemaPtrOutputWithContext(ctx context.Context) GetReferenceTableSchemaPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetReferenceTableSchemaPtrOutput)
-}
-
-type GetReferenceTableSchemaOutput struct{ *pulumi.OutputState }
-
-func (GetReferenceTableSchemaOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetReferenceTableSchema)(nil)).Elem()
-}
-
-func (o GetReferenceTableSchemaOutput) ToGetReferenceTableSchemaOutput() GetReferenceTableSchemaOutput {
-	return o
-}
-
-func (o GetReferenceTableSchemaOutput) ToGetReferenceTableSchemaOutputWithContext(ctx context.Context) GetReferenceTableSchemaOutput {
-	return o
-}
-
-func (o GetReferenceTableSchemaOutput) ToGetReferenceTableSchemaPtrOutput() GetReferenceTableSchemaPtrOutput {
-	return o.ToGetReferenceTableSchemaPtrOutputWithContext(context.Background())
-}
-
-func (o GetReferenceTableSchemaOutput) ToGetReferenceTableSchemaPtrOutputWithContext(ctx context.Context) GetReferenceTableSchemaPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetReferenceTableSchema) *GetReferenceTableSchema {
-		return &v
-	}).(GetReferenceTableSchemaPtrOutput)
-}
-
-// List of fields in the table schema.
-func (o GetReferenceTableSchemaOutput) Fields() GetReferenceTableSchemaFieldArrayOutput {
-	return o.ApplyT(func(v GetReferenceTableSchema) []GetReferenceTableSchemaField { return v.Fields }).(GetReferenceTableSchemaFieldArrayOutput)
-}
-
-// List of field names that serve as primary keys for the table.
-func (o GetReferenceTableSchemaOutput) PrimaryKeys() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetReferenceTableSchema) []string { return v.PrimaryKeys }).(pulumi.StringArrayOutput)
-}
-
-type GetReferenceTableSchemaPtrOutput struct{ *pulumi.OutputState }
-
-func (GetReferenceTableSchemaPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetReferenceTableSchema)(nil)).Elem()
-}
-
-func (o GetReferenceTableSchemaPtrOutput) ToGetReferenceTableSchemaPtrOutput() GetReferenceTableSchemaPtrOutput {
-	return o
-}
-
-func (o GetReferenceTableSchemaPtrOutput) ToGetReferenceTableSchemaPtrOutputWithContext(ctx context.Context) GetReferenceTableSchemaPtrOutput {
-	return o
-}
-
-func (o GetReferenceTableSchemaPtrOutput) Elem() GetReferenceTableSchemaOutput {
-	return o.ApplyT(func(v *GetReferenceTableSchema) GetReferenceTableSchema {
-		if v != nil {
-			return *v
-		}
-		var ret GetReferenceTableSchema
-		return ret
-	}).(GetReferenceTableSchemaOutput)
-}
-
-// List of fields in the table schema.
-func (o GetReferenceTableSchemaPtrOutput) Fields() GetReferenceTableSchemaFieldArrayOutput {
-	return o.ApplyT(func(v *GetReferenceTableSchema) []GetReferenceTableSchemaField {
-		if v == nil {
-			return nil
-		}
-		return v.Fields
-	}).(GetReferenceTableSchemaFieldArrayOutput)
-}
-
-// List of field names that serve as primary keys for the table.
-func (o GetReferenceTableSchemaPtrOutput) PrimaryKeys() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *GetReferenceTableSchema) []string {
-		if v == nil {
-			return nil
-		}
-		return v.PrimaryKeys
-	}).(pulumi.StringArrayOutput)
-}
-
-type GetReferenceTableSchemaField struct {
-	// The name of the field.
-	Name string `pulumi:"name"`
-	// The data type of the field (e.g., STRING, INT32).
-	Type string `pulumi:"type"`
-}
-
-// GetReferenceTableSchemaFieldInput is an input type that accepts GetReferenceTableSchemaFieldArgs and GetReferenceTableSchemaFieldOutput values.
-// You can construct a concrete instance of `GetReferenceTableSchemaFieldInput` via:
-//
-//	GetReferenceTableSchemaFieldArgs{...}
-type GetReferenceTableSchemaFieldInput interface {
-	pulumi.Input
-
-	ToGetReferenceTableSchemaFieldOutput() GetReferenceTableSchemaFieldOutput
-	ToGetReferenceTableSchemaFieldOutputWithContext(context.Context) GetReferenceTableSchemaFieldOutput
-}
-
-type GetReferenceTableSchemaFieldArgs struct {
-	// The name of the field.
-	Name pulumi.StringInput `pulumi:"name"`
-	// The data type of the field (e.g., STRING, INT32).
-	Type pulumi.StringInput `pulumi:"type"`
-}
-
-func (GetReferenceTableSchemaFieldArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetReferenceTableSchemaField)(nil)).Elem()
-}
-
-func (i GetReferenceTableSchemaFieldArgs) ToGetReferenceTableSchemaFieldOutput() GetReferenceTableSchemaFieldOutput {
-	return i.ToGetReferenceTableSchemaFieldOutputWithContext(context.Background())
-}
-
-func (i GetReferenceTableSchemaFieldArgs) ToGetReferenceTableSchemaFieldOutputWithContext(ctx context.Context) GetReferenceTableSchemaFieldOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetReferenceTableSchemaFieldOutput)
-}
-
-// GetReferenceTableSchemaFieldArrayInput is an input type that accepts GetReferenceTableSchemaFieldArray and GetReferenceTableSchemaFieldArrayOutput values.
-// You can construct a concrete instance of `GetReferenceTableSchemaFieldArrayInput` via:
-//
-//	GetReferenceTableSchemaFieldArray{ GetReferenceTableSchemaFieldArgs{...} }
-type GetReferenceTableSchemaFieldArrayInput interface {
-	pulumi.Input
-
-	ToGetReferenceTableSchemaFieldArrayOutput() GetReferenceTableSchemaFieldArrayOutput
-	ToGetReferenceTableSchemaFieldArrayOutputWithContext(context.Context) GetReferenceTableSchemaFieldArrayOutput
-}
-
-type GetReferenceTableSchemaFieldArray []GetReferenceTableSchemaFieldInput
-
-func (GetReferenceTableSchemaFieldArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetReferenceTableSchemaField)(nil)).Elem()
-}
-
-func (i GetReferenceTableSchemaFieldArray) ToGetReferenceTableSchemaFieldArrayOutput() GetReferenceTableSchemaFieldArrayOutput {
-	return i.ToGetReferenceTableSchemaFieldArrayOutputWithContext(context.Background())
-}
-
-func (i GetReferenceTableSchemaFieldArray) ToGetReferenceTableSchemaFieldArrayOutputWithContext(ctx context.Context) GetReferenceTableSchemaFieldArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetReferenceTableSchemaFieldArrayOutput)
-}
-
-type GetReferenceTableSchemaFieldOutput struct{ *pulumi.OutputState }
-
-func (GetReferenceTableSchemaFieldOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetReferenceTableSchemaField)(nil)).Elem()
-}
-
-func (o GetReferenceTableSchemaFieldOutput) ToGetReferenceTableSchemaFieldOutput() GetReferenceTableSchemaFieldOutput {
-	return o
-}
-
-func (o GetReferenceTableSchemaFieldOutput) ToGetReferenceTableSchemaFieldOutputWithContext(ctx context.Context) GetReferenceTableSchemaFieldOutput {
-	return o
-}
-
-// The name of the field.
-func (o GetReferenceTableSchemaFieldOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetReferenceTableSchemaField) string { return v.Name }).(pulumi.StringOutput)
-}
-
-// The data type of the field (e.g., STRING, INT32).
-func (o GetReferenceTableSchemaFieldOutput) Type() pulumi.StringOutput {
-	return o.ApplyT(func(v GetReferenceTableSchemaField) string { return v.Type }).(pulumi.StringOutput)
-}
-
-type GetReferenceTableSchemaFieldArrayOutput struct{ *pulumi.OutputState }
-
-func (GetReferenceTableSchemaFieldArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetReferenceTableSchemaField)(nil)).Elem()
-}
-
-func (o GetReferenceTableSchemaFieldArrayOutput) ToGetReferenceTableSchemaFieldArrayOutput() GetReferenceTableSchemaFieldArrayOutput {
-	return o
-}
-
-func (o GetReferenceTableSchemaFieldArrayOutput) ToGetReferenceTableSchemaFieldArrayOutputWithContext(ctx context.Context) GetReferenceTableSchemaFieldArrayOutput {
-	return o
-}
-
-func (o GetReferenceTableSchemaFieldArrayOutput) Index(i pulumi.IntInput) GetReferenceTableSchemaFieldOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetReferenceTableSchemaField {
-		return vs[0].([]GetReferenceTableSchemaField)[vs[1].(int)]
-	}).(GetReferenceTableSchemaFieldOutput)
-}
-
-type GetRolePermissionsPermission struct {
-	Name         string `pulumi:"name"`
-	PermissionId string `pulumi:"permissionId"`
-}
-
-// GetRolePermissionsPermissionInput is an input type that accepts GetRolePermissionsPermissionArgs and GetRolePermissionsPermissionOutput values.
-// You can construct a concrete instance of `GetRolePermissionsPermissionInput` via:
-//
-//	GetRolePermissionsPermissionArgs{...}
-type GetRolePermissionsPermissionInput interface {
-	pulumi.Input
-
-	ToGetRolePermissionsPermissionOutput() GetRolePermissionsPermissionOutput
-	ToGetRolePermissionsPermissionOutputWithContext(context.Context) GetRolePermissionsPermissionOutput
-}
-
-type GetRolePermissionsPermissionArgs struct {
-	Name         pulumi.StringInput `pulumi:"name"`
-	PermissionId pulumi.StringInput `pulumi:"permissionId"`
-}
-
-func (GetRolePermissionsPermissionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetRolePermissionsPermission)(nil)).Elem()
-}
-
-func (i GetRolePermissionsPermissionArgs) ToGetRolePermissionsPermissionOutput() GetRolePermissionsPermissionOutput {
-	return i.ToGetRolePermissionsPermissionOutputWithContext(context.Background())
-}
-
-func (i GetRolePermissionsPermissionArgs) ToGetRolePermissionsPermissionOutputWithContext(ctx context.Context) GetRolePermissionsPermissionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetRolePermissionsPermissionOutput)
-}
-
-// GetRolePermissionsPermissionArrayInput is an input type that accepts GetRolePermissionsPermissionArray and GetRolePermissionsPermissionArrayOutput values.
-// You can construct a concrete instance of `GetRolePermissionsPermissionArrayInput` via:
-//
-//	GetRolePermissionsPermissionArray{ GetRolePermissionsPermissionArgs{...} }
-type GetRolePermissionsPermissionArrayInput interface {
-	pulumi.Input
-
-	ToGetRolePermissionsPermissionArrayOutput() GetRolePermissionsPermissionArrayOutput
-	ToGetRolePermissionsPermissionArrayOutputWithContext(context.Context) GetRolePermissionsPermissionArrayOutput
-}
-
-type GetRolePermissionsPermissionArray []GetRolePermissionsPermissionInput
-
-func (GetRolePermissionsPermissionArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetRolePermissionsPermission)(nil)).Elem()
-}
-
-func (i GetRolePermissionsPermissionArray) ToGetRolePermissionsPermissionArrayOutput() GetRolePermissionsPermissionArrayOutput {
-	return i.ToGetRolePermissionsPermissionArrayOutputWithContext(context.Background())
-}
-
-func (i GetRolePermissionsPermissionArray) ToGetRolePermissionsPermissionArrayOutputWithContext(ctx context.Context) GetRolePermissionsPermissionArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetRolePermissionsPermissionArrayOutput)
-}
-
-type GetRolePermissionsPermissionOutput struct{ *pulumi.OutputState }
-
-func (GetRolePermissionsPermissionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetRolePermissionsPermission)(nil)).Elem()
-}
-
-func (o GetRolePermissionsPermissionOutput) ToGetRolePermissionsPermissionOutput() GetRolePermissionsPermissionOutput {
-	return o
-}
-
-func (o GetRolePermissionsPermissionOutput) ToGetRolePermissionsPermissionOutputWithContext(ctx context.Context) GetRolePermissionsPermissionOutput {
-	return o
-}
-
-func (o GetRolePermissionsPermissionOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRolePermissionsPermission) string { return v.Name }).(pulumi.StringOutput)
-}
-
-func (o GetRolePermissionsPermissionOutput) PermissionId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRolePermissionsPermission) string { return v.PermissionId }).(pulumi.StringOutput)
-}
-
-type GetRolePermissionsPermissionArrayOutput struct{ *pulumi.OutputState }
-
-func (GetRolePermissionsPermissionArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetRolePermissionsPermission)(nil)).Elem()
-}
-
-func (o GetRolePermissionsPermissionArrayOutput) ToGetRolePermissionsPermissionArrayOutput() GetRolePermissionsPermissionArrayOutput {
-	return o
-}
-
-func (o GetRolePermissionsPermissionArrayOutput) ToGetRolePermissionsPermissionArrayOutputWithContext(ctx context.Context) GetRolePermissionsPermissionArrayOutput {
-	return o
-}
-
-func (o GetRolePermissionsPermissionArrayOutput) Index(i pulumi.IntInput) GetRolePermissionsPermissionOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRolePermissionsPermission {
-		return vs[0].([]GetRolePermissionsPermission)[vs[1].(int)]
-	}).(GetRolePermissionsPermissionOutput)
-}
-
-type GetRoleUsersRoleUser struct {
-	RoleId string `pulumi:"roleId"`
-	UserId string `pulumi:"userId"`
-}
-
-// GetRoleUsersRoleUserInput is an input type that accepts GetRoleUsersRoleUserArgs and GetRoleUsersRoleUserOutput values.
-// You can construct a concrete instance of `GetRoleUsersRoleUserInput` via:
-//
-//	GetRoleUsersRoleUserArgs{...}
-type GetRoleUsersRoleUserInput interface {
-	pulumi.Input
-
-	ToGetRoleUsersRoleUserOutput() GetRoleUsersRoleUserOutput
-	ToGetRoleUsersRoleUserOutputWithContext(context.Context) GetRoleUsersRoleUserOutput
-}
-
-type GetRoleUsersRoleUserArgs struct {
-	RoleId pulumi.StringInput `pulumi:"roleId"`
-	UserId pulumi.StringInput `pulumi:"userId"`
-}
-
-func (GetRoleUsersRoleUserArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetRoleUsersRoleUser)(nil)).Elem()
-}
-
-func (i GetRoleUsersRoleUserArgs) ToGetRoleUsersRoleUserOutput() GetRoleUsersRoleUserOutput {
-	return i.ToGetRoleUsersRoleUserOutputWithContext(context.Background())
-}
-
-func (i GetRoleUsersRoleUserArgs) ToGetRoleUsersRoleUserOutputWithContext(ctx context.Context) GetRoleUsersRoleUserOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetRoleUsersRoleUserOutput)
-}
-
-// GetRoleUsersRoleUserArrayInput is an input type that accepts GetRoleUsersRoleUserArray and GetRoleUsersRoleUserArrayOutput values.
-// You can construct a concrete instance of `GetRoleUsersRoleUserArrayInput` via:
-//
-//	GetRoleUsersRoleUserArray{ GetRoleUsersRoleUserArgs{...} }
-type GetRoleUsersRoleUserArrayInput interface {
-	pulumi.Input
-
-	ToGetRoleUsersRoleUserArrayOutput() GetRoleUsersRoleUserArrayOutput
-	ToGetRoleUsersRoleUserArrayOutputWithContext(context.Context) GetRoleUsersRoleUserArrayOutput
-}
-
-type GetRoleUsersRoleUserArray []GetRoleUsersRoleUserInput
-
-func (GetRoleUsersRoleUserArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetRoleUsersRoleUser)(nil)).Elem()
-}
-
-func (i GetRoleUsersRoleUserArray) ToGetRoleUsersRoleUserArrayOutput() GetRoleUsersRoleUserArrayOutput {
-	return i.ToGetRoleUsersRoleUserArrayOutputWithContext(context.Background())
-}
-
-func (i GetRoleUsersRoleUserArray) ToGetRoleUsersRoleUserArrayOutputWithContext(ctx context.Context) GetRoleUsersRoleUserArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetRoleUsersRoleUserArrayOutput)
-}
-
-type GetRoleUsersRoleUserOutput struct{ *pulumi.OutputState }
-
-func (GetRoleUsersRoleUserOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetRoleUsersRoleUser)(nil)).Elem()
-}
-
-func (o GetRoleUsersRoleUserOutput) ToGetRoleUsersRoleUserOutput() GetRoleUsersRoleUserOutput {
-	return o
-}
-
-func (o GetRoleUsersRoleUserOutput) ToGetRoleUsersRoleUserOutputWithContext(ctx context.Context) GetRoleUsersRoleUserOutput {
-	return o
-}
-
-func (o GetRoleUsersRoleUserOutput) RoleId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRoleUsersRoleUser) string { return v.RoleId }).(pulumi.StringOutput)
-}
-
-func (o GetRoleUsersRoleUserOutput) UserId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRoleUsersRoleUser) string { return v.UserId }).(pulumi.StringOutput)
-}
-
-type GetRoleUsersRoleUserArrayOutput struct{ *pulumi.OutputState }
-
-func (GetRoleUsersRoleUserArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetRoleUsersRoleUser)(nil)).Elem()
-}
-
-func (o GetRoleUsersRoleUserArrayOutput) ToGetRoleUsersRoleUserArrayOutput() GetRoleUsersRoleUserArrayOutput {
-	return o
-}
-
-func (o GetRoleUsersRoleUserArrayOutput) ToGetRoleUsersRoleUserArrayOutputWithContext(ctx context.Context) GetRoleUsersRoleUserArrayOutput {
-	return o
-}
-
-func (o GetRoleUsersRoleUserArrayOutput) Index(i pulumi.IntInput) GetRoleUsersRoleUserOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRoleUsersRoleUser {
-		return vs[0].([]GetRoleUsersRoleUser)[vs[1].(int)]
-	}).(GetRoleUsersRoleUserOutput)
-}
-
-type GetRolesRole struct {
-	// ID of the Datadog role
-	Id string `pulumi:"id"`
-	// Name of the Datadog role
-	Name string `pulumi:"name"`
-	// Number of users that have this role.
-	UserCount int `pulumi:"userCount"`
-}
-
-// GetRolesRoleInput is an input type that accepts GetRolesRoleArgs and GetRolesRoleOutput values.
-// You can construct a concrete instance of `GetRolesRoleInput` via:
-//
-//	GetRolesRoleArgs{...}
-type GetRolesRoleInput interface {
-	pulumi.Input
-
-	ToGetRolesRoleOutput() GetRolesRoleOutput
-	ToGetRolesRoleOutputWithContext(context.Context) GetRolesRoleOutput
-}
-
-type GetRolesRoleArgs struct {
-	// ID of the Datadog role
-	Id pulumi.StringInput `pulumi:"id"`
-	// Name of the Datadog role
-	Name pulumi.StringInput `pulumi:"name"`
-	// Number of users that have this role.
-	UserCount pulumi.IntInput `pulumi:"userCount"`
-}
-
-func (GetRolesRoleArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetRolesRole)(nil)).Elem()
-}
-
-func (i GetRolesRoleArgs) ToGetRolesRoleOutput() GetRolesRoleOutput {
-	return i.ToGetRolesRoleOutputWithContext(context.Background())
-}
-
-func (i GetRolesRoleArgs) ToGetRolesRoleOutputWithContext(ctx context.Context) GetRolesRoleOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetRolesRoleOutput)
-}
-
-// GetRolesRoleArrayInput is an input type that accepts GetRolesRoleArray and GetRolesRoleArrayOutput values.
-// You can construct a concrete instance of `GetRolesRoleArrayInput` via:
-//
-//	GetRolesRoleArray{ GetRolesRoleArgs{...} }
-type GetRolesRoleArrayInput interface {
-	pulumi.Input
-
-	ToGetRolesRoleArrayOutput() GetRolesRoleArrayOutput
-	ToGetRolesRoleArrayOutputWithContext(context.Context) GetRolesRoleArrayOutput
-}
-
-type GetRolesRoleArray []GetRolesRoleInput
-
-func (GetRolesRoleArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetRolesRole)(nil)).Elem()
-}
-
-func (i GetRolesRoleArray) ToGetRolesRoleArrayOutput() GetRolesRoleArrayOutput {
-	return i.ToGetRolesRoleArrayOutputWithContext(context.Background())
-}
-
-func (i GetRolesRoleArray) ToGetRolesRoleArrayOutputWithContext(ctx context.Context) GetRolesRoleArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetRolesRoleArrayOutput)
-}
-
-type GetRolesRoleOutput struct{ *pulumi.OutputState }
-
-func (GetRolesRoleOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetRolesRole)(nil)).Elem()
-}
-
-func (o GetRolesRoleOutput) ToGetRolesRoleOutput() GetRolesRoleOutput {
-	return o
-}
-
-func (o GetRolesRoleOutput) ToGetRolesRoleOutputWithContext(ctx context.Context) GetRolesRoleOutput {
-	return o
-}
-
-// ID of the Datadog role
-func (o GetRolesRoleOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRolesRole) string { return v.Id }).(pulumi.StringOutput)
-}
-
-// Name of the Datadog role
-func (o GetRolesRoleOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRolesRole) string { return v.Name }).(pulumi.StringOutput)
-}
-
-// Number of users that have this role.
-func (o GetRolesRoleOutput) UserCount() pulumi.IntOutput {
-	return o.ApplyT(func(v GetRolesRole) int { return v.UserCount }).(pulumi.IntOutput)
-}
-
-type GetRolesRoleArrayOutput struct{ *pulumi.OutputState }
-
-func (GetRolesRoleArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetRolesRole)(nil)).Elem()
-}
-
-func (o GetRolesRoleArrayOutput) ToGetRolesRoleArrayOutput() GetRolesRoleArrayOutput {
-	return o
-}
-
-func (o GetRolesRoleArrayOutput) ToGetRolesRoleArrayOutputWithContext(ctx context.Context) GetRolesRoleArrayOutput {
-	return o
-}
-
-func (o GetRolesRoleArrayOutput) Index(i pulumi.IntInput) GetRolesRoleOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRolesRole {
-		return vs[0].([]GetRolesRole)[vs[1].(int)]
-	}).(GetRolesRoleOutput)
-}
-
-type GetRumRetentionFiltersRetentionFilter struct {
-	Enabled    bool    `pulumi:"enabled"`
-	EventType  string  `pulumi:"eventType"`
-	Id         string  `pulumi:"id"`
-	Name       string  `pulumi:"name"`
-	Query      string  `pulumi:"query"`
-	SampleRate float64 `pulumi:"sampleRate"`
-}
-
-// GetRumRetentionFiltersRetentionFilterInput is an input type that accepts GetRumRetentionFiltersRetentionFilterArgs and GetRumRetentionFiltersRetentionFilterOutput values.
-// You can construct a concrete instance of `GetRumRetentionFiltersRetentionFilterInput` via:
-//
-//	GetRumRetentionFiltersRetentionFilterArgs{...}
-type GetRumRetentionFiltersRetentionFilterInput interface {
-	pulumi.Input
-
-	ToGetRumRetentionFiltersRetentionFilterOutput() GetRumRetentionFiltersRetentionFilterOutput
-	ToGetRumRetentionFiltersRetentionFilterOutputWithContext(context.Context) GetRumRetentionFiltersRetentionFilterOutput
-}
-
-type GetRumRetentionFiltersRetentionFilterArgs struct {
-	Enabled    pulumi.BoolInput    `pulumi:"enabled"`
-	EventType  pulumi.StringInput  `pulumi:"eventType"`
-	Id         pulumi.StringInput  `pulumi:"id"`
-	Name       pulumi.StringInput  `pulumi:"name"`
-	Query      pulumi.StringInput  `pulumi:"query"`
-	SampleRate pulumi.Float64Input `pulumi:"sampleRate"`
-}
-
-func (GetRumRetentionFiltersRetentionFilterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetRumRetentionFiltersRetentionFilter)(nil)).Elem()
-}
-
-func (i GetRumRetentionFiltersRetentionFilterArgs) ToGetRumRetentionFiltersRetentionFilterOutput() GetRumRetentionFiltersRetentionFilterOutput {
-	return i.ToGetRumRetentionFiltersRetentionFilterOutputWithContext(context.Background())
-}
-
-func (i GetRumRetentionFiltersRetentionFilterArgs) ToGetRumRetentionFiltersRetentionFilterOutputWithContext(ctx context.Context) GetRumRetentionFiltersRetentionFilterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetRumRetentionFiltersRetentionFilterOutput)
-}
-
-// GetRumRetentionFiltersRetentionFilterArrayInput is an input type that accepts GetRumRetentionFiltersRetentionFilterArray and GetRumRetentionFiltersRetentionFilterArrayOutput values.
-// You can construct a concrete instance of `GetRumRetentionFiltersRetentionFilterArrayInput` via:
-//
-//	GetRumRetentionFiltersRetentionFilterArray{ GetRumRetentionFiltersRetentionFilterArgs{...} }
-type GetRumRetentionFiltersRetentionFilterArrayInput interface {
-	pulumi.Input
-
-	ToGetRumRetentionFiltersRetentionFilterArrayOutput() GetRumRetentionFiltersRetentionFilterArrayOutput
-	ToGetRumRetentionFiltersRetentionFilterArrayOutputWithContext(context.Context) GetRumRetentionFiltersRetentionFilterArrayOutput
-}
-
-type GetRumRetentionFiltersRetentionFilterArray []GetRumRetentionFiltersRetentionFilterInput
-
-func (GetRumRetentionFiltersRetentionFilterArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetRumRetentionFiltersRetentionFilter)(nil)).Elem()
-}
-
-func (i GetRumRetentionFiltersRetentionFilterArray) ToGetRumRetentionFiltersRetentionFilterArrayOutput() GetRumRetentionFiltersRetentionFilterArrayOutput {
-	return i.ToGetRumRetentionFiltersRetentionFilterArrayOutputWithContext(context.Background())
-}
-
-func (i GetRumRetentionFiltersRetentionFilterArray) ToGetRumRetentionFiltersRetentionFilterArrayOutputWithContext(ctx context.Context) GetRumRetentionFiltersRetentionFilterArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetRumRetentionFiltersRetentionFilterArrayOutput)
-}
-
-type GetRumRetentionFiltersRetentionFilterOutput struct{ *pulumi.OutputState }
-
-func (GetRumRetentionFiltersRetentionFilterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetRumRetentionFiltersRetentionFilter)(nil)).Elem()
-}
-
-func (o GetRumRetentionFiltersRetentionFilterOutput) ToGetRumRetentionFiltersRetentionFilterOutput() GetRumRetentionFiltersRetentionFilterOutput {
-	return o
-}
-
-func (o GetRumRetentionFiltersRetentionFilterOutput) ToGetRumRetentionFiltersRetentionFilterOutputWithContext(ctx context.Context) GetRumRetentionFiltersRetentionFilterOutput {
-	return o
-}
-
-func (o GetRumRetentionFiltersRetentionFilterOutput) Enabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetRumRetentionFiltersRetentionFilter) bool { return v.Enabled }).(pulumi.BoolOutput)
-}
-
-func (o GetRumRetentionFiltersRetentionFilterOutput) EventType() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRumRetentionFiltersRetentionFilter) string { return v.EventType }).(pulumi.StringOutput)
-}
-
-func (o GetRumRetentionFiltersRetentionFilterOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRumRetentionFiltersRetentionFilter) string { return v.Id }).(pulumi.StringOutput)
-}
-
-func (o GetRumRetentionFiltersRetentionFilterOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRumRetentionFiltersRetentionFilter) string { return v.Name }).(pulumi.StringOutput)
-}
-
-func (o GetRumRetentionFiltersRetentionFilterOutput) Query() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRumRetentionFiltersRetentionFilter) string { return v.Query }).(pulumi.StringOutput)
-}
-
-func (o GetRumRetentionFiltersRetentionFilterOutput) SampleRate() pulumi.Float64Output {
-	return o.ApplyT(func(v GetRumRetentionFiltersRetentionFilter) float64 { return v.SampleRate }).(pulumi.Float64Output)
-}
-
-type GetRumRetentionFiltersRetentionFilterArrayOutput struct{ *pulumi.OutputState }
-
-func (GetRumRetentionFiltersRetentionFilterArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetRumRetentionFiltersRetentionFilter)(nil)).Elem()
-}
-
-func (o GetRumRetentionFiltersRetentionFilterArrayOutput) ToGetRumRetentionFiltersRetentionFilterArrayOutput() GetRumRetentionFiltersRetentionFilterArrayOutput {
-	return o
-}
-
-func (o GetRumRetentionFiltersRetentionFilterArrayOutput) ToGetRumRetentionFiltersRetentionFilterArrayOutputWithContext(ctx context.Context) GetRumRetentionFiltersRetentionFilterArrayOutput {
-	return o
-}
-
-func (o GetRumRetentionFiltersRetentionFilterArrayOutput) Index(i pulumi.IntInput) GetRumRetentionFiltersRetentionFilterOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRumRetentionFiltersRetentionFilter {
-		return vs[0].([]GetRumRetentionFiltersRetentionFilter)[vs[1].(int)]
-	}).(GetRumRetentionFiltersRetentionFilterOutput)
-}
-
-type GetSecurityMonitoringCriticalAssetsCriticalAsset struct {
-	Description string   `pulumi:"description"`
-	Enabled     bool     `pulumi:"enabled"`
-	Id          string   `pulumi:"id"`
-	Query       string   `pulumi:"query"`
-	RuleQuery   string   `pulumi:"ruleQuery"`
-	Severity    string   `pulumi:"severity"`
-	Tags        []string `pulumi:"tags"`
-}
-
-// GetSecurityMonitoringCriticalAssetsCriticalAssetInput is an input type that accepts GetSecurityMonitoringCriticalAssetsCriticalAssetArgs and GetSecurityMonitoringCriticalAssetsCriticalAssetOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringCriticalAssetsCriticalAssetInput` via:
-//
-//	GetSecurityMonitoringCriticalAssetsCriticalAssetArgs{...}
-type GetSecurityMonitoringCriticalAssetsCriticalAssetInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringCriticalAssetsCriticalAssetOutput() GetSecurityMonitoringCriticalAssetsCriticalAssetOutput
-	ToGetSecurityMonitoringCriticalAssetsCriticalAssetOutputWithContext(context.Context) GetSecurityMonitoringCriticalAssetsCriticalAssetOutput
-}
-
-type GetSecurityMonitoringCriticalAssetsCriticalAssetArgs struct {
-	Description pulumi.StringInput      `pulumi:"description"`
-	Enabled     pulumi.BoolInput        `pulumi:"enabled"`
-	Id          pulumi.StringInput      `pulumi:"id"`
-	Query       pulumi.StringInput      `pulumi:"query"`
-	RuleQuery   pulumi.StringInput      `pulumi:"ruleQuery"`
-	Severity    pulumi.StringInput      `pulumi:"severity"`
-	Tags        pulumi.StringArrayInput `pulumi:"tags"`
-}
-
-func (GetSecurityMonitoringCriticalAssetsCriticalAssetArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringCriticalAssetsCriticalAsset)(nil)).Elem()
-}
-
-func (i GetSecurityMonitoringCriticalAssetsCriticalAssetArgs) ToGetSecurityMonitoringCriticalAssetsCriticalAssetOutput() GetSecurityMonitoringCriticalAssetsCriticalAssetOutput {
-	return i.ToGetSecurityMonitoringCriticalAssetsCriticalAssetOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringCriticalAssetsCriticalAssetArgs) ToGetSecurityMonitoringCriticalAssetsCriticalAssetOutputWithContext(ctx context.Context) GetSecurityMonitoringCriticalAssetsCriticalAssetOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringCriticalAssetsCriticalAssetOutput)
-}
-
-// GetSecurityMonitoringCriticalAssetsCriticalAssetArrayInput is an input type that accepts GetSecurityMonitoringCriticalAssetsCriticalAssetArray and GetSecurityMonitoringCriticalAssetsCriticalAssetArrayOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringCriticalAssetsCriticalAssetArrayInput` via:
-//
-//	GetSecurityMonitoringCriticalAssetsCriticalAssetArray{ GetSecurityMonitoringCriticalAssetsCriticalAssetArgs{...} }
-type GetSecurityMonitoringCriticalAssetsCriticalAssetArrayInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringCriticalAssetsCriticalAssetArrayOutput() GetSecurityMonitoringCriticalAssetsCriticalAssetArrayOutput
-	ToGetSecurityMonitoringCriticalAssetsCriticalAssetArrayOutputWithContext(context.Context) GetSecurityMonitoringCriticalAssetsCriticalAssetArrayOutput
-}
-
-type GetSecurityMonitoringCriticalAssetsCriticalAssetArray []GetSecurityMonitoringCriticalAssetsCriticalAssetInput
-
-func (GetSecurityMonitoringCriticalAssetsCriticalAssetArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecurityMonitoringCriticalAssetsCriticalAsset)(nil)).Elem()
-}
-
-func (i GetSecurityMonitoringCriticalAssetsCriticalAssetArray) ToGetSecurityMonitoringCriticalAssetsCriticalAssetArrayOutput() GetSecurityMonitoringCriticalAssetsCriticalAssetArrayOutput {
-	return i.ToGetSecurityMonitoringCriticalAssetsCriticalAssetArrayOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringCriticalAssetsCriticalAssetArray) ToGetSecurityMonitoringCriticalAssetsCriticalAssetArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringCriticalAssetsCriticalAssetArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringCriticalAssetsCriticalAssetArrayOutput)
-}
-
-type GetSecurityMonitoringCriticalAssetsCriticalAssetOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringCriticalAssetsCriticalAssetOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringCriticalAssetsCriticalAsset)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringCriticalAssetsCriticalAssetOutput) ToGetSecurityMonitoringCriticalAssetsCriticalAssetOutput() GetSecurityMonitoringCriticalAssetsCriticalAssetOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringCriticalAssetsCriticalAssetOutput) ToGetSecurityMonitoringCriticalAssetsCriticalAssetOutputWithContext(ctx context.Context) GetSecurityMonitoringCriticalAssetsCriticalAssetOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringCriticalAssetsCriticalAssetOutput) Description() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringCriticalAssetsCriticalAsset) string { return v.Description }).(pulumi.StringOutput)
-}
-
-func (o GetSecurityMonitoringCriticalAssetsCriticalAssetOutput) Enabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringCriticalAssetsCriticalAsset) bool { return v.Enabled }).(pulumi.BoolOutput)
-}
-
-func (o GetSecurityMonitoringCriticalAssetsCriticalAssetOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringCriticalAssetsCriticalAsset) string { return v.Id }).(pulumi.StringOutput)
-}
-
-func (o GetSecurityMonitoringCriticalAssetsCriticalAssetOutput) Query() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringCriticalAssetsCriticalAsset) string { return v.Query }).(pulumi.StringOutput)
-}
-
-func (o GetSecurityMonitoringCriticalAssetsCriticalAssetOutput) RuleQuery() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringCriticalAssetsCriticalAsset) string { return v.RuleQuery }).(pulumi.StringOutput)
-}
-
-func (o GetSecurityMonitoringCriticalAssetsCriticalAssetOutput) Severity() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringCriticalAssetsCriticalAsset) string { return v.Severity }).(pulumi.StringOutput)
-}
-
-func (o GetSecurityMonitoringCriticalAssetsCriticalAssetOutput) Tags() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringCriticalAssetsCriticalAsset) []string { return v.Tags }).(pulumi.StringArrayOutput)
-}
-
-type GetSecurityMonitoringCriticalAssetsCriticalAssetArrayOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringCriticalAssetsCriticalAssetArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecurityMonitoringCriticalAssetsCriticalAsset)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringCriticalAssetsCriticalAssetArrayOutput) ToGetSecurityMonitoringCriticalAssetsCriticalAssetArrayOutput() GetSecurityMonitoringCriticalAssetsCriticalAssetArrayOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringCriticalAssetsCriticalAssetArrayOutput) ToGetSecurityMonitoringCriticalAssetsCriticalAssetArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringCriticalAssetsCriticalAssetArrayOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringCriticalAssetsCriticalAssetArrayOutput) Index(i pulumi.IntInput) GetSecurityMonitoringCriticalAssetsCriticalAssetOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecurityMonitoringCriticalAssetsCriticalAsset {
-		return vs[0].([]GetSecurityMonitoringCriticalAssetsCriticalAsset)[vs[1].(int)]
-	}).(GetSecurityMonitoringCriticalAssetsCriticalAssetOutput)
-}
-
-type GetSecurityMonitoringFiltersFilter struct {
-	// Exclusion filters to exclude some logs from the security filter.
-	ExclusionFilters []GetSecurityMonitoringFiltersFilterExclusionFilter `pulumi:"exclusionFilters"`
-	// The filtered data type.
-	FilteredDataType *string `pulumi:"filteredDataType"`
-	// Whether the security filter is enabled.
-	IsEnabled bool `pulumi:"isEnabled"`
-	// The name of the security filter.
-	Name string `pulumi:"name"`
-	// The query of the security filter.
-	Query string `pulumi:"query"`
-	// The version of the security filter.
-	Version int `pulumi:"version"`
-}
-
-// GetSecurityMonitoringFiltersFilterInput is an input type that accepts GetSecurityMonitoringFiltersFilterArgs and GetSecurityMonitoringFiltersFilterOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringFiltersFilterInput` via:
-//
-//	GetSecurityMonitoringFiltersFilterArgs{...}
-type GetSecurityMonitoringFiltersFilterInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringFiltersFilterOutput() GetSecurityMonitoringFiltersFilterOutput
-	ToGetSecurityMonitoringFiltersFilterOutputWithContext(context.Context) GetSecurityMonitoringFiltersFilterOutput
-}
-
-type GetSecurityMonitoringFiltersFilterArgs struct {
-	// Exclusion filters to exclude some logs from the security filter.
-	ExclusionFilters GetSecurityMonitoringFiltersFilterExclusionFilterArrayInput `pulumi:"exclusionFilters"`
-	// The filtered data type.
-	FilteredDataType pulumi.StringPtrInput `pulumi:"filteredDataType"`
-	// Whether the security filter is enabled.
-	IsEnabled pulumi.BoolInput `pulumi:"isEnabled"`
-	// The name of the security filter.
-	Name pulumi.StringInput `pulumi:"name"`
-	// The query of the security filter.
-	Query pulumi.StringInput `pulumi:"query"`
-	// The version of the security filter.
-	Version pulumi.IntInput `pulumi:"version"`
-}
-
-func (GetSecurityMonitoringFiltersFilterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringFiltersFilter)(nil)).Elem()
-}
-
-func (i GetSecurityMonitoringFiltersFilterArgs) ToGetSecurityMonitoringFiltersFilterOutput() GetSecurityMonitoringFiltersFilterOutput {
-	return i.ToGetSecurityMonitoringFiltersFilterOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringFiltersFilterArgs) ToGetSecurityMonitoringFiltersFilterOutputWithContext(ctx context.Context) GetSecurityMonitoringFiltersFilterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringFiltersFilterOutput)
-}
-
-// GetSecurityMonitoringFiltersFilterArrayInput is an input type that accepts GetSecurityMonitoringFiltersFilterArray and GetSecurityMonitoringFiltersFilterArrayOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringFiltersFilterArrayInput` via:
-//
-//	GetSecurityMonitoringFiltersFilterArray{ GetSecurityMonitoringFiltersFilterArgs{...} }
-type GetSecurityMonitoringFiltersFilterArrayInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringFiltersFilterArrayOutput() GetSecurityMonitoringFiltersFilterArrayOutput
-	ToGetSecurityMonitoringFiltersFilterArrayOutputWithContext(context.Context) GetSecurityMonitoringFiltersFilterArrayOutput
-}
-
-type GetSecurityMonitoringFiltersFilterArray []GetSecurityMonitoringFiltersFilterInput
-
-func (GetSecurityMonitoringFiltersFilterArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecurityMonitoringFiltersFilter)(nil)).Elem()
-}
-
-func (i GetSecurityMonitoringFiltersFilterArray) ToGetSecurityMonitoringFiltersFilterArrayOutput() GetSecurityMonitoringFiltersFilterArrayOutput {
-	return i.ToGetSecurityMonitoringFiltersFilterArrayOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringFiltersFilterArray) ToGetSecurityMonitoringFiltersFilterArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringFiltersFilterArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringFiltersFilterArrayOutput)
-}
-
-type GetSecurityMonitoringFiltersFilterOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringFiltersFilterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringFiltersFilter)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringFiltersFilterOutput) ToGetSecurityMonitoringFiltersFilterOutput() GetSecurityMonitoringFiltersFilterOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringFiltersFilterOutput) ToGetSecurityMonitoringFiltersFilterOutputWithContext(ctx context.Context) GetSecurityMonitoringFiltersFilterOutput {
-	return o
-}
-
-// Exclusion filters to exclude some logs from the security filter.
-func (o GetSecurityMonitoringFiltersFilterOutput) ExclusionFilters() GetSecurityMonitoringFiltersFilterExclusionFilterArrayOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringFiltersFilter) []GetSecurityMonitoringFiltersFilterExclusionFilter {
-		return v.ExclusionFilters
-	}).(GetSecurityMonitoringFiltersFilterExclusionFilterArrayOutput)
-}
-
-// The filtered data type.
-func (o GetSecurityMonitoringFiltersFilterOutput) FilteredDataType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringFiltersFilter) *string { return v.FilteredDataType }).(pulumi.StringPtrOutput)
-}
-
-// Whether the security filter is enabled.
-func (o GetSecurityMonitoringFiltersFilterOutput) IsEnabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringFiltersFilter) bool { return v.IsEnabled }).(pulumi.BoolOutput)
-}
-
-// The name of the security filter.
-func (o GetSecurityMonitoringFiltersFilterOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringFiltersFilter) string { return v.Name }).(pulumi.StringOutput)
-}
-
-// The query of the security filter.
-func (o GetSecurityMonitoringFiltersFilterOutput) Query() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringFiltersFilter) string { return v.Query }).(pulumi.StringOutput)
-}
-
-// The version of the security filter.
-func (o GetSecurityMonitoringFiltersFilterOutput) Version() pulumi.IntOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringFiltersFilter) int { return v.Version }).(pulumi.IntOutput)
-}
-
-type GetSecurityMonitoringFiltersFilterArrayOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringFiltersFilterArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecurityMonitoringFiltersFilter)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringFiltersFilterArrayOutput) ToGetSecurityMonitoringFiltersFilterArrayOutput() GetSecurityMonitoringFiltersFilterArrayOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringFiltersFilterArrayOutput) ToGetSecurityMonitoringFiltersFilterArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringFiltersFilterArrayOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringFiltersFilterArrayOutput) Index(i pulumi.IntInput) GetSecurityMonitoringFiltersFilterOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecurityMonitoringFiltersFilter {
-		return vs[0].([]GetSecurityMonitoringFiltersFilter)[vs[1].(int)]
-	}).(GetSecurityMonitoringFiltersFilterOutput)
-}
-
-type GetSecurityMonitoringFiltersFilterExclusionFilter struct {
-	// Exclusion filter name.
-	Name string `pulumi:"name"`
-	// Exclusion filter query. Logs that match this query are excluded from the security filter.
-	Query string `pulumi:"query"`
-}
-
-// GetSecurityMonitoringFiltersFilterExclusionFilterInput is an input type that accepts GetSecurityMonitoringFiltersFilterExclusionFilterArgs and GetSecurityMonitoringFiltersFilterExclusionFilterOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringFiltersFilterExclusionFilterInput` via:
-//
-//	GetSecurityMonitoringFiltersFilterExclusionFilterArgs{...}
-type GetSecurityMonitoringFiltersFilterExclusionFilterInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringFiltersFilterExclusionFilterOutput() GetSecurityMonitoringFiltersFilterExclusionFilterOutput
-	ToGetSecurityMonitoringFiltersFilterExclusionFilterOutputWithContext(context.Context) GetSecurityMonitoringFiltersFilterExclusionFilterOutput
-}
-
-type GetSecurityMonitoringFiltersFilterExclusionFilterArgs struct {
-	// Exclusion filter name.
-	Name pulumi.StringInput `pulumi:"name"`
-	// Exclusion filter query. Logs that match this query are excluded from the security filter.
-	Query pulumi.StringInput `pulumi:"query"`
-}
-
-func (GetSecurityMonitoringFiltersFilterExclusionFilterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringFiltersFilterExclusionFilter)(nil)).Elem()
-}
-
-func (i GetSecurityMonitoringFiltersFilterExclusionFilterArgs) ToGetSecurityMonitoringFiltersFilterExclusionFilterOutput() GetSecurityMonitoringFiltersFilterExclusionFilterOutput {
-	return i.ToGetSecurityMonitoringFiltersFilterExclusionFilterOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringFiltersFilterExclusionFilterArgs) ToGetSecurityMonitoringFiltersFilterExclusionFilterOutputWithContext(ctx context.Context) GetSecurityMonitoringFiltersFilterExclusionFilterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringFiltersFilterExclusionFilterOutput)
-}
-
-// GetSecurityMonitoringFiltersFilterExclusionFilterArrayInput is an input type that accepts GetSecurityMonitoringFiltersFilterExclusionFilterArray and GetSecurityMonitoringFiltersFilterExclusionFilterArrayOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringFiltersFilterExclusionFilterArrayInput` via:
-//
-//	GetSecurityMonitoringFiltersFilterExclusionFilterArray{ GetSecurityMonitoringFiltersFilterExclusionFilterArgs{...} }
-type GetSecurityMonitoringFiltersFilterExclusionFilterArrayInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringFiltersFilterExclusionFilterArrayOutput() GetSecurityMonitoringFiltersFilterExclusionFilterArrayOutput
-	ToGetSecurityMonitoringFiltersFilterExclusionFilterArrayOutputWithContext(context.Context) GetSecurityMonitoringFiltersFilterExclusionFilterArrayOutput
-}
-
-type GetSecurityMonitoringFiltersFilterExclusionFilterArray []GetSecurityMonitoringFiltersFilterExclusionFilterInput
-
-func (GetSecurityMonitoringFiltersFilterExclusionFilterArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecurityMonitoringFiltersFilterExclusionFilter)(nil)).Elem()
-}
-
-func (i GetSecurityMonitoringFiltersFilterExclusionFilterArray) ToGetSecurityMonitoringFiltersFilterExclusionFilterArrayOutput() GetSecurityMonitoringFiltersFilterExclusionFilterArrayOutput {
-	return i.ToGetSecurityMonitoringFiltersFilterExclusionFilterArrayOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringFiltersFilterExclusionFilterArray) ToGetSecurityMonitoringFiltersFilterExclusionFilterArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringFiltersFilterExclusionFilterArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringFiltersFilterExclusionFilterArrayOutput)
-}
-
-type GetSecurityMonitoringFiltersFilterExclusionFilterOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringFiltersFilterExclusionFilterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringFiltersFilterExclusionFilter)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringFiltersFilterExclusionFilterOutput) ToGetSecurityMonitoringFiltersFilterExclusionFilterOutput() GetSecurityMonitoringFiltersFilterExclusionFilterOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringFiltersFilterExclusionFilterOutput) ToGetSecurityMonitoringFiltersFilterExclusionFilterOutputWithContext(ctx context.Context) GetSecurityMonitoringFiltersFilterExclusionFilterOutput {
-	return o
-}
-
-// Exclusion filter name.
-func (o GetSecurityMonitoringFiltersFilterExclusionFilterOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringFiltersFilterExclusionFilter) string { return v.Name }).(pulumi.StringOutput)
-}
-
-// Exclusion filter query. Logs that match this query are excluded from the security filter.
-func (o GetSecurityMonitoringFiltersFilterExclusionFilterOutput) Query() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringFiltersFilterExclusionFilter) string { return v.Query }).(pulumi.StringOutput)
-}
-
-type GetSecurityMonitoringFiltersFilterExclusionFilterArrayOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringFiltersFilterExclusionFilterArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecurityMonitoringFiltersFilterExclusionFilter)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringFiltersFilterExclusionFilterArrayOutput) ToGetSecurityMonitoringFiltersFilterExclusionFilterArrayOutput() GetSecurityMonitoringFiltersFilterExclusionFilterArrayOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringFiltersFilterExclusionFilterArrayOutput) ToGetSecurityMonitoringFiltersFilterExclusionFilterArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringFiltersFilterExclusionFilterArrayOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringFiltersFilterExclusionFilterArrayOutput) Index(i pulumi.IntInput) GetSecurityMonitoringFiltersFilterExclusionFilterOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecurityMonitoringFiltersFilterExclusionFilter {
-		return vs[0].([]GetSecurityMonitoringFiltersFilterExclusionFilter)[vs[1].(int)]
-	}).(GetSecurityMonitoringFiltersFilterExclusionFilterOutput)
-}
-
-type GetSecurityMonitoringRulesRule struct {
-	// One or more calculated fields. Available only for scheduled rules (in other words, when `schedulingOptions` is defined).
-	CalculatedFields []GetSecurityMonitoringRulesRuleCalculatedField `pulumi:"calculatedFields"`
-	// Cases for generating signals.
-	Cases []GetSecurityMonitoringRulesRuleCase `pulumi:"cases"`
-	// Whether the rule is enabled.
-	Enabled *bool `pulumi:"enabled"`
-	// Additional queries to filter matched events before they are processed. **Note**: This field is deprecated for log detection, signal correlation, and workload security rules.
-	Filters []GetSecurityMonitoringRulesRuleFilter `pulumi:"filters"`
-	// Additional grouping to perform on top of the query grouping.
-	GroupSignalsBies []string `pulumi:"groupSignalsBies"`
-	// Whether the notifications include the triggering group-by values in their title.
-	HasExtendedTitle *bool `pulumi:"hasExtendedTitle"`
-	// Message for generated signals.
-	Message string `pulumi:"message"`
-	// The name of the rule.
-	Name string `pulumi:"name"`
-	// Options on rules.
-	Options *GetSecurityMonitoringRulesRuleOptions `pulumi:"options"`
-	// Queries for selecting logs which are part of the rule.
-	Queries []GetSecurityMonitoringRulesRuleQuery `pulumi:"queries"`
-	// Reference tables for filtering query results.
-	ReferenceTables []GetSecurityMonitoringRulesRuleReferenceTable `pulumi:"referenceTables"`
-	// Options for scheduled rules. When this field is present, the rule runs based on the schedule. When absent, it runs in real time on ingested logs.
-	SchedulingOptions *GetSecurityMonitoringRulesRuleSchedulingOptions `pulumi:"schedulingOptions"`
-	// Queries for selecting logs which are part of the rule.
-	SignalQueries []GetSecurityMonitoringRulesRuleSignalQuery `pulumi:"signalQueries"`
-	// Tags for generated signals. Note: if default tags are present at provider level, they will be added to this resource.
-	Tags []string `pulumi:"tags"`
-	// Cases for generating signals for third-party rules. Only required and accepted for third-party rules
-	ThirdPartyCases []GetSecurityMonitoringRulesRuleThirdPartyCase `pulumi:"thirdPartyCases"`
-	// The rule type.
-	Type *string `pulumi:"type"`
-}
-
-// GetSecurityMonitoringRulesRuleInput is an input type that accepts GetSecurityMonitoringRulesRuleArgs and GetSecurityMonitoringRulesRuleOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleInput` via:
-//
-//	GetSecurityMonitoringRulesRuleArgs{...}
-type GetSecurityMonitoringRulesRuleInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringRulesRuleOutput() GetSecurityMonitoringRulesRuleOutput
-	ToGetSecurityMonitoringRulesRuleOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleOutput
-}
-
-type GetSecurityMonitoringRulesRuleArgs struct {
-	// One or more calculated fields. Available only for scheduled rules (in other words, when `schedulingOptions` is defined).
-	CalculatedFields GetSecurityMonitoringRulesRuleCalculatedFieldArrayInput `pulumi:"calculatedFields"`
-	// Cases for generating signals.
-	Cases GetSecurityMonitoringRulesRuleCaseArrayInput `pulumi:"cases"`
-	// Whether the rule is enabled.
-	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
-	// Additional queries to filter matched events before they are processed. **Note**: This field is deprecated for log detection, signal correlation, and workload security rules.
-	Filters GetSecurityMonitoringRulesRuleFilterArrayInput `pulumi:"filters"`
-	// Additional grouping to perform on top of the query grouping.
-	GroupSignalsBies pulumi.StringArrayInput `pulumi:"groupSignalsBies"`
-	// Whether the notifications include the triggering group-by values in their title.
-	HasExtendedTitle pulumi.BoolPtrInput `pulumi:"hasExtendedTitle"`
-	// Message for generated signals.
-	Message pulumi.StringInput `pulumi:"message"`
-	// The name of the rule.
-	Name pulumi.StringInput `pulumi:"name"`
-	// Options on rules.
-	Options GetSecurityMonitoringRulesRuleOptionsPtrInput `pulumi:"options"`
-	// Queries for selecting logs which are part of the rule.
-	Queries GetSecurityMonitoringRulesRuleQueryArrayInput `pulumi:"queries"`
-	// Reference tables for filtering query results.
-	ReferenceTables GetSecurityMonitoringRulesRuleReferenceTableArrayInput `pulumi:"referenceTables"`
-	// Options for scheduled rules. When this field is present, the rule runs based on the schedule. When absent, it runs in real time on ingested logs.
-	SchedulingOptions GetSecurityMonitoringRulesRuleSchedulingOptionsPtrInput `pulumi:"schedulingOptions"`
-	// Queries for selecting logs which are part of the rule.
-	SignalQueries GetSecurityMonitoringRulesRuleSignalQueryArrayInput `pulumi:"signalQueries"`
-	// Tags for generated signals. Note: if default tags are present at provider level, they will be added to this resource.
-	Tags pulumi.StringArrayInput `pulumi:"tags"`
-	// Cases for generating signals for third-party rules. Only required and accepted for third-party rules
-	ThirdPartyCases GetSecurityMonitoringRulesRuleThirdPartyCaseArrayInput `pulumi:"thirdPartyCases"`
-	// The rule type.
-	Type pulumi.StringPtrInput `pulumi:"type"`
-}
-
-func (GetSecurityMonitoringRulesRuleArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringRulesRule)(nil)).Elem()
-}
-
-func (i GetSecurityMonitoringRulesRuleArgs) ToGetSecurityMonitoringRulesRuleOutput() GetSecurityMonitoringRulesRuleOutput {
-	return i.ToGetSecurityMonitoringRulesRuleOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringRulesRuleArgs) ToGetSecurityMonitoringRulesRuleOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOutput)
-}
-
-// GetSecurityMonitoringRulesRuleArrayInput is an input type that accepts GetSecurityMonitoringRulesRuleArray and GetSecurityMonitoringRulesRuleArrayOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleArrayInput` via:
-//
-//	GetSecurityMonitoringRulesRuleArray{ GetSecurityMonitoringRulesRuleArgs{...} }
-type GetSecurityMonitoringRulesRuleArrayInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringRulesRuleArrayOutput() GetSecurityMonitoringRulesRuleArrayOutput
-	ToGetSecurityMonitoringRulesRuleArrayOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleArrayOutput
-}
-
-type GetSecurityMonitoringRulesRuleArray []GetSecurityMonitoringRulesRuleInput
-
-func (GetSecurityMonitoringRulesRuleArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRule)(nil)).Elem()
-}
-
-func (i GetSecurityMonitoringRulesRuleArray) ToGetSecurityMonitoringRulesRuleArrayOutput() GetSecurityMonitoringRulesRuleArrayOutput {
-	return i.ToGetSecurityMonitoringRulesRuleArrayOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringRulesRuleArray) ToGetSecurityMonitoringRulesRuleArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleArrayOutput)
-}
-
-type GetSecurityMonitoringRulesRuleOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringRulesRuleOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringRulesRule)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringRulesRuleOutput) ToGetSecurityMonitoringRulesRuleOutput() GetSecurityMonitoringRulesRuleOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleOutput) ToGetSecurityMonitoringRulesRuleOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOutput {
-	return o
-}
-
-// One or more calculated fields. Available only for scheduled rules (in other words, when `schedulingOptions` is defined).
-func (o GetSecurityMonitoringRulesRuleOutput) CalculatedFields() GetSecurityMonitoringRulesRuleCalculatedFieldArrayOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRule) []GetSecurityMonitoringRulesRuleCalculatedField {
-		return v.CalculatedFields
-	}).(GetSecurityMonitoringRulesRuleCalculatedFieldArrayOutput)
-}
-
-// Cases for generating signals.
-func (o GetSecurityMonitoringRulesRuleOutput) Cases() GetSecurityMonitoringRulesRuleCaseArrayOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRule) []GetSecurityMonitoringRulesRuleCase { return v.Cases }).(GetSecurityMonitoringRulesRuleCaseArrayOutput)
-}
-
-// Whether the rule is enabled.
-func (o GetSecurityMonitoringRulesRuleOutput) Enabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRule) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
-}
-
-// Additional queries to filter matched events before they are processed. **Note**: This field is deprecated for log detection, signal correlation, and workload security rules.
-func (o GetSecurityMonitoringRulesRuleOutput) Filters() GetSecurityMonitoringRulesRuleFilterArrayOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRule) []GetSecurityMonitoringRulesRuleFilter { return v.Filters }).(GetSecurityMonitoringRulesRuleFilterArrayOutput)
-}
-
-// Additional grouping to perform on top of the query grouping.
-func (o GetSecurityMonitoringRulesRuleOutput) GroupSignalsBies() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRule) []string { return v.GroupSignalsBies }).(pulumi.StringArrayOutput)
-}
-
-// Whether the notifications include the triggering group-by values in their title.
-func (o GetSecurityMonitoringRulesRuleOutput) HasExtendedTitle() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRule) *bool { return v.HasExtendedTitle }).(pulumi.BoolPtrOutput)
-}
-
-// Message for generated signals.
-func (o GetSecurityMonitoringRulesRuleOutput) Message() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRule) string { return v.Message }).(pulumi.StringOutput)
-}
-
-// The name of the rule.
-func (o GetSecurityMonitoringRulesRuleOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRule) string { return v.Name }).(pulumi.StringOutput)
-}
-
-// Options on rules.
-func (o GetSecurityMonitoringRulesRuleOutput) Options() GetSecurityMonitoringRulesRuleOptionsPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRule) *GetSecurityMonitoringRulesRuleOptions { return v.Options }).(GetSecurityMonitoringRulesRuleOptionsPtrOutput)
-}
-
-// Queries for selecting logs which are part of the rule.
-func (o GetSecurityMonitoringRulesRuleOutput) Queries() GetSecurityMonitoringRulesRuleQueryArrayOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRule) []GetSecurityMonitoringRulesRuleQuery { return v.Queries }).(GetSecurityMonitoringRulesRuleQueryArrayOutput)
-}
-
-// Reference tables for filtering query results.
-func (o GetSecurityMonitoringRulesRuleOutput) ReferenceTables() GetSecurityMonitoringRulesRuleReferenceTableArrayOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRule) []GetSecurityMonitoringRulesRuleReferenceTable {
-		return v.ReferenceTables
-	}).(GetSecurityMonitoringRulesRuleReferenceTableArrayOutput)
-}
-
-// Options for scheduled rules. When this field is present, the rule runs based on the schedule. When absent, it runs in real time on ingested logs.
-func (o GetSecurityMonitoringRulesRuleOutput) SchedulingOptions() GetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRule) *GetSecurityMonitoringRulesRuleSchedulingOptions {
-		return v.SchedulingOptions
-	}).(GetSecurityMonitoringRulesRuleSchedulingOptionsPtrOutput)
-}
-
-// Queries for selecting logs which are part of the rule.
-func (o GetSecurityMonitoringRulesRuleOutput) SignalQueries() GetSecurityMonitoringRulesRuleSignalQueryArrayOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRule) []GetSecurityMonitoringRulesRuleSignalQuery {
-		return v.SignalQueries
-	}).(GetSecurityMonitoringRulesRuleSignalQueryArrayOutput)
-}
-
-// Tags for generated signals. Note: if default tags are present at provider level, they will be added to this resource.
-func (o GetSecurityMonitoringRulesRuleOutput) Tags() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRule) []string { return v.Tags }).(pulumi.StringArrayOutput)
-}
-
-// Cases for generating signals for third-party rules. Only required and accepted for third-party rules
-func (o GetSecurityMonitoringRulesRuleOutput) ThirdPartyCases() GetSecurityMonitoringRulesRuleThirdPartyCaseArrayOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRule) []GetSecurityMonitoringRulesRuleThirdPartyCase {
-		return v.ThirdPartyCases
-	}).(GetSecurityMonitoringRulesRuleThirdPartyCaseArrayOutput)
-}
-
-// The rule type.
-func (o GetSecurityMonitoringRulesRuleOutput) Type() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRule) *string { return v.Type }).(pulumi.StringPtrOutput)
-}
-
-type GetSecurityMonitoringRulesRuleArrayOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringRulesRuleArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRule)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringRulesRuleArrayOutput) ToGetSecurityMonitoringRulesRuleArrayOutput() GetSecurityMonitoringRulesRuleArrayOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleArrayOutput) ToGetSecurityMonitoringRulesRuleArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleArrayOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleArrayOutput) Index(i pulumi.IntInput) GetSecurityMonitoringRulesRuleOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecurityMonitoringRulesRule {
-		return vs[0].([]GetSecurityMonitoringRulesRule)[vs[1].(int)]
-	}).(GetSecurityMonitoringRulesRuleOutput)
-}
-
-type GetSecurityMonitoringRulesRuleCalculatedField struct {
-	// Expression.
-	Expression string `pulumi:"expression"`
-	// Field name.
-	Name string `pulumi:"name"`
-}
-
-// GetSecurityMonitoringRulesRuleCalculatedFieldInput is an input type that accepts GetSecurityMonitoringRulesRuleCalculatedFieldArgs and GetSecurityMonitoringRulesRuleCalculatedFieldOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleCalculatedFieldInput` via:
-//
-//	GetSecurityMonitoringRulesRuleCalculatedFieldArgs{...}
-type GetSecurityMonitoringRulesRuleCalculatedFieldInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringRulesRuleCalculatedFieldOutput() GetSecurityMonitoringRulesRuleCalculatedFieldOutput
-	ToGetSecurityMonitoringRulesRuleCalculatedFieldOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleCalculatedFieldOutput
-}
-
-type GetSecurityMonitoringRulesRuleCalculatedFieldArgs struct {
-	// Expression.
-	Expression pulumi.StringInput `pulumi:"expression"`
-	// Field name.
-	Name pulumi.StringInput `pulumi:"name"`
-}
-
-func (GetSecurityMonitoringRulesRuleCalculatedFieldArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleCalculatedField)(nil)).Elem()
-}
-
-func (i GetSecurityMonitoringRulesRuleCalculatedFieldArgs) ToGetSecurityMonitoringRulesRuleCalculatedFieldOutput() GetSecurityMonitoringRulesRuleCalculatedFieldOutput {
-	return i.ToGetSecurityMonitoringRulesRuleCalculatedFieldOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringRulesRuleCalculatedFieldArgs) ToGetSecurityMonitoringRulesRuleCalculatedFieldOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleCalculatedFieldOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleCalculatedFieldOutput)
-}
-
-// GetSecurityMonitoringRulesRuleCalculatedFieldArrayInput is an input type that accepts GetSecurityMonitoringRulesRuleCalculatedFieldArray and GetSecurityMonitoringRulesRuleCalculatedFieldArrayOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleCalculatedFieldArrayInput` via:
-//
-//	GetSecurityMonitoringRulesRuleCalculatedFieldArray{ GetSecurityMonitoringRulesRuleCalculatedFieldArgs{...} }
-type GetSecurityMonitoringRulesRuleCalculatedFieldArrayInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringRulesRuleCalculatedFieldArrayOutput() GetSecurityMonitoringRulesRuleCalculatedFieldArrayOutput
-	ToGetSecurityMonitoringRulesRuleCalculatedFieldArrayOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleCalculatedFieldArrayOutput
-}
-
-type GetSecurityMonitoringRulesRuleCalculatedFieldArray []GetSecurityMonitoringRulesRuleCalculatedFieldInput
-
-func (GetSecurityMonitoringRulesRuleCalculatedFieldArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRuleCalculatedField)(nil)).Elem()
-}
-
-func (i GetSecurityMonitoringRulesRuleCalculatedFieldArray) ToGetSecurityMonitoringRulesRuleCalculatedFieldArrayOutput() GetSecurityMonitoringRulesRuleCalculatedFieldArrayOutput {
-	return i.ToGetSecurityMonitoringRulesRuleCalculatedFieldArrayOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringRulesRuleCalculatedFieldArray) ToGetSecurityMonitoringRulesRuleCalculatedFieldArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleCalculatedFieldArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleCalculatedFieldArrayOutput)
-}
-
-type GetSecurityMonitoringRulesRuleCalculatedFieldOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringRulesRuleCalculatedFieldOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleCalculatedField)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringRulesRuleCalculatedFieldOutput) ToGetSecurityMonitoringRulesRuleCalculatedFieldOutput() GetSecurityMonitoringRulesRuleCalculatedFieldOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleCalculatedFieldOutput) ToGetSecurityMonitoringRulesRuleCalculatedFieldOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleCalculatedFieldOutput {
-	return o
-}
-
-// Expression.
-func (o GetSecurityMonitoringRulesRuleCalculatedFieldOutput) Expression() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleCalculatedField) string { return v.Expression }).(pulumi.StringOutput)
-}
-
-// Field name.
-func (o GetSecurityMonitoringRulesRuleCalculatedFieldOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleCalculatedField) string { return v.Name }).(pulumi.StringOutput)
-}
-
-type GetSecurityMonitoringRulesRuleCalculatedFieldArrayOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringRulesRuleCalculatedFieldArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRuleCalculatedField)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringRulesRuleCalculatedFieldArrayOutput) ToGetSecurityMonitoringRulesRuleCalculatedFieldArrayOutput() GetSecurityMonitoringRulesRuleCalculatedFieldArrayOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleCalculatedFieldArrayOutput) ToGetSecurityMonitoringRulesRuleCalculatedFieldArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleCalculatedFieldArrayOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleCalculatedFieldArrayOutput) Index(i pulumi.IntInput) GetSecurityMonitoringRulesRuleCalculatedFieldOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecurityMonitoringRulesRuleCalculatedField {
-		return vs[0].([]GetSecurityMonitoringRulesRuleCalculatedField)[vs[1].(int)]
-	}).(GetSecurityMonitoringRulesRuleCalculatedFieldOutput)
-}
-
-type GetSecurityMonitoringRulesRuleCase struct {
-	// Action to perform when the case trigger
-	Actions []GetSecurityMonitoringRulesRuleCaseAction `pulumi:"actions"`
-	// A rule case contains logical operations (`>`,`>=`, `&&`, `||`) to determine if a signal should be generated based on the event counts in the previously defined queries.
-	Condition *string `pulumi:"condition"`
-	// Name of the case.
-	Name *string `pulumi:"name"`
-	// Notification targets for each rule case.
-	Notifications []string `pulumi:"notifications"`
-	// Severity of the Security Signal.
-	Status string `pulumi:"status"`
-}
-
-// GetSecurityMonitoringRulesRuleCaseInput is an input type that accepts GetSecurityMonitoringRulesRuleCaseArgs and GetSecurityMonitoringRulesRuleCaseOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleCaseInput` via:
-//
-//	GetSecurityMonitoringRulesRuleCaseArgs{...}
-type GetSecurityMonitoringRulesRuleCaseInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringRulesRuleCaseOutput() GetSecurityMonitoringRulesRuleCaseOutput
-	ToGetSecurityMonitoringRulesRuleCaseOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleCaseOutput
-}
-
-type GetSecurityMonitoringRulesRuleCaseArgs struct {
-	// Action to perform when the case trigger
-	Actions GetSecurityMonitoringRulesRuleCaseActionArrayInput `pulumi:"actions"`
-	// A rule case contains logical operations (`>`,`>=`, `&&`, `||`) to determine if a signal should be generated based on the event counts in the previously defined queries.
-	Condition pulumi.StringPtrInput `pulumi:"condition"`
-	// Name of the case.
-	Name pulumi.StringPtrInput `pulumi:"name"`
-	// Notification targets for each rule case.
-	Notifications pulumi.StringArrayInput `pulumi:"notifications"`
-	// Severity of the Security Signal.
-	Status pulumi.StringInput `pulumi:"status"`
-}
-
-func (GetSecurityMonitoringRulesRuleCaseArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleCase)(nil)).Elem()
-}
-
-func (i GetSecurityMonitoringRulesRuleCaseArgs) ToGetSecurityMonitoringRulesRuleCaseOutput() GetSecurityMonitoringRulesRuleCaseOutput {
-	return i.ToGetSecurityMonitoringRulesRuleCaseOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringRulesRuleCaseArgs) ToGetSecurityMonitoringRulesRuleCaseOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleCaseOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleCaseOutput)
-}
-
-// GetSecurityMonitoringRulesRuleCaseArrayInput is an input type that accepts GetSecurityMonitoringRulesRuleCaseArray and GetSecurityMonitoringRulesRuleCaseArrayOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleCaseArrayInput` via:
-//
-//	GetSecurityMonitoringRulesRuleCaseArray{ GetSecurityMonitoringRulesRuleCaseArgs{...} }
-type GetSecurityMonitoringRulesRuleCaseArrayInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringRulesRuleCaseArrayOutput() GetSecurityMonitoringRulesRuleCaseArrayOutput
-	ToGetSecurityMonitoringRulesRuleCaseArrayOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleCaseArrayOutput
-}
-
-type GetSecurityMonitoringRulesRuleCaseArray []GetSecurityMonitoringRulesRuleCaseInput
-
-func (GetSecurityMonitoringRulesRuleCaseArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRuleCase)(nil)).Elem()
-}
-
-func (i GetSecurityMonitoringRulesRuleCaseArray) ToGetSecurityMonitoringRulesRuleCaseArrayOutput() GetSecurityMonitoringRulesRuleCaseArrayOutput {
-	return i.ToGetSecurityMonitoringRulesRuleCaseArrayOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringRulesRuleCaseArray) ToGetSecurityMonitoringRulesRuleCaseArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleCaseArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleCaseArrayOutput)
-}
-
-type GetSecurityMonitoringRulesRuleCaseOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringRulesRuleCaseOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleCase)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringRulesRuleCaseOutput) ToGetSecurityMonitoringRulesRuleCaseOutput() GetSecurityMonitoringRulesRuleCaseOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleCaseOutput) ToGetSecurityMonitoringRulesRuleCaseOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleCaseOutput {
-	return o
-}
-
-// Action to perform when the case trigger
-func (o GetSecurityMonitoringRulesRuleCaseOutput) Actions() GetSecurityMonitoringRulesRuleCaseActionArrayOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleCase) []GetSecurityMonitoringRulesRuleCaseAction {
-		return v.Actions
-	}).(GetSecurityMonitoringRulesRuleCaseActionArrayOutput)
-}
-
-// A rule case contains logical operations (`>`,`>=`, `&&`, `||`) to determine if a signal should be generated based on the event counts in the previously defined queries.
-func (o GetSecurityMonitoringRulesRuleCaseOutput) Condition() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleCase) *string { return v.Condition }).(pulumi.StringPtrOutput)
-}
-
-// Name of the case.
-func (o GetSecurityMonitoringRulesRuleCaseOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleCase) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-// Notification targets for each rule case.
-func (o GetSecurityMonitoringRulesRuleCaseOutput) Notifications() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleCase) []string { return v.Notifications }).(pulumi.StringArrayOutput)
-}
-
-// Severity of the Security Signal.
-func (o GetSecurityMonitoringRulesRuleCaseOutput) Status() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleCase) string { return v.Status }).(pulumi.StringOutput)
-}
-
-type GetSecurityMonitoringRulesRuleCaseArrayOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringRulesRuleCaseArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRuleCase)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringRulesRuleCaseArrayOutput) ToGetSecurityMonitoringRulesRuleCaseArrayOutput() GetSecurityMonitoringRulesRuleCaseArrayOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleCaseArrayOutput) ToGetSecurityMonitoringRulesRuleCaseArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleCaseArrayOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleCaseArrayOutput) Index(i pulumi.IntInput) GetSecurityMonitoringRulesRuleCaseOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecurityMonitoringRulesRuleCase {
-		return vs[0].([]GetSecurityMonitoringRulesRuleCase)[vs[1].(int)]
-	}).(GetSecurityMonitoringRulesRuleCaseOutput)
-}
-
-type GetSecurityMonitoringRulesRuleCaseAction struct {
-	// Options for the action.
-	Options *GetSecurityMonitoringRulesRuleCaseActionOptions `pulumi:"options"`
-	// Type of action to perform when the case triggers.
-	Type string `pulumi:"type"`
-}
-
-// GetSecurityMonitoringRulesRuleCaseActionInput is an input type that accepts GetSecurityMonitoringRulesRuleCaseActionArgs and GetSecurityMonitoringRulesRuleCaseActionOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleCaseActionInput` via:
-//
-//	GetSecurityMonitoringRulesRuleCaseActionArgs{...}
-type GetSecurityMonitoringRulesRuleCaseActionInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringRulesRuleCaseActionOutput() GetSecurityMonitoringRulesRuleCaseActionOutput
-	ToGetSecurityMonitoringRulesRuleCaseActionOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleCaseActionOutput
-}
-
-type GetSecurityMonitoringRulesRuleCaseActionArgs struct {
-	// Options for the action.
-	Options GetSecurityMonitoringRulesRuleCaseActionOptionsPtrInput `pulumi:"options"`
-	// Type of action to perform when the case triggers.
-	Type pulumi.StringInput `pulumi:"type"`
-}
-
-func (GetSecurityMonitoringRulesRuleCaseActionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleCaseAction)(nil)).Elem()
-}
-
-func (i GetSecurityMonitoringRulesRuleCaseActionArgs) ToGetSecurityMonitoringRulesRuleCaseActionOutput() GetSecurityMonitoringRulesRuleCaseActionOutput {
-	return i.ToGetSecurityMonitoringRulesRuleCaseActionOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringRulesRuleCaseActionArgs) ToGetSecurityMonitoringRulesRuleCaseActionOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleCaseActionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleCaseActionOutput)
-}
-
-// GetSecurityMonitoringRulesRuleCaseActionArrayInput is an input type that accepts GetSecurityMonitoringRulesRuleCaseActionArray and GetSecurityMonitoringRulesRuleCaseActionArrayOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleCaseActionArrayInput` via:
-//
-//	GetSecurityMonitoringRulesRuleCaseActionArray{ GetSecurityMonitoringRulesRuleCaseActionArgs{...} }
-type GetSecurityMonitoringRulesRuleCaseActionArrayInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringRulesRuleCaseActionArrayOutput() GetSecurityMonitoringRulesRuleCaseActionArrayOutput
-	ToGetSecurityMonitoringRulesRuleCaseActionArrayOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleCaseActionArrayOutput
-}
-
-type GetSecurityMonitoringRulesRuleCaseActionArray []GetSecurityMonitoringRulesRuleCaseActionInput
-
-func (GetSecurityMonitoringRulesRuleCaseActionArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRuleCaseAction)(nil)).Elem()
-}
-
-func (i GetSecurityMonitoringRulesRuleCaseActionArray) ToGetSecurityMonitoringRulesRuleCaseActionArrayOutput() GetSecurityMonitoringRulesRuleCaseActionArrayOutput {
-	return i.ToGetSecurityMonitoringRulesRuleCaseActionArrayOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringRulesRuleCaseActionArray) ToGetSecurityMonitoringRulesRuleCaseActionArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleCaseActionArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleCaseActionArrayOutput)
-}
-
-type GetSecurityMonitoringRulesRuleCaseActionOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringRulesRuleCaseActionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleCaseAction)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringRulesRuleCaseActionOutput) ToGetSecurityMonitoringRulesRuleCaseActionOutput() GetSecurityMonitoringRulesRuleCaseActionOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleCaseActionOutput) ToGetSecurityMonitoringRulesRuleCaseActionOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleCaseActionOutput {
-	return o
-}
-
-// Options for the action.
-func (o GetSecurityMonitoringRulesRuleCaseActionOutput) Options() GetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleCaseAction) *GetSecurityMonitoringRulesRuleCaseActionOptions {
-		return v.Options
-	}).(GetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput)
-}
-
-// Type of action to perform when the case triggers.
-func (o GetSecurityMonitoringRulesRuleCaseActionOutput) Type() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleCaseAction) string { return v.Type }).(pulumi.StringOutput)
-}
-
-type GetSecurityMonitoringRulesRuleCaseActionArrayOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringRulesRuleCaseActionArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRuleCaseAction)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringRulesRuleCaseActionArrayOutput) ToGetSecurityMonitoringRulesRuleCaseActionArrayOutput() GetSecurityMonitoringRulesRuleCaseActionArrayOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleCaseActionArrayOutput) ToGetSecurityMonitoringRulesRuleCaseActionArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleCaseActionArrayOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleCaseActionArrayOutput) Index(i pulumi.IntInput) GetSecurityMonitoringRulesRuleCaseActionOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecurityMonitoringRulesRuleCaseAction {
-		return vs[0].([]GetSecurityMonitoringRulesRuleCaseAction)[vs[1].(int)]
-	}).(GetSecurityMonitoringRulesRuleCaseActionOutput)
-}
-
-type GetSecurityMonitoringRulesRuleCaseActionOptions struct {
-	// Duration of the action in seconds.
-	Duration *int `pulumi:"duration"`
-}
-
-// GetSecurityMonitoringRulesRuleCaseActionOptionsInput is an input type that accepts GetSecurityMonitoringRulesRuleCaseActionOptionsArgs and GetSecurityMonitoringRulesRuleCaseActionOptionsOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleCaseActionOptionsInput` via:
-//
-//	GetSecurityMonitoringRulesRuleCaseActionOptionsArgs{...}
-type GetSecurityMonitoringRulesRuleCaseActionOptionsInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringRulesRuleCaseActionOptionsOutput() GetSecurityMonitoringRulesRuleCaseActionOptionsOutput
-	ToGetSecurityMonitoringRulesRuleCaseActionOptionsOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleCaseActionOptionsOutput
-}
-
-type GetSecurityMonitoringRulesRuleCaseActionOptionsArgs struct {
-	// Duration of the action in seconds.
-	Duration pulumi.IntPtrInput `pulumi:"duration"`
-}
-
-func (GetSecurityMonitoringRulesRuleCaseActionOptionsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleCaseActionOptions)(nil)).Elem()
-}
-
-func (i GetSecurityMonitoringRulesRuleCaseActionOptionsArgs) ToGetSecurityMonitoringRulesRuleCaseActionOptionsOutput() GetSecurityMonitoringRulesRuleCaseActionOptionsOutput {
-	return i.ToGetSecurityMonitoringRulesRuleCaseActionOptionsOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringRulesRuleCaseActionOptionsArgs) ToGetSecurityMonitoringRulesRuleCaseActionOptionsOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleCaseActionOptionsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleCaseActionOptionsOutput)
-}
-
-func (i GetSecurityMonitoringRulesRuleCaseActionOptionsArgs) ToGetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput() GetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput {
-	return i.ToGetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringRulesRuleCaseActionOptionsArgs) ToGetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleCaseActionOptionsOutput).ToGetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutputWithContext(ctx)
-}
-
-// GetSecurityMonitoringRulesRuleCaseActionOptionsPtrInput is an input type that accepts GetSecurityMonitoringRulesRuleCaseActionOptionsArgs, GetSecurityMonitoringRulesRuleCaseActionOptionsPtr and GetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleCaseActionOptionsPtrInput` via:
-//
-//	        GetSecurityMonitoringRulesRuleCaseActionOptionsArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetSecurityMonitoringRulesRuleCaseActionOptionsPtrInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput() GetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput
-	ToGetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput
-}
-
-type getSecurityMonitoringRulesRuleCaseActionOptionsPtrType GetSecurityMonitoringRulesRuleCaseActionOptionsArgs
-
-func GetSecurityMonitoringRulesRuleCaseActionOptionsPtr(v *GetSecurityMonitoringRulesRuleCaseActionOptionsArgs) GetSecurityMonitoringRulesRuleCaseActionOptionsPtrInput {
-	return (*getSecurityMonitoringRulesRuleCaseActionOptionsPtrType)(v)
-}
-
-func (*getSecurityMonitoringRulesRuleCaseActionOptionsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetSecurityMonitoringRulesRuleCaseActionOptions)(nil)).Elem()
-}
-
-func (i *getSecurityMonitoringRulesRuleCaseActionOptionsPtrType) ToGetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput() GetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput {
-	return i.ToGetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutputWithContext(context.Background())
-}
-
-func (i *getSecurityMonitoringRulesRuleCaseActionOptionsPtrType) ToGetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput)
-}
-
-type GetSecurityMonitoringRulesRuleCaseActionOptionsOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringRulesRuleCaseActionOptionsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleCaseActionOptions)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringRulesRuleCaseActionOptionsOutput) ToGetSecurityMonitoringRulesRuleCaseActionOptionsOutput() GetSecurityMonitoringRulesRuleCaseActionOptionsOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleCaseActionOptionsOutput) ToGetSecurityMonitoringRulesRuleCaseActionOptionsOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleCaseActionOptionsOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleCaseActionOptionsOutput) ToGetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput() GetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput {
-	return o.ToGetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutputWithContext(context.Background())
-}
-
-func (o GetSecurityMonitoringRulesRuleCaseActionOptionsOutput) ToGetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetSecurityMonitoringRulesRuleCaseActionOptions) *GetSecurityMonitoringRulesRuleCaseActionOptions {
-		return &v
-	}).(GetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput)
-}
-
-// Duration of the action in seconds.
-func (o GetSecurityMonitoringRulesRuleCaseActionOptionsOutput) Duration() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleCaseActionOptions) *int { return v.Duration }).(pulumi.IntPtrOutput)
-}
-
-type GetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetSecurityMonitoringRulesRuleCaseActionOptions)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput) ToGetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput() GetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput) ToGetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput) Elem() GetSecurityMonitoringRulesRuleCaseActionOptionsOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleCaseActionOptions) GetSecurityMonitoringRulesRuleCaseActionOptions {
-		if v != nil {
-			return *v
-		}
-		var ret GetSecurityMonitoringRulesRuleCaseActionOptions
-		return ret
-	}).(GetSecurityMonitoringRulesRuleCaseActionOptionsOutput)
-}
-
-// Duration of the action in seconds.
-func (o GetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput) Duration() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleCaseActionOptions) *int {
-		if v == nil {
-			return nil
-		}
-		return v.Duration
-	}).(pulumi.IntPtrOutput)
-}
-
-type GetSecurityMonitoringRulesRuleFilter struct {
-	// The type of filtering action.
-	Action string `pulumi:"action"`
-	// Query for selecting logs to apply the filtering action.
-	Query string `pulumi:"query"`
-}
-
-// GetSecurityMonitoringRulesRuleFilterInput is an input type that accepts GetSecurityMonitoringRulesRuleFilterArgs and GetSecurityMonitoringRulesRuleFilterOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleFilterInput` via:
-//
-//	GetSecurityMonitoringRulesRuleFilterArgs{...}
-type GetSecurityMonitoringRulesRuleFilterInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringRulesRuleFilterOutput() GetSecurityMonitoringRulesRuleFilterOutput
-	ToGetSecurityMonitoringRulesRuleFilterOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleFilterOutput
-}
-
-type GetSecurityMonitoringRulesRuleFilterArgs struct {
-	// The type of filtering action.
-	Action pulumi.StringInput `pulumi:"action"`
-	// Query for selecting logs to apply the filtering action.
-	Query pulumi.StringInput `pulumi:"query"`
-}
-
-func (GetSecurityMonitoringRulesRuleFilterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleFilter)(nil)).Elem()
-}
-
-func (i GetSecurityMonitoringRulesRuleFilterArgs) ToGetSecurityMonitoringRulesRuleFilterOutput() GetSecurityMonitoringRulesRuleFilterOutput {
-	return i.ToGetSecurityMonitoringRulesRuleFilterOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringRulesRuleFilterArgs) ToGetSecurityMonitoringRulesRuleFilterOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleFilterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleFilterOutput)
-}
-
-// GetSecurityMonitoringRulesRuleFilterArrayInput is an input type that accepts GetSecurityMonitoringRulesRuleFilterArray and GetSecurityMonitoringRulesRuleFilterArrayOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleFilterArrayInput` via:
-//
-//	GetSecurityMonitoringRulesRuleFilterArray{ GetSecurityMonitoringRulesRuleFilterArgs{...} }
-type GetSecurityMonitoringRulesRuleFilterArrayInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringRulesRuleFilterArrayOutput() GetSecurityMonitoringRulesRuleFilterArrayOutput
-	ToGetSecurityMonitoringRulesRuleFilterArrayOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleFilterArrayOutput
-}
-
-type GetSecurityMonitoringRulesRuleFilterArray []GetSecurityMonitoringRulesRuleFilterInput
-
-func (GetSecurityMonitoringRulesRuleFilterArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRuleFilter)(nil)).Elem()
-}
-
-func (i GetSecurityMonitoringRulesRuleFilterArray) ToGetSecurityMonitoringRulesRuleFilterArrayOutput() GetSecurityMonitoringRulesRuleFilterArrayOutput {
-	return i.ToGetSecurityMonitoringRulesRuleFilterArrayOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringRulesRuleFilterArray) ToGetSecurityMonitoringRulesRuleFilterArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleFilterArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleFilterArrayOutput)
-}
-
-type GetSecurityMonitoringRulesRuleFilterOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringRulesRuleFilterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleFilter)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringRulesRuleFilterOutput) ToGetSecurityMonitoringRulesRuleFilterOutput() GetSecurityMonitoringRulesRuleFilterOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleFilterOutput) ToGetSecurityMonitoringRulesRuleFilterOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleFilterOutput {
-	return o
-}
-
-// The type of filtering action.
-func (o GetSecurityMonitoringRulesRuleFilterOutput) Action() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleFilter) string { return v.Action }).(pulumi.StringOutput)
-}
-
-// Query for selecting logs to apply the filtering action.
-func (o GetSecurityMonitoringRulesRuleFilterOutput) Query() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleFilter) string { return v.Query }).(pulumi.StringOutput)
-}
-
-type GetSecurityMonitoringRulesRuleFilterArrayOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringRulesRuleFilterArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecurityMonitoringRulesRuleFilter)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringRulesRuleFilterArrayOutput) ToGetSecurityMonitoringRulesRuleFilterArrayOutput() GetSecurityMonitoringRulesRuleFilterArrayOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleFilterArrayOutput) ToGetSecurityMonitoringRulesRuleFilterArrayOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleFilterArrayOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleFilterArrayOutput) Index(i pulumi.IntInput) GetSecurityMonitoringRulesRuleFilterOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecurityMonitoringRulesRuleFilter {
-		return vs[0].([]GetSecurityMonitoringRulesRuleFilter)[vs[1].(int)]
-	}).(GetSecurityMonitoringRulesRuleFilterOutput)
-}
-
-type GetSecurityMonitoringRulesRuleOptions struct {
-	// Options for rules using the anomaly detection method.
-	AnomalyDetectionOptions *GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptions `pulumi:"anomalyDetectionOptions"`
-	// If true, signals in non-production environments have a lower severity than what is defined by the rule case, which can reduce noise. The decrement is applied when the environment tag of the signal starts with `staging`, `test`, or `dev`. Only available when the rule type is `logDetection`.
-	DecreaseCriticalityBasedOnEnv *bool `pulumi:"decreaseCriticalityBasedOnEnv"`
-	// The detection method.
-	DetectionMethod *string `pulumi:"detectionMethod"`
-	// A time window is specified to match when at least one of the cases matches true. This is a sliding window and evaluates in real time.
-	EvaluationWindow *int `pulumi:"evaluationWindow"`
-	// Options for rules using the impossible travel detection method.
-	ImpossibleTravelOptions *GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptions `pulumi:"impossibleTravelOptions"`
-	// Once a signal is generated, the signal will remain “open” if a case is matched at least once within this keep alive window (in seconds).
-	KeepAlive *int `pulumi:"keepAlive"`
-	// A signal will “close” regardless of the query being matched once the time exceeds the maximum duration (in seconds). This time is calculated from the first seen timestamp.
-	MaxSignalDuration *int `pulumi:"maxSignalDuration"`
-	// New value rules specific options.
-	NewValueOptions *GetSecurityMonitoringRulesRuleOptionsNewValueOptions `pulumi:"newValueOptions"`
-	// Options for rules using the sequence detection method.
-	SequenceDetectionOptions *GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions `pulumi:"sequenceDetectionOptions"`
-	// Options for rules using the third-party detection method.
-	ThirdPartyRuleOptions *GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptions `pulumi:"thirdPartyRuleOptions"`
-}
-
-// GetSecurityMonitoringRulesRuleOptionsInput is an input type that accepts GetSecurityMonitoringRulesRuleOptionsArgs and GetSecurityMonitoringRulesRuleOptionsOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleOptionsInput` via:
-//
-//	GetSecurityMonitoringRulesRuleOptionsArgs{...}
-type GetSecurityMonitoringRulesRuleOptionsInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringRulesRuleOptionsOutput() GetSecurityMonitoringRulesRuleOptionsOutput
-	ToGetSecurityMonitoringRulesRuleOptionsOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleOptionsOutput
-}
-
-type GetSecurityMonitoringRulesRuleOptionsArgs struct {
-	// Options for rules using the anomaly detection method.
-	AnomalyDetectionOptions GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrInput `pulumi:"anomalyDetectionOptions"`
-	// If true, signals in non-production environments have a lower severity than what is defined by the rule case, which can reduce noise. The decrement is applied when the environment tag of the signal starts with `staging`, `test`, or `dev`. Only available when the rule type is `logDetection`.
-	DecreaseCriticalityBasedOnEnv pulumi.BoolPtrInput `pulumi:"decreaseCriticalityBasedOnEnv"`
-	// The detection method.
-	DetectionMethod pulumi.StringPtrInput `pulumi:"detectionMethod"`
-	// A time window is specified to match when at least one of the cases matches true. This is a sliding window and evaluates in real time.
-	EvaluationWindow pulumi.IntPtrInput `pulumi:"evaluationWindow"`
-	// Options for rules using the impossible travel detection method.
-	ImpossibleTravelOptions GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrInput `pulumi:"impossibleTravelOptions"`
-	// Once a signal is generated, the signal will remain “open” if a case is matched at least once within this keep alive window (in seconds).
-	KeepAlive pulumi.IntPtrInput `pulumi:"keepAlive"`
-	// A signal will “close” regardless of the query being matched once the time exceeds the maximum duration (in seconds). This time is calculated from the first seen timestamp.
-	MaxSignalDuration pulumi.IntPtrInput `pulumi:"maxSignalDuration"`
-	// New value rules specific options.
-	NewValueOptions GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrInput `pulumi:"newValueOptions"`
-	// Options for rules using the sequence detection method.
-	SequenceDetectionOptions GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrInput `pulumi:"sequenceDetectionOptions"`
-	// Options for rules using the third-party detection method.
-	ThirdPartyRuleOptions GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrInput `pulumi:"thirdPartyRuleOptions"`
-}
-
-func (GetSecurityMonitoringRulesRuleOptionsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptions)(nil)).Elem()
-}
-
-func (i GetSecurityMonitoringRulesRuleOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsOutput() GetSecurityMonitoringRulesRuleOptionsOutput {
-	return i.ToGetSecurityMonitoringRulesRuleOptionsOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringRulesRuleOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsOutput)
-}
-
-func (i GetSecurityMonitoringRulesRuleOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsPtrOutput {
-	return i.ToGetSecurityMonitoringRulesRuleOptionsPtrOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringRulesRuleOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsOutput).ToGetSecurityMonitoringRulesRuleOptionsPtrOutputWithContext(ctx)
-}
-
-// GetSecurityMonitoringRulesRuleOptionsPtrInput is an input type that accepts GetSecurityMonitoringRulesRuleOptionsArgs, GetSecurityMonitoringRulesRuleOptionsPtr and GetSecurityMonitoringRulesRuleOptionsPtrOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleOptionsPtrInput` via:
-//
-//	        GetSecurityMonitoringRulesRuleOptionsArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetSecurityMonitoringRulesRuleOptionsPtrInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringRulesRuleOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsPtrOutput
-	ToGetSecurityMonitoringRulesRuleOptionsPtrOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleOptionsPtrOutput
-}
-
-type getSecurityMonitoringRulesRuleOptionsPtrType GetSecurityMonitoringRulesRuleOptionsArgs
-
-func GetSecurityMonitoringRulesRuleOptionsPtr(v *GetSecurityMonitoringRulesRuleOptionsArgs) GetSecurityMonitoringRulesRuleOptionsPtrInput {
-	return (*getSecurityMonitoringRulesRuleOptionsPtrType)(v)
-}
-
-func (*getSecurityMonitoringRulesRuleOptionsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetSecurityMonitoringRulesRuleOptions)(nil)).Elem()
-}
-
-func (i *getSecurityMonitoringRulesRuleOptionsPtrType) ToGetSecurityMonitoringRulesRuleOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsPtrOutput {
-	return i.ToGetSecurityMonitoringRulesRuleOptionsPtrOutputWithContext(context.Background())
-}
-
-func (i *getSecurityMonitoringRulesRuleOptionsPtrType) ToGetSecurityMonitoringRulesRuleOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsPtrOutput)
-}
-
-type GetSecurityMonitoringRulesRuleOptionsOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringRulesRuleOptionsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptions)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsOutput() GetSecurityMonitoringRulesRuleOptionsOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsPtrOutput {
-	return o.ToGetSecurityMonitoringRulesRuleOptionsPtrOutputWithContext(context.Background())
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetSecurityMonitoringRulesRuleOptions) *GetSecurityMonitoringRulesRuleOptions {
-		return &v
-	}).(GetSecurityMonitoringRulesRuleOptionsPtrOutput)
-}
-
-// Options for rules using the anomaly detection method.
-func (o GetSecurityMonitoringRulesRuleOptionsOutput) AnomalyDetectionOptions() GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptions) *GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptions {
-		return v.AnomalyDetectionOptions
-	}).(GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput)
-}
-
-// If true, signals in non-production environments have a lower severity than what is defined by the rule case, which can reduce noise. The decrement is applied when the environment tag of the signal starts with `staging`, `test`, or `dev`. Only available when the rule type is `logDetection`.
-func (o GetSecurityMonitoringRulesRuleOptionsOutput) DecreaseCriticalityBasedOnEnv() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptions) *bool { return v.DecreaseCriticalityBasedOnEnv }).(pulumi.BoolPtrOutput)
-}
-
-// The detection method.
-func (o GetSecurityMonitoringRulesRuleOptionsOutput) DetectionMethod() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptions) *string { return v.DetectionMethod }).(pulumi.StringPtrOutput)
-}
-
-// A time window is specified to match when at least one of the cases matches true. This is a sliding window and evaluates in real time.
-func (o GetSecurityMonitoringRulesRuleOptionsOutput) EvaluationWindow() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptions) *int { return v.EvaluationWindow }).(pulumi.IntPtrOutput)
-}
-
-// Options for rules using the impossible travel detection method.
-func (o GetSecurityMonitoringRulesRuleOptionsOutput) ImpossibleTravelOptions() GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptions) *GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptions {
-		return v.ImpossibleTravelOptions
-	}).(GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput)
-}
-
-// Once a signal is generated, the signal will remain “open” if a case is matched at least once within this keep alive window (in seconds).
-func (o GetSecurityMonitoringRulesRuleOptionsOutput) KeepAlive() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptions) *int { return v.KeepAlive }).(pulumi.IntPtrOutput)
-}
-
-// A signal will “close” regardless of the query being matched once the time exceeds the maximum duration (in seconds). This time is calculated from the first seen timestamp.
-func (o GetSecurityMonitoringRulesRuleOptionsOutput) MaxSignalDuration() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptions) *int { return v.MaxSignalDuration }).(pulumi.IntPtrOutput)
-}
-
-// New value rules specific options.
-func (o GetSecurityMonitoringRulesRuleOptionsOutput) NewValueOptions() GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptions) *GetSecurityMonitoringRulesRuleOptionsNewValueOptions {
-		return v.NewValueOptions
-	}).(GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput)
-}
-
-// Options for rules using the sequence detection method.
-func (o GetSecurityMonitoringRulesRuleOptionsOutput) SequenceDetectionOptions() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptions) *GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions {
-		return v.SequenceDetectionOptions
-	}).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput)
-}
-
-// Options for rules using the third-party detection method.
-func (o GetSecurityMonitoringRulesRuleOptionsOutput) ThirdPartyRuleOptions() GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptions) *GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptions {
-		return v.ThirdPartyRuleOptions
-	}).(GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput)
-}
-
-type GetSecurityMonitoringRulesRuleOptionsPtrOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringRulesRuleOptionsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetSecurityMonitoringRulesRuleOptions)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsPtrOutput) ToGetSecurityMonitoringRulesRuleOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsPtrOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsPtrOutput) ToGetSecurityMonitoringRulesRuleOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsPtrOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsPtrOutput) Elem() GetSecurityMonitoringRulesRuleOptionsOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptions) GetSecurityMonitoringRulesRuleOptions {
-		if v != nil {
-			return *v
-		}
-		var ret GetSecurityMonitoringRulesRuleOptions
-		return ret
-	}).(GetSecurityMonitoringRulesRuleOptionsOutput)
-}
-
-// Options for rules using the anomaly detection method.
-func (o GetSecurityMonitoringRulesRuleOptionsPtrOutput) AnomalyDetectionOptions() GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptions) *GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptions {
-		if v == nil {
-			return nil
-		}
-		return v.AnomalyDetectionOptions
-	}).(GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput)
-}
-
-// If true, signals in non-production environments have a lower severity than what is defined by the rule case, which can reduce noise. The decrement is applied when the environment tag of the signal starts with `staging`, `test`, or `dev`. Only available when the rule type is `logDetection`.
-func (o GetSecurityMonitoringRulesRuleOptionsPtrOutput) DecreaseCriticalityBasedOnEnv() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptions) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.DecreaseCriticalityBasedOnEnv
-	}).(pulumi.BoolPtrOutput)
-}
-
-// The detection method.
-func (o GetSecurityMonitoringRulesRuleOptionsPtrOutput) DetectionMethod() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptions) *string {
-		if v == nil {
-			return nil
-		}
-		return v.DetectionMethod
-	}).(pulumi.StringPtrOutput)
-}
-
-// A time window is specified to match when at least one of the cases matches true. This is a sliding window and evaluates in real time.
-func (o GetSecurityMonitoringRulesRuleOptionsPtrOutput) EvaluationWindow() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptions) *int {
-		if v == nil {
-			return nil
-		}
-		return v.EvaluationWindow
-	}).(pulumi.IntPtrOutput)
-}
-
-// Options for rules using the impossible travel detection method.
-func (o GetSecurityMonitoringRulesRuleOptionsPtrOutput) ImpossibleTravelOptions() GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptions) *GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptions {
-		if v == nil {
-			return nil
-		}
-		return v.ImpossibleTravelOptions
-	}).(GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput)
-}
-
-// Once a signal is generated, the signal will remain “open” if a case is matched at least once within this keep alive window (in seconds).
-func (o GetSecurityMonitoringRulesRuleOptionsPtrOutput) KeepAlive() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptions) *int {
-		if v == nil {
-			return nil
-		}
-		return v.KeepAlive
-	}).(pulumi.IntPtrOutput)
-}
-
-// A signal will “close” regardless of the query being matched once the time exceeds the maximum duration (in seconds). This time is calculated from the first seen timestamp.
-func (o GetSecurityMonitoringRulesRuleOptionsPtrOutput) MaxSignalDuration() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptions) *int {
-		if v == nil {
-			return nil
-		}
-		return v.MaxSignalDuration
-	}).(pulumi.IntPtrOutput)
-}
-
-// New value rules specific options.
-func (o GetSecurityMonitoringRulesRuleOptionsPtrOutput) NewValueOptions() GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptions) *GetSecurityMonitoringRulesRuleOptionsNewValueOptions {
-		if v == nil {
-			return nil
-		}
-		return v.NewValueOptions
-	}).(GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput)
-}
-
-// Options for rules using the sequence detection method.
-func (o GetSecurityMonitoringRulesRuleOptionsPtrOutput) SequenceDetectionOptions() GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptions) *GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptions {
-		if v == nil {
-			return nil
-		}
-		return v.SequenceDetectionOptions
-	}).(GetSecurityMonitoringRulesRuleOptionsSequenceDetectionOptionsPtrOutput)
-}
-
-// Options for rules using the third-party detection method.
-func (o GetSecurityMonitoringRulesRuleOptionsPtrOutput) ThirdPartyRuleOptions() GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptions) *GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptions {
-		if v == nil {
-			return nil
-		}
-		return v.ThirdPartyRuleOptions
-	}).(GetSecurityMonitoringRulesRuleOptionsThirdPartyRuleOptionsPtrOutput)
-}
-
-type GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptions struct {
-	// Duration in seconds of the time buckets used to aggregate events matched by the rule. Valid values are 300, 600, 900, 1800, 3600, 10800.
-	BucketDuration *int `pulumi:"bucketDuration"`
-	// An optional parameter that sets how permissive anomaly detection is. Higher values require higher deviations before triggering a signal. Valid values are 1, 2, 3, 4, 5.
-	DetectionTolerance *int `pulumi:"detectionTolerance"`
-	// When set to true, Datadog uses previous values that fall within the defined learning window to construct the baseline, enabling the system to establish an accurate baseline more rapidly rather than relying solely on gradual learning over time.
-	InstantaneousBaseline *bool `pulumi:"instantaneousBaseline"`
-	// Learning duration in hours. Anomaly detection waits for at least this amount of historical data before it starts evaluating. Valid values are 1, 6, 12, 24, 48, 168, 336.
-	LearningDuration *int `pulumi:"learningDuration"`
-	// An optional override baseline to apply while the rule is in the learning period. Must be greater than or equal to 0.
-	LearningPeriodBaseline *int `pulumi:"learningPeriodBaseline"`
-}
-
-// GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsInput is an input type that accepts GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsArgs and GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsInput` via:
-//
-//	GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsArgs{...}
-type GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutput() GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutput
-	ToGetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutput
-}
-
-type GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsArgs struct {
-	// Duration in seconds of the time buckets used to aggregate events matched by the rule. Valid values are 300, 600, 900, 1800, 3600, 10800.
-	BucketDuration pulumi.IntPtrInput `pulumi:"bucketDuration"`
-	// An optional parameter that sets how permissive anomaly detection is. Higher values require higher deviations before triggering a signal. Valid values are 1, 2, 3, 4, 5.
-	DetectionTolerance pulumi.IntPtrInput `pulumi:"detectionTolerance"`
-	// When set to true, Datadog uses previous values that fall within the defined learning window to construct the baseline, enabling the system to establish an accurate baseline more rapidly rather than relying solely on gradual learning over time.
-	InstantaneousBaseline pulumi.BoolPtrInput `pulumi:"instantaneousBaseline"`
-	// Learning duration in hours. Anomaly detection waits for at least this amount of historical data before it starts evaluating. Valid values are 1, 6, 12, 24, 48, 168, 336.
-	LearningDuration pulumi.IntPtrInput `pulumi:"learningDuration"`
-	// An optional override baseline to apply while the rule is in the learning period. Must be greater than or equal to 0.
-	LearningPeriodBaseline pulumi.IntPtrInput `pulumi:"learningPeriodBaseline"`
-}
-
-func (GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptions)(nil)).Elem()
-}
-
-func (i GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutput() GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutput {
-	return i.ToGetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutput)
-}
-
-func (i GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput {
-	return i.ToGetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutput).ToGetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutputWithContext(ctx)
-}
-
-// GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrInput is an input type that accepts GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsArgs, GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtr and GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrInput` via:
-//
-//	        GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput
-	ToGetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput
-}
-
-type getSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrType GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsArgs
-
-func GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtr(v *GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsArgs) GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrInput {
-	return (*getSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrType)(v)
-}
-
-func (*getSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptions)(nil)).Elem()
-}
-
-func (i *getSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrType) ToGetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput {
-	return i.ToGetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutputWithContext(context.Background())
-}
-
-func (i *getSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrType) ToGetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput)
-}
-
-type GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptions)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutput() GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput {
-	return o.ToGetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutputWithContext(context.Background())
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptions) *GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptions {
-		return &v
-	}).(GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput)
-}
-
-// Duration in seconds of the time buckets used to aggregate events matched by the rule. Valid values are 300, 600, 900, 1800, 3600, 10800.
-func (o GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutput) BucketDuration() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptions) *int { return v.BucketDuration }).(pulumi.IntPtrOutput)
-}
-
-// An optional parameter that sets how permissive anomaly detection is. Higher values require higher deviations before triggering a signal. Valid values are 1, 2, 3, 4, 5.
-func (o GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutput) DetectionTolerance() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptions) *int { return v.DetectionTolerance }).(pulumi.IntPtrOutput)
-}
-
-// When set to true, Datadog uses previous values that fall within the defined learning window to construct the baseline, enabling the system to establish an accurate baseline more rapidly rather than relying solely on gradual learning over time.
-func (o GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutput) InstantaneousBaseline() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptions) *bool {
-		return v.InstantaneousBaseline
-	}).(pulumi.BoolPtrOutput)
-}
-
-// Learning duration in hours. Anomaly detection waits for at least this amount of historical data before it starts evaluating. Valid values are 1, 6, 12, 24, 48, 168, 336.
-func (o GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutput) LearningDuration() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptions) *int { return v.LearningDuration }).(pulumi.IntPtrOutput)
-}
-
-// An optional override baseline to apply while the rule is in the learning period. Must be greater than or equal to 0.
-func (o GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutput) LearningPeriodBaseline() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptions) *int {
-		return v.LearningPeriodBaseline
-	}).(pulumi.IntPtrOutput)
-}
-
-type GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptions)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput) ToGetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput) ToGetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput) Elem() GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptions) GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptions {
-		if v != nil {
-			return *v
-		}
-		var ret GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptions
-		return ret
-	}).(GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutput)
-}
-
-// Duration in seconds of the time buckets used to aggregate events matched by the rule. Valid values are 300, 600, 900, 1800, 3600, 10800.
-func (o GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput) BucketDuration() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptions) *int {
-		if v == nil {
-			return nil
-		}
-		return v.BucketDuration
-	}).(pulumi.IntPtrOutput)
-}
-
-// An optional parameter that sets how permissive anomaly detection is. Higher values require higher deviations before triggering a signal. Valid values are 1, 2, 3, 4, 5.
-func (o GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput) DetectionTolerance() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptions) *int {
-		if v == nil {
-			return nil
-		}
-		return v.DetectionTolerance
-	}).(pulumi.IntPtrOutput)
-}
-
-// When set to true, Datadog uses previous values that fall within the defined learning window to construct the baseline, enabling the system to establish an accurate baseline more rapidly rather than relying solely on gradual learning over time.
-func (o GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput) InstantaneousBaseline() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptions) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.InstantaneousBaseline
-	}).(pulumi.BoolPtrOutput)
-}
-
-// Learning duration in hours. Anomaly detection waits for at least this amount of historical data before it starts evaluating. Valid values are 1, 6, 12, 24, 48, 168, 336.
-func (o GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput) LearningDuration() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptions) *int {
-		if v == nil {
-			return nil
-		}
-		return v.LearningDuration
-	}).(pulumi.IntPtrOutput)
-}
-
-// An optional override baseline to apply while the rule is in the learning period. Must be greater than or equal to 0.
-func (o GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput) LearningPeriodBaseline() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptions) *int {
-		if v == nil {
-			return nil
-		}
-		return v.LearningPeriodBaseline
-	}).(pulumi.IntPtrOutput)
-}
-
-type GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptions struct {
-	// If true, signals are suppressed for the first 24 hours. During that time, Datadog learns the user's regular access locations. This can be helpful to reduce noise and infer VPN usage or credentialed API access.
-	BaselineUserLocations *bool `pulumi:"baselineUserLocations"`
-	// The duration in days during which Datadog learns a user's access locations before generating signals. Only applicable when `baselineUserLocations` is `true`. Defaults to `1` if unset.
-	BaselineUserLocationsDuration int `pulumi:"baselineUserLocationsDuration"`
-}
-
-// GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsInput is an input type that accepts GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsArgs and GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsInput` via:
-//
-//	GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsArgs{...}
-type GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutput() GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutput
-	ToGetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutput
-}
-
-type GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsArgs struct {
-	// If true, signals are suppressed for the first 24 hours. During that time, Datadog learns the user's regular access locations. This can be helpful to reduce noise and infer VPN usage or credentialed API access.
-	BaselineUserLocations pulumi.BoolPtrInput `pulumi:"baselineUserLocations"`
-	// The duration in days during which Datadog learns a user's access locations before generating signals. Only applicable when `baselineUserLocations` is `true`. Defaults to `1` if unset.
-	BaselineUserLocationsDuration pulumi.IntInput `pulumi:"baselineUserLocationsDuration"`
-}
-
-func (GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptions)(nil)).Elem()
-}
-
-func (i GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutput() GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutput {
-	return i.ToGetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutput)
-}
-
-func (i GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput {
-	return i.ToGetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutput).ToGetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutputWithContext(ctx)
-}
-
-// GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrInput is an input type that accepts GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsArgs, GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtr and GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrInput` via:
-//
-//	        GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput
-	ToGetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput
-}
-
-type getSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrType GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsArgs
-
-func GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtr(v *GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsArgs) GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrInput {
-	return (*getSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrType)(v)
-}
-
-func (*getSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptions)(nil)).Elem()
-}
-
-func (i *getSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrType) ToGetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput {
-	return i.ToGetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutputWithContext(context.Background())
-}
-
-func (i *getSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrType) ToGetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput)
-}
-
-type GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptions)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutput() GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput {
-	return o.ToGetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutputWithContext(context.Background())
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptions) *GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptions {
-		return &v
-	}).(GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput)
-}
-
-// If true, signals are suppressed for the first 24 hours. During that time, Datadog learns the user's regular access locations. This can be helpful to reduce noise and infer VPN usage or credentialed API access.
-func (o GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutput) BaselineUserLocations() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptions) *bool {
-		return v.BaselineUserLocations
-	}).(pulumi.BoolPtrOutput)
-}
-
-// The duration in days during which Datadog learns a user's access locations before generating signals. Only applicable when `baselineUserLocations` is `true`. Defaults to `1` if unset.
-func (o GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutput) BaselineUserLocationsDuration() pulumi.IntOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptions) int {
-		return v.BaselineUserLocationsDuration
-	}).(pulumi.IntOutput)
-}
-
-type GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptions)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput) ToGetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput) ToGetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput) Elem() GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptions) GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptions {
-		if v != nil {
-			return *v
-		}
-		var ret GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptions
-		return ret
-	}).(GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutput)
-}
-
-// If true, signals are suppressed for the first 24 hours. During that time, Datadog learns the user's regular access locations. This can be helpful to reduce noise and infer VPN usage or credentialed API access.
-func (o GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput) BaselineUserLocations() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptions) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.BaselineUserLocations
-	}).(pulumi.BoolPtrOutput)
-}
-
-// The duration in days during which Datadog learns a user's access locations before generating signals. Only applicable when `baselineUserLocations` is `true`. Defaults to `1` if unset.
-func (o GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput) BaselineUserLocationsDuration() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptions) *int {
-		if v == nil {
-			return nil
-		}
-		return &v.BaselineUserLocationsDuration
-	}).(pulumi.IntPtrOutput)
-}
-
-type GetSecurityMonitoringRulesRuleOptionsNewValueOptions struct {
-	// The duration in days after which a learned value is forgotten. Accepted values are between 1 and 30.
-	ForgetAfter int `pulumi:"forgetAfter"`
-	// When set to true, Datadog uses previous values that fall within the defined learning window to construct the baseline, enabling the system to establish an accurate baseline more rapidly rather than relying solely on gradual learning over time.
-	InstantaneousBaseline *bool `pulumi:"instantaneousBaseline"`
-	// The duration in days during which values are learned, and after which signals will be generated for values that weren't learned. If set to 0, a signal will be generated for all new values after the first value is learned. Accepted values are between 0 and 30.
-	LearningDuration *int `pulumi:"learningDuration"`
-	// The learning method used to determine when signals should be generated for values that weren't learned.
-	LearningMethod *string `pulumi:"learningMethod"`
-	// A number of occurrences after which signals are generated for values that weren't learned.
-	LearningThreshold *int `pulumi:"learningThreshold"`
-}
-
-// GetSecurityMonitoringRulesRuleOptionsNewValueOptionsInput is an input type that accepts GetSecurityMonitoringRulesRuleOptionsNewValueOptionsArgs and GetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleOptionsNewValueOptionsInput` via:
-//
-//	GetSecurityMonitoringRulesRuleOptionsNewValueOptionsArgs{...}
-type GetSecurityMonitoringRulesRuleOptionsNewValueOptionsInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput() GetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput
-	ToGetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput
-}
-
-type GetSecurityMonitoringRulesRuleOptionsNewValueOptionsArgs struct {
-	// The duration in days after which a learned value is forgotten. Accepted values are between 1 and 30.
-	ForgetAfter pulumi.IntInput `pulumi:"forgetAfter"`
-	// When set to true, Datadog uses previous values that fall within the defined learning window to construct the baseline, enabling the system to establish an accurate baseline more rapidly rather than relying solely on gradual learning over time.
-	InstantaneousBaseline pulumi.BoolPtrInput `pulumi:"instantaneousBaseline"`
-	// The duration in days during which values are learned, and after which signals will be generated for values that weren't learned. If set to 0, a signal will be generated for all new values after the first value is learned. Accepted values are between 0 and 30.
-	LearningDuration pulumi.IntPtrInput `pulumi:"learningDuration"`
-	// The learning method used to determine when signals should be generated for values that weren't learned.
-	LearningMethod pulumi.StringPtrInput `pulumi:"learningMethod"`
-	// A number of occurrences after which signals are generated for values that weren't learned.
-	LearningThreshold pulumi.IntPtrInput `pulumi:"learningThreshold"`
-}
-
-func (GetSecurityMonitoringRulesRuleOptionsNewValueOptionsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsNewValueOptions)(nil)).Elem()
-}
-
-func (i GetSecurityMonitoringRulesRuleOptionsNewValueOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput() GetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput {
-	return i.ToGetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringRulesRuleOptionsNewValueOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput)
-}
-
-func (i GetSecurityMonitoringRulesRuleOptionsNewValueOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput {
-	return i.ToGetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutputWithContext(context.Background())
-}
-
-func (i GetSecurityMonitoringRulesRuleOptionsNewValueOptionsArgs) ToGetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput).ToGetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutputWithContext(ctx)
-}
-
-// GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrInput is an input type that accepts GetSecurityMonitoringRulesRuleOptionsNewValueOptionsArgs, GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtr and GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput values.
-// You can construct a concrete instance of `GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrInput` via:
-//
-//	        GetSecurityMonitoringRulesRuleOptionsNewValueOptionsArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrInput interface {
-	pulumi.Input
-
-	ToGetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput
-	ToGetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutputWithContext(context.Context) GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput
-}
-
-type getSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrType GetSecurityMonitoringRulesRuleOptionsNewValueOptionsArgs
-
-func GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtr(v *GetSecurityMonitoringRulesRuleOptionsNewValueOptionsArgs) GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrInput {
-	return (*getSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrType)(v)
-}
-
-func (*getSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetSecurityMonitoringRulesRuleOptionsNewValueOptions)(nil)).Elem()
-}
-
-func (i *getSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrType) ToGetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput {
-	return i.ToGetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutputWithContext(context.Background())
-}
-
-func (i *getSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrType) ToGetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput)
-}
-
-type GetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsNewValueOptions)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput() GetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput {
-	return o.ToGetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutputWithContext(context.Background())
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput) ToGetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetSecurityMonitoringRulesRuleOptionsNewValueOptions) *GetSecurityMonitoringRulesRuleOptionsNewValueOptions {
-		return &v
-	}).(GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput)
-}
-
-// The duration in days after which a learned value is forgotten. Accepted values are between 1 and 30.
-func (o GetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput) ForgetAfter() pulumi.IntOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsNewValueOptions) int { return v.ForgetAfter }).(pulumi.IntOutput)
-}
-
-// When set to true, Datadog uses previous values that fall within the defined learning window to construct the baseline, enabling the system to establish an accurate baseline more rapidly rather than relying solely on gradual learning over time.
-func (o GetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput) InstantaneousBaseline() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsNewValueOptions) *bool { return v.InstantaneousBaseline }).(pulumi.BoolPtrOutput)
-}
-
-// The duration in days during which values are learned, and after which signals will be generated for values that weren't learned. If set to 0, a signal will be generated for all new values after the first value is learned. Accepted values are between 0 and 30.
-func (o GetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput) LearningDuration() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsNewValueOptions) *int { return v.LearningDuration }).(pulumi.IntPtrOutput)
-}
-
-// The learning method used to determine when signals should be generated for values that weren't learned.
-func (o GetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput) LearningMethod() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsNewValueOptions) *string { return v.LearningMethod }).(pulumi.StringPtrOutput)
-}
-
-// A number of occurrences after which signals are generated for values that weren't learned.
-func (o GetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput) LearningThreshold() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetSecurityMonitoringRulesRuleOptionsNewValueOptions) *int { return v.LearningThreshold }).(pulumi.IntPtrOutput)
-}
-
-type GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput struct{ *pulumi.OutputState }
-
-func (GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetSecurityMonitoringRulesRuleOptionsNewValueOptions)(nil)).Elem()
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput) ToGetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput() GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput) ToGetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutputWithContext(ctx context.Context) GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput {
-	return o
-}
-
-func (o GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput) Elem() GetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptionsNewValueOptions) GetSecurityMonitoringRulesRuleOptionsNewValueOptions {
-		if v != nil {
-			return *v
-		}
-		var ret GetSecurityMonitoringRulesRuleOptionsNewValueOptions
-		return ret
-	}).(GetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput)
-}
-
-// The duration in days after which a learned value is forgotten. Accepted values are between 1 and 30.
-func (o GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput) ForgetAfter() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptionsNewValueOptions) *int {
-		if v == nil {
-			return nil
-		}
-		return &v.ForgetAfter
-	}).(pulumi.IntPtrOutput)
-}
-
-// When set to true, Datadog uses previous values that fall within the defined learning window to construct the baseline, enabling the system to establish an accurate baseline more rapidly rather than relying solely on gradual learning over time.
-func (o GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput) InstantaneousBaseline() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptionsNewValueOptions) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.InstantaneousBaseline
-	}).(pulumi.BoolPtrOutput)
-}
-
-// The duration in days during which values are learned, and after which signals will be generated for values that weren't learned. If set to 0, a signal will be generated for all new values after the first value is learned. Accepted values are between 0 and 30.
-func (o GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput) LearningDuration() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptionsNewValueOptions) *int {
-		if v == nil {
-			return nil
-		}
-		return v.LearningDuration
-	}).(pulumi.IntPtrOutput)
-}
-
-// The learning method used to determine when signals should be generated for values that weren't learned.
-func (o GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput) LearningMethod() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptionsNewValueOptions) *string {
-		if v == nil {
-			return nil
-		}
-		return v.LearningMethod
-	}).(pulumi.StringPtrOutput)
-}
-
-// A number of occurrences after which signals are generated for values that weren't learned.
-func (o GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput) LearningThreshold() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetSecurityMonitoringRulesRuleOptionsNewValueOptions) *int {
-		if v == nil {
-			return nil
-		}
-		return v.LearningThreshold
-	}).(pulumi.IntPtrOutput)
-}
-
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQueryInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestQueryEventQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestQueryEventQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQuerySloQueryInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestQuerySloQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestQuerySloQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestRumQueryInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestRumQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestRumQueryPtrInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestRumQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestSecurityQueryInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestSecurityQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestSecurityQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestStyleInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestStyleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetSunburstDefinitionRequestStylePtrInput)(nil)).Elem(), PowerpackWidgetSunburstDefinitionRequestStyleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionPtrInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionCustomLinkInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionCustomLinkArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionCustomLinkArrayInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionCustomLinkArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionEventInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionEventArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionEventArrayInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionEventArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionMarkerInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionMarkerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionMarkerArrayInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionMarkerArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionRequestArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestArrayInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionRequestArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestApmQueryInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionRequestApmQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionRequestApmQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestAuditQueryInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionRequestAuditQueryArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQueryInput)(nil)).Elem(), PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQueryArgs{})
@@ -82451,6 +83814,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*SecurityFindingsMuteRuleActionPtrInput)(nil)).Elem(), SecurityFindingsMuteRuleActionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SecurityFindingsMuteRuleRuleInput)(nil)).Elem(), SecurityFindingsMuteRuleRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SecurityFindingsMuteRuleRulePtrInput)(nil)).Elem(), SecurityFindingsMuteRuleRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityFindingsNotificationRuleAggregationInput)(nil)).Elem(), SecurityFindingsNotificationRuleAggregationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityFindingsNotificationRuleAggregationPtrInput)(nil)).Elem(), SecurityFindingsNotificationRuleAggregationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityFindingsNotificationRuleCreatedByInput)(nil)).Elem(), SecurityFindingsNotificationRuleCreatedByArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityFindingsNotificationRuleCreatedByPtrInput)(nil)).Elem(), SecurityFindingsNotificationRuleCreatedByArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityFindingsNotificationRuleModifiedByInput)(nil)).Elem(), SecurityFindingsNotificationRuleModifiedByArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityFindingsNotificationRuleModifiedByPtrInput)(nil)).Elem(), SecurityFindingsNotificationRuleModifiedByArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityFindingsNotificationRuleRoutingInput)(nil)).Elem(), SecurityFindingsNotificationRuleRoutingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityFindingsNotificationRuleRoutingPtrInput)(nil)).Elem(), SecurityFindingsNotificationRuleRoutingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityFindingsNotificationRuleRuleInput)(nil)).Elem(), SecurityFindingsNotificationRuleRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityFindingsNotificationRuleRulePtrInput)(nil)).Elem(), SecurityFindingsNotificationRuleRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SecurityFindingsSeverityModifierRuleActionInput)(nil)).Elem(), SecurityFindingsSeverityModifierRuleActionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SecurityFindingsSeverityModifierRuleActionPtrInput)(nil)).Elem(), SecurityFindingsSeverityModifierRuleActionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SecurityFindingsSeverityModifierRuleActionSetInput)(nil)).Elem(), SecurityFindingsSeverityModifierRuleActionSetArgs{})
@@ -82729,6 +84102,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TeamSyncSelectionStateInput)(nil)).Elem(), TeamSyncSelectionStateArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TeamSyncSelectionStateArrayInput)(nil)).Elem(), TeamSyncSelectionStateArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TeamSyncSelectionStateExternalIdInput)(nil)).Elem(), TeamSyncSelectionStateExternalIdArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryQuotaNotificationThresholdInput)(nil)).Elem(), TelemetryQuotaNotificationThresholdArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryQuotaNotificationThresholdArrayInput)(nil)).Elem(), TelemetryQuotaNotificationThresholdArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkflowAutomationRunAsInput)(nil)).Elem(), WorkflowAutomationRunAsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkflowAutomationRunAsPtrInput)(nil)).Elem(), WorkflowAutomationRunAsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetActionConnectionAnthropicInput)(nil)).Elem(), GetActionConnectionAnthropicArgs{})
@@ -82912,8 +84287,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAzureUcConfigActualBillConfigPtrInput)(nil)).Elem(), GetAzureUcConfigActualBillConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAzureUcConfigAmortizedBillConfigInput)(nil)).Elem(), GetAzureUcConfigAmortizedBillConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAzureUcConfigAmortizedBillConfigPtrInput)(nil)).Elem(), GetAzureUcConfigAmortizedBillConfigArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetCloudWorkloadSecurityAgentRulesAgentRuleInput)(nil)).Elem(), GetCloudWorkloadSecurityAgentRulesAgentRuleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetCloudWorkloadSecurityAgentRulesAgentRuleArrayInput)(nil)).Elem(), GetCloudWorkloadSecurityAgentRulesAgentRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCostBudgetBudgetLineInput)(nil)).Elem(), GetCostBudgetBudgetLineArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCostBudgetBudgetLineArrayInput)(nil)).Elem(), GetCostBudgetBudgetLineArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCostBudgetBudgetLineChildTagFilterInput)(nil)).Elem(), GetCostBudgetBudgetLineChildTagFilterArgs{})
@@ -82956,6 +84329,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomAllocationRuleStrategyBasedOnTimeseriesPtrInput)(nil)).Elem(), GetCustomAllocationRuleStrategyBasedOnTimeseriesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomAllocationRuleStrategyEvaluateGroupedByFilterInput)(nil)).Elem(), GetCustomAllocationRuleStrategyEvaluateGroupedByFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomAllocationRuleStrategyEvaluateGroupedByFilterArrayInput)(nil)).Elem(), GetCustomAllocationRuleStrategyEvaluateGroupedByFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFeatureFlagsFlagInput)(nil)).Elem(), GetFeatureFlagsFlagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFeatureFlagsFlagArrayInput)(nil)).Elem(), GetFeatureFlagsFlagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetAccessScopeFeaturesInput)(nil)).Elem(), GetFleetAccessScopeFeaturesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetAccessScopesScopeInput)(nil)).Elem(), GetFleetAccessScopesScopeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetAccessScopesScopeArrayInput)(nil)).Elem(), GetFleetAccessScopesScopeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetAccessScopesScopeFeaturesInput)(nil)).Elem(), GetFleetAccessScopesScopeFeaturesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetScheduleNotificationRuleInput)(nil)).Elem(), GetFleetScheduleNotificationRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetScheduleRuleInput)(nil)).Elem(), GetFleetScheduleRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetSchedulesScheduleInput)(nil)).Elem(), GetFleetSchedulesScheduleArgs{})
@@ -83006,90 +84385,72 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorsMonitorArrayInput)(nil)).Elem(), GetMonitorsMonitorArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOidcIdentityMappingClaimMatcherInput)(nil)).Elem(), GetOidcIdentityMappingClaimMatcherArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOidcIdentityMappingClaimMatcherArrayInput)(nil)).Elem(), GetOidcIdentityMappingClaimMatcherArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOidcIdentityMappingsOidcIdentityMappingInput)(nil)).Elem(), GetOidcIdentityMappingsOidcIdentityMappingArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOidcIdentityMappingsOidcIdentityMappingArrayInput)(nil)).Elem(), GetOidcIdentityMappingsOidcIdentityMappingArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherInput)(nil)).Elem(), GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayInput)(nil)).Elem(), GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOidcIntakeMappingClaimMatcherInput)(nil)).Elem(), GetOidcIntakeMappingClaimMatcherArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOidcIntakeMappingClaimMatcherArrayInput)(nil)).Elem(), GetOidcIntakeMappingClaimMatcherArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOidcIntakeMappingsOidcIntakeMappingInput)(nil)).Elem(), GetOidcIntakeMappingsOidcIntakeMappingArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOidcIntakeMappingsOidcIntakeMappingArrayInput)(nil)).Elem(), GetOidcIntakeMappingsOidcIntakeMappingArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherInput)(nil)).Elem(), GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayInput)(nil)).Elem(), GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOidcProviderRequiredClaimInput)(nil)).Elem(), GetOidcProviderRequiredClaimArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOidcProviderRequiredClaimArrayInput)(nil)).Elem(), GetOidcProviderRequiredClaimArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOidcProvidersOidcProviderInput)(nil)).Elem(), GetOidcProvidersOidcProviderArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOidcProvidersOidcProviderArrayInput)(nil)).Elem(), GetOidcProvidersOidcProviderArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOidcProvidersOidcProviderRequiredClaimInput)(nil)).Elem(), GetOidcProvidersOidcProviderRequiredClaimArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOidcProvidersOidcProviderRequiredClaimArrayInput)(nil)).Elem(), GetOidcProvidersOidcProviderRequiredClaimArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOrgGroupMembershipsMembershipInput)(nil)).Elem(), GetOrgGroupMembershipsMembershipArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOrgGroupMembershipsMembershipArrayInput)(nil)).Elem(), GetOrgGroupMembershipsMembershipArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOrgGroupPoliciesPolicyInput)(nil)).Elem(), GetOrgGroupPoliciesPolicyArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOrgGroupPoliciesPolicyArrayInput)(nil)).Elem(), GetOrgGroupPoliciesPolicyArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOrgGroupPolicyOverridesOverrideInput)(nil)).Elem(), GetOrgGroupPolicyOverridesOverrideArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOrgGroupPolicyOverridesOverrideArrayInput)(nil)).Elem(), GetOrgGroupPolicyOverridesOverrideArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOrgGroupsGroupInput)(nil)).Elem(), GetOrgGroupsGroupArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOrgGroupsGroupArrayInput)(nil)).Elem(), GetOrgGroupsGroupArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationSettingsSettingInput)(nil)).Elem(), GetOrganizationSettingsSettingArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationSettingsSettingArrayInput)(nil)).Elem(), GetOrganizationSettingsSettingArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationSettingsSettingSamlInput)(nil)).Elem(), GetOrganizationSettingsSettingSamlArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationSettingsSettingSamlArrayInput)(nil)).Elem(), GetOrganizationSettingsSettingSamlArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationSettingsSettingSamlAutocreateUsersDomainInput)(nil)).Elem(), GetOrganizationSettingsSettingSamlAutocreateUsersDomainArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayInput)(nil)).Elem(), GetOrganizationSettingsSettingSamlAutocreateUsersDomainArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationSettingsSettingSamlIdpInitiatedLoginInput)(nil)).Elem(), GetOrganizationSettingsSettingSamlIdpInitiatedLoginArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayInput)(nil)).Elem(), GetOrganizationSettingsSettingSamlIdpInitiatedLoginArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationSettingsSettingSamlStrictModeInput)(nil)).Elem(), GetOrganizationSettingsSettingSamlStrictModeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationSettingsSettingSamlStrictModeArrayInput)(nil)).Elem(), GetOrganizationSettingsSettingSamlStrictModeArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetReferenceTableFileMetadataInput)(nil)).Elem(), GetReferenceTableFileMetadataArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetReferenceTableFileMetadataPtrInput)(nil)).Elem(), GetReferenceTableFileMetadataArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetReferenceTableFileMetadataAccessDetailsInput)(nil)).Elem(), GetReferenceTableFileMetadataAccessDetailsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetReferenceTableFileMetadataAccessDetailsPtrInput)(nil)).Elem(), GetReferenceTableFileMetadataAccessDetailsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetReferenceTableFileMetadataAccessDetailsAwsDetailInput)(nil)).Elem(), GetReferenceTableFileMetadataAccessDetailsAwsDetailArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrInput)(nil)).Elem(), GetReferenceTableFileMetadataAccessDetailsAwsDetailArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetReferenceTableFileMetadataAccessDetailsAzureDetailInput)(nil)).Elem(), GetReferenceTableFileMetadataAccessDetailsAzureDetailArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrInput)(nil)).Elem(), GetReferenceTableFileMetadataAccessDetailsAzureDetailArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetReferenceTableFileMetadataAccessDetailsGcpDetailInput)(nil)).Elem(), GetReferenceTableFileMetadataAccessDetailsGcpDetailArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrInput)(nil)).Elem(), GetReferenceTableFileMetadataAccessDetailsGcpDetailArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetReferenceTableRowsRowInput)(nil)).Elem(), GetReferenceTableRowsRowArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetReferenceTableRowsRowArrayInput)(nil)).Elem(), GetReferenceTableRowsRowArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetReferenceTableSchemaInput)(nil)).Elem(), GetReferenceTableSchemaArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetReferenceTableSchemaPtrInput)(nil)).Elem(), GetReferenceTableSchemaArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetReferenceTableSchemaFieldInput)(nil)).Elem(), GetReferenceTableSchemaFieldArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetReferenceTableSchemaFieldArrayInput)(nil)).Elem(), GetReferenceTableSchemaFieldArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetRolePermissionsPermissionInput)(nil)).Elem(), GetRolePermissionsPermissionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetRolePermissionsPermissionArrayInput)(nil)).Elem(), GetRolePermissionsPermissionArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetRoleUsersRoleUserInput)(nil)).Elem(), GetRoleUsersRoleUserArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetRoleUsersRoleUserArrayInput)(nil)).Elem(), GetRoleUsersRoleUserArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetRolesRoleInput)(nil)).Elem(), GetRolesRoleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetRolesRoleArrayInput)(nil)).Elem(), GetRolesRoleArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetRumRetentionFiltersRetentionFilterInput)(nil)).Elem(), GetRumRetentionFiltersRetentionFilterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetRumRetentionFiltersRetentionFilterArrayInput)(nil)).Elem(), GetRumRetentionFiltersRetentionFilterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringCriticalAssetsCriticalAssetInput)(nil)).Elem(), GetSecurityMonitoringCriticalAssetsCriticalAssetArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringCriticalAssetsCriticalAssetArrayInput)(nil)).Elem(), GetSecurityMonitoringCriticalAssetsCriticalAssetArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringFiltersFilterInput)(nil)).Elem(), GetSecurityMonitoringFiltersFilterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringFiltersFilterArrayInput)(nil)).Elem(), GetSecurityMonitoringFiltersFilterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringFiltersFilterExclusionFilterInput)(nil)).Elem(), GetSecurityMonitoringFiltersFilterExclusionFilterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringFiltersFilterExclusionFilterArrayInput)(nil)).Elem(), GetSecurityMonitoringFiltersFilterExclusionFilterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleArrayInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleCalculatedFieldInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleCalculatedFieldArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleCalculatedFieldArrayInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleCalculatedFieldArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleCaseInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleCaseArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleCaseArrayInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleCaseArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleCaseActionInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleCaseActionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleCaseActionArrayInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleCaseActionArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleCaseActionOptionsInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleCaseActionOptionsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleCaseActionOptionsPtrInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleCaseActionOptionsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleFilterInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleFilterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleFilterArrayInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleFilterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsPtrInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsNewValueOptionsInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsNewValueOptionsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrInput)(nil)).Elem(), GetSecurityMonitoringRulesRuleOptionsNewValueOptionsArgs{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestQueryApmResourceStatsQueryPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestQueryCloudCostQueryPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryComputeArrayOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByArrayOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupByFieldsSortPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestQueryEventQueryGroupBySortPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestQueryEventQuerySearchPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestQueryMetricQueryPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestQueryProcessQueryPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestQuerySloQueryOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestQuerySloQueryPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestRumQueryOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestRumQueryPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestRumQueryComputeQueryPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestRumQueryGroupByArrayOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestRumQueryGroupBySortQueryPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestRumQueryMultiComputeArrayOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestSecurityQueryOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestSecurityQueryPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestSecurityQueryComputeQueryPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupByArrayOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestSecurityQueryGroupBySortQueryPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestSecurityQueryMultiComputeArrayOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestStyleOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetSunburstDefinitionRequestStylePtrOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionCustomLinkOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionCustomLinkArrayOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionEventOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionEventArrayOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionMarkerOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionMarkerArrayOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionRequestOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionRequestArrayOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionRequestApmQueryOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionRequestApmQueryPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionRequestApmQueryComputeQueryPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupByArrayOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionRequestApmQueryGroupBySortQueryPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeOutput{})
+	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionRequestApmQueryMultiComputeArrayOutput{})
 	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryOutput{})
 	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryPtrOutput{})
 	pulumi.RegisterOutputType(PowerpackWidgetTimeseriesDefinitionRequestAuditQueryComputeQueryOutput{})
@@ -83432,6 +84793,16 @@ func init() {
 	pulumi.RegisterOutputType(SecurityFindingsMuteRuleActionPtrOutput{})
 	pulumi.RegisterOutputType(SecurityFindingsMuteRuleRuleOutput{})
 	pulumi.RegisterOutputType(SecurityFindingsMuteRuleRulePtrOutput{})
+	pulumi.RegisterOutputType(SecurityFindingsNotificationRuleAggregationOutput{})
+	pulumi.RegisterOutputType(SecurityFindingsNotificationRuleAggregationPtrOutput{})
+	pulumi.RegisterOutputType(SecurityFindingsNotificationRuleCreatedByOutput{})
+	pulumi.RegisterOutputType(SecurityFindingsNotificationRuleCreatedByPtrOutput{})
+	pulumi.RegisterOutputType(SecurityFindingsNotificationRuleModifiedByOutput{})
+	pulumi.RegisterOutputType(SecurityFindingsNotificationRuleModifiedByPtrOutput{})
+	pulumi.RegisterOutputType(SecurityFindingsNotificationRuleRoutingOutput{})
+	pulumi.RegisterOutputType(SecurityFindingsNotificationRuleRoutingPtrOutput{})
+	pulumi.RegisterOutputType(SecurityFindingsNotificationRuleRuleOutput{})
+	pulumi.RegisterOutputType(SecurityFindingsNotificationRuleRulePtrOutput{})
 	pulumi.RegisterOutputType(SecurityFindingsSeverityModifierRuleActionOutput{})
 	pulumi.RegisterOutputType(SecurityFindingsSeverityModifierRuleActionPtrOutput{})
 	pulumi.RegisterOutputType(SecurityFindingsSeverityModifierRuleActionSetOutput{})
@@ -83710,6 +85081,8 @@ func init() {
 	pulumi.RegisterOutputType(TeamSyncSelectionStateOutput{})
 	pulumi.RegisterOutputType(TeamSyncSelectionStateArrayOutput{})
 	pulumi.RegisterOutputType(TeamSyncSelectionStateExternalIdOutput{})
+	pulumi.RegisterOutputType(TelemetryQuotaNotificationThresholdOutput{})
+	pulumi.RegisterOutputType(TelemetryQuotaNotificationThresholdArrayOutput{})
 	pulumi.RegisterOutputType(WorkflowAutomationRunAsOutput{})
 	pulumi.RegisterOutputType(WorkflowAutomationRunAsPtrOutput{})
 	pulumi.RegisterOutputType(GetActionConnectionAnthropicOutput{})
@@ -83893,8 +85266,6 @@ func init() {
 	pulumi.RegisterOutputType(GetAzureUcConfigActualBillConfigPtrOutput{})
 	pulumi.RegisterOutputType(GetAzureUcConfigAmortizedBillConfigOutput{})
 	pulumi.RegisterOutputType(GetAzureUcConfigAmortizedBillConfigPtrOutput{})
-	pulumi.RegisterOutputType(GetCloudWorkloadSecurityAgentRulesAgentRuleOutput{})
-	pulumi.RegisterOutputType(GetCloudWorkloadSecurityAgentRulesAgentRuleArrayOutput{})
 	pulumi.RegisterOutputType(GetCostBudgetBudgetLineOutput{})
 	pulumi.RegisterOutputType(GetCostBudgetBudgetLineArrayOutput{})
 	pulumi.RegisterOutputType(GetCostBudgetBudgetLineChildTagFilterOutput{})
@@ -83937,6 +85308,12 @@ func init() {
 	pulumi.RegisterOutputType(GetCustomAllocationRuleStrategyBasedOnTimeseriesPtrOutput{})
 	pulumi.RegisterOutputType(GetCustomAllocationRuleStrategyEvaluateGroupedByFilterOutput{})
 	pulumi.RegisterOutputType(GetCustomAllocationRuleStrategyEvaluateGroupedByFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetFeatureFlagsFlagOutput{})
+	pulumi.RegisterOutputType(GetFeatureFlagsFlagArrayOutput{})
+	pulumi.RegisterOutputType(GetFleetAccessScopeFeaturesOutput{})
+	pulumi.RegisterOutputType(GetFleetAccessScopesScopeOutput{})
+	pulumi.RegisterOutputType(GetFleetAccessScopesScopeArrayOutput{})
+	pulumi.RegisterOutputType(GetFleetAccessScopesScopeFeaturesOutput{})
 	pulumi.RegisterOutputType(GetFleetScheduleNotificationRuleOutput{})
 	pulumi.RegisterOutputType(GetFleetScheduleRuleOutput{})
 	pulumi.RegisterOutputType(GetFleetSchedulesScheduleOutput{})
@@ -83987,88 +85364,4 @@ func init() {
 	pulumi.RegisterOutputType(GetMonitorsMonitorArrayOutput{})
 	pulumi.RegisterOutputType(GetOidcIdentityMappingClaimMatcherOutput{})
 	pulumi.RegisterOutputType(GetOidcIdentityMappingClaimMatcherArrayOutput{})
-	pulumi.RegisterOutputType(GetOidcIdentityMappingsOidcIdentityMappingOutput{})
-	pulumi.RegisterOutputType(GetOidcIdentityMappingsOidcIdentityMappingArrayOutput{})
-	pulumi.RegisterOutputType(GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherOutput{})
-	pulumi.RegisterOutputType(GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherArrayOutput{})
-	pulumi.RegisterOutputType(GetOidcIntakeMappingClaimMatcherOutput{})
-	pulumi.RegisterOutputType(GetOidcIntakeMappingClaimMatcherArrayOutput{})
-	pulumi.RegisterOutputType(GetOidcIntakeMappingsOidcIntakeMappingOutput{})
-	pulumi.RegisterOutputType(GetOidcIntakeMappingsOidcIntakeMappingArrayOutput{})
-	pulumi.RegisterOutputType(GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherOutput{})
-	pulumi.RegisterOutputType(GetOidcIntakeMappingsOidcIntakeMappingClaimMatcherArrayOutput{})
-	pulumi.RegisterOutputType(GetOidcProviderRequiredClaimOutput{})
-	pulumi.RegisterOutputType(GetOidcProviderRequiredClaimArrayOutput{})
-	pulumi.RegisterOutputType(GetOidcProvidersOidcProviderOutput{})
-	pulumi.RegisterOutputType(GetOidcProvidersOidcProviderArrayOutput{})
-	pulumi.RegisterOutputType(GetOidcProvidersOidcProviderRequiredClaimOutput{})
-	pulumi.RegisterOutputType(GetOidcProvidersOidcProviderRequiredClaimArrayOutput{})
-	pulumi.RegisterOutputType(GetOrgGroupMembershipsMembershipOutput{})
-	pulumi.RegisterOutputType(GetOrgGroupMembershipsMembershipArrayOutput{})
-	pulumi.RegisterOutputType(GetOrgGroupPoliciesPolicyOutput{})
-	pulumi.RegisterOutputType(GetOrgGroupPoliciesPolicyArrayOutput{})
-	pulumi.RegisterOutputType(GetOrgGroupPolicyOverridesOverrideOutput{})
-	pulumi.RegisterOutputType(GetOrgGroupPolicyOverridesOverrideArrayOutput{})
-	pulumi.RegisterOutputType(GetOrgGroupsGroupOutput{})
-	pulumi.RegisterOutputType(GetOrgGroupsGroupArrayOutput{})
-	pulumi.RegisterOutputType(GetOrganizationSettingsSettingOutput{})
-	pulumi.RegisterOutputType(GetOrganizationSettingsSettingArrayOutput{})
-	pulumi.RegisterOutputType(GetOrganizationSettingsSettingSamlOutput{})
-	pulumi.RegisterOutputType(GetOrganizationSettingsSettingSamlArrayOutput{})
-	pulumi.RegisterOutputType(GetOrganizationSettingsSettingSamlAutocreateUsersDomainOutput{})
-	pulumi.RegisterOutputType(GetOrganizationSettingsSettingSamlAutocreateUsersDomainArrayOutput{})
-	pulumi.RegisterOutputType(GetOrganizationSettingsSettingSamlIdpInitiatedLoginOutput{})
-	pulumi.RegisterOutputType(GetOrganizationSettingsSettingSamlIdpInitiatedLoginArrayOutput{})
-	pulumi.RegisterOutputType(GetOrganizationSettingsSettingSamlStrictModeOutput{})
-	pulumi.RegisterOutputType(GetOrganizationSettingsSettingSamlStrictModeArrayOutput{})
-	pulumi.RegisterOutputType(GetReferenceTableFileMetadataOutput{})
-	pulumi.RegisterOutputType(GetReferenceTableFileMetadataPtrOutput{})
-	pulumi.RegisterOutputType(GetReferenceTableFileMetadataAccessDetailsOutput{})
-	pulumi.RegisterOutputType(GetReferenceTableFileMetadataAccessDetailsPtrOutput{})
-	pulumi.RegisterOutputType(GetReferenceTableFileMetadataAccessDetailsAwsDetailOutput{})
-	pulumi.RegisterOutputType(GetReferenceTableFileMetadataAccessDetailsAwsDetailPtrOutput{})
-	pulumi.RegisterOutputType(GetReferenceTableFileMetadataAccessDetailsAzureDetailOutput{})
-	pulumi.RegisterOutputType(GetReferenceTableFileMetadataAccessDetailsAzureDetailPtrOutput{})
-	pulumi.RegisterOutputType(GetReferenceTableFileMetadataAccessDetailsGcpDetailOutput{})
-	pulumi.RegisterOutputType(GetReferenceTableFileMetadataAccessDetailsGcpDetailPtrOutput{})
-	pulumi.RegisterOutputType(GetReferenceTableRowsRowOutput{})
-	pulumi.RegisterOutputType(GetReferenceTableRowsRowArrayOutput{})
-	pulumi.RegisterOutputType(GetReferenceTableSchemaOutput{})
-	pulumi.RegisterOutputType(GetReferenceTableSchemaPtrOutput{})
-	pulumi.RegisterOutputType(GetReferenceTableSchemaFieldOutput{})
-	pulumi.RegisterOutputType(GetReferenceTableSchemaFieldArrayOutput{})
-	pulumi.RegisterOutputType(GetRolePermissionsPermissionOutput{})
-	pulumi.RegisterOutputType(GetRolePermissionsPermissionArrayOutput{})
-	pulumi.RegisterOutputType(GetRoleUsersRoleUserOutput{})
-	pulumi.RegisterOutputType(GetRoleUsersRoleUserArrayOutput{})
-	pulumi.RegisterOutputType(GetRolesRoleOutput{})
-	pulumi.RegisterOutputType(GetRolesRoleArrayOutput{})
-	pulumi.RegisterOutputType(GetRumRetentionFiltersRetentionFilterOutput{})
-	pulumi.RegisterOutputType(GetRumRetentionFiltersRetentionFilterArrayOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringCriticalAssetsCriticalAssetOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringCriticalAssetsCriticalAssetArrayOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringFiltersFilterOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringFiltersFilterArrayOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringFiltersFilterExclusionFilterOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringFiltersFilterExclusionFilterArrayOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleArrayOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleCalculatedFieldOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleCalculatedFieldArrayOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleCaseOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleCaseArrayOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleCaseActionOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleCaseActionArrayOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleCaseActionOptionsOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleCaseActionOptionsPtrOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleFilterOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleFilterArrayOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsPtrOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsAnomalyDetectionOptionsPtrOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsImpossibleTravelOptionsPtrOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsNewValueOptionsOutput{})
-	pulumi.RegisterOutputType(GetSecurityMonitoringRulesRuleOptionsNewValueOptionsPtrOutput{})
 }

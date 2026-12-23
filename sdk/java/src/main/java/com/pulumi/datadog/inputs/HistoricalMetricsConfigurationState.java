@@ -16,6 +16,21 @@ public final class HistoricalMetricsConfigurationState extends com.pulumi.resour
     public static final HistoricalMetricsConfigurationState Empty = new HistoricalMetricsConfigurationState();
 
     /**
+     * Timestamp when historical metrics ingestion was enabled for the metric.
+     * 
+     */
+    @Import(name="createdAt")
+    private @Nullable Output<String> createdAt;
+
+    /**
+     * @return Timestamp when historical metrics ingestion was enabled for the metric.
+     * 
+     */
+    public Optional<Output<String>> createdAt() {
+        return Optional.ofNullable(this.createdAt);
+    }
+
+    /**
      * Caller-assigned name sent as the create ID. Changing this value replaces the resource. After import, configure the canonical API ID as the name to avoid replacement. String length must be at least 1.
      * 
      */
@@ -33,6 +48,7 @@ public final class HistoricalMetricsConfigurationState extends com.pulumi.resour
     private HistoricalMetricsConfigurationState() {}
 
     private HistoricalMetricsConfigurationState(HistoricalMetricsConfigurationState $) {
+        this.createdAt = $.createdAt;
         this.name = $.name;
     }
 
@@ -52,6 +68,27 @@ public final class HistoricalMetricsConfigurationState extends com.pulumi.resour
 
         public Builder(HistoricalMetricsConfigurationState defaults) {
             $ = new HistoricalMetricsConfigurationState(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param createdAt Timestamp when historical metrics ingestion was enabled for the metric.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder createdAt(@Nullable Output<String> createdAt) {
+            $.createdAt = createdAt;
+            return this;
+        }
+
+        /**
+         * @param createdAt Timestamp when historical metrics ingestion was enabled for the metric.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder createdAt(String createdAt) {
+            return createdAt(Output.of(createdAt));
         }
 
         /**

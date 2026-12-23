@@ -32,14 +32,14 @@ public final class SecurityFindingsSeverityModifierRuleActionShiftArgs extends c
     }
 
     /**
-     * The direction in which to shift the severity of matched findings by one rank. Valid values are `upOne`, `downOne`.
+     * The direction in which to shift the severity of matched findings by one rank. Shifting down stops at the lowest severity available for the finding type. Valid values are `upOne`, `downOne`.
      * 
      */
     @Import(name="severityDelta", required=true)
     private Output<String> severityDelta;
 
     /**
-     * @return The direction in which to shift the severity of matched findings by one rank. Valid values are `upOne`, `downOne`.
+     * @return The direction in which to shift the severity of matched findings by one rank. Shifting down stops at the lowest severity available for the finding type. Valid values are `upOne`, `downOne`.
      * 
      */
     public Output<String> severityDelta() {
@@ -93,7 +93,7 @@ public final class SecurityFindingsSeverityModifierRuleActionShiftArgs extends c
         }
 
         /**
-         * @param severityDelta The direction in which to shift the severity of matched findings by one rank. Valid values are `upOne`, `downOne`.
+         * @param severityDelta The direction in which to shift the severity of matched findings by one rank. Shifting down stops at the lowest severity available for the finding type. Valid values are `upOne`, `downOne`.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class SecurityFindingsSeverityModifierRuleActionShiftArgs extends c
         }
 
         /**
-         * @param severityDelta The direction in which to shift the severity of matched findings by one rank. Valid values are `upOne`, `downOne`.
+         * @param severityDelta The direction in which to shift the severity of matched findings by one rank. Shifting down stops at the lowest severity available for the finding type. Valid values are `upOne`, `downOne`.
          * 
          * @return builder
          * 

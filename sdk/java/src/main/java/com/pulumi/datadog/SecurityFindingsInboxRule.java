@@ -17,7 +17,7 @@ import java.lang.String;
 import javax.annotation.Nullable;
 
 /**
- * Provides a Datadog security findings automation inbox rule resource. This can be used to create and manage inbox rules that push matching security findings into the Security Inbox triage view. Use the `datadog.SecurityFindingsInboxRulesOrder` resource to manage the evaluation order of inbox rules.
+ * Provides a Datadog security findings automation inbox rule resource. This can be used to create and manage inbox rules that push matching security findings into the Security Inbox triage view. Use the `datadog.SecurityFindingsInboxRulesOrder` resource to manage the evaluation order of inbox rules. The rule applies immediately to new findings; existing findings can take up to two hours to update. Deleting the resource removes the findings the rule added from the Security Inbox, unless another inbox rule matches them. To stop a rule without deleting it, set `enabled` to `false`. An organization can have at most 1,000 inbox rules; creating more fails with a `422` error.
  * 
  * ## Example Usage
  * 
@@ -89,14 +89,14 @@ public class SecurityFindingsInboxRule extends com.pulumi.resources.CustomResour
         return this.action;
     }
     /**
-     * Whether the inbox rule is enabled. Defaults to `true`.
+     * Whether the inbox rule is enabled. Defaults to `true`. Defaults to `true`.
      * 
      */
     @Export(name="enabled", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> enabled;
 
     /**
-     * @return Whether the inbox rule is enabled. Defaults to `true`.
+     * @return Whether the inbox rule is enabled. Defaults to `true`. Defaults to `true`.
      * 
      */
     public Output<Boolean> enabled() {

@@ -14,7 +14,7 @@ namespace Pulumi.Datadog.Outputs
     public sealed class SecurityFindingsDueDateRuleAction
     {
         /// <summary>
-        /// A list of severity-to-due-date mappings. Each severity may appear at most once.
+        /// A list of severity-to-due-date mappings. Each severity may appear at most once. The rule only matches findings whose severity is listed here.
         /// </summary>
         public readonly ImmutableArray<Outputs.SecurityFindingsDueDateRuleActionDueDaysPerSeverity> DueDaysPerSeverities;
         /// <summary>

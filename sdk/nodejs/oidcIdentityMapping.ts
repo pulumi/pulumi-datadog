@@ -61,6 +61,14 @@ export class OidcIdentityMapping extends pulumi.CustomResource {
      */
     declare public readonly claimMatchers: pulumi.Output<outputs.OidcIdentityMappingClaimMatcher[]>;
     /**
+     * Time the configuration was created.
+     */
+    declare public /*out*/ readonly createdAt: pulumi.Output<string>;
+    /**
+     * UUID of the user who created the configuration.
+     */
+    declare public /*out*/ readonly createdBy: pulumi.Output<string>;
+    /**
      * Legacy glob pattern matched against the provider identity claim. Supply this or claim*matchers, but not both. Prefer claim*matchers with exact mode for a single Kubernetes service account.
      */
     declare public readonly identityPattern: pulumi.Output<string>;
@@ -85,6 +93,8 @@ export class OidcIdentityMapping extends pulumi.CustomResource {
             resourceInputs["accountIdentifier"] = state?.accountIdentifier;
             resourceInputs["accountUuid"] = state?.accountUuid;
             resourceInputs["claimMatchers"] = state?.claimMatchers;
+            resourceInputs["createdAt"] = state?.createdAt;
+            resourceInputs["createdBy"] = state?.createdBy;
             resourceInputs["identityPattern"] = state?.identityPattern;
             resourceInputs["providerId"] = state?.providerId;
         } else {
@@ -100,6 +110,8 @@ export class OidcIdentityMapping extends pulumi.CustomResource {
             resourceInputs["identityPattern"] = args?.identityPattern;
             resourceInputs["providerId"] = args?.providerId;
             resourceInputs["accountIdentifier"] = undefined /*out*/;
+            resourceInputs["createdAt"] = undefined /*out*/;
+            resourceInputs["createdBy"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(OidcIdentityMapping.__pulumiType, name, resourceInputs, opts);
@@ -122,6 +134,14 @@ export interface OidcIdentityMappingState {
      * Every claim condition must match. Supply claim*matchers or identity*pattern, but not both.
      */
     claimMatchers?: pulumi.Input<pulumi.Input<inputs.OidcIdentityMappingClaimMatcher>[] | undefined>;
+    /**
+     * Time the configuration was created.
+     */
+    createdAt?: pulumi.Input<string | undefined>;
+    /**
+     * UUID of the user who created the configuration.
+     */
+    createdBy?: pulumi.Input<string | undefined>;
     /**
      * Legacy glob pattern matched against the provider identity claim. Supply this or claim*matchers, but not both. Prefer claim*matchers with exact mode for a single Kubernetes service account.
      */

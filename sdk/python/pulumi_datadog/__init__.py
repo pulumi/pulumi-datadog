@@ -35,7 +35,6 @@ from .azure_uc_config import *
 from .child_organization import *
 from .cloud_configuration_rule import *
 from .cloud_inventory_sync_config import *
-from .cloud_workload_security_agent_rule import *
 from .compliance_custom_framework import *
 from .compliance_resource_evaluation_filter import *
 from .cost_budget import *
@@ -56,6 +55,11 @@ from .derived_metric import *
 from .domain_allowlist import *
 from .downtime import *
 from .downtime_schedule import *
+from .event_pipeline import *
+from .event_pipeline_order import *
+from .feature_flag import *
+from .feature_flag_environment import *
+from .fleet_access_scope import *
 from .fleet_schedule import *
 from .gcp_uc_config import *
 from .get_action_connection import *
@@ -64,7 +68,6 @@ from .get_apm_retention_filters_order import *
 from .get_app_builder_app import *
 from .get_aws_cur_config import *
 from .get_azure_uc_config import *
-from .get_cloud_workload_security_agent_rules import *
 from .get_cost_budget import *
 from .get_cost_custom_forecast import *
 from .get_csm_threats_agent_rules import *
@@ -75,6 +78,10 @@ from .get_dashboard import *
 from .get_dashboard_list import *
 from .get_datastore import *
 from .get_datastore_item import *
+from .get_feature_flag import *
+from .get_feature_flags import *
+from .get_fleet_access_scope import *
+from .get_fleet_access_scopes import *
 from .get_fleet_schedule import *
 from .get_fleet_schedules import *
 from .get_gcp_uc_config import *
@@ -116,6 +123,7 @@ from .get_role_users import *
 from .get_roles import *
 from .get_rum_application import *
 from .get_rum_retention_filters import *
+from .get_security_findings_notification_rule import *
 from .get_security_monitoring_critical_asset import *
 from .get_security_monitoring_critical_assets import *
 from .get_security_monitoring_filters import *
@@ -208,6 +216,9 @@ from .rum_retention_filters_order import *
 from .rum_retention_quota import *
 from .saml_idp_metadata import *
 from .secure_embed_dashboard import *
+from .security_analyst_global_knowledge import *
+from .security_analyst_situational_knowledge import *
+from .security_analyst_skill import *
 from .security_findings_default_inbox_rule import *
 from .security_findings_due_date_rule import *
 from .security_findings_due_date_rules_order import *
@@ -215,6 +226,7 @@ from .security_findings_inbox_rule import *
 from .security_findings_inbox_rules_order import *
 from .security_findings_mute_rule import *
 from .security_findings_mute_rules_order import *
+from .security_findings_notification_rule import *
 from .security_findings_severity_modifier_rule import *
 from .security_findings_severity_modifier_rules_order import *
 from .security_findings_ticket_creation_rule import *
@@ -261,6 +273,7 @@ from .team_membership import *
 from .team_notification_rule import *
 from .team_permission_setting import *
 from .team_sync import *
+from .telemetry_quota import *
 from .usage_quota import *
 from .user import *
 from .user_role import *
@@ -741,14 +754,6 @@ _utilities.register(
  },
  {
   "pkg": "datadog",
-  "mod": "index/cloudWorkloadSecurityAgentRule",
-  "fqn": "pulumi_datadog",
-  "classes": {
-   "datadog:index/cloudWorkloadSecurityAgentRule:CloudWorkloadSecurityAgentRule": "CloudWorkloadSecurityAgentRule"
-  }
- },
- {
-  "pkg": "datadog",
   "mod": "index/complianceCustomFramework",
   "fqn": "pulumi_datadog",
   "classes": {
@@ -905,6 +910,46 @@ _utilities.register(
   "fqn": "pulumi_datadog",
   "classes": {
    "datadog:index/downtimeSchedule:DowntimeSchedule": "DowntimeSchedule"
+  }
+ },
+ {
+  "pkg": "datadog",
+  "mod": "index/eventPipeline",
+  "fqn": "pulumi_datadog",
+  "classes": {
+   "datadog:index/eventPipeline:EventPipeline": "EventPipeline"
+  }
+ },
+ {
+  "pkg": "datadog",
+  "mod": "index/eventPipelineOrder",
+  "fqn": "pulumi_datadog",
+  "classes": {
+   "datadog:index/eventPipelineOrder:EventPipelineOrder": "EventPipelineOrder"
+  }
+ },
+ {
+  "pkg": "datadog",
+  "mod": "index/featureFlag",
+  "fqn": "pulumi_datadog",
+  "classes": {
+   "datadog:index/featureFlag:FeatureFlag": "FeatureFlag"
+  }
+ },
+ {
+  "pkg": "datadog",
+  "mod": "index/featureFlagEnvironment",
+  "fqn": "pulumi_datadog",
+  "classes": {
+   "datadog:index/featureFlagEnvironment:FeatureFlagEnvironment": "FeatureFlagEnvironment"
+  }
+ },
+ {
+  "pkg": "datadog",
+  "mod": "index/fleetAccessScope",
+  "fqn": "pulumi_datadog",
+  "classes": {
+   "datadog:index/fleetAccessScope:FleetAccessScope": "FleetAccessScope"
   }
  },
  {
@@ -1397,6 +1442,30 @@ _utilities.register(
  },
  {
   "pkg": "datadog",
+  "mod": "index/securityAnalystGlobalKnowledge",
+  "fqn": "pulumi_datadog",
+  "classes": {
+   "datadog:index/securityAnalystGlobalKnowledge:SecurityAnalystGlobalKnowledge": "SecurityAnalystGlobalKnowledge"
+  }
+ },
+ {
+  "pkg": "datadog",
+  "mod": "index/securityAnalystSituationalKnowledge",
+  "fqn": "pulumi_datadog",
+  "classes": {
+   "datadog:index/securityAnalystSituationalKnowledge:SecurityAnalystSituationalKnowledge": "SecurityAnalystSituationalKnowledge"
+  }
+ },
+ {
+  "pkg": "datadog",
+  "mod": "index/securityAnalystSkill",
+  "fqn": "pulumi_datadog",
+  "classes": {
+   "datadog:index/securityAnalystSkill:SecurityAnalystSkill": "SecurityAnalystSkill"
+  }
+ },
+ {
+  "pkg": "datadog",
   "mod": "index/securityFindingsDefaultInboxRule",
   "fqn": "pulumi_datadog",
   "classes": {
@@ -1449,6 +1518,14 @@ _utilities.register(
   "fqn": "pulumi_datadog",
   "classes": {
    "datadog:index/securityFindingsMuteRulesOrder:SecurityFindingsMuteRulesOrder": "SecurityFindingsMuteRulesOrder"
+  }
+ },
+ {
+  "pkg": "datadog",
+  "mod": "index/securityFindingsNotificationRule",
+  "fqn": "pulumi_datadog",
+  "classes": {
+   "datadog:index/securityFindingsNotificationRule:SecurityFindingsNotificationRule": "SecurityFindingsNotificationRule"
   }
  },
  {
@@ -1821,6 +1898,14 @@ _utilities.register(
  },
  {
   "pkg": "datadog",
+  "mod": "index/telemetryQuota",
+  "fqn": "pulumi_datadog",
+  "classes": {
+   "datadog:index/telemetryQuota:TelemetryQuota": "TelemetryQuota"
+  }
+ },
+ {
+  "pkg": "datadog",
   "mod": "index/usageQuota",
   "fqn": "pulumi_datadog",
   "classes": {
@@ -1913,6 +1998,14 @@ _utilities.register(
   "fqn": "pulumi_datadog.openai",
   "classes": {
    "datadog:openai/integrationCodexAccount:IntegrationCodexAccount": "IntegrationCodexAccount"
+  }
+ },
+ {
+  "pkg": "datadog",
+  "mod": "openai/integrationComplianceAccount",
+  "fqn": "pulumi_datadog.openai",
+  "classes": {
+   "datadog:openai/integrationComplianceAccount:IntegrationComplianceAccount": "IntegrationComplianceAccount"
   }
  },
  {

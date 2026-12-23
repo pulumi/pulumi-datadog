@@ -53,6 +53,14 @@ export class OidcProvider extends pulumi.CustomResource {
      */
     declare public readonly audiences: pulumi.Output<string[]>;
     /**
+     * Time the configuration was created.
+     */
+    declare public /*out*/ readonly createdAt: pulumi.Output<string>;
+    /**
+     * UUID of the user who created the configuration.
+     */
+    declare public /*out*/ readonly createdBy: pulumi.Output<string>;
+    /**
      * How the signing keys are discovered. Valid values are `directJwks`, `oidcDiscovery`.
      */
     declare public readonly discoveryType: pulumi.Output<string>;
@@ -84,6 +92,14 @@ export class OidcProvider extends pulumi.CustomResource {
      * Claim matchers required for every token from this provider, in addition to the persona mapping matchers. Shared issuers can require an exact tenant claim.
      */
     declare public readonly requiredClaims: pulumi.Output<outputs.OidcProviderRequiredClaim[]>;
+    /**
+     * Time the configuration was last updated.
+     */
+    declare public /*out*/ readonly updatedAt: pulumi.Output<string>;
+    /**
+     * UUID of the user who last updated the configuration.
+     */
+    declare public /*out*/ readonly updatedBy: pulumi.Output<string>;
 
     /**
      * Create a OidcProvider resource with the given unique name, arguments, and options.
@@ -99,6 +115,8 @@ export class OidcProvider extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as OidcProviderState | undefined;
             resourceInputs["audiences"] = state?.audiences;
+            resourceInputs["createdAt"] = state?.createdAt;
+            resourceInputs["createdBy"] = state?.createdBy;
             resourceInputs["discoveryType"] = state?.discoveryType;
             resourceInputs["identityClaimName"] = state?.identityClaimName;
             resourceInputs["issuerUrl"] = state?.issuerUrl;
@@ -107,6 +125,8 @@ export class OidcProvider extends pulumi.CustomResource {
             resourceInputs["orgUuidSource"] = state?.orgUuidSource;
             resourceInputs["providerName"] = state?.providerName;
             resourceInputs["requiredClaims"] = state?.requiredClaims;
+            resourceInputs["updatedAt"] = state?.updatedAt;
+            resourceInputs["updatedBy"] = state?.updatedBy;
         } else {
             const args = argsOrState as OidcProviderArgs | undefined;
             if (args?.audiences === undefined && !opts.urn) {
@@ -130,6 +150,10 @@ export class OidcProvider extends pulumi.CustomResource {
             resourceInputs["orgUuidSource"] = args?.orgUuidSource;
             resourceInputs["providerName"] = args?.providerName;
             resourceInputs["requiredClaims"] = args?.requiredClaims;
+            resourceInputs["createdAt"] = undefined /*out*/;
+            resourceInputs["createdBy"] = undefined /*out*/;
+            resourceInputs["updatedAt"] = undefined /*out*/;
+            resourceInputs["updatedBy"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(OidcProvider.__pulumiType, name, resourceInputs, opts);
@@ -144,6 +168,14 @@ export interface OidcProviderState {
      * Expected token audiences. At least one audience is required. When `orgUuidSource` is `aud`, include datadog/{org_uuid} for the organization creating the provider.
      */
     audiences?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Time the configuration was created.
+     */
+    createdAt?: pulumi.Input<string | undefined>;
+    /**
+     * UUID of the user who created the configuration.
+     */
+    createdBy?: pulumi.Input<string | undefined>;
     /**
      * How the signing keys are discovered. Valid values are `directJwks`, `oidcDiscovery`.
      */
@@ -176,6 +208,14 @@ export interface OidcProviderState {
      * Claim matchers required for every token from this provider, in addition to the persona mapping matchers. Shared issuers can require an exact tenant claim.
      */
     requiredClaims?: pulumi.Input<pulumi.Input<inputs.OidcProviderRequiredClaim>[] | undefined>;
+    /**
+     * Time the configuration was last updated.
+     */
+    updatedAt?: pulumi.Input<string | undefined>;
+    /**
+     * UUID of the user who last updated the configuration.
+     */
+    updatedBy?: pulumi.Input<string | undefined>;
 }
 
 /**

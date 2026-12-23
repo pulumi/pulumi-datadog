@@ -45,6 +45,12 @@ namespace Pulumi.Datadog
     public partial class HistoricalMetricsConfiguration : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// Timestamp when historical metrics ingestion was enabled for the metric.
+        /// </summary>
+        [Output("createdAt")]
+        public Output<string> CreatedAt { get; private set; } = null!;
+
+        /// <summary>
         /// Caller-assigned name sent as the create ID. Changing this value replaces the resource. After import, configure the canonical API ID as the name to avoid replacement. String length must be at least 1.
         /// </summary>
         [Output("name")]
@@ -110,6 +116,12 @@ namespace Pulumi.Datadog
 
     public sealed class HistoricalMetricsConfigurationState : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Timestamp when historical metrics ingestion was enabled for the metric.
+        /// </summary>
+        [Input("createdAt")]
+        public Input<string>? CreatedAt { get; set; }
+
         /// <summary>
         /// Caller-assigned name sent as the create ID. Changing this value replaces the resource. After import, configure the canonical API ID as the name to avoid replacement. String length must be at least 1.
         /// </summary>

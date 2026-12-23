@@ -25,6 +25,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &IntegrationAuditLogsAccount{}
 	case "datadog:openai/integrationCodexAccount:IntegrationCodexAccount":
 		r = &IntegrationCodexAccount{}
+	case "datadog:openai/integrationComplianceAccount:IntegrationComplianceAccount":
+		r = &IntegrationComplianceAccount{}
 	case "datadog:openai/integrationModelInferenceAccount:IntegrationModelInferenceAccount":
 		r = &IntegrationModelInferenceAccount{}
 	case "datadog:openai/integrationUsageAndCostsAccount:IntegrationUsageAndCostsAccount":
@@ -50,6 +52,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"datadog",
 		"openai/integrationCodexAccount",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"datadog",
+		"openai/integrationComplianceAccount",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

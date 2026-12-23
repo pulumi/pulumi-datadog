@@ -34,12 +34,12 @@ public final class SecurityFindingsTicketCreationRuleAction {
      */
     private Integer maxTicketsPerDay;
     /**
-     * @return The UUID of the case management project. Must be a valid UUID.
+     * @return The UUID of the Datadog Work Management (formerly Case Management) project. Must be a valid UUID.
      * 
      */
     private String projectId;
     /**
-     * @return The ticketing system to create tickets in. Valid values are `jira`, `caseManagement`, `linear`.
+     * @return The ticketing system to create tickets in. `caseManagement` is Datadog Work Management, formerly called Case Management. Valid values are `jira`, `caseManagement`, `linear`.
      * 
      */
     private String target;
@@ -74,14 +74,14 @@ public final class SecurityFindingsTicketCreationRuleAction {
         return this.maxTicketsPerDay;
     }
     /**
-     * @return The UUID of the case management project. Must be a valid UUID.
+     * @return The UUID of the Datadog Work Management (formerly Case Management) project. Must be a valid UUID.
      * 
      */
     public String projectId() {
         return this.projectId;
     }
     /**
-     * @return The ticketing system to create tickets in. Valid values are `jira`, `caseManagement`, `linear`.
+     * @return The ticketing system to create tickets in. `caseManagement` is Datadog Work Management, formerly called Case Management. Valid values are `jira`, `caseManagement`, `linear`.
      * 
      */
     public String target() {

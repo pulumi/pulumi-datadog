@@ -32,6 +32,12 @@ import com.pulumi.datadog.inputs.GetDatastoreArgs;
 import com.pulumi.datadog.inputs.GetDatastoreItemArgs;
 import com.pulumi.datadog.inputs.GetDatastoreItemPlainArgs;
 import com.pulumi.datadog.inputs.GetDatastorePlainArgs;
+import com.pulumi.datadog.inputs.GetFeatureFlagArgs;
+import com.pulumi.datadog.inputs.GetFeatureFlagPlainArgs;
+import com.pulumi.datadog.inputs.GetFeatureFlagsArgs;
+import com.pulumi.datadog.inputs.GetFeatureFlagsPlainArgs;
+import com.pulumi.datadog.inputs.GetFleetAccessScopeArgs;
+import com.pulumi.datadog.inputs.GetFleetAccessScopePlainArgs;
 import com.pulumi.datadog.inputs.GetFleetScheduleArgs;
 import com.pulumi.datadog.inputs.GetFleetSchedulePlainArgs;
 import com.pulumi.datadog.inputs.GetGcpUcConfigArgs;
@@ -92,6 +98,8 @@ import com.pulumi.datadog.inputs.GetRumApplicationArgs;
 import com.pulumi.datadog.inputs.GetRumApplicationPlainArgs;
 import com.pulumi.datadog.inputs.GetRumRetentionFiltersArgs;
 import com.pulumi.datadog.inputs.GetRumRetentionFiltersPlainArgs;
+import com.pulumi.datadog.inputs.GetSecurityFindingsNotificationRuleArgs;
+import com.pulumi.datadog.inputs.GetSecurityFindingsNotificationRulePlainArgs;
 import com.pulumi.datadog.inputs.GetSecurityMonitoringCriticalAssetArgs;
 import com.pulumi.datadog.inputs.GetSecurityMonitoringCriticalAssetPlainArgs;
 import com.pulumi.datadog.inputs.GetSecurityMonitoringRulesArgs;
@@ -152,7 +160,6 @@ import com.pulumi.datadog.outputs.GetApmRetentionFiltersOrderResult;
 import com.pulumi.datadog.outputs.GetAppBuilderAppResult;
 import com.pulumi.datadog.outputs.GetAwsCurConfigResult;
 import com.pulumi.datadog.outputs.GetAzureUcConfigResult;
-import com.pulumi.datadog.outputs.GetCloudWorkloadSecurityAgentRulesResult;
 import com.pulumi.datadog.outputs.GetCostBudgetResult;
 import com.pulumi.datadog.outputs.GetCostCustomForecastResult;
 import com.pulumi.datadog.outputs.GetCsmThreatsAgentRulesResult;
@@ -163,6 +170,10 @@ import com.pulumi.datadog.outputs.GetDashboardListResult;
 import com.pulumi.datadog.outputs.GetDashboardResult;
 import com.pulumi.datadog.outputs.GetDatastoreItemResult;
 import com.pulumi.datadog.outputs.GetDatastoreResult;
+import com.pulumi.datadog.outputs.GetFeatureFlagResult;
+import com.pulumi.datadog.outputs.GetFeatureFlagsResult;
+import com.pulumi.datadog.outputs.GetFleetAccessScopeResult;
+import com.pulumi.datadog.outputs.GetFleetAccessScopesResult;
 import com.pulumi.datadog.outputs.GetFleetScheduleResult;
 import com.pulumi.datadog.outputs.GetFleetSchedulesResult;
 import com.pulumi.datadog.outputs.GetGcpUcConfigResult;
@@ -204,6 +215,7 @@ import com.pulumi.datadog.outputs.GetRoleUsersResult;
 import com.pulumi.datadog.outputs.GetRolesResult;
 import com.pulumi.datadog.outputs.GetRumApplicationResult;
 import com.pulumi.datadog.outputs.GetRumRetentionFiltersResult;
+import com.pulumi.datadog.outputs.GetSecurityFindingsNotificationRuleResult;
 import com.pulumi.datadog.outputs.GetSecurityMonitoringCriticalAssetResult;
 import com.pulumi.datadog.outputs.GetSecurityMonitoringCriticalAssetsResult;
 import com.pulumi.datadog.outputs.GetSecurityMonitoringFiltersResult;
@@ -1251,265 +1263,6 @@ public final class DatadogFunctions {
      */
     public static CompletableFuture<GetAzureUcConfigResult> getAzureUcConfigPlain(GetAzureUcConfigPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("datadog:index/getAzureUcConfig:getAzureUcConfig", TypeShape.of(GetAzureUcConfigResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * Use this data source to retrieve information about existing Cloud Workload Security Agent Rules for use in other resources. Deprecated, use datadog.getCsmThreatsAgentRules data source instead: https://registry.terraform.io/providers/DataDog/datadog/latest/docs/data-sources/csm_threats_agent_rules
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.datadog.DatadogFunctions;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var test = DatadogFunctions.getCloudWorkloadSecurityAgentRules(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetCloudWorkloadSecurityAgentRulesResult> getCloudWorkloadSecurityAgentRules() {
-        return getCloudWorkloadSecurityAgentRules(InvokeArgs.Empty, InvokeOptions.Empty);
-    }
-    /**
-     * Use this data source to retrieve information about existing Cloud Workload Security Agent Rules for use in other resources. Deprecated, use datadog.getCsmThreatsAgentRules data source instead: https://registry.terraform.io/providers/DataDog/datadog/latest/docs/data-sources/csm_threats_agent_rules
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.datadog.DatadogFunctions;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var test = DatadogFunctions.getCloudWorkloadSecurityAgentRules(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetCloudWorkloadSecurityAgentRulesResult> getCloudWorkloadSecurityAgentRulesPlain() {
-        return getCloudWorkloadSecurityAgentRulesPlain(InvokeArgs.Empty, InvokeOptions.Empty);
-    }
-    /**
-     * Use this data source to retrieve information about existing Cloud Workload Security Agent Rules for use in other resources. Deprecated, use datadog.getCsmThreatsAgentRules data source instead: https://registry.terraform.io/providers/DataDog/datadog/latest/docs/data-sources/csm_threats_agent_rules
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.datadog.DatadogFunctions;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var test = DatadogFunctions.getCloudWorkloadSecurityAgentRules(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetCloudWorkloadSecurityAgentRulesResult> getCloudWorkloadSecurityAgentRules(InvokeArgs args) {
-        return getCloudWorkloadSecurityAgentRules(args, InvokeOptions.Empty);
-    }
-    /**
-     * Use this data source to retrieve information about existing Cloud Workload Security Agent Rules for use in other resources. Deprecated, use datadog.getCsmThreatsAgentRules data source instead: https://registry.terraform.io/providers/DataDog/datadog/latest/docs/data-sources/csm_threats_agent_rules
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.datadog.DatadogFunctions;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var test = DatadogFunctions.getCloudWorkloadSecurityAgentRules(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetCloudWorkloadSecurityAgentRulesResult> getCloudWorkloadSecurityAgentRulesPlain(InvokeArgs args) {
-        return getCloudWorkloadSecurityAgentRulesPlain(args, InvokeOptions.Empty);
-    }
-    /**
-     * Use this data source to retrieve information about existing Cloud Workload Security Agent Rules for use in other resources. Deprecated, use datadog.getCsmThreatsAgentRules data source instead: https://registry.terraform.io/providers/DataDog/datadog/latest/docs/data-sources/csm_threats_agent_rules
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.datadog.DatadogFunctions;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var test = DatadogFunctions.getCloudWorkloadSecurityAgentRules(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetCloudWorkloadSecurityAgentRulesResult> getCloudWorkloadSecurityAgentRules(InvokeArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invoke("datadog:index/getCloudWorkloadSecurityAgentRules:getCloudWorkloadSecurityAgentRules", TypeShape.of(GetCloudWorkloadSecurityAgentRulesResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * Use this data source to retrieve information about existing Cloud Workload Security Agent Rules for use in other resources. Deprecated, use datadog.getCsmThreatsAgentRules data source instead: https://registry.terraform.io/providers/DataDog/datadog/latest/docs/data-sources/csm_threats_agent_rules
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.datadog.DatadogFunctions;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var test = DatadogFunctions.getCloudWorkloadSecurityAgentRules(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetCloudWorkloadSecurityAgentRulesResult> getCloudWorkloadSecurityAgentRules(InvokeArgs args, InvokeOutputOptions options) {
-        return Deployment.getInstance().invoke("datadog:index/getCloudWorkloadSecurityAgentRules:getCloudWorkloadSecurityAgentRules", TypeShape.of(GetCloudWorkloadSecurityAgentRulesResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * Use this data source to retrieve information about existing Cloud Workload Security Agent Rules for use in other resources. Deprecated, use datadog.getCsmThreatsAgentRules data source instead: https://registry.terraform.io/providers/DataDog/datadog/latest/docs/data-sources/csm_threats_agent_rules
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.datadog.DatadogFunctions;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var test = DatadogFunctions.getCloudWorkloadSecurityAgentRules(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetCloudWorkloadSecurityAgentRulesResult> getCloudWorkloadSecurityAgentRulesPlain(InvokeArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invokeAsync("datadog:index/getCloudWorkloadSecurityAgentRules:getCloudWorkloadSecurityAgentRules", TypeShape.of(GetCloudWorkloadSecurityAgentRulesResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Use this data source to retrieve information about an existing Datadog cost budget.
@@ -2978,6 +2731,745 @@ public final class DatadogFunctions {
      */
     public static CompletableFuture<GetDatastoreItemResult> getDatastoreItemPlain(GetDatastoreItemPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("datadog:index/getDatastoreItem:getDatastoreItem", TypeShape.of(GetDatastoreItemResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Looks up exactly one non-archived feature flag by its exact key. Fails if no flag or multiple flags match. This read-only lookup does not adopt or manage the flag; use its id in an import block to recover resource state. Requires feature flag read permission.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.datadog.DatadogFunctions;
+     * import com.pulumi.datadog.inputs.GetFeatureFlagArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var existing = DatadogFunctions.getFeatureFlag(GetFeatureFlagArgs.builder()
+     *             .key("checkout-redesign")
+     *             .build());
+     * 
+     *         ctx.export("existingFlagId", existing.id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetFeatureFlagResult> getFeatureFlag(GetFeatureFlagArgs args) {
+        return getFeatureFlag(args, InvokeOptions.Empty);
+    }
+    /**
+     * Looks up exactly one non-archived feature flag by its exact key. Fails if no flag or multiple flags match. This read-only lookup does not adopt or manage the flag; use its id in an import block to recover resource state. Requires feature flag read permission.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.datadog.DatadogFunctions;
+     * import com.pulumi.datadog.inputs.GetFeatureFlagArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var existing = DatadogFunctions.getFeatureFlag(GetFeatureFlagArgs.builder()
+     *             .key("checkout-redesign")
+     *             .build());
+     * 
+     *         ctx.export("existingFlagId", existing.id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetFeatureFlagResult> getFeatureFlagPlain(GetFeatureFlagPlainArgs args) {
+        return getFeatureFlagPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Looks up exactly one non-archived feature flag by its exact key. Fails if no flag or multiple flags match. This read-only lookup does not adopt or manage the flag; use its id in an import block to recover resource state. Requires feature flag read permission.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.datadog.DatadogFunctions;
+     * import com.pulumi.datadog.inputs.GetFeatureFlagArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var existing = DatadogFunctions.getFeatureFlag(GetFeatureFlagArgs.builder()
+     *             .key("checkout-redesign")
+     *             .build());
+     * 
+     *         ctx.export("existingFlagId", existing.id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetFeatureFlagResult> getFeatureFlag(GetFeatureFlagArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("datadog:index/getFeatureFlag:getFeatureFlag", TypeShape.of(GetFeatureFlagResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Looks up exactly one non-archived feature flag by its exact key. Fails if no flag or multiple flags match. This read-only lookup does not adopt or manage the flag; use its id in an import block to recover resource state. Requires feature flag read permission.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.datadog.DatadogFunctions;
+     * import com.pulumi.datadog.inputs.GetFeatureFlagArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var existing = DatadogFunctions.getFeatureFlag(GetFeatureFlagArgs.builder()
+     *             .key("checkout-redesign")
+     *             .build());
+     * 
+     *         ctx.export("existingFlagId", existing.id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetFeatureFlagResult> getFeatureFlag(GetFeatureFlagArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("datadog:index/getFeatureFlag:getFeatureFlag", TypeShape.of(GetFeatureFlagResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Looks up exactly one non-archived feature flag by its exact key. Fails if no flag or multiple flags match. This read-only lookup does not adopt or manage the flag; use its id in an import block to recover resource state. Requires feature flag read permission.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.datadog.DatadogFunctions;
+     * import com.pulumi.datadog.inputs.GetFeatureFlagArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var existing = DatadogFunctions.getFeatureFlag(GetFeatureFlagArgs.builder()
+     *             .key("checkout-redesign")
+     *             .build());
+     * 
+     *         ctx.export("existingFlagId", existing.id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetFeatureFlagResult> getFeatureFlagPlain(GetFeatureFlagPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("datadog:index/getFeatureFlag:getFeatureFlag", TypeShape.of(GetFeatureFlagResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists non-archived feature flags, optionally filtered by exact key. Reads all pages and returns flags sorted by UUID. An empty result is successful. Requires feature flag read permission.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetFeatureFlagsResult> getFeatureFlags() {
+        return getFeatureFlags(GetFeatureFlagsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists non-archived feature flags, optionally filtered by exact key. Reads all pages and returns flags sorted by UUID. An empty result is successful. Requires feature flag read permission.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetFeatureFlagsResult> getFeatureFlagsPlain() {
+        return getFeatureFlagsPlain(GetFeatureFlagsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists non-archived feature flags, optionally filtered by exact key. Reads all pages and returns flags sorted by UUID. An empty result is successful. Requires feature flag read permission.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetFeatureFlagsResult> getFeatureFlags(GetFeatureFlagsArgs args) {
+        return getFeatureFlags(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists non-archived feature flags, optionally filtered by exact key. Reads all pages and returns flags sorted by UUID. An empty result is successful. Requires feature flag read permission.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetFeatureFlagsResult> getFeatureFlagsPlain(GetFeatureFlagsPlainArgs args) {
+        return getFeatureFlagsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists non-archived feature flags, optionally filtered by exact key. Reads all pages and returns flags sorted by UUID. An empty result is successful. Requires feature flag read permission.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetFeatureFlagsResult> getFeatureFlags(GetFeatureFlagsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("datadog:index/getFeatureFlags:getFeatureFlags", TypeShape.of(GetFeatureFlagsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists non-archived feature flags, optionally filtered by exact key. Reads all pages and returns flags sorted by UUID. An empty result is successful. Requires feature flag read permission.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetFeatureFlagsResult> getFeatureFlags(GetFeatureFlagsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("datadog:index/getFeatureFlags:getFeatureFlags", TypeShape.of(GetFeatureFlagsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists non-archived feature flags, optionally filtered by exact key. Reads all pages and returns flags sorted by UUID. An empty result is successful. Requires feature flag read permission.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetFeatureFlagsResult> getFeatureFlagsPlain(GetFeatureFlagsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("datadog:index/getFeatureFlags:getFeatureFlags", TypeShape.of(GetFeatureFlagsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a Fleet Automation access scope by ID. The users, roles, and teams that have access to the scope are defined in its restriction policy on `fleet-scope:&lt;id&gt;`. Access scope endpoints are in Preview and require an application key with the `hostsRead` permission.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.datadog.DatadogFunctions;
+     * import com.pulumi.datadog.inputs.GetFleetAccessScopeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Reading Fleet Automation access scopes requires the hosts_read permission.
+     *         final var staging = DatadogFunctions.getFleetAccessScope(GetFleetAccessScopeArgs.builder()
+     *             .id("<access_scope_id>")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetFleetAccessScopeResult> getFleetAccessScope(GetFleetAccessScopeArgs args) {
+        return getFleetAccessScope(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a Fleet Automation access scope by ID. The users, roles, and teams that have access to the scope are defined in its restriction policy on `fleet-scope:&lt;id&gt;`. Access scope endpoints are in Preview and require an application key with the `hostsRead` permission.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.datadog.DatadogFunctions;
+     * import com.pulumi.datadog.inputs.GetFleetAccessScopeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Reading Fleet Automation access scopes requires the hosts_read permission.
+     *         final var staging = DatadogFunctions.getFleetAccessScope(GetFleetAccessScopeArgs.builder()
+     *             .id("<access_scope_id>")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetFleetAccessScopeResult> getFleetAccessScopePlain(GetFleetAccessScopePlainArgs args) {
+        return getFleetAccessScopePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a Fleet Automation access scope by ID. The users, roles, and teams that have access to the scope are defined in its restriction policy on `fleet-scope:&lt;id&gt;`. Access scope endpoints are in Preview and require an application key with the `hostsRead` permission.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.datadog.DatadogFunctions;
+     * import com.pulumi.datadog.inputs.GetFleetAccessScopeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Reading Fleet Automation access scopes requires the hosts_read permission.
+     *         final var staging = DatadogFunctions.getFleetAccessScope(GetFleetAccessScopeArgs.builder()
+     *             .id("<access_scope_id>")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetFleetAccessScopeResult> getFleetAccessScope(GetFleetAccessScopeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("datadog:index/getFleetAccessScope:getFleetAccessScope", TypeShape.of(GetFleetAccessScopeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a Fleet Automation access scope by ID. The users, roles, and teams that have access to the scope are defined in its restriction policy on `fleet-scope:&lt;id&gt;`. Access scope endpoints are in Preview and require an application key with the `hostsRead` permission.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.datadog.DatadogFunctions;
+     * import com.pulumi.datadog.inputs.GetFleetAccessScopeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Reading Fleet Automation access scopes requires the hosts_read permission.
+     *         final var staging = DatadogFunctions.getFleetAccessScope(GetFleetAccessScopeArgs.builder()
+     *             .id("<access_scope_id>")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetFleetAccessScopeResult> getFleetAccessScope(GetFleetAccessScopeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("datadog:index/getFleetAccessScope:getFleetAccessScope", TypeShape.of(GetFleetAccessScopeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a Fleet Automation access scope by ID. The users, roles, and teams that have access to the scope are defined in its restriction policy on `fleet-scope:&lt;id&gt;`. Access scope endpoints are in Preview and require an application key with the `hostsRead` permission.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.datadog.DatadogFunctions;
+     * import com.pulumi.datadog.inputs.GetFleetAccessScopeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Reading Fleet Automation access scopes requires the hosts_read permission.
+     *         final var staging = DatadogFunctions.getFleetAccessScope(GetFleetAccessScopeArgs.builder()
+     *             .id("<access_scope_id>")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetFleetAccessScopeResult> getFleetAccessScopePlain(GetFleetAccessScopePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("datadog:index/getFleetAccessScope:getFleetAccessScope", TypeShape.of(GetFleetAccessScopeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists all Fleet Automation access scopes of the organization, sorted by ID. When the organization has no access scope, Datadog creates its default scope on first listing. Access scope endpoints are in Preview and require an application key with the `hostsRead` permission.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.datadog.DatadogFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Lists every Fleet Automation access scope of the organization.
+     *         final var all = DatadogFunctions.getFleetAccessScopes(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetFleetAccessScopesResult> getFleetAccessScopes() {
+        return getFleetAccessScopes(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists all Fleet Automation access scopes of the organization, sorted by ID. When the organization has no access scope, Datadog creates its default scope on first listing. Access scope endpoints are in Preview and require an application key with the `hostsRead` permission.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.datadog.DatadogFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Lists every Fleet Automation access scope of the organization.
+     *         final var all = DatadogFunctions.getFleetAccessScopes(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetFleetAccessScopesResult> getFleetAccessScopesPlain() {
+        return getFleetAccessScopesPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists all Fleet Automation access scopes of the organization, sorted by ID. When the organization has no access scope, Datadog creates its default scope on first listing. Access scope endpoints are in Preview and require an application key with the `hostsRead` permission.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.datadog.DatadogFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Lists every Fleet Automation access scope of the organization.
+     *         final var all = DatadogFunctions.getFleetAccessScopes(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetFleetAccessScopesResult> getFleetAccessScopes(InvokeArgs args) {
+        return getFleetAccessScopes(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists all Fleet Automation access scopes of the organization, sorted by ID. When the organization has no access scope, Datadog creates its default scope on first listing. Access scope endpoints are in Preview and require an application key with the `hostsRead` permission.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.datadog.DatadogFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Lists every Fleet Automation access scope of the organization.
+     *         final var all = DatadogFunctions.getFleetAccessScopes(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetFleetAccessScopesResult> getFleetAccessScopesPlain(InvokeArgs args) {
+        return getFleetAccessScopesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists all Fleet Automation access scopes of the organization, sorted by ID. When the organization has no access scope, Datadog creates its default scope on first listing. Access scope endpoints are in Preview and require an application key with the `hostsRead` permission.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.datadog.DatadogFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Lists every Fleet Automation access scope of the organization.
+     *         final var all = DatadogFunctions.getFleetAccessScopes(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetFleetAccessScopesResult> getFleetAccessScopes(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("datadog:index/getFleetAccessScopes:getFleetAccessScopes", TypeShape.of(GetFleetAccessScopesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists all Fleet Automation access scopes of the organization, sorted by ID. When the organization has no access scope, Datadog creates its default scope on first listing. Access scope endpoints are in Preview and require an application key with the `hostsRead` permission.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.datadog.DatadogFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Lists every Fleet Automation access scope of the organization.
+     *         final var all = DatadogFunctions.getFleetAccessScopes(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetFleetAccessScopesResult> getFleetAccessScopes(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("datadog:index/getFleetAccessScopes:getFleetAccessScopes", TypeShape.of(GetFleetAccessScopesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists all Fleet Automation access scopes of the organization, sorted by ID. When the organization has no access scope, Datadog creates its default scope on first listing. Access scope endpoints are in Preview and require an application key with the `hostsRead` permission.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.datadog.DatadogFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Lists every Fleet Automation access scope of the organization.
+     *         final var all = DatadogFunctions.getFleetAccessScopes(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetFleetAccessScopesResult> getFleetAccessScopesPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("datadog:index/getFleetAccessScopes:getFleetAccessScopes", TypeShape.of(GetFleetAccessScopesResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Retrieves a Fleet Automation Agent upgrade schedule by ID. Reading schedules requires an application key with the `hostsRead` permission.
@@ -10529,6 +11021,286 @@ public final class DatadogFunctions {
      */
     public static CompletableFuture<GetRumRetentionFiltersResult> getRumRetentionFiltersPlain(GetRumRetentionFiltersPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("datadog:index/getRumRetentionFilters:getRumRetentionFilters", TypeShape.of(GetRumRetentionFiltersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to retrieve information about an existing security findings notification rule.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.datadog.DatadogFunctions;
+     * import com.pulumi.datadog.inputs.GetSecurityFindingsNotificationRuleArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var myRule = DatadogFunctions.getSecurityFindingsNotificationRule(GetSecurityFindingsNotificationRuleArgs.builder()
+     *             .id("yq9-t9l-bso")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSecurityFindingsNotificationRuleResult> getSecurityFindingsNotificationRule() {
+        return getSecurityFindingsNotificationRule(GetSecurityFindingsNotificationRuleArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to retrieve information about an existing security findings notification rule.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.datadog.DatadogFunctions;
+     * import com.pulumi.datadog.inputs.GetSecurityFindingsNotificationRuleArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var myRule = DatadogFunctions.getSecurityFindingsNotificationRule(GetSecurityFindingsNotificationRuleArgs.builder()
+     *             .id("yq9-t9l-bso")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetSecurityFindingsNotificationRuleResult> getSecurityFindingsNotificationRulePlain() {
+        return getSecurityFindingsNotificationRulePlain(GetSecurityFindingsNotificationRulePlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to retrieve information about an existing security findings notification rule.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.datadog.DatadogFunctions;
+     * import com.pulumi.datadog.inputs.GetSecurityFindingsNotificationRuleArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var myRule = DatadogFunctions.getSecurityFindingsNotificationRule(GetSecurityFindingsNotificationRuleArgs.builder()
+     *             .id("yq9-t9l-bso")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSecurityFindingsNotificationRuleResult> getSecurityFindingsNotificationRule(GetSecurityFindingsNotificationRuleArgs args) {
+        return getSecurityFindingsNotificationRule(args, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to retrieve information about an existing security findings notification rule.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.datadog.DatadogFunctions;
+     * import com.pulumi.datadog.inputs.GetSecurityFindingsNotificationRuleArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var myRule = DatadogFunctions.getSecurityFindingsNotificationRule(GetSecurityFindingsNotificationRuleArgs.builder()
+     *             .id("yq9-t9l-bso")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetSecurityFindingsNotificationRuleResult> getSecurityFindingsNotificationRulePlain(GetSecurityFindingsNotificationRulePlainArgs args) {
+        return getSecurityFindingsNotificationRulePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to retrieve information about an existing security findings notification rule.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.datadog.DatadogFunctions;
+     * import com.pulumi.datadog.inputs.GetSecurityFindingsNotificationRuleArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var myRule = DatadogFunctions.getSecurityFindingsNotificationRule(GetSecurityFindingsNotificationRuleArgs.builder()
+     *             .id("yq9-t9l-bso")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSecurityFindingsNotificationRuleResult> getSecurityFindingsNotificationRule(GetSecurityFindingsNotificationRuleArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("datadog:index/getSecurityFindingsNotificationRule:getSecurityFindingsNotificationRule", TypeShape.of(GetSecurityFindingsNotificationRuleResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to retrieve information about an existing security findings notification rule.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.datadog.DatadogFunctions;
+     * import com.pulumi.datadog.inputs.GetSecurityFindingsNotificationRuleArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var myRule = DatadogFunctions.getSecurityFindingsNotificationRule(GetSecurityFindingsNotificationRuleArgs.builder()
+     *             .id("yq9-t9l-bso")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSecurityFindingsNotificationRuleResult> getSecurityFindingsNotificationRule(GetSecurityFindingsNotificationRuleArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("datadog:index/getSecurityFindingsNotificationRule:getSecurityFindingsNotificationRule", TypeShape.of(GetSecurityFindingsNotificationRuleResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to retrieve information about an existing security findings notification rule.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.datadog.DatadogFunctions;
+     * import com.pulumi.datadog.inputs.GetSecurityFindingsNotificationRuleArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var myRule = DatadogFunctions.getSecurityFindingsNotificationRule(GetSecurityFindingsNotificationRuleArgs.builder()
+     *             .id("yq9-t9l-bso")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetSecurityFindingsNotificationRuleResult> getSecurityFindingsNotificationRulePlain(GetSecurityFindingsNotificationRulePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("datadog:index/getSecurityFindingsNotificationRule:getSecurityFindingsNotificationRule", TypeShape.of(GetSecurityFindingsNotificationRuleResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Use this data source to retrieve information about an existing critical asset.

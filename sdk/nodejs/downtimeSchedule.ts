@@ -44,6 +44,18 @@ import * as utilities from "./utilities";
  *         "expired",
  *     ],
  * });
+ * const downtimeScheduleRunAsExample = new datadog.DowntimeSchedule("downtime_schedule_run_as_example", {
+ *     scope: "env:us9-prod7",
+ *     monitorIdentifier: [{
+ *         monitorTags: ["test:123"],
+ *     }],
+ *     oneTimeSchedule: [{
+ *         start: "2050-01-02T03:04:05Z",
+ *     }],
+ *     runAs: [{
+ *         principals: ["user:00000000-0000-0000-0000-000000000000"],
+ *     }],
+ * });
  * ```
  *
  * ## Import
@@ -117,6 +129,10 @@ export class DowntimeSchedule extends pulumi.CustomResource {
     declare public readonly oneTimeSchedule: pulumi.Output<outputs.DowntimeScheduleOneTimeSchedule | undefined>;
     declare public readonly recurringSchedule: pulumi.Output<outputs.DowntimeScheduleRecurringSchedule | undefined>;
     /**
+     * The user the downtime runs as. Defaults to the user who creates or last updates the downtime. Only available to organizations in the `downtimes-dac-preview` preview; other organizations get a 400 error. Only service accounts can set a user other than themselves.
+     */
+    declare public readonly runAs: pulumi.Output<outputs.DowntimeScheduleRunA[]>;
+    /**
      * The scope to which the downtime applies. Must follow the [common search syntax](https://docs.datadoghq.com/logs/explorer/search_syntax/).
      */
     declare public readonly scope: pulumi.Output<string>;
@@ -142,6 +158,7 @@ export class DowntimeSchedule extends pulumi.CustomResource {
             resourceInputs["notifyEndTypes"] = state?.notifyEndTypes;
             resourceInputs["oneTimeSchedule"] = state?.oneTimeSchedule;
             resourceInputs["recurringSchedule"] = state?.recurringSchedule;
+            resourceInputs["runAs"] = state?.runAs;
             resourceInputs["scope"] = state?.scope;
         } else {
             const args = argsOrState as DowntimeScheduleArgs | undefined;
@@ -159,6 +176,7 @@ export class DowntimeSchedule extends pulumi.CustomResource {
             resourceInputs["notifyEndTypes"] = args?.notifyEndTypes;
             resourceInputs["oneTimeSchedule"] = args?.oneTimeSchedule;
             resourceInputs["recurringSchedule"] = args?.recurringSchedule;
+            resourceInputs["runAs"] = args?.runAs;
             resourceInputs["scope"] = args?.scope;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -194,6 +212,10 @@ export interface DowntimeScheduleState {
     oneTimeSchedule?: pulumi.Input<inputs.DowntimeScheduleOneTimeSchedule | undefined>;
     recurringSchedule?: pulumi.Input<inputs.DowntimeScheduleRecurringSchedule | undefined>;
     /**
+     * The user the downtime runs as. Defaults to the user who creates or last updates the downtime. Only available to organizations in the `downtimes-dac-preview` preview; other organizations get a 400 error. Only service accounts can set a user other than themselves.
+     */
+    runAs?: pulumi.Input<pulumi.Input<inputs.DowntimeScheduleRunA>[] | undefined>;
+    /**
      * The scope to which the downtime applies. Must follow the [common search syntax](https://docs.datadoghq.com/logs/explorer/search_syntax/).
      */
     scope?: pulumi.Input<string | undefined>;
@@ -226,6 +248,10 @@ export interface DowntimeScheduleArgs {
     notifyEndTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     oneTimeSchedule?: pulumi.Input<inputs.DowntimeScheduleOneTimeSchedule | undefined>;
     recurringSchedule?: pulumi.Input<inputs.DowntimeScheduleRecurringSchedule | undefined>;
+    /**
+     * The user the downtime runs as. Defaults to the user who creates or last updates the downtime. Only available to organizations in the `downtimes-dac-preview` preview; other organizations get a 400 error. Only service accounts can set a user other than themselves.
+     */
+    runAs?: pulumi.Input<pulumi.Input<inputs.DowntimeScheduleRunA>[] | undefined>;
     /**
      * The scope to which the downtime applies. Must follow the [common search syntax](https://docs.datadoghq.com/logs/explorer/search_syntax/).
      */

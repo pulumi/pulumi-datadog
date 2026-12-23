@@ -13,6 +13,7 @@ import com.pulumi.datadog.inputs.DowntimeScheduleState;
 import com.pulumi.datadog.outputs.DowntimeScheduleMonitorIdentifier;
 import com.pulumi.datadog.outputs.DowntimeScheduleOneTimeSchedule;
 import com.pulumi.datadog.outputs.DowntimeScheduleRecurringSchedule;
+import com.pulumi.datadog.outputs.DowntimeScheduleRunA;
 import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
@@ -33,6 +34,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.datadog.DowntimeSchedule;
  * import com.pulumi.datadog.DowntimeScheduleArgs;
+ * import com.pulumi.datadog.inputs.DowntimeScheduleRunAArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -71,6 +73,19 @@ import javax.annotation.Nullable;
  *             .notifyEndTypes(            
  *                 "canceled",
  *                 "expired")
+ *             .build());
+ * 
+ *         var downtimeScheduleRunAsExample = new DowntimeSchedule("downtimeScheduleRunAsExample", DowntimeScheduleArgs.builder()
+ *             .scope("env:us9-prod7")
+ *             .monitorIdentifier(com.pulumi.datadog.inputs.DowntimeScheduleMonitorIdentifierArgs.builder()
+ *                 .monitorTags("test:123")
+ *                 .build())
+ *             .oneTimeSchedule(com.pulumi.datadog.inputs.DowntimeScheduleOneTimeScheduleArgs.builder()
+ *                 .start("2050-01-02T03:04:05Z")
+ *                 .build())
+ *             .runAs(DowntimeScheduleRunAArgs.builder()
+ *                 .principals("user:00000000-0000-0000-0000-000000000000")
+ *                 .build())
  *             .build());
  * 
  *     }
@@ -176,6 +191,20 @@ public class DowntimeSchedule extends com.pulumi.resources.CustomResource {
 
     public Output<Optional<DowntimeScheduleRecurringSchedule>> recurringSchedule() {
         return Codegen.optional(this.recurringSchedule);
+    }
+    /**
+     * The user the downtime runs as. Defaults to the user who creates or last updates the downtime. Only available to organizations in the `downtimes-dac-preview` preview; other organizations get a 400 error. Only service accounts can set a user other than themselves.
+     * 
+     */
+    @Export(name="runAs", refs={List.class,DowntimeScheduleRunA.class}, tree="[0,1]")
+    private Output<List<DowntimeScheduleRunA>> runAs;
+
+    /**
+     * @return The user the downtime runs as. Defaults to the user who creates or last updates the downtime. Only available to organizations in the `downtimes-dac-preview` preview; other organizations get a 400 error. Only service accounts can set a user other than themselves.
+     * 
+     */
+    public Output<List<DowntimeScheduleRunA>> runAs() {
+        return this.runAs;
     }
     /**
      * The scope to which the downtime applies. Must follow the [common search syntax](https://docs.datadoghq.com/logs/explorer/search_syntax/).

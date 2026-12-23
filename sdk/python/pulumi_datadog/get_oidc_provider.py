@@ -27,10 +27,16 @@ class GetOidcProviderResult:
     """
     A collection of values returned by getOidcProvider.
     """
-    def __init__(__self__, audiences=None, discovery_type=None, id=None, identity_claim_name=None, issuer_url=None, jwks_url=None, org_uuid_claim_name=None, org_uuid_source=None, provider_name=None, required_claims=None):
+    def __init__(__self__, audiences=None, created_at=None, created_by=None, discovery_type=None, id=None, identity_claim_name=None, issuer_url=None, jwks_url=None, org_uuid_claim_name=None, org_uuid_source=None, provider_name=None, required_claims=None, updated_at=None, updated_by=None):
         if audiences and not isinstance(audiences, list):
             raise TypeError("Expected argument 'audiences' to be a list")
         pulumi.set(__self__, "audiences", audiences)
+        if created_at and not isinstance(created_at, str):
+            raise TypeError("Expected argument 'created_at' to be a str")
+        pulumi.set(__self__, "created_at", created_at)
+        if created_by and not isinstance(created_by, str):
+            raise TypeError("Expected argument 'created_by' to be a str")
+        pulumi.set(__self__, "created_by", created_by)
         if discovery_type and not isinstance(discovery_type, str):
             raise TypeError("Expected argument 'discovery_type' to be a str")
         pulumi.set(__self__, "discovery_type", discovery_type)
@@ -58,6 +64,12 @@ class GetOidcProviderResult:
         if required_claims and not isinstance(required_claims, list):
             raise TypeError("Expected argument 'required_claims' to be a list")
         pulumi.set(__self__, "required_claims", required_claims)
+        if updated_at and not isinstance(updated_at, str):
+            raise TypeError("Expected argument 'updated_at' to be a str")
+        pulumi.set(__self__, "updated_at", updated_at)
+        if updated_by and not isinstance(updated_by, str):
+            raise TypeError("Expected argument 'updated_by' to be a str")
+        pulumi.set(__self__, "updated_by", updated_by)
 
     @_builtins.property
     @pulumi.getter
@@ -66,6 +78,22 @@ class GetOidcProviderResult:
         Expected token audiences. At least one audience is required. When `org_uuid_source` is `aud`, include datadog/{org_uuid} for the organization creating the provider.
         """
         return pulumi.get(self, "audiences")
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> _builtins.str:
+        """
+        Time the configuration was created.
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter(name="createdBy")
+    def created_by(self) -> _builtins.str:
+        """
+        UUID of the user who created the configuration.
+        """
+        return pulumi.get(self, "created_by")
 
     @_builtins.property
     @pulumi.getter(name="discoveryType")
@@ -139,6 +167,22 @@ class GetOidcProviderResult:
         """
         return pulumi.get(self, "required_claims")
 
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> _builtins.str:
+        """
+        Time the configuration was last updated.
+        """
+        return pulumi.get(self, "updated_at")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedBy")
+    def updated_by(self) -> _builtins.str:
+        """
+        UUID of the user who last updated the configuration.
+        """
+        return pulumi.get(self, "updated_by")
+
 
 class AwaitableGetOidcProviderResult(GetOidcProviderResult):
     # pylint: disable=using-constant-test
@@ -147,6 +191,8 @@ class AwaitableGetOidcProviderResult(GetOidcProviderResult):
             yield self
         return GetOidcProviderResult(
             audiences=self.audiences,
+            created_at=self.created_at,
+            created_by=self.created_by,
             discovery_type=self.discovery_type,
             id=self.id,
             identity_claim_name=self.identity_claim_name,
@@ -155,7 +201,9 @@ class AwaitableGetOidcProviderResult(GetOidcProviderResult):
             org_uuid_claim_name=self.org_uuid_claim_name,
             org_uuid_source=self.org_uuid_source,
             provider_name=self.provider_name,
-            required_claims=self.required_claims)
+            required_claims=self.required_claims,
+            updated_at=self.updated_at,
+            updated_by=self.updated_by)
 
 
 def get_oidc_provider(id: Optional[_builtins.str] = None,
@@ -182,6 +230,8 @@ def get_oidc_provider(id: Optional[_builtins.str] = None,
 
     return AwaitableGetOidcProviderResult(
         audiences=pulumi.get(__ret__, 'audiences'),
+        created_at=pulumi.get(__ret__, 'created_at'),
+        created_by=pulumi.get(__ret__, 'created_by'),
         discovery_type=pulumi.get(__ret__, 'discovery_type'),
         id=pulumi.get(__ret__, 'id'),
         identity_claim_name=pulumi.get(__ret__, 'identity_claim_name'),
@@ -190,7 +240,9 @@ def get_oidc_provider(id: Optional[_builtins.str] = None,
         org_uuid_claim_name=pulumi.get(__ret__, 'org_uuid_claim_name'),
         org_uuid_source=pulumi.get(__ret__, 'org_uuid_source'),
         provider_name=pulumi.get(__ret__, 'provider_name'),
-        required_claims=pulumi.get(__ret__, 'required_claims'))
+        required_claims=pulumi.get(__ret__, 'required_claims'),
+        updated_at=pulumi.get(__ret__, 'updated_at'),
+        updated_by=pulumi.get(__ret__, 'updated_by'))
 def get_oidc_provider_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOidcProviderResult]:
     """
@@ -214,6 +266,8 @@ def get_oidc_provider_output(id: pulumi.Input[Optional[_builtins.str]] = None,
     __ret__ = pulumi.runtime.invoke_output('datadog:index/getOidcProvider:getOidcProvider', __args__, opts=opts, typ=GetOidcProviderResult)
     return __ret__.apply(lambda __response__: GetOidcProviderResult(
         audiences=pulumi.get(__response__, 'audiences'),
+        created_at=pulumi.get(__response__, 'created_at'),
+        created_by=pulumi.get(__response__, 'created_by'),
         discovery_type=pulumi.get(__response__, 'discovery_type'),
         id=pulumi.get(__response__, 'id'),
         identity_claim_name=pulumi.get(__response__, 'identity_claim_name'),
@@ -222,4 +276,6 @@ def get_oidc_provider_output(id: pulumi.Input[Optional[_builtins.str]] = None,
         org_uuid_claim_name=pulumi.get(__response__, 'org_uuid_claim_name'),
         org_uuid_source=pulumi.get(__response__, 'org_uuid_source'),
         provider_name=pulumi.get(__response__, 'provider_name'),
-        required_claims=pulumi.get(__response__, 'required_claims')))
+        required_claims=pulumi.get(__response__, 'required_claims'),
+        updated_at=pulumi.get(__response__, 'updated_at'),
+        updated_by=pulumi.get(__response__, 'updated_by')))

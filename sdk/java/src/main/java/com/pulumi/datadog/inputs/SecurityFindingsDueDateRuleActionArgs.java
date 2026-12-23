@@ -19,14 +19,14 @@ public final class SecurityFindingsDueDateRuleActionArgs extends com.pulumi.reso
     public static final SecurityFindingsDueDateRuleActionArgs Empty = new SecurityFindingsDueDateRuleActionArgs();
 
     /**
-     * A list of severity-to-due-date mappings. Each severity may appear at most once.
+     * A list of severity-to-due-date mappings. Each severity may appear at most once. The rule only matches findings whose severity is listed here.
      * 
      */
     @Import(name="dueDaysPerSeverities", required=true)
     private Output<List<SecurityFindingsDueDateRuleActionDueDaysPerSeverityArgs>> dueDaysPerSeverities;
 
     /**
-     * @return A list of severity-to-due-date mappings. Each severity may appear at most once.
+     * @return A list of severity-to-due-date mappings. Each severity may appear at most once. The rule only matches findings whose severity is listed here.
      * 
      */
     public Output<List<SecurityFindingsDueDateRuleActionDueDaysPerSeverityArgs>> dueDaysPerSeverities() {
@@ -90,7 +90,7 @@ public final class SecurityFindingsDueDateRuleActionArgs extends com.pulumi.reso
         }
 
         /**
-         * @param dueDaysPerSeverities A list of severity-to-due-date mappings. Each severity may appear at most once.
+         * @param dueDaysPerSeverities A list of severity-to-due-date mappings. Each severity may appear at most once. The rule only matches findings whose severity is listed here.
          * 
          * @return builder
          * 
@@ -101,7 +101,7 @@ public final class SecurityFindingsDueDateRuleActionArgs extends com.pulumi.reso
         }
 
         /**
-         * @param dueDaysPerSeverities A list of severity-to-due-date mappings. Each severity may appear at most once.
+         * @param dueDaysPerSeverities A list of severity-to-due-date mappings. Each severity may appear at most once. The rule only matches findings whose severity is listed here.
          * 
          * @return builder
          * 
@@ -111,7 +111,7 @@ public final class SecurityFindingsDueDateRuleActionArgs extends com.pulumi.reso
         }
 
         /**
-         * @param dueDaysPerSeverities A list of severity-to-due-date mappings. Each severity may appear at most once.
+         * @param dueDaysPerSeverities A list of severity-to-due-date mappings. Each severity may appear at most once. The rule only matches findings whose severity is listed here.
          * 
          * @return builder
          * 

@@ -171,6 +171,8 @@ class OidcProviderArgs:
 class _OidcProviderState:
     def __init__(__self__, *,
                  audiences: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 created_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_by: pulumi.Input[Optional[_builtins.str]] = None,
                  discovery_type: pulumi.Input[Optional[_builtins.str]] = None,
                  identity_claim_name: pulumi.Input[Optional[_builtins.str]] = None,
                  issuer_url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -178,11 +180,15 @@ class _OidcProviderState:
                  org_uuid_claim_name: pulumi.Input[Optional[_builtins.str]] = None,
                  org_uuid_source: pulumi.Input[Optional[_builtins.str]] = None,
                  provider_name: pulumi.Input[Optional[_builtins.str]] = None,
-                 required_claims: pulumi.Input[Optional[Sequence[pulumi.Input['OidcProviderRequiredClaimArgs']]]] = None):
+                 required_claims: pulumi.Input[Optional[Sequence[pulumi.Input['OidcProviderRequiredClaimArgs']]]] = None,
+                 updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 updated_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering OidcProvider resources.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] audiences: Expected token audiences. At least one audience is required. When `org_uuid_source` is `aud`, include datadog/{org_uuid} for the organization creating the provider.
+        :param pulumi.Input[_builtins.str] created_at: Time the configuration was created.
+        :param pulumi.Input[_builtins.str] created_by: UUID of the user who created the configuration.
         :param pulumi.Input[_builtins.str] discovery_type: How the signing keys are discovered. Valid values are `direct_jwks`, `oidc_discovery`.
         :param pulumi.Input[_builtins.str] identity_claim_name: Claim used by legacy identity_pattern mappings and in identity logs. Defaults to `"sub"`.
         :param pulumi.Input[_builtins.str] issuer_url: HTTPS issuer URL that must match the token issuer. For oidc_discovery, signing keys are located through the issuer discovery document.
@@ -191,9 +197,15 @@ class _OidcProviderState:
         :param pulumi.Input[_builtins.str] org_uuid_source: Source of the organization UUID in the signed token. The `aud` source accepts a datadog/{org_uuid} audience. Valid values are `aud`, `dd_org_uuid`. Defaults to `"dd_org_uuid"`.
         :param pulumi.Input[_builtins.str] provider_name: Name identifying the provider within the organization.
         :param pulumi.Input[Sequence[pulumi.Input['OidcProviderRequiredClaimArgs']]] required_claims: Claim matchers required for every token from this provider, in addition to the persona mapping matchers. Shared issuers can require an exact tenant claim.
+        :param pulumi.Input[_builtins.str] updated_at: Time the configuration was last updated.
+        :param pulumi.Input[_builtins.str] updated_by: UUID of the user who last updated the configuration.
         """
         if audiences is not None:
             pulumi.set(__self__, "audiences", audiences)
+        if created_at is not None:
+            pulumi.set(__self__, "created_at", created_at)
+        if created_by is not None:
+            pulumi.set(__self__, "created_by", created_by)
         if discovery_type is not None:
             pulumi.set(__self__, "discovery_type", discovery_type)
         if identity_claim_name is not None:
@@ -210,6 +222,10 @@ class _OidcProviderState:
             pulumi.set(__self__, "provider_name", provider_name)
         if required_claims is not None:
             pulumi.set(__self__, "required_claims", required_claims)
+        if updated_at is not None:
+            pulumi.set(__self__, "updated_at", updated_at)
+        if updated_by is not None:
+            pulumi.set(__self__, "updated_by", updated_by)
 
     @_builtins.property
     @pulumi.getter
@@ -222,6 +238,30 @@ class _OidcProviderState:
     @audiences.setter
     def audiences(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "audiences", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Time the configuration was created.
+        """
+        return pulumi.get(self, "created_at")
+
+    @created_at.setter
+    def created_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdBy")
+    def created_by(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        UUID of the user who created the configuration.
+        """
+        return pulumi.get(self, "created_by")
+
+    @created_by.setter
+    def created_by(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_by", value)
 
     @_builtins.property
     @pulumi.getter(name="discoveryType")
@@ -319,6 +359,30 @@ class _OidcProviderState:
     def required_claims(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['OidcProviderRequiredClaimArgs']]]]):
         pulumi.set(self, "required_claims", value)
 
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Time the configuration was last updated.
+        """
+        return pulumi.get(self, "updated_at")
+
+    @updated_at.setter
+    def updated_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "updated_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="updatedBy")
+    def updated_by(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        UUID of the user who last updated the configuration.
+        """
+        return pulumi.get(self, "updated_by")
+
+    @updated_by.setter
+    def updated_by(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "updated_by", value)
+
 
 @pulumi.type_token("datadog:index/oidcProvider:OidcProvider")
 class OidcProvider(pulumi.CustomResource):
@@ -412,6 +476,10 @@ class OidcProvider(pulumi.CustomResource):
                 raise TypeError("Missing required property 'provider_name'")
             __props__.__dict__["provider_name"] = provider_name
             __props__.__dict__["required_claims"] = required_claims
+            __props__.__dict__["created_at"] = None
+            __props__.__dict__["created_by"] = None
+            __props__.__dict__["updated_at"] = None
+            __props__.__dict__["updated_by"] = None
         super(OidcProvider, __self__).__init__(
             'datadog:index/oidcProvider:OidcProvider',
             resource_name,
@@ -423,6 +491,8 @@ class OidcProvider(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             audiences: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            created_by: pulumi.Input[Optional[_builtins.str]] = None,
             discovery_type: pulumi.Input[Optional[_builtins.str]] = None,
             identity_claim_name: pulumi.Input[Optional[_builtins.str]] = None,
             issuer_url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -430,7 +500,9 @@ class OidcProvider(pulumi.CustomResource):
             org_uuid_claim_name: pulumi.Input[Optional[_builtins.str]] = None,
             org_uuid_source: pulumi.Input[Optional[_builtins.str]] = None,
             provider_name: pulumi.Input[Optional[_builtins.str]] = None,
-            required_claims: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OidcProviderRequiredClaimArgs', 'OidcProviderRequiredClaimArgsDict', 'outputs.OidcProviderRequiredClaim']]]]] = None) -> 'OidcProvider':
+            required_claims: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OidcProviderRequiredClaimArgs', 'OidcProviderRequiredClaimArgsDict', 'outputs.OidcProviderRequiredClaim']]]]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_by: pulumi.Input[Optional[_builtins.str]] = None) -> 'OidcProvider':
         """
         Get an existing OidcProvider resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -439,6 +511,8 @@ class OidcProvider(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] audiences: Expected token audiences. At least one audience is required. When `org_uuid_source` is `aud`, include datadog/{org_uuid} for the organization creating the provider.
+        :param pulumi.Input[_builtins.str] created_at: Time the configuration was created.
+        :param pulumi.Input[_builtins.str] created_by: UUID of the user who created the configuration.
         :param pulumi.Input[_builtins.str] discovery_type: How the signing keys are discovered. Valid values are `direct_jwks`, `oidc_discovery`.
         :param pulumi.Input[_builtins.str] identity_claim_name: Claim used by legacy identity_pattern mappings and in identity logs. Defaults to `"sub"`.
         :param pulumi.Input[_builtins.str] issuer_url: HTTPS issuer URL that must match the token issuer. For oidc_discovery, signing keys are located through the issuer discovery document.
@@ -447,12 +521,16 @@ class OidcProvider(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] org_uuid_source: Source of the organization UUID in the signed token. The `aud` source accepts a datadog/{org_uuid} audience. Valid values are `aud`, `dd_org_uuid`. Defaults to `"dd_org_uuid"`.
         :param pulumi.Input[_builtins.str] provider_name: Name identifying the provider within the organization.
         :param pulumi.Input[Sequence[pulumi.Input[Union['OidcProviderRequiredClaimArgs', 'OidcProviderRequiredClaimArgsDict', 'outputs.OidcProviderRequiredClaim']]]] required_claims: Claim matchers required for every token from this provider, in addition to the persona mapping matchers. Shared issuers can require an exact tenant claim.
+        :param pulumi.Input[_builtins.str] updated_at: Time the configuration was last updated.
+        :param pulumi.Input[_builtins.str] updated_by: UUID of the user who last updated the configuration.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _OidcProviderState.__new__(_OidcProviderState)
 
         __props__.__dict__["audiences"] = audiences
+        __props__.__dict__["created_at"] = created_at
+        __props__.__dict__["created_by"] = created_by
         __props__.__dict__["discovery_type"] = discovery_type
         __props__.__dict__["identity_claim_name"] = identity_claim_name
         __props__.__dict__["issuer_url"] = issuer_url
@@ -461,12 +539,16 @@ class OidcProvider(pulumi.CustomResource):
         __props__.__dict__["org_uuid_source"] = org_uuid_source
         __props__.__dict__["provider_name"] = provider_name
         __props__.__dict__["required_claims"] = required_claims
+        __props__.__dict__["updated_at"] = updated_at
+        __props__.__dict__["updated_by"] = updated_by
         return OidcProvider(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             audiences: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            created_by: pulumi.Input[Optional[_builtins.str]] = None,
             discovery_type: pulumi.Input[Optional[_builtins.str]] = None,
             identity_claim_name: pulumi.Input[Optional[_builtins.str]] = None,
             issuer_url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -474,9 +556,13 @@ class OidcProvider(pulumi.CustomResource):
             org_uuid_claim_name: pulumi.Input[Optional[_builtins.str]] = None,
             org_uuid_source: pulumi.Input[Optional[_builtins.str]] = None,
             provider_name: pulumi.Input[Optional[_builtins.str]] = None,
-            required_claims: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OidcProviderRequiredClaimArgs', 'OidcProviderRequiredClaimArgsDict', 'outputs.OidcProviderRequiredClaim']]]]] = None) -> pulumi.Output[bool]:
+            required_claims: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OidcProviderRequiredClaimArgs', 'OidcProviderRequiredClaimArgsDict', 'outputs.OidcProviderRequiredClaim']]]]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_by: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["audiences"] = audiences
+        __props__["createdAt"] = created_at
+        __props__["createdBy"] = created_by
         __props__["discoveryType"] = discovery_type
         __props__["identityClaimName"] = identity_claim_name
         __props__["issuerUrl"] = issuer_url
@@ -485,6 +571,8 @@ class OidcProvider(pulumi.CustomResource):
         __props__["orgUuidSource"] = org_uuid_source
         __props__["providerName"] = provider_name
         __props__["requiredClaims"] = required_claims
+        __props__["updatedAt"] = updated_at
+        __props__["updatedBy"] = updated_by
         return pulumi.runtime.exists_resource(None, 'datadog:index/oidcProvider:OidcProvider', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -494,6 +582,22 @@ class OidcProvider(pulumi.CustomResource):
         Expected token audiences. At least one audience is required. When `org_uuid_source` is `aud`, include datadog/{org_uuid} for the organization creating the provider.
         """
         return pulumi.get(self, "audiences")
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> pulumi.Output[_builtins.str]:
+        """
+        Time the configuration was created.
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter(name="createdBy")
+    def created_by(self) -> pulumi.Output[_builtins.str]:
+        """
+        UUID of the user who created the configuration.
+        """
+        return pulumi.get(self, "created_by")
 
     @_builtins.property
     @pulumi.getter(name="discoveryType")
@@ -558,4 +662,20 @@ class OidcProvider(pulumi.CustomResource):
         Claim matchers required for every token from this provider, in addition to the persona mapping matchers. Shared issuers can require an exact tenant claim.
         """
         return pulumi.get(self, "required_claims")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> pulumi.Output[_builtins.str]:
+        """
+        Time the configuration was last updated.
+        """
+        return pulumi.get(self, "updated_at")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedBy")
+    def updated_by(self) -> pulumi.Output[_builtins.str]:
+        """
+        UUID of the user who last updated the configuration.
+        """
+        return pulumi.get(self, "updated_by")
 
