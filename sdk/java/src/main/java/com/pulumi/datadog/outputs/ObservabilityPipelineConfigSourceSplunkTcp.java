@@ -24,7 +24,7 @@ public final class ObservabilityPipelineConfigSourceSplunkTcp {
      */
     private @Nullable Integer maxConnectionDurationSecs;
     /**
-     * @return Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+     * @return Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verifyCertificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
      * 
      */
     private @Nullable ObservabilityPipelineConfigSourceSplunkTcpTls tls;
@@ -45,7 +45,7 @@ public final class ObservabilityPipelineConfigSourceSplunkTcp {
         return Optional.ofNullable(this.maxConnectionDurationSecs);
     }
     /**
-     * @return Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+     * @return Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verifyCertificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
      * 
      */
     public Optional<ObservabilityPipelineConfigSourceSplunkTcpTls> tls() {

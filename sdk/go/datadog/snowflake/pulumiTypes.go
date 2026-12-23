@@ -1188,7 +1188,7 @@ func (o IntegrationAccountDataflowsSnowflakeCloudCostMetricsPtrOutput) Settings(
 }
 
 type IntegrationAccountDataflowsSnowflakeCloudCostMetricsSettings struct {
-	// Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management.
+	// Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management. Value must match regular expression '^([a-zA-Z0-9*.-]+(,[a-zA-Z0-9*.-]+)*)?$'.
 	QueryTags *string `pulumi:"queryTags"`
 }
 
@@ -1204,7 +1204,7 @@ type IntegrationAccountDataflowsSnowflakeCloudCostMetricsSettingsInput interface
 }
 
 type IntegrationAccountDataflowsSnowflakeCloudCostMetricsSettingsArgs struct {
-	// Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management.
+	// Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management. Value must match regular expression '^([a-zA-Z0-9*.-]+(,[a-zA-Z0-9*.-]+)*)?$'.
 	QueryTags pulumi.StringPtrInput `pulumi:"queryTags"`
 }
 
@@ -1285,7 +1285,7 @@ func (o IntegrationAccountDataflowsSnowflakeCloudCostMetricsSettingsOutput) ToIn
 	}).(IntegrationAccountDataflowsSnowflakeCloudCostMetricsSettingsPtrOutput)
 }
 
-// Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management.
+// Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management. Value must match regular expression '^([a-zA-Z0-9*.-]+(,[a-zA-Z0-9*.-]+)*)?$'.
 func (o IntegrationAccountDataflowsSnowflakeCloudCostMetricsSettingsOutput) QueryTags() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IntegrationAccountDataflowsSnowflakeCloudCostMetricsSettings) *string { return v.QueryTags }).(pulumi.StringPtrOutput)
 }
@@ -1314,7 +1314,7 @@ func (o IntegrationAccountDataflowsSnowflakeCloudCostMetricsSettingsPtrOutput) E
 	}).(IntegrationAccountDataflowsSnowflakeCloudCostMetricsSettingsOutput)
 }
 
-// Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management.
+// Snowflake query tags ingested as a comma-separated list of tag names, so that cost data can be broken down by them in Cloud Cost Management. Value must match regular expression '^([a-zA-Z0-9*.-]+(,[a-zA-Z0-9*.-]+)*)?$'.
 func (o IntegrationAccountDataflowsSnowflakeCloudCostMetricsSettingsPtrOutput) QueryTags() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IntegrationAccountDataflowsSnowflakeCloudCostMetricsSettings) *string {
 		if v == nil {

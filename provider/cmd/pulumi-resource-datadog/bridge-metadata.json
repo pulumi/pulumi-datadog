@@ -414,10 +414,6 @@
                 "current": "datadog:index/cloudInventorySyncConfig:CloudInventorySyncConfig",
                 "majorVersion": 5
             },
-            "datadog_cloud_workload_security_agent_rule": {
-                "current": "datadog:index/cloudWorkloadSecurityAgentRule:CloudWorkloadSecurityAgentRule",
-                "majorVersion": 5
-            },
             "datadog_compliance_custom_framework": {
                 "current": "datadog:index/complianceCustomFramework:ComplianceCustomFramework",
                 "majorVersion": 5,
@@ -61067,8 +61063,121 @@
                                 "maxItemsOne": false
                             }
                         }
+                    },
+                    "run_as": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "principals": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
                     }
                 }
+            },
+            "datadog_event_pipeline": {
+                "current": "datadog:index/eventPipeline:EventPipeline",
+                "majorVersion": 5,
+                "fields": {
+                    "processors": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "aggregation_key_processor": {
+                                    "fields": {
+                                        "sources": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
+                                "attribute_remapper": {
+                                    "fields": {
+                                        "sources": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
+                                "category_processor": {
+                                    "fields": {
+                                        "categories": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
+                                "date_remapper": {
+                                    "fields": {
+                                        "sources": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
+                                "grok_parser": {
+                                    "fields": {
+                                        "samples": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
+                                "lookup_processor": {
+                                    "fields": {
+                                        "lookup_table": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
+                                "service_remapper": {
+                                    "fields": {
+                                        "sources": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
+                                "status_remapper": {
+                                    "fields": {
+                                        "sources": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "datadog_event_pipeline_order": {
+                "current": "datadog:index/eventPipelineOrder:EventPipelineOrder",
+                "majorVersion": 5,
+                "fields": {
+                    "pipelines": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "datadog_feature_flag": {
+                "current": "datadog:index/featureFlag:FeatureFlag",
+                "majorVersion": 5,
+                "fields": {
+                    "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "datadog_feature_flag_environment": {
+                "current": "datadog:index/featureFlagEnvironment:FeatureFlagEnvironment",
+                "majorVersion": 5,
+                "fields": {
+                    "queries": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "datadog_fleet_access_scope": {
+                "current": "datadog:index/fleetAccessScope:FleetAccessScope",
+                "majorVersion": 5
             },
             "datadog_fleet_schedule": {
                 "current": "datadog:index/fleetSchedule:FleetSchedule",
@@ -61506,6 +61615,10 @@
             },
             "datadog_integration_openai_codex_account": {
                 "current": "datadog:openai/integrationCodexAccount:IntegrationCodexAccount",
+                "majorVersion": 5
+            },
+            "datadog_integration_openai_compliance_account": {
+                "current": "datadog:openai/integrationComplianceAccount:IntegrationComplianceAccount",
                 "majorVersion": 5
             },
             "datadog_integration_openai_model_inference_account": {
@@ -62706,6 +62819,16 @@
                                         }
                                     }
                                 }
+                            },
+                            "fallback_recipients": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "dynamic_recipients": {
+                        "fields": {
+                            "channel_types": {
+                                "maxItemsOne": false
                             },
                             "fallback_recipients": {
                                 "maxItemsOne": false
@@ -64198,7 +64321,41 @@
                                                 "elem": {
                                                     "fields": {
                                                         "tls": {
-                                                            "maxItemsOne": true
+                                                            "maxItemsOne": true,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "client_identity": {
+                                                                        "maxItemsOne": true,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "allowlist": {
+                                                                                    "maxItemsOne": true,
+                                                                                    "elem": {
+                                                                                        "fields": {
+                                                                                            "rule": {
+                                                                                                "maxItemsOne": false,
+                                                                                                "elem": {
+                                                                                                    "fields": {
+                                                                                                        "common_names": {
+                                                                                                            "maxItemsOne": false
+                                                                                                        },
+                                                                                                        "dns_sans": {
+                                                                                                            "maxItemsOne": false
+                                                                                                        },
+                                                                                                        "uri_sans": {
+                                                                                                            "maxItemsOne": false
+                                                                                                        }
+                                                                                                    }
+                                                                                                }
+                                                                                            }
+                                                                                        }
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
                                                         },
                                                         "valid_token": {
                                                             "maxItemsOne": false,
@@ -64250,7 +64407,41 @@
                                                 "elem": {
                                                     "fields": {
                                                         "tls": {
-                                                            "maxItemsOne": true
+                                                            "maxItemsOne": true,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "client_identity": {
+                                                                        "maxItemsOne": true,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "allowlist": {
+                                                                                    "maxItemsOne": true,
+                                                                                    "elem": {
+                                                                                        "fields": {
+                                                                                            "rule": {
+                                                                                                "maxItemsOne": false,
+                                                                                                "elem": {
+                                                                                                    "fields": {
+                                                                                                        "common_names": {
+                                                                                                            "maxItemsOne": false
+                                                                                                        },
+                                                                                                        "dns_sans": {
+                                                                                                            "maxItemsOne": false
+                                                                                                        },
+                                                                                                        "uri_sans": {
+                                                                                                            "maxItemsOne": false
+                                                                                                        }
+                                                                                                    }
+                                                                                                }
+                                                                                            }
+                                                                                        }
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
                                                         }
                                                     }
                                                 }
@@ -64310,7 +64501,41 @@
                                                 "elem": {
                                                     "fields": {
                                                         "tls": {
-                                                            "maxItemsOne": true
+                                                            "maxItemsOne": true,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "client_identity": {
+                                                                        "maxItemsOne": true,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "allowlist": {
+                                                                                    "maxItemsOne": true,
+                                                                                    "elem": {
+                                                                                        "fields": {
+                                                                                            "rule": {
+                                                                                                "maxItemsOne": false,
+                                                                                                "elem": {
+                                                                                                    "fields": {
+                                                                                                        "common_names": {
+                                                                                                            "maxItemsOne": false
+                                                                                                        },
+                                                                                                        "dns_sans": {
+                                                                                                            "maxItemsOne": false
+                                                                                                        },
+                                                                                                        "uri_sans": {
+                                                                                                            "maxItemsOne": false
+                                                                                                        }
+                                                                                                    }
+                                                                                                }
+                                                                                            }
+                                                                                        }
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
                                                         },
                                                         "valid_token": {
                                                             "maxItemsOne": false,
@@ -64330,7 +64555,41 @@
                                                 "elem": {
                                                     "fields": {
                                                         "tls": {
-                                                            "maxItemsOne": true
+                                                            "maxItemsOne": true,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "client_identity": {
+                                                                        "maxItemsOne": true,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "allowlist": {
+                                                                                    "maxItemsOne": true,
+                                                                                    "elem": {
+                                                                                        "fields": {
+                                                                                            "rule": {
+                                                                                                "maxItemsOne": false,
+                                                                                                "elem": {
+                                                                                                    "fields": {
+                                                                                                        "common_names": {
+                                                                                                            "maxItemsOne": false
+                                                                                                        },
+                                                                                                        "dns_sans": {
+                                                                                                            "maxItemsOne": false
+                                                                                                        },
+                                                                                                        "uri_sans": {
+                                                                                                            "maxItemsOne": false
+                                                                                                        }
+                                                                                                    }
+                                                                                                }
+                                                                                            }
+                                                                                        }
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
                                                         }
                                                     }
                                                 }
@@ -92269,6 +92528,28 @@
                     }
                 }
             },
+            "datadog_security_analyst_global_knowledge": {
+                "current": "datadog:index/securityAnalystGlobalKnowledge:SecurityAnalystGlobalKnowledge",
+                "majorVersion": 5
+            },
+            "datadog_security_analyst_situational_knowledge": {
+                "current": "datadog:index/securityAnalystSituationalKnowledge:SecurityAnalystSituationalKnowledge",
+                "majorVersion": 5,
+                "fields": {
+                    "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "datadog_security_analyst_skill": {
+                "current": "datadog:index/securityAnalystSkill:SecurityAnalystSkill",
+                "majorVersion": 5,
+                "fields": {
+                    "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "datadog_security_findings_default_inbox_rule": {
                 "current": "datadog:index/securityFindingsDefaultInboxRule:SecurityFindingsDefaultInboxRule",
                 "majorVersion": 5,
@@ -92352,6 +92633,26 @@
                 "fields": {
                     "rule_ids": {
                         "maxItemsOne": false
+                    }
+                }
+            },
+            "datadog_security_findings_notification_rule": {
+                "current": "datadog:index/securityFindingsNotificationRule:SecurityFindingsNotificationRule",
+                "majorVersion": 5,
+                "fields": {
+                    "routing": {
+                        "fields": {
+                            "targets": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "rule": {
+                        "fields": {
+                            "finding_types": {
+                                "maxItemsOne": false
+                            }
+                        }
                     }
                 }
             },
@@ -93372,6 +93673,22 @@
                     }
                 }
             },
+            "datadog_telemetry_quota": {
+                "current": "datadog:index/telemetryQuota:TelemetryQuota",
+                "majorVersion": 5,
+                "fields": {
+                    "notification_thresholds": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "targets": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
             "datadog_usage_quota": {
                 "current": "datadog:index/usageQuota:UsageQuota",
                 "majorVersion": 5
@@ -93479,15 +93796,6 @@
                 "majorVersion": 5,
                 "fields": {
                     "error_messages": {
-                        "maxItemsOne": false
-                    }
-                }
-            },
-            "datadog_cloud_workload_security_agent_rules": {
-                "current": "datadog:index/getCloudWorkloadSecurityAgentRules:getCloudWorkloadSecurityAgentRules",
-                "majorVersion": 5,
-                "fields": {
-                    "agent_rules": {
                         "maxItemsOne": false
                     }
                 }
@@ -93675,6 +93983,44 @@
             "datadog_datastore_item": {
                 "current": "datadog:index/getDatastoreItem:getDatastoreItem",
                 "majorVersion": 5
+            },
+            "datadog_feature_flag": {
+                "current": "datadog:index/getFeatureFlag:getFeatureFlag",
+                "majorVersion": 5,
+                "fields": {
+                    "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "datadog_feature_flags": {
+                "current": "datadog:index/getFeatureFlags:getFeatureFlags",
+                "majorVersion": 5,
+                "fields": {
+                    "flags": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "tags": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "datadog_fleet_access_scope": {
+                "current": "datadog:index/getFleetAccessScope:getFleetAccessScope",
+                "majorVersion": 5
+            },
+            "datadog_fleet_access_scopes": {
+                "current": "datadog:index/getFleetAccessScopes:getFleetAccessScopes",
+                "majorVersion": 5,
+                "fields": {
+                    "scopes": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "datadog_fleet_schedule": {
                 "current": "datadog:index/getFleetSchedule:getFleetSchedule",
@@ -94421,6 +94767,26 @@
                     }
                 }
             },
+            "datadog_security_findings_notification_rule": {
+                "current": "datadog:index/getSecurityFindingsNotificationRule:getSecurityFindingsNotificationRule",
+                "majorVersion": 5,
+                "fields": {
+                    "routing": {
+                        "fields": {
+                            "targets": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "rule": {
+                        "fields": {
+                            "finding_types": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
+            },
             "datadog_security_monitoring_critical_asset": {
                 "current": "datadog:index/getSecurityMonitoringCriticalAsset:getSecurityMonitoringCriticalAsset",
                 "majorVersion": 5,
@@ -95085,6 +95451,11 @@
             "datadog_derived_metric": {},
             "datadog_domain_allowlist": {},
             "datadog_downtime_schedule": {},
+            "datadog_event_pipeline": {},
+            "datadog_event_pipeline_order": {},
+            "datadog_feature_flag": {},
+            "datadog_feature_flag_environment": {},
+            "datadog_fleet_access_scope": {},
             "datadog_fleet_schedule": {},
             "datadog_gcp_uc_config": {},
             "datadog_github_oidc_identity_mapping": {},
@@ -95123,6 +95494,7 @@
             "datadog_integration_nebius_cloud_account": {},
             "datadog_integration_openai_audit_logs_account": {},
             "datadog_integration_openai_codex_account": {},
+            "datadog_integration_openai_compliance_account": {},
             "datadog_integration_openai_model_inference_account": {},
             "datadog_integration_openai_usage_and_costs_account": {},
             "datadog_integration_snowflake_account": {},
@@ -95165,6 +95537,9 @@
             "datadog_rum_retention_quota": {},
             "datadog_saml_idp_metadata": {},
             "datadog_secure_embed_dashboard": {},
+            "datadog_security_analyst_global_knowledge": {},
+            "datadog_security_analyst_situational_knowledge": {},
+            "datadog_security_analyst_skill": {},
             "datadog_security_findings_default_inbox_rule": {},
             "datadog_security_findings_due_date_rule": {},
             "datadog_security_findings_due_date_rules_order": {},
@@ -95172,6 +95547,7 @@
             "datadog_security_findings_inbox_rules_order": {},
             "datadog_security_findings_mute_rule": {},
             "datadog_security_findings_mute_rules_order": {},
+            "datadog_security_findings_notification_rule": {},
             "datadog_security_findings_severity_modifier_rule": {},
             "datadog_security_findings_severity_modifier_rules_order": {},
             "datadog_security_findings_ticket_creation_rule": {},
@@ -95212,6 +95588,7 @@
             "datadog_team_notification_rule": {},
             "datadog_team_permission_setting": {},
             "datadog_team_sync": {},
+            "datadog_telemetry_quota": {},
             "datadog_usage_quota": {},
             "datadog_user_role": {},
             "datadog_webhook": {},
@@ -95271,7 +95648,6 @@
             "datadog:index/childOrganization:ChildOrganization": 0,
             "datadog:index/cloudConfigurationRule:CloudConfigurationRule": 0,
             "datadog:index/cloudInventorySyncConfig:CloudInventorySyncConfig": 1,
-            "datadog:index/cloudWorkloadSecurityAgentRule:CloudWorkloadSecurityAgentRule": 0,
             "datadog:index/complianceCustomFramework:ComplianceCustomFramework": 1,
             "datadog:index/complianceResourceEvaluationFilter:ComplianceResourceEvaluationFilter": 1,
             "datadog:index/costBudget:CostBudget": 1,
@@ -95292,6 +95668,11 @@
             "datadog:index/domainAllowlist:DomainAllowlist": 1,
             "datadog:index/downtime:Downtime": 0,
             "datadog:index/downtimeSchedule:DowntimeSchedule": 1,
+            "datadog:index/eventPipeline:EventPipeline": 1,
+            "datadog:index/eventPipelineOrder:EventPipelineOrder": 1,
+            "datadog:index/featureFlag:FeatureFlag": 1,
+            "datadog:index/featureFlagEnvironment:FeatureFlagEnvironment": 1,
+            "datadog:index/fleetAccessScope:FleetAccessScope": 1,
             "datadog:index/fleetSchedule:FleetSchedule": 1,
             "datadog:index/gcpUcConfig:GcpUcConfig": 1,
             "datadog:index/githubOidcIdentityMapping:GithubOidcIdentityMapping": 1,
@@ -95353,6 +95734,9 @@
             "datadog:index/rumRetentionQuota:RumRetentionQuota": 1,
             "datadog:index/samlIdpMetadata:SamlIdpMetadata": 1,
             "datadog:index/secureEmbedDashboard:SecureEmbedDashboard": 1,
+            "datadog:index/securityAnalystGlobalKnowledge:SecurityAnalystGlobalKnowledge": 1,
+            "datadog:index/securityAnalystSituationalKnowledge:SecurityAnalystSituationalKnowledge": 1,
+            "datadog:index/securityAnalystSkill:SecurityAnalystSkill": 1,
             "datadog:index/securityFindingsDefaultInboxRule:SecurityFindingsDefaultInboxRule": 1,
             "datadog:index/securityFindingsDueDateRule:SecurityFindingsDueDateRule": 1,
             "datadog:index/securityFindingsDueDateRulesOrder:SecurityFindingsDueDateRulesOrder": 1,
@@ -95360,6 +95744,7 @@
             "datadog:index/securityFindingsInboxRulesOrder:SecurityFindingsInboxRulesOrder": 1,
             "datadog:index/securityFindingsMuteRule:SecurityFindingsMuteRule": 1,
             "datadog:index/securityFindingsMuteRulesOrder:SecurityFindingsMuteRulesOrder": 1,
+            "datadog:index/securityFindingsNotificationRule:SecurityFindingsNotificationRule": 1,
             "datadog:index/securityFindingsSeverityModifierRule:SecurityFindingsSeverityModifierRule": 1,
             "datadog:index/securityFindingsSeverityModifierRulesOrder:SecurityFindingsSeverityModifierRulesOrder": 1,
             "datadog:index/securityFindingsTicketCreationRule:SecurityFindingsTicketCreationRule": 1,
@@ -95406,6 +95791,7 @@
             "datadog:index/teamNotificationRule:TeamNotificationRule": 1,
             "datadog:index/teamPermissionSetting:TeamPermissionSetting": 1,
             "datadog:index/teamSync:TeamSync": 1,
+            "datadog:index/telemetryQuota:TelemetryQuota": 1,
             "datadog:index/usageQuota:UsageQuota": 1,
             "datadog:index/user:User": 0,
             "datadog:index/userRole:UserRole": 1,
@@ -95418,6 +95804,7 @@
             "datadog:nebius/integrationCloudAccount:IntegrationCloudAccount": 1,
             "datadog:openai/integrationAuditLogsAccount:IntegrationAuditLogsAccount": 1,
             "datadog:openai/integrationCodexAccount:IntegrationCodexAccount": 1,
+            "datadog:openai/integrationComplianceAccount:IntegrationComplianceAccount": 1,
             "datadog:openai/integrationModelInferenceAccount:IntegrationModelInferenceAccount": 1,
             "datadog:openai/integrationUsageAndCostsAccount:IntegrationUsageAndCostsAccount": 1,
             "datadog:opsgenie/serviceObject:ServiceObject": 0,
@@ -95444,7 +95831,6 @@
             "datadog:index/getAppBuilderApp:getAppBuilderApp": 1,
             "datadog:index/getAwsCurConfig:getAwsCurConfig": 1,
             "datadog:index/getAzureUcConfig:getAzureUcConfig": 1,
-            "datadog:index/getCloudWorkloadSecurityAgentRules:getCloudWorkloadSecurityAgentRules": 0,
             "datadog:index/getCostBudget:getCostBudget": 1,
             "datadog:index/getCostCustomForecast:getCostCustomForecast": 1,
             "datadog:index/getCsmThreatsAgentRules:getCsmThreatsAgentRules": 1,
@@ -95455,6 +95841,10 @@
             "datadog:index/getDashboardList:getDashboardList": 1,
             "datadog:index/getDatastore:getDatastore": 1,
             "datadog:index/getDatastoreItem:getDatastoreItem": 1,
+            "datadog:index/getFeatureFlag:getFeatureFlag": 1,
+            "datadog:index/getFeatureFlags:getFeatureFlags": 1,
+            "datadog:index/getFleetAccessScope:getFleetAccessScope": 1,
+            "datadog:index/getFleetAccessScopes:getFleetAccessScopes": 1,
             "datadog:index/getFleetSchedule:getFleetSchedule": 1,
             "datadog:index/getFleetSchedules:getFleetSchedules": 1,
             "datadog:index/getGcpUcConfig:getGcpUcConfig": 1,
@@ -95496,6 +95886,7 @@
             "datadog:index/getRoles:getRoles": 0,
             "datadog:index/getRumApplication:getRumApplication": 1,
             "datadog:index/getRumRetentionFilters:getRumRetentionFilters": 1,
+            "datadog:index/getSecurityFindingsNotificationRule:getSecurityFindingsNotificationRule": 1,
             "datadog:index/getSecurityMonitoringCriticalAsset:getSecurityMonitoringCriticalAsset": 1,
             "datadog:index/getSecurityMonitoringCriticalAssets:getSecurityMonitoringCriticalAssets": 1,
             "datadog:index/getSecurityMonitoringFilters:getSecurityMonitoringFilters": 0,

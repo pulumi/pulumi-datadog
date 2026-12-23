@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class SecurityFindingsMuteRuleAction {
     /**
-     * @return The Unix timestamp in milliseconds at which the mute expires. If omitted, the mute does not expire.
+     * @return The Unix timestamp in milliseconds (UTC) at which the mute expires. It must be in the future. If omitted, the mute does not expire.
      * 
      */
     private @Nullable Integer expireAt;
@@ -31,7 +31,7 @@ public final class SecurityFindingsMuteRuleAction {
 
     private SecurityFindingsMuteRuleAction() {}
     /**
-     * @return The Unix timestamp in milliseconds at which the mute expires. If omitted, the mute does not expire.
+     * @return The Unix timestamp in milliseconds (UTC) at which the mute expires. It must be in the future. If omitted, the mute does not expire.
      * 
      */
     public Optional<Integer> expireAt() {

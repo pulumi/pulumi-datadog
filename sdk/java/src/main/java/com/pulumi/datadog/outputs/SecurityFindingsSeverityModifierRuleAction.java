@@ -18,7 +18,7 @@ public final class SecurityFindingsSeverityModifierRuleAction {
      */
     private @Nullable SecurityFindingsSeverityModifierRuleActionSet set;
     /**
-     * @return Shifts matched findings up or down by one severity rank.
+     * @return Shifts matched findings up or down by one severity rank. Shifting down stops at the lowest severity available for the finding type, for example `low` for `iacMisconfiguration`, `runtimeCodeVulnerability`, `secret`, and `staticCodeVulnerability` findings. A rule that wouldn&#39;t change the severity of the matched finding doesn&#39;t match it, so Datadog checks the next rule.
      * 
      */
     private @Nullable SecurityFindingsSeverityModifierRuleActionShift shift;
@@ -32,7 +32,7 @@ public final class SecurityFindingsSeverityModifierRuleAction {
         return Optional.ofNullable(this.set);
     }
     /**
-     * @return Shifts matched findings up or down by one severity rank.
+     * @return Shifts matched findings up or down by one severity rank. Shifting down stops at the lowest severity available for the finding type, for example `low` for `iacMisconfiguration`, `runtimeCodeVulnerability`, `secret`, and `staticCodeVulnerability` findings. A rule that wouldn&#39;t change the severity of the matched finding doesn&#39;t match it, so Datadog checks the next rule.
      * 
      */
     public Optional<SecurityFindingsSeverityModifierRuleActionShift> shift() {

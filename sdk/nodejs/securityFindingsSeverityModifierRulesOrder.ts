@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * Provides a resource that manages the evaluation order of severity modifier rules for the security findings in an organization. The `ruleIds` list must contain every severity modifier rule ID; severity modifier rules created outside Terraform appear as drift. **Note:** the severity modifier rule order is a single, organization-wide setting, so only one resource of this type should be declared per organization.
+ * Provides a resource that manages the evaluation order of severity modifier rules for the security findings in an organization. Datadog checks each finding against the severity modifier rules in this order and applies only the first rule that would change the severity of the finding. The `ruleIds` list must contain every severity modifier rule ID exactly once: a missing, unknown, or duplicated ID fails the request with a `422` error and the order doesn't change. Datadog adds rules created later to the end of the order, so severity modifier rules created outside Terraform appear as drift. **Note:** the severity modifier rule order is a single, organization-wide setting, so only one resource of this type should be declared per organization.
  *
  * ## Example Usage
  *
@@ -73,7 +73,7 @@ export class SecurityFindingsSeverityModifierRulesOrder extends pulumi.CustomRes
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The ordered list of all severity modifier rule IDs. The order of IDs in this attribute defines the evaluation order of the severity modifier rules.
+     * The ordered list of all severity modifier rule IDs. The first ID is evaluated first. Every severity modifier rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
      */
     declare public readonly ruleIds: pulumi.Output<string[]>;
 
@@ -117,7 +117,7 @@ export interface SecurityFindingsSeverityModifierRulesOrderState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The ordered list of all severity modifier rule IDs. The order of IDs in this attribute defines the evaluation order of the severity modifier rules.
+     * The ordered list of all severity modifier rule IDs. The first ID is evaluated first. Every severity modifier rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
      */
     ruleIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
@@ -131,7 +131,7 @@ export interface SecurityFindingsSeverityModifierRulesOrderArgs {
      */
     name: pulumi.Input<string>;
     /**
-     * The ordered list of all severity modifier rule IDs. The order of IDs in this attribute defines the evaluation order of the severity modifier rules.
+     * The ordered list of all severity modifier rule IDs. The first ID is evaluated first. Every severity modifier rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
      */
     ruleIds: pulumi.Input<pulumi.Input<string>[]>;
 }

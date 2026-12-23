@@ -150,11 +150,6 @@ export type CloudInventorySyncConfig = import("./cloudInventorySyncConfig").Clou
 export const CloudInventorySyncConfig: typeof import("./cloudInventorySyncConfig").CloudInventorySyncConfig = null as any;
 utilities.lazyLoad(exports, ["CloudInventorySyncConfig"], () => require("./cloudInventorySyncConfig"));
 
-export { CloudWorkloadSecurityAgentRuleArgs, CloudWorkloadSecurityAgentRuleState } from "./cloudWorkloadSecurityAgentRule";
-export type CloudWorkloadSecurityAgentRule = import("./cloudWorkloadSecurityAgentRule").CloudWorkloadSecurityAgentRule;
-export const CloudWorkloadSecurityAgentRule: typeof import("./cloudWorkloadSecurityAgentRule").CloudWorkloadSecurityAgentRule = null as any;
-utilities.lazyLoad(exports, ["CloudWorkloadSecurityAgentRule"], () => require("./cloudWorkloadSecurityAgentRule"));
-
 export { ComplianceCustomFrameworkArgs, ComplianceCustomFrameworkState } from "./complianceCustomFramework";
 export type ComplianceCustomFramework = import("./complianceCustomFramework").ComplianceCustomFramework;
 export const ComplianceCustomFramework: typeof import("./complianceCustomFramework").ComplianceCustomFramework = null as any;
@@ -255,6 +250,31 @@ export type DowntimeSchedule = import("./downtimeSchedule").DowntimeSchedule;
 export const DowntimeSchedule: typeof import("./downtimeSchedule").DowntimeSchedule = null as any;
 utilities.lazyLoad(exports, ["DowntimeSchedule"], () => require("./downtimeSchedule"));
 
+export { EventPipelineArgs, EventPipelineState } from "./eventPipeline";
+export type EventPipeline = import("./eventPipeline").EventPipeline;
+export const EventPipeline: typeof import("./eventPipeline").EventPipeline = null as any;
+utilities.lazyLoad(exports, ["EventPipeline"], () => require("./eventPipeline"));
+
+export { EventPipelineOrderArgs, EventPipelineOrderState } from "./eventPipelineOrder";
+export type EventPipelineOrder = import("./eventPipelineOrder").EventPipelineOrder;
+export const EventPipelineOrder: typeof import("./eventPipelineOrder").EventPipelineOrder = null as any;
+utilities.lazyLoad(exports, ["EventPipelineOrder"], () => require("./eventPipelineOrder"));
+
+export { FeatureFlagArgs, FeatureFlagState } from "./featureFlag";
+export type FeatureFlag = import("./featureFlag").FeatureFlag;
+export const FeatureFlag: typeof import("./featureFlag").FeatureFlag = null as any;
+utilities.lazyLoad(exports, ["FeatureFlag"], () => require("./featureFlag"));
+
+export { FeatureFlagEnvironmentArgs, FeatureFlagEnvironmentState } from "./featureFlagEnvironment";
+export type FeatureFlagEnvironment = import("./featureFlagEnvironment").FeatureFlagEnvironment;
+export const FeatureFlagEnvironment: typeof import("./featureFlagEnvironment").FeatureFlagEnvironment = null as any;
+utilities.lazyLoad(exports, ["FeatureFlagEnvironment"], () => require("./featureFlagEnvironment"));
+
+export { FleetAccessScopeArgs, FleetAccessScopeState } from "./fleetAccessScope";
+export type FleetAccessScope = import("./fleetAccessScope").FleetAccessScope;
+export const FleetAccessScope: typeof import("./fleetAccessScope").FleetAccessScope = null as any;
+utilities.lazyLoad(exports, ["FleetAccessScope"], () => require("./fleetAccessScope"));
+
 export { FleetScheduleArgs, FleetScheduleState } from "./fleetSchedule";
 export type FleetSchedule = import("./fleetSchedule").FleetSchedule;
 export const FleetSchedule: typeof import("./fleetSchedule").FleetSchedule = null as any;
@@ -294,11 +314,6 @@ export { GetAzureUcConfigArgs, GetAzureUcConfigResult, GetAzureUcConfigOutputArg
 export const getAzureUcConfig: typeof import("./getAzureUcConfig").getAzureUcConfig = null as any;
 export const getAzureUcConfigOutput: typeof import("./getAzureUcConfig").getAzureUcConfigOutput = null as any;
 utilities.lazyLoad(exports, ["getAzureUcConfig","getAzureUcConfigOutput"], () => require("./getAzureUcConfig"));
-
-export { GetCloudWorkloadSecurityAgentRulesResult } from "./getCloudWorkloadSecurityAgentRules";
-export const getCloudWorkloadSecurityAgentRules: typeof import("./getCloudWorkloadSecurityAgentRules").getCloudWorkloadSecurityAgentRules = null as any;
-export const getCloudWorkloadSecurityAgentRulesOutput: typeof import("./getCloudWorkloadSecurityAgentRules").getCloudWorkloadSecurityAgentRulesOutput = null as any;
-utilities.lazyLoad(exports, ["getCloudWorkloadSecurityAgentRules","getCloudWorkloadSecurityAgentRulesOutput"], () => require("./getCloudWorkloadSecurityAgentRules"));
 
 export { GetCostBudgetArgs, GetCostBudgetResult, GetCostBudgetOutputArgs } from "./getCostBudget";
 export const getCostBudget: typeof import("./getCostBudget").getCostBudget = null as any;
@@ -349,6 +364,26 @@ export { GetDatastoreItemArgs, GetDatastoreItemResult, GetDatastoreItemOutputArg
 export const getDatastoreItem: typeof import("./getDatastoreItem").getDatastoreItem = null as any;
 export const getDatastoreItemOutput: typeof import("./getDatastoreItem").getDatastoreItemOutput = null as any;
 utilities.lazyLoad(exports, ["getDatastoreItem","getDatastoreItemOutput"], () => require("./getDatastoreItem"));
+
+export { GetFeatureFlagArgs, GetFeatureFlagResult, GetFeatureFlagOutputArgs } from "./getFeatureFlag";
+export const getFeatureFlag: typeof import("./getFeatureFlag").getFeatureFlag = null as any;
+export const getFeatureFlagOutput: typeof import("./getFeatureFlag").getFeatureFlagOutput = null as any;
+utilities.lazyLoad(exports, ["getFeatureFlag","getFeatureFlagOutput"], () => require("./getFeatureFlag"));
+
+export { GetFeatureFlagsArgs, GetFeatureFlagsResult, GetFeatureFlagsOutputArgs } from "./getFeatureFlags";
+export const getFeatureFlags: typeof import("./getFeatureFlags").getFeatureFlags = null as any;
+export const getFeatureFlagsOutput: typeof import("./getFeatureFlags").getFeatureFlagsOutput = null as any;
+utilities.lazyLoad(exports, ["getFeatureFlags","getFeatureFlagsOutput"], () => require("./getFeatureFlags"));
+
+export { GetFleetAccessScopeArgs, GetFleetAccessScopeResult, GetFleetAccessScopeOutputArgs } from "./getFleetAccessScope";
+export const getFleetAccessScope: typeof import("./getFleetAccessScope").getFleetAccessScope = null as any;
+export const getFleetAccessScopeOutput: typeof import("./getFleetAccessScope").getFleetAccessScopeOutput = null as any;
+utilities.lazyLoad(exports, ["getFleetAccessScope","getFleetAccessScopeOutput"], () => require("./getFleetAccessScope"));
+
+export { GetFleetAccessScopesResult } from "./getFleetAccessScopes";
+export const getFleetAccessScopes: typeof import("./getFleetAccessScopes").getFleetAccessScopes = null as any;
+export const getFleetAccessScopesOutput: typeof import("./getFleetAccessScopes").getFleetAccessScopesOutput = null as any;
+utilities.lazyLoad(exports, ["getFleetAccessScopes","getFleetAccessScopesOutput"], () => require("./getFleetAccessScopes"));
 
 export { GetFleetScheduleArgs, GetFleetScheduleResult, GetFleetScheduleOutputArgs } from "./getFleetSchedule";
 export const getFleetSchedule: typeof import("./getFleetSchedule").getFleetSchedule = null as any;
@@ -554,6 +589,11 @@ export { GetRumRetentionFiltersArgs, GetRumRetentionFiltersResult, GetRumRetenti
 export const getRumRetentionFilters: typeof import("./getRumRetentionFilters").getRumRetentionFilters = null as any;
 export const getRumRetentionFiltersOutput: typeof import("./getRumRetentionFilters").getRumRetentionFiltersOutput = null as any;
 utilities.lazyLoad(exports, ["getRumRetentionFilters","getRumRetentionFiltersOutput"], () => require("./getRumRetentionFilters"));
+
+export { GetSecurityFindingsNotificationRuleArgs, GetSecurityFindingsNotificationRuleResult, GetSecurityFindingsNotificationRuleOutputArgs } from "./getSecurityFindingsNotificationRule";
+export const getSecurityFindingsNotificationRule: typeof import("./getSecurityFindingsNotificationRule").getSecurityFindingsNotificationRule = null as any;
+export const getSecurityFindingsNotificationRuleOutput: typeof import("./getSecurityFindingsNotificationRule").getSecurityFindingsNotificationRuleOutput = null as any;
+utilities.lazyLoad(exports, ["getSecurityFindingsNotificationRule","getSecurityFindingsNotificationRuleOutput"], () => require("./getSecurityFindingsNotificationRule"));
 
 export { GetSecurityMonitoringCriticalAssetArgs, GetSecurityMonitoringCriticalAssetResult, GetSecurityMonitoringCriticalAssetOutputArgs } from "./getSecurityMonitoringCriticalAsset";
 export const getSecurityMonitoringCriticalAsset: typeof import("./getSecurityMonitoringCriticalAsset").getSecurityMonitoringCriticalAsset = null as any;
@@ -1013,6 +1053,21 @@ export type SecureEmbedDashboard = import("./secureEmbedDashboard").SecureEmbedD
 export const SecureEmbedDashboard: typeof import("./secureEmbedDashboard").SecureEmbedDashboard = null as any;
 utilities.lazyLoad(exports, ["SecureEmbedDashboard"], () => require("./secureEmbedDashboard"));
 
+export { SecurityAnalystGlobalKnowledgeArgs, SecurityAnalystGlobalKnowledgeState } from "./securityAnalystGlobalKnowledge";
+export type SecurityAnalystGlobalKnowledge = import("./securityAnalystGlobalKnowledge").SecurityAnalystGlobalKnowledge;
+export const SecurityAnalystGlobalKnowledge: typeof import("./securityAnalystGlobalKnowledge").SecurityAnalystGlobalKnowledge = null as any;
+utilities.lazyLoad(exports, ["SecurityAnalystGlobalKnowledge"], () => require("./securityAnalystGlobalKnowledge"));
+
+export { SecurityAnalystSituationalKnowledgeArgs, SecurityAnalystSituationalKnowledgeState } from "./securityAnalystSituationalKnowledge";
+export type SecurityAnalystSituationalKnowledge = import("./securityAnalystSituationalKnowledge").SecurityAnalystSituationalKnowledge;
+export const SecurityAnalystSituationalKnowledge: typeof import("./securityAnalystSituationalKnowledge").SecurityAnalystSituationalKnowledge = null as any;
+utilities.lazyLoad(exports, ["SecurityAnalystSituationalKnowledge"], () => require("./securityAnalystSituationalKnowledge"));
+
+export { SecurityAnalystSkillArgs, SecurityAnalystSkillState } from "./securityAnalystSkill";
+export type SecurityAnalystSkill = import("./securityAnalystSkill").SecurityAnalystSkill;
+export const SecurityAnalystSkill: typeof import("./securityAnalystSkill").SecurityAnalystSkill = null as any;
+utilities.lazyLoad(exports, ["SecurityAnalystSkill"], () => require("./securityAnalystSkill"));
+
 export { SecurityFindingsDefaultInboxRuleArgs, SecurityFindingsDefaultInboxRuleState } from "./securityFindingsDefaultInboxRule";
 export type SecurityFindingsDefaultInboxRule = import("./securityFindingsDefaultInboxRule").SecurityFindingsDefaultInboxRule;
 export const SecurityFindingsDefaultInboxRule: typeof import("./securityFindingsDefaultInboxRule").SecurityFindingsDefaultInboxRule = null as any;
@@ -1047,6 +1102,11 @@ export { SecurityFindingsMuteRulesOrderArgs, SecurityFindingsMuteRulesOrderState
 export type SecurityFindingsMuteRulesOrder = import("./securityFindingsMuteRulesOrder").SecurityFindingsMuteRulesOrder;
 export const SecurityFindingsMuteRulesOrder: typeof import("./securityFindingsMuteRulesOrder").SecurityFindingsMuteRulesOrder = null as any;
 utilities.lazyLoad(exports, ["SecurityFindingsMuteRulesOrder"], () => require("./securityFindingsMuteRulesOrder"));
+
+export { SecurityFindingsNotificationRuleArgs, SecurityFindingsNotificationRuleState } from "./securityFindingsNotificationRule";
+export type SecurityFindingsNotificationRule = import("./securityFindingsNotificationRule").SecurityFindingsNotificationRule;
+export const SecurityFindingsNotificationRule: typeof import("./securityFindingsNotificationRule").SecurityFindingsNotificationRule = null as any;
+utilities.lazyLoad(exports, ["SecurityFindingsNotificationRule"], () => require("./securityFindingsNotificationRule"));
 
 export { SecurityFindingsSeverityModifierRuleArgs, SecurityFindingsSeverityModifierRuleState } from "./securityFindingsSeverityModifierRule";
 export type SecurityFindingsSeverityModifierRule = import("./securityFindingsSeverityModifierRule").SecurityFindingsSeverityModifierRule;
@@ -1278,6 +1338,11 @@ export type TeamSync = import("./teamSync").TeamSync;
 export const TeamSync: typeof import("./teamSync").TeamSync = null as any;
 utilities.lazyLoad(exports, ["TeamSync"], () => require("./teamSync"));
 
+export { TelemetryQuotaArgs, TelemetryQuotaState } from "./telemetryQuota";
+export type TelemetryQuota = import("./telemetryQuota").TelemetryQuota;
+export const TelemetryQuota: typeof import("./telemetryQuota").TelemetryQuota = null as any;
+utilities.lazyLoad(exports, ["TelemetryQuota"], () => require("./telemetryQuota"));
+
 export { UsageQuotaArgs, UsageQuotaState } from "./usageQuota";
 export type UsageQuota = import("./usageQuota").UsageQuota;
 export const UsageQuota: typeof import("./usageQuota").UsageQuota = null as any;
@@ -1429,8 +1494,6 @@ const _module = {
                 return new CloudConfigurationRule(name, <any>undefined, { urn })
             case "datadog:index/cloudInventorySyncConfig:CloudInventorySyncConfig":
                 return new CloudInventorySyncConfig(name, <any>undefined, { urn })
-            case "datadog:index/cloudWorkloadSecurityAgentRule:CloudWorkloadSecurityAgentRule":
-                return new CloudWorkloadSecurityAgentRule(name, <any>undefined, { urn })
             case "datadog:index/complianceCustomFramework:ComplianceCustomFramework":
                 return new ComplianceCustomFramework(name, <any>undefined, { urn })
             case "datadog:index/complianceResourceEvaluationFilter:ComplianceResourceEvaluationFilter":
@@ -1471,6 +1534,16 @@ const _module = {
                 return new Downtime(name, <any>undefined, { urn })
             case "datadog:index/downtimeSchedule:DowntimeSchedule":
                 return new DowntimeSchedule(name, <any>undefined, { urn })
+            case "datadog:index/eventPipeline:EventPipeline":
+                return new EventPipeline(name, <any>undefined, { urn })
+            case "datadog:index/eventPipelineOrder:EventPipelineOrder":
+                return new EventPipelineOrder(name, <any>undefined, { urn })
+            case "datadog:index/featureFlag:FeatureFlag":
+                return new FeatureFlag(name, <any>undefined, { urn })
+            case "datadog:index/featureFlagEnvironment:FeatureFlagEnvironment":
+                return new FeatureFlagEnvironment(name, <any>undefined, { urn })
+            case "datadog:index/fleetAccessScope:FleetAccessScope":
+                return new FleetAccessScope(name, <any>undefined, { urn })
             case "datadog:index/fleetSchedule:FleetSchedule":
                 return new FleetSchedule(name, <any>undefined, { urn })
             case "datadog:index/gcpUcConfig:GcpUcConfig":
@@ -1593,6 +1666,12 @@ const _module = {
                 return new SamlIdpMetadata(name, <any>undefined, { urn })
             case "datadog:index/secureEmbedDashboard:SecureEmbedDashboard":
                 return new SecureEmbedDashboard(name, <any>undefined, { urn })
+            case "datadog:index/securityAnalystGlobalKnowledge:SecurityAnalystGlobalKnowledge":
+                return new SecurityAnalystGlobalKnowledge(name, <any>undefined, { urn })
+            case "datadog:index/securityAnalystSituationalKnowledge:SecurityAnalystSituationalKnowledge":
+                return new SecurityAnalystSituationalKnowledge(name, <any>undefined, { urn })
+            case "datadog:index/securityAnalystSkill:SecurityAnalystSkill":
+                return new SecurityAnalystSkill(name, <any>undefined, { urn })
             case "datadog:index/securityFindingsDefaultInboxRule:SecurityFindingsDefaultInboxRule":
                 return new SecurityFindingsDefaultInboxRule(name, <any>undefined, { urn })
             case "datadog:index/securityFindingsDueDateRule:SecurityFindingsDueDateRule":
@@ -1607,6 +1686,8 @@ const _module = {
                 return new SecurityFindingsMuteRule(name, <any>undefined, { urn })
             case "datadog:index/securityFindingsMuteRulesOrder:SecurityFindingsMuteRulesOrder":
                 return new SecurityFindingsMuteRulesOrder(name, <any>undefined, { urn })
+            case "datadog:index/securityFindingsNotificationRule:SecurityFindingsNotificationRule":
+                return new SecurityFindingsNotificationRule(name, <any>undefined, { urn })
             case "datadog:index/securityFindingsSeverityModifierRule:SecurityFindingsSeverityModifierRule":
                 return new SecurityFindingsSeverityModifierRule(name, <any>undefined, { urn })
             case "datadog:index/securityFindingsSeverityModifierRulesOrder:SecurityFindingsSeverityModifierRulesOrder":
@@ -1699,6 +1780,8 @@ const _module = {
                 return new TeamPermissionSetting(name, <any>undefined, { urn })
             case "datadog:index/teamSync:TeamSync":
                 return new TeamSync(name, <any>undefined, { urn })
+            case "datadog:index/telemetryQuota:TelemetryQuota":
+                return new TelemetryQuota(name, <any>undefined, { urn })
             case "datadog:index/usageQuota:UsageQuota":
                 return new UsageQuota(name, <any>undefined, { urn })
             case "datadog:index/user:User":
@@ -1747,7 +1830,6 @@ pulumi.runtime.registerResourceModule("datadog", "index/azureUcConfig", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/childOrganization", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/cloudConfigurationRule", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/cloudInventorySyncConfig", _module)
-pulumi.runtime.registerResourceModule("datadog", "index/cloudWorkloadSecurityAgentRule", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/complianceCustomFramework", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/complianceResourceEvaluationFilter", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/costBudget", _module)
@@ -1768,6 +1850,11 @@ pulumi.runtime.registerResourceModule("datadog", "index/derivedMetric", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/domainAllowlist", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/downtime", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/downtimeSchedule", _module)
+pulumi.runtime.registerResourceModule("datadog", "index/eventPipeline", _module)
+pulumi.runtime.registerResourceModule("datadog", "index/eventPipelineOrder", _module)
+pulumi.runtime.registerResourceModule("datadog", "index/featureFlag", _module)
+pulumi.runtime.registerResourceModule("datadog", "index/featureFlagEnvironment", _module)
+pulumi.runtime.registerResourceModule("datadog", "index/fleetAccessScope", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/fleetSchedule", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/gcpUcConfig", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/githubOidcIdentityMapping", _module)
@@ -1829,6 +1916,9 @@ pulumi.runtime.registerResourceModule("datadog", "index/rumRetentionFiltersOrder
 pulumi.runtime.registerResourceModule("datadog", "index/rumRetentionQuota", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/samlIdpMetadata", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/secureEmbedDashboard", _module)
+pulumi.runtime.registerResourceModule("datadog", "index/securityAnalystGlobalKnowledge", _module)
+pulumi.runtime.registerResourceModule("datadog", "index/securityAnalystSituationalKnowledge", _module)
+pulumi.runtime.registerResourceModule("datadog", "index/securityAnalystSkill", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/securityFindingsDefaultInboxRule", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/securityFindingsDueDateRule", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/securityFindingsDueDateRulesOrder", _module)
@@ -1836,6 +1926,7 @@ pulumi.runtime.registerResourceModule("datadog", "index/securityFindingsInboxRul
 pulumi.runtime.registerResourceModule("datadog", "index/securityFindingsInboxRulesOrder", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/securityFindingsMuteRule", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/securityFindingsMuteRulesOrder", _module)
+pulumi.runtime.registerResourceModule("datadog", "index/securityFindingsNotificationRule", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/securityFindingsSeverityModifierRule", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/securityFindingsSeverityModifierRulesOrder", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/securityFindingsTicketCreationRule", _module)
@@ -1882,6 +1973,7 @@ pulumi.runtime.registerResourceModule("datadog", "index/teamMembership", _module
 pulumi.runtime.registerResourceModule("datadog", "index/teamNotificationRule", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/teamPermissionSetting", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/teamSync", _module)
+pulumi.runtime.registerResourceModule("datadog", "index/telemetryQuota", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/usageQuota", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/user", _module)
 pulumi.runtime.registerResourceModule("datadog", "index/userRole", _module)

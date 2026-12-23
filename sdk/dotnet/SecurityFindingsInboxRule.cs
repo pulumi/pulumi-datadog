@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.Datadog
 {
     /// <summary>
-    /// Provides a Datadog security findings automation inbox rule resource. This can be used to create and manage inbox rules that push matching security findings into the Security Inbox triage view. Use the `datadog.SecurityFindingsInboxRulesOrder` resource to manage the evaluation order of inbox rules.
+    /// Provides a Datadog security findings automation inbox rule resource. This can be used to create and manage inbox rules that push matching security findings into the Security Inbox triage view. Use the `datadog.SecurityFindingsInboxRulesOrder` resource to manage the evaluation order of inbox rules. The rule applies immediately to new findings; existing findings can take up to two hours to update. Deleting the resource removes the findings the rule added from the Security Inbox, unless another inbox rule matches them. To stop a rule without deleting it, set `Enabled` to `False`. An organization can have at most 1,000 inbox rules; creating more fails with a `422` error.
     /// 
     /// ## Example Usage
     /// 
@@ -62,7 +62,7 @@ namespace Pulumi.Datadog
         public Output<Outputs.SecurityFindingsInboxRuleAction> Action { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the inbox rule is enabled. Defaults to `True`.
+        /// Whether the inbox rule is enabled. Defaults to `True`. Defaults to `True`.
         /// </summary>
         [Output("enabled")]
         public Output<bool> Enabled { get; private set; } = null!;
@@ -132,7 +132,7 @@ namespace Pulumi.Datadog
         public Input<Inputs.SecurityFindingsInboxRuleActionArgs> Action { get; set; } = null!;
 
         /// <summary>
-        /// Whether the inbox rule is enabled. Defaults to `True`.
+        /// Whether the inbox rule is enabled. Defaults to `True`. Defaults to `True`.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }
@@ -164,7 +164,7 @@ namespace Pulumi.Datadog
         public Input<Inputs.SecurityFindingsInboxRuleActionGetArgs>? Action { get; set; }
 
         /// <summary>
-        /// Whether the inbox rule is enabled. Defaults to `True`.
+        /// Whether the inbox rule is enabled. Defaults to `True`. Defaults to `True`.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }

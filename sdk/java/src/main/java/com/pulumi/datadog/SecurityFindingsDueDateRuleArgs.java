@@ -35,14 +35,14 @@ public final class SecurityFindingsDueDateRuleArgs extends com.pulumi.resources.
     }
 
     /**
-     * Whether the due date rule is enabled. Defaults to `true`.
+     * Whether the due date rule is enabled. Defaults to `true`. Defaults to `true`.
      * 
      */
     @Import(name="enabled")
     private @Nullable Output<Boolean> enabled;
 
     /**
-     * @return Whether the due date rule is enabled. Defaults to `true`.
+     * @return Whether the due date rule is enabled. Defaults to `true`. Defaults to `true`.
      * 
      */
     public Optional<Output<Boolean>> enabled() {
@@ -128,7 +128,7 @@ public final class SecurityFindingsDueDateRuleArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param enabled Whether the due date rule is enabled. Defaults to `true`.
+         * @param enabled Whether the due date rule is enabled. Defaults to `true`. Defaults to `true`.
          * 
          * @return builder
          * 
@@ -139,7 +139,7 @@ public final class SecurityFindingsDueDateRuleArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param enabled Whether the due date rule is enabled. Defaults to `true`.
+         * @param enabled Whether the due date rule is enabled. Defaults to `true`. Defaults to `true`.
          * 
          * @return builder
          * 

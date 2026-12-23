@@ -62,6 +62,10 @@ type LookupOidcIdentityMappingResult struct {
 	AccountUuid string `pulumi:"accountUuid"`
 	// Every claim condition must match. Supply claim*matchers or identity*pattern, but not both.
 	ClaimMatchers []GetOidcIdentityMappingClaimMatcher `pulumi:"claimMatchers"`
+	// Time the configuration was created.
+	CreatedAt string `pulumi:"createdAt"`
+	// UUID of the user who created the configuration.
+	CreatedBy string `pulumi:"createdBy"`
 	// The ID of this oidc*identity*mapping data source.
 	Id string `pulumi:"id"`
 	// Legacy glob pattern matched against the provider identity claim. Supply this or claim*matchers, but not both. Prefer claim*matchers with exact mode for a single Kubernetes service account.
@@ -113,6 +117,16 @@ func (o LookupOidcIdentityMappingResultOutput) AccountUuid() pulumi.StringOutput
 // Every claim condition must match. Supply claim*matchers or identity*pattern, but not both.
 func (o LookupOidcIdentityMappingResultOutput) ClaimMatchers() GetOidcIdentityMappingClaimMatcherArrayOutput {
 	return o.ApplyT(func(v LookupOidcIdentityMappingResult) []GetOidcIdentityMappingClaimMatcher { return v.ClaimMatchers }).(GetOidcIdentityMappingClaimMatcherArrayOutput)
+}
+
+// Time the configuration was created.
+func (o LookupOidcIdentityMappingResultOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupOidcIdentityMappingResult) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+// UUID of the user who created the configuration.
+func (o LookupOidcIdentityMappingResultOutput) CreatedBy() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupOidcIdentityMappingResult) string { return v.CreatedBy }).(pulumi.StringOutput)
 }
 
 // The ID of this oidc*identity*mapping data source.

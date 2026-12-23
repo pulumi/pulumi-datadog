@@ -17,7 +17,7 @@ import java.lang.String;
 import javax.annotation.Nullable;
 
 /**
- * Provides a Datadog security findings automation mute rule resource. This can be used to create and manage mute rules that automatically suppress matching security findings. Use the `datadog.SecurityFindingsMuteRulesOrder` resource to manage the evaluation order of mute rules.
+ * Provides a Datadog security findings automation mute rule resource. This can be used to create and manage mute rules that automatically suppress matching security findings. Use the `datadog.SecurityFindingsMuteRulesOrder` resource to manage the evaluation order of mute rules. The rule applies immediately to new findings; existing findings can take up to two hours to update. Mute rules don&#39;t change manually muted findings. Deleting the resource unmutes the findings the rule muted, unless another mute rule matches them; manually muted findings stay muted. To stop a rule without deleting it, set `enabled` to `false`. An organization can have at most 1,000 mute rules; creating more fails with a `422` error.
  * 
  * ## Example Usage
  * 
@@ -91,14 +91,14 @@ public class SecurityFindingsMuteRule extends com.pulumi.resources.CustomResourc
         return this.action;
     }
     /**
-     * Whether the mute rule is enabled. Defaults to `true`.
+     * Whether the mute rule is enabled. Defaults to `true`. Defaults to `true`.
      * 
      */
     @Export(name="enabled", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> enabled;
 
     /**
-     * @return Whether the mute rule is enabled. Defaults to `true`.
+     * @return Whether the mute rule is enabled. Defaults to `true`. Defaults to `true`.
      * 
      */
     public Output<Boolean> enabled() {

@@ -32,14 +32,14 @@ public final class SecurityFindingsMuteRulesOrderState extends com.pulumi.resour
     }
 
     /**
-     * The ordered list of all mute rule IDs. The order of IDs in this attribute defines the evaluation order of the mute rules.
+     * The ordered list of all mute rule IDs. The first ID is evaluated first. Every mute rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn&#39;t change.
      * 
      */
     @Import(name="ruleIds")
     private @Nullable Output<List<String>> ruleIds;
 
     /**
-     * @return The ordered list of all mute rule IDs. The order of IDs in this attribute defines the evaluation order of the mute rules.
+     * @return The ordered list of all mute rule IDs. The first ID is evaluated first. Every mute rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn&#39;t change.
      * 
      */
     public Optional<Output<List<String>>> ruleIds() {
@@ -93,7 +93,7 @@ public final class SecurityFindingsMuteRulesOrderState extends com.pulumi.resour
         }
 
         /**
-         * @param ruleIds The ordered list of all mute rule IDs. The order of IDs in this attribute defines the evaluation order of the mute rules.
+         * @param ruleIds The ordered list of all mute rule IDs. The first ID is evaluated first. Every mute rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn&#39;t change.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class SecurityFindingsMuteRulesOrderState extends com.pulumi.resour
         }
 
         /**
-         * @param ruleIds The ordered list of all mute rule IDs. The order of IDs in this attribute defines the evaluation order of the mute rules.
+         * @param ruleIds The ordered list of all mute rule IDs. The first ID is evaluated first. Every mute rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn&#39;t change.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class SecurityFindingsMuteRulesOrderState extends com.pulumi.resour
         }
 
         /**
-         * @param ruleIds The ordered list of all mute rule IDs. The order of IDs in this attribute defines the evaluation order of the mute rules.
+         * @param ruleIds The ordered list of all mute rule IDs. The first ID is evaluated first. Every mute rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn&#39;t change.
          * 
          * @return builder
          * 

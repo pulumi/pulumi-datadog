@@ -2492,6 +2492,3470 @@ func (o IntegrationCodexAccountSettingsPtrOutput) CodexWorkspaceId() pulumi.Stri
 	}).(pulumi.StringPtrOutput)
 }
 
+type IntegrationComplianceAccountAuthentication struct {
+	// The bearer token authentication method configured on the account.
+	OpenAiComplianceIntegrationAccountBearerTokenAuth *IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth `pulumi:"openAiComplianceIntegrationAccountBearerTokenAuth"`
+}
+
+// IntegrationComplianceAccountAuthenticationInput is an input type that accepts IntegrationComplianceAccountAuthenticationArgs and IntegrationComplianceAccountAuthenticationOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountAuthenticationInput` via:
+//
+//	IntegrationComplianceAccountAuthenticationArgs{...}
+type IntegrationComplianceAccountAuthenticationInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountAuthenticationOutput() IntegrationComplianceAccountAuthenticationOutput
+	ToIntegrationComplianceAccountAuthenticationOutputWithContext(context.Context) IntegrationComplianceAccountAuthenticationOutput
+}
+
+type IntegrationComplianceAccountAuthenticationArgs struct {
+	// The bearer token authentication method configured on the account.
+	OpenAiComplianceIntegrationAccountBearerTokenAuth IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrInput `pulumi:"openAiComplianceIntegrationAccountBearerTokenAuth"`
+}
+
+func (IntegrationComplianceAccountAuthenticationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountAuthentication)(nil)).Elem()
+}
+
+func (i IntegrationComplianceAccountAuthenticationArgs) ToIntegrationComplianceAccountAuthenticationOutput() IntegrationComplianceAccountAuthenticationOutput {
+	return i.ToIntegrationComplianceAccountAuthenticationOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountAuthenticationArgs) ToIntegrationComplianceAccountAuthenticationOutputWithContext(ctx context.Context) IntegrationComplianceAccountAuthenticationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountAuthenticationOutput)
+}
+
+func (i IntegrationComplianceAccountAuthenticationArgs) ToIntegrationComplianceAccountAuthenticationPtrOutput() IntegrationComplianceAccountAuthenticationPtrOutput {
+	return i.ToIntegrationComplianceAccountAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountAuthenticationArgs) ToIntegrationComplianceAccountAuthenticationPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountAuthenticationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountAuthenticationOutput).ToIntegrationComplianceAccountAuthenticationPtrOutputWithContext(ctx)
+}
+
+// IntegrationComplianceAccountAuthenticationPtrInput is an input type that accepts IntegrationComplianceAccountAuthenticationArgs, IntegrationComplianceAccountAuthenticationPtr and IntegrationComplianceAccountAuthenticationPtrOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountAuthenticationPtrInput` via:
+//
+//	        IntegrationComplianceAccountAuthenticationArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationComplianceAccountAuthenticationPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountAuthenticationPtrOutput() IntegrationComplianceAccountAuthenticationPtrOutput
+	ToIntegrationComplianceAccountAuthenticationPtrOutputWithContext(context.Context) IntegrationComplianceAccountAuthenticationPtrOutput
+}
+
+type integrationComplianceAccountAuthenticationPtrType IntegrationComplianceAccountAuthenticationArgs
+
+func IntegrationComplianceAccountAuthenticationPtr(v *IntegrationComplianceAccountAuthenticationArgs) IntegrationComplianceAccountAuthenticationPtrInput {
+	return (*integrationComplianceAccountAuthenticationPtrType)(v)
+}
+
+func (*integrationComplianceAccountAuthenticationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountAuthentication)(nil)).Elem()
+}
+
+func (i *integrationComplianceAccountAuthenticationPtrType) ToIntegrationComplianceAccountAuthenticationPtrOutput() IntegrationComplianceAccountAuthenticationPtrOutput {
+	return i.ToIntegrationComplianceAccountAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationComplianceAccountAuthenticationPtrType) ToIntegrationComplianceAccountAuthenticationPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountAuthenticationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountAuthenticationPtrOutput)
+}
+
+type IntegrationComplianceAccountAuthenticationOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountAuthenticationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountAuthentication)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountAuthenticationOutput) ToIntegrationComplianceAccountAuthenticationOutput() IntegrationComplianceAccountAuthenticationOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountAuthenticationOutput) ToIntegrationComplianceAccountAuthenticationOutputWithContext(ctx context.Context) IntegrationComplianceAccountAuthenticationOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountAuthenticationOutput) ToIntegrationComplianceAccountAuthenticationPtrOutput() IntegrationComplianceAccountAuthenticationPtrOutput {
+	return o.ToIntegrationComplianceAccountAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationComplianceAccountAuthenticationOutput) ToIntegrationComplianceAccountAuthenticationPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountAuthenticationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationComplianceAccountAuthentication) *IntegrationComplianceAccountAuthentication {
+		return &v
+	}).(IntegrationComplianceAccountAuthenticationPtrOutput)
+}
+
+// The bearer token authentication method configured on the account.
+func (o IntegrationComplianceAccountAuthenticationOutput) OpenAiComplianceIntegrationAccountBearerTokenAuth() IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountAuthentication) *IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth {
+		return v.OpenAiComplianceIntegrationAccountBearerTokenAuth
+	}).(IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput)
+}
+
+type IntegrationComplianceAccountAuthenticationPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountAuthenticationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountAuthentication)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountAuthenticationPtrOutput) ToIntegrationComplianceAccountAuthenticationPtrOutput() IntegrationComplianceAccountAuthenticationPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountAuthenticationPtrOutput) ToIntegrationComplianceAccountAuthenticationPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountAuthenticationPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountAuthenticationPtrOutput) Elem() IntegrationComplianceAccountAuthenticationOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountAuthentication) IntegrationComplianceAccountAuthentication {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationComplianceAccountAuthentication
+		return ret
+	}).(IntegrationComplianceAccountAuthenticationOutput)
+}
+
+// The bearer token authentication method configured on the account.
+func (o IntegrationComplianceAccountAuthenticationPtrOutput) OpenAiComplianceIntegrationAccountBearerTokenAuth() IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountAuthentication) *IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth {
+		if v == nil {
+			return nil
+		}
+		return v.OpenAiComplianceIntegrationAccountBearerTokenAuth
+	}).(IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput)
+}
+
+type IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth struct {
+	// The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+	AuthType *string `pulumi:"authType"`
+	// Admin key for the ChatGPT workspace, created in the [OpenAI Admin Console](https://admin.openai.com) under **Credentials > Admin keys**. Grant the read permission for each log type you enable. When the key expires, collection stops until you update `token`. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+	Token *string `pulumi:"token"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Admin key for the ChatGPT workspace, created in the [OpenAI Admin Console](https://admin.openai.com) under **Credentials > Admin keys**. Grant the read permission for each log type you enable. When the key expires, collection stops until you update `token`. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+	TokenWo *string `pulumi:"tokenWo"`
+	// Version trigger for tokenWo rotation. String length must be at least 1.
+	TokenWoVersion *string `pulumi:"tokenWoVersion"`
+}
+
+// IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthInput is an input type that accepts IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthArgs and IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthInput` via:
+//
+//	IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthArgs{...}
+type IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutput() IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutput
+	ToIntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutputWithContext(context.Context) IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutput
+}
+
+type IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthArgs struct {
+	// The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+	AuthType pulumi.StringPtrInput `pulumi:"authType"`
+	// Admin key for the ChatGPT workspace, created in the [OpenAI Admin Console](https://admin.openai.com) under **Credentials > Admin keys**. Grant the read permission for each log type you enable. When the key expires, collection stops until you update `token`. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+	Token pulumi.StringPtrInput `pulumi:"token"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Admin key for the ChatGPT workspace, created in the [OpenAI Admin Console](https://admin.openai.com) under **Credentials > Admin keys**. Grant the read permission for each log type you enable. When the key expires, collection stops until you update `token`. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+	TokenWo pulumi.StringPtrInput `pulumi:"tokenWo"`
+	// Version trigger for tokenWo rotation. String length must be at least 1.
+	TokenWoVersion pulumi.StringPtrInput `pulumi:"tokenWoVersion"`
+}
+
+func (IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth)(nil)).Elem()
+}
+
+func (i IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthArgs) ToIntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutput() IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutput {
+	return i.ToIntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthArgs) ToIntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutputWithContext(ctx context.Context) IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutput)
+}
+
+func (i IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthArgs) ToIntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput() IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput {
+	return i.ToIntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthArgs) ToIntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutput).ToIntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutputWithContext(ctx)
+}
+
+// IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrInput is an input type that accepts IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthArgs, IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtr and IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrInput` via:
+//
+//	        IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput() IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput
+	ToIntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutputWithContext(context.Context) IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput
+}
+
+type integrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrType IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthArgs
+
+func IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtr(v *IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthArgs) IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrInput {
+	return (*integrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrType)(v)
+}
+
+func (*integrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth)(nil)).Elem()
+}
+
+func (i *integrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrType) ToIntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput() IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput {
+	return i.ToIntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrType) ToIntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput)
+}
+
+type IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutput) ToIntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutput() IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutput) ToIntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutputWithContext(ctx context.Context) IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutput) ToIntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput() IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput {
+	return o.ToIntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutput) ToIntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth) *IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth {
+		return &v
+	}).(IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput)
+}
+
+// The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+func (o IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutput) AuthType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth) *string {
+		return v.AuthType
+	}).(pulumi.StringPtrOutput)
+}
+
+// Admin key for the ChatGPT workspace, created in the [OpenAI Admin Console](https://admin.openai.com) under **Credentials > Admin keys**. Grant the read permission for each log type you enable. When the key expires, collection stops until you update `token`. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+func (o IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutput) Token() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth) *string {
+		return v.Token
+	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Admin key for the ChatGPT workspace, created in the [OpenAI Admin Console](https://admin.openai.com) under **Credentials > Admin keys**. Grant the read permission for each log type you enable. When the key expires, collection stops until you update `token`. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+func (o IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutput) TokenWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth) *string {
+		return v.TokenWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// Version trigger for tokenWo rotation. String length must be at least 1.
+func (o IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutput) TokenWoVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth) *string {
+		return v.TokenWoVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput) ToIntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput() IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput) ToIntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput) Elem() IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth) IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth
+		return ret
+	}).(IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutput)
+}
+
+// The authentication method type. Valid values are `bearerToken`. Defaults to `"bearerToken"`.
+func (o IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput) AuthType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AuthType
+	}).(pulumi.StringPtrOutput)
+}
+
+// Admin key for the ChatGPT workspace, created in the [OpenAI Admin Console](https://admin.openai.com) under **Credentials > Admin keys**. Grant the read permission for each log type you enable. When the key expires, collection stops until you update `token`. Exactly one of `token` or `tokenWo` must be set. Prefer `tokenWo`, which Terraform 1.11+ keeps out of state; this attribute is stored in Terraform state.
+func (o IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput) Token() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Token
+	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Admin key for the ChatGPT workspace, created in the [OpenAI Admin Console](https://admin.openai.com) under **Credentials > Admin keys**. Grant the read permission for each log type you enable. When the key expires, collection stops until you update `token`. This write-only value is not stored in Terraform state. Requires Terraform 1.11+.
+func (o IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput) TokenWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TokenWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// Version trigger for tokenWo rotation. String length must be at least 1.
+func (o IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput) TokenWoVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TokenWoVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflows struct {
+	// ChatGPT conversation messages, shown in Agent Console. Requires the `chatgpt.enterprise.compliance_logs_platform.conversation_message.read` scope on the API key. Without it, this dataflow collects no data.
+	OpenaiComplianceAgentConsole *IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsole `pulumi:"openaiComplianceAgentConsole"`
+	// Connector linking and unlinking activity, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Logs appear only when the corresponding activity occurs in the workspace. Requires the `chatgpt.enterprise.compliance_logs_platform.app_auth_log.read` scope on the API key. Without it, this dataflow collects no data.
+	OpenaiComplianceAppAuthLogs *IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogs `pulumi:"openaiComplianceAppAuthLogs"`
+	// Requests and responses for apps used in ChatGPT, such as MCP connectors, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Logs appear only when the corresponding activity occurs in the workspace. Requires the `chatgpt.enterprise.compliance_logs_platform.app_log.read` scope on the API key. Without it, this dataflow collects no data.
+	OpenaiComplianceAppLogs *IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogs `pulumi:"openaiComplianceAppLogs"`
+	// Workspace administration and configuration activity, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Requires the `chatgpt.enterprise.compliance_logs_platform.audit_log.read` scope on the API key. Without it, this dataflow collects no data.
+	OpenaiComplianceAuditLogs *IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogs `pulumi:"openaiComplianceAuditLogs"`
+	// User sign-in and authentication activity, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Requires the `chatgpt.enterprise.compliance_logs_platform.auth_log.read` scope on the API key. Without it, this dataflow collects no data.
+	OpenaiComplianceAuthLogs *IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogs `pulumi:"openaiComplianceAuthLogs"`
+	// Codex activity, including prompts, model responses, and tool and MCP calls, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Logs appear only when the corresponding activity occurs in the workspace. Requires the `chatgpt.enterprise.compliance_logs_platform.codex_log.read` scope on the API key. Without it, this dataflow collects no data.
+	OpenaiComplianceCodexLogs *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogs `pulumi:"openaiComplianceCodexLogs"`
+	// Findings from Codex code scanning, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Produces data only for workspaces that run Codex code scanning. Requires the `chatgpt.enterprise.compliance_logs_platform.codex_security_log.read` scope on the API key. Without it, this dataflow collects no data.
+	OpenaiComplianceCodexSecurityLogs *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogs `pulumi:"openaiComplianceCodexSecurityLogs"`
+	// User and assistant messages in ChatGPT conversations, including message content, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Requires the `chatgpt.enterprise.compliance_logs_platform.conversation_message.read` scope on the API key. Without it, this dataflow collects no data.
+	OpenaiComplianceConversationMessages *IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessages `pulumi:"openaiComplianceConversationMessages"`
+}
+
+// IntegrationComplianceAccountDataflowsInput is an input type that accepts IntegrationComplianceAccountDataflowsArgs and IntegrationComplianceAccountDataflowsOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsInput` via:
+//
+//	IntegrationComplianceAccountDataflowsArgs{...}
+type IntegrationComplianceAccountDataflowsInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOutput() IntegrationComplianceAccountDataflowsOutput
+	ToIntegrationComplianceAccountDataflowsOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOutput
+}
+
+type IntegrationComplianceAccountDataflowsArgs struct {
+	// ChatGPT conversation messages, shown in Agent Console. Requires the `chatgpt.enterprise.compliance_logs_platform.conversation_message.read` scope on the API key. Without it, this dataflow collects no data.
+	OpenaiComplianceAgentConsole IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrInput `pulumi:"openaiComplianceAgentConsole"`
+	// Connector linking and unlinking activity, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Logs appear only when the corresponding activity occurs in the workspace. Requires the `chatgpt.enterprise.compliance_logs_platform.app_auth_log.read` scope on the API key. Without it, this dataflow collects no data.
+	OpenaiComplianceAppAuthLogs IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrInput `pulumi:"openaiComplianceAppAuthLogs"`
+	// Requests and responses for apps used in ChatGPT, such as MCP connectors, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Logs appear only when the corresponding activity occurs in the workspace. Requires the `chatgpt.enterprise.compliance_logs_platform.app_log.read` scope on the API key. Without it, this dataflow collects no data.
+	OpenaiComplianceAppLogs IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrInput `pulumi:"openaiComplianceAppLogs"`
+	// Workspace administration and configuration activity, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Requires the `chatgpt.enterprise.compliance_logs_platform.audit_log.read` scope on the API key. Without it, this dataflow collects no data.
+	OpenaiComplianceAuditLogs IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrInput `pulumi:"openaiComplianceAuditLogs"`
+	// User sign-in and authentication activity, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Requires the `chatgpt.enterprise.compliance_logs_platform.auth_log.read` scope on the API key. Without it, this dataflow collects no data.
+	OpenaiComplianceAuthLogs IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrInput `pulumi:"openaiComplianceAuthLogs"`
+	// Codex activity, including prompts, model responses, and tool and MCP calls, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Logs appear only when the corresponding activity occurs in the workspace. Requires the `chatgpt.enterprise.compliance_logs_platform.codex_log.read` scope on the API key. Without it, this dataflow collects no data.
+	OpenaiComplianceCodexLogs IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrInput `pulumi:"openaiComplianceCodexLogs"`
+	// Findings from Codex code scanning, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Produces data only for workspaces that run Codex code scanning. Requires the `chatgpt.enterprise.compliance_logs_platform.codex_security_log.read` scope on the API key. Without it, this dataflow collects no data.
+	OpenaiComplianceCodexSecurityLogs IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrInput `pulumi:"openaiComplianceCodexSecurityLogs"`
+	// User and assistant messages in ChatGPT conversations, including message content, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Requires the `chatgpt.enterprise.compliance_logs_platform.conversation_message.read` scope on the API key. Without it, this dataflow collects no data.
+	OpenaiComplianceConversationMessages IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrInput `pulumi:"openaiComplianceConversationMessages"`
+}
+
+func (IntegrationComplianceAccountDataflowsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflows)(nil)).Elem()
+}
+
+func (i IntegrationComplianceAccountDataflowsArgs) ToIntegrationComplianceAccountDataflowsOutput() IntegrationComplianceAccountDataflowsOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsArgs) ToIntegrationComplianceAccountDataflowsOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOutput)
+}
+
+func (i IntegrationComplianceAccountDataflowsArgs) ToIntegrationComplianceAccountDataflowsPtrOutput() IntegrationComplianceAccountDataflowsPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsArgs) ToIntegrationComplianceAccountDataflowsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOutput).ToIntegrationComplianceAccountDataflowsPtrOutputWithContext(ctx)
+}
+
+// IntegrationComplianceAccountDataflowsPtrInput is an input type that accepts IntegrationComplianceAccountDataflowsArgs, IntegrationComplianceAccountDataflowsPtr and IntegrationComplianceAccountDataflowsPtrOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsPtrInput` via:
+//
+//	        IntegrationComplianceAccountDataflowsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationComplianceAccountDataflowsPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsPtrOutput() IntegrationComplianceAccountDataflowsPtrOutput
+	ToIntegrationComplianceAccountDataflowsPtrOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsPtrOutput
+}
+
+type integrationComplianceAccountDataflowsPtrType IntegrationComplianceAccountDataflowsArgs
+
+func IntegrationComplianceAccountDataflowsPtr(v *IntegrationComplianceAccountDataflowsArgs) IntegrationComplianceAccountDataflowsPtrInput {
+	return (*integrationComplianceAccountDataflowsPtrType)(v)
+}
+
+func (*integrationComplianceAccountDataflowsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflows)(nil)).Elem()
+}
+
+func (i *integrationComplianceAccountDataflowsPtrType) ToIntegrationComplianceAccountDataflowsPtrOutput() IntegrationComplianceAccountDataflowsPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationComplianceAccountDataflowsPtrType) ToIntegrationComplianceAccountDataflowsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflows)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOutput) ToIntegrationComplianceAccountDataflowsOutput() IntegrationComplianceAccountDataflowsOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOutput) ToIntegrationComplianceAccountDataflowsOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOutput) ToIntegrationComplianceAccountDataflowsPtrOutput() IntegrationComplianceAccountDataflowsPtrOutput {
+	return o.ToIntegrationComplianceAccountDataflowsPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationComplianceAccountDataflowsOutput) ToIntegrationComplianceAccountDataflowsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationComplianceAccountDataflows) *IntegrationComplianceAccountDataflows {
+		return &v
+	}).(IntegrationComplianceAccountDataflowsPtrOutput)
+}
+
+// ChatGPT conversation messages, shown in Agent Console. Requires the `chatgpt.enterprise.compliance_logs_platform.conversation_message.read` scope on the API key. Without it, this dataflow collects no data.
+func (o IntegrationComplianceAccountDataflowsOutput) OpenaiComplianceAgentConsole() IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflows) *IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsole {
+		return v.OpenaiComplianceAgentConsole
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput)
+}
+
+// Connector linking and unlinking activity, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Logs appear only when the corresponding activity occurs in the workspace. Requires the `chatgpt.enterprise.compliance_logs_platform.app_auth_log.read` scope on the API key. Without it, this dataflow collects no data.
+func (o IntegrationComplianceAccountDataflowsOutput) OpenaiComplianceAppAuthLogs() IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflows) *IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogs {
+		return v.OpenaiComplianceAppAuthLogs
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput)
+}
+
+// Requests and responses for apps used in ChatGPT, such as MCP connectors, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Logs appear only when the corresponding activity occurs in the workspace. Requires the `chatgpt.enterprise.compliance_logs_platform.app_log.read` scope on the API key. Without it, this dataflow collects no data.
+func (o IntegrationComplianceAccountDataflowsOutput) OpenaiComplianceAppLogs() IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflows) *IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogs {
+		return v.OpenaiComplianceAppLogs
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput)
+}
+
+// Workspace administration and configuration activity, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Requires the `chatgpt.enterprise.compliance_logs_platform.audit_log.read` scope on the API key. Without it, this dataflow collects no data.
+func (o IntegrationComplianceAccountDataflowsOutput) OpenaiComplianceAuditLogs() IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflows) *IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogs {
+		return v.OpenaiComplianceAuditLogs
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput)
+}
+
+// User sign-in and authentication activity, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Requires the `chatgpt.enterprise.compliance_logs_platform.auth_log.read` scope on the API key. Without it, this dataflow collects no data.
+func (o IntegrationComplianceAccountDataflowsOutput) OpenaiComplianceAuthLogs() IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflows) *IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogs {
+		return v.OpenaiComplianceAuthLogs
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput)
+}
+
+// Codex activity, including prompts, model responses, and tool and MCP calls, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Logs appear only when the corresponding activity occurs in the workspace. Requires the `chatgpt.enterprise.compliance_logs_platform.codex_log.read` scope on the API key. Without it, this dataflow collects no data.
+func (o IntegrationComplianceAccountDataflowsOutput) OpenaiComplianceCodexLogs() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflows) *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogs {
+		return v.OpenaiComplianceCodexLogs
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput)
+}
+
+// Findings from Codex code scanning, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Produces data only for workspaces that run Codex code scanning. Requires the `chatgpt.enterprise.compliance_logs_platform.codex_security_log.read` scope on the API key. Without it, this dataflow collects no data.
+func (o IntegrationComplianceAccountDataflowsOutput) OpenaiComplianceCodexSecurityLogs() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflows) *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogs {
+		return v.OpenaiComplianceCodexSecurityLogs
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput)
+}
+
+// User and assistant messages in ChatGPT conversations, including message content, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Requires the `chatgpt.enterprise.compliance_logs_platform.conversation_message.read` scope on the API key. Without it, this dataflow collects no data.
+func (o IntegrationComplianceAccountDataflowsOutput) OpenaiComplianceConversationMessages() IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflows) *IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessages {
+		return v.OpenaiComplianceConversationMessages
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflows)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsPtrOutput) ToIntegrationComplianceAccountDataflowsPtrOutput() IntegrationComplianceAccountDataflowsPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsPtrOutput) ToIntegrationComplianceAccountDataflowsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsPtrOutput) Elem() IntegrationComplianceAccountDataflowsOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflows) IntegrationComplianceAccountDataflows {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationComplianceAccountDataflows
+		return ret
+	}).(IntegrationComplianceAccountDataflowsOutput)
+}
+
+// ChatGPT conversation messages, shown in Agent Console. Requires the `chatgpt.enterprise.compliance_logs_platform.conversation_message.read` scope on the API key. Without it, this dataflow collects no data.
+func (o IntegrationComplianceAccountDataflowsPtrOutput) OpenaiComplianceAgentConsole() IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflows) *IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsole {
+		if v == nil {
+			return nil
+		}
+		return v.OpenaiComplianceAgentConsole
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput)
+}
+
+// Connector linking and unlinking activity, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Logs appear only when the corresponding activity occurs in the workspace. Requires the `chatgpt.enterprise.compliance_logs_platform.app_auth_log.read` scope on the API key. Without it, this dataflow collects no data.
+func (o IntegrationComplianceAccountDataflowsPtrOutput) OpenaiComplianceAppAuthLogs() IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflows) *IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogs {
+		if v == nil {
+			return nil
+		}
+		return v.OpenaiComplianceAppAuthLogs
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput)
+}
+
+// Requests and responses for apps used in ChatGPT, such as MCP connectors, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Logs appear only when the corresponding activity occurs in the workspace. Requires the `chatgpt.enterprise.compliance_logs_platform.app_log.read` scope on the API key. Without it, this dataflow collects no data.
+func (o IntegrationComplianceAccountDataflowsPtrOutput) OpenaiComplianceAppLogs() IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflows) *IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogs {
+		if v == nil {
+			return nil
+		}
+		return v.OpenaiComplianceAppLogs
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput)
+}
+
+// Workspace administration and configuration activity, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Requires the `chatgpt.enterprise.compliance_logs_platform.audit_log.read` scope on the API key. Without it, this dataflow collects no data.
+func (o IntegrationComplianceAccountDataflowsPtrOutput) OpenaiComplianceAuditLogs() IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflows) *IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogs {
+		if v == nil {
+			return nil
+		}
+		return v.OpenaiComplianceAuditLogs
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput)
+}
+
+// User sign-in and authentication activity, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Requires the `chatgpt.enterprise.compliance_logs_platform.auth_log.read` scope on the API key. Without it, this dataflow collects no data.
+func (o IntegrationComplianceAccountDataflowsPtrOutput) OpenaiComplianceAuthLogs() IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflows) *IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogs {
+		if v == nil {
+			return nil
+		}
+		return v.OpenaiComplianceAuthLogs
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput)
+}
+
+// Codex activity, including prompts, model responses, and tool and MCP calls, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Logs appear only when the corresponding activity occurs in the workspace. Requires the `chatgpt.enterprise.compliance_logs_platform.codex_log.read` scope on the API key. Without it, this dataflow collects no data.
+func (o IntegrationComplianceAccountDataflowsPtrOutput) OpenaiComplianceCodexLogs() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflows) *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogs {
+		if v == nil {
+			return nil
+		}
+		return v.OpenaiComplianceCodexLogs
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput)
+}
+
+// Findings from Codex code scanning, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Produces data only for workspaces that run Codex code scanning. Requires the `chatgpt.enterprise.compliance_logs_platform.codex_security_log.read` scope on the API key. Without it, this dataflow collects no data.
+func (o IntegrationComplianceAccountDataflowsPtrOutput) OpenaiComplianceCodexSecurityLogs() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflows) *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogs {
+		if v == nil {
+			return nil
+		}
+		return v.OpenaiComplianceCodexSecurityLogs
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput)
+}
+
+// User and assistant messages in ChatGPT conversations, including message content, collected into [Log Management](https://docs.datadoghq.com/logs/) with the source `openai-compliance`. Requires the `chatgpt.enterprise.compliance_logs_platform.conversation_message.read` scope on the API key. Without it, this dataflow collects no data.
+func (o IntegrationComplianceAccountDataflowsPtrOutput) OpenaiComplianceConversationMessages() IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflows) *IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessages {
+		if v == nil {
+			return nil
+		}
+		return v.OpenaiComplianceConversationMessages
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsole struct {
+	// Whether Datadog collects this data.
+	Enabled bool `pulumi:"enabled"`
+	// Read-only collection status of a dataflow.
+	Status *IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus `pulumi:"status"`
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleArgs and IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleInput` via:
+//
+//	IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleArgs{...}
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutput
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleArgs struct {
+	// Whether Datadog collects this data.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// Read-only collection status of a dataflow.
+	Status IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrInput `pulumi:"status"`
+}
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsole)(nil)).Elem()
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutput)
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutput).ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutputWithContext(ctx)
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleArgs, IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtr and IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrInput` via:
+//
+//	        IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput
+}
+
+type integrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrType IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleArgs
+
+func IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtr(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleArgs) IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrInput {
+	return (*integrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrType)(v)
+}
+
+func (*integrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsole)(nil)).Elem()
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutputWithContext(context.Background())
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsole)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput {
+	return o.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsole) *IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsole {
+		return &v
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput)
+}
+
+// Whether Datadog collects this data.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsole) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// Read-only collection status of a dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutput) Status() IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsole) *IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus {
+		return v.Status
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsole)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput) Elem() IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsole) IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsole {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsole
+		return ret
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutput)
+}
+
+// Whether Datadog collects this data.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsole) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Read-only collection status of a dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput) Status() IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsole) *IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus struct {
+	// Collection health of a single dataflow.
+	Health *string `pulumi:"health"`
+	// Human-readable detail, populated when the dataflow is not healthy.
+	Message *string `pulumi:"message"`
+	// Time the status was last computed.
+	UpdatedAt *string `pulumi:"updatedAt"`
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusArgs and IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusInput` via:
+//
+//	IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusArgs{...}
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutput
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusArgs struct {
+	// Collection health of a single dataflow.
+	Health pulumi.StringPtrInput `pulumi:"health"`
+	// Human-readable detail, populated when the dataflow is not healthy.
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Time the status was last computed.
+	UpdatedAt pulumi.StringPtrInput `pulumi:"updatedAt"`
+}
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus)(nil)).Elem()
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutput)
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutput).ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutputWithContext(ctx)
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusArgs, IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtr and IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrInput` via:
+//
+//	        IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput
+}
+
+type integrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrType IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusArgs
+
+func IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtr(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusArgs) IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrInput {
+	return (*integrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrType)(v)
+}
+
+func (*integrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus)(nil)).Elem()
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput {
+	return o.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus) *IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus {
+		return &v
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput)
+}
+
+// Collection health of a single dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus) *string {
+		return v.Health
+	}).(pulumi.StringPtrOutput)
+}
+
+// Human-readable detail, populated when the dataflow is not healthy.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus) *string {
+		return v.Message
+	}).(pulumi.StringPtrOutput)
+}
+
+// Time the status was last computed.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus) *string {
+		return v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput) Elem() IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus) IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus
+		return ret
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutput)
+}
+
+// Collection health of a single dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Health
+	}).(pulumi.StringPtrOutput)
+}
+
+// Human-readable detail, populated when the dataflow is not healthy.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Message
+	}).(pulumi.StringPtrOutput)
+}
+
+// Time the status was last computed.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogs struct {
+	// Whether Datadog collects this data.
+	Enabled bool `pulumi:"enabled"`
+	// Read-only collection status of a dataflow.
+	Status *IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus `pulumi:"status"`
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsArgs and IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsInput` via:
+//
+//	IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsArgs{...}
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutput
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsArgs struct {
+	// Whether Datadog collects this data.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// Read-only collection status of a dataflow.
+	Status IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrInput `pulumi:"status"`
+}
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogs)(nil)).Elem()
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutput)
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutput).ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutputWithContext(ctx)
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsArgs, IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtr and IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrInput` via:
+//
+//	        IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput
+}
+
+type integrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrType IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsArgs
+
+func IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtr(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsArgs) IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrInput {
+	return (*integrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrType)(v)
+}
+
+func (*integrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogs)(nil)).Elem()
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogs)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput {
+	return o.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogs) *IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogs {
+		return &v
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput)
+}
+
+// Whether Datadog collects this data.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogs) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// Read-only collection status of a dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutput) Status() IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogs) *IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus {
+		return v.Status
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogs)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput) Elem() IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogs) IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogs {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogs
+		return ret
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutput)
+}
+
+// Whether Datadog collects this data.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogs) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Read-only collection status of a dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput) Status() IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogs) *IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus struct {
+	// Collection health of a single dataflow.
+	Health *string `pulumi:"health"`
+	// Human-readable detail, populated when the dataflow is not healthy.
+	Message *string `pulumi:"message"`
+	// Time the status was last computed.
+	UpdatedAt *string `pulumi:"updatedAt"`
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusArgs and IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusInput` via:
+//
+//	IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusArgs{...}
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutput
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusArgs struct {
+	// Collection health of a single dataflow.
+	Health pulumi.StringPtrInput `pulumi:"health"`
+	// Human-readable detail, populated when the dataflow is not healthy.
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Time the status was last computed.
+	UpdatedAt pulumi.StringPtrInput `pulumi:"updatedAt"`
+}
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus)(nil)).Elem()
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutput)
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutput).ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutputWithContext(ctx)
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusArgs, IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtr and IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrInput` via:
+//
+//	        IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput
+}
+
+type integrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrType IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusArgs
+
+func IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtr(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusArgs) IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrInput {
+	return (*integrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrType)(v)
+}
+
+func (*integrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus)(nil)).Elem()
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput {
+	return o.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus) *IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus {
+		return &v
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput)
+}
+
+// Collection health of a single dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus) *string {
+		return v.Health
+	}).(pulumi.StringPtrOutput)
+}
+
+// Human-readable detail, populated when the dataflow is not healthy.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus) *string {
+		return v.Message
+	}).(pulumi.StringPtrOutput)
+}
+
+// Time the status was last computed.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus) *string {
+		return v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput) Elem() IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus) IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus
+		return ret
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutput)
+}
+
+// Collection health of a single dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Health
+	}).(pulumi.StringPtrOutput)
+}
+
+// Human-readable detail, populated when the dataflow is not healthy.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Message
+	}).(pulumi.StringPtrOutput)
+}
+
+// Time the status was last computed.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogs struct {
+	// Whether Datadog collects this data.
+	Enabled bool `pulumi:"enabled"`
+	// Read-only collection status of a dataflow.
+	Status *IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus `pulumi:"status"`
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsArgs and IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsInput` via:
+//
+//	IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsArgs{...}
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutput
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsArgs struct {
+	// Whether Datadog collects this data.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// Read-only collection status of a dataflow.
+	Status IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrInput `pulumi:"status"`
+}
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogs)(nil)).Elem()
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutput)
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutput).ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutputWithContext(ctx)
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsArgs, IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtr and IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrInput` via:
+//
+//	        IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput
+}
+
+type integrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrType IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsArgs
+
+func IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtr(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsArgs) IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrInput {
+	return (*integrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrType)(v)
+}
+
+func (*integrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogs)(nil)).Elem()
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogs)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput {
+	return o.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogs) *IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogs {
+		return &v
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput)
+}
+
+// Whether Datadog collects this data.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogs) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// Read-only collection status of a dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutput) Status() IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogs) *IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus {
+		return v.Status
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogs)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput) Elem() IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogs) IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogs {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogs
+		return ret
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutput)
+}
+
+// Whether Datadog collects this data.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogs) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Read-only collection status of a dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput) Status() IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogs) *IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus struct {
+	// Collection health of a single dataflow.
+	Health *string `pulumi:"health"`
+	// Human-readable detail, populated when the dataflow is not healthy.
+	Message *string `pulumi:"message"`
+	// Time the status was last computed.
+	UpdatedAt *string `pulumi:"updatedAt"`
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusArgs and IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusInput` via:
+//
+//	IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusArgs{...}
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutput
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusArgs struct {
+	// Collection health of a single dataflow.
+	Health pulumi.StringPtrInput `pulumi:"health"`
+	// Human-readable detail, populated when the dataflow is not healthy.
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Time the status was last computed.
+	UpdatedAt pulumi.StringPtrInput `pulumi:"updatedAt"`
+}
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus)(nil)).Elem()
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutput)
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutput).ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutputWithContext(ctx)
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusArgs, IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtr and IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrInput` via:
+//
+//	        IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput
+}
+
+type integrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrType IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusArgs
+
+func IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtr(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusArgs) IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrInput {
+	return (*integrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrType)(v)
+}
+
+func (*integrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus)(nil)).Elem()
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput {
+	return o.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus) *IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus {
+		return &v
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput)
+}
+
+// Collection health of a single dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus) *string { return v.Health }).(pulumi.StringPtrOutput)
+}
+
+// Human-readable detail, populated when the dataflow is not healthy.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// Time the status was last computed.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus) *string { return v.UpdatedAt }).(pulumi.StringPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput) Elem() IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus) IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus
+		return ret
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutput)
+}
+
+// Collection health of a single dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Health
+	}).(pulumi.StringPtrOutput)
+}
+
+// Human-readable detail, populated when the dataflow is not healthy.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Message
+	}).(pulumi.StringPtrOutput)
+}
+
+// Time the status was last computed.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogs struct {
+	// Whether Datadog collects this data.
+	Enabled bool `pulumi:"enabled"`
+	// Read-only collection status of a dataflow.
+	Status *IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus `pulumi:"status"`
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsArgs and IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsInput` via:
+//
+//	IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsArgs{...}
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutput
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsArgs struct {
+	// Whether Datadog collects this data.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// Read-only collection status of a dataflow.
+	Status IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrInput `pulumi:"status"`
+}
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogs)(nil)).Elem()
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutput)
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutput).ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutputWithContext(ctx)
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsArgs, IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtr and IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrInput` via:
+//
+//	        IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput
+}
+
+type integrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrType IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsArgs
+
+func IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtr(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsArgs) IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrInput {
+	return (*integrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrType)(v)
+}
+
+func (*integrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogs)(nil)).Elem()
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogs)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput {
+	return o.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogs) *IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogs {
+		return &v
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput)
+}
+
+// Whether Datadog collects this data.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogs) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// Read-only collection status of a dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutput) Status() IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogs) *IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus {
+		return v.Status
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogs)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput) Elem() IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogs) IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogs {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogs
+		return ret
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutput)
+}
+
+// Whether Datadog collects this data.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogs) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Read-only collection status of a dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput) Status() IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogs) *IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus struct {
+	// Collection health of a single dataflow.
+	Health *string `pulumi:"health"`
+	// Human-readable detail, populated when the dataflow is not healthy.
+	Message *string `pulumi:"message"`
+	// Time the status was last computed.
+	UpdatedAt *string `pulumi:"updatedAt"`
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusArgs and IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusInput` via:
+//
+//	IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusArgs{...}
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutput
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusArgs struct {
+	// Collection health of a single dataflow.
+	Health pulumi.StringPtrInput `pulumi:"health"`
+	// Human-readable detail, populated when the dataflow is not healthy.
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Time the status was last computed.
+	UpdatedAt pulumi.StringPtrInput `pulumi:"updatedAt"`
+}
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus)(nil)).Elem()
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutput)
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutput).ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutputWithContext(ctx)
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusArgs, IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtr and IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrInput` via:
+//
+//	        IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput
+}
+
+type integrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrType IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusArgs
+
+func IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtr(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusArgs) IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrInput {
+	return (*integrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrType)(v)
+}
+
+func (*integrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus)(nil)).Elem()
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput {
+	return o.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus) *IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus {
+		return &v
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput)
+}
+
+// Collection health of a single dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus) *string { return v.Health }).(pulumi.StringPtrOutput)
+}
+
+// Human-readable detail, populated when the dataflow is not healthy.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// Time the status was last computed.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus) *string {
+		return v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput) Elem() IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus) IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus
+		return ret
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutput)
+}
+
+// Collection health of a single dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Health
+	}).(pulumi.StringPtrOutput)
+}
+
+// Human-readable detail, populated when the dataflow is not healthy.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Message
+	}).(pulumi.StringPtrOutput)
+}
+
+// Time the status was last computed.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogs struct {
+	// Whether Datadog collects this data.
+	Enabled bool `pulumi:"enabled"`
+	// Read-only collection status of a dataflow.
+	Status *IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus `pulumi:"status"`
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsArgs and IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsInput` via:
+//
+//	IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsArgs{...}
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutput
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsArgs struct {
+	// Whether Datadog collects this data.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// Read-only collection status of a dataflow.
+	Status IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrInput `pulumi:"status"`
+}
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogs)(nil)).Elem()
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutput)
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutput).ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutputWithContext(ctx)
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsArgs, IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtr and IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrInput` via:
+//
+//	        IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput
+}
+
+type integrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrType IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsArgs
+
+func IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtr(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsArgs) IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrInput {
+	return (*integrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrType)(v)
+}
+
+func (*integrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogs)(nil)).Elem()
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogs)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput {
+	return o.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogs) *IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogs {
+		return &v
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput)
+}
+
+// Whether Datadog collects this data.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogs) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// Read-only collection status of a dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutput) Status() IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogs) *IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus {
+		return v.Status
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogs)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput) Elem() IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogs) IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogs {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogs
+		return ret
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutput)
+}
+
+// Whether Datadog collects this data.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogs) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Read-only collection status of a dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput) Status() IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogs) *IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus struct {
+	// Collection health of a single dataflow.
+	Health *string `pulumi:"health"`
+	// Human-readable detail, populated when the dataflow is not healthy.
+	Message *string `pulumi:"message"`
+	// Time the status was last computed.
+	UpdatedAt *string `pulumi:"updatedAt"`
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusArgs and IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusInput` via:
+//
+//	IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusArgs{...}
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutput
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusArgs struct {
+	// Collection health of a single dataflow.
+	Health pulumi.StringPtrInput `pulumi:"health"`
+	// Human-readable detail, populated when the dataflow is not healthy.
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Time the status was last computed.
+	UpdatedAt pulumi.StringPtrInput `pulumi:"updatedAt"`
+}
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus)(nil)).Elem()
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutput)
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutput).ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutputWithContext(ctx)
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusArgs, IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtr and IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrInput` via:
+//
+//	        IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput
+}
+
+type integrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrType IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusArgs
+
+func IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtr(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusArgs) IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrInput {
+	return (*integrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrType)(v)
+}
+
+func (*integrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus)(nil)).Elem()
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput {
+	return o.ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus) *IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus {
+		return &v
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput)
+}
+
+// Collection health of a single dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus) *string { return v.Health }).(pulumi.StringPtrOutput)
+}
+
+// Human-readable detail, populated when the dataflow is not healthy.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// Time the status was last computed.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus) *string {
+		return v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput) Elem() IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus) IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus
+		return ret
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutput)
+}
+
+// Collection health of a single dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Health
+	}).(pulumi.StringPtrOutput)
+}
+
+// Human-readable detail, populated when the dataflow is not healthy.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Message
+	}).(pulumi.StringPtrOutput)
+}
+
+// Time the status was last computed.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogs struct {
+	// Whether Datadog collects this data.
+	Enabled bool `pulumi:"enabled"`
+	// Read-only collection status of a dataflow.
+	Status *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus `pulumi:"status"`
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsArgs and IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsInput` via:
+//
+//	IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsArgs{...}
+type IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutput
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsArgs struct {
+	// Whether Datadog collects this data.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// Read-only collection status of a dataflow.
+	Status IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrInput `pulumi:"status"`
+}
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogs)(nil)).Elem()
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutput)
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutput).ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutputWithContext(ctx)
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsArgs, IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtr and IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrInput` via:
+//
+//	        IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput
+}
+
+type integrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrType IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsArgs
+
+func IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtr(v *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsArgs) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrInput {
+	return (*integrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrType)(v)
+}
+
+func (*integrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogs)(nil)).Elem()
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogs)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput {
+	return o.ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogs) *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogs {
+		return &v
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput)
+}
+
+// Whether Datadog collects this data.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogs) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// Read-only collection status of a dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutput) Status() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogs) *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus {
+		return v.Status
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogs)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput) Elem() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogs) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogs {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogs
+		return ret
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutput)
+}
+
+// Whether Datadog collects this data.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogs) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Read-only collection status of a dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput) Status() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogs) *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus struct {
+	// Collection health of a single dataflow.
+	Health *string `pulumi:"health"`
+	// Human-readable detail, populated when the dataflow is not healthy.
+	Message *string `pulumi:"message"`
+	// Time the status was last computed.
+	UpdatedAt *string `pulumi:"updatedAt"`
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusArgs and IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusInput` via:
+//
+//	IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusArgs{...}
+type IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutput
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusArgs struct {
+	// Collection health of a single dataflow.
+	Health pulumi.StringPtrInput `pulumi:"health"`
+	// Human-readable detail, populated when the dataflow is not healthy.
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Time the status was last computed.
+	UpdatedAt pulumi.StringPtrInput `pulumi:"updatedAt"`
+}
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus)(nil)).Elem()
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutput)
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutput).ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutputWithContext(ctx)
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusArgs, IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtr and IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrInput` via:
+//
+//	        IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput
+}
+
+type integrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrType IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusArgs
+
+func IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtr(v *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusArgs) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrInput {
+	return (*integrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrType)(v)
+}
+
+func (*integrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus)(nil)).Elem()
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput {
+	return o.ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus) *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus {
+		return &v
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput)
+}
+
+// Collection health of a single dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus) *string { return v.Health }).(pulumi.StringPtrOutput)
+}
+
+// Human-readable detail, populated when the dataflow is not healthy.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// Time the status was last computed.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus) *string {
+		return v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput) Elem() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus
+		return ret
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutput)
+}
+
+// Collection health of a single dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Health
+	}).(pulumi.StringPtrOutput)
+}
+
+// Human-readable detail, populated when the dataflow is not healthy.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Message
+	}).(pulumi.StringPtrOutput)
+}
+
+// Time the status was last computed.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogs struct {
+	// Whether Datadog collects this data.
+	Enabled bool `pulumi:"enabled"`
+	// Read-only collection status of a dataflow.
+	Status *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus `pulumi:"status"`
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsArgs and IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsInput` via:
+//
+//	IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsArgs{...}
+type IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutput
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsArgs struct {
+	// Whether Datadog collects this data.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// Read-only collection status of a dataflow.
+	Status IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrInput `pulumi:"status"`
+}
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogs)(nil)).Elem()
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutput)
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutput).ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutputWithContext(ctx)
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsArgs, IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtr and IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrInput` via:
+//
+//	        IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput
+}
+
+type integrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrType IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsArgs
+
+func IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtr(v *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsArgs) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrInput {
+	return (*integrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrType)(v)
+}
+
+func (*integrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogs)(nil)).Elem()
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogs)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput {
+	return o.ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogs) *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogs {
+		return &v
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput)
+}
+
+// Whether Datadog collects this data.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogs) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// Read-only collection status of a dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutput) Status() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogs) *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus {
+		return v.Status
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogs)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput) Elem() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogs) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogs {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogs
+		return ret
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutput)
+}
+
+// Whether Datadog collects this data.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogs) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Read-only collection status of a dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput) Status() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogs) *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus struct {
+	// Collection health of a single dataflow.
+	Health *string `pulumi:"health"`
+	// Human-readable detail, populated when the dataflow is not healthy.
+	Message *string `pulumi:"message"`
+	// Time the status was last computed.
+	UpdatedAt *string `pulumi:"updatedAt"`
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusArgs and IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusInput` via:
+//
+//	IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusArgs{...}
+type IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutput
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusArgs struct {
+	// Collection health of a single dataflow.
+	Health pulumi.StringPtrInput `pulumi:"health"`
+	// Human-readable detail, populated when the dataflow is not healthy.
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Time the status was last computed.
+	UpdatedAt pulumi.StringPtrInput `pulumi:"updatedAt"`
+}
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus)(nil)).Elem()
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutput)
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutput).ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutputWithContext(ctx)
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusArgs, IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtr and IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrInput` via:
+//
+//	        IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput
+}
+
+type integrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrType IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusArgs
+
+func IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtr(v *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusArgs) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrInput {
+	return (*integrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrType)(v)
+}
+
+func (*integrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus)(nil)).Elem()
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput {
+	return o.ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus) *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus {
+		return &v
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput)
+}
+
+// Collection health of a single dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus) *string {
+		return v.Health
+	}).(pulumi.StringPtrOutput)
+}
+
+// Human-readable detail, populated when the dataflow is not healthy.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus) *string {
+		return v.Message
+	}).(pulumi.StringPtrOutput)
+}
+
+// Time the status was last computed.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus) *string {
+		return v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput) Elem() IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus) IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus
+		return ret
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutput)
+}
+
+// Collection health of a single dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Health
+	}).(pulumi.StringPtrOutput)
+}
+
+// Human-readable detail, populated when the dataflow is not healthy.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Message
+	}).(pulumi.StringPtrOutput)
+}
+
+// Time the status was last computed.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessages struct {
+	// Whether Datadog collects this data.
+	Enabled bool `pulumi:"enabled"`
+	// Read-only collection status of a dataflow.
+	Status *IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus `pulumi:"status"`
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesArgs and IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesInput` via:
+//
+//	IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesArgs{...}
+type IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutput
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesArgs struct {
+	// Whether Datadog collects this data.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// Read-only collection status of a dataflow.
+	Status IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrInput `pulumi:"status"`
+}
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessages)(nil)).Elem()
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutput)
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutput).ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutputWithContext(ctx)
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesArgs, IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtr and IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrInput` via:
+//
+//	        IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput
+}
+
+type integrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrType IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesArgs
+
+func IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtr(v *IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesArgs) IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrInput {
+	return (*integrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrType)(v)
+}
+
+func (*integrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessages)(nil)).Elem()
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessages)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput {
+	return o.ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessages) *IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessages {
+		return &v
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput)
+}
+
+// Whether Datadog collects this data.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessages) bool {
+		return v.Enabled
+	}).(pulumi.BoolOutput)
+}
+
+// Read-only collection status of a dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutput) Status() IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessages) *IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus {
+		return v.Status
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessages)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput) Elem() IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessages) IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessages {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessages
+		return ret
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutput)
+}
+
+// Whether Datadog collects this data.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessages) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Read-only collection status of a dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput) Status() IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessages) *IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus struct {
+	// Collection health of a single dataflow.
+	Health *string `pulumi:"health"`
+	// Human-readable detail, populated when the dataflow is not healthy.
+	Message *string `pulumi:"message"`
+	// Time the status was last computed.
+	UpdatedAt *string `pulumi:"updatedAt"`
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusArgs and IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusInput` via:
+//
+//	IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusArgs{...}
+type IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutput
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusArgs struct {
+	// Collection health of a single dataflow.
+	Health pulumi.StringPtrInput `pulumi:"health"`
+	// Human-readable detail, populated when the dataflow is not healthy.
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Time the status was last computed.
+	UpdatedAt pulumi.StringPtrInput `pulumi:"updatedAt"`
+}
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus)(nil)).Elem()
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutput)
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusArgs) ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutput).ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutputWithContext(ctx)
+}
+
+// IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrInput is an input type that accepts IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusArgs, IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtr and IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrInput` via:
+//
+//	        IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput
+	ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutputWithContext(context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput
+}
+
+type integrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrType IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusArgs
+
+func IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtr(v *IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusArgs) IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrInput {
+	return (*integrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrType)(v)
+}
+
+func (*integrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus)(nil)).Elem()
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput {
+	return i.ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrType) ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput {
+	return o.ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus) *IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus {
+		return &v
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput)
+}
+
+// Collection health of a single dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus) *string {
+		return v.Health
+	}).(pulumi.StringPtrOutput)
+}
+
+// Human-readable detail, populated when the dataflow is not healthy.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus) *string {
+		return v.Message
+	}).(pulumi.StringPtrOutput)
+}
+
+// Time the status was last computed.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus) *string {
+		return v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput() IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput) ToIntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput) Elem() IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus) IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus
+		return ret
+	}).(IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutput)
+}
+
+// Collection health of a single dataflow.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Health
+	}).(pulumi.StringPtrOutput)
+}
+
+// Human-readable detail, populated when the dataflow is not healthy.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Message
+	}).(pulumi.StringPtrOutput)
+}
+
+// Time the status was last computed.
+func (o IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntegrationComplianceAccountSettings struct {
+	// ID of the ChatGPT workspace (a UUID), shown under **Workspace details** in the ChatGPT workspace settings. Use the workspace ID, not the organization ID.
+	OpenaiComplianceWorkspaceId string `pulumi:"openaiComplianceWorkspaceId"`
+}
+
+// IntegrationComplianceAccountSettingsInput is an input type that accepts IntegrationComplianceAccountSettingsArgs and IntegrationComplianceAccountSettingsOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountSettingsInput` via:
+//
+//	IntegrationComplianceAccountSettingsArgs{...}
+type IntegrationComplianceAccountSettingsInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountSettingsOutput() IntegrationComplianceAccountSettingsOutput
+	ToIntegrationComplianceAccountSettingsOutputWithContext(context.Context) IntegrationComplianceAccountSettingsOutput
+}
+
+type IntegrationComplianceAccountSettingsArgs struct {
+	// ID of the ChatGPT workspace (a UUID), shown under **Workspace details** in the ChatGPT workspace settings. Use the workspace ID, not the organization ID.
+	OpenaiComplianceWorkspaceId pulumi.StringInput `pulumi:"openaiComplianceWorkspaceId"`
+}
+
+func (IntegrationComplianceAccountSettingsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountSettings)(nil)).Elem()
+}
+
+func (i IntegrationComplianceAccountSettingsArgs) ToIntegrationComplianceAccountSettingsOutput() IntegrationComplianceAccountSettingsOutput {
+	return i.ToIntegrationComplianceAccountSettingsOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountSettingsArgs) ToIntegrationComplianceAccountSettingsOutputWithContext(ctx context.Context) IntegrationComplianceAccountSettingsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountSettingsOutput)
+}
+
+func (i IntegrationComplianceAccountSettingsArgs) ToIntegrationComplianceAccountSettingsPtrOutput() IntegrationComplianceAccountSettingsPtrOutput {
+	return i.ToIntegrationComplianceAccountSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i IntegrationComplianceAccountSettingsArgs) ToIntegrationComplianceAccountSettingsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountSettingsOutput).ToIntegrationComplianceAccountSettingsPtrOutputWithContext(ctx)
+}
+
+// IntegrationComplianceAccountSettingsPtrInput is an input type that accepts IntegrationComplianceAccountSettingsArgs, IntegrationComplianceAccountSettingsPtr and IntegrationComplianceAccountSettingsPtrOutput values.
+// You can construct a concrete instance of `IntegrationComplianceAccountSettingsPtrInput` via:
+//
+//	        IntegrationComplianceAccountSettingsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntegrationComplianceAccountSettingsPtrInput interface {
+	pulumi.Input
+
+	ToIntegrationComplianceAccountSettingsPtrOutput() IntegrationComplianceAccountSettingsPtrOutput
+	ToIntegrationComplianceAccountSettingsPtrOutputWithContext(context.Context) IntegrationComplianceAccountSettingsPtrOutput
+}
+
+type integrationComplianceAccountSettingsPtrType IntegrationComplianceAccountSettingsArgs
+
+func IntegrationComplianceAccountSettingsPtr(v *IntegrationComplianceAccountSettingsArgs) IntegrationComplianceAccountSettingsPtrInput {
+	return (*integrationComplianceAccountSettingsPtrType)(v)
+}
+
+func (*integrationComplianceAccountSettingsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountSettings)(nil)).Elem()
+}
+
+func (i *integrationComplianceAccountSettingsPtrType) ToIntegrationComplianceAccountSettingsPtrOutput() IntegrationComplianceAccountSettingsPtrOutput {
+	return i.ToIntegrationComplianceAccountSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i *integrationComplianceAccountSettingsPtrType) ToIntegrationComplianceAccountSettingsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntegrationComplianceAccountSettingsPtrOutput)
+}
+
+type IntegrationComplianceAccountSettingsOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountSettingsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationComplianceAccountSettings)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountSettingsOutput) ToIntegrationComplianceAccountSettingsOutput() IntegrationComplianceAccountSettingsOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountSettingsOutput) ToIntegrationComplianceAccountSettingsOutputWithContext(ctx context.Context) IntegrationComplianceAccountSettingsOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountSettingsOutput) ToIntegrationComplianceAccountSettingsPtrOutput() IntegrationComplianceAccountSettingsPtrOutput {
+	return o.ToIntegrationComplianceAccountSettingsPtrOutputWithContext(context.Background())
+}
+
+func (o IntegrationComplianceAccountSettingsOutput) ToIntegrationComplianceAccountSettingsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountSettingsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntegrationComplianceAccountSettings) *IntegrationComplianceAccountSettings {
+		return &v
+	}).(IntegrationComplianceAccountSettingsPtrOutput)
+}
+
+// ID of the ChatGPT workspace (a UUID), shown under **Workspace details** in the ChatGPT workspace settings. Use the workspace ID, not the organization ID.
+func (o IntegrationComplianceAccountSettingsOutput) OpenaiComplianceWorkspaceId() pulumi.StringOutput {
+	return o.ApplyT(func(v IntegrationComplianceAccountSettings) string { return v.OpenaiComplianceWorkspaceId }).(pulumi.StringOutput)
+}
+
+type IntegrationComplianceAccountSettingsPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationComplianceAccountSettingsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationComplianceAccountSettings)(nil)).Elem()
+}
+
+func (o IntegrationComplianceAccountSettingsPtrOutput) ToIntegrationComplianceAccountSettingsPtrOutput() IntegrationComplianceAccountSettingsPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountSettingsPtrOutput) ToIntegrationComplianceAccountSettingsPtrOutputWithContext(ctx context.Context) IntegrationComplianceAccountSettingsPtrOutput {
+	return o
+}
+
+func (o IntegrationComplianceAccountSettingsPtrOutput) Elem() IntegrationComplianceAccountSettingsOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountSettings) IntegrationComplianceAccountSettings {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationComplianceAccountSettings
+		return ret
+	}).(IntegrationComplianceAccountSettingsOutput)
+}
+
+// ID of the ChatGPT workspace (a UUID), shown under **Workspace details** in the ChatGPT workspace settings. Use the workspace ID, not the organization ID.
+func (o IntegrationComplianceAccountSettingsPtrOutput) OpenaiComplianceWorkspaceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationComplianceAccountSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.OpenaiComplianceWorkspaceId
+	}).(pulumi.StringPtrOutput)
+}
+
 type IntegrationModelInferenceAccountAuthentication struct {
 	// The bearer token authentication method configured on the account.
 	OpenAiModelInferenceIntegrationAccountBearerTokenAuth *IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuth `pulumi:"openAiModelInferenceIntegrationAccountBearerTokenAuth"`
@@ -5147,6 +8611,46 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationCodexAccountDataflowsOpenaiCodexTurnMetricsStatusPtrInput)(nil)).Elem(), IntegrationCodexAccountDataflowsOpenaiCodexTurnMetricsStatusArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationCodexAccountSettingsInput)(nil)).Elem(), IntegrationCodexAccountSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationCodexAccountSettingsPtrInput)(nil)).Elem(), IntegrationCodexAccountSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountAuthenticationInput)(nil)).Elem(), IntegrationComplianceAccountAuthenticationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountAuthenticationPtrInput)(nil)).Elem(), IntegrationComplianceAccountAuthenticationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthInput)(nil)).Elem(), IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrInput)(nil)).Elem(), IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsPtrInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrInput)(nil)).Elem(), IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountSettingsInput)(nil)).Elem(), IntegrationComplianceAccountSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationComplianceAccountSettingsPtrInput)(nil)).Elem(), IntegrationComplianceAccountSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationModelInferenceAccountAuthenticationInput)(nil)).Elem(), IntegrationModelInferenceAccountAuthenticationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationModelInferenceAccountAuthenticationPtrInput)(nil)).Elem(), IntegrationModelInferenceAccountAuthenticationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthInput)(nil)).Elem(), IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthArgs{})
@@ -5209,6 +8713,46 @@ func init() {
 	pulumi.RegisterOutputType(IntegrationCodexAccountDataflowsOpenaiCodexTurnMetricsStatusPtrOutput{})
 	pulumi.RegisterOutputType(IntegrationCodexAccountSettingsOutput{})
 	pulumi.RegisterOutputType(IntegrationCodexAccountSettingsPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountAuthenticationOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountAuthenticationPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountAuthenticationOpenAiComplianceIntegrationAccountBearerTokenAuthPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsolePtrOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceAgentConsoleStatusPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceAppAuthLogsStatusPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceAppLogsStatusPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceAuditLogsStatusPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceAuthLogsStatusPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexLogsStatusPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceCodexSecurityLogsStatusPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountDataflowsOpenaiComplianceConversationMessagesStatusPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountSettingsOutput{})
+	pulumi.RegisterOutputType(IntegrationComplianceAccountSettingsPtrOutput{})
 	pulumi.RegisterOutputType(IntegrationModelInferenceAccountAuthenticationOutput{})
 	pulumi.RegisterOutputType(IntegrationModelInferenceAccountAuthenticationPtrOutput{})
 	pulumi.RegisterOutputType(IntegrationModelInferenceAccountAuthenticationOpenAiModelInferenceIntegrationAccountBearerTokenAuthOutput{})

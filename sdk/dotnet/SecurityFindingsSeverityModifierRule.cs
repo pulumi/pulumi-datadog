@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.Datadog
 {
     /// <summary>
-    /// Provides a Datadog security findings automation severity modifier rule resource. This can be used to create and manage rules that automatically adjust the severity of matching security findings. Use the `datadog.SecurityFindingsSeverityModifierRulesOrder` resource to manage the evaluation order of severity modifier rules.
+    /// Provides a Datadog security findings automation severity modifier rule resource. This can be used to create and manage rules that automatically adjust the severity of matching security findings. Use the `datadog.SecurityFindingsSeverityModifierRulesOrder` resource to manage the evaluation order of severity modifier rules. The rule applies immediately to new findings; existing findings can take up to two hours to update. Deleting the resource reverts the severity of unresolved findings to their Datadog severity, unless another severity modifier rule matches them; resolved findings keep their severity. To stop a rule without deleting it, set `Enabled` to `False`. An organization can have at most 1,000 severity modifier rules; creating more fails with a `422` error.
     /// 
     /// ## Example Usage
     /// 
@@ -83,13 +83,13 @@ namespace Pulumi.Datadog
     public partial class SecurityFindingsSeverityModifierRule : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The action to take when a severity modifier rule matches a finding. This is a discriminated union on `Type`: `Set` assigns a fixed severity, while `Shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `Set` and `Shift` blocks; exactly one must be provided. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
+        /// The action to take when a severity modifier rule matches a finding. This is a discriminated union on `Type`: `Set` assigns a fixed severity, while `Shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `Set` and `Shift` blocks; exactly one must be provided. A `Shift` rule doesn't match findings with an unknown severity. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
         /// </summary>
         [Output("action")]
         public Output<Outputs.SecurityFindingsSeverityModifierRuleAction> Action { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the severity modifier rule is enabled. Defaults to `True`.
+        /// Whether the severity modifier rule is enabled. Defaults to `True`. Defaults to `True`.
         /// </summary>
         [Output("enabled")]
         public Output<bool> Enabled { get; private set; } = null!;
@@ -153,13 +153,13 @@ namespace Pulumi.Datadog
     public sealed class SecurityFindingsSeverityModifierRuleArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The action to take when a severity modifier rule matches a finding. This is a discriminated union on `Type`: `Set` assigns a fixed severity, while `Shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `Set` and `Shift` blocks; exactly one must be provided. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
+        /// The action to take when a severity modifier rule matches a finding. This is a discriminated union on `Type`: `Set` assigns a fixed severity, while `Shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `Set` and `Shift` blocks; exactly one must be provided. A `Shift` rule doesn't match findings with an unknown severity. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
         /// </summary>
         [Input("action", required: true)]
         public Input<Inputs.SecurityFindingsSeverityModifierRuleActionArgs> Action { get; set; } = null!;
 
         /// <summary>
-        /// Whether the severity modifier rule is enabled. Defaults to `True`.
+        /// Whether the severity modifier rule is enabled. Defaults to `True`. Defaults to `True`.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }
@@ -185,13 +185,13 @@ namespace Pulumi.Datadog
     public sealed class SecurityFindingsSeverityModifierRuleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The action to take when a severity modifier rule matches a finding. This is a discriminated union on `Type`: `Set` assigns a fixed severity, while `Shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `Set` and `Shift` blocks; exactly one must be provided. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
+        /// The action to take when a severity modifier rule matches a finding. This is a discriminated union on `Type`: `Set` assigns a fixed severity, while `Shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `Set` and `Shift` blocks; exactly one must be provided. A `Shift` rule doesn't match findings with an unknown severity. A severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace. Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
         /// </summary>
         [Input("action")]
         public Input<Inputs.SecurityFindingsSeverityModifierRuleActionGetArgs>? Action { get; set; }
 
         /// <summary>
-        /// Whether the severity modifier rule is enabled. Defaults to `True`.
+        /// Whether the severity modifier rule is enabled. Defaults to `True`. Defaults to `True`.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }

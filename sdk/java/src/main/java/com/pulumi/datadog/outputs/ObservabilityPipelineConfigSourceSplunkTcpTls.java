@@ -4,6 +4,7 @@
 package com.pulumi.datadog.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.datadog.outputs.ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.String;
@@ -18,6 +19,11 @@ public final class ObservabilityPipelineConfigSourceSplunkTcpTls {
      * 
      */
     private @Nullable String caFile;
+    /**
+     * @return Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `caFile`, and never relax that validation. Requires `verifyCertificate = true` and `caFile`. Set exactly one of `allowlistFile` or `allowlist`. When `clientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunkTcp` sources, `maxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+     * 
+     */
+    private @Nullable ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity clientIdentity;
     /**
      * @return Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
      * 
@@ -46,6 +52,13 @@ public final class ObservabilityPipelineConfigSourceSplunkTcpTls {
      */
     public Optional<String> caFile() {
         return Optional.ofNullable(this.caFile);
+    }
+    /**
+     * @return Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `caFile`, and never relax that validation. Requires `verifyCertificate = true` and `caFile`. Set exactly one of `allowlistFile` or `allowlist`. When `clientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunkTcp` sources, `maxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+     * 
+     */
+    public Optional<ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity> clientIdentity() {
+        return Optional.ofNullable(this.clientIdentity);
     }
     /**
      * @return Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
@@ -86,6 +99,7 @@ public final class ObservabilityPipelineConfigSourceSplunkTcpTls {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String caFile;
+        private @Nullable ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity clientIdentity;
         private String crtFile;
         private @Nullable String keyFile;
         private @Nullable String keyPassKey;
@@ -94,6 +108,7 @@ public final class ObservabilityPipelineConfigSourceSplunkTcpTls {
         public Builder(ObservabilityPipelineConfigSourceSplunkTcpTls defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.caFile = defaults.caFile;
+    	      this.clientIdentity = defaults.clientIdentity;
     	      this.crtFile = defaults.crtFile;
     	      this.keyFile = defaults.keyFile;
     	      this.keyPassKey = defaults.keyPassKey;
@@ -104,6 +119,12 @@ public final class ObservabilityPipelineConfigSourceSplunkTcpTls {
         public Builder caFile(@Nullable String caFile) {
 
             this.caFile = caFile;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder clientIdentity(@Nullable ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity clientIdentity) {
+
+            this.clientIdentity = clientIdentity;
             return this;
         }
         @CustomType.Setter
@@ -135,6 +156,7 @@ public final class ObservabilityPipelineConfigSourceSplunkTcpTls {
         public ObservabilityPipelineConfigSourceSplunkTcpTls build() {
             final var _resultValue = new ObservabilityPipelineConfigSourceSplunkTcpTls();
             _resultValue.caFile = caFile;
+            _resultValue.clientIdentity = clientIdentity;
             _resultValue.crtFile = crtFile;
             _resultValue.keyFile = keyFile;
             _resultValue.keyPassKey = keyPassKey;

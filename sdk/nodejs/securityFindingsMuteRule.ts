@@ -7,7 +7,7 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * Provides a Datadog security findings automation mute rule resource. This can be used to create and manage mute rules that automatically suppress matching security findings. Use the `datadog.SecurityFindingsMuteRulesOrder` resource to manage the evaluation order of mute rules.
+ * Provides a Datadog security findings automation mute rule resource. This can be used to create and manage mute rules that automatically suppress matching security findings. Use the `datadog.SecurityFindingsMuteRulesOrder` resource to manage the evaluation order of mute rules. The rule applies immediately to new findings; existing findings can take up to two hours to update. Mute rules don't change manually muted findings. Deleting the resource unmutes the findings the rule muted, unless another mute rule matches them; manually muted findings stay muted. To stop a rule without deleting it, set `enabled` to `false`. An organization can have at most 1,000 mute rules; creating more fails with a `422` error.
  *
  * ## Example Usage
  *
@@ -83,7 +83,7 @@ export class SecurityFindingsMuteRule extends pulumi.CustomResource {
      */
     declare public readonly action: pulumi.Output<outputs.SecurityFindingsMuteRuleAction>;
     /**
-     * Whether the mute rule is enabled. Defaults to `true`.
+     * Whether the mute rule is enabled. Defaults to `true`. Defaults to `true`.
      */
     declare public readonly enabled: pulumi.Output<boolean>;
     /**
@@ -142,7 +142,7 @@ export interface SecurityFindingsMuteRuleState {
      */
     action?: pulumi.Input<inputs.SecurityFindingsMuteRuleAction | undefined>;
     /**
-     * Whether the mute rule is enabled. Defaults to `true`.
+     * Whether the mute rule is enabled. Defaults to `true`. Defaults to `true`.
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -164,7 +164,7 @@ export interface SecurityFindingsMuteRuleArgs {
      */
     action: pulumi.Input<inputs.SecurityFindingsMuteRuleAction>;
     /**
-     * Whether the mute rule is enabled. Defaults to `true`.
+     * Whether the mute rule is enabled. Defaults to `true`. Defaults to `true`.
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**

@@ -63,6 +63,36 @@ public final class OidcIdentityMappingState extends com.pulumi.resources.Resourc
     }
 
     /**
+     * Time the configuration was created.
+     * 
+     */
+    @Import(name="createdAt")
+    private @Nullable Output<String> createdAt;
+
+    /**
+     * @return Time the configuration was created.
+     * 
+     */
+    public Optional<Output<String>> createdAt() {
+        return Optional.ofNullable(this.createdAt);
+    }
+
+    /**
+     * UUID of the user who created the configuration.
+     * 
+     */
+    @Import(name="createdBy")
+    private @Nullable Output<String> createdBy;
+
+    /**
+     * @return UUID of the user who created the configuration.
+     * 
+     */
+    public Optional<Output<String>> createdBy() {
+        return Optional.ofNullable(this.createdBy);
+    }
+
+    /**
      * Legacy glob pattern matched against the provider identity claim. Supply this or claim*matchers, but not both. Prefer claim*matchers with exact mode for a single Kubernetes service account.
      * 
      */
@@ -98,6 +128,8 @@ public final class OidcIdentityMappingState extends com.pulumi.resources.Resourc
         this.accountIdentifier = $.accountIdentifier;
         this.accountUuid = $.accountUuid;
         this.claimMatchers = $.claimMatchers;
+        this.createdAt = $.createdAt;
+        this.createdBy = $.createdBy;
         this.identityPattern = $.identityPattern;
         this.providerId = $.providerId;
     }
@@ -191,6 +223,48 @@ public final class OidcIdentityMappingState extends com.pulumi.resources.Resourc
          */
         public Builder claimMatchers(OidcIdentityMappingClaimMatcherArgs... claimMatchers) {
             return claimMatchers(List.of(claimMatchers));
+        }
+
+        /**
+         * @param createdAt Time the configuration was created.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder createdAt(@Nullable Output<String> createdAt) {
+            $.createdAt = createdAt;
+            return this;
+        }
+
+        /**
+         * @param createdAt Time the configuration was created.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder createdAt(String createdAt) {
+            return createdAt(Output.of(createdAt));
+        }
+
+        /**
+         * @param createdBy UUID of the user who created the configuration.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder createdBy(@Nullable Output<String> createdBy) {
+            $.createdBy = createdBy;
+            return this;
+        }
+
+        /**
+         * @param createdBy UUID of the user who created the configuration.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder createdBy(String createdBy) {
+            return createdBy(Output.of(createdBy));
         }
 
         /**

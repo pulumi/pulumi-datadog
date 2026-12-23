@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.Datadog
 {
     /// <summary>
-    /// Provides a Datadog security findings automation ticket creation rule resource. This can be used to create and manage rules that automatically open tickets for matching security findings. Use the `datadog.SecurityFindingsTicketCreationRulesOrder` resource to manage the evaluation order of ticket creation rules.
+    /// Provides a Datadog security findings automation ticket creation rule resource. This can be used to create and manage rules that automatically open tickets for matching security findings. Use the `datadog.SecurityFindingsTicketCreationRulesOrder` resource to manage the evaluation order of ticket creation rules. The rule creates tickets only for findings detected after its creation; it doesn't create tickets for findings that existed before it. Tickets the rule already created stay attached to their findings when the resource is deleted. To stop a rule without deleting it, set `Enabled` to `False`. An organization can have at most 1,000 ticket creation rules; creating more fails with a `422` error.
     /// 
     /// ## Example Usage
     /// 
@@ -101,7 +101,7 @@ namespace Pulumi.Datadog
         public Output<Outputs.SecurityFindingsTicketCreationRuleAction> Action { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the ticket creation rule is enabled. Defaults to `True`.
+        /// Whether the ticket creation rule is enabled. Defaults to `True`. Defaults to `True`.
         /// </summary>
         [Output("enabled")]
         public Output<bool> Enabled { get; private set; } = null!;
@@ -171,7 +171,7 @@ namespace Pulumi.Datadog
         public Input<Inputs.SecurityFindingsTicketCreationRuleActionArgs> Action { get; set; } = null!;
 
         /// <summary>
-        /// Whether the ticket creation rule is enabled. Defaults to `True`.
+        /// Whether the ticket creation rule is enabled. Defaults to `True`. Defaults to `True`.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }
@@ -203,7 +203,7 @@ namespace Pulumi.Datadog
         public Input<Inputs.SecurityFindingsTicketCreationRuleActionGetArgs>? Action { get; set; }
 
         /// <summary>
-        /// Whether the ticket creation rule is enabled. Defaults to `True`.
+        /// Whether the ticket creation rule is enabled. Defaults to `True`. Defaults to `True`.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }

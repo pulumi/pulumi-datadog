@@ -33,6 +33,36 @@ public final class OidcProviderState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Time the configuration was created.
+     * 
+     */
+    @Import(name="createdAt")
+    private @Nullable Output<String> createdAt;
+
+    /**
+     * @return Time the configuration was created.
+     * 
+     */
+    public Optional<Output<String>> createdAt() {
+        return Optional.ofNullable(this.createdAt);
+    }
+
+    /**
+     * UUID of the user who created the configuration.
+     * 
+     */
+    @Import(name="createdBy")
+    private @Nullable Output<String> createdBy;
+
+    /**
+     * @return UUID of the user who created the configuration.
+     * 
+     */
+    public Optional<Output<String>> createdBy() {
+        return Optional.ofNullable(this.createdBy);
+    }
+
+    /**
      * How the signing keys are discovered. Valid values are `directJwks`, `oidcDiscovery`.
      * 
      */
@@ -152,10 +182,42 @@ public final class OidcProviderState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.requiredClaims);
     }
 
+    /**
+     * Time the configuration was last updated.
+     * 
+     */
+    @Import(name="updatedAt")
+    private @Nullable Output<String> updatedAt;
+
+    /**
+     * @return Time the configuration was last updated.
+     * 
+     */
+    public Optional<Output<String>> updatedAt() {
+        return Optional.ofNullable(this.updatedAt);
+    }
+
+    /**
+     * UUID of the user who last updated the configuration.
+     * 
+     */
+    @Import(name="updatedBy")
+    private @Nullable Output<String> updatedBy;
+
+    /**
+     * @return UUID of the user who last updated the configuration.
+     * 
+     */
+    public Optional<Output<String>> updatedBy() {
+        return Optional.ofNullable(this.updatedBy);
+    }
+
     private OidcProviderState() {}
 
     private OidcProviderState(OidcProviderState $) {
         this.audiences = $.audiences;
+        this.createdAt = $.createdAt;
+        this.createdBy = $.createdBy;
         this.discoveryType = $.discoveryType;
         this.identityClaimName = $.identityClaimName;
         this.issuerUrl = $.issuerUrl;
@@ -164,6 +226,8 @@ public final class OidcProviderState extends com.pulumi.resources.ResourceArgs {
         this.orgUuidSource = $.orgUuidSource;
         this.providerName = $.providerName;
         this.requiredClaims = $.requiredClaims;
+        this.updatedAt = $.updatedAt;
+        this.updatedBy = $.updatedBy;
     }
 
     public static Builder builder() {
@@ -213,6 +277,48 @@ public final class OidcProviderState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder audiences(String... audiences) {
             return audiences(List.of(audiences));
+        }
+
+        /**
+         * @param createdAt Time the configuration was created.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder createdAt(@Nullable Output<String> createdAt) {
+            $.createdAt = createdAt;
+            return this;
+        }
+
+        /**
+         * @param createdAt Time the configuration was created.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder createdAt(String createdAt) {
+            return createdAt(Output.of(createdAt));
+        }
+
+        /**
+         * @param createdBy UUID of the user who created the configuration.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder createdBy(@Nullable Output<String> createdBy) {
+            $.createdBy = createdBy;
+            return this;
+        }
+
+        /**
+         * @param createdBy UUID of the user who created the configuration.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder createdBy(String createdBy) {
+            return createdBy(Output.of(createdBy));
         }
 
         /**
@@ -391,6 +497,48 @@ public final class OidcProviderState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder requiredClaims(OidcProviderRequiredClaimArgs... requiredClaims) {
             return requiredClaims(List.of(requiredClaims));
+        }
+
+        /**
+         * @param updatedAt Time the configuration was last updated.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder updatedAt(@Nullable Output<String> updatedAt) {
+            $.updatedAt = updatedAt;
+            return this;
+        }
+
+        /**
+         * @param updatedAt Time the configuration was last updated.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder updatedAt(String updatedAt) {
+            return updatedAt(Output.of(updatedAt));
+        }
+
+        /**
+         * @param updatedBy UUID of the user who last updated the configuration.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder updatedBy(@Nullable Output<String> updatedBy) {
+            $.updatedBy = updatedBy;
+            return this;
+        }
+
+        /**
+         * @param updatedBy UUID of the user who last updated the configuration.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder updatedBy(String updatedBy) {
+            return updatedBy(Output.of(updatedBy));
         }
 
         public OidcProviderState build() {

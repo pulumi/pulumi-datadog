@@ -7,7 +7,7 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * Provides a Datadog security findings automation inbox rule resource. This can be used to create and manage inbox rules that push matching security findings into the Security Inbox triage view. Use the `datadog.SecurityFindingsInboxRulesOrder` resource to manage the evaluation order of inbox rules.
+ * Provides a Datadog security findings automation inbox rule resource. This can be used to create and manage inbox rules that push matching security findings into the Security Inbox triage view. Use the `datadog.SecurityFindingsInboxRulesOrder` resource to manage the evaluation order of inbox rules. The rule applies immediately to new findings; existing findings can take up to two hours to update. Deleting the resource removes the findings the rule added from the Security Inbox, unless another inbox rule matches them. To stop a rule without deleting it, set `enabled` to `false`. An organization can have at most 1,000 inbox rules; creating more fails with a `422` error.
  *
  * ## Example Usage
  *
@@ -81,7 +81,7 @@ export class SecurityFindingsInboxRule extends pulumi.CustomResource {
      */
     declare public readonly action: pulumi.Output<outputs.SecurityFindingsInboxRuleAction>;
     /**
-     * Whether the inbox rule is enabled. Defaults to `true`.
+     * Whether the inbox rule is enabled. Defaults to `true`. Defaults to `true`.
      */
     declare public readonly enabled: pulumi.Output<boolean>;
     /**
@@ -140,7 +140,7 @@ export interface SecurityFindingsInboxRuleState {
      */
     action?: pulumi.Input<inputs.SecurityFindingsInboxRuleAction | undefined>;
     /**
-     * Whether the inbox rule is enabled. Defaults to `true`.
+     * Whether the inbox rule is enabled. Defaults to `true`. Defaults to `true`.
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -162,7 +162,7 @@ export interface SecurityFindingsInboxRuleArgs {
      */
     action: pulumi.Input<inputs.SecurityFindingsInboxRuleAction>;
     /**
-     * Whether the inbox rule is enabled. Defaults to `true`.
+     * Whether the inbox rule is enabled. Defaults to `true`. Defaults to `true`.
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**

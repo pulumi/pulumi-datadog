@@ -22,6 +22,10 @@ type OidcIdentityMapping struct {
 	AccountUuid pulumi.StringOutput `pulumi:"accountUuid"`
 	// Every claim condition must match. Supply claim*matchers or identity*pattern, but not both.
 	ClaimMatchers OidcIdentityMappingClaimMatcherArrayOutput `pulumi:"claimMatchers"`
+	// Time the configuration was created.
+	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
+	// UUID of the user who created the configuration.
+	CreatedBy pulumi.StringOutput `pulumi:"createdBy"`
 	// Legacy glob pattern matched against the provider identity claim. Supply this or claim*matchers, but not both. Prefer claim*matchers with exact mode for a single Kubernetes service account.
 	IdentityPattern pulumi.StringOutput `pulumi:"identityPattern"`
 	// UUID of the registered Custom OIDC provider.
@@ -70,6 +74,10 @@ type oidcIdentityMappingState struct {
 	AccountUuid *string `pulumi:"accountUuid"`
 	// Every claim condition must match. Supply claim*matchers or identity*pattern, but not both.
 	ClaimMatchers []OidcIdentityMappingClaimMatcher `pulumi:"claimMatchers"`
+	// Time the configuration was created.
+	CreatedAt *string `pulumi:"createdAt"`
+	// UUID of the user who created the configuration.
+	CreatedBy *string `pulumi:"createdBy"`
 	// Legacy glob pattern matched against the provider identity claim. Supply this or claim*matchers, but not both. Prefer claim*matchers with exact mode for a single Kubernetes service account.
 	IdentityPattern *string `pulumi:"identityPattern"`
 	// UUID of the registered Custom OIDC provider.
@@ -83,6 +91,10 @@ type OidcIdentityMappingState struct {
 	AccountUuid pulumi.StringPtrInput
 	// Every claim condition must match. Supply claim*matchers or identity*pattern, but not both.
 	ClaimMatchers OidcIdentityMappingClaimMatcherArrayInput
+	// Time the configuration was created.
+	CreatedAt pulumi.StringPtrInput
+	// UUID of the user who created the configuration.
+	CreatedBy pulumi.StringPtrInput
 	// Legacy glob pattern matched against the provider identity claim. Supply this or claim*matchers, but not both. Prefer claim*matchers with exact mode for a single Kubernetes service account.
 	IdentityPattern pulumi.StringPtrInput
 	// UUID of the registered Custom OIDC provider.
@@ -222,6 +234,16 @@ func (o OidcIdentityMappingOutput) AccountUuid() pulumi.StringOutput {
 // Every claim condition must match. Supply claim*matchers or identity*pattern, but not both.
 func (o OidcIdentityMappingOutput) ClaimMatchers() OidcIdentityMappingClaimMatcherArrayOutput {
 	return o.ApplyT(func(v *OidcIdentityMapping) OidcIdentityMappingClaimMatcherArrayOutput { return v.ClaimMatchers }).(OidcIdentityMappingClaimMatcherArrayOutput)
+}
+
+// Time the configuration was created.
+func (o OidcIdentityMappingOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v *OidcIdentityMapping) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+// UUID of the user who created the configuration.
+func (o OidcIdentityMappingOutput) CreatedBy() pulumi.StringOutput {
+	return o.ApplyT(func(v *OidcIdentityMapping) pulumi.StringOutput { return v.CreatedBy }).(pulumi.StringOutput)
 }
 
 // Legacy glob pattern matched against the provider identity claim. Supply this or claim*matchers, but not both. Prefer claim*matchers with exact mode for a single Kubernetes service account.

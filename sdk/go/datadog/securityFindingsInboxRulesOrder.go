@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Provides a resource that manages the evaluation order of inbox rules for the security findings in an organization. The `ruleIds` list must contain every inbox rule ID; inbox rules created outside Terraform appear as drift. **Note:** the inbox rule order is a single, organization-wide setting, so only one resource of this type should be declared per organization.
+// Provides a resource that manages the evaluation order of inbox rules for the security findings in an organization. Datadog checks each finding against the inbox rules in this order and applies only the first rule that matches. Datadog checks the default inbox rules before these rules. The `ruleIds` list must contain every inbox rule ID exactly once: a missing, unknown, or duplicated ID fails the request with a `422` error and the order doesn't change. Datadog adds rules created later to the end of the order, so inbox rules created outside Terraform appear as drift. **Note:** the inbox rule order is a single, organization-wide setting, so only one resource of this type should be declared per organization.
 //
 // ## Example Usage
 //
@@ -57,7 +57,7 @@ type SecurityFindingsInboxRulesOrder struct {
 
 	// A unique identifier for the order resource. This field has no server-side equivalent; Datadog recommends matching the resource name.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The ordered list of all inbox rule IDs. The order of IDs in this attribute defines the evaluation order of the inbox rules.
+	// The ordered list of all inbox rule IDs. The first ID is evaluated first. Every inbox rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
 	RuleIds pulumi.StringArrayOutput `pulumi:"ruleIds"`
 }
 
@@ -99,14 +99,14 @@ func GetSecurityFindingsInboxRulesOrder(ctx *pulumi.Context,
 type securityFindingsInboxRulesOrderState struct {
 	// A unique identifier for the order resource. This field has no server-side equivalent; Datadog recommends matching the resource name.
 	Name *string `pulumi:"name"`
-	// The ordered list of all inbox rule IDs. The order of IDs in this attribute defines the evaluation order of the inbox rules.
+	// The ordered list of all inbox rule IDs. The first ID is evaluated first. Every inbox rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
 	RuleIds []string `pulumi:"ruleIds"`
 }
 
 type SecurityFindingsInboxRulesOrderState struct {
 	// A unique identifier for the order resource. This field has no server-side equivalent; Datadog recommends matching the resource name.
 	Name pulumi.StringPtrInput
-	// The ordered list of all inbox rule IDs. The order of IDs in this attribute defines the evaluation order of the inbox rules.
+	// The ordered list of all inbox rule IDs. The first ID is evaluated first. Every inbox rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
 	RuleIds pulumi.StringArrayInput
 }
 
@@ -123,7 +123,7 @@ func SecurityFindingsInboxRulesOrderExists(ctx *pulumi.Context,
 type securityFindingsInboxRulesOrderArgs struct {
 	// A unique identifier for the order resource. This field has no server-side equivalent; Datadog recommends matching the resource name.
 	Name string `pulumi:"name"`
-	// The ordered list of all inbox rule IDs. The order of IDs in this attribute defines the evaluation order of the inbox rules.
+	// The ordered list of all inbox rule IDs. The first ID is evaluated first. Every inbox rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
 	RuleIds []string `pulumi:"ruleIds"`
 }
 
@@ -131,7 +131,7 @@ type securityFindingsInboxRulesOrderArgs struct {
 type SecurityFindingsInboxRulesOrderArgs struct {
 	// A unique identifier for the order resource. This field has no server-side equivalent; Datadog recommends matching the resource name.
 	Name pulumi.StringInput
-	// The ordered list of all inbox rule IDs. The order of IDs in this attribute defines the evaluation order of the inbox rules.
+	// The ordered list of all inbox rule IDs. The first ID is evaluated first. Every inbox rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
 	RuleIds pulumi.StringArrayInput
 }
 
@@ -227,7 +227,7 @@ func (o SecurityFindingsInboxRulesOrderOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *SecurityFindingsInboxRulesOrder) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The ordered list of all inbox rule IDs. The order of IDs in this attribute defines the evaluation order of the inbox rules.
+// The ordered list of all inbox rule IDs. The first ID is evaluated first. Every inbox rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
 func (o SecurityFindingsInboxRulesOrderOutput) RuleIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *SecurityFindingsInboxRulesOrder) pulumi.StringArrayOutput { return v.RuleIds }).(pulumi.StringArrayOutput)
 }

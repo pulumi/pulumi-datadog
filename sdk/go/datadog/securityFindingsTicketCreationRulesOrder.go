@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Provides a resource that manages the evaluation order of ticket creation rules for the security findings in an organization. The `ruleIds` list must contain every ticket creation rule ID; ticket creation rules created outside Terraform appear as drift. **Note:** the ticket creation rule order is a single, organization-wide setting, so only one resource of this type should be declared per organization.
+// Provides a resource that manages the evaluation order of ticket creation rules for the security findings in an organization. Datadog checks each finding against the ticket creation rules in this order and applies only the first rule that matches. The `ruleIds` list must contain every ticket creation rule ID exactly once: a missing, unknown, or duplicated ID fails the request with a `422` error and the order doesn't change. Datadog adds rules created later to the end of the order, so ticket creation rules created outside Terraform appear as drift. **Note:** the ticket creation rule order is a single, organization-wide setting, so only one resource of this type should be declared per organization.
 //
 // ## Example Usage
 //
@@ -57,7 +57,7 @@ type SecurityFindingsTicketCreationRulesOrder struct {
 
 	// A unique identifier for the order resource. This field has no server-side equivalent; Datadog recommends matching the resource name.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The ordered list of all ticket creation rule IDs. The order of IDs in this attribute defines the evaluation order of the ticket creation rules.
+	// The ordered list of all ticket creation rule IDs. The first ID is evaluated first. Every ticket creation rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
 	RuleIds pulumi.StringArrayOutput `pulumi:"ruleIds"`
 }
 
@@ -99,14 +99,14 @@ func GetSecurityFindingsTicketCreationRulesOrder(ctx *pulumi.Context,
 type securityFindingsTicketCreationRulesOrderState struct {
 	// A unique identifier for the order resource. This field has no server-side equivalent; Datadog recommends matching the resource name.
 	Name *string `pulumi:"name"`
-	// The ordered list of all ticket creation rule IDs. The order of IDs in this attribute defines the evaluation order of the ticket creation rules.
+	// The ordered list of all ticket creation rule IDs. The first ID is evaluated first. Every ticket creation rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
 	RuleIds []string `pulumi:"ruleIds"`
 }
 
 type SecurityFindingsTicketCreationRulesOrderState struct {
 	// A unique identifier for the order resource. This field has no server-side equivalent; Datadog recommends matching the resource name.
 	Name pulumi.StringPtrInput
-	// The ordered list of all ticket creation rule IDs. The order of IDs in this attribute defines the evaluation order of the ticket creation rules.
+	// The ordered list of all ticket creation rule IDs. The first ID is evaluated first. Every ticket creation rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
 	RuleIds pulumi.StringArrayInput
 }
 
@@ -123,7 +123,7 @@ func SecurityFindingsTicketCreationRulesOrderExists(ctx *pulumi.Context,
 type securityFindingsTicketCreationRulesOrderArgs struct {
 	// A unique identifier for the order resource. This field has no server-side equivalent; Datadog recommends matching the resource name.
 	Name string `pulumi:"name"`
-	// The ordered list of all ticket creation rule IDs. The order of IDs in this attribute defines the evaluation order of the ticket creation rules.
+	// The ordered list of all ticket creation rule IDs. The first ID is evaluated first. Every ticket creation rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
 	RuleIds []string `pulumi:"ruleIds"`
 }
 
@@ -131,7 +131,7 @@ type securityFindingsTicketCreationRulesOrderArgs struct {
 type SecurityFindingsTicketCreationRulesOrderArgs struct {
 	// A unique identifier for the order resource. This field has no server-side equivalent; Datadog recommends matching the resource name.
 	Name pulumi.StringInput
-	// The ordered list of all ticket creation rule IDs. The order of IDs in this attribute defines the evaluation order of the ticket creation rules.
+	// The ordered list of all ticket creation rule IDs. The first ID is evaluated first. Every ticket creation rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
 	RuleIds pulumi.StringArrayInput
 }
 
@@ -227,7 +227,7 @@ func (o SecurityFindingsTicketCreationRulesOrderOutput) Name() pulumi.StringOutp
 	return o.ApplyT(func(v *SecurityFindingsTicketCreationRulesOrder) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The ordered list of all ticket creation rule IDs. The order of IDs in this attribute defines the evaluation order of the ticket creation rules.
+// The ordered list of all ticket creation rule IDs. The first ID is evaluated first. Every ticket creation rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
 func (o SecurityFindingsTicketCreationRulesOrderOutput) RuleIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *SecurityFindingsTicketCreationRulesOrder) pulumi.StringArrayOutput { return v.RuleIds }).(pulumi.StringArrayOutput)
 }

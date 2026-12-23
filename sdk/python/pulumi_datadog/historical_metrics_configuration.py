@@ -43,14 +43,30 @@ class HistoricalMetricsConfigurationArgs:
 @pulumi.input_type
 class _HistoricalMetricsConfigurationState:
     def __init__(__self__, *,
+                 created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering HistoricalMetricsConfiguration resources.
 
+        :param pulumi.Input[_builtins.str] created_at: Timestamp when historical metrics ingestion was enabled for the metric.
         :param pulumi.Input[_builtins.str] name: Caller-assigned name sent as the create ID. Changing this value replaces the resource. After import, configure the canonical API ID as the name to avoid replacement. String length must be at least 1.
         """
+        if created_at is not None:
+            pulumi.set(__self__, "created_at", created_at)
         if name is not None:
             pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Timestamp when historical metrics ingestion was enabled for the metric.
+        """
+        return pulumi.get(self, "created_at")
+
+    @created_at.setter
+    def created_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter
@@ -159,6 +175,7 @@ class HistoricalMetricsConfiguration(pulumi.CustomResource):
             if name is None and not opts.urn:
                 raise TypeError("Missing required property 'name'")
             __props__.__dict__["name"] = name
+            __props__.__dict__["created_at"] = None
         super(HistoricalMetricsConfiguration, __self__).__init__(
             'datadog:index/historicalMetricsConfiguration:HistoricalMetricsConfiguration',
             resource_name,
@@ -169,6 +186,7 @@ class HistoricalMetricsConfiguration(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None) -> 'HistoricalMetricsConfiguration':
         """
         Get an existing HistoricalMetricsConfiguration resource's state with the given name, id, and optional extra
@@ -177,22 +195,34 @@ class HistoricalMetricsConfiguration(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.str] created_at: Timestamp when historical metrics ingestion was enabled for the metric.
         :param pulumi.Input[_builtins.str] name: Caller-assigned name sent as the create ID. Changing this value replaces the resource. After import, configure the canonical API ID as the name to avoid replacement. String length must be at least 1.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _HistoricalMetricsConfigurationState.__new__(_HistoricalMetricsConfigurationState)
 
+        __props__.__dict__["created_at"] = created_at
         __props__.__dict__["name"] = name
         return HistoricalMetricsConfiguration(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["createdAt"] = created_at
         __props__["name"] = name
         return pulumi.runtime.exists_resource(None, 'datadog:index/historicalMetricsConfiguration:HistoricalMetricsConfiguration', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> pulumi.Output[_builtins.str]:
+        """
+        Timestamp when historical metrics ingestion was enabled for the metric.
+        """
+        return pulumi.get(self, "created_at")
 
     @_builtins.property
     @pulumi.getter

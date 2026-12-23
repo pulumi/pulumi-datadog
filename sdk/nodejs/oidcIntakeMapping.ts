@@ -57,6 +57,14 @@ export class OidcIntakeMapping extends pulumi.CustomResource {
      */
     declare public readonly claimMatchers: pulumi.Output<outputs.OidcIntakeMappingClaimMatcher[]>;
     /**
+     * Time the configuration was created.
+     */
+    declare public /*out*/ readonly createdAt: pulumi.Output<string>;
+    /**
+     * UUID of the user who created the configuration.
+     */
+    declare public /*out*/ readonly createdBy: pulumi.Output<string>;
+    /**
      * Legacy glob pattern matched against the provider identity claim. A mapping uses either
      * `identityPattern` or `claimMatchers`.
      */
@@ -65,6 +73,14 @@ export class OidcIntakeMapping extends pulumi.CustomResource {
      * UUID of the registered Custom OIDC provider.
      */
     declare public readonly providerId: pulumi.Output<string>;
+    /**
+     * Time the configuration was last updated.
+     */
+    declare public /*out*/ readonly updatedAt: pulumi.Output<string>;
+    /**
+     * UUID of the user who last updated the configuration.
+     */
+    declare public /*out*/ readonly updatedBy: pulumi.Output<string>;
 
     /**
      * Create a OidcIntakeMapping resource with the given unique name, arguments, and options.
@@ -81,8 +97,12 @@ export class OidcIntakeMapping extends pulumi.CustomResource {
             const state = argsOrState as OidcIntakeMappingState | undefined;
             resourceInputs["capabilities"] = state?.capabilities;
             resourceInputs["claimMatchers"] = state?.claimMatchers;
+            resourceInputs["createdAt"] = state?.createdAt;
+            resourceInputs["createdBy"] = state?.createdBy;
             resourceInputs["identityPattern"] = state?.identityPattern;
             resourceInputs["providerId"] = state?.providerId;
+            resourceInputs["updatedAt"] = state?.updatedAt;
+            resourceInputs["updatedBy"] = state?.updatedBy;
         } else {
             const args = argsOrState as OidcIntakeMappingArgs | undefined;
             if (args?.providerId === undefined && !opts.urn) {
@@ -92,6 +112,10 @@ export class OidcIntakeMapping extends pulumi.CustomResource {
             resourceInputs["claimMatchers"] = args?.claimMatchers;
             resourceInputs["identityPattern"] = args?.identityPattern;
             resourceInputs["providerId"] = args?.providerId;
+            resourceInputs["createdAt"] = undefined /*out*/;
+            resourceInputs["createdBy"] = undefined /*out*/;
+            resourceInputs["updatedAt"] = undefined /*out*/;
+            resourceInputs["updatedBy"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(OidcIntakeMapping.__pulumiType, name, resourceInputs, opts);
@@ -111,6 +135,14 @@ export interface OidcIntakeMappingState {
      */
     claimMatchers?: pulumi.Input<pulumi.Input<inputs.OidcIntakeMappingClaimMatcher>[] | undefined>;
     /**
+     * Time the configuration was created.
+     */
+    createdAt?: pulumi.Input<string | undefined>;
+    /**
+     * UUID of the user who created the configuration.
+     */
+    createdBy?: pulumi.Input<string | undefined>;
+    /**
      * Legacy glob pattern matched against the provider identity claim. A mapping uses either
      * `identityPattern` or `claimMatchers`.
      */
@@ -119,6 +151,14 @@ export interface OidcIntakeMappingState {
      * UUID of the registered Custom OIDC provider.
      */
     providerId?: pulumi.Input<string | undefined>;
+    /**
+     * Time the configuration was last updated.
+     */
+    updatedAt?: pulumi.Input<string | undefined>;
+    /**
+     * UUID of the user who last updated the configuration.
+     */
+    updatedBy?: pulumi.Input<string | undefined>;
 }
 
 /**

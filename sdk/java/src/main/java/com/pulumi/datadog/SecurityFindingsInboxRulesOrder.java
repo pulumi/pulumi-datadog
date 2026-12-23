@@ -15,7 +15,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 /**
- * Provides a resource that manages the evaluation order of inbox rules for the security findings in an organization. The `ruleIds` list must contain every inbox rule ID; inbox rules created outside Terraform appear as drift. **Note:** the inbox rule order is a single, organization-wide setting, so only one resource of this type should be declared per organization.
+ * Provides a resource that manages the evaluation order of inbox rules for the security findings in an organization. Datadog checks each finding against the inbox rules in this order and applies only the first rule that matches. Datadog checks the default inbox rules before these rules. The `ruleIds` list must contain every inbox rule ID exactly once: a missing, unknown, or duplicated ID fails the request with a `422` error and the order doesn&#39;t change. Datadog adds rules created later to the end of the order, so inbox rules created outside Terraform appear as drift. **Note:** the inbox rule order is a single, organization-wide setting, so only one resource of this type should be declared per organization.
  * 
  * ## Example Usage
  * 
@@ -79,14 +79,14 @@ public class SecurityFindingsInboxRulesOrder extends com.pulumi.resources.Custom
         return this.name;
     }
     /**
-     * The ordered list of all inbox rule IDs. The order of IDs in this attribute defines the evaluation order of the inbox rules.
+     * The ordered list of all inbox rule IDs. The first ID is evaluated first. Every inbox rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn&#39;t change.
      * 
      */
     @Export(name="ruleIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> ruleIds;
 
     /**
-     * @return The ordered list of all inbox rule IDs. The order of IDs in this attribute defines the evaluation order of the inbox rules.
+     * @return The ordered list of all inbox rule IDs. The first ID is evaluated first. Every inbox rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn&#39;t change.
      * 
      */
     public Output<List<String>> ruleIds() {

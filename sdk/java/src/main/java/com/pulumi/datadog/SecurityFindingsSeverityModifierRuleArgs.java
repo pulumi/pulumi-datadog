@@ -20,14 +20,14 @@ public final class SecurityFindingsSeverityModifierRuleArgs extends com.pulumi.r
     public static final SecurityFindingsSeverityModifierRuleArgs Empty = new SecurityFindingsSeverityModifierRuleArgs();
 
     /**
-     * The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A severity modifier rule&#39;s `rule.query` must not filter on `{@literal @}severity` or on the `{@literal @}severity_details.user_adjusted.*` namespace. Use `{@literal @}severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
+     * The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A `shift` rule doesn&#39;t match findings with an unknown severity. A severity modifier rule&#39;s `rule.query` must not filter on `{@literal @}severity` or on the `{@literal @}severity_details.user_adjusted.*` namespace. Use `{@literal @}severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
      * 
      */
     @Import(name="action", required=true)
     private Output<SecurityFindingsSeverityModifierRuleActionArgs> action;
 
     /**
-     * @return The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A severity modifier rule&#39;s `rule.query` must not filter on `{@literal @}severity` or on the `{@literal @}severity_details.user_adjusted.*` namespace. Use `{@literal @}severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
+     * @return The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A `shift` rule doesn&#39;t match findings with an unknown severity. A severity modifier rule&#39;s `rule.query` must not filter on `{@literal @}severity` or on the `{@literal @}severity_details.user_adjusted.*` namespace. Use `{@literal @}severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
      * 
      */
     public Output<SecurityFindingsSeverityModifierRuleActionArgs> action() {
@@ -35,14 +35,14 @@ public final class SecurityFindingsSeverityModifierRuleArgs extends com.pulumi.r
     }
 
     /**
-     * Whether the severity modifier rule is enabled. Defaults to `true`.
+     * Whether the severity modifier rule is enabled. Defaults to `true`. Defaults to `true`.
      * 
      */
     @Import(name="enabled")
     private @Nullable Output<Boolean> enabled;
 
     /**
-     * @return Whether the severity modifier rule is enabled. Defaults to `true`.
+     * @return Whether the severity modifier rule is enabled. Defaults to `true`. Defaults to `true`.
      * 
      */
     public Optional<Output<Boolean>> enabled() {
@@ -107,7 +107,7 @@ public final class SecurityFindingsSeverityModifierRuleArgs extends com.pulumi.r
         }
 
         /**
-         * @param action The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A severity modifier rule&#39;s `rule.query` must not filter on `{@literal @}severity` or on the `{@literal @}severity_details.user_adjusted.*` namespace. Use `{@literal @}severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
+         * @param action The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A `shift` rule doesn&#39;t match findings with an unknown severity. A severity modifier rule&#39;s `rule.query` must not filter on `{@literal @}severity` or on the `{@literal @}severity_details.user_adjusted.*` namespace. Use `{@literal @}severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
          * 
          * @return builder
          * 
@@ -118,7 +118,7 @@ public final class SecurityFindingsSeverityModifierRuleArgs extends com.pulumi.r
         }
 
         /**
-         * @param action The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A severity modifier rule&#39;s `rule.query` must not filter on `{@literal @}severity` or on the `{@literal @}severity_details.user_adjusted.*` namespace. Use `{@literal @}severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
+         * @param action The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A `shift` rule doesn&#39;t match findings with an unknown severity. A severity modifier rule&#39;s `rule.query` must not filter on `{@literal @}severity` or on the `{@literal @}severity_details.user_adjusted.*` namespace. Use `{@literal @}severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
          * 
          * @return builder
          * 
@@ -128,7 +128,7 @@ public final class SecurityFindingsSeverityModifierRuleArgs extends com.pulumi.r
         }
 
         /**
-         * @param enabled Whether the severity modifier rule is enabled. Defaults to `true`.
+         * @param enabled Whether the severity modifier rule is enabled. Defaults to `true`. Defaults to `true`.
          * 
          * @return builder
          * 
@@ -139,7 +139,7 @@ public final class SecurityFindingsSeverityModifierRuleArgs extends com.pulumi.r
         }
 
         /**
-         * @param enabled Whether the severity modifier rule is enabled. Defaults to `true`.
+         * @param enabled Whether the severity modifier rule is enabled. Defaults to `true`. Defaults to `true`.
          * 
          * @return builder
          * 

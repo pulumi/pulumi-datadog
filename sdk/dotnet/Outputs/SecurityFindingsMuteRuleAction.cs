@@ -14,7 +14,7 @@ namespace Pulumi.Datadog.Outputs
     public sealed class SecurityFindingsMuteRuleAction
     {
         /// <summary>
-        /// The Unix timestamp in milliseconds at which the mute expires. If omitted, the mute does not expire.
+        /// The Unix timestamp in milliseconds (UTC) at which the mute expires. It must be in the future. If omitted, the mute does not expire.
         /// </summary>
         public readonly int? ExpireAt;
         /// <summary>

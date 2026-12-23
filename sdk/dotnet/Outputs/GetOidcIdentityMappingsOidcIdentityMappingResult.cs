@@ -26,6 +26,14 @@ namespace Pulumi.Datadog.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherResult> ClaimMatchers;
         /// <summary>
+        /// Time the configuration was created.
+        /// </summary>
+        public readonly string CreatedAt;
+        /// <summary>
+        /// UUID of the user who created the configuration.
+        /// </summary>
+        public readonly string CreatedBy;
+        /// <summary>
         /// Unique resource identifier.
         /// </summary>
         public readonly string Id;
@@ -46,6 +54,10 @@ namespace Pulumi.Datadog.Outputs
 
             ImmutableArray<Outputs.GetOidcIdentityMappingsOidcIdentityMappingClaimMatcherResult> claimMatchers,
 
+            string createdAt,
+
+            string createdBy,
+
             string id,
 
             string identityPattern,
@@ -55,6 +67,8 @@ namespace Pulumi.Datadog.Outputs
             AccountIdentifier = accountIdentifier;
             AccountUuid = accountUuid;
             ClaimMatchers = claimMatchers;
+            CreatedAt = createdAt;
+            CreatedBy = createdBy;
             Id = id;
             IdentityPattern = identityPattern;
             ProviderId = providerId;

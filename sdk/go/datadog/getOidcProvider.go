@@ -58,6 +58,10 @@ type LookupOidcProviderArgs struct {
 type LookupOidcProviderResult struct {
 	// Expected token audiences. At least one audience is required. When `orgUuidSource` is `aud`, include datadog/{org_uuid} for the organization creating the provider.
 	Audiences []string `pulumi:"audiences"`
+	// Time the configuration was created.
+	CreatedAt string `pulumi:"createdAt"`
+	// UUID of the user who created the configuration.
+	CreatedBy string `pulumi:"createdBy"`
 	// How the signing keys are discovered.
 	DiscoveryType string `pulumi:"discoveryType"`
 	// The ID of this oidcProvider data source.
@@ -76,6 +80,10 @@ type LookupOidcProviderResult struct {
 	ProviderName string `pulumi:"providerName"`
 	// Claim matchers required for every token from this provider, in addition to the persona mapping matchers. Shared issuers can require an exact tenant claim.
 	RequiredClaims []GetOidcProviderRequiredClaim `pulumi:"requiredClaims"`
+	// Time the configuration was last updated.
+	UpdatedAt string `pulumi:"updatedAt"`
+	// UUID of the user who last updated the configuration.
+	UpdatedBy string `pulumi:"updatedBy"`
 }
 
 func LookupOidcProviderOutput(ctx *pulumi.Context, args LookupOidcProviderOutputArgs, opts ...pulumi.InvokeOption) LookupOidcProviderResultOutput {
@@ -111,6 +119,16 @@ func (o LookupOidcProviderResultOutput) ToLookupOidcProviderResultOutputWithCont
 // Expected token audiences. At least one audience is required. When `orgUuidSource` is `aud`, include datadog/{org_uuid} for the organization creating the provider.
 func (o LookupOidcProviderResultOutput) Audiences() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupOidcProviderResult) []string { return v.Audiences }).(pulumi.StringArrayOutput)
+}
+
+// Time the configuration was created.
+func (o LookupOidcProviderResultOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupOidcProviderResult) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+// UUID of the user who created the configuration.
+func (o LookupOidcProviderResultOutput) CreatedBy() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupOidcProviderResult) string { return v.CreatedBy }).(pulumi.StringOutput)
 }
 
 // How the signing keys are discovered.
@@ -156,6 +174,16 @@ func (o LookupOidcProviderResultOutput) ProviderName() pulumi.StringOutput {
 // Claim matchers required for every token from this provider, in addition to the persona mapping matchers. Shared issuers can require an exact tenant claim.
 func (o LookupOidcProviderResultOutput) RequiredClaims() GetOidcProviderRequiredClaimArrayOutput {
 	return o.ApplyT(func(v LookupOidcProviderResult) []GetOidcProviderRequiredClaim { return v.RequiredClaims }).(GetOidcProviderRequiredClaimArrayOutput)
+}
+
+// Time the configuration was last updated.
+func (o LookupOidcProviderResultOutput) UpdatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupOidcProviderResult) string { return v.UpdatedAt }).(pulumi.StringOutput)
+}
+
+// UUID of the user who last updated the configuration.
+func (o LookupOidcProviderResultOutput) UpdatedBy() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupOidcProviderResult) string { return v.UpdatedBy }).(pulumi.StringOutput)
 }
 
 func init() {

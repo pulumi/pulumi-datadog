@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class SecurityFindingsDueDateRuleActionDueDaysPerSeverity {
     /**
-     * @return The number of days from the reference point until the finding is due.
+     * @return The number of days from the reference point until the finding is due. Value must be between 1 and 365.
      * 
      */
     private Integer dueInDays;
@@ -24,7 +24,7 @@ public final class SecurityFindingsDueDateRuleActionDueDaysPerSeverity {
 
     private SecurityFindingsDueDateRuleActionDueDaysPerSeverity() {}
     /**
-     * @return The number of days from the reference point until the finding is due.
+     * @return The number of days from the reference point until the finding is due. Value must be between 1 and 365.
      * 
      */
     public Integer dueInDays() {

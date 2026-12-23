@@ -18,7 +18,7 @@ namespace Pulumi.Datadog.Outputs
         /// </summary>
         public readonly Outputs.SecurityFindingsSeverityModifierRuleActionSet? Set;
         /// <summary>
-        /// Shifts matched findings up or down by one severity rank.
+        /// Shifts matched findings up or down by one severity rank. Shifting down stops at the lowest severity available for the finding type, for example `Low` for `IacMisconfiguration`, `RuntimeCodeVulnerability`, `Secret`, and `StaticCodeVulnerability` findings. A rule that wouldn't change the severity of the matched finding doesn't match it, so Datadog checks the next rule.
         /// </summary>
         public readonly Outputs.SecurityFindingsSeverityModifierRuleActionShift? Shift;
 

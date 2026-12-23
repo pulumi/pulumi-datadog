@@ -31,14 +31,14 @@ public final class SecurityFindingsSeverityModifierRulesOrderArgs extends com.pu
     }
 
     /**
-     * The ordered list of all severity modifier rule IDs. The order of IDs in this attribute defines the evaluation order of the severity modifier rules.
+     * The ordered list of all severity modifier rule IDs. The first ID is evaluated first. Every severity modifier rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn&#39;t change.
      * 
      */
     @Import(name="ruleIds", required=true)
     private Output<List<String>> ruleIds;
 
     /**
-     * @return The ordered list of all severity modifier rule IDs. The order of IDs in this attribute defines the evaluation order of the severity modifier rules.
+     * @return The ordered list of all severity modifier rule IDs. The first ID is evaluated first. Every severity modifier rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn&#39;t change.
      * 
      */
     public Output<List<String>> ruleIds() {
@@ -92,7 +92,7 @@ public final class SecurityFindingsSeverityModifierRulesOrderArgs extends com.pu
         }
 
         /**
-         * @param ruleIds The ordered list of all severity modifier rule IDs. The order of IDs in this attribute defines the evaluation order of the severity modifier rules.
+         * @param ruleIds The ordered list of all severity modifier rule IDs. The first ID is evaluated first. Every severity modifier rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn&#39;t change.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class SecurityFindingsSeverityModifierRulesOrderArgs extends com.pu
         }
 
         /**
-         * @param ruleIds The ordered list of all severity modifier rule IDs. The order of IDs in this attribute defines the evaluation order of the severity modifier rules.
+         * @param ruleIds The ordered list of all severity modifier rule IDs. The first ID is evaluated first. Every severity modifier rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn&#39;t change.
          * 
          * @return builder
          * 
@@ -113,7 +113,7 @@ public final class SecurityFindingsSeverityModifierRulesOrderArgs extends com.pu
         }
 
         /**
-         * @param ruleIds The ordered list of all severity modifier rule IDs. The order of IDs in this attribute defines the evaluation order of the severity modifier rules.
+         * @param ruleIds The ordered list of all severity modifier rule IDs. The first ID is evaluated first. Every severity modifier rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn&#39;t change.
          * 
          * @return builder
          * 

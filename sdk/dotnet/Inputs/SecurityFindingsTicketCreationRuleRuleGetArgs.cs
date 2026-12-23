@@ -16,7 +16,7 @@ namespace Pulumi.Datadog.Inputs
         private InputList<string>? _findingTypes;
 
         /// <summary>
-        /// The list of security finding types that the automation rule applies to. Valid values are `ApiSecurity`, `AttackPath`, `HostAndContainerVulnerability`, `IacMisconfiguration`, `IdentityRisk`, `LibraryVulnerability`, `Misconfiguration`, `RuntimeCodeVulnerability`, `Secret`, `StaticCodeVulnerability`, `WorkloadActivity`.
+        /// The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `ApiSecurity`, `AttackPath`, `HostAndContainerVulnerability`, `IacMisconfiguration`, `IdentityRisk`, `LibraryVulnerability`, `Misconfiguration`, `RuntimeCodeVulnerability`, `Secret`, `StaticCodeVulnerability`, `WorkloadActivity`.
         /// </summary>
         public InputList<string> FindingTypes
         {

@@ -19,6 +19,12 @@ namespace Pulumi.Datadog.Inputs
         public Input<string>? CaFile { get; set; }
 
         /// <summary>
+        /// Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `CaFile`, and never relax that validation. Requires `VerifyCertificate = true` and `CaFile`. Set exactly one of `AllowlistFile` or `Allowlist`. When `ClientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `SplunkTcp` sources, `MaxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+        /// </summary>
+        [Input("clientIdentity")]
+        public Input<Inputs.ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityGetArgs>? ClientIdentity { get; set; }
+
+        /// <summary>
         /// Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
         /// </summary>
         [Input("crtFile", required: true)]

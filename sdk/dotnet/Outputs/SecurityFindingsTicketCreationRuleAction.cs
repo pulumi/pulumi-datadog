@@ -30,11 +30,11 @@ namespace Pulumi.Datadog.Outputs
         /// </summary>
         public readonly int MaxTicketsPerDay;
         /// <summary>
-        /// The UUID of the case management project. Must be a valid UUID.
+        /// The UUID of the Datadog Work Management (formerly Case Management) project. Must be a valid UUID.
         /// </summary>
         public readonly string ProjectId;
         /// <summary>
-        /// The ticketing system to create tickets in. Valid values are `Jira`, `CaseManagement`, `Linear`.
+        /// The ticketing system to create tickets in. `CaseManagement` is Datadog Work Management, formerly called Case Management. Valid values are `Jira`, `CaseManagement`, `Linear`.
         /// </summary>
         public readonly string Target;
 

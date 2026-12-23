@@ -15,6 +15,11 @@ export type IntegrationCodexAccount = import("./integrationCodexAccount").Integr
 export const IntegrationCodexAccount: typeof import("./integrationCodexAccount").IntegrationCodexAccount = null as any;
 utilities.lazyLoad(exports, ["IntegrationCodexAccount"], () => require("./integrationCodexAccount"));
 
+export { IntegrationComplianceAccountArgs, IntegrationComplianceAccountState } from "./integrationComplianceAccount";
+export type IntegrationComplianceAccount = import("./integrationComplianceAccount").IntegrationComplianceAccount;
+export const IntegrationComplianceAccount: typeof import("./integrationComplianceAccount").IntegrationComplianceAccount = null as any;
+utilities.lazyLoad(exports, ["IntegrationComplianceAccount"], () => require("./integrationComplianceAccount"));
+
 export { IntegrationModelInferenceAccountArgs, IntegrationModelInferenceAccountState } from "./integrationModelInferenceAccount";
 export type IntegrationModelInferenceAccount = import("./integrationModelInferenceAccount").IntegrationModelInferenceAccount;
 export const IntegrationModelInferenceAccount: typeof import("./integrationModelInferenceAccount").IntegrationModelInferenceAccount = null as any;
@@ -34,6 +39,8 @@ const _module = {
                 return new IntegrationAuditLogsAccount(name, <any>undefined, { urn })
             case "datadog:openai/integrationCodexAccount:IntegrationCodexAccount":
                 return new IntegrationCodexAccount(name, <any>undefined, { urn })
+            case "datadog:openai/integrationComplianceAccount:IntegrationComplianceAccount":
+                return new IntegrationComplianceAccount(name, <any>undefined, { urn })
             case "datadog:openai/integrationModelInferenceAccount:IntegrationModelInferenceAccount":
                 return new IntegrationModelInferenceAccount(name, <any>undefined, { urn })
             case "datadog:openai/integrationUsageAndCostsAccount:IntegrationUsageAndCostsAccount":
@@ -45,5 +52,6 @@ const _module = {
 };
 pulumi.runtime.registerResourceModule("datadog", "openai/integrationAuditLogsAccount", _module)
 pulumi.runtime.registerResourceModule("datadog", "openai/integrationCodexAccount", _module)
+pulumi.runtime.registerResourceModule("datadog", "openai/integrationComplianceAccount", _module)
 pulumi.runtime.registerResourceModule("datadog", "openai/integrationModelInferenceAccount", _module)
 pulumi.runtime.registerResourceModule("datadog", "openai/integrationUsageAndCostsAccount", _module)

@@ -8,6 +8,7 @@ import typing
 # Export this package's modules as members:
 from .integration_audit_logs_account import *
 from .integration_codex_account import *
+from .integration_compliance_account import *
 from .integration_model_inference_account import *
 from .integration_usage_and_costs_account import *
 from ._inputs import *

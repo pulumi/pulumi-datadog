@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.Datadog
 {
     /// <summary>
-    /// Provides a Datadog security findings automation mute rule resource. This can be used to create and manage mute rules that automatically suppress matching security findings. Use the `datadog.SecurityFindingsMuteRulesOrder` resource to manage the evaluation order of mute rules.
+    /// Provides a Datadog security findings automation mute rule resource. This can be used to create and manage mute rules that automatically suppress matching security findings. Use the `datadog.SecurityFindingsMuteRulesOrder` resource to manage the evaluation order of mute rules. The rule applies immediately to new findings; existing findings can take up to two hours to update. Mute rules don't change manually muted findings. Deleting the resource unmutes the findings the rule muted, unless another mute rule matches them; manually muted findings stay muted. To stop a rule without deleting it, set `Enabled` to `False`. An organization can have at most 1,000 mute rules; creating more fails with a `422` error.
     /// 
     /// ## Example Usage
     /// 
@@ -64,7 +64,7 @@ namespace Pulumi.Datadog
         public Output<Outputs.SecurityFindingsMuteRuleAction> Action { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the mute rule is enabled. Defaults to `True`.
+        /// Whether the mute rule is enabled. Defaults to `True`. Defaults to `True`.
         /// </summary>
         [Output("enabled")]
         public Output<bool> Enabled { get; private set; } = null!;
@@ -134,7 +134,7 @@ namespace Pulumi.Datadog
         public Input<Inputs.SecurityFindingsMuteRuleActionArgs> Action { get; set; } = null!;
 
         /// <summary>
-        /// Whether the mute rule is enabled. Defaults to `True`.
+        /// Whether the mute rule is enabled. Defaults to `True`. Defaults to `True`.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }
@@ -166,7 +166,7 @@ namespace Pulumi.Datadog
         public Input<Inputs.SecurityFindingsMuteRuleActionGetArgs>? Action { get; set; }
 
         /// <summary>
-        /// Whether the mute rule is enabled. Defaults to `True`.
+        /// Whether the mute rule is enabled. Defaults to `True`. Defaults to `True`.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }

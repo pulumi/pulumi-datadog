@@ -16,14 +16,14 @@ public final class SecurityFindingsDueDateRuleActionDueDaysPerSeverityArgs exten
     public static final SecurityFindingsDueDateRuleActionDueDaysPerSeverityArgs Empty = new SecurityFindingsDueDateRuleActionDueDaysPerSeverityArgs();
 
     /**
-     * The number of days from the reference point until the finding is due.
+     * The number of days from the reference point until the finding is due. Value must be between 1 and 365.
      * 
      */
     @Import(name="dueInDays", required=true)
     private Output<Integer> dueInDays;
 
     /**
-     * @return The number of days from the reference point until the finding is due.
+     * @return The number of days from the reference point until the finding is due. Value must be between 1 and 365.
      * 
      */
     public Output<Integer> dueInDays() {
@@ -71,7 +71,7 @@ public final class SecurityFindingsDueDateRuleActionDueDaysPerSeverityArgs exten
         }
 
         /**
-         * @param dueInDays The number of days from the reference point until the finding is due.
+         * @param dueInDays The number of days from the reference point until the finding is due. Value must be between 1 and 365.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class SecurityFindingsDueDateRuleActionDueDaysPerSeverityArgs exten
         }
 
         /**
-         * @param dueInDays The number of days from the reference point until the finding is due.
+         * @param dueInDays The number of days from the reference point until the finding is due. Value must be between 1 and 365.
          * 
          * @return builder
          * 

@@ -18,14 +18,14 @@ public final class SecurityFindingsMuteRuleRuleArgs extends com.pulumi.resources
     public static final SecurityFindingsMuteRuleRuleArgs Empty = new SecurityFindingsMuteRuleRuleArgs();
 
     /**
-     * The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+     * The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
      * 
      */
     @Import(name="findingTypes", required=true)
     private Output<List<String>> findingTypes;
 
     /**
-     * @return The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+     * @return The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
      * 
      */
     public Output<List<String>> findingTypes() {
@@ -73,7 +73,7 @@ public final class SecurityFindingsMuteRuleRuleArgs extends com.pulumi.resources
         }
 
         /**
-         * @param findingTypes The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+         * @param findingTypes The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
          * 
          * @return builder
          * 
@@ -84,7 +84,7 @@ public final class SecurityFindingsMuteRuleRuleArgs extends com.pulumi.resources
         }
 
         /**
-         * @param findingTypes The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+         * @param findingTypes The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
          * 
          * @return builder
          * 
@@ -94,7 +94,7 @@ public final class SecurityFindingsMuteRuleRuleArgs extends com.pulumi.resources
         }
 
         /**
-         * @param findingTypes The list of security finding types that the automation rule applies to. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
+         * @param findingTypes The security finding types that the automation rule applies to. Each type may appear only once. Valid values are `apiSecurity`, `attackPath`, `hostAndContainerVulnerability`, `iacMisconfiguration`, `identityRisk`, `libraryVulnerability`, `misconfiguration`, `runtimeCodeVulnerability`, `secret`, `staticCodeVulnerability`, `workloadActivity`.
          * 
          * @return builder
          * 

@@ -7,6 +7,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.datadog.inputs.MonitorNotificationRuleBundleConfigArgs;
 import com.pulumi.datadog.inputs.MonitorNotificationRuleConditionalRecipientsArgs;
+import com.pulumi.datadog.inputs.MonitorNotificationRuleDynamicRecipientsArgs;
 import com.pulumi.datadog.inputs.MonitorNotificationRuleFilterArgs;
 import com.pulumi.datadog.inputs.MonitorNotificationRuleRuleOptionsArgs;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
@@ -37,18 +38,33 @@ public final class MonitorNotificationRuleArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients`.
+     * Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients` or `dynamicRecipients`.
      * 
      */
     @Import(name="conditionalRecipients")
     private @Nullable Output<MonitorNotificationRuleConditionalRecipientsArgs> conditionalRecipients;
 
     /**
-     * @return Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients`.
+     * @return Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients` or `dynamicRecipients`.
      * 
      */
     public Optional<Output<MonitorNotificationRuleConditionalRecipientsArgs>> conditionalRecipients() {
         return Optional.ofNullable(this.conditionalRecipients);
+    }
+
+    /**
+     * Use dynamic recipients to route notifications to the owners of the team or service tagged on the monitor alert, instead of a fixed list of recipients. Cannot be used with `recipients` or `conditionalRecipients`, or with an enabled `bundleConfig`.
+     * 
+     */
+    @Import(name="dynamicRecipients")
+    private @Nullable Output<MonitorNotificationRuleDynamicRecipientsArgs> dynamicRecipients;
+
+    /**
+     * @return Use dynamic recipients to route notifications to the owners of the team or service tagged on the monitor alert, instead of a fixed list of recipients. Cannot be used with `recipients` or `conditionalRecipients`, or with an enabled `bundleConfig`.
+     * 
+     */
+    public Optional<Output<MonitorNotificationRuleDynamicRecipientsArgs>> dynamicRecipients() {
+        return Optional.ofNullable(this.dynamicRecipients);
     }
 
     /**
@@ -82,14 +98,14 @@ public final class MonitorNotificationRuleArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * List of recipients to notify. Cannot be used with `conditionalRecipients`.
+     * List of recipients to notify. Cannot be used with `conditionalRecipients` or `dynamicRecipients`.
      * 
      */
     @Import(name="recipients")
     private @Nullable Output<List<String>> recipients;
 
     /**
-     * @return List of recipients to notify. Cannot be used with `conditionalRecipients`.
+     * @return List of recipients to notify. Cannot be used with `conditionalRecipients` or `dynamicRecipients`.
      * 
      */
     public Optional<Output<List<String>>> recipients() {
@@ -116,6 +132,7 @@ public final class MonitorNotificationRuleArgs extends com.pulumi.resources.Reso
     private MonitorNotificationRuleArgs(MonitorNotificationRuleArgs $) {
         this.bundleConfig = $.bundleConfig;
         this.conditionalRecipients = $.conditionalRecipients;
+        this.dynamicRecipients = $.dynamicRecipients;
         this.filter = $.filter;
         this.name = $.name;
         this.recipients = $.recipients;
@@ -162,7 +179,7 @@ public final class MonitorNotificationRuleArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param conditionalRecipients Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients`.
+         * @param conditionalRecipients Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients` or `dynamicRecipients`.
          * 
          * @return builder
          * 
@@ -173,13 +190,34 @@ public final class MonitorNotificationRuleArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param conditionalRecipients Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients`.
+         * @param conditionalRecipients Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients` or `dynamicRecipients`.
          * 
          * @return builder
          * 
          */
         public Builder conditionalRecipients(MonitorNotificationRuleConditionalRecipientsArgs conditionalRecipients) {
             return conditionalRecipients(Output.of(conditionalRecipients));
+        }
+
+        /**
+         * @param dynamicRecipients Use dynamic recipients to route notifications to the owners of the team or service tagged on the monitor alert, instead of a fixed list of recipients. Cannot be used with `recipients` or `conditionalRecipients`, or with an enabled `bundleConfig`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dynamicRecipients(@Nullable Output<MonitorNotificationRuleDynamicRecipientsArgs> dynamicRecipients) {
+            $.dynamicRecipients = dynamicRecipients;
+            return this;
+        }
+
+        /**
+         * @param dynamicRecipients Use dynamic recipients to route notifications to the owners of the team or service tagged on the monitor alert, instead of a fixed list of recipients. Cannot be used with `recipients` or `conditionalRecipients`, or with an enabled `bundleConfig`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dynamicRecipients(MonitorNotificationRuleDynamicRecipientsArgs dynamicRecipients) {
+            return dynamicRecipients(Output.of(dynamicRecipients));
         }
 
         /**
@@ -225,7 +263,7 @@ public final class MonitorNotificationRuleArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param recipients List of recipients to notify. Cannot be used with `conditionalRecipients`.
+         * @param recipients List of recipients to notify. Cannot be used with `conditionalRecipients` or `dynamicRecipients`.
          * 
          * @return builder
          * 
@@ -236,7 +274,7 @@ public final class MonitorNotificationRuleArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param recipients List of recipients to notify. Cannot be used with `conditionalRecipients`.
+         * @param recipients List of recipients to notify. Cannot be used with `conditionalRecipients` or `dynamicRecipients`.
          * 
          * @return builder
          * 
@@ -246,7 +284,7 @@ public final class MonitorNotificationRuleArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param recipients List of recipients to notify. Cannot be used with `conditionalRecipients`.
+         * @param recipients List of recipients to notify. Cannot be used with `conditionalRecipients` or `dynamicRecipients`.
          * 
          * @return builder
          * 

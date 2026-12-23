@@ -25,7 +25,7 @@ class SecurityFindingsSeverityModifierRulesOrderArgs:
         The set of arguments for constructing a SecurityFindingsSeverityModifierRulesOrder resource.
 
         :param pulumi.Input[_builtins.str] name: A unique identifier for the order resource. This field has no server-side equivalent; Datadog recommends matching the resource name.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] rule_ids: The ordered list of all severity modifier rule IDs. The order of IDs in this attribute defines the evaluation order of the severity modifier rules.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] rule_ids: The ordered list of all severity modifier rule IDs. The first ID is evaluated first. Every severity modifier rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "rule_ids", rule_ids)
@@ -46,7 +46,7 @@ class SecurityFindingsSeverityModifierRulesOrderArgs:
     @pulumi.getter(name="ruleIds")
     def rule_ids(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        The ordered list of all severity modifier rule IDs. The order of IDs in this attribute defines the evaluation order of the severity modifier rules.
+        The ordered list of all severity modifier rule IDs. The first ID is evaluated first. Every severity modifier rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
         """
         return pulumi.get(self, "rule_ids")
 
@@ -64,7 +64,7 @@ class _SecurityFindingsSeverityModifierRulesOrderState:
         Input properties used for looking up and filtering SecurityFindingsSeverityModifierRulesOrder resources.
 
         :param pulumi.Input[_builtins.str] name: A unique identifier for the order resource. This field has no server-side equivalent; Datadog recommends matching the resource name.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] rule_ids: The ordered list of all severity modifier rule IDs. The order of IDs in this attribute defines the evaluation order of the severity modifier rules.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] rule_ids: The ordered list of all severity modifier rule IDs. The first ID is evaluated first. Every severity modifier rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
         """
         if name is not None:
             pulumi.set(__self__, "name", name)
@@ -87,7 +87,7 @@ class _SecurityFindingsSeverityModifierRulesOrderState:
     @pulumi.getter(name="ruleIds")
     def rule_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The ordered list of all severity modifier rule IDs. The order of IDs in this attribute defines the evaluation order of the severity modifier rules.
+        The ordered list of all severity modifier rule IDs. The first ID is evaluated first. Every severity modifier rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
         """
         return pulumi.get(self, "rule_ids")
 
@@ -106,7 +106,7 @@ class SecurityFindingsSeverityModifierRulesOrder(pulumi.CustomResource):
                  rule_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
-        Provides a resource that manages the evaluation order of severity modifier rules for the security findings in an organization. The `rule_ids` list must contain every severity modifier rule ID; severity modifier rules created outside Terraform appear as drift. **Note:** the severity modifier rule order is a single, organization-wide setting, so only one resource of this type should be declared per organization.
+        Provides a resource that manages the evaluation order of severity modifier rules for the security findings in an organization. Datadog checks each finding against the severity modifier rules in this order and applies only the first rule that would change the severity of the finding. The `rule_ids` list must contain every severity modifier rule ID exactly once: a missing, unknown, or duplicated ID fails the request with a `422` error and the order doesn't change. Datadog adds rules created later to the end of the order, so severity modifier rules created outside Terraform appear as drift. **Note:** the severity modifier rule order is a single, organization-wide setting, so only one resource of this type should be declared per organization.
 
         ## Example Usage
 
@@ -133,7 +133,7 @@ class SecurityFindingsSeverityModifierRulesOrder(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: A unique identifier for the order resource. This field has no server-side equivalent; Datadog recommends matching the resource name.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] rule_ids: The ordered list of all severity modifier rule IDs. The order of IDs in this attribute defines the evaluation order of the severity modifier rules.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] rule_ids: The ordered list of all severity modifier rule IDs. The first ID is evaluated first. Every severity modifier rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
         """
         ...
     @overload
@@ -142,7 +142,7 @@ class SecurityFindingsSeverityModifierRulesOrder(pulumi.CustomResource):
                  args: SecurityFindingsSeverityModifierRulesOrderArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Provides a resource that manages the evaluation order of severity modifier rules for the security findings in an organization. The `rule_ids` list must contain every severity modifier rule ID; severity modifier rules created outside Terraform appear as drift. **Note:** the severity modifier rule order is a single, organization-wide setting, so only one resource of this type should be declared per organization.
+        Provides a resource that manages the evaluation order of severity modifier rules for the security findings in an organization. Datadog checks each finding against the severity modifier rules in this order and applies only the first rule that would change the severity of the finding. The `rule_ids` list must contain every severity modifier rule ID exactly once: a missing, unknown, or duplicated ID fails the request with a `422` error and the order doesn't change. Datadog adds rules created later to the end of the order, so severity modifier rules created outside Terraform appear as drift. **Note:** the severity modifier rule order is a single, organization-wide setting, so only one resource of this type should be declared per organization.
 
         ## Example Usage
 
@@ -218,7 +218,7 @@ class SecurityFindingsSeverityModifierRulesOrder(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: A unique identifier for the order resource. This field has no server-side equivalent; Datadog recommends matching the resource name.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] rule_ids: The ordered list of all severity modifier rule IDs. The order of IDs in this attribute defines the evaluation order of the severity modifier rules.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] rule_ids: The ordered list of all severity modifier rule IDs. The first ID is evaluated first. Every severity modifier rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -250,7 +250,7 @@ class SecurityFindingsSeverityModifierRulesOrder(pulumi.CustomResource):
     @pulumi.getter(name="ruleIds")
     def rule_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The ordered list of all severity modifier rule IDs. The order of IDs in this attribute defines the evaluation order of the severity modifier rules.
+        The ordered list of all severity modifier rule IDs. The first ID is evaluated first. Every severity modifier rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
         """
         return pulumi.get(self, "rule_ids")
 

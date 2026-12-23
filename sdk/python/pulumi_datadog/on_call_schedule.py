@@ -24,6 +24,7 @@ class OnCallScheduleArgs:
                  layers: pulumi.Input[Sequence[pulumi.Input['OnCallScheduleLayerArgs']]],
                  name: pulumi.Input[_builtins.str],
                  time_zone: pulumi.Input[_builtins.str],
+                 max_responders: pulumi.Input[Optional[_builtins.int]] = None,
                  teams: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         The set of arguments for constructing a OnCallSchedule resource.
@@ -31,11 +32,14 @@ class OnCallScheduleArgs:
         :param pulumi.Input[Sequence[pulumi.Input['OnCallScheduleLayerArgs']]] layers: List of layers for the schedule.
         :param pulumi.Input[_builtins.str] name: A human-readable name for the new schedule.
         :param pulumi.Input[_builtins.str] time_zone: The time zone in which the schedule is defined.
+        :param pulumi.Input[_builtins.int] max_responders: The maximum number of users who can be on call at the same time. Must be no greater than the number of layers. When omitted, the API default (`1`) applies. Value must be between 1 and 10.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] teams: A list of team ids associated with the schedule.
         """
         pulumi.set(__self__, "layers", layers)
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "time_zone", time_zone)
+        if max_responders is not None:
+            pulumi.set(__self__, "max_responders", max_responders)
         if teams is not None:
             pulumi.set(__self__, "teams", teams)
 
@@ -76,6 +80,18 @@ class OnCallScheduleArgs:
         pulumi.set(self, "time_zone", value)
 
     @_builtins.property
+    @pulumi.getter(name="maxResponders")
+    def max_responders(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum number of users who can be on call at the same time. Must be no greater than the number of layers. When omitted, the API default (`1`) applies. Value must be between 1 and 10.
+        """
+        return pulumi.get(self, "max_responders")
+
+    @max_responders.setter
+    def max_responders(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_responders", value)
+
+    @_builtins.property
     @pulumi.getter
     def teams(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
@@ -92,6 +108,7 @@ class OnCallScheduleArgs:
 class _OnCallScheduleState:
     def __init__(__self__, *,
                  layers: pulumi.Input[Optional[Sequence[pulumi.Input['OnCallScheduleLayerArgs']]]] = None,
+                 max_responders: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  teams: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  time_zone: pulumi.Input[Optional[_builtins.str]] = None):
@@ -99,12 +116,15 @@ class _OnCallScheduleState:
         Input properties used for looking up and filtering OnCallSchedule resources.
 
         :param pulumi.Input[Sequence[pulumi.Input['OnCallScheduleLayerArgs']]] layers: List of layers for the schedule.
+        :param pulumi.Input[_builtins.int] max_responders: The maximum number of users who can be on call at the same time. Must be no greater than the number of layers. When omitted, the API default (`1`) applies. Value must be between 1 and 10.
         :param pulumi.Input[_builtins.str] name: A human-readable name for the new schedule.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] teams: A list of team ids associated with the schedule.
         :param pulumi.Input[_builtins.str] time_zone: The time zone in which the schedule is defined.
         """
         if layers is not None:
             pulumi.set(__self__, "layers", layers)
+        if max_responders is not None:
+            pulumi.set(__self__, "max_responders", max_responders)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if teams is not None:
@@ -123,6 +143,18 @@ class _OnCallScheduleState:
     @layers.setter
     def layers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['OnCallScheduleLayerArgs']]]]):
         pulumi.set(self, "layers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxResponders")
+    def max_responders(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum number of users who can be on call at the same time. Must be no greater than the number of layers. When omitted, the API default (`1`) applies. Value must be between 1 and 10.
+        """
+        return pulumi.get(self, "max_responders")
+
+    @max_responders.setter
+    def max_responders(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_responders", value)
 
     @_builtins.property
     @pulumi.getter
@@ -168,6 +200,7 @@ class OnCallSchedule(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  layers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OnCallScheduleLayerArgs', 'OnCallScheduleLayerArgsDict', 'outputs.OnCallScheduleLayer']]]]] = None,
+                 max_responders: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  teams: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  time_zone: pulumi.Input[Optional[_builtins.str]] = None,
@@ -185,6 +218,7 @@ class OnCallSchedule(pulumi.CustomResource):
             name="Team A On-Call",
             time_zone="America/New_York",
             teams=["00000000-aba2-0000-0000-000000000000"],
+            max_responders=2,
             layers=[
                 {
                     "name": "Primary On-Call Layer",
@@ -230,6 +264,7 @@ class OnCallSchedule(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['OnCallScheduleLayerArgs', 'OnCallScheduleLayerArgsDict', 'outputs.OnCallScheduleLayer']]]] layers: List of layers for the schedule.
+        :param pulumi.Input[_builtins.int] max_responders: The maximum number of users who can be on call at the same time. Must be no greater than the number of layers. When omitted, the API default (`1`) applies. Value must be between 1 and 10.
         :param pulumi.Input[_builtins.str] name: A human-readable name for the new schedule.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] teams: A list of team ids associated with the schedule.
         :param pulumi.Input[_builtins.str] time_zone: The time zone in which the schedule is defined.
@@ -253,6 +288,7 @@ class OnCallSchedule(pulumi.CustomResource):
             name="Team A On-Call",
             time_zone="America/New_York",
             teams=["00000000-aba2-0000-0000-000000000000"],
+            max_responders=2,
             layers=[
                 {
                     "name": "Primary On-Call Layer",
@@ -311,6 +347,7 @@ class OnCallSchedule(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  layers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OnCallScheduleLayerArgs', 'OnCallScheduleLayerArgsDict', 'outputs.OnCallScheduleLayer']]]]] = None,
+                 max_responders: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  teams: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  time_zone: pulumi.Input[Optional[_builtins.str]] = None,
@@ -326,6 +363,7 @@ class OnCallSchedule(pulumi.CustomResource):
             if layers is None and not opts.urn:
                 raise TypeError("Missing required property 'layers'")
             __props__.__dict__["layers"] = layers
+            __props__.__dict__["max_responders"] = max_responders
             if name is None and not opts.urn:
                 raise TypeError("Missing required property 'name'")
             __props__.__dict__["name"] = name
@@ -344,6 +382,7 @@ class OnCallSchedule(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             layers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OnCallScheduleLayerArgs', 'OnCallScheduleLayerArgsDict', 'outputs.OnCallScheduleLayer']]]]] = None,
+            max_responders: pulumi.Input[Optional[_builtins.int]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             teams: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             time_zone: pulumi.Input[Optional[_builtins.str]] = None) -> 'OnCallSchedule':
@@ -355,6 +394,7 @@ class OnCallSchedule(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['OnCallScheduleLayerArgs', 'OnCallScheduleLayerArgsDict', 'outputs.OnCallScheduleLayer']]]] layers: List of layers for the schedule.
+        :param pulumi.Input[_builtins.int] max_responders: The maximum number of users who can be on call at the same time. Must be no greater than the number of layers. When omitted, the API default (`1`) applies. Value must be between 1 and 10.
         :param pulumi.Input[_builtins.str] name: A human-readable name for the new schedule.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] teams: A list of team ids associated with the schedule.
         :param pulumi.Input[_builtins.str] time_zone: The time zone in which the schedule is defined.
@@ -364,6 +404,7 @@ class OnCallSchedule(pulumi.CustomResource):
         __props__ = _OnCallScheduleState.__new__(_OnCallScheduleState)
 
         __props__.__dict__["layers"] = layers
+        __props__.__dict__["max_responders"] = max_responders
         __props__.__dict__["name"] = name
         __props__.__dict__["teams"] = teams
         __props__.__dict__["time_zone"] = time_zone
@@ -373,11 +414,13 @@ class OnCallSchedule(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             layers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OnCallScheduleLayerArgs', 'OnCallScheduleLayerArgsDict', 'outputs.OnCallScheduleLayer']]]]] = None,
+            max_responders: pulumi.Input[Optional[_builtins.int]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             teams: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             time_zone: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["layers"] = layers
+        __props__["maxResponders"] = max_responders
         __props__["name"] = name
         __props__["teams"] = teams
         __props__["timeZone"] = time_zone
@@ -390,6 +433,14 @@ class OnCallSchedule(pulumi.CustomResource):
         List of layers for the schedule.
         """
         return pulumi.get(self, "layers")
+
+    @_builtins.property
+    @pulumi.getter(name="maxResponders")
+    def max_responders(self) -> pulumi.Output[_builtins.int]:
+        """
+        The maximum number of users who can be on call at the same time. Must be no greater than the number of layers. When omitted, the API default (`1`) applies. Value must be between 1 and 10.
+        """
+        return pulumi.get(self, "max_responders")
 
     @_builtins.property
     @pulumi.getter

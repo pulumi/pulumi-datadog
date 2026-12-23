@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Provides a Datadog security findings automation ticket creation rule resource. This can be used to create and manage rules that automatically open tickets for matching security findings. Use the `SecurityFindingsTicketCreationRulesOrder` resource to manage the evaluation order of ticket creation rules.
+// Provides a Datadog security findings automation ticket creation rule resource. This can be used to create and manage rules that automatically open tickets for matching security findings. Use the `SecurityFindingsTicketCreationRulesOrder` resource to manage the evaluation order of ticket creation rules. The rule creates tickets only for findings detected after its creation; it doesn't create tickets for findings that existed before it. Tickets the rule already created stay attached to their findings when the resource is deleted. To stop a rule without deleting it, set `enabled` to `false`. An organization can have at most 1,000 ticket creation rules; creating more fails with a `422` error.
 //
 // ## Example Usage
 //
@@ -107,7 +107,7 @@ type SecurityFindingsTicketCreationRule struct {
 
 	// The action to take when the ticket creation rule matches a finding.
 	Action SecurityFindingsTicketCreationRuleActionOutput `pulumi:"action"`
-	// Whether the ticket creation rule is enabled. Defaults to `true`.
+	// Whether the ticket creation rule is enabled. Defaults to `true`. Defaults to `true`.
 	Enabled pulumi.BoolOutput `pulumi:"enabled"`
 	// The name of the ticket creation rule.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -156,7 +156,7 @@ func GetSecurityFindingsTicketCreationRule(ctx *pulumi.Context,
 type securityFindingsTicketCreationRuleState struct {
 	// The action to take when the ticket creation rule matches a finding.
 	Action *SecurityFindingsTicketCreationRuleAction `pulumi:"action"`
-	// Whether the ticket creation rule is enabled. Defaults to `true`.
+	// Whether the ticket creation rule is enabled. Defaults to `true`. Defaults to `true`.
 	Enabled *bool `pulumi:"enabled"`
 	// The name of the ticket creation rule.
 	Name *string `pulumi:"name"`
@@ -167,7 +167,7 @@ type securityFindingsTicketCreationRuleState struct {
 type SecurityFindingsTicketCreationRuleState struct {
 	// The action to take when the ticket creation rule matches a finding.
 	Action SecurityFindingsTicketCreationRuleActionPtrInput
-	// Whether the ticket creation rule is enabled. Defaults to `true`.
+	// Whether the ticket creation rule is enabled. Defaults to `true`. Defaults to `true`.
 	Enabled pulumi.BoolPtrInput
 	// The name of the ticket creation rule.
 	Name pulumi.StringPtrInput
@@ -188,7 +188,7 @@ func SecurityFindingsTicketCreationRuleExists(ctx *pulumi.Context,
 type securityFindingsTicketCreationRuleArgs struct {
 	// The action to take when the ticket creation rule matches a finding.
 	Action SecurityFindingsTicketCreationRuleAction `pulumi:"action"`
-	// Whether the ticket creation rule is enabled. Defaults to `true`.
+	// Whether the ticket creation rule is enabled. Defaults to `true`. Defaults to `true`.
 	Enabled *bool `pulumi:"enabled"`
 	// The name of the ticket creation rule.
 	Name string `pulumi:"name"`
@@ -200,7 +200,7 @@ type securityFindingsTicketCreationRuleArgs struct {
 type SecurityFindingsTicketCreationRuleArgs struct {
 	// The action to take when the ticket creation rule matches a finding.
 	Action SecurityFindingsTicketCreationRuleActionInput
-	// Whether the ticket creation rule is enabled. Defaults to `true`.
+	// Whether the ticket creation rule is enabled. Defaults to `true`. Defaults to `true`.
 	Enabled pulumi.BoolPtrInput
 	// The name of the ticket creation rule.
 	Name pulumi.StringInput
@@ -302,7 +302,7 @@ func (o SecurityFindingsTicketCreationRuleOutput) Action() SecurityFindingsTicke
 	}).(SecurityFindingsTicketCreationRuleActionOutput)
 }
 
-// Whether the ticket creation rule is enabled. Defaults to `true`.
+// Whether the ticket creation rule is enabled. Defaults to `true`. Defaults to `true`.
 func (o SecurityFindingsTicketCreationRuleOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *SecurityFindingsTicketCreationRule) pulumi.BoolOutput { return v.Enabled }).(pulumi.BoolOutput)
 }

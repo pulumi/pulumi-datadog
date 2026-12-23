@@ -31,7 +31,7 @@ class SecurityFindingsInboxRuleArgs:
         :param pulumi.Input['SecurityFindingsInboxRuleActionArgs'] action: The action to take when the inbox rule matches a finding.
         :param pulumi.Input[_builtins.str] name: The name of the inbox rule.
         :param pulumi.Input['SecurityFindingsInboxRuleRuleArgs'] rule: Defines the scope of findings to which the automation rule applies.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the inbox rule is enabled. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the inbox rule is enabled. Defaults to `true`. Defaults to `true`.
         """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "name", name)
@@ -79,7 +79,7 @@ class SecurityFindingsInboxRuleArgs:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the inbox rule is enabled. Defaults to `true`.
+        Whether the inbox rule is enabled. Defaults to `true`. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
@@ -99,7 +99,7 @@ class _SecurityFindingsInboxRuleState:
         Input properties used for looking up and filtering SecurityFindingsInboxRule resources.
 
         :param pulumi.Input['SecurityFindingsInboxRuleActionArgs'] action: The action to take when the inbox rule matches a finding.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the inbox rule is enabled. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the inbox rule is enabled. Defaults to `true`. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: The name of the inbox rule.
         :param pulumi.Input['SecurityFindingsInboxRuleRuleArgs'] rule: Defines the scope of findings to which the automation rule applies.
         """
@@ -128,7 +128,7 @@ class _SecurityFindingsInboxRuleState:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the inbox rule is enabled. Defaults to `true`.
+        Whether the inbox rule is enabled. Defaults to `true`. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
@@ -173,7 +173,7 @@ class SecurityFindingsInboxRule(pulumi.CustomResource):
                  rule: pulumi.Input[Optional[Union['SecurityFindingsInboxRuleRuleArgs', 'SecurityFindingsInboxRuleRuleArgsDict', 'outputs.SecurityFindingsInboxRuleRule']]] = None,
                  __props__=None):
         """
-        Provides a Datadog security findings automation inbox rule resource. This can be used to create and manage inbox rules that push matching security findings into the Security Inbox triage view. Use the `SecurityFindingsInboxRulesOrder` resource to manage the evaluation order of inbox rules.
+        Provides a Datadog security findings automation inbox rule resource. This can be used to create and manage inbox rules that push matching security findings into the Security Inbox triage view. Use the `SecurityFindingsInboxRulesOrder` resource to manage the evaluation order of inbox rules. The rule applies immediately to new findings; existing findings can take up to two hours to update. Deleting the resource removes the findings the rule added from the Security Inbox, unless another inbox rule matches them. To stop a rule without deleting it, set `enabled` to `false`. An organization can have at most 1,000 inbox rules; creating more fails with a `422` error.
 
         ## Example Usage
 
@@ -206,7 +206,7 @@ class SecurityFindingsInboxRule(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['SecurityFindingsInboxRuleActionArgs', 'SecurityFindingsInboxRuleActionArgsDict', 'outputs.SecurityFindingsInboxRuleAction']] action: The action to take when the inbox rule matches a finding.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the inbox rule is enabled. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the inbox rule is enabled. Defaults to `true`. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: The name of the inbox rule.
         :param pulumi.Input[Union['SecurityFindingsInboxRuleRuleArgs', 'SecurityFindingsInboxRuleRuleArgsDict', 'outputs.SecurityFindingsInboxRuleRule']] rule: Defines the scope of findings to which the automation rule applies.
         """
@@ -217,7 +217,7 @@ class SecurityFindingsInboxRule(pulumi.CustomResource):
                  args: SecurityFindingsInboxRuleArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Provides a Datadog security findings automation inbox rule resource. This can be used to create and manage inbox rules that push matching security findings into the Security Inbox triage view. Use the `SecurityFindingsInboxRulesOrder` resource to manage the evaluation order of inbox rules.
+        Provides a Datadog security findings automation inbox rule resource. This can be used to create and manage inbox rules that push matching security findings into the Security Inbox triage view. Use the `SecurityFindingsInboxRulesOrder` resource to manage the evaluation order of inbox rules. The rule applies immediately to new findings; existing findings can take up to two hours to update. Deleting the resource removes the findings the rule added from the Security Inbox, unless another inbox rule matches them. To stop a rule without deleting it, set `enabled` to `false`. An organization can have at most 1,000 inbox rules; creating more fails with a `422` error.
 
         ## Example Usage
 
@@ -307,7 +307,7 @@ class SecurityFindingsInboxRule(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['SecurityFindingsInboxRuleActionArgs', 'SecurityFindingsInboxRuleActionArgsDict', 'outputs.SecurityFindingsInboxRuleAction']] action: The action to take when the inbox rule matches a finding.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the inbox rule is enabled. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the inbox rule is enabled. Defaults to `true`. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: The name of the inbox rule.
         :param pulumi.Input[Union['SecurityFindingsInboxRuleRuleArgs', 'SecurityFindingsInboxRuleRuleArgsDict', 'outputs.SecurityFindingsInboxRuleRule']] rule: Defines the scope of findings to which the automation rule applies.
         """
@@ -347,7 +347,7 @@ class SecurityFindingsInboxRule(pulumi.CustomResource):
     @pulumi.getter
     def enabled(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the inbox rule is enabled. Defaults to `true`.
+        Whether the inbox rule is enabled. Defaults to `true`. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 

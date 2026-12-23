@@ -50,6 +50,14 @@ export interface GetOidcIntakeMappingResult {
      */
     readonly claimMatchers: outputs.GetOidcIntakeMappingClaimMatcher[];
     /**
+     * Time the configuration was created.
+     */
+    readonly createdAt: string;
+    /**
+     * UUID of the user who created the configuration.
+     */
+    readonly createdBy: string;
+    /**
      * The ID of this oidc*intake*mapping data source.
      */
     readonly id: string;
@@ -62,6 +70,14 @@ export interface GetOidcIntakeMappingResult {
      * UUID of the registered Custom OIDC provider.
      */
     readonly providerId: string;
+    /**
+     * Time the configuration was last updated.
+     */
+    readonly updatedAt: string;
+    /**
+     * UUID of the user who last updated the configuration.
+     */
+    readonly updatedBy: string;
 }
 /**
  * Use this data source to retrieve information about an existing Custom OIDC intake mapping for Datadog workload identity federation. This API is in preview.

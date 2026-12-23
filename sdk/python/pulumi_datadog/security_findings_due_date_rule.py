@@ -31,7 +31,7 @@ class SecurityFindingsDueDateRuleArgs:
         :param pulumi.Input['SecurityFindingsDueDateRuleActionArgs'] action: The action to take when the due date rule matches a finding.
         :param pulumi.Input[_builtins.str] name: The name of the due date rule.
         :param pulumi.Input['SecurityFindingsDueDateRuleRuleArgs'] rule: Defines the scope of findings to which the automation rule applies.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the due date rule is enabled. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the due date rule is enabled. Defaults to `true`. Defaults to `true`.
         """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "name", name)
@@ -79,7 +79,7 @@ class SecurityFindingsDueDateRuleArgs:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the due date rule is enabled. Defaults to `true`.
+        Whether the due date rule is enabled. Defaults to `true`. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
@@ -99,7 +99,7 @@ class _SecurityFindingsDueDateRuleState:
         Input properties used for looking up and filtering SecurityFindingsDueDateRule resources.
 
         :param pulumi.Input['SecurityFindingsDueDateRuleActionArgs'] action: The action to take when the due date rule matches a finding.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the due date rule is enabled. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the due date rule is enabled. Defaults to `true`. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: The name of the due date rule.
         :param pulumi.Input['SecurityFindingsDueDateRuleRuleArgs'] rule: Defines the scope of findings to which the automation rule applies.
         """
@@ -128,7 +128,7 @@ class _SecurityFindingsDueDateRuleState:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the due date rule is enabled. Defaults to `true`.
+        Whether the due date rule is enabled. Defaults to `true`. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
@@ -173,7 +173,7 @@ class SecurityFindingsDueDateRule(pulumi.CustomResource):
                  rule: pulumi.Input[Optional[Union['SecurityFindingsDueDateRuleRuleArgs', 'SecurityFindingsDueDateRuleRuleArgsDict', 'outputs.SecurityFindingsDueDateRuleRule']]] = None,
                  __props__=None):
         """
-        Provides a Datadog security findings automation due date rule resource. This can be used to create and manage due date rules that automatically assign remediation deadlines to matching security findings. Use the `SecurityFindingsDueDateRulesOrder` resource to manage the evaluation order of due date rules.
+        Provides a Datadog security findings automation due date rule resource. This can be used to create and manage due date rules that automatically assign remediation deadlines to matching security findings. Use the `SecurityFindingsDueDateRulesOrder` resource to manage the evaluation order of due date rules. The rule applies immediately to new findings; existing findings can take up to two hours to update. Deleting the resource removes the due dates the rule set, unless another due date rule matches them. To stop a rule without deleting it, set `enabled` to `false`. An organization can have at most 1,000 due date rules; creating more fails with a `422` error.
 
         ## Example Usage
 
@@ -220,7 +220,7 @@ class SecurityFindingsDueDateRule(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['SecurityFindingsDueDateRuleActionArgs', 'SecurityFindingsDueDateRuleActionArgsDict', 'outputs.SecurityFindingsDueDateRuleAction']] action: The action to take when the due date rule matches a finding.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the due date rule is enabled. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the due date rule is enabled. Defaults to `true`. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: The name of the due date rule.
         :param pulumi.Input[Union['SecurityFindingsDueDateRuleRuleArgs', 'SecurityFindingsDueDateRuleRuleArgsDict', 'outputs.SecurityFindingsDueDateRuleRule']] rule: Defines the scope of findings to which the automation rule applies.
         """
@@ -231,7 +231,7 @@ class SecurityFindingsDueDateRule(pulumi.CustomResource):
                  args: SecurityFindingsDueDateRuleArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Provides a Datadog security findings automation due date rule resource. This can be used to create and manage due date rules that automatically assign remediation deadlines to matching security findings. Use the `SecurityFindingsDueDateRulesOrder` resource to manage the evaluation order of due date rules.
+        Provides a Datadog security findings automation due date rule resource. This can be used to create and manage due date rules that automatically assign remediation deadlines to matching security findings. Use the `SecurityFindingsDueDateRulesOrder` resource to manage the evaluation order of due date rules. The rule applies immediately to new findings; existing findings can take up to two hours to update. Deleting the resource removes the due dates the rule set, unless another due date rule matches them. To stop a rule without deleting it, set `enabled` to `false`. An organization can have at most 1,000 due date rules; creating more fails with a `422` error.
 
         ## Example Usage
 
@@ -335,7 +335,7 @@ class SecurityFindingsDueDateRule(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['SecurityFindingsDueDateRuleActionArgs', 'SecurityFindingsDueDateRuleActionArgsDict', 'outputs.SecurityFindingsDueDateRuleAction']] action: The action to take when the due date rule matches a finding.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the due date rule is enabled. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the due date rule is enabled. Defaults to `true`. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: The name of the due date rule.
         :param pulumi.Input[Union['SecurityFindingsDueDateRuleRuleArgs', 'SecurityFindingsDueDateRuleRuleArgsDict', 'outputs.SecurityFindingsDueDateRuleRule']] rule: Defines the scope of findings to which the automation rule applies.
         """
@@ -375,7 +375,7 @@ class SecurityFindingsDueDateRule(pulumi.CustomResource):
     @pulumi.getter
     def enabled(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the due date rule is enabled. Defaults to `true`.
+        Whether the due date rule is enabled. Defaults to `true`. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 

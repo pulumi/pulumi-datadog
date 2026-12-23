@@ -66,6 +66,31 @@ import (
 //			if err != nil {
 //				return err
 //			}
+//			_, err = datadog.NewDowntimeSchedule(ctx, "downtime_schedule_run_as_example", &datadog.DowntimeScheduleArgs{
+//				Scope: pulumi.String("env:us9-prod7"),
+//				MonitorIdentifier: datadog.DowntimeScheduleMonitorIdentifierArgs{
+//					map[string][]string{
+//						"monitorTags": []string{
+//							"test:123",
+//						},
+//					},
+//				},
+//				OneTimeSchedule: datadog.DowntimeScheduleOneTimeScheduleArgs{
+//					map[string]string{
+//						"start": "2050-01-02T03:04:05Z",
+//					},
+//				},
+//				RunAs: datadog.DowntimeScheduleRunAArray{
+//					&datadog.DowntimeScheduleRunAArgs{
+//						Principals: pulumi.StringArray{
+//							pulumi.String("user:00000000-0000-0000-0000-000000000000"),
+//						},
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
 //			return nil
 //		})
 //	}
@@ -95,6 +120,8 @@ type DowntimeSchedule struct {
 	NotifyEndTypes    pulumi.StringArrayOutput                   `pulumi:"notifyEndTypes"`
 	OneTimeSchedule   DowntimeScheduleOneTimeSchedulePtrOutput   `pulumi:"oneTimeSchedule"`
 	RecurringSchedule DowntimeScheduleRecurringSchedulePtrOutput `pulumi:"recurringSchedule"`
+	// The user the downtime runs as. Defaults to the user who creates or last updates the downtime. Only available to organizations in the `downtimes-dac-preview` preview; other organizations get a 400 error. Only service accounts can set a user other than themselves.
+	RunAs DowntimeScheduleRunAArrayOutput `pulumi:"runAs"`
 	// The scope to which the downtime applies. Must follow the [common search syntax](https://docs.datadoghq.com/logs/explorer/search_syntax/).
 	Scope pulumi.StringOutput `pulumi:"scope"`
 }
@@ -148,6 +175,8 @@ type downtimeScheduleState struct {
 	NotifyEndTypes    []string                           `pulumi:"notifyEndTypes"`
 	OneTimeSchedule   *DowntimeScheduleOneTimeSchedule   `pulumi:"oneTimeSchedule"`
 	RecurringSchedule *DowntimeScheduleRecurringSchedule `pulumi:"recurringSchedule"`
+	// The user the downtime runs as. Defaults to the user who creates or last updates the downtime. Only available to organizations in the `downtimes-dac-preview` preview; other organizations get a 400 error. Only service accounts can set a user other than themselves.
+	RunAs []DowntimeScheduleRunA `pulumi:"runAs"`
 	// The scope to which the downtime applies. Must follow the [common search syntax](https://docs.datadoghq.com/logs/explorer/search_syntax/).
 	Scope *string `pulumi:"scope"`
 }
@@ -166,6 +195,8 @@ type DowntimeScheduleState struct {
 	NotifyEndTypes    pulumi.StringArrayInput
 	OneTimeSchedule   DowntimeScheduleOneTimeSchedulePtrInput
 	RecurringSchedule DowntimeScheduleRecurringSchedulePtrInput
+	// The user the downtime runs as. Defaults to the user who creates or last updates the downtime. Only available to organizations in the `downtimes-dac-preview` preview; other organizations get a 400 error. Only service accounts can set a user other than themselves.
+	RunAs DowntimeScheduleRunAArrayInput
 	// The scope to which the downtime applies. Must follow the [common search syntax](https://docs.datadoghq.com/logs/explorer/search_syntax/).
 	Scope pulumi.StringPtrInput
 }
@@ -194,6 +225,8 @@ type downtimeScheduleArgs struct {
 	NotifyEndTypes    []string                           `pulumi:"notifyEndTypes"`
 	OneTimeSchedule   *DowntimeScheduleOneTimeSchedule   `pulumi:"oneTimeSchedule"`
 	RecurringSchedule *DowntimeScheduleRecurringSchedule `pulumi:"recurringSchedule"`
+	// The user the downtime runs as. Defaults to the user who creates or last updates the downtime. Only available to organizations in the `downtimes-dac-preview` preview; other organizations get a 400 error. Only service accounts can set a user other than themselves.
+	RunAs []DowntimeScheduleRunA `pulumi:"runAs"`
 	// The scope to which the downtime applies. Must follow the [common search syntax](https://docs.datadoghq.com/logs/explorer/search_syntax/).
 	Scope string `pulumi:"scope"`
 }
@@ -213,6 +246,8 @@ type DowntimeScheduleArgs struct {
 	NotifyEndTypes    pulumi.StringArrayInput
 	OneTimeSchedule   DowntimeScheduleOneTimeSchedulePtrInput
 	RecurringSchedule DowntimeScheduleRecurringSchedulePtrInput
+	// The user the downtime runs as. Defaults to the user who creates or last updates the downtime. Only available to organizations in the `downtimes-dac-preview` preview; other organizations get a 400 error. Only service accounts can set a user other than themselves.
+	RunAs DowntimeScheduleRunAArrayInput
 	// The scope to which the downtime applies. Must follow the [common search syntax](https://docs.datadoghq.com/logs/explorer/search_syntax/).
 	Scope pulumi.StringInput
 }
@@ -339,6 +374,11 @@ func (o DowntimeScheduleOutput) OneTimeSchedule() DowntimeScheduleOneTimeSchedul
 
 func (o DowntimeScheduleOutput) RecurringSchedule() DowntimeScheduleRecurringSchedulePtrOutput {
 	return o.ApplyT(func(v *DowntimeSchedule) DowntimeScheduleRecurringSchedulePtrOutput { return v.RecurringSchedule }).(DowntimeScheduleRecurringSchedulePtrOutput)
+}
+
+// The user the downtime runs as. Defaults to the user who creates or last updates the downtime. Only available to organizations in the `downtimes-dac-preview` preview; other organizations get a 400 error. Only service accounts can set a user other than themselves.
+func (o DowntimeScheduleOutput) RunAs() DowntimeScheduleRunAArrayOutput {
+	return o.ApplyT(func(v *DowntimeSchedule) DowntimeScheduleRunAArrayOutput { return v.RunAs }).(DowntimeScheduleRunAArrayOutput)
 }
 
 // The scope to which the downtime applies. Must follow the [common search syntax](https://docs.datadoghq.com/logs/explorer/search_syntax/).

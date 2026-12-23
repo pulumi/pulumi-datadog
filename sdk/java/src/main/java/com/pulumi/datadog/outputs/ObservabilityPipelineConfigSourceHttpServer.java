@@ -36,7 +36,7 @@ public final class ObservabilityPipelineConfigSourceHttpServer {
      */
     private @Nullable String passwordKey;
     /**
-     * @return Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+     * @return Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verifyCertificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
      * 
      */
     private @Nullable ObservabilityPipelineConfigSourceHttpServerTls tls;
@@ -81,7 +81,7 @@ public final class ObservabilityPipelineConfigSourceHttpServer {
         return Optional.ofNullable(this.passwordKey);
     }
     /**
-     * @return Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+     * @return Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verifyCertificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
      * 
      */
     public Optional<ObservabilityPipelineConfigSourceHttpServerTls> tls() {

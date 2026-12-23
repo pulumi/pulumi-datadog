@@ -122,6 +122,14 @@ namespace Pulumi.Datadog
         /// </summary>
         public readonly ImmutableArray<string> Audiences;
         /// <summary>
+        /// Time the configuration was created.
+        /// </summary>
+        public readonly string CreatedAt;
+        /// <summary>
+        /// UUID of the user who created the configuration.
+        /// </summary>
+        public readonly string CreatedBy;
+        /// <summary>
         /// How the signing keys are discovered.
         /// </summary>
         public readonly string DiscoveryType;
@@ -157,10 +165,22 @@ namespace Pulumi.Datadog
         /// Claim matchers required for every token from this provider, in addition to the persona mapping matchers. Shared issuers can require an exact tenant claim.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetOidcProviderRequiredClaimResult> RequiredClaims;
+        /// <summary>
+        /// Time the configuration was last updated.
+        /// </summary>
+        public readonly string UpdatedAt;
+        /// <summary>
+        /// UUID of the user who last updated the configuration.
+        /// </summary>
+        public readonly string UpdatedBy;
 
         [OutputConstructor]
         private GetOidcProviderResult(
             ImmutableArray<string> audiences,
+
+            string createdAt,
+
+            string createdBy,
 
             string discoveryType,
 
@@ -178,9 +198,15 @@ namespace Pulumi.Datadog
 
             string providerName,
 
-            ImmutableArray<Outputs.GetOidcProviderRequiredClaimResult> requiredClaims)
+            ImmutableArray<Outputs.GetOidcProviderRequiredClaimResult> requiredClaims,
+
+            string updatedAt,
+
+            string updatedBy)
         {
             Audiences = audiences;
+            CreatedAt = createdAt;
+            CreatedBy = createdBy;
             DiscoveryType = discoveryType;
             Id = id;
             IdentityClaimName = identityClaimName;
@@ -190,6 +216,8 @@ namespace Pulumi.Datadog
             OrgUuidSource = orgUuidSource;
             ProviderName = providerName;
             RequiredClaims = requiredClaims;
+            UpdatedAt = updatedAt;
+            UpdatedBy = updatedBy;
         }
     }
 }

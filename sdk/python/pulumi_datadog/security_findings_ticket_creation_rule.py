@@ -31,7 +31,7 @@ class SecurityFindingsTicketCreationRuleArgs:
         :param pulumi.Input['SecurityFindingsTicketCreationRuleActionArgs'] action: The action to take when the ticket creation rule matches a finding.
         :param pulumi.Input[_builtins.str] name: The name of the ticket creation rule.
         :param pulumi.Input['SecurityFindingsTicketCreationRuleRuleArgs'] rule: Defines the scope of findings to which the automation rule applies.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the ticket creation rule is enabled. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the ticket creation rule is enabled. Defaults to `true`. Defaults to `true`.
         """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "name", name)
@@ -79,7 +79,7 @@ class SecurityFindingsTicketCreationRuleArgs:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the ticket creation rule is enabled. Defaults to `true`.
+        Whether the ticket creation rule is enabled. Defaults to `true`. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
@@ -99,7 +99,7 @@ class _SecurityFindingsTicketCreationRuleState:
         Input properties used for looking up and filtering SecurityFindingsTicketCreationRule resources.
 
         :param pulumi.Input['SecurityFindingsTicketCreationRuleActionArgs'] action: The action to take when the ticket creation rule matches a finding.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the ticket creation rule is enabled. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the ticket creation rule is enabled. Defaults to `true`. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: The name of the ticket creation rule.
         :param pulumi.Input['SecurityFindingsTicketCreationRuleRuleArgs'] rule: Defines the scope of findings to which the automation rule applies.
         """
@@ -128,7 +128,7 @@ class _SecurityFindingsTicketCreationRuleState:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the ticket creation rule is enabled. Defaults to `true`.
+        Whether the ticket creation rule is enabled. Defaults to `true`. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
@@ -173,7 +173,7 @@ class SecurityFindingsTicketCreationRule(pulumi.CustomResource):
                  rule: pulumi.Input[Optional[Union['SecurityFindingsTicketCreationRuleRuleArgs', 'SecurityFindingsTicketCreationRuleRuleArgsDict', 'outputs.SecurityFindingsTicketCreationRuleRule']]] = None,
                  __props__=None):
         """
-        Provides a Datadog security findings automation ticket creation rule resource. This can be used to create and manage rules that automatically open tickets for matching security findings. Use the `SecurityFindingsTicketCreationRulesOrder` resource to manage the evaluation order of ticket creation rules.
+        Provides a Datadog security findings automation ticket creation rule resource. This can be used to create and manage rules that automatically open tickets for matching security findings. Use the `SecurityFindingsTicketCreationRulesOrder` resource to manage the evaluation order of ticket creation rules. The rule creates tickets only for findings detected after its creation; it doesn't create tickets for findings that existed before it. Tickets the rule already created stay attached to their findings when the resource is deleted. To stop a rule without deleting it, set `enabled` to `false`. An organization can have at most 1,000 ticket creation rules; creating more fails with a `422` error.
 
         ## Example Usage
 
@@ -229,7 +229,7 @@ class SecurityFindingsTicketCreationRule(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['SecurityFindingsTicketCreationRuleActionArgs', 'SecurityFindingsTicketCreationRuleActionArgsDict', 'outputs.SecurityFindingsTicketCreationRuleAction']] action: The action to take when the ticket creation rule matches a finding.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the ticket creation rule is enabled. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the ticket creation rule is enabled. Defaults to `true`. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: The name of the ticket creation rule.
         :param pulumi.Input[Union['SecurityFindingsTicketCreationRuleRuleArgs', 'SecurityFindingsTicketCreationRuleRuleArgsDict', 'outputs.SecurityFindingsTicketCreationRuleRule']] rule: Defines the scope of findings to which the automation rule applies.
         """
@@ -240,7 +240,7 @@ class SecurityFindingsTicketCreationRule(pulumi.CustomResource):
                  args: SecurityFindingsTicketCreationRuleArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Provides a Datadog security findings automation ticket creation rule resource. This can be used to create and manage rules that automatically open tickets for matching security findings. Use the `SecurityFindingsTicketCreationRulesOrder` resource to manage the evaluation order of ticket creation rules.
+        Provides a Datadog security findings automation ticket creation rule resource. This can be used to create and manage rules that automatically open tickets for matching security findings. Use the `SecurityFindingsTicketCreationRulesOrder` resource to manage the evaluation order of ticket creation rules. The rule creates tickets only for findings detected after its creation; it doesn't create tickets for findings that existed before it. Tickets the rule already created stay attached to their findings when the resource is deleted. To stop a rule without deleting it, set `enabled` to `false`. An organization can have at most 1,000 ticket creation rules; creating more fails with a `422` error.
 
         ## Example Usage
 
@@ -353,7 +353,7 @@ class SecurityFindingsTicketCreationRule(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['SecurityFindingsTicketCreationRuleActionArgs', 'SecurityFindingsTicketCreationRuleActionArgsDict', 'outputs.SecurityFindingsTicketCreationRuleAction']] action: The action to take when the ticket creation rule matches a finding.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the ticket creation rule is enabled. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the ticket creation rule is enabled. Defaults to `true`. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: The name of the ticket creation rule.
         :param pulumi.Input[Union['SecurityFindingsTicketCreationRuleRuleArgs', 'SecurityFindingsTicketCreationRuleRuleArgsDict', 'outputs.SecurityFindingsTicketCreationRuleRule']] rule: Defines the scope of findings to which the automation rule applies.
         """
@@ -393,7 +393,7 @@ class SecurityFindingsTicketCreationRule(pulumi.CustomResource):
     @pulumi.getter
     def enabled(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the ticket creation rule is enabled. Defaults to `true`.
+        Whether the ticket creation rule is enabled. Defaults to `true`. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 

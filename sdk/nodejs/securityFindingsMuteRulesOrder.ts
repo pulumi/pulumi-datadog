@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * Provides a resource that manages the evaluation order of mute rules for the security findings in an organization. The `ruleIds` list must contain every mute rule ID; mute rules created outside Terraform appear as drift. **Note:** the mute rule order is a single, organization-wide setting, so only one resource of this type should be declared per organization.
+ * Provides a resource that manages the evaluation order of mute rules for the security findings in an organization. Datadog checks each finding against the mute rules in this order and applies only the first rule that matches. The `ruleIds` list must contain every mute rule ID exactly once: a missing, unknown, or duplicated ID fails the request with a `422` error and the order doesn't change. Datadog adds rules created later to the end of the order, so mute rules created outside Terraform appear as drift. **Note:** the mute rule order is a single, organization-wide setting, so only one resource of this type should be declared per organization.
  *
  * ## Example Usage
  *
@@ -73,7 +73,7 @@ export class SecurityFindingsMuteRulesOrder extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The ordered list of all mute rule IDs. The order of IDs in this attribute defines the evaluation order of the mute rules.
+     * The ordered list of all mute rule IDs. The first ID is evaluated first. Every mute rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
      */
     declare public readonly ruleIds: pulumi.Output<string[]>;
 
@@ -117,7 +117,7 @@ export interface SecurityFindingsMuteRulesOrderState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The ordered list of all mute rule IDs. The order of IDs in this attribute defines the evaluation order of the mute rules.
+     * The ordered list of all mute rule IDs. The first ID is evaluated first. Every mute rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
      */
     ruleIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
@@ -131,7 +131,7 @@ export interface SecurityFindingsMuteRulesOrderArgs {
      */
     name: pulumi.Input<string>;
     /**
-     * The ordered list of all mute rule IDs. The order of IDs in this attribute defines the evaluation order of the mute rules.
+     * The ordered list of all mute rule IDs. The first ID is evaluated first. Every mute rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn't change.
      */
     ruleIds: pulumi.Input<pulumi.Input<string>[]>;
 }

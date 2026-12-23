@@ -126,6 +126,14 @@ namespace Pulumi.Datadog
         /// </summary>
         public readonly ImmutableArray<Outputs.GetOidcIntakeMappingClaimMatcherResult> ClaimMatchers;
         /// <summary>
+        /// Time the configuration was created.
+        /// </summary>
+        public readonly string CreatedAt;
+        /// <summary>
+        /// UUID of the user who created the configuration.
+        /// </summary>
+        public readonly string CreatedBy;
+        /// <summary>
         /// The ID of this oidc*intake*mapping data source.
         /// </summary>
         public readonly string Id;
@@ -138,6 +146,14 @@ namespace Pulumi.Datadog
         /// UUID of the registered Custom OIDC provider.
         /// </summary>
         public readonly string ProviderId;
+        /// <summary>
+        /// Time the configuration was last updated.
+        /// </summary>
+        public readonly string UpdatedAt;
+        /// <summary>
+        /// UUID of the user who last updated the configuration.
+        /// </summary>
+        public readonly string UpdatedBy;
 
         [OutputConstructor]
         private GetOidcIntakeMappingResult(
@@ -145,17 +161,29 @@ namespace Pulumi.Datadog
 
             ImmutableArray<Outputs.GetOidcIntakeMappingClaimMatcherResult> claimMatchers,
 
+            string createdAt,
+
+            string createdBy,
+
             string id,
 
             string identityPattern,
 
-            string providerId)
+            string providerId,
+
+            string updatedAt,
+
+            string updatedBy)
         {
             Capabilities = capabilities;
             ClaimMatchers = claimMatchers;
+            CreatedAt = createdAt;
+            CreatedBy = createdBy;
             Id = id;
             IdentityPattern = identityPattern;
             ProviderId = providerId;
+            UpdatedAt = updatedAt;
+            UpdatedBy = updatedBy;
         }
     }
 }

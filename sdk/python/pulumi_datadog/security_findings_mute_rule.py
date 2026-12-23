@@ -31,7 +31,7 @@ class SecurityFindingsMuteRuleArgs:
         :param pulumi.Input['SecurityFindingsMuteRuleActionArgs'] action: The action to take when the mute rule matches a finding.
         :param pulumi.Input[_builtins.str] name: The name of the mute rule.
         :param pulumi.Input['SecurityFindingsMuteRuleRuleArgs'] rule: Defines the scope of findings to which the automation rule applies.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the mute rule is enabled. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the mute rule is enabled. Defaults to `true`. Defaults to `true`.
         """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "name", name)
@@ -79,7 +79,7 @@ class SecurityFindingsMuteRuleArgs:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the mute rule is enabled. Defaults to `true`.
+        Whether the mute rule is enabled. Defaults to `true`. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
@@ -99,7 +99,7 @@ class _SecurityFindingsMuteRuleState:
         Input properties used for looking up and filtering SecurityFindingsMuteRule resources.
 
         :param pulumi.Input['SecurityFindingsMuteRuleActionArgs'] action: The action to take when the mute rule matches a finding.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the mute rule is enabled. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the mute rule is enabled. Defaults to `true`. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: The name of the mute rule.
         :param pulumi.Input['SecurityFindingsMuteRuleRuleArgs'] rule: Defines the scope of findings to which the automation rule applies.
         """
@@ -128,7 +128,7 @@ class _SecurityFindingsMuteRuleState:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the mute rule is enabled. Defaults to `true`.
+        Whether the mute rule is enabled. Defaults to `true`. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
@@ -173,7 +173,7 @@ class SecurityFindingsMuteRule(pulumi.CustomResource):
                  rule: pulumi.Input[Optional[Union['SecurityFindingsMuteRuleRuleArgs', 'SecurityFindingsMuteRuleRuleArgsDict', 'outputs.SecurityFindingsMuteRuleRule']]] = None,
                  __props__=None):
         """
-        Provides a Datadog security findings automation mute rule resource. This can be used to create and manage mute rules that automatically suppress matching security findings. Use the `SecurityFindingsMuteRulesOrder` resource to manage the evaluation order of mute rules.
+        Provides a Datadog security findings automation mute rule resource. This can be used to create and manage mute rules that automatically suppress matching security findings. Use the `SecurityFindingsMuteRulesOrder` resource to manage the evaluation order of mute rules. The rule applies immediately to new findings; existing findings can take up to two hours to update. Mute rules don't change manually muted findings. Deleting the resource unmutes the findings the rule muted, unless another mute rule matches them; manually muted findings stay muted. To stop a rule without deleting it, set `enabled` to `false`. An organization can have at most 1,000 mute rules; creating more fails with a `422` error.
 
         ## Example Usage
 
@@ -208,7 +208,7 @@ class SecurityFindingsMuteRule(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['SecurityFindingsMuteRuleActionArgs', 'SecurityFindingsMuteRuleActionArgsDict', 'outputs.SecurityFindingsMuteRuleAction']] action: The action to take when the mute rule matches a finding.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the mute rule is enabled. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the mute rule is enabled. Defaults to `true`. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: The name of the mute rule.
         :param pulumi.Input[Union['SecurityFindingsMuteRuleRuleArgs', 'SecurityFindingsMuteRuleRuleArgsDict', 'outputs.SecurityFindingsMuteRuleRule']] rule: Defines the scope of findings to which the automation rule applies.
         """
@@ -219,7 +219,7 @@ class SecurityFindingsMuteRule(pulumi.CustomResource):
                  args: SecurityFindingsMuteRuleArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Provides a Datadog security findings automation mute rule resource. This can be used to create and manage mute rules that automatically suppress matching security findings. Use the `SecurityFindingsMuteRulesOrder` resource to manage the evaluation order of mute rules.
+        Provides a Datadog security findings automation mute rule resource. This can be used to create and manage mute rules that automatically suppress matching security findings. Use the `SecurityFindingsMuteRulesOrder` resource to manage the evaluation order of mute rules. The rule applies immediately to new findings; existing findings can take up to two hours to update. Mute rules don't change manually muted findings. Deleting the resource unmutes the findings the rule muted, unless another mute rule matches them; manually muted findings stay muted. To stop a rule without deleting it, set `enabled` to `false`. An organization can have at most 1,000 mute rules; creating more fails with a `422` error.
 
         ## Example Usage
 
@@ -311,7 +311,7 @@ class SecurityFindingsMuteRule(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['SecurityFindingsMuteRuleActionArgs', 'SecurityFindingsMuteRuleActionArgsDict', 'outputs.SecurityFindingsMuteRuleAction']] action: The action to take when the mute rule matches a finding.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the mute rule is enabled. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the mute rule is enabled. Defaults to `true`. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: The name of the mute rule.
         :param pulumi.Input[Union['SecurityFindingsMuteRuleRuleArgs', 'SecurityFindingsMuteRuleRuleArgsDict', 'outputs.SecurityFindingsMuteRuleRule']] rule: Defines the scope of findings to which the automation rule applies.
         """
@@ -351,7 +351,7 @@ class SecurityFindingsMuteRule(pulumi.CustomResource):
     @pulumi.getter
     def enabled(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the mute rule is enabled. Defaults to `true`.
+        Whether the mute rule is enabled. Defaults to `true`. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 

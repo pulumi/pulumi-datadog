@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Provides a Datadog security findings automation mute rule resource. This can be used to create and manage mute rules that automatically suppress matching security findings. Use the `SecurityFindingsMuteRulesOrder` resource to manage the evaluation order of mute rules.
+// Provides a Datadog security findings automation mute rule resource. This can be used to create and manage mute rules that automatically suppress matching security findings. Use the `SecurityFindingsMuteRulesOrder` resource to manage the evaluation order of mute rules. The rule applies immediately to new findings; existing findings can take up to two hours to update. Mute rules don't change manually muted findings. Deleting the resource unmutes the findings the rule muted, unless another mute rule matches them; manually muted findings stay muted. To stop a rule without deleting it, set `enabled` to `false`. An organization can have at most 1,000 mute rules; creating more fails with a `422` error.
 //
 // ## Example Usage
 //
@@ -65,7 +65,7 @@ type SecurityFindingsMuteRule struct {
 
 	// The action to take when the mute rule matches a finding.
 	Action SecurityFindingsMuteRuleActionOutput `pulumi:"action"`
-	// Whether the mute rule is enabled. Defaults to `true`.
+	// Whether the mute rule is enabled. Defaults to `true`. Defaults to `true`.
 	Enabled pulumi.BoolOutput `pulumi:"enabled"`
 	// The name of the mute rule.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -114,7 +114,7 @@ func GetSecurityFindingsMuteRule(ctx *pulumi.Context,
 type securityFindingsMuteRuleState struct {
 	// The action to take when the mute rule matches a finding.
 	Action *SecurityFindingsMuteRuleAction `pulumi:"action"`
-	// Whether the mute rule is enabled. Defaults to `true`.
+	// Whether the mute rule is enabled. Defaults to `true`. Defaults to `true`.
 	Enabled *bool `pulumi:"enabled"`
 	// The name of the mute rule.
 	Name *string `pulumi:"name"`
@@ -125,7 +125,7 @@ type securityFindingsMuteRuleState struct {
 type SecurityFindingsMuteRuleState struct {
 	// The action to take when the mute rule matches a finding.
 	Action SecurityFindingsMuteRuleActionPtrInput
-	// Whether the mute rule is enabled. Defaults to `true`.
+	// Whether the mute rule is enabled. Defaults to `true`. Defaults to `true`.
 	Enabled pulumi.BoolPtrInput
 	// The name of the mute rule.
 	Name pulumi.StringPtrInput
@@ -146,7 +146,7 @@ func SecurityFindingsMuteRuleExists(ctx *pulumi.Context,
 type securityFindingsMuteRuleArgs struct {
 	// The action to take when the mute rule matches a finding.
 	Action SecurityFindingsMuteRuleAction `pulumi:"action"`
-	// Whether the mute rule is enabled. Defaults to `true`.
+	// Whether the mute rule is enabled. Defaults to `true`. Defaults to `true`.
 	Enabled *bool `pulumi:"enabled"`
 	// The name of the mute rule.
 	Name string `pulumi:"name"`
@@ -158,7 +158,7 @@ type securityFindingsMuteRuleArgs struct {
 type SecurityFindingsMuteRuleArgs struct {
 	// The action to take when the mute rule matches a finding.
 	Action SecurityFindingsMuteRuleActionInput
-	// Whether the mute rule is enabled. Defaults to `true`.
+	// Whether the mute rule is enabled. Defaults to `true`. Defaults to `true`.
 	Enabled pulumi.BoolPtrInput
 	// The name of the mute rule.
 	Name pulumi.StringInput
@@ -258,7 +258,7 @@ func (o SecurityFindingsMuteRuleOutput) Action() SecurityFindingsMuteRuleActionO
 	return o.ApplyT(func(v *SecurityFindingsMuteRule) SecurityFindingsMuteRuleActionOutput { return v.Action }).(SecurityFindingsMuteRuleActionOutput)
 }
 
-// Whether the mute rule is enabled. Defaults to `true`.
+// Whether the mute rule is enabled. Defaults to `true`. Defaults to `true`.
 func (o SecurityFindingsMuteRuleOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *SecurityFindingsMuteRule) pulumi.BoolOutput { return v.Enabled }).(pulumi.BoolOutput)
 }

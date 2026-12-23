@@ -16,7 +16,7 @@ namespace Pulumi.Datadog.Inputs
         private InputList<Inputs.SecurityFindingsDueDateRuleActionDueDaysPerSeverityGetArgs>? _dueDaysPerSeverities;
 
         /// <summary>
-        /// A list of severity-to-due-date mappings. Each severity may appear at most once.
+        /// A list of severity-to-due-date mappings. Each severity may appear at most once. The rule only matches findings whose severity is listed here.
         /// </summary>
         public InputList<Inputs.SecurityFindingsDueDateRuleActionDueDaysPerSeverityGetArgs> DueDaysPerSeverities
         {

@@ -54,6 +54,14 @@ export interface GetOidcIdentityMappingResult {
      */
     readonly claimMatchers: outputs.GetOidcIdentityMappingClaimMatcher[];
     /**
+     * Time the configuration was created.
+     */
+    readonly createdAt: string;
+    /**
+     * UUID of the user who created the configuration.
+     */
+    readonly createdBy: string;
+    /**
      * The ID of this oidc*identity*mapping data source.
      */
     readonly id: string;

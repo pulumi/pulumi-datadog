@@ -12,6 +12,7 @@ import com.pulumi.datadog.Utilities;
 import com.pulumi.datadog.inputs.MonitorNotificationRuleState;
 import com.pulumi.datadog.outputs.MonitorNotificationRuleBundleConfig;
 import com.pulumi.datadog.outputs.MonitorNotificationRuleConditionalRecipients;
+import com.pulumi.datadog.outputs.MonitorNotificationRuleDynamicRecipients;
 import com.pulumi.datadog.outputs.MonitorNotificationRuleFilter;
 import com.pulumi.datadog.outputs.MonitorNotificationRuleRuleOptions;
 import java.lang.String;
@@ -33,6 +34,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.datadog.MonitorNotificationRule;
  * import com.pulumi.datadog.MonitorNotificationRuleArgs;
+ * import com.pulumi.datadog.inputs.MonitorNotificationRuleDynamicRecipientsArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -77,6 +79,21 @@ import javax.annotation.Nullable;
  *                 .build())
  *             .build());
  * 
+ *         // Route alerts to the owners of the team tagged on the alert, over Slack and email only.
+ *         var teamOwnerNotificationRule = new MonitorNotificationRule("teamOwnerNotificationRule", MonitorNotificationRuleArgs.builder()
+ *             .name("Route alerts to the owning team")
+ *             .filter(com.pulumi.datadog.inputs.MonitorNotificationRuleFilterArgs.builder()
+ *                 .tags("env:prod")
+ *                 .build())
+ *             .dynamicRecipients(MonitorNotificationRuleDynamicRecipientsArgs.builder()
+ *                 .type("team")
+ *                 .fallback_recipients(Arrays.asList("slack-sre"))
+ *                 .channel_types(Arrays.asList(                
+ *                     "slack",
+ *                     "email"))
+ *                 .build())
+ *             .build());
+ * 
  *     }
  * }
  * }
@@ -108,18 +125,32 @@ public class MonitorNotificationRule extends com.pulumi.resources.CustomResource
         return Codegen.optional(this.bundleConfig);
     }
     /**
-     * Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients`.
+     * Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients` or `dynamicRecipients`.
      * 
      */
     @Export(name="conditionalRecipients", refs={MonitorNotificationRuleConditionalRecipients.class}, tree="[0]")
     private Output</* @Nullable */ MonitorNotificationRuleConditionalRecipients> conditionalRecipients;
 
     /**
-     * @return Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients`.
+     * @return Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients` or `dynamicRecipients`.
      * 
      */
     public Output<Optional<MonitorNotificationRuleConditionalRecipients>> conditionalRecipients() {
         return Codegen.optional(this.conditionalRecipients);
+    }
+    /**
+     * Use dynamic recipients to route notifications to the owners of the team or service tagged on the monitor alert, instead of a fixed list of recipients. Cannot be used with `recipients` or `conditionalRecipients`, or with an enabled `bundleConfig`.
+     * 
+     */
+    @Export(name="dynamicRecipients", refs={MonitorNotificationRuleDynamicRecipients.class}, tree="[0]")
+    private Output</* @Nullable */ MonitorNotificationRuleDynamicRecipients> dynamicRecipients;
+
+    /**
+     * @return Use dynamic recipients to route notifications to the owners of the team or service tagged on the monitor alert, instead of a fixed list of recipients. Cannot be used with `recipients` or `conditionalRecipients`, or with an enabled `bundleConfig`.
+     * 
+     */
+    public Output<Optional<MonitorNotificationRuleDynamicRecipients>> dynamicRecipients() {
+        return Codegen.optional(this.dynamicRecipients);
     }
     /**
      * Specifies the matching criteria for monitor notifications.
@@ -150,14 +181,14 @@ public class MonitorNotificationRule extends com.pulumi.resources.CustomResource
         return this.name;
     }
     /**
-     * List of recipients to notify. Cannot be used with `conditionalRecipients`.
+     * List of recipients to notify. Cannot be used with `conditionalRecipients` or `dynamicRecipients`.
      * 
      */
     @Export(name="recipients", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> recipients;
 
     /**
-     * @return List of recipients to notify. Cannot be used with `conditionalRecipients`.
+     * @return List of recipients to notify. Cannot be used with `conditionalRecipients` or `dynamicRecipients`.
      * 
      */
     public Output<Optional<List<String>>> recipients() {

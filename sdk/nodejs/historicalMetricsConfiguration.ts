@@ -67,6 +67,10 @@ export class HistoricalMetricsConfiguration extends pulumi.CustomResource {
     }
 
     /**
+     * Timestamp when historical metrics ingestion was enabled for the metric.
+     */
+    declare public /*out*/ readonly createdAt: pulumi.Output<string>;
+    /**
      * Caller-assigned name sent as the create ID. Changing this value replaces the resource. After import, configure the canonical API ID as the name to avoid replacement. String length must be at least 1.
      */
     declare public readonly name: pulumi.Output<string>;
@@ -84,6 +88,7 @@ export class HistoricalMetricsConfiguration extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as HistoricalMetricsConfigurationState | undefined;
+            resourceInputs["createdAt"] = state?.createdAt;
             resourceInputs["name"] = state?.name;
         } else {
             const args = argsOrState as HistoricalMetricsConfigurationArgs | undefined;
@@ -91,6 +96,7 @@ export class HistoricalMetricsConfiguration extends pulumi.CustomResource {
                 throw new Error("Missing required property 'name'");
             }
             resourceInputs["name"] = args?.name;
+            resourceInputs["createdAt"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(HistoricalMetricsConfiguration.__pulumiType, name, resourceInputs, opts);
@@ -101,6 +107,10 @@ export class HistoricalMetricsConfiguration extends pulumi.CustomResource {
  * Input properties used for looking up and filtering HistoricalMetricsConfiguration resources.
  */
 export interface HistoricalMetricsConfigurationState {
+    /**
+     * Timestamp when historical metrics ingestion was enabled for the metric.
+     */
+    createdAt?: pulumi.Input<string | undefined>;
     /**
      * Caller-assigned name sent as the create ID. Changing this value replaces the resource. After import, configure the canonical API ID as the name to avoid replacement. String length must be at least 1.
      */

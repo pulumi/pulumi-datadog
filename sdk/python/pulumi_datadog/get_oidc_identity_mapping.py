@@ -27,7 +27,7 @@ class GetOidcIdentityMappingResult:
     """
     A collection of values returned by getOidcIdentityMapping.
     """
-    def __init__(__self__, account_identifier=None, account_uuid=None, claim_matchers=None, id=None, identity_pattern=None, provider_id=None):
+    def __init__(__self__, account_identifier=None, account_uuid=None, claim_matchers=None, created_at=None, created_by=None, id=None, identity_pattern=None, provider_id=None):
         if account_identifier and not isinstance(account_identifier, str):
             raise TypeError("Expected argument 'account_identifier' to be a str")
         pulumi.set(__self__, "account_identifier", account_identifier)
@@ -37,6 +37,12 @@ class GetOidcIdentityMappingResult:
         if claim_matchers and not isinstance(claim_matchers, list):
             raise TypeError("Expected argument 'claim_matchers' to be a list")
         pulumi.set(__self__, "claim_matchers", claim_matchers)
+        if created_at and not isinstance(created_at, str):
+            raise TypeError("Expected argument 'created_at' to be a str")
+        pulumi.set(__self__, "created_at", created_at)
+        if created_by and not isinstance(created_by, str):
+            raise TypeError("Expected argument 'created_by' to be a str")
+        pulumi.set(__self__, "created_by", created_by)
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -72,6 +78,22 @@ class GetOidcIdentityMappingResult:
         return pulumi.get(self, "claim_matchers")
 
     @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> _builtins.str:
+        """
+        Time the configuration was created.
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter(name="createdBy")
+    def created_by(self) -> _builtins.str:
+        """
+        UUID of the user who created the configuration.
+        """
+        return pulumi.get(self, "created_by")
+
+    @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
@@ -105,6 +127,8 @@ class AwaitableGetOidcIdentityMappingResult(GetOidcIdentityMappingResult):
             account_identifier=self.account_identifier,
             account_uuid=self.account_uuid,
             claim_matchers=self.claim_matchers,
+            created_at=self.created_at,
+            created_by=self.created_by,
             id=self.id,
             identity_pattern=self.identity_pattern,
             provider_id=self.provider_id)
@@ -136,6 +160,8 @@ def get_oidc_identity_mapping(id: Optional[_builtins.str] = None,
         account_identifier=pulumi.get(__ret__, 'account_identifier'),
         account_uuid=pulumi.get(__ret__, 'account_uuid'),
         claim_matchers=pulumi.get(__ret__, 'claim_matchers'),
+        created_at=pulumi.get(__ret__, 'created_at'),
+        created_by=pulumi.get(__ret__, 'created_by'),
         id=pulumi.get(__ret__, 'id'),
         identity_pattern=pulumi.get(__ret__, 'identity_pattern'),
         provider_id=pulumi.get(__ret__, 'provider_id'))
@@ -164,6 +190,8 @@ def get_oidc_identity_mapping_output(id: pulumi.Input[Optional[_builtins.str]] =
         account_identifier=pulumi.get(__response__, 'account_identifier'),
         account_uuid=pulumi.get(__response__, 'account_uuid'),
         claim_matchers=pulumi.get(__response__, 'claim_matchers'),
+        created_at=pulumi.get(__response__, 'created_at'),
+        created_by=pulumi.get(__response__, 'created_by'),
         id=pulumi.get(__response__, 'id'),
         identity_pattern=pulumi.get(__response__, 'identity_pattern'),
         provider_id=pulumi.get(__response__, 'provider_id')))

@@ -14,7 +14,7 @@ namespace Pulumi.Datadog.Outputs
     public sealed class SecurityFindingsDueDateRuleActionDueDaysPerSeverity
     {
         /// <summary>
-        /// The number of days from the reference point until the finding is due.
+        /// The number of days from the reference point until the finding is due. Value must be between 1 and 365.
         /// </summary>
         public readonly int DueInDays;
         /// <summary>

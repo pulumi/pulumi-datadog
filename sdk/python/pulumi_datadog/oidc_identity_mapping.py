@@ -95,6 +95,8 @@ class _OidcIdentityMappingState:
                  account_identifier: pulumi.Input[Optional[_builtins.str]] = None,
                  account_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  claim_matchers: pulumi.Input[Optional[Sequence[pulumi.Input['OidcIdentityMappingClaimMatcherArgs']]]] = None,
+                 created_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_by: pulumi.Input[Optional[_builtins.str]] = None,
                  identity_pattern: pulumi.Input[Optional[_builtins.str]] = None,
                  provider_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -103,6 +105,8 @@ class _OidcIdentityMappingState:
         :param pulumi.Input[_builtins.str] account_identifier: Handle resolved when the mapping was created; not updated if the account handle changes.
         :param pulumi.Input[_builtins.str] account_uuid: UUID of the Datadog user or service account to authenticate as.
         :param pulumi.Input[Sequence[pulumi.Input['OidcIdentityMappingClaimMatcherArgs']]] claim_matchers: Every claim condition must match. Supply claim*matchers or identity*pattern, but not both.
+        :param pulumi.Input[_builtins.str] created_at: Time the configuration was created.
+        :param pulumi.Input[_builtins.str] created_by: UUID of the user who created the configuration.
         :param pulumi.Input[_builtins.str] identity_pattern: Legacy glob pattern matched against the provider identity claim. Supply this or claim*matchers, but not both. Prefer claim*matchers with exact mode for a single Kubernetes service account.
         :param pulumi.Input[_builtins.str] provider_id: UUID of the registered Custom OIDC provider.
         """
@@ -112,6 +116,10 @@ class _OidcIdentityMappingState:
             pulumi.set(__self__, "account_uuid", account_uuid)
         if claim_matchers is not None:
             pulumi.set(__self__, "claim_matchers", claim_matchers)
+        if created_at is not None:
+            pulumi.set(__self__, "created_at", created_at)
+        if created_by is not None:
+            pulumi.set(__self__, "created_by", created_by)
         if identity_pattern is not None:
             pulumi.set(__self__, "identity_pattern", identity_pattern)
         if provider_id is not None:
@@ -152,6 +160,30 @@ class _OidcIdentityMappingState:
     @claim_matchers.setter
     def claim_matchers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['OidcIdentityMappingClaimMatcherArgs']]]]):
         pulumi.set(self, "claim_matchers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Time the configuration was created.
+        """
+        return pulumi.get(self, "created_at")
+
+    @created_at.setter
+    def created_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdBy")
+    def created_by(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        UUID of the user who created the configuration.
+        """
+        return pulumi.get(self, "created_by")
+
+    @created_by.setter
+    def created_by(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_by", value)
 
     @_builtins.property
     @pulumi.getter(name="identityPattern")
@@ -247,6 +279,8 @@ class OidcIdentityMapping(pulumi.CustomResource):
                 raise TypeError("Missing required property 'provider_id'")
             __props__.__dict__["provider_id"] = provider_id
             __props__.__dict__["account_identifier"] = None
+            __props__.__dict__["created_at"] = None
+            __props__.__dict__["created_by"] = None
         super(OidcIdentityMapping, __self__).__init__(
             'datadog:index/oidcIdentityMapping:OidcIdentityMapping',
             resource_name,
@@ -260,6 +294,8 @@ class OidcIdentityMapping(pulumi.CustomResource):
             account_identifier: pulumi.Input[Optional[_builtins.str]] = None,
             account_uuid: pulumi.Input[Optional[_builtins.str]] = None,
             claim_matchers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OidcIdentityMappingClaimMatcherArgs', 'OidcIdentityMappingClaimMatcherArgsDict', 'outputs.OidcIdentityMappingClaimMatcher']]]]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            created_by: pulumi.Input[Optional[_builtins.str]] = None,
             identity_pattern: pulumi.Input[Optional[_builtins.str]] = None,
             provider_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'OidcIdentityMapping':
         """
@@ -272,6 +308,8 @@ class OidcIdentityMapping(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] account_identifier: Handle resolved when the mapping was created; not updated if the account handle changes.
         :param pulumi.Input[_builtins.str] account_uuid: UUID of the Datadog user or service account to authenticate as.
         :param pulumi.Input[Sequence[pulumi.Input[Union['OidcIdentityMappingClaimMatcherArgs', 'OidcIdentityMappingClaimMatcherArgsDict', 'outputs.OidcIdentityMappingClaimMatcher']]]] claim_matchers: Every claim condition must match. Supply claim*matchers or identity*pattern, but not both.
+        :param pulumi.Input[_builtins.str] created_at: Time the configuration was created.
+        :param pulumi.Input[_builtins.str] created_by: UUID of the user who created the configuration.
         :param pulumi.Input[_builtins.str] identity_pattern: Legacy glob pattern matched against the provider identity claim. Supply this or claim*matchers, but not both. Prefer claim*matchers with exact mode for a single Kubernetes service account.
         :param pulumi.Input[_builtins.str] provider_id: UUID of the registered Custom OIDC provider.
         """
@@ -282,6 +320,8 @@ class OidcIdentityMapping(pulumi.CustomResource):
         __props__.__dict__["account_identifier"] = account_identifier
         __props__.__dict__["account_uuid"] = account_uuid
         __props__.__dict__["claim_matchers"] = claim_matchers
+        __props__.__dict__["created_at"] = created_at
+        __props__.__dict__["created_by"] = created_by
         __props__.__dict__["identity_pattern"] = identity_pattern
         __props__.__dict__["provider_id"] = provider_id
         return OidcIdentityMapping(resource_name, opts=opts, __props__=__props__)
@@ -292,12 +332,16 @@ class OidcIdentityMapping(pulumi.CustomResource):
             account_identifier: pulumi.Input[Optional[_builtins.str]] = None,
             account_uuid: pulumi.Input[Optional[_builtins.str]] = None,
             claim_matchers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OidcIdentityMappingClaimMatcherArgs', 'OidcIdentityMappingClaimMatcherArgsDict', 'outputs.OidcIdentityMappingClaimMatcher']]]]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            created_by: pulumi.Input[Optional[_builtins.str]] = None,
             identity_pattern: pulumi.Input[Optional[_builtins.str]] = None,
             provider_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["accountIdentifier"] = account_identifier
         __props__["accountUuid"] = account_uuid
         __props__["claimMatchers"] = claim_matchers
+        __props__["createdAt"] = created_at
+        __props__["createdBy"] = created_by
         __props__["identityPattern"] = identity_pattern
         __props__["providerId"] = provider_id
         return pulumi.runtime.exists_resource(None, 'datadog:index/oidcIdentityMapping:OidcIdentityMapping', id, __props__, opts or pulumi.ResourceOptions())
@@ -325,6 +369,22 @@ class OidcIdentityMapping(pulumi.CustomResource):
         Every claim condition must match. Supply claim*matchers or identity*pattern, but not both.
         """
         return pulumi.get(self, "claim_matchers")
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> pulumi.Output[_builtins.str]:
+        """
+        Time the configuration was created.
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter(name="createdBy")
+    def created_by(self) -> pulumi.Output[_builtins.str]:
+        """
+        UUID of the user who created the configuration.
+        """
+        return pulumi.get(self, "created_by")
 
     @_builtins.property
     @pulumi.getter(name="identityPattern")

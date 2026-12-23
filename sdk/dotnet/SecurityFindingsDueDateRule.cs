@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.Datadog
 {
     /// <summary>
-    /// Provides a Datadog security findings automation due date rule resource. This can be used to create and manage due date rules that automatically assign remediation deadlines to matching security findings. Use the `datadog.SecurityFindingsDueDateRulesOrder` resource to manage the evaluation order of due date rules.
+    /// Provides a Datadog security findings automation due date rule resource. This can be used to create and manage due date rules that automatically assign remediation deadlines to matching security findings. Use the `datadog.SecurityFindingsDueDateRulesOrder` resource to manage the evaluation order of due date rules. The rule applies immediately to new findings; existing findings can take up to two hours to update. Deleting the resource removes the due dates the rule set, unless another due date rule matches them. To stop a rule without deleting it, set `Enabled` to `False`. An organization can have at most 1,000 due date rules; creating more fails with a `422` error.
     /// 
     /// ## Example Usage
     /// 
@@ -80,7 +80,7 @@ namespace Pulumi.Datadog
         public Output<Outputs.SecurityFindingsDueDateRuleAction> Action { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the due date rule is enabled. Defaults to `True`.
+        /// Whether the due date rule is enabled. Defaults to `True`. Defaults to `True`.
         /// </summary>
         [Output("enabled")]
         public Output<bool> Enabled { get; private set; } = null!;
@@ -150,7 +150,7 @@ namespace Pulumi.Datadog
         public Input<Inputs.SecurityFindingsDueDateRuleActionArgs> Action { get; set; } = null!;
 
         /// <summary>
-        /// Whether the due date rule is enabled. Defaults to `True`.
+        /// Whether the due date rule is enabled. Defaults to `True`. Defaults to `True`.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }
@@ -182,7 +182,7 @@ namespace Pulumi.Datadog
         public Input<Inputs.SecurityFindingsDueDateRuleActionGetArgs>? Action { get; set; }
 
         /// <summary>
-        /// Whether the due date rule is enabled. Defaults to `True`.
+        /// Whether the due date rule is enabled. Defaults to `True`. Defaults to `True`.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }

@@ -13,6 +13,5210 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type PowerpackV2WidgetNoteDefinitionTime struct {
+	// A fixed time range with explicit start and end times.
+	Fixed *PowerpackV2WidgetNoteDefinitionTimeFixed `pulumi:"fixed"`
+	// An arbitrary live time span, such as 17 minutes or 6 hours.
+	Live *PowerpackV2WidgetNoteDefinitionTimeLive `pulumi:"live"`
+}
+
+// PowerpackV2WidgetNoteDefinitionTimeInput is an input type that accepts PowerpackV2WidgetNoteDefinitionTimeArgs and PowerpackV2WidgetNoteDefinitionTimeOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetNoteDefinitionTimeInput` via:
+//
+//	PowerpackV2WidgetNoteDefinitionTimeArgs{...}
+type PowerpackV2WidgetNoteDefinitionTimeInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetNoteDefinitionTimeOutput() PowerpackV2WidgetNoteDefinitionTimeOutput
+	ToPowerpackV2WidgetNoteDefinitionTimeOutputWithContext(context.Context) PowerpackV2WidgetNoteDefinitionTimeOutput
+}
+
+type PowerpackV2WidgetNoteDefinitionTimeArgs struct {
+	// A fixed time range with explicit start and end times.
+	Fixed PowerpackV2WidgetNoteDefinitionTimeFixedPtrInput `pulumi:"fixed"`
+	// An arbitrary live time span, such as 17 minutes or 6 hours.
+	Live PowerpackV2WidgetNoteDefinitionTimeLivePtrInput `pulumi:"live"`
+}
+
+func (PowerpackV2WidgetNoteDefinitionTimeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetNoteDefinitionTime)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetNoteDefinitionTimeArgs) ToPowerpackV2WidgetNoteDefinitionTimeOutput() PowerpackV2WidgetNoteDefinitionTimeOutput {
+	return i.ToPowerpackV2WidgetNoteDefinitionTimeOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetNoteDefinitionTimeArgs) ToPowerpackV2WidgetNoteDefinitionTimeOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetNoteDefinitionTimeOutput)
+}
+
+func (i PowerpackV2WidgetNoteDefinitionTimeArgs) ToPowerpackV2WidgetNoteDefinitionTimePtrOutput() PowerpackV2WidgetNoteDefinitionTimePtrOutput {
+	return i.ToPowerpackV2WidgetNoteDefinitionTimePtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetNoteDefinitionTimeArgs) ToPowerpackV2WidgetNoteDefinitionTimePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetNoteDefinitionTimeOutput).ToPowerpackV2WidgetNoteDefinitionTimePtrOutputWithContext(ctx)
+}
+
+// PowerpackV2WidgetNoteDefinitionTimePtrInput is an input type that accepts PowerpackV2WidgetNoteDefinitionTimeArgs, PowerpackV2WidgetNoteDefinitionTimePtr and PowerpackV2WidgetNoteDefinitionTimePtrOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetNoteDefinitionTimePtrInput` via:
+//
+//	        PowerpackV2WidgetNoteDefinitionTimeArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackV2WidgetNoteDefinitionTimePtrInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetNoteDefinitionTimePtrOutput() PowerpackV2WidgetNoteDefinitionTimePtrOutput
+	ToPowerpackV2WidgetNoteDefinitionTimePtrOutputWithContext(context.Context) PowerpackV2WidgetNoteDefinitionTimePtrOutput
+}
+
+type powerpackV2WidgetNoteDefinitionTimePtrType PowerpackV2WidgetNoteDefinitionTimeArgs
+
+func PowerpackV2WidgetNoteDefinitionTimePtr(v *PowerpackV2WidgetNoteDefinitionTimeArgs) PowerpackV2WidgetNoteDefinitionTimePtrInput {
+	return (*powerpackV2WidgetNoteDefinitionTimePtrType)(v)
+}
+
+func (*powerpackV2WidgetNoteDefinitionTimePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetNoteDefinitionTime)(nil)).Elem()
+}
+
+func (i *powerpackV2WidgetNoteDefinitionTimePtrType) ToPowerpackV2WidgetNoteDefinitionTimePtrOutput() PowerpackV2WidgetNoteDefinitionTimePtrOutput {
+	return i.ToPowerpackV2WidgetNoteDefinitionTimePtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackV2WidgetNoteDefinitionTimePtrType) ToPowerpackV2WidgetNoteDefinitionTimePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetNoteDefinitionTimePtrOutput)
+}
+
+type PowerpackV2WidgetNoteDefinitionTimeOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetNoteDefinitionTimeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetNoteDefinitionTime)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetNoteDefinitionTimeOutput) ToPowerpackV2WidgetNoteDefinitionTimeOutput() PowerpackV2WidgetNoteDefinitionTimeOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetNoteDefinitionTimeOutput) ToPowerpackV2WidgetNoteDefinitionTimeOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetNoteDefinitionTimeOutput) ToPowerpackV2WidgetNoteDefinitionTimePtrOutput() PowerpackV2WidgetNoteDefinitionTimePtrOutput {
+	return o.ToPowerpackV2WidgetNoteDefinitionTimePtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackV2WidgetNoteDefinitionTimeOutput) ToPowerpackV2WidgetNoteDefinitionTimePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetNoteDefinitionTime) *PowerpackV2WidgetNoteDefinitionTime {
+		return &v
+	}).(PowerpackV2WidgetNoteDefinitionTimePtrOutput)
+}
+
+// A fixed time range with explicit start and end times.
+func (o PowerpackV2WidgetNoteDefinitionTimeOutput) Fixed() PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetNoteDefinitionTime) *PowerpackV2WidgetNoteDefinitionTimeFixed { return v.Fixed }).(PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput)
+}
+
+// An arbitrary live time span, such as 17 minutes or 6 hours.
+func (o PowerpackV2WidgetNoteDefinitionTimeOutput) Live() PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetNoteDefinitionTime) *PowerpackV2WidgetNoteDefinitionTimeLive { return v.Live }).(PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput)
+}
+
+type PowerpackV2WidgetNoteDefinitionTimePtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetNoteDefinitionTimePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetNoteDefinitionTime)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetNoteDefinitionTimePtrOutput) ToPowerpackV2WidgetNoteDefinitionTimePtrOutput() PowerpackV2WidgetNoteDefinitionTimePtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetNoteDefinitionTimePtrOutput) ToPowerpackV2WidgetNoteDefinitionTimePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimePtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetNoteDefinitionTimePtrOutput) Elem() PowerpackV2WidgetNoteDefinitionTimeOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetNoteDefinitionTime) PowerpackV2WidgetNoteDefinitionTime {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackV2WidgetNoteDefinitionTime
+		return ret
+	}).(PowerpackV2WidgetNoteDefinitionTimeOutput)
+}
+
+// A fixed time range with explicit start and end times.
+func (o PowerpackV2WidgetNoteDefinitionTimePtrOutput) Fixed() PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetNoteDefinitionTime) *PowerpackV2WidgetNoteDefinitionTimeFixed {
+		if v == nil {
+			return nil
+		}
+		return v.Fixed
+	}).(PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput)
+}
+
+// An arbitrary live time span, such as 17 minutes or 6 hours.
+func (o PowerpackV2WidgetNoteDefinitionTimePtrOutput) Live() PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetNoteDefinitionTime) *PowerpackV2WidgetNoteDefinitionTimeLive {
+		if v == nil {
+			return nil
+		}
+		return v.Live
+	}).(PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput)
+}
+
+type PowerpackV2WidgetNoteDefinitionTimeFixed struct {
+	// Start time in seconds since epoch.
+	From int `pulumi:"from"`
+	// End time in seconds since epoch.
+	To int `pulumi:"to"`
+}
+
+// PowerpackV2WidgetNoteDefinitionTimeFixedInput is an input type that accepts PowerpackV2WidgetNoteDefinitionTimeFixedArgs and PowerpackV2WidgetNoteDefinitionTimeFixedOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetNoteDefinitionTimeFixedInput` via:
+//
+//	PowerpackV2WidgetNoteDefinitionTimeFixedArgs{...}
+type PowerpackV2WidgetNoteDefinitionTimeFixedInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetNoteDefinitionTimeFixedOutput() PowerpackV2WidgetNoteDefinitionTimeFixedOutput
+	ToPowerpackV2WidgetNoteDefinitionTimeFixedOutputWithContext(context.Context) PowerpackV2WidgetNoteDefinitionTimeFixedOutput
+}
+
+type PowerpackV2WidgetNoteDefinitionTimeFixedArgs struct {
+	// Start time in seconds since epoch.
+	From pulumi.IntInput `pulumi:"from"`
+	// End time in seconds since epoch.
+	To pulumi.IntInput `pulumi:"to"`
+}
+
+func (PowerpackV2WidgetNoteDefinitionTimeFixedArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetNoteDefinitionTimeFixed)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetNoteDefinitionTimeFixedArgs) ToPowerpackV2WidgetNoteDefinitionTimeFixedOutput() PowerpackV2WidgetNoteDefinitionTimeFixedOutput {
+	return i.ToPowerpackV2WidgetNoteDefinitionTimeFixedOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetNoteDefinitionTimeFixedArgs) ToPowerpackV2WidgetNoteDefinitionTimeFixedOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeFixedOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetNoteDefinitionTimeFixedOutput)
+}
+
+func (i PowerpackV2WidgetNoteDefinitionTimeFixedArgs) ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput() PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput {
+	return i.ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetNoteDefinitionTimeFixedArgs) ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetNoteDefinitionTimeFixedOutput).ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutputWithContext(ctx)
+}
+
+// PowerpackV2WidgetNoteDefinitionTimeFixedPtrInput is an input type that accepts PowerpackV2WidgetNoteDefinitionTimeFixedArgs, PowerpackV2WidgetNoteDefinitionTimeFixedPtr and PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetNoteDefinitionTimeFixedPtrInput` via:
+//
+//	        PowerpackV2WidgetNoteDefinitionTimeFixedArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackV2WidgetNoteDefinitionTimeFixedPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput() PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput
+	ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutputWithContext(context.Context) PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput
+}
+
+type powerpackV2WidgetNoteDefinitionTimeFixedPtrType PowerpackV2WidgetNoteDefinitionTimeFixedArgs
+
+func PowerpackV2WidgetNoteDefinitionTimeFixedPtr(v *PowerpackV2WidgetNoteDefinitionTimeFixedArgs) PowerpackV2WidgetNoteDefinitionTimeFixedPtrInput {
+	return (*powerpackV2WidgetNoteDefinitionTimeFixedPtrType)(v)
+}
+
+func (*powerpackV2WidgetNoteDefinitionTimeFixedPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetNoteDefinitionTimeFixed)(nil)).Elem()
+}
+
+func (i *powerpackV2WidgetNoteDefinitionTimeFixedPtrType) ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput() PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput {
+	return i.ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackV2WidgetNoteDefinitionTimeFixedPtrType) ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput)
+}
+
+type PowerpackV2WidgetNoteDefinitionTimeFixedOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetNoteDefinitionTimeFixedOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetNoteDefinitionTimeFixed)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetNoteDefinitionTimeFixedOutput) ToPowerpackV2WidgetNoteDefinitionTimeFixedOutput() PowerpackV2WidgetNoteDefinitionTimeFixedOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetNoteDefinitionTimeFixedOutput) ToPowerpackV2WidgetNoteDefinitionTimeFixedOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeFixedOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetNoteDefinitionTimeFixedOutput) ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput() PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput {
+	return o.ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackV2WidgetNoteDefinitionTimeFixedOutput) ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetNoteDefinitionTimeFixed) *PowerpackV2WidgetNoteDefinitionTimeFixed {
+		return &v
+	}).(PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput)
+}
+
+// Start time in seconds since epoch.
+func (o PowerpackV2WidgetNoteDefinitionTimeFixedOutput) From() pulumi.IntOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetNoteDefinitionTimeFixed) int { return v.From }).(pulumi.IntOutput)
+}
+
+// End time in seconds since epoch.
+func (o PowerpackV2WidgetNoteDefinitionTimeFixedOutput) To() pulumi.IntOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetNoteDefinitionTimeFixed) int { return v.To }).(pulumi.IntOutput)
+}
+
+type PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetNoteDefinitionTimeFixed)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput) ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput() PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput) ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput) Elem() PowerpackV2WidgetNoteDefinitionTimeFixedOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetNoteDefinitionTimeFixed) PowerpackV2WidgetNoteDefinitionTimeFixed {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackV2WidgetNoteDefinitionTimeFixed
+		return ret
+	}).(PowerpackV2WidgetNoteDefinitionTimeFixedOutput)
+}
+
+// Start time in seconds since epoch.
+func (o PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput) From() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetNoteDefinitionTimeFixed) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.From
+	}).(pulumi.IntPtrOutput)
+}
+
+// End time in seconds since epoch.
+func (o PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput) To() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetNoteDefinitionTimeFixed) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.To
+	}).(pulumi.IntPtrOutput)
+}
+
+type PowerpackV2WidgetNoteDefinitionTimeLive struct {
+	// Unit of the time span. Valid values are `minute`, `hour`, `day`, `week`, `month`, `year`.
+	Unit string `pulumi:"unit"`
+	// Value of the time span.
+	Value int `pulumi:"value"`
+}
+
+// PowerpackV2WidgetNoteDefinitionTimeLiveInput is an input type that accepts PowerpackV2WidgetNoteDefinitionTimeLiveArgs and PowerpackV2WidgetNoteDefinitionTimeLiveOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetNoteDefinitionTimeLiveInput` via:
+//
+//	PowerpackV2WidgetNoteDefinitionTimeLiveArgs{...}
+type PowerpackV2WidgetNoteDefinitionTimeLiveInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetNoteDefinitionTimeLiveOutput() PowerpackV2WidgetNoteDefinitionTimeLiveOutput
+	ToPowerpackV2WidgetNoteDefinitionTimeLiveOutputWithContext(context.Context) PowerpackV2WidgetNoteDefinitionTimeLiveOutput
+}
+
+type PowerpackV2WidgetNoteDefinitionTimeLiveArgs struct {
+	// Unit of the time span. Valid values are `minute`, `hour`, `day`, `week`, `month`, `year`.
+	Unit pulumi.StringInput `pulumi:"unit"`
+	// Value of the time span.
+	Value pulumi.IntInput `pulumi:"value"`
+}
+
+func (PowerpackV2WidgetNoteDefinitionTimeLiveArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetNoteDefinitionTimeLive)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetNoteDefinitionTimeLiveArgs) ToPowerpackV2WidgetNoteDefinitionTimeLiveOutput() PowerpackV2WidgetNoteDefinitionTimeLiveOutput {
+	return i.ToPowerpackV2WidgetNoteDefinitionTimeLiveOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetNoteDefinitionTimeLiveArgs) ToPowerpackV2WidgetNoteDefinitionTimeLiveOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeLiveOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetNoteDefinitionTimeLiveOutput)
+}
+
+func (i PowerpackV2WidgetNoteDefinitionTimeLiveArgs) ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutput() PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput {
+	return i.ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetNoteDefinitionTimeLiveArgs) ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetNoteDefinitionTimeLiveOutput).ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutputWithContext(ctx)
+}
+
+// PowerpackV2WidgetNoteDefinitionTimeLivePtrInput is an input type that accepts PowerpackV2WidgetNoteDefinitionTimeLiveArgs, PowerpackV2WidgetNoteDefinitionTimeLivePtr and PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetNoteDefinitionTimeLivePtrInput` via:
+//
+//	        PowerpackV2WidgetNoteDefinitionTimeLiveArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackV2WidgetNoteDefinitionTimeLivePtrInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutput() PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput
+	ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutputWithContext(context.Context) PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput
+}
+
+type powerpackV2WidgetNoteDefinitionTimeLivePtrType PowerpackV2WidgetNoteDefinitionTimeLiveArgs
+
+func PowerpackV2WidgetNoteDefinitionTimeLivePtr(v *PowerpackV2WidgetNoteDefinitionTimeLiveArgs) PowerpackV2WidgetNoteDefinitionTimeLivePtrInput {
+	return (*powerpackV2WidgetNoteDefinitionTimeLivePtrType)(v)
+}
+
+func (*powerpackV2WidgetNoteDefinitionTimeLivePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetNoteDefinitionTimeLive)(nil)).Elem()
+}
+
+func (i *powerpackV2WidgetNoteDefinitionTimeLivePtrType) ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutput() PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput {
+	return i.ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackV2WidgetNoteDefinitionTimeLivePtrType) ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput)
+}
+
+type PowerpackV2WidgetNoteDefinitionTimeLiveOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetNoteDefinitionTimeLiveOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetNoteDefinitionTimeLive)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetNoteDefinitionTimeLiveOutput) ToPowerpackV2WidgetNoteDefinitionTimeLiveOutput() PowerpackV2WidgetNoteDefinitionTimeLiveOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetNoteDefinitionTimeLiveOutput) ToPowerpackV2WidgetNoteDefinitionTimeLiveOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeLiveOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetNoteDefinitionTimeLiveOutput) ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutput() PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput {
+	return o.ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackV2WidgetNoteDefinitionTimeLiveOutput) ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetNoteDefinitionTimeLive) *PowerpackV2WidgetNoteDefinitionTimeLive {
+		return &v
+	}).(PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput)
+}
+
+// Unit of the time span. Valid values are `minute`, `hour`, `day`, `week`, `month`, `year`.
+func (o PowerpackV2WidgetNoteDefinitionTimeLiveOutput) Unit() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetNoteDefinitionTimeLive) string { return v.Unit }).(pulumi.StringOutput)
+}
+
+// Value of the time span.
+func (o PowerpackV2WidgetNoteDefinitionTimeLiveOutput) Value() pulumi.IntOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetNoteDefinitionTimeLive) int { return v.Value }).(pulumi.IntOutput)
+}
+
+type PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetNoteDefinitionTimeLive)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput) ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutput() PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput) ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput) Elem() PowerpackV2WidgetNoteDefinitionTimeLiveOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetNoteDefinitionTimeLive) PowerpackV2WidgetNoteDefinitionTimeLive {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackV2WidgetNoteDefinitionTimeLive
+		return ret
+	}).(PowerpackV2WidgetNoteDefinitionTimeLiveOutput)
+}
+
+// Unit of the time span. Valid values are `minute`, `hour`, `day`, `week`, `month`, `year`.
+func (o PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput) Unit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetNoteDefinitionTimeLive) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Unit
+	}).(pulumi.StringPtrOutput)
+}
+
+// Value of the time span.
+func (o PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput) Value() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetNoteDefinitionTimeLive) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.Value
+	}).(pulumi.IntPtrOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinition struct {
+	// A nested block describing a custom link. Multiple `customLink` blocks are allowed using the structure below.
+	CustomLinks []PowerpackV2WidgetPointPlotDefinitionCustomLink `pulumi:"customLinks"`
+	// The description of the widget.
+	Description *string `pulumi:"description"`
+	// Hide any portion of the widget's timeframe that is incomplete due to cost data not being available.
+	HideIncompleteCostData *bool `pulumi:"hideIncompleteCostData"`
+	// Legend configuration for the widget.
+	Legend *PowerpackV2WidgetPointPlotDefinitionLegend `pulumi:"legend"`
+	// The timeframe to use when displaying the widget. Valid values are `1m`, `5m`, `10m`, `15m`, `30m`, `1h`, `4h`, `1d`, `2d`, `1w`, `1mo`, `3mo`, `6mo`, `weekToDate`, `monthToDate`, `1y`, `alert`.
+	LiveSpan *string `pulumi:"liveSpan"`
+	// A nested block describing a marker to use when displaying the widget. Multiple `marker` blocks are allowed.
+	Markers []PowerpackV2WidgetPointPlotDefinitionMarker `pulumi:"markers"`
+	// A nested block describing the request to use when displaying the widget.
+	Requests []PowerpackV2WidgetPointPlotDefinitionRequest `pulumi:"requests"`
+	// A nested block used to specify a time span for the widget. Use this or `liveSpan`, not both.
+	Time *PowerpackV2WidgetPointPlotDefinitionTime `pulumi:"time"`
+	// The title of the widget.
+	Title *string `pulumi:"title"`
+	// The alignment of the widget's title. Valid values are `center`, `left`, `right`.
+	TitleAlign *string `pulumi:"titleAlign"`
+	// The size of the widget's title (defaults to 16).
+	TitleSize *string `pulumi:"titleSize"`
+	// A nested block describing the Y-Axis Controls. The structure of this block is described below.
+	Yaxis *PowerpackV2WidgetPointPlotDefinitionYaxis `pulumi:"yaxis"`
+}
+
+// PowerpackV2WidgetPointPlotDefinitionInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionArgs and PowerpackV2WidgetPointPlotDefinitionOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionInput` via:
+//
+//	PowerpackV2WidgetPointPlotDefinitionArgs{...}
+type PowerpackV2WidgetPointPlotDefinitionInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetPointPlotDefinitionOutput() PowerpackV2WidgetPointPlotDefinitionOutput
+	ToPowerpackV2WidgetPointPlotDefinitionOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionOutput
+}
+
+type PowerpackV2WidgetPointPlotDefinitionArgs struct {
+	// A nested block describing a custom link. Multiple `customLink` blocks are allowed using the structure below.
+	CustomLinks PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayInput `pulumi:"customLinks"`
+	// The description of the widget.
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// Hide any portion of the widget's timeframe that is incomplete due to cost data not being available.
+	HideIncompleteCostData pulumi.BoolPtrInput `pulumi:"hideIncompleteCostData"`
+	// Legend configuration for the widget.
+	Legend PowerpackV2WidgetPointPlotDefinitionLegendPtrInput `pulumi:"legend"`
+	// The timeframe to use when displaying the widget. Valid values are `1m`, `5m`, `10m`, `15m`, `30m`, `1h`, `4h`, `1d`, `2d`, `1w`, `1mo`, `3mo`, `6mo`, `weekToDate`, `monthToDate`, `1y`, `alert`.
+	LiveSpan pulumi.StringPtrInput `pulumi:"liveSpan"`
+	// A nested block describing a marker to use when displaying the widget. Multiple `marker` blocks are allowed.
+	Markers PowerpackV2WidgetPointPlotDefinitionMarkerArrayInput `pulumi:"markers"`
+	// A nested block describing the request to use when displaying the widget.
+	Requests PowerpackV2WidgetPointPlotDefinitionRequestArrayInput `pulumi:"requests"`
+	// A nested block used to specify a time span for the widget. Use this or `liveSpan`, not both.
+	Time PowerpackV2WidgetPointPlotDefinitionTimePtrInput `pulumi:"time"`
+	// The title of the widget.
+	Title pulumi.StringPtrInput `pulumi:"title"`
+	// The alignment of the widget's title. Valid values are `center`, `left`, `right`.
+	TitleAlign pulumi.StringPtrInput `pulumi:"titleAlign"`
+	// The size of the widget's title (defaults to 16).
+	TitleSize pulumi.StringPtrInput `pulumi:"titleSize"`
+	// A nested block describing the Y-Axis Controls. The structure of this block is described below.
+	Yaxis PowerpackV2WidgetPointPlotDefinitionYaxisPtrInput `pulumi:"yaxis"`
+}
+
+func (PowerpackV2WidgetPointPlotDefinitionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinition)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionArgs) ToPowerpackV2WidgetPointPlotDefinitionOutput() PowerpackV2WidgetPointPlotDefinitionOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionArgs) ToPowerpackV2WidgetPointPlotDefinitionOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionOutput)
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionArgs) ToPowerpackV2WidgetPointPlotDefinitionPtrOutput() PowerpackV2WidgetPointPlotDefinitionPtrOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionArgs) ToPowerpackV2WidgetPointPlotDefinitionPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionOutput).ToPowerpackV2WidgetPointPlotDefinitionPtrOutputWithContext(ctx)
+}
+
+// PowerpackV2WidgetPointPlotDefinitionPtrInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionArgs, PowerpackV2WidgetPointPlotDefinitionPtr and PowerpackV2WidgetPointPlotDefinitionPtrOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionPtrInput` via:
+//
+//	        PowerpackV2WidgetPointPlotDefinitionArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackV2WidgetPointPlotDefinitionPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetPointPlotDefinitionPtrOutput() PowerpackV2WidgetPointPlotDefinitionPtrOutput
+	ToPowerpackV2WidgetPointPlotDefinitionPtrOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionPtrOutput
+}
+
+type powerpackV2WidgetPointPlotDefinitionPtrType PowerpackV2WidgetPointPlotDefinitionArgs
+
+func PowerpackV2WidgetPointPlotDefinitionPtr(v *PowerpackV2WidgetPointPlotDefinitionArgs) PowerpackV2WidgetPointPlotDefinitionPtrInput {
+	return (*powerpackV2WidgetPointPlotDefinitionPtrType)(v)
+}
+
+func (*powerpackV2WidgetPointPlotDefinitionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetPointPlotDefinition)(nil)).Elem()
+}
+
+func (i *powerpackV2WidgetPointPlotDefinitionPtrType) ToPowerpackV2WidgetPointPlotDefinitionPtrOutput() PowerpackV2WidgetPointPlotDefinitionPtrOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackV2WidgetPointPlotDefinitionPtrType) ToPowerpackV2WidgetPointPlotDefinitionPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionPtrOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetPointPlotDefinitionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinition)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionOutput) ToPowerpackV2WidgetPointPlotDefinitionOutput() PowerpackV2WidgetPointPlotDefinitionOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionOutput) ToPowerpackV2WidgetPointPlotDefinitionOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionOutput) ToPowerpackV2WidgetPointPlotDefinitionPtrOutput() PowerpackV2WidgetPointPlotDefinitionPtrOutput {
+	return o.ToPowerpackV2WidgetPointPlotDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionOutput) ToPowerpackV2WidgetPointPlotDefinitionPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetPointPlotDefinition) *PowerpackV2WidgetPointPlotDefinition {
+		return &v
+	}).(PowerpackV2WidgetPointPlotDefinitionPtrOutput)
+}
+
+// A nested block describing a custom link. Multiple `customLink` blocks are allowed using the structure below.
+func (o PowerpackV2WidgetPointPlotDefinitionOutput) CustomLinks() PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinition) []PowerpackV2WidgetPointPlotDefinitionCustomLink {
+		return v.CustomLinks
+	}).(PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput)
+}
+
+// The description of the widget.
+func (o PowerpackV2WidgetPointPlotDefinitionOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinition) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// Hide any portion of the widget's timeframe that is incomplete due to cost data not being available.
+func (o PowerpackV2WidgetPointPlotDefinitionOutput) HideIncompleteCostData() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinition) *bool { return v.HideIncompleteCostData }).(pulumi.BoolPtrOutput)
+}
+
+// Legend configuration for the widget.
+func (o PowerpackV2WidgetPointPlotDefinitionOutput) Legend() PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinition) *PowerpackV2WidgetPointPlotDefinitionLegend {
+		return v.Legend
+	}).(PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput)
+}
+
+// The timeframe to use when displaying the widget. Valid values are `1m`, `5m`, `10m`, `15m`, `30m`, `1h`, `4h`, `1d`, `2d`, `1w`, `1mo`, `3mo`, `6mo`, `weekToDate`, `monthToDate`, `1y`, `alert`.
+func (o PowerpackV2WidgetPointPlotDefinitionOutput) LiveSpan() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinition) *string { return v.LiveSpan }).(pulumi.StringPtrOutput)
+}
+
+// A nested block describing a marker to use when displaying the widget. Multiple `marker` blocks are allowed.
+func (o PowerpackV2WidgetPointPlotDefinitionOutput) Markers() PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinition) []PowerpackV2WidgetPointPlotDefinitionMarker {
+		return v.Markers
+	}).(PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput)
+}
+
+// A nested block describing the request to use when displaying the widget.
+func (o PowerpackV2WidgetPointPlotDefinitionOutput) Requests() PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinition) []PowerpackV2WidgetPointPlotDefinitionRequest {
+		return v.Requests
+	}).(PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput)
+}
+
+// A nested block used to specify a time span for the widget. Use this or `liveSpan`, not both.
+func (o PowerpackV2WidgetPointPlotDefinitionOutput) Time() PowerpackV2WidgetPointPlotDefinitionTimePtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinition) *PowerpackV2WidgetPointPlotDefinitionTime { return v.Time }).(PowerpackV2WidgetPointPlotDefinitionTimePtrOutput)
+}
+
+// The title of the widget.
+func (o PowerpackV2WidgetPointPlotDefinitionOutput) Title() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinition) *string { return v.Title }).(pulumi.StringPtrOutput)
+}
+
+// The alignment of the widget's title. Valid values are `center`, `left`, `right`.
+func (o PowerpackV2WidgetPointPlotDefinitionOutput) TitleAlign() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinition) *string { return v.TitleAlign }).(pulumi.StringPtrOutput)
+}
+
+// The size of the widget's title (defaults to 16).
+func (o PowerpackV2WidgetPointPlotDefinitionOutput) TitleSize() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinition) *string { return v.TitleSize }).(pulumi.StringPtrOutput)
+}
+
+// A nested block describing the Y-Axis Controls. The structure of this block is described below.
+func (o PowerpackV2WidgetPointPlotDefinitionOutput) Yaxis() PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinition) *PowerpackV2WidgetPointPlotDefinitionYaxis {
+		return v.Yaxis
+	}).(PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetPointPlotDefinitionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetPointPlotDefinition)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) ToPowerpackV2WidgetPointPlotDefinitionPtrOutput() PowerpackV2WidgetPointPlotDefinitionPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) ToPowerpackV2WidgetPointPlotDefinitionPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) Elem() PowerpackV2WidgetPointPlotDefinitionOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinition) PowerpackV2WidgetPointPlotDefinition {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackV2WidgetPointPlotDefinition
+		return ret
+	}).(PowerpackV2WidgetPointPlotDefinitionOutput)
+}
+
+// A nested block describing a custom link. Multiple `customLink` blocks are allowed using the structure below.
+func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) CustomLinks() PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinition) []PowerpackV2WidgetPointPlotDefinitionCustomLink {
+		if v == nil {
+			return nil
+		}
+		return v.CustomLinks
+	}).(PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput)
+}
+
+// The description of the widget.
+func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Description
+	}).(pulumi.StringPtrOutput)
+}
+
+// Hide any portion of the widget's timeframe that is incomplete due to cost data not being available.
+func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) HideIncompleteCostData() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinition) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.HideIncompleteCostData
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Legend configuration for the widget.
+func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) Legend() PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinition) *PowerpackV2WidgetPointPlotDefinitionLegend {
+		if v == nil {
+			return nil
+		}
+		return v.Legend
+	}).(PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput)
+}
+
+// The timeframe to use when displaying the widget. Valid values are `1m`, `5m`, `10m`, `15m`, `30m`, `1h`, `4h`, `1d`, `2d`, `1w`, `1mo`, `3mo`, `6mo`, `weekToDate`, `monthToDate`, `1y`, `alert`.
+func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) LiveSpan() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.LiveSpan
+	}).(pulumi.StringPtrOutput)
+}
+
+// A nested block describing a marker to use when displaying the widget. Multiple `marker` blocks are allowed.
+func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) Markers() PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinition) []PowerpackV2WidgetPointPlotDefinitionMarker {
+		if v == nil {
+			return nil
+		}
+		return v.Markers
+	}).(PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput)
+}
+
+// A nested block describing the request to use when displaying the widget.
+func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) Requests() PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinition) []PowerpackV2WidgetPointPlotDefinitionRequest {
+		if v == nil {
+			return nil
+		}
+		return v.Requests
+	}).(PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput)
+}
+
+// A nested block used to specify a time span for the widget. Use this or `liveSpan`, not both.
+func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) Time() PowerpackV2WidgetPointPlotDefinitionTimePtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinition) *PowerpackV2WidgetPointPlotDefinitionTime {
+		if v == nil {
+			return nil
+		}
+		return v.Time
+	}).(PowerpackV2WidgetPointPlotDefinitionTimePtrOutput)
+}
+
+// The title of the widget.
+func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) Title() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Title
+	}).(pulumi.StringPtrOutput)
+}
+
+// The alignment of the widget's title. Valid values are `center`, `left`, `right`.
+func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) TitleAlign() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TitleAlign
+	}).(pulumi.StringPtrOutput)
+}
+
+// The size of the widget's title (defaults to 16).
+func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) TitleSize() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TitleSize
+	}).(pulumi.StringPtrOutput)
+}
+
+// A nested block describing the Y-Axis Controls. The structure of this block is described below.
+func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) Yaxis() PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinition) *PowerpackV2WidgetPointPlotDefinitionYaxis {
+		if v == nil {
+			return nil
+		}
+		return v.Yaxis
+	}).(PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionCustomLink struct {
+	// The flag for toggling context menu link visibility.
+	IsHidden *bool `pulumi:"isHidden"`
+	// The label for the custom link URL. Keep the label short and descriptive. Use metrics and tags as variables.
+	Label *string `pulumi:"label"`
+	// The URL of the custom link. URL must include `http` or `https`. A relative URL must start with `/`.
+	Link *string `pulumi:"link"`
+	// The label ID that refers to a context menu link. Can be `logs`, `hosts`, `traces`, `profiles`, `processes`, `containers`, or `rum`.
+	OverrideLabel *string `pulumi:"overrideLabel"`
+}
+
+// PowerpackV2WidgetPointPlotDefinitionCustomLinkInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionCustomLinkArgs and PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionCustomLinkInput` via:
+//
+//	PowerpackV2WidgetPointPlotDefinitionCustomLinkArgs{...}
+type PowerpackV2WidgetPointPlotDefinitionCustomLinkInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetPointPlotDefinitionCustomLinkOutput() PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput
+	ToPowerpackV2WidgetPointPlotDefinitionCustomLinkOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput
+}
+
+type PowerpackV2WidgetPointPlotDefinitionCustomLinkArgs struct {
+	// The flag for toggling context menu link visibility.
+	IsHidden pulumi.BoolPtrInput `pulumi:"isHidden"`
+	// The label for the custom link URL. Keep the label short and descriptive. Use metrics and tags as variables.
+	Label pulumi.StringPtrInput `pulumi:"label"`
+	// The URL of the custom link. URL must include `http` or `https`. A relative URL must start with `/`.
+	Link pulumi.StringPtrInput `pulumi:"link"`
+	// The label ID that refers to a context menu link. Can be `logs`, `hosts`, `traces`, `profiles`, `processes`, `containers`, or `rum`.
+	OverrideLabel pulumi.StringPtrInput `pulumi:"overrideLabel"`
+}
+
+func (PowerpackV2WidgetPointPlotDefinitionCustomLinkArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionCustomLink)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionCustomLinkArgs) ToPowerpackV2WidgetPointPlotDefinitionCustomLinkOutput() PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionCustomLinkOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionCustomLinkArgs) ToPowerpackV2WidgetPointPlotDefinitionCustomLinkOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput)
+}
+
+// PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionCustomLinkArray and PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayInput` via:
+//
+//	PowerpackV2WidgetPointPlotDefinitionCustomLinkArray{ PowerpackV2WidgetPointPlotDefinitionCustomLinkArgs{...} }
+type PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput() PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput
+	ToPowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput
+}
+
+type PowerpackV2WidgetPointPlotDefinitionCustomLinkArray []PowerpackV2WidgetPointPlotDefinitionCustomLinkInput
+
+func (PowerpackV2WidgetPointPlotDefinitionCustomLinkArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetPointPlotDefinitionCustomLink)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionCustomLinkArray) ToPowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput() PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionCustomLinkArray) ToPowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionCustomLink)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput) ToPowerpackV2WidgetPointPlotDefinitionCustomLinkOutput() PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput) ToPowerpackV2WidgetPointPlotDefinitionCustomLinkOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput {
+	return o
+}
+
+// The flag for toggling context menu link visibility.
+func (o PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput) IsHidden() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionCustomLink) *bool { return v.IsHidden }).(pulumi.BoolPtrOutput)
+}
+
+// The label for the custom link URL. Keep the label short and descriptive. Use metrics and tags as variables.
+func (o PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput) Label() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionCustomLink) *string { return v.Label }).(pulumi.StringPtrOutput)
+}
+
+// The URL of the custom link. URL must include `http` or `https`. A relative URL must start with `/`.
+func (o PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput) Link() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionCustomLink) *string { return v.Link }).(pulumi.StringPtrOutput)
+}
+
+// The label ID that refers to a context menu link. Can be `logs`, `hosts`, `traces`, `profiles`, `processes`, `containers`, or `rum`.
+func (o PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput) OverrideLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionCustomLink) *string { return v.OverrideLabel }).(pulumi.StringPtrOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetPointPlotDefinitionCustomLink)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput) ToPowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput() PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput) ToPowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetPointPlotDefinitionCustomLink {
+		return vs[0].([]PowerpackV2WidgetPointPlotDefinitionCustomLink)[vs[1].(int)]
+	}).(PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionLegend struct {
+	// Type of legend to show for the point plot widget. Valid values are `automatic`, `none`.
+	Type string `pulumi:"type"`
+}
+
+// PowerpackV2WidgetPointPlotDefinitionLegendInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionLegendArgs and PowerpackV2WidgetPointPlotDefinitionLegendOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionLegendInput` via:
+//
+//	PowerpackV2WidgetPointPlotDefinitionLegendArgs{...}
+type PowerpackV2WidgetPointPlotDefinitionLegendInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetPointPlotDefinitionLegendOutput() PowerpackV2WidgetPointPlotDefinitionLegendOutput
+	ToPowerpackV2WidgetPointPlotDefinitionLegendOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionLegendOutput
+}
+
+type PowerpackV2WidgetPointPlotDefinitionLegendArgs struct {
+	// Type of legend to show for the point plot widget. Valid values are `automatic`, `none`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (PowerpackV2WidgetPointPlotDefinitionLegendArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionLegend)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionLegendArgs) ToPowerpackV2WidgetPointPlotDefinitionLegendOutput() PowerpackV2WidgetPointPlotDefinitionLegendOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionLegendOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionLegendArgs) ToPowerpackV2WidgetPointPlotDefinitionLegendOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionLegendOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionLegendOutput)
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionLegendArgs) ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutput() PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionLegendArgs) ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionLegendOutput).ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutputWithContext(ctx)
+}
+
+// PowerpackV2WidgetPointPlotDefinitionLegendPtrInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionLegendArgs, PowerpackV2WidgetPointPlotDefinitionLegendPtr and PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionLegendPtrInput` via:
+//
+//	        PowerpackV2WidgetPointPlotDefinitionLegendArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackV2WidgetPointPlotDefinitionLegendPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutput() PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput
+	ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput
+}
+
+type powerpackV2WidgetPointPlotDefinitionLegendPtrType PowerpackV2WidgetPointPlotDefinitionLegendArgs
+
+func PowerpackV2WidgetPointPlotDefinitionLegendPtr(v *PowerpackV2WidgetPointPlotDefinitionLegendArgs) PowerpackV2WidgetPointPlotDefinitionLegendPtrInput {
+	return (*powerpackV2WidgetPointPlotDefinitionLegendPtrType)(v)
+}
+
+func (*powerpackV2WidgetPointPlotDefinitionLegendPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetPointPlotDefinitionLegend)(nil)).Elem()
+}
+
+func (i *powerpackV2WidgetPointPlotDefinitionLegendPtrType) ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutput() PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackV2WidgetPointPlotDefinitionLegendPtrType) ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionLegendOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetPointPlotDefinitionLegendOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionLegend)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionLegendOutput) ToPowerpackV2WidgetPointPlotDefinitionLegendOutput() PowerpackV2WidgetPointPlotDefinitionLegendOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionLegendOutput) ToPowerpackV2WidgetPointPlotDefinitionLegendOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionLegendOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionLegendOutput) ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutput() PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput {
+	return o.ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionLegendOutput) ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetPointPlotDefinitionLegend) *PowerpackV2WidgetPointPlotDefinitionLegend {
+		return &v
+	}).(PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput)
+}
+
+// Type of legend to show for the point plot widget. Valid values are `automatic`, `none`.
+func (o PowerpackV2WidgetPointPlotDefinitionLegendOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionLegend) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetPointPlotDefinitionLegend)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput) ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutput() PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput) ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput) Elem() PowerpackV2WidgetPointPlotDefinitionLegendOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionLegend) PowerpackV2WidgetPointPlotDefinitionLegend {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackV2WidgetPointPlotDefinitionLegend
+		return ret
+	}).(PowerpackV2WidgetPointPlotDefinitionLegendOutput)
+}
+
+// Type of legend to show for the point plot widget. Valid values are `automatic`, `none`.
+func (o PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionLegend) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionMarker struct {
+	// Combination of a severity (`error`, `warning`, `ok`, or `info`) and a line type (`dashed`, `solid`, or `bold`). For Distribution widgets, this can be set to `percentile`. Example: `error dashed`.
+	DisplayType *string `pulumi:"displayType"`
+	// Label to display over the marker.
+	Label *string `pulumi:"label"`
+	// Timestamp for the marker position.
+	Time *string `pulumi:"time"`
+	// Value to apply. Can be a single value `y = 15` or a range of values `0 < y < 10`. For Distribution widgets with `displayType` set to `percentile`, this should be a numeric percentile value (for example, `90` for P90).
+	Value string `pulumi:"value"`
+}
+
+// PowerpackV2WidgetPointPlotDefinitionMarkerInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionMarkerArgs and PowerpackV2WidgetPointPlotDefinitionMarkerOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionMarkerInput` via:
+//
+//	PowerpackV2WidgetPointPlotDefinitionMarkerArgs{...}
+type PowerpackV2WidgetPointPlotDefinitionMarkerInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetPointPlotDefinitionMarkerOutput() PowerpackV2WidgetPointPlotDefinitionMarkerOutput
+	ToPowerpackV2WidgetPointPlotDefinitionMarkerOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionMarkerOutput
+}
+
+type PowerpackV2WidgetPointPlotDefinitionMarkerArgs struct {
+	// Combination of a severity (`error`, `warning`, `ok`, or `info`) and a line type (`dashed`, `solid`, or `bold`). For Distribution widgets, this can be set to `percentile`. Example: `error dashed`.
+	DisplayType pulumi.StringPtrInput `pulumi:"displayType"`
+	// Label to display over the marker.
+	Label pulumi.StringPtrInput `pulumi:"label"`
+	// Timestamp for the marker position.
+	Time pulumi.StringPtrInput `pulumi:"time"`
+	// Value to apply. Can be a single value `y = 15` or a range of values `0 < y < 10`. For Distribution widgets with `displayType` set to `percentile`, this should be a numeric percentile value (for example, `90` for P90).
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (PowerpackV2WidgetPointPlotDefinitionMarkerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionMarker)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionMarkerArgs) ToPowerpackV2WidgetPointPlotDefinitionMarkerOutput() PowerpackV2WidgetPointPlotDefinitionMarkerOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionMarkerOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionMarkerArgs) ToPowerpackV2WidgetPointPlotDefinitionMarkerOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionMarkerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionMarkerOutput)
+}
+
+// PowerpackV2WidgetPointPlotDefinitionMarkerArrayInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionMarkerArray and PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionMarkerArrayInput` via:
+//
+//	PowerpackV2WidgetPointPlotDefinitionMarkerArray{ PowerpackV2WidgetPointPlotDefinitionMarkerArgs{...} }
+type PowerpackV2WidgetPointPlotDefinitionMarkerArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput() PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput
+	ToPowerpackV2WidgetPointPlotDefinitionMarkerArrayOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput
+}
+
+type PowerpackV2WidgetPointPlotDefinitionMarkerArray []PowerpackV2WidgetPointPlotDefinitionMarkerInput
+
+func (PowerpackV2WidgetPointPlotDefinitionMarkerArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetPointPlotDefinitionMarker)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionMarkerArray) ToPowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput() PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionMarkerArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionMarkerArray) ToPowerpackV2WidgetPointPlotDefinitionMarkerArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionMarkerOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetPointPlotDefinitionMarkerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionMarker)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionMarkerOutput) ToPowerpackV2WidgetPointPlotDefinitionMarkerOutput() PowerpackV2WidgetPointPlotDefinitionMarkerOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionMarkerOutput) ToPowerpackV2WidgetPointPlotDefinitionMarkerOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionMarkerOutput {
+	return o
+}
+
+// Combination of a severity (`error`, `warning`, `ok`, or `info`) and a line type (`dashed`, `solid`, or `bold`). For Distribution widgets, this can be set to `percentile`. Example: `error dashed`.
+func (o PowerpackV2WidgetPointPlotDefinitionMarkerOutput) DisplayType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionMarker) *string { return v.DisplayType }).(pulumi.StringPtrOutput)
+}
+
+// Label to display over the marker.
+func (o PowerpackV2WidgetPointPlotDefinitionMarkerOutput) Label() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionMarker) *string { return v.Label }).(pulumi.StringPtrOutput)
+}
+
+// Timestamp for the marker position.
+func (o PowerpackV2WidgetPointPlotDefinitionMarkerOutput) Time() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionMarker) *string { return v.Time }).(pulumi.StringPtrOutput)
+}
+
+// Value to apply. Can be a single value `y = 15` or a range of values `0 < y < 10`. For Distribution widgets with `displayType` set to `percentile`, this should be a numeric percentile value (for example, `90` for P90).
+func (o PowerpackV2WidgetPointPlotDefinitionMarkerOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionMarker) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetPointPlotDefinitionMarker)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput) ToPowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput() PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput) ToPowerpackV2WidgetPointPlotDefinitionMarkerArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetPointPlotDefinitionMarkerOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetPointPlotDefinitionMarker {
+		return vs[0].([]PowerpackV2WidgetPointPlotDefinitionMarker)[vs[1].(int)]
+	}).(PowerpackV2WidgetPointPlotDefinitionMarkerOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionRequest struct {
+	// Maximum number of data points to return.
+	Limit *int `pulumi:"limit"`
+	// Projection configuration for the point plot request.
+	Projection PowerpackV2WidgetPointPlotDefinitionRequestProjection `pulumi:"projection"`
+	// Query configuration for the point plot request.
+	Query PowerpackV2WidgetPointPlotDefinitionRequestQuery `pulumi:"query"`
+	// The type of data request. Must be `dataProjection`. Valid values are `dataProjection`.
+	RequestType string `pulumi:"requestType"`
+}
+
+// PowerpackV2WidgetPointPlotDefinitionRequestInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionRequestArgs and PowerpackV2WidgetPointPlotDefinitionRequestOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionRequestInput` via:
+//
+//	PowerpackV2WidgetPointPlotDefinitionRequestArgs{...}
+type PowerpackV2WidgetPointPlotDefinitionRequestInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetPointPlotDefinitionRequestOutput() PowerpackV2WidgetPointPlotDefinitionRequestOutput
+	ToPowerpackV2WidgetPointPlotDefinitionRequestOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionRequestOutput
+}
+
+type PowerpackV2WidgetPointPlotDefinitionRequestArgs struct {
+	// Maximum number of data points to return.
+	Limit pulumi.IntPtrInput `pulumi:"limit"`
+	// Projection configuration for the point plot request.
+	Projection PowerpackV2WidgetPointPlotDefinitionRequestProjectionInput `pulumi:"projection"`
+	// Query configuration for the point plot request.
+	Query PowerpackV2WidgetPointPlotDefinitionRequestQueryInput `pulumi:"query"`
+	// The type of data request. Must be `dataProjection`. Valid values are `dataProjection`.
+	RequestType pulumi.StringInput `pulumi:"requestType"`
+}
+
+func (PowerpackV2WidgetPointPlotDefinitionRequestArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequest)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionRequestArgs) ToPowerpackV2WidgetPointPlotDefinitionRequestOutput() PowerpackV2WidgetPointPlotDefinitionRequestOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionRequestOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionRequestArgs) ToPowerpackV2WidgetPointPlotDefinitionRequestOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionRequestOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionRequestOutput)
+}
+
+// PowerpackV2WidgetPointPlotDefinitionRequestArrayInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionRequestArray and PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionRequestArrayInput` via:
+//
+//	PowerpackV2WidgetPointPlotDefinitionRequestArray{ PowerpackV2WidgetPointPlotDefinitionRequestArgs{...} }
+type PowerpackV2WidgetPointPlotDefinitionRequestArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetPointPlotDefinitionRequestArrayOutput() PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput
+	ToPowerpackV2WidgetPointPlotDefinitionRequestArrayOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput
+}
+
+type PowerpackV2WidgetPointPlotDefinitionRequestArray []PowerpackV2WidgetPointPlotDefinitionRequestInput
+
+func (PowerpackV2WidgetPointPlotDefinitionRequestArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetPointPlotDefinitionRequest)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionRequestArray) ToPowerpackV2WidgetPointPlotDefinitionRequestArrayOutput() PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionRequestArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionRequestArray) ToPowerpackV2WidgetPointPlotDefinitionRequestArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionRequestOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetPointPlotDefinitionRequestOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequest)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionRequestOutput) ToPowerpackV2WidgetPointPlotDefinitionRequestOutput() PowerpackV2WidgetPointPlotDefinitionRequestOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionRequestOutput) ToPowerpackV2WidgetPointPlotDefinitionRequestOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionRequestOutput {
+	return o
+}
+
+// Maximum number of data points to return.
+func (o PowerpackV2WidgetPointPlotDefinitionRequestOutput) Limit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequest) *int { return v.Limit }).(pulumi.IntPtrOutput)
+}
+
+// Projection configuration for the point plot request.
+func (o PowerpackV2WidgetPointPlotDefinitionRequestOutput) Projection() PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequest) PowerpackV2WidgetPointPlotDefinitionRequestProjection {
+		return v.Projection
+	}).(PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput)
+}
+
+// Query configuration for the point plot request.
+func (o PowerpackV2WidgetPointPlotDefinitionRequestOutput) Query() PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequest) PowerpackV2WidgetPointPlotDefinitionRequestQuery {
+		return v.Query
+	}).(PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput)
+}
+
+// The type of data request. Must be `dataProjection`. Valid values are `dataProjection`.
+func (o PowerpackV2WidgetPointPlotDefinitionRequestOutput) RequestType() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequest) string { return v.RequestType }).(pulumi.StringOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetPointPlotDefinitionRequest)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput) ToPowerpackV2WidgetPointPlotDefinitionRequestArrayOutput() PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput) ToPowerpackV2WidgetPointPlotDefinitionRequestArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetPointPlotDefinitionRequestOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetPointPlotDefinitionRequest {
+		return vs[0].([]PowerpackV2WidgetPointPlotDefinitionRequest)[vs[1].(int)]
+	}).(PowerpackV2WidgetPointPlotDefinitionRequestOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionRequestProjection struct {
+	// List of dimension mappings for the projection.
+	Dimensions []PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimension `pulumi:"dimensions"`
+	// Additional columns to include in the projection.
+	ExtraColumns []string `pulumi:"extraColumns"`
+	// Type of the projection. Must be `pointPlot`. Valid values are `pointPlot`.
+	Type string `pulumi:"type"`
+}
+
+// PowerpackV2WidgetPointPlotDefinitionRequestProjectionInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionRequestProjectionArgs and PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionRequestProjectionInput` via:
+//
+//	PowerpackV2WidgetPointPlotDefinitionRequestProjectionArgs{...}
+type PowerpackV2WidgetPointPlotDefinitionRequestProjectionInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput() PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput
+	ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput
+}
+
+type PowerpackV2WidgetPointPlotDefinitionRequestProjectionArgs struct {
+	// List of dimension mappings for the projection.
+	Dimensions PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayInput `pulumi:"dimensions"`
+	// Additional columns to include in the projection.
+	ExtraColumns pulumi.StringArrayInput `pulumi:"extraColumns"`
+	// Type of the projection. Must be `pointPlot`. Valid values are `pointPlot`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (PowerpackV2WidgetPointPlotDefinitionRequestProjectionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequestProjection)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionRequestProjectionArgs) ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput() PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionRequestProjectionArgs) ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequestProjection)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput) ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput() PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput) ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput {
+	return o
+}
+
+// List of dimension mappings for the projection.
+func (o PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput) Dimensions() PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequestProjection) []PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimension {
+		return v.Dimensions
+	}).(PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput)
+}
+
+// Additional columns to include in the projection.
+func (o PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput) ExtraColumns() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequestProjection) []string { return v.ExtraColumns }).(pulumi.StringArrayOutput)
+}
+
+// Type of the projection. Must be `pointPlot`. Valid values are `pointPlot`.
+func (o PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequestProjection) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimension struct {
+	// Alias for the column.
+	Alias *string `pulumi:"alias"`
+	// Source column name from the dataset.
+	Column string `pulumi:"column"`
+	// Dimension of the point plot. Valid values are `group`, `time`, `y`, `radius`.
+	Dimension string `pulumi:"dimension"`
+}
+
+// PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArgs and PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionInput` via:
+//
+//	PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArgs{...}
+type PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput() PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput
+	ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput
+}
+
+type PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArgs struct {
+	// Alias for the column.
+	Alias pulumi.StringPtrInput `pulumi:"alias"`
+	// Source column name from the dataset.
+	Column pulumi.StringInput `pulumi:"column"`
+	// Dimension of the point plot. Valid values are `group`, `time`, `y`, `radius`.
+	Dimension pulumi.StringInput `pulumi:"dimension"`
+}
+
+func (PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimension)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArgs) ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput() PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArgs) ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput)
+}
+
+// PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArray and PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayInput` via:
+//
+//	PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArray{ PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArgs{...} }
+type PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput() PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput
+	ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput
+}
+
+type PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArray []PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionInput
+
+func (PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimension)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArray) ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput() PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArray) ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimension)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput) ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput() PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput) ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput {
+	return o
+}
+
+// Alias for the column.
+func (o PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput) Alias() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimension) *string { return v.Alias }).(pulumi.StringPtrOutput)
+}
+
+// Source column name from the dataset.
+func (o PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput) Column() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimension) string { return v.Column }).(pulumi.StringOutput)
+}
+
+// Dimension of the point plot. Valid values are `group`, `time`, `y`, `radius`.
+func (o PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput) Dimension() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimension) string { return v.Dimension }).(pulumi.StringOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimension)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput) ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput() PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput) ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimension {
+		return vs[0].([]PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimension)[vs[1].(int)]
+	}).(PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionRequestQuery struct {
+	// Data source for the query (for example, `logs`).
+	DataSource string `pulumi:"dataSource"`
+	// List of indexes to query.
+	Indexes []string `pulumi:"indexes"`
+	// The query string to filter events.
+	QueryString string `pulumi:"queryString"`
+	// Storage location for the query.
+	Storage *string `pulumi:"storage"`
+}
+
+// PowerpackV2WidgetPointPlotDefinitionRequestQueryInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionRequestQueryArgs and PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionRequestQueryInput` via:
+//
+//	PowerpackV2WidgetPointPlotDefinitionRequestQueryArgs{...}
+type PowerpackV2WidgetPointPlotDefinitionRequestQueryInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetPointPlotDefinitionRequestQueryOutput() PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput
+	ToPowerpackV2WidgetPointPlotDefinitionRequestQueryOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput
+}
+
+type PowerpackV2WidgetPointPlotDefinitionRequestQueryArgs struct {
+	// Data source for the query (for example, `logs`).
+	DataSource pulumi.StringInput `pulumi:"dataSource"`
+	// List of indexes to query.
+	Indexes pulumi.StringArrayInput `pulumi:"indexes"`
+	// The query string to filter events.
+	QueryString pulumi.StringInput `pulumi:"queryString"`
+	// Storage location for the query.
+	Storage pulumi.StringPtrInput `pulumi:"storage"`
+}
+
+func (PowerpackV2WidgetPointPlotDefinitionRequestQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequestQuery)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionRequestQueryArgs) ToPowerpackV2WidgetPointPlotDefinitionRequestQueryOutput() PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionRequestQueryOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionRequestQueryArgs) ToPowerpackV2WidgetPointPlotDefinitionRequestQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequestQuery)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput) ToPowerpackV2WidgetPointPlotDefinitionRequestQueryOutput() PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput) ToPowerpackV2WidgetPointPlotDefinitionRequestQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput {
+	return o
+}
+
+// Data source for the query (for example, `logs`).
+func (o PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput) DataSource() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequestQuery) string { return v.DataSource }).(pulumi.StringOutput)
+}
+
+// List of indexes to query.
+func (o PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput) Indexes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequestQuery) []string { return v.Indexes }).(pulumi.StringArrayOutput)
+}
+
+// The query string to filter events.
+func (o PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput) QueryString() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequestQuery) string { return v.QueryString }).(pulumi.StringOutput)
+}
+
+// Storage location for the query.
+func (o PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput) Storage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequestQuery) *string { return v.Storage }).(pulumi.StringPtrOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionTime struct {
+	// A fixed time range with explicit start and end times.
+	Fixed *PowerpackV2WidgetPointPlotDefinitionTimeFixed `pulumi:"fixed"`
+	// An arbitrary live time span, such as 17 minutes or 6 hours.
+	Live *PowerpackV2WidgetPointPlotDefinitionTimeLive `pulumi:"live"`
+}
+
+// PowerpackV2WidgetPointPlotDefinitionTimeInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionTimeArgs and PowerpackV2WidgetPointPlotDefinitionTimeOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionTimeInput` via:
+//
+//	PowerpackV2WidgetPointPlotDefinitionTimeArgs{...}
+type PowerpackV2WidgetPointPlotDefinitionTimeInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetPointPlotDefinitionTimeOutput() PowerpackV2WidgetPointPlotDefinitionTimeOutput
+	ToPowerpackV2WidgetPointPlotDefinitionTimeOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionTimeOutput
+}
+
+type PowerpackV2WidgetPointPlotDefinitionTimeArgs struct {
+	// A fixed time range with explicit start and end times.
+	Fixed PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrInput `pulumi:"fixed"`
+	// An arbitrary live time span, such as 17 minutes or 6 hours.
+	Live PowerpackV2WidgetPointPlotDefinitionTimeLivePtrInput `pulumi:"live"`
+}
+
+func (PowerpackV2WidgetPointPlotDefinitionTimeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionTime)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionTimeArgs) ToPowerpackV2WidgetPointPlotDefinitionTimeOutput() PowerpackV2WidgetPointPlotDefinitionTimeOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionTimeOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionTimeArgs) ToPowerpackV2WidgetPointPlotDefinitionTimeOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionTimeOutput)
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionTimeArgs) ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutput() PowerpackV2WidgetPointPlotDefinitionTimePtrOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionTimeArgs) ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionTimeOutput).ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutputWithContext(ctx)
+}
+
+// PowerpackV2WidgetPointPlotDefinitionTimePtrInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionTimeArgs, PowerpackV2WidgetPointPlotDefinitionTimePtr and PowerpackV2WidgetPointPlotDefinitionTimePtrOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionTimePtrInput` via:
+//
+//	        PowerpackV2WidgetPointPlotDefinitionTimeArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackV2WidgetPointPlotDefinitionTimePtrInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutput() PowerpackV2WidgetPointPlotDefinitionTimePtrOutput
+	ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionTimePtrOutput
+}
+
+type powerpackV2WidgetPointPlotDefinitionTimePtrType PowerpackV2WidgetPointPlotDefinitionTimeArgs
+
+func PowerpackV2WidgetPointPlotDefinitionTimePtr(v *PowerpackV2WidgetPointPlotDefinitionTimeArgs) PowerpackV2WidgetPointPlotDefinitionTimePtrInput {
+	return (*powerpackV2WidgetPointPlotDefinitionTimePtrType)(v)
+}
+
+func (*powerpackV2WidgetPointPlotDefinitionTimePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetPointPlotDefinitionTime)(nil)).Elem()
+}
+
+func (i *powerpackV2WidgetPointPlotDefinitionTimePtrType) ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutput() PowerpackV2WidgetPointPlotDefinitionTimePtrOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackV2WidgetPointPlotDefinitionTimePtrType) ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionTimePtrOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionTimeOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetPointPlotDefinitionTimeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionTime)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionTimeOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeOutput() PowerpackV2WidgetPointPlotDefinitionTimeOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionTimeOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionTimeOutput) ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutput() PowerpackV2WidgetPointPlotDefinitionTimePtrOutput {
+	return o.ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionTimeOutput) ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetPointPlotDefinitionTime) *PowerpackV2WidgetPointPlotDefinitionTime {
+		return &v
+	}).(PowerpackV2WidgetPointPlotDefinitionTimePtrOutput)
+}
+
+// A fixed time range with explicit start and end times.
+func (o PowerpackV2WidgetPointPlotDefinitionTimeOutput) Fixed() PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionTime) *PowerpackV2WidgetPointPlotDefinitionTimeFixed {
+		return v.Fixed
+	}).(PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput)
+}
+
+// An arbitrary live time span, such as 17 minutes or 6 hours.
+func (o PowerpackV2WidgetPointPlotDefinitionTimeOutput) Live() PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionTime) *PowerpackV2WidgetPointPlotDefinitionTimeLive {
+		return v.Live
+	}).(PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionTimePtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetPointPlotDefinitionTimePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetPointPlotDefinitionTime)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionTimePtrOutput) ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutput() PowerpackV2WidgetPointPlotDefinitionTimePtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionTimePtrOutput) ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimePtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionTimePtrOutput) Elem() PowerpackV2WidgetPointPlotDefinitionTimeOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionTime) PowerpackV2WidgetPointPlotDefinitionTime {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackV2WidgetPointPlotDefinitionTime
+		return ret
+	}).(PowerpackV2WidgetPointPlotDefinitionTimeOutput)
+}
+
+// A fixed time range with explicit start and end times.
+func (o PowerpackV2WidgetPointPlotDefinitionTimePtrOutput) Fixed() PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionTime) *PowerpackV2WidgetPointPlotDefinitionTimeFixed {
+		if v == nil {
+			return nil
+		}
+		return v.Fixed
+	}).(PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput)
+}
+
+// An arbitrary live time span, such as 17 minutes or 6 hours.
+func (o PowerpackV2WidgetPointPlotDefinitionTimePtrOutput) Live() PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionTime) *PowerpackV2WidgetPointPlotDefinitionTimeLive {
+		if v == nil {
+			return nil
+		}
+		return v.Live
+	}).(PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionTimeFixed struct {
+	// Start time in seconds since epoch.
+	From int `pulumi:"from"`
+	// End time in seconds since epoch.
+	To int `pulumi:"to"`
+}
+
+// PowerpackV2WidgetPointPlotDefinitionTimeFixedInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs and PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionTimeFixedInput` via:
+//
+//	PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs{...}
+type PowerpackV2WidgetPointPlotDefinitionTimeFixedInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetPointPlotDefinitionTimeFixedOutput() PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput
+	ToPowerpackV2WidgetPointPlotDefinitionTimeFixedOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput
+}
+
+type PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs struct {
+	// Start time in seconds since epoch.
+	From pulumi.IntInput `pulumi:"from"`
+	// End time in seconds since epoch.
+	To pulumi.IntInput `pulumi:"to"`
+}
+
+func (PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionTimeFixed)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs) ToPowerpackV2WidgetPointPlotDefinitionTimeFixedOutput() PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionTimeFixedOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs) ToPowerpackV2WidgetPointPlotDefinitionTimeFixedOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput)
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs) ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput() PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs) ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput).ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutputWithContext(ctx)
+}
+
+// PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs, PowerpackV2WidgetPointPlotDefinitionTimeFixedPtr and PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrInput` via:
+//
+//	        PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput() PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput
+	ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput
+}
+
+type powerpackV2WidgetPointPlotDefinitionTimeFixedPtrType PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs
+
+func PowerpackV2WidgetPointPlotDefinitionTimeFixedPtr(v *PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs) PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrInput {
+	return (*powerpackV2WidgetPointPlotDefinitionTimeFixedPtrType)(v)
+}
+
+func (*powerpackV2WidgetPointPlotDefinitionTimeFixedPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetPointPlotDefinitionTimeFixed)(nil)).Elem()
+}
+
+func (i *powerpackV2WidgetPointPlotDefinitionTimeFixedPtrType) ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput() PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackV2WidgetPointPlotDefinitionTimeFixedPtrType) ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionTimeFixed)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeFixedOutput() PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeFixedOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput() PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput {
+	return o.ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetPointPlotDefinitionTimeFixed) *PowerpackV2WidgetPointPlotDefinitionTimeFixed {
+		return &v
+	}).(PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput)
+}
+
+// Start time in seconds since epoch.
+func (o PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput) From() pulumi.IntOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionTimeFixed) int { return v.From }).(pulumi.IntOutput)
+}
+
+// End time in seconds since epoch.
+func (o PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput) To() pulumi.IntOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionTimeFixed) int { return v.To }).(pulumi.IntOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetPointPlotDefinitionTimeFixed)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput() PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput) Elem() PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionTimeFixed) PowerpackV2WidgetPointPlotDefinitionTimeFixed {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackV2WidgetPointPlotDefinitionTimeFixed
+		return ret
+	}).(PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput)
+}
+
+// Start time in seconds since epoch.
+func (o PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput) From() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionTimeFixed) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.From
+	}).(pulumi.IntPtrOutput)
+}
+
+// End time in seconds since epoch.
+func (o PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput) To() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionTimeFixed) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.To
+	}).(pulumi.IntPtrOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionTimeLive struct {
+	// Unit of the time span. Valid values are `minute`, `hour`, `day`, `week`, `month`, `year`.
+	Unit string `pulumi:"unit"`
+	// Value of the time span.
+	Value int `pulumi:"value"`
+}
+
+// PowerpackV2WidgetPointPlotDefinitionTimeLiveInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs and PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionTimeLiveInput` via:
+//
+//	PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs{...}
+type PowerpackV2WidgetPointPlotDefinitionTimeLiveInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetPointPlotDefinitionTimeLiveOutput() PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput
+	ToPowerpackV2WidgetPointPlotDefinitionTimeLiveOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput
+}
+
+type PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs struct {
+	// Unit of the time span. Valid values are `minute`, `hour`, `day`, `week`, `month`, `year`.
+	Unit pulumi.StringInput `pulumi:"unit"`
+	// Value of the time span.
+	Value pulumi.IntInput `pulumi:"value"`
+}
+
+func (PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionTimeLive)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs) ToPowerpackV2WidgetPointPlotDefinitionTimeLiveOutput() PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionTimeLiveOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs) ToPowerpackV2WidgetPointPlotDefinitionTimeLiveOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput)
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs) ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput() PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs) ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput).ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutputWithContext(ctx)
+}
+
+// PowerpackV2WidgetPointPlotDefinitionTimeLivePtrInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs, PowerpackV2WidgetPointPlotDefinitionTimeLivePtr and PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionTimeLivePtrInput` via:
+//
+//	        PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackV2WidgetPointPlotDefinitionTimeLivePtrInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput() PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput
+	ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput
+}
+
+type powerpackV2WidgetPointPlotDefinitionTimeLivePtrType PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs
+
+func PowerpackV2WidgetPointPlotDefinitionTimeLivePtr(v *PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs) PowerpackV2WidgetPointPlotDefinitionTimeLivePtrInput {
+	return (*powerpackV2WidgetPointPlotDefinitionTimeLivePtrType)(v)
+}
+
+func (*powerpackV2WidgetPointPlotDefinitionTimeLivePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetPointPlotDefinitionTimeLive)(nil)).Elem()
+}
+
+func (i *powerpackV2WidgetPointPlotDefinitionTimeLivePtrType) ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput() PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackV2WidgetPointPlotDefinitionTimeLivePtrType) ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionTimeLive)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeLiveOutput() PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeLiveOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput() PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput {
+	return o.ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetPointPlotDefinitionTimeLive) *PowerpackV2WidgetPointPlotDefinitionTimeLive {
+		return &v
+	}).(PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput)
+}
+
+// Unit of the time span. Valid values are `minute`, `hour`, `day`, `week`, `month`, `year`.
+func (o PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput) Unit() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionTimeLive) string { return v.Unit }).(pulumi.StringOutput)
+}
+
+// Value of the time span.
+func (o PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput) Value() pulumi.IntOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionTimeLive) int { return v.Value }).(pulumi.IntOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetPointPlotDefinitionTimeLive)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput() PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput) Elem() PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionTimeLive) PowerpackV2WidgetPointPlotDefinitionTimeLive {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackV2WidgetPointPlotDefinitionTimeLive
+		return ret
+	}).(PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput)
+}
+
+// Unit of the time span. Valid values are `minute`, `hour`, `day`, `week`, `month`, `year`.
+func (o PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput) Unit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionTimeLive) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Unit
+	}).(pulumi.StringPtrOutput)
+}
+
+// Value of the time span.
+func (o PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput) Value() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionTimeLive) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.Value
+	}).(pulumi.IntPtrOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionYaxis struct {
+	// Set to `true` to include zero.
+	IncludeZero *bool `pulumi:"includeZero"`
+	// The label of the axis to display on the graph. Only usable on Scatterplot Widgets.
+	Label *string `pulumi:"label"`
+	// Specifies the maximum numeric value to show on the axis. Defaults to `auto`.
+	Max *string `pulumi:"max"`
+	// Specifies the minimum numeric value to show on the axis. Defaults to `auto`.
+	Min *string `pulumi:"min"`
+	// Specifies the scale type. Possible values are `linear`, `log`, `sqrt`, and `pow##` (for example `pow2` or `pow0.5`).
+	Scale *string `pulumi:"scale"`
+}
+
+// PowerpackV2WidgetPointPlotDefinitionYaxisInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionYaxisArgs and PowerpackV2WidgetPointPlotDefinitionYaxisOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionYaxisInput` via:
+//
+//	PowerpackV2WidgetPointPlotDefinitionYaxisArgs{...}
+type PowerpackV2WidgetPointPlotDefinitionYaxisInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetPointPlotDefinitionYaxisOutput() PowerpackV2WidgetPointPlotDefinitionYaxisOutput
+	ToPowerpackV2WidgetPointPlotDefinitionYaxisOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionYaxisOutput
+}
+
+type PowerpackV2WidgetPointPlotDefinitionYaxisArgs struct {
+	// Set to `true` to include zero.
+	IncludeZero pulumi.BoolPtrInput `pulumi:"includeZero"`
+	// The label of the axis to display on the graph. Only usable on Scatterplot Widgets.
+	Label pulumi.StringPtrInput `pulumi:"label"`
+	// Specifies the maximum numeric value to show on the axis. Defaults to `auto`.
+	Max pulumi.StringPtrInput `pulumi:"max"`
+	// Specifies the minimum numeric value to show on the axis. Defaults to `auto`.
+	Min pulumi.StringPtrInput `pulumi:"min"`
+	// Specifies the scale type. Possible values are `linear`, `log`, `sqrt`, and `pow##` (for example `pow2` or `pow0.5`).
+	Scale pulumi.StringPtrInput `pulumi:"scale"`
+}
+
+func (PowerpackV2WidgetPointPlotDefinitionYaxisArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionYaxis)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionYaxisArgs) ToPowerpackV2WidgetPointPlotDefinitionYaxisOutput() PowerpackV2WidgetPointPlotDefinitionYaxisOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionYaxisOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionYaxisArgs) ToPowerpackV2WidgetPointPlotDefinitionYaxisOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionYaxisOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionYaxisOutput)
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionYaxisArgs) ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput() PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetPointPlotDefinitionYaxisArgs) ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionYaxisOutput).ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutputWithContext(ctx)
+}
+
+// PowerpackV2WidgetPointPlotDefinitionYaxisPtrInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionYaxisArgs, PowerpackV2WidgetPointPlotDefinitionYaxisPtr and PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionYaxisPtrInput` via:
+//
+//	        PowerpackV2WidgetPointPlotDefinitionYaxisArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackV2WidgetPointPlotDefinitionYaxisPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput() PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput
+	ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput
+}
+
+type powerpackV2WidgetPointPlotDefinitionYaxisPtrType PowerpackV2WidgetPointPlotDefinitionYaxisArgs
+
+func PowerpackV2WidgetPointPlotDefinitionYaxisPtr(v *PowerpackV2WidgetPointPlotDefinitionYaxisArgs) PowerpackV2WidgetPointPlotDefinitionYaxisPtrInput {
+	return (*powerpackV2WidgetPointPlotDefinitionYaxisPtrType)(v)
+}
+
+func (*powerpackV2WidgetPointPlotDefinitionYaxisPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetPointPlotDefinitionYaxis)(nil)).Elem()
+}
+
+func (i *powerpackV2WidgetPointPlotDefinitionYaxisPtrType) ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput() PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput {
+	return i.ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackV2WidgetPointPlotDefinitionYaxisPtrType) ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionYaxisOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetPointPlotDefinitionYaxisOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionYaxis)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionYaxisOutput) ToPowerpackV2WidgetPointPlotDefinitionYaxisOutput() PowerpackV2WidgetPointPlotDefinitionYaxisOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionYaxisOutput) ToPowerpackV2WidgetPointPlotDefinitionYaxisOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionYaxisOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionYaxisOutput) ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput() PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput {
+	return o.ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionYaxisOutput) ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetPointPlotDefinitionYaxis) *PowerpackV2WidgetPointPlotDefinitionYaxis {
+		return &v
+	}).(PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput)
+}
+
+// Set to `true` to include zero.
+func (o PowerpackV2WidgetPointPlotDefinitionYaxisOutput) IncludeZero() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionYaxis) *bool { return v.IncludeZero }).(pulumi.BoolPtrOutput)
+}
+
+// The label of the axis to display on the graph. Only usable on Scatterplot Widgets.
+func (o PowerpackV2WidgetPointPlotDefinitionYaxisOutput) Label() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionYaxis) *string { return v.Label }).(pulumi.StringPtrOutput)
+}
+
+// Specifies the maximum numeric value to show on the axis. Defaults to `auto`.
+func (o PowerpackV2WidgetPointPlotDefinitionYaxisOutput) Max() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionYaxis) *string { return v.Max }).(pulumi.StringPtrOutput)
+}
+
+// Specifies the minimum numeric value to show on the axis. Defaults to `auto`.
+func (o PowerpackV2WidgetPointPlotDefinitionYaxisOutput) Min() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionYaxis) *string { return v.Min }).(pulumi.StringPtrOutput)
+}
+
+// Specifies the scale type. Possible values are `linear`, `log`, `sqrt`, and `pow##` (for example `pow2` or `pow0.5`).
+func (o PowerpackV2WidgetPointPlotDefinitionYaxisOutput) Scale() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionYaxis) *string { return v.Scale }).(pulumi.StringPtrOutput)
+}
+
+type PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetPointPlotDefinitionYaxis)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput) ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput() PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput) ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput) Elem() PowerpackV2WidgetPointPlotDefinitionYaxisOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionYaxis) PowerpackV2WidgetPointPlotDefinitionYaxis {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackV2WidgetPointPlotDefinitionYaxis
+		return ret
+	}).(PowerpackV2WidgetPointPlotDefinitionYaxisOutput)
+}
+
+// Set to `true` to include zero.
+func (o PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput) IncludeZero() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionYaxis) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IncludeZero
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The label of the axis to display on the graph. Only usable on Scatterplot Widgets.
+func (o PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput) Label() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionYaxis) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Label
+	}).(pulumi.StringPtrOutput)
+}
+
+// Specifies the maximum numeric value to show on the axis. Defaults to `auto`.
+func (o PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput) Max() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionYaxis) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Max
+	}).(pulumi.StringPtrOutput)
+}
+
+// Specifies the minimum numeric value to show on the axis. Defaults to `auto`.
+func (o PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput) Min() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionYaxis) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Min
+	}).(pulumi.StringPtrOutput)
+}
+
+// Specifies the scale type. Possible values are `linear`, `log`, `sqrt`, and `pow##` (for example `pow2` or `pow0.5`).
+func (o PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput) Scale() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionYaxis) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Scale
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQuery struct {
+	// Product Analytics audience filters.
+	AudienceFilters *PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters `pulumi:"audienceFilters"`
+	// Compute configuration for the Product Analytics Extended query.
+	Compute PowerpackV2WidgetProductAnalyticsExtendedQueryCompute `pulumi:"compute"`
+	// Data source for Product Analytics Extended queries. Valid values are `productAnalyticsExtended`.
+	DataSource string `pulumi:"dataSource"`
+	// Group by configuration for the Product Analytics Extended query.
+	GroupBies []PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy `pulumi:"groupBies"`
+	// Event indexes to query. Use `*` to query all indexes.
+	Indexes []string `pulumi:"indexes"`
+	// Name of the query for use in formulas.
+	Name string `pulumi:"name"`
+	// Base Product Analytics event query.
+	Query PowerpackV2WidgetProductAnalyticsExtendedQueryQuery `pulumi:"query"`
+}
+
+// PowerpackV2WidgetProductAnalyticsExtendedQueryInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryArgs and PowerpackV2WidgetProductAnalyticsExtendedQueryOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsExtendedQueryArgs{...}
+type PowerpackV2WidgetProductAnalyticsExtendedQueryInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryOutput
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryArgs struct {
+	// Product Analytics audience filters.
+	AudienceFilters PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrInput `pulumi:"audienceFilters"`
+	// Compute configuration for the Product Analytics Extended query.
+	Compute PowerpackV2WidgetProductAnalyticsExtendedQueryComputeInput `pulumi:"compute"`
+	// Data source for Product Analytics Extended queries. Valid values are `productAnalyticsExtended`.
+	DataSource pulumi.StringInput `pulumi:"dataSource"`
+	// Group by configuration for the Product Analytics Extended query.
+	GroupBies PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayInput `pulumi:"groupBies"`
+	// Event indexes to query. Use `*` to query all indexes.
+	Indexes pulumi.StringArrayInput `pulumi:"indexes"`
+	// Name of the query for use in formulas.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Base Product Analytics event query.
+	Query PowerpackV2WidgetProductAnalyticsExtendedQueryQueryInput `pulumi:"query"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQuery)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryOutput)
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryOutput).ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutputWithContext(ctx)
+}
+
+// PowerpackV2WidgetProductAnalyticsExtendedQueryPtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryArgs, PowerpackV2WidgetProductAnalyticsExtendedQueryPtr and PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryPtrInput` via:
+//
+//	        PowerpackV2WidgetProductAnalyticsExtendedQueryArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackV2WidgetProductAnalyticsExtendedQueryPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput
+}
+
+type powerpackV2WidgetProductAnalyticsExtendedQueryPtrType PowerpackV2WidgetProductAnalyticsExtendedQueryArgs
+
+func PowerpackV2WidgetProductAnalyticsExtendedQueryPtr(v *PowerpackV2WidgetProductAnalyticsExtendedQueryArgs) PowerpackV2WidgetProductAnalyticsExtendedQueryPtrInput {
+	return (*powerpackV2WidgetProductAnalyticsExtendedQueryPtrType)(v)
+}
+
+func (*powerpackV2WidgetProductAnalyticsExtendedQueryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQuery)(nil)).Elem()
+}
+
+func (i *powerpackV2WidgetProductAnalyticsExtendedQueryPtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackV2WidgetProductAnalyticsExtendedQueryPtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQuery)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput {
+	return o.ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsExtendedQuery) *PowerpackV2WidgetProductAnalyticsExtendedQuery {
+		return &v
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput)
+}
+
+// Product Analytics audience filters.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryOutput) AudienceFilters() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQuery) *PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters {
+		return v.AudienceFilters
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput)
+}
+
+// Compute configuration for the Product Analytics Extended query.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryOutput) Compute() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQuery) PowerpackV2WidgetProductAnalyticsExtendedQueryCompute {
+		return v.Compute
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput)
+}
+
+// Data source for Product Analytics Extended queries. Valid values are `productAnalyticsExtended`.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryOutput) DataSource() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQuery) string { return v.DataSource }).(pulumi.StringOutput)
+}
+
+// Group by configuration for the Product Analytics Extended query.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryOutput) GroupBies() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQuery) []PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy {
+		return v.GroupBies
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput)
+}
+
+// Event indexes to query. Use `*` to query all indexes.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryOutput) Indexes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQuery) []string { return v.Indexes }).(pulumi.StringArrayOutput)
+}
+
+// Name of the query for use in formulas.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQuery) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Base Product Analytics event query.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryOutput) Query() PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQuery) PowerpackV2WidgetProductAnalyticsExtendedQueryQuery {
+		return v.Query
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQuery)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput) Elem() PowerpackV2WidgetProductAnalyticsExtendedQueryOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQuery) PowerpackV2WidgetProductAnalyticsExtendedQuery {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackV2WidgetProductAnalyticsExtendedQuery
+		return ret
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryOutput)
+}
+
+// Product Analytics audience filters.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput) AudienceFilters() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQuery) *PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters {
+		if v == nil {
+			return nil
+		}
+		return v.AudienceFilters
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput)
+}
+
+// Compute configuration for the Product Analytics Extended query.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput) Compute() PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQuery) *PowerpackV2WidgetProductAnalyticsExtendedQueryCompute {
+		if v == nil {
+			return nil
+		}
+		return &v.Compute
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput)
+}
+
+// Data source for Product Analytics Extended queries. Valid values are `productAnalyticsExtended`.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput) DataSource() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.DataSource
+	}).(pulumi.StringPtrOutput)
+}
+
+// Group by configuration for the Product Analytics Extended query.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput) GroupBies() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQuery) []PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy {
+		if v == nil {
+			return nil
+		}
+		return v.GroupBies
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput)
+}
+
+// Event indexes to query. Use `*` to query all indexes.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput) Indexes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQuery) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Indexes
+	}).(pulumi.StringArrayOutput)
+}
+
+// Name of the query for use in formulas.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Base Product Analytics event query.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput) Query() PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQuery) *PowerpackV2WidgetProductAnalyticsExtendedQueryQuery {
+		if v == nil {
+			return nil
+		}
+		return &v.Query
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters struct {
+	// Product Analytics audience account subqueries.
+	Accounts []PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccount `pulumi:"accounts"`
+	// An optional filter condition applied to the audience subquery.
+	FilterCondition *string `pulumi:"filterCondition"`
+	// Product Analytics audience segment subqueries.
+	Segments []PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegment `pulumi:"segments"`
+	// Product Analytics audience user subqueries.
+	Users []PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUser `pulumi:"users"`
+}
+
+// PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs and PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs{...}
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs struct {
+	// Product Analytics audience account subqueries.
+	Accounts PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayInput `pulumi:"accounts"`
+	// An optional filter condition applied to the audience subquery.
+	FilterCondition pulumi.StringPtrInput `pulumi:"filterCondition"`
+	// Product Analytics audience segment subqueries.
+	Segments PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayInput `pulumi:"segments"`
+	// Product Analytics audience user subqueries.
+	Users PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayInput `pulumi:"users"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput)
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput).ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutputWithContext(ctx)
+}
+
+// PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs, PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtr and PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrInput` via:
+//
+//	        PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput
+}
+
+type powerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrType PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs
+
+func PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtr(v *PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrInput {
+	return (*powerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrType)(v)
+}
+
+func (*powerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters)(nil)).Elem()
+}
+
+func (i *powerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput {
+	return o.ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters) *PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters {
+		return &v
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput)
+}
+
+// Product Analytics audience account subqueries.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput) Accounts() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters) []PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccount {
+		return v.Accounts
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput)
+}
+
+// An optional filter condition applied to the audience subquery.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput) FilterCondition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters) *string {
+		return v.FilterCondition
+	}).(pulumi.StringPtrOutput)
+}
+
+// Product Analytics audience segment subqueries.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput) Segments() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters) []PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegment {
+		return v.Segments
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput)
+}
+
+// Product Analytics audience user subqueries.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput) Users() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters) []PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUser {
+		return v.Users
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput) Elem() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters
+		return ret
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput)
+}
+
+// Product Analytics audience account subqueries.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput) Accounts() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters) []PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccount {
+		if v == nil {
+			return nil
+		}
+		return v.Accounts
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput)
+}
+
+// An optional filter condition applied to the audience subquery.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput) FilterCondition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters) *string {
+		if v == nil {
+			return nil
+		}
+		return v.FilterCondition
+	}).(pulumi.StringPtrOutput)
+}
+
+// Product Analytics audience segment subqueries.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput) Segments() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters) []PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegment {
+		if v == nil {
+			return nil
+		}
+		return v.Segments
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput)
+}
+
+// Product Analytics audience user subqueries.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput) Users() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters) []PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUser {
+		if v == nil {
+			return nil
+		}
+		return v.Users
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccount struct {
+	// The name of the account subquery.
+	Name *string `pulumi:"name"`
+	// The query string for the account subquery.
+	Query *string `pulumi:"query"`
+}
+
+// PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArgs and PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArgs{...}
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArgs struct {
+	// The name of the account subquery.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// The query string for the account subquery.
+	Query pulumi.StringPtrInput `pulumi:"query"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccount)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput)
+}
+
+// PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArray and PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArray{ PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArgs{...} }
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArray []PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountInput
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccount)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArray) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArray) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccount)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput {
+	return o
+}
+
+// The name of the account subquery.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccount) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// The query string for the account subquery.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput) Query() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccount) *string { return v.Query }).(pulumi.StringPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccount)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccount {
+		return vs[0].([]PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccount)[vs[1].(int)]
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegment struct {
+	// The name of the segment subquery.
+	Name *string `pulumi:"name"`
+	// The unique identifier of the segment.
+	SegmentId *string `pulumi:"segmentId"`
+}
+
+// PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArgs and PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArgs{...}
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArgs struct {
+	// The name of the segment subquery.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// The unique identifier of the segment.
+	SegmentId pulumi.StringPtrInput `pulumi:"segmentId"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegment)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput)
+}
+
+// PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArray and PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArray{ PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArgs{...} }
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArray []PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentInput
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegment)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArray) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArray) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegment)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput {
+	return o
+}
+
+// The name of the segment subquery.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegment) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// The unique identifier of the segment.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput) SegmentId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegment) *string {
+		return v.SegmentId
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegment)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegment {
+		return vs[0].([]PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegment)[vs[1].(int)]
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUser struct {
+	// The name of the user subquery.
+	Name *string `pulumi:"name"`
+	// The query string for the user subquery.
+	Query *string `pulumi:"query"`
+}
+
+// PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArgs and PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArgs{...}
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArgs struct {
+	// The name of the user subquery.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// The query string for the user subquery.
+	Query pulumi.StringPtrInput `pulumi:"query"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUser)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput)
+}
+
+// PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArray and PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArray{ PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArgs{...} }
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArray []PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserInput
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUser)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArray) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArray) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUser)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput {
+	return o
+}
+
+// The name of the user subquery.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUser) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// The query string for the user subquery.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput) Query() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUser) *string { return v.Query }).(pulumi.StringPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUser)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUser {
+		return vs[0].([]PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUser)[vs[1].(int)]
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryCompute struct {
+	// Aggregation method for the Product Analytics Extended query. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
+	Aggregation string `pulumi:"aggregation"`
+	// Fixed-width time bucket interval in milliseconds. Mutually exclusive with `rollup`.
+	Interval *int `pulumi:"interval"`
+	// Measurable attribute to compute.
+	Metric *string `pulumi:"metric"`
+	// Name of the compute for use in formulas.
+	Name *string `pulumi:"name"`
+	// Calendar-aligned time bucket. Mutually exclusive with `interval`.
+	Rollup *PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup `pulumi:"rollup"`
+}
+
+// PowerpackV2WidgetProductAnalyticsExtendedQueryComputeInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs and PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryComputeInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs{...}
+type PowerpackV2WidgetProductAnalyticsExtendedQueryComputeInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs struct {
+	// Aggregation method for the Product Analytics Extended query. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
+	Aggregation pulumi.StringInput `pulumi:"aggregation"`
+	// Fixed-width time bucket interval in milliseconds. Mutually exclusive with `rollup`.
+	Interval pulumi.IntPtrInput `pulumi:"interval"`
+	// Measurable attribute to compute.
+	Metric pulumi.StringPtrInput `pulumi:"metric"`
+	// Name of the compute for use in formulas.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Calendar-aligned time bucket. Mutually exclusive with `interval`.
+	Rollup PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrInput `pulumi:"rollup"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryCompute)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput)
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput).ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutputWithContext(ctx)
+}
+
+// PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs, PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtr and PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrInput` via:
+//
+//	        PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput
+}
+
+type powerpackV2WidgetProductAnalyticsExtendedQueryComputePtrType PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs
+
+func PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtr(v *PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs) PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrInput {
+	return (*powerpackV2WidgetProductAnalyticsExtendedQueryComputePtrType)(v)
+}
+
+func (*powerpackV2WidgetProductAnalyticsExtendedQueryComputePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQueryCompute)(nil)).Elem()
+}
+
+func (i *powerpackV2WidgetProductAnalyticsExtendedQueryComputePtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackV2WidgetProductAnalyticsExtendedQueryComputePtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryCompute)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput {
+	return o.ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsExtendedQueryCompute) *PowerpackV2WidgetProductAnalyticsExtendedQueryCompute {
+		return &v
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput)
+}
+
+// Aggregation method for the Product Analytics Extended query. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput) Aggregation() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryCompute) string { return v.Aggregation }).(pulumi.StringOutput)
+}
+
+// Fixed-width time bucket interval in milliseconds. Mutually exclusive with `rollup`.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput) Interval() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryCompute) *int { return v.Interval }).(pulumi.IntPtrOutput)
+}
+
+// Measurable attribute to compute.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput) Metric() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryCompute) *string { return v.Metric }).(pulumi.StringPtrOutput)
+}
+
+// Name of the compute for use in formulas.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryCompute) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Calendar-aligned time bucket. Mutually exclusive with `interval`.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput) Rollup() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryCompute) *PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup {
+		return v.Rollup
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQueryCompute)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput) Elem() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryCompute) PowerpackV2WidgetProductAnalyticsExtendedQueryCompute {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackV2WidgetProductAnalyticsExtendedQueryCompute
+		return ret
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput)
+}
+
+// Aggregation method for the Product Analytics Extended query. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput) Aggregation() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryCompute) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Aggregation
+	}).(pulumi.StringPtrOutput)
+}
+
+// Fixed-width time bucket interval in milliseconds. Mutually exclusive with `rollup`.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput) Interval() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryCompute) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Interval
+	}).(pulumi.IntPtrOutput)
+}
+
+// Measurable attribute to compute.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput) Metric() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryCompute) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Metric
+	}).(pulumi.StringPtrOutput)
+}
+
+// Name of the compute for use in formulas.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryCompute) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Calendar-aligned time bucket. Mutually exclusive with `interval`.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput) Rollup() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryCompute) *PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup {
+		if v == nil {
+			return nil
+		}
+		return v.Rollup
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup struct {
+	// Alignment of the calendar interval.
+	Alignment *string `pulumi:"alignment"`
+	// Quantity of the calendar interval.
+	Quantity *int `pulumi:"quantity"`
+	// Timezone for the calendar interval.
+	Timezone *string `pulumi:"timezone"`
+	// Type of calendar interval. Valid values are `day`, `week`, `month`, `year`, `quarter`, `minute`, `hour`.
+	Type string `pulumi:"type"`
+}
+
+// PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs and PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs{...}
+type PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs struct {
+	// Alignment of the calendar interval.
+	Alignment pulumi.StringPtrInput `pulumi:"alignment"`
+	// Quantity of the calendar interval.
+	Quantity pulumi.IntPtrInput `pulumi:"quantity"`
+	// Timezone for the calendar interval.
+	Timezone pulumi.StringPtrInput `pulumi:"timezone"`
+	// Type of calendar interval. Valid values are `day`, `week`, `month`, `year`, `quarter`, `minute`, `hour`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput)
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput).ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutputWithContext(ctx)
+}
+
+// PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs, PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtr and PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrInput` via:
+//
+//	        PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput
+}
+
+type powerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrType PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs
+
+func PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtr(v *PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs) PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrInput {
+	return (*powerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrType)(v)
+}
+
+func (*powerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup)(nil)).Elem()
+}
+
+func (i *powerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput {
+	return o.ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup) *PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup {
+		return &v
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput)
+}
+
+// Alignment of the calendar interval.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput) Alignment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup) *string { return v.Alignment }).(pulumi.StringPtrOutput)
+}
+
+// Quantity of the calendar interval.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput) Quantity() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup) *int { return v.Quantity }).(pulumi.IntPtrOutput)
+}
+
+// Timezone for the calendar interval.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput) Timezone() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup) *string { return v.Timezone }).(pulumi.StringPtrOutput)
+}
+
+// Type of calendar interval. Valid values are `day`, `week`, `month`, `year`, `quarter`, `minute`, `hour`.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput) Elem() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup) PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup
+		return ret
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput)
+}
+
+// Alignment of the calendar interval.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput) Alignment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Alignment
+	}).(pulumi.StringPtrOutput)
+}
+
+// Quantity of the calendar interval.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput) Quantity() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Quantity
+	}).(pulumi.IntPtrOutput)
+}
+
+// Timezone for the calendar interval.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput) Timezone() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Timezone
+	}).(pulumi.StringPtrOutput)
+}
+
+// Type of calendar interval. Valid values are `day`, `week`, `month`, `year`, `quarter`, `minute`, `hour`.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy struct {
+	// Facet name to group by.
+	Facet string `pulumi:"facet"`
+	// Maximum number of groups to return.
+	Limit *int `pulumi:"limit"`
+	// Whether to exclude events missing the group-by facet.
+	ShouldExcludeMissing *bool `pulumi:"shouldExcludeMissing"`
+	// Options for sorting group by results.
+	Sort *PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort `pulumi:"sort"`
+}
+
+// PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArgs and PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArgs{...}
+type PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArgs struct {
+	// Facet name to group by.
+	Facet pulumi.StringInput `pulumi:"facet"`
+	// Maximum number of groups to return.
+	Limit pulumi.IntPtrInput `pulumi:"limit"`
+	// Whether to exclude events missing the group-by facet.
+	ShouldExcludeMissing pulumi.BoolPtrInput `pulumi:"shouldExcludeMissing"`
+	// Options for sorting group by results.
+	Sort PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrInput `pulumi:"sort"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput)
+}
+
+// PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArray and PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArray{ PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArgs{...} }
+type PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArray []PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByInput
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArray) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArray) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput {
+	return o
+}
+
+// Facet name to group by.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput) Facet() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy) string { return v.Facet }).(pulumi.StringOutput)
+}
+
+// Maximum number of groups to return.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput) Limit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy) *int { return v.Limit }).(pulumi.IntPtrOutput)
+}
+
+// Whether to exclude events missing the group-by facet.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput) ShouldExcludeMissing() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy) *bool { return v.ShouldExcludeMissing }).(pulumi.BoolPtrOutput)
+}
+
+// Options for sorting group by results.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput) Sort() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy) *PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort {
+		return v.Sort
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy {
+		return vs[0].([]PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy)[vs[1].(int)]
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort struct {
+	// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
+	Aggregation string `pulumi:"aggregation"`
+	// The metric used for sorting group by results.
+	Metric *string `pulumi:"metric"`
+	// Direction of sort. Valid values are `asc`, `desc`.
+	Order *string `pulumi:"order"`
+}
+
+// PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs and PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs{...}
+type PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs struct {
+	// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
+	Aggregation pulumi.StringInput `pulumi:"aggregation"`
+	// The metric used for sorting group by results.
+	Metric pulumi.StringPtrInput `pulumi:"metric"`
+	// Direction of sort. Valid values are `asc`, `desc`.
+	Order pulumi.StringPtrInput `pulumi:"order"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput)
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput).ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutputWithContext(ctx)
+}
+
+// PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs, PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtr and PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrInput` via:
+//
+//	        PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput
+}
+
+type powerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrType PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs
+
+func PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtr(v *PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrInput {
+	return (*powerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrType)(v)
+}
+
+func (*powerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort)(nil)).Elem()
+}
+
+func (i *powerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput {
+	return o.ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort) *PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort {
+		return &v
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput)
+}
+
+// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput) Aggregation() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort) string { return v.Aggregation }).(pulumi.StringOutput)
+}
+
+// The metric used for sorting group by results.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput) Metric() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort) *string { return v.Metric }).(pulumi.StringPtrOutput)
+}
+
+// Direction of sort. Valid values are `asc`, `desc`.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput) Order() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort) *string { return v.Order }).(pulumi.StringPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput) Elem() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort
+		return ret
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput)
+}
+
+// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput) Aggregation() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Aggregation
+	}).(pulumi.StringPtrOutput)
+}
+
+// The metric used for sorting group by results.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput) Metric() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Metric
+	}).(pulumi.StringPtrOutput)
+}
+
+// Direction of sort. Valid values are `asc`, `desc`.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput) Order() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Order
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryQuery struct {
+	// Data source for the Product Analytics event query. Valid values are `productAnalytics`.
+	DataSource string `pulumi:"dataSource"`
+	// Search configuration for the Product Analytics event query.
+	Search PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch `pulumi:"search"`
+}
+
+// PowerpackV2WidgetProductAnalyticsExtendedQueryQueryInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs and PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryQueryInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs{...}
+type PowerpackV2WidgetProductAnalyticsExtendedQueryQueryInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs struct {
+	// Data source for the Product Analytics event query. Valid values are `productAnalytics`.
+	DataSource pulumi.StringInput `pulumi:"dataSource"`
+	// Search configuration for the Product Analytics event query.
+	Search PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchInput `pulumi:"search"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryQuery)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput)
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput).ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutputWithContext(ctx)
+}
+
+// PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs, PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtr and PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrInput` via:
+//
+//	        PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput
+}
+
+type powerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrType PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs
+
+func PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtr(v *PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs) PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrInput {
+	return (*powerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrType)(v)
+}
+
+func (*powerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQueryQuery)(nil)).Elem()
+}
+
+func (i *powerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryQuery)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput {
+	return o.ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsExtendedQueryQuery) *PowerpackV2WidgetProductAnalyticsExtendedQueryQuery {
+		return &v
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput)
+}
+
+// Data source for the Product Analytics event query. Valid values are `productAnalytics`.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput) DataSource() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryQuery) string { return v.DataSource }).(pulumi.StringOutput)
+}
+
+// Search configuration for the Product Analytics event query.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput) Search() PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryQuery) PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch {
+		return v.Search
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQueryQuery)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput) Elem() PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryQuery) PowerpackV2WidgetProductAnalyticsExtendedQueryQuery {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackV2WidgetProductAnalyticsExtendedQueryQuery
+		return ret
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput)
+}
+
+// Data source for the Product Analytics event query. Valid values are `productAnalytics`.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput) DataSource() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.DataSource
+	}).(pulumi.StringPtrOutput)
+}
+
+// Search configuration for the Product Analytics event query.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput) Search() PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryQuery) *PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch {
+		if v == nil {
+			return nil
+		}
+		return &v.Search
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch struct {
+	// Product Analytics event search query used to filter views or actions.
+	Query string `pulumi:"query"`
+}
+
+// PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs and PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs{...}
+type PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs struct {
+	// Product Analytics event search query used to filter views or actions.
+	Query pulumi.StringInput `pulumi:"query"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput)
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput).ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutputWithContext(ctx)
+}
+
+// PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs, PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtr and PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrInput` via:
+//
+//	        PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput
+	ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput
+}
+
+type powerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrType PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs
+
+func PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtr(v *PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs) PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrInput {
+	return (*powerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrType)(v)
+}
+
+func (*powerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch)(nil)).Elem()
+}
+
+func (i *powerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput {
+	return o.ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch) *PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch {
+		return &v
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput)
+}
+
+// Product Analytics event search query used to filter views or actions.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput) Query() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch) string { return v.Query }).(pulumi.StringOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput) Elem() PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch) PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch
+		return ret
+	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput)
+}
+
+// Product Analytics event search query used to filter views or actions.
+func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput) Query() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Query
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinition struct {
+	// The description of the widget.
+	Description *string `pulumi:"description"`
+	// Display mode for grouped funnel results. Valid values are `stacked`, `sideBySide`.
+	GroupedDisplay *string `pulumi:"groupedDisplay"`
+	// Hide any portion of the widget's timeframe that is incomplete due to cost data not being available.
+	HideIncompleteCostData *bool `pulumi:"hideIncompleteCostData"`
+	// The timeframe to use when displaying the widget. Valid values are `1m`, `5m`, `10m`, `15m`, `30m`, `1h`, `4h`, `1d`, `2d`, `1w`, `1mo`, `3mo`, `6mo`, `weekToDate`, `monthToDate`, `1y`, `alert`.
+	LiveSpan *string `pulumi:"liveSpan"`
+	// User journey funnel requests.
+	Requests []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest `pulumi:"requests"`
+	// A nested block used to specify a time span for the widget. Use this or `liveSpan`, not both.
+	Time *PowerpackV2WidgetProductAnalyticsFunnelDefinitionTime `pulumi:"time"`
+	// The title of the widget.
+	Title *string `pulumi:"title"`
+	// The alignment of the widget's title. Valid values are `center`, `left`, `right`.
+	TitleAlign *string `pulumi:"titleAlign"`
+	// The size of the widget's title (defaults to 16).
+	TitleSize *string `pulumi:"titleSize"`
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs{...}
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs struct {
+	// The description of the widget.
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// Display mode for grouped funnel results. Valid values are `stacked`, `sideBySide`.
+	GroupedDisplay pulumi.StringPtrInput `pulumi:"groupedDisplay"`
+	// Hide any portion of the widget's timeframe that is incomplete due to cost data not being available.
+	HideIncompleteCostData pulumi.BoolPtrInput `pulumi:"hideIncompleteCostData"`
+	// The timeframe to use when displaying the widget. Valid values are `1m`, `5m`, `10m`, `15m`, `30m`, `1h`, `4h`, `1d`, `2d`, `1w`, `1mo`, `3mo`, `6mo`, `weekToDate`, `monthToDate`, `1y`, `alert`.
+	LiveSpan pulumi.StringPtrInput `pulumi:"liveSpan"`
+	// User journey funnel requests.
+	Requests PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayInput `pulumi:"requests"`
+	// A nested block used to specify a time span for the widget. Use this or `liveSpan`, not both.
+	Time PowerpackV2WidgetProductAnalyticsFunnelDefinitionTimePtrInput `pulumi:"time"`
+	// The title of the widget.
+	Title pulumi.StringPtrInput `pulumi:"title"`
+	// The alignment of the widget's title. Valid values are `center`, `left`, `right`.
+	TitleAlign pulumi.StringPtrInput `pulumi:"titleAlign"`
+	// The size of the widget's title (defaults to 16).
+	TitleSize pulumi.StringPtrInput `pulumi:"titleSize"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinition)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput)
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput).ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutputWithContext(ctx)
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs, PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtr and PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrInput` via:
+//
+//	        PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput
+}
+
+type powerpackV2WidgetProductAnalyticsFunnelDefinitionPtrType PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs
+
+func PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtr(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs) PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrInput {
+	return (*powerpackV2WidgetProductAnalyticsFunnelDefinitionPtrType)(v)
+}
+
+func (*powerpackV2WidgetProductAnalyticsFunnelDefinitionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinition)(nil)).Elem()
+}
+
+func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionPtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionPtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinition)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput {
+	return o.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsFunnelDefinition) *PowerpackV2WidgetProductAnalyticsFunnelDefinition {
+		return &v
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput)
+}
+
+// The description of the widget.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinition) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// Display mode for grouped funnel results. Valid values are `stacked`, `sideBySide`.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) GroupedDisplay() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinition) *string { return v.GroupedDisplay }).(pulumi.StringPtrOutput)
+}
+
+// Hide any portion of the widget's timeframe that is incomplete due to cost data not being available.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) HideIncompleteCostData() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinition) *bool { return v.HideIncompleteCostData }).(pulumi.BoolPtrOutput)
+}
+
+// The timeframe to use when displaying the widget. Valid values are `1m`, `5m`, `10m`, `15m`, `30m`, `1h`, `4h`, `1d`, `2d`, `1w`, `1mo`, `3mo`, `6mo`, `weekToDate`, `monthToDate`, `1y`, `alert`.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) LiveSpan() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinition) *string { return v.LiveSpan }).(pulumi.StringPtrOutput)
+}
+
+// User journey funnel requests.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) Requests() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinition) []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest {
+		return v.Requests
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput)
+}
+
+// A nested block used to specify a time span for the widget. Use this or `liveSpan`, not both.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) Time() PowerpackV2WidgetProductAnalyticsFunnelDefinitionTimePtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinition) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionTime {
+		return v.Time
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionTimePtrOutput)
+}
+
+// The title of the widget.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) Title() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinition) *string { return v.Title }).(pulumi.StringPtrOutput)
+}
+
+// The alignment of the widget's title. Valid values are `center`, `left`, `right`.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) TitleAlign() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinition) *string { return v.TitleAlign }).(pulumi.StringPtrOutput)
+}
+
+// The size of the widget's title (defaults to 16).
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) TitleSize() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinition) *string { return v.TitleSize }).(pulumi.StringPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinition)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput) Elem() PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinition) PowerpackV2WidgetProductAnalyticsFunnelDefinition {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackV2WidgetProductAnalyticsFunnelDefinition
+		return ret
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput)
+}
+
+// The description of the widget.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Description
+	}).(pulumi.StringPtrOutput)
+}
+
+// Display mode for grouped funnel results. Valid values are `stacked`, `sideBySide`.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput) GroupedDisplay() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.GroupedDisplay
+	}).(pulumi.StringPtrOutput)
+}
+
+// Hide any portion of the widget's timeframe that is incomplete due to cost data not being available.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput) HideIncompleteCostData() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinition) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.HideIncompleteCostData
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The timeframe to use when displaying the widget. Valid values are `1m`, `5m`, `10m`, `15m`, `30m`, `1h`, `4h`, `1d`, `2d`, `1w`, `1mo`, `3mo`, `6mo`, `weekToDate`, `monthToDate`, `1y`, `alert`.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput) LiveSpan() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.LiveSpan
+	}).(pulumi.StringPtrOutput)
+}
+
+// User journey funnel requests.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput) Requests() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinition) []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest {
+		if v == nil {
+			return nil
+		}
+		return v.Requests
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput)
+}
+
+// A nested block used to specify a time span for the widget. Use this or `liveSpan`, not both.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput) Time() PowerpackV2WidgetProductAnalyticsFunnelDefinitionTimePtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinition) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionTime {
+		if v == nil {
+			return nil
+		}
+		return v.Time
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionTimePtrOutput)
+}
+
+// The title of the widget.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput) Title() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Title
+	}).(pulumi.StringPtrOutput)
+}
+
+// The alignment of the widget's title. Valid values are `center`, `left`, `right`.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput) TitleAlign() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TitleAlign
+	}).(pulumi.StringPtrOutput)
+}
+
+// The size of the widget's title (defaults to 16).
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput) TitleSize() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TitleSize
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest struct {
+	// Segments to compare in the funnel.
+	ComparisonSegments []string `pulumi:"comparisonSegments"`
+	// Comparison time configuration for the funnel.
+	ComparisonTime *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime `pulumi:"comparisonTime"`
+	// User journey query displayed by the funnel.
+	Query PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuery `pulumi:"query"`
+	// Request type for the Product Analytics funnel. Valid values are `userJourneyFunnel`.
+	RequestType string `pulumi:"requestType"`
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArgs{...}
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArgs struct {
+	// Segments to compare in the funnel.
+	ComparisonSegments pulumi.StringArrayInput `pulumi:"comparisonSegments"`
+	// Comparison time configuration for the funnel.
+	ComparisonTime PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrInput `pulumi:"comparisonTime"`
+	// User journey query displayed by the funnel.
+	Query PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryInput `pulumi:"query"`
+	// Request type for the Product Analytics funnel. Valid values are `userJourneyFunnel`.
+	RequestType pulumi.StringInput `pulumi:"requestType"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput)
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArray and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArray{ PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArgs{...} }
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArray []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestInput
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArray) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArray) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput {
+	return o
+}
+
+// Segments to compare in the funnel.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput) ComparisonSegments() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest) []string { return v.ComparisonSegments }).(pulumi.StringArrayOutput)
+}
+
+// Comparison time configuration for the funnel.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput) ComparisonTime() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime {
+		return v.ComparisonTime
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput)
+}
+
+// User journey query displayed by the funnel.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput) Query() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuery {
+		return v.Query
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput)
+}
+
+// Request type for the Product Analytics funnel. Valid values are `userJourneyFunnel`.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput) RequestType() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest) string { return v.RequestType }).(pulumi.StringOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest {
+		return vs[0].([]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest)[vs[1].(int)]
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime struct {
+	// Custom comparison timeframe.
+	CustomTimeframe *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe `pulumi:"customTimeframe"`
+	// Type of comparison duration. Valid values are `previousTimeframe`, `customTimeframe`, `previousDay`, `previousWeek`, `previousMonth`.
+	Type string `pulumi:"type"`
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs{...}
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs struct {
+	// Custom comparison timeframe.
+	CustomTimeframe PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrInput `pulumi:"customTimeframe"`
+	// Type of comparison duration. Valid values are `previousTimeframe`, `customTimeframe`, `previousDay`, `previousWeek`, `previousMonth`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput)
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput).ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutputWithContext(ctx)
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs, PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtr and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrInput` via:
+//
+//	        PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput
+}
+
+type powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrType PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs
+
+func PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtr(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrInput {
+	return (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrType)(v)
+}
+
+func (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime)(nil)).Elem()
+}
+
+func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput {
+	return o.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime {
+		return &v
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput)
+}
+
+// Custom comparison timeframe.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput) CustomTimeframe() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe {
+		return v.CustomTimeframe
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput)
+}
+
+// Type of comparison duration. Valid values are `previousTimeframe`, `customTimeframe`, `previousDay`, `previousWeek`, `previousMonth`.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput) Elem() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime
+		return ret
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput)
+}
+
+// Custom comparison timeframe.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput) CustomTimeframe() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe {
+		if v == nil {
+			return nil
+		}
+		return v.CustomTimeframe
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput)
+}
+
+// Type of comparison duration. Valid values are `previousTimeframe`, `customTimeframe`, `previousDay`, `previousWeek`, `previousMonth`.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe struct {
+	// Start of the custom comparison timeframe.
+	From float64 `pulumi:"from"`
+	// End of the custom comparison timeframe.
+	To float64 `pulumi:"to"`
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs{...}
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs struct {
+	// Start of the custom comparison timeframe.
+	From pulumi.Float64Input `pulumi:"from"`
+	// End of the custom comparison timeframe.
+	To pulumi.Float64Input `pulumi:"to"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput)
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput).ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutputWithContext(ctx)
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs, PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtr and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrInput` via:
+//
+//	        PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput
+}
+
+type powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrType PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs
+
+func PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtr(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrInput {
+	return (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrType)(v)
+}
+
+func (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe)(nil)).Elem()
+}
+
+func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput {
+	return o.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe {
+		return &v
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput)
+}
+
+// Start of the custom comparison timeframe.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput) From() pulumi.Float64Output {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe) float64 {
+		return v.From
+	}).(pulumi.Float64Output)
+}
+
+// End of the custom comparison timeframe.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput) To() pulumi.Float64Output {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe) float64 {
+		return v.To
+	}).(pulumi.Float64Output)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput) Elem() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe
+		return ret
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput)
+}
+
+// Start of the custom comparison timeframe.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput) From() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe) *float64 {
+		if v == nil {
+			return nil
+		}
+		return &v.From
+	}).(pulumi.Float64PtrOutput)
+}
+
+// End of the custom comparison timeframe.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput) To() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe) *float64 {
+		if v == nil {
+			return nil
+		}
+		return &v.To
+	}).(pulumi.Float64PtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuery struct {
+	// Compute configuration for the user journey funnel.
+	Compute *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute `pulumi:"compute"`
+	// Data source for Product Analytics funnel queries. Valid values are `productAnalyticsJourney`.
+	DataSource string `pulumi:"dataSource"`
+	// Group by configuration for the user journey funnel.
+	GroupBies []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy `pulumi:"groupBies"`
+	// User journey search configuration.
+	Search PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearch `pulumi:"search"`
+	// Subquery identifier.
+	SubqueryId *string `pulumi:"subqueryId"`
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryArgs{...}
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryArgs struct {
+	// Compute configuration for the user journey funnel.
+	Compute PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrInput `pulumi:"compute"`
+	// Data source for Product Analytics funnel queries. Valid values are `productAnalyticsJourney`.
+	DataSource pulumi.StringInput `pulumi:"dataSource"`
+	// Group by configuration for the user journey funnel.
+	GroupBies PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayInput `pulumi:"groupBies"`
+	// User journey search configuration.
+	Search PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchInput `pulumi:"search"`
+	// Subquery identifier.
+	SubqueryId pulumi.StringPtrInput `pulumi:"subqueryId"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuery)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuery)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput {
+	return o
+}
+
+// Compute configuration for the user journey funnel.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput) Compute() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuery) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute {
+		return v.Compute
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput)
+}
+
+// Data source for Product Analytics funnel queries. Valid values are `productAnalyticsJourney`.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput) DataSource() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuery) string { return v.DataSource }).(pulumi.StringOutput)
+}
+
+// Group by configuration for the user journey funnel.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput) GroupBies() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuery) []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy {
+		return v.GroupBies
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput)
+}
+
+// User journey search configuration.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput) Search() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuery) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearch {
+		return v.Search
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput)
+}
+
+// Subquery identifier.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput) SubqueryId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuery) *string { return v.SubqueryId }).(pulumi.StringPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute struct {
+	// Aggregation type for the user journey funnel computation. Valid values are `cardinality`, `count`.
+	Aggregation string `pulumi:"aggregation"`
+	// Metric for the user journey funnel computation. Valid values are `__dd.conversion`, `__dd.conversion_rate`.
+	Metric string `pulumi:"metric"`
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs{...}
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs struct {
+	// Aggregation type for the user journey funnel computation. Valid values are `cardinality`, `count`.
+	Aggregation pulumi.StringInput `pulumi:"aggregation"`
+	// Metric for the user journey funnel computation. Valid values are `__dd.conversion`, `__dd.conversion_rate`.
+	Metric pulumi.StringInput `pulumi:"metric"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput)
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput).ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutputWithContext(ctx)
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs, PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtr and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrInput` via:
+//
+//	        PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs{...}
+//
+//	or:
+//
+//	        nil
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput
+}
+
+type powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrType PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs
+
+func PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtr(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrInput {
+	return (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrType)(v)
+}
+
+func (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute)(nil)).Elem()
+}
+
+func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutputWithContext(context.Background())
+}
+
+func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput {
+	return o.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutputWithContext(context.Background())
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute {
+		return &v
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput)
+}
+
+// Aggregation type for the user journey funnel computation. Valid values are `cardinality`, `count`.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput) Aggregation() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute) string {
+		return v.Aggregation
+	}).(pulumi.StringOutput)
+}
+
+// Metric for the user journey funnel computation. Valid values are `__dd.conversion`, `__dd.conversion_rate`.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput) Metric() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute) string { return v.Metric }).(pulumi.StringOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput) Elem() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute {
+		if v != nil {
+			return *v
+		}
+		var ret PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute
+		return ret
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput)
+}
+
+// Aggregation type for the user journey funnel computation. Valid values are `cardinality`, `count`.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput) Aggregation() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Aggregation
+	}).(pulumi.StringPtrOutput)
+}
+
+// Metric for the user journey funnel computation. Valid values are `__dd.conversion`, `__dd.conversion_rate`.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput) Metric() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Metric
+	}).(pulumi.StringPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy struct {
+	// Facet to group the user journey funnel by.
+	Facet string `pulumi:"facet"`
+	// Maximum number of groups.
+	Limit *int `pulumi:"limit"`
+	// Whether to exclude missing values.
+	ShouldExcludeMissing *bool `pulumi:"shouldExcludeMissing"`
+	// Sort configuration for the funnel groups.
+	Sort *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySort `pulumi:"sort"`
+	// Journey target to group.
+	Target *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget `pulumi:"target"`
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArgs{...}
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArgs struct {
+	// Facet to group the user journey funnel by.
+	Facet pulumi.StringInput `pulumi:"facet"`
+	// Maximum number of groups.
+	Limit pulumi.IntPtrInput `pulumi:"limit"`
+	// Whether to exclude missing values.
+	ShouldExcludeMissing pulumi.BoolPtrInput `pulumi:"shouldExcludeMissing"`
+	// Sort configuration for the funnel groups.
+	Sort PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrInput `pulumi:"sort"`
+	// Journey target to group.
+	Target PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrInput `pulumi:"target"`
+}
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput)
+}
+
+// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArray and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput values.
+// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayInput` via:
+//
+//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArray{ PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArgs{...} }
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayInput interface {
+	pulumi.Input
+
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput
+	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArray []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByInput
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy)(nil)).Elem()
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArray) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput {
+	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutputWithContext(context.Background())
+}
+
+func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArray) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput {
+	return o
+}
+
+// Facet to group the user journey funnel by.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput) Facet() pulumi.StringOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy) string { return v.Facet }).(pulumi.StringOutput)
+}
+
+// Maximum number of groups.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput) Limit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy) *int { return v.Limit }).(pulumi.IntPtrOutput)
+}
+
+// Whether to exclude missing values.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput) ShouldExcludeMissing() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy) *bool {
+		return v.ShouldExcludeMissing
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Sort configuration for the funnel groups.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput) Sort() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySort {
+		return v.Sort
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput)
+}
+
+// Journey target to group.
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput) Target() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput {
+	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget {
+		return v.Target
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput)
+}
+
+type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput struct{ *pulumi.OutputState }
+
+func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy)(nil)).Elem()
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput {
+	return o
+}
+
+func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy {
+		return vs[0].([]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy)[vs[1].(int)]
+	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput)
+}
+
 type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySort struct {
 	// Aggregation used to sort the funnel groups.
 	Aggregation string `pulumi:"aggregation"`
@@ -79844,5957 +85048,70 @@ func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumber
 	}).(pulumi.StringPtrOutput)
 }
 
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustom struct {
-	// Unit label
-	Label string `pulumi:"label"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomArgs and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomArgs struct {
-	// Unit label
-	Label pulumi.StringInput `pulumi:"label"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustom)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomArgs, PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtr and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrType PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomArgs) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustom)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustom)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustom) *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustom {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutput)
-}
-
-// Unit label
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomOutput) Label() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustom) string {
-		return v.Label
-	}).(pulumi.StringOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustom)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustom) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustom {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustom
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomOutput)
-}
-
-// Unit label
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutput) Label() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustom) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Label
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScale struct {
-	// The name of the unit.
-	UnitName string `pulumi:"unitName"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleArgs and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleArgs struct {
-	// The name of the unit.
-	UnitName pulumi.StringInput `pulumi:"unitName"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScale)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleArgs, PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtr and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrType PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtr(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleArgs) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScale)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScale)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScale) *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScale {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutput)
-}
-
-// The name of the unit.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleOutput) UnitName() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScale) string {
-		return v.UnitName
-	}).(pulumi.StringOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScale)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScale) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScale {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScale
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleOutput)
-}
-
-// The name of the unit.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutput) UnitName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScale) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.UnitName
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyle struct {
-	// The color palette used to display the formula. A guide to the available color palettes can be found at https://docs.datadoghq.com/dashboards/guide/widget_colors.
-	Palette *string `pulumi:"palette"`
-	// Index specifying which color to use within the palette.
-	PaletteIndex *int `pulumi:"paletteIndex"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleArgs and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleArgs struct {
-	// The color palette used to display the formula. A guide to the available color palettes can be found at https://docs.datadoghq.com/dashboards/guide/widget_colors.
-	Palette pulumi.StringPtrInput `pulumi:"palette"`
-	// Index specifying which color to use within the palette.
-	PaletteIndex pulumi.IntPtrInput `pulumi:"paletteIndex"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyle)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleArgs, PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtr and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrType PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtr(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleArgs) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyle)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyle)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyle) *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyle {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutput)
-}
-
-// The color palette used to display the formula. A guide to the available color palettes can be found at https://docs.datadoghq.com/dashboards/guide/widget_colors.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutput) Palette() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyle) *string {
-		return v.Palette
-	}).(pulumi.StringPtrOutput)
-}
-
-// Index specifying which color to use within the palette.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutput) PaletteIndex() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyle) *int {
-		return v.PaletteIndex
-	}).(pulumi.IntPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyle)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyle) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyle {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyle
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutput)
-}
-
-// The color palette used to display the formula. A guide to the available color palettes can be found at https://docs.datadoghq.com/dashboards/guide/widget_colors.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutput) Palette() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyle) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Palette
-	}).(pulumi.StringPtrOutput)
-}
-
-// Index specifying which color to use within the palette.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutput) PaletteIndex() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyle) *int {
-		if v == nil {
-			return nil
-		}
-		return v.PaletteIndex
-	}).(pulumi.IntPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQuery struct {
-	// A list of processes.
-	FilterBies []string `pulumi:"filterBies"`
-	// The max number of items in the filter list.
-	Limit *int `pulumi:"limit"`
-	// Your chosen metric.
-	Metric string `pulumi:"metric"`
-	// Your chosen search term.
-	SearchBy *string `pulumi:"searchBy"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryArgs and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryArgs struct {
-	// A list of processes.
-	FilterBies pulumi.StringArrayInput `pulumi:"filterBies"`
-	// The max number of items in the filter list.
-	Limit pulumi.IntPtrInput `pulumi:"limit"`
-	// Your chosen metric.
-	Metric pulumi.StringInput `pulumi:"metric"`
-	// Your chosen search term.
-	SearchBy pulumi.StringPtrInput `pulumi:"searchBy"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQuery)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryArgs, PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtr and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrType PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryArgs) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQuery)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQuery)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQuery) *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQuery {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput)
-}
-
-// A list of processes.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutput) FilterBies() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQuery) []string {
-		return v.FilterBies
-	}).(pulumi.StringArrayOutput)
-}
-
-// The max number of items in the filter list.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutput) Limit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQuery) *int { return v.Limit }).(pulumi.IntPtrOutput)
-}
-
-// Your chosen metric.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutput) Metric() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQuery) string {
-		return v.Metric
-	}).(pulumi.StringOutput)
-}
-
-// Your chosen search term.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutput) SearchBy() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQuery) *string {
-		return v.SearchBy
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQuery)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQuery) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQuery {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQuery
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutput)
-}
-
-// A list of processes.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput) FilterBies() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQuery) []string {
-		if v == nil {
-			return nil
-		}
-		return v.FilterBies
-	}).(pulumi.StringArrayOutput)
-}
-
-// The max number of items in the filter list.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput) Limit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQuery) *int {
-		if v == nil {
-			return nil
-		}
-		return v.Limit
-	}).(pulumi.IntPtrOutput)
-}
-
-// Your chosen metric.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput) Metric() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Metric
-	}).(pulumi.StringPtrOutput)
-}
-
-// Your chosen search term.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput) SearchBy() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return v.SearchBy
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQuery struct {
-	// The APM Dependency Stats query using formulas and functions.
-	ApmDependencyStatsQuery *PowerpackV2WidgetApmDependencyStatsQuery `pulumi:"apmDependencyStatsQuery"`
-	// The APM metrics query using formulas and functions.
-	ApmMetricsQuery *PowerpackV2WidgetApmMetricsQuery `pulumi:"apmMetricsQuery"`
-	// The APM Resource Stats query using formulas and functions.
-	ApmResourceStatsQuery *PowerpackV2WidgetApmResourceStatsQuery `pulumi:"apmResourceStatsQuery"`
-	// The Cloud Cost query using formulas and functions.
-	CloudCostQuery *PowerpackV2WidgetCloudCostQuery `pulumi:"cloudCostQuery"`
-	// A timeseries formula and functions events query.
-	EventQuery *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery `pulumi:"eventQuery"`
-	// A timeseries formula and functions metrics query.
-	MetricQuery *PowerpackV2WidgetMetricQuery `pulumi:"metricQuery"`
-	// The process query using formulas and functions.
-	ProcessQuery *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery `pulumi:"processQuery"`
-	// The Product Analytics Extended query using formulas and functions.
-	ProductAnalyticsExtendedQuery *PowerpackV2WidgetProductAnalyticsExtendedQuery `pulumi:"productAnalyticsExtendedQuery"`
-	// The retention query using formulas and functions.
-	RetentionQuery *PowerpackV2WidgetRetentionQuery `pulumi:"retentionQuery"`
-	// The SLO query using formulas and functions.
-	SloQuery *PowerpackV2WidgetSloQuery `pulumi:"sloQuery"`
-	// The User Journey query using formulas and functions.
-	UserJourneyQuery *PowerpackV2WidgetUserJourneyQuery `pulumi:"userJourneyQuery"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArgs and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArgs struct {
-	// The APM Dependency Stats query using formulas and functions.
-	ApmDependencyStatsQuery PowerpackV2WidgetApmDependencyStatsQueryPtrInput `pulumi:"apmDependencyStatsQuery"`
-	// The APM metrics query using formulas and functions.
-	ApmMetricsQuery PowerpackV2WidgetApmMetricsQueryPtrInput `pulumi:"apmMetricsQuery"`
-	// The APM Resource Stats query using formulas and functions.
-	ApmResourceStatsQuery PowerpackV2WidgetApmResourceStatsQueryPtrInput `pulumi:"apmResourceStatsQuery"`
-	// The Cloud Cost query using formulas and functions.
-	CloudCostQuery PowerpackV2WidgetCloudCostQueryPtrInput `pulumi:"cloudCostQuery"`
-	// A timeseries formula and functions events query.
-	EventQuery PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrInput `pulumi:"eventQuery"`
-	// A timeseries formula and functions metrics query.
-	MetricQuery PowerpackV2WidgetMetricQueryPtrInput `pulumi:"metricQuery"`
-	// The process query using formulas and functions.
-	ProcessQuery PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrInput `pulumi:"processQuery"`
-	// The Product Analytics Extended query using formulas and functions.
-	ProductAnalyticsExtendedQuery PowerpackV2WidgetProductAnalyticsExtendedQueryPtrInput `pulumi:"productAnalyticsExtendedQuery"`
-	// The retention query using formulas and functions.
-	RetentionQuery PowerpackV2WidgetRetentionQueryPtrInput `pulumi:"retentionQuery"`
-	// The SLO query using formulas and functions.
-	SloQuery PowerpackV2WidgetSloQueryPtrInput `pulumi:"sloQuery"`
-	// The User Journey query using formulas and functions.
-	UserJourneyQuery PowerpackV2WidgetUserJourneyQueryPtrInput `pulumi:"userJourneyQuery"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQuery)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArrayInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArray and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArrayOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArrayInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArray{ PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArgs{...} }
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArrayInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArrayOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArrayOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArrayOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArray []PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryInput
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQuery)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArray) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArrayOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArrayOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArray) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArrayOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQuery)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput {
-	return o
-}
-
-// The APM Dependency Stats query using formulas and functions.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput) ApmDependencyStatsQuery() PowerpackV2WidgetApmDependencyStatsQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQuery) *PowerpackV2WidgetApmDependencyStatsQuery {
-		return v.ApmDependencyStatsQuery
-	}).(PowerpackV2WidgetApmDependencyStatsQueryPtrOutput)
-}
-
-// The APM metrics query using formulas and functions.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput) ApmMetricsQuery() PowerpackV2WidgetApmMetricsQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQuery) *PowerpackV2WidgetApmMetricsQuery {
-		return v.ApmMetricsQuery
-	}).(PowerpackV2WidgetApmMetricsQueryPtrOutput)
-}
-
-// The APM Resource Stats query using formulas and functions.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput) ApmResourceStatsQuery() PowerpackV2WidgetApmResourceStatsQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQuery) *PowerpackV2WidgetApmResourceStatsQuery {
-		return v.ApmResourceStatsQuery
-	}).(PowerpackV2WidgetApmResourceStatsQueryPtrOutput)
-}
-
-// The Cloud Cost query using formulas and functions.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput) CloudCostQuery() PowerpackV2WidgetCloudCostQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQuery) *PowerpackV2WidgetCloudCostQuery {
-		return v.CloudCostQuery
-	}).(PowerpackV2WidgetCloudCostQueryPtrOutput)
-}
-
-// A timeseries formula and functions events query.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput) EventQuery() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQuery) *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery {
-		return v.EventQuery
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput)
-}
-
-// A timeseries formula and functions metrics query.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput) MetricQuery() PowerpackV2WidgetMetricQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQuery) *PowerpackV2WidgetMetricQuery {
-		return v.MetricQuery
-	}).(PowerpackV2WidgetMetricQueryPtrOutput)
-}
-
-// The process query using formulas and functions.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput) ProcessQuery() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQuery) *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery {
-		return v.ProcessQuery
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput)
-}
-
-// The Product Analytics Extended query using formulas and functions.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput) ProductAnalyticsExtendedQuery() PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQuery) *PowerpackV2WidgetProductAnalyticsExtendedQuery {
-		return v.ProductAnalyticsExtendedQuery
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput)
-}
-
-// The retention query using formulas and functions.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput) RetentionQuery() PowerpackV2WidgetRetentionQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQuery) *PowerpackV2WidgetRetentionQuery {
-		return v.RetentionQuery
-	}).(PowerpackV2WidgetRetentionQueryPtrOutput)
-}
-
-// The SLO query using formulas and functions.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput) SloQuery() PowerpackV2WidgetSloQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQuery) *PowerpackV2WidgetSloQuery {
-		return v.SloQuery
-	}).(PowerpackV2WidgetSloQueryPtrOutput)
-}
-
-// The User Journey query using formulas and functions.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput) UserJourneyQuery() PowerpackV2WidgetUserJourneyQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQuery) *PowerpackV2WidgetUserJourneyQuery {
-		return v.UserJourneyQuery
-	}).(PowerpackV2WidgetUserJourneyQueryPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArrayOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQuery)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArrayOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArrayOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQuery {
-		return vs[0].([]PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQuery)[vs[1].(int)]
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery struct {
-	// The compute options.
-	Computes []PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryCompute `pulumi:"computes"`
-	// The source organization UUID for cross organization queries. Feature in Private Beta.
-	CrossOrgUuids *string `pulumi:"crossOrgUuids"`
-	// The data source for event platform-based queries. Valid values are `logs`, `spans`, `network`, `networkDeviceFlows`, `rum`, `securitySignals`, `profiles`, `audit`, `events`, `ciTests`, `ciPipelines`, `incidentAnalytics`, `productAnalytics`, `onCallEvents`, `errors`, `llmObservability`.
-	DataSource string `pulumi:"dataSource"`
-	// Group by options.
-	GroupBies []PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBy `pulumi:"groupBies"`
-	// Alternative group-by configuration that groups by multiple event facet fields. Use this or `groupBy`, not both.
-	GroupByFields *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFields `pulumi:"groupByFields"`
-	// An array of index names to query in the stream. Omit or use `[]` to query all indexes at once.
-	Indexes []string `pulumi:"indexes"`
-	// The name of query for use in formulas.
-	Name string `pulumi:"name"`
-	// The search options.
-	Search *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearch `pulumi:"search"`
-	// Option for storage location. Feature in Private Beta.
-	Storage *string `pulumi:"storage"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryArgs and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryArgs struct {
-	// The compute options.
-	Computes PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayInput `pulumi:"computes"`
-	// The source organization UUID for cross organization queries. Feature in Private Beta.
-	CrossOrgUuids pulumi.StringPtrInput `pulumi:"crossOrgUuids"`
-	// The data source for event platform-based queries. Valid values are `logs`, `spans`, `network`, `networkDeviceFlows`, `rum`, `securitySignals`, `profiles`, `audit`, `events`, `ciTests`, `ciPipelines`, `incidentAnalytics`, `productAnalytics`, `onCallEvents`, `errors`, `llmObservability`.
-	DataSource pulumi.StringInput `pulumi:"dataSource"`
-	// Group by options.
-	GroupBies PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayInput `pulumi:"groupBies"`
-	// Alternative group-by configuration that groups by multiple event facet fields. Use this or `groupBy`, not both.
-	GroupByFields PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrInput `pulumi:"groupByFields"`
-	// An array of index names to query in the stream. Omit or use `[]` to query all indexes at once.
-	Indexes pulumi.StringArrayInput `pulumi:"indexes"`
-	// The name of query for use in formulas.
-	Name pulumi.StringInput `pulumi:"name"`
-	// The search options.
-	Search PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrInput `pulumi:"search"`
-	// Option for storage location. Feature in Private Beta.
-	Storage pulumi.StringPtrInput `pulumi:"storage"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryArgs, PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtr and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrType PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryArgs) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery) *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput)
-}
-
-// The compute options.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput) Computes() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery) []PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryCompute {
-		return v.Computes
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayOutput)
-}
-
-// The source organization UUID for cross organization queries. Feature in Private Beta.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput) CrossOrgUuids() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery) *string {
-		return v.CrossOrgUuids
-	}).(pulumi.StringPtrOutput)
-}
-
-// The data source for event platform-based queries. Valid values are `logs`, `spans`, `network`, `networkDeviceFlows`, `rum`, `securitySignals`, `profiles`, `audit`, `events`, `ciTests`, `ciPipelines`, `incidentAnalytics`, `productAnalytics`, `onCallEvents`, `errors`, `llmObservability`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput) DataSource() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery) string {
-		return v.DataSource
-	}).(pulumi.StringOutput)
-}
-
-// Group by options.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput) GroupBies() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery) []PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBy {
-		return v.GroupBies
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayOutput)
-}
-
-// Alternative group-by configuration that groups by multiple event facet fields. Use this or `groupBy`, not both.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput) GroupByFields() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery) *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFields {
-		return v.GroupByFields
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput)
-}
-
-// An array of index names to query in the stream. Omit or use `[]` to query all indexes at once.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput) Indexes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery) []string {
-		return v.Indexes
-	}).(pulumi.StringArrayOutput)
-}
-
-// The name of query for use in formulas.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery) string {
-		return v.Name
-	}).(pulumi.StringOutput)
-}
-
-// The search options.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput) Search() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery) *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearch {
-		return v.Search
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput)
-}
-
-// Option for storage location. Feature in Private Beta.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput) Storage() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery) *string {
-		return v.Storage
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput)
-}
-
-// The compute options.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput) Computes() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery) []PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryCompute {
-		if v == nil {
-			return nil
-		}
-		return v.Computes
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayOutput)
-}
-
-// The source organization UUID for cross organization queries. Feature in Private Beta.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput) CrossOrgUuids() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return v.CrossOrgUuids
-	}).(pulumi.StringPtrOutput)
-}
-
-// The data source for event platform-based queries. Valid values are `logs`, `spans`, `network`, `networkDeviceFlows`, `rum`, `securitySignals`, `profiles`, `audit`, `events`, `ciTests`, `ciPipelines`, `incidentAnalytics`, `productAnalytics`, `onCallEvents`, `errors`, `llmObservability`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput) DataSource() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.DataSource
-	}).(pulumi.StringPtrOutput)
-}
-
-// Group by options.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput) GroupBies() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery) []PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBy {
-		if v == nil {
-			return nil
-		}
-		return v.GroupBies
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayOutput)
-}
-
-// Alternative group-by configuration that groups by multiple event facet fields. Use this or `groupBy`, not both.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput) GroupByFields() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery) *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFields {
-		if v == nil {
-			return nil
-		}
-		return v.GroupByFields
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput)
-}
-
-// An array of index names to query in the stream. Omit or use `[]` to query all indexes at once.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput) Indexes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery) []string {
-		if v == nil {
-			return nil
-		}
-		return v.Indexes
-	}).(pulumi.StringArrayOutput)
-}
-
-// The name of query for use in formulas.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Name
-	}).(pulumi.StringPtrOutput)
-}
-
-// The search options.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput) Search() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery) *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearch {
-		if v == nil {
-			return nil
-		}
-		return v.Search
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput)
-}
-
-// Option for storage location. Feature in Private Beta.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput) Storage() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Storage
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryCompute struct {
-	// The aggregation methods for event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-	Aggregation string `pulumi:"aggregation"`
-	// A time interval in milliseconds.
-	Interval *int `pulumi:"interval"`
-	// The measurable attribute to compute.
-	Metric *string `pulumi:"metric"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArgs and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArgs struct {
-	// The aggregation methods for event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-	Aggregation pulumi.StringInput `pulumi:"aggregation"`
-	// A time interval in milliseconds.
-	Interval pulumi.IntPtrInput `pulumi:"interval"`
-	// The measurable attribute to compute.
-	Metric pulumi.StringPtrInput `pulumi:"metric"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryCompute)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeOutput)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArray and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArray{ PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArgs{...} }
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArray []PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeInput
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryCompute)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArray) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArray) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryCompute)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeOutput {
-	return o
-}
-
-// The aggregation methods for event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeOutput) Aggregation() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryCompute) string {
-		return v.Aggregation
-	}).(pulumi.StringOutput)
-}
-
-// A time interval in milliseconds.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeOutput) Interval() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryCompute) *int {
-		return v.Interval
-	}).(pulumi.IntPtrOutput)
-}
-
-// The measurable attribute to compute.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeOutput) Metric() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryCompute) *string {
-		return v.Metric
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryCompute)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryCompute {
-		return vs[0].([]PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryCompute)[vs[1].(int)]
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBy struct {
-	// The event facet.
-	Facet string `pulumi:"facet"`
-	// The number of groups to return.
-	Limit *int `pulumi:"limit"`
-	// The options for sorting group by results.
-	Sort *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySort `pulumi:"sort"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArgs and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArgs struct {
-	// The event facet.
-	Facet pulumi.StringInput `pulumi:"facet"`
-	// The number of groups to return.
-	Limit pulumi.IntPtrInput `pulumi:"limit"`
-	// The options for sorting group by results.
-	Sort PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrInput `pulumi:"sort"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBy)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByOutput)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArray and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArray{ PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArgs{...} }
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArray []PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByInput
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBy)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArray) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArray) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBy)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByOutput {
-	return o
-}
-
-// The event facet.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByOutput) Facet() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBy) string {
-		return v.Facet
-	}).(pulumi.StringOutput)
-}
-
-// The number of groups to return.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByOutput) Limit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBy) *int {
-		return v.Limit
-	}).(pulumi.IntPtrOutput)
-}
-
-// The options for sorting group by results.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByOutput) Sort() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBy) *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySort {
-		return v.Sort
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBy)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBy {
-		return vs[0].([]PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBy)[vs[1].(int)]
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFields struct {
-	// List of event facets to group by.
-	Fields []string `pulumi:"fields"`
-	// The number of groups to return.
-	Limit *int `pulumi:"limit"`
-	// The options for sorting group by results.
-	Sort *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSort `pulumi:"sort"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsArgs and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsArgs struct {
-	// List of event facets to group by.
-	Fields pulumi.StringArrayInput `pulumi:"fields"`
-	// The number of groups to return.
-	Limit pulumi.IntPtrInput `pulumi:"limit"`
-	// The options for sorting group by results.
-	Sort PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrInput `pulumi:"sort"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFields)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsArgs, PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtr and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrType PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsArgs) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFields)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFields)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFields) *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFields {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput)
-}
-
-// List of event facets to group by.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutput) Fields() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFields) []string {
-		return v.Fields
-	}).(pulumi.StringArrayOutput)
-}
-
-// The number of groups to return.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutput) Limit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFields) *int {
-		return v.Limit
-	}).(pulumi.IntPtrOutput)
-}
-
-// The options for sorting group by results.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutput) Sort() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFields) *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSort {
-		return v.Sort
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFields)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFields) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFields {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFields
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutput)
-}
-
-// List of event facets to group by.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput) Fields() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFields) []string {
-		if v == nil {
-			return nil
-		}
-		return v.Fields
-	}).(pulumi.StringArrayOutput)
-}
-
-// The number of groups to return.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput) Limit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFields) *int {
-		if v == nil {
-			return nil
-		}
-		return v.Limit
-	}).(pulumi.IntPtrOutput)
-}
-
-// The options for sorting group by results.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput) Sort() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFields) *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSort {
-		if v == nil {
-			return nil
-		}
-		return v.Sort
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSort struct {
-	// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-	Aggregation string `pulumi:"aggregation"`
-	// The metric used for sorting group by results.
-	Metric *string `pulumi:"metric"`
-	// Direction of sort. Valid values are `asc`, `desc`.
-	Order *string `pulumi:"order"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortArgs and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortArgs struct {
-	// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-	Aggregation pulumi.StringInput `pulumi:"aggregation"`
-	// The metric used for sorting group by results.
-	Metric pulumi.StringPtrInput `pulumi:"metric"`
-	// Direction of sort. Valid values are `asc`, `desc`.
-	Order pulumi.StringPtrInput `pulumi:"order"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSort)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortArgs, PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtr and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrType PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortArgs) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSort)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSort)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSort) *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSort {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput)
-}
-
-// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutput) Aggregation() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSort) string {
-		return v.Aggregation
-	}).(pulumi.StringOutput)
-}
-
-// The metric used for sorting group by results.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutput) Metric() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSort) *string {
-		return v.Metric
-	}).(pulumi.StringPtrOutput)
-}
-
-// Direction of sort. Valid values are `asc`, `desc`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutput) Order() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSort) *string {
-		return v.Order
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSort)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSort) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSort {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSort
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutput)
-}
-
-// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput) Aggregation() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSort) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Aggregation
-	}).(pulumi.StringPtrOutput)
-}
-
-// The metric used for sorting group by results.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput) Metric() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSort) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Metric
-	}).(pulumi.StringPtrOutput)
-}
-
-// Direction of sort. Valid values are `asc`, `desc`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput) Order() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSort) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Order
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySort struct {
-	// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-	Aggregation string `pulumi:"aggregation"`
-	// The metric used for sorting group by results.
-	Metric *string `pulumi:"metric"`
-	// Direction of sort. Valid values are `asc`, `desc`.
-	Order *string `pulumi:"order"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortArgs and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortArgs struct {
-	// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-	Aggregation pulumi.StringInput `pulumi:"aggregation"`
-	// The metric used for sorting group by results.
-	Metric pulumi.StringPtrInput `pulumi:"metric"`
-	// Direction of sort. Valid values are `asc`, `desc`.
-	Order pulumi.StringPtrInput `pulumi:"order"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySort)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortArgs, PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtr and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrType PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortArgs) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySort)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySort)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySort) *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySort {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput)
-}
-
-// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutput) Aggregation() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySort) string {
-		return v.Aggregation
-	}).(pulumi.StringOutput)
-}
-
-// The metric used for sorting group by results.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutput) Metric() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySort) *string {
-		return v.Metric
-	}).(pulumi.StringPtrOutput)
-}
-
-// Direction of sort. Valid values are `asc`, `desc`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutput) Order() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySort) *string {
-		return v.Order
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySort)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySort) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySort {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySort
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutput)
-}
-
-// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput) Aggregation() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySort) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Aggregation
-	}).(pulumi.StringPtrOutput)
-}
-
-// The metric used for sorting group by results.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput) Metric() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySort) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Metric
-	}).(pulumi.StringPtrOutput)
-}
-
-// Direction of sort. Valid values are `asc`, `desc`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput) Order() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySort) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Order
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearch struct {
-	// The events search string.
-	Query string `pulumi:"query"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchArgs and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchArgs struct {
-	// The events search string.
-	Query pulumi.StringInput `pulumi:"query"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearch)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchArgs, PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtr and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrType PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchArgs) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearch)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearch)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearch) *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearch {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput)
-}
-
-// The events search string.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchOutput) Query() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearch) string {
-		return v.Query
-	}).(pulumi.StringOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearch)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearch) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearch {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearch
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchOutput)
-}
-
-// The events search string.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput) Query() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearch) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Query
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery struct {
-	// The aggregation methods available for metrics queries. Valid values are `avg`, `min`, `max`, `sum`, `last`, `area`, `l2norm`, `percentile`.
-	Aggregator *string `pulumi:"aggregator"`
-	// The source organization UUID for cross organization queries. Feature in Private Beta.
-	CrossOrgUuids *string `pulumi:"crossOrgUuids"`
-	// The data source for process queries. Valid values are `process`, `container`.
-	DataSource string `pulumi:"dataSource"`
-	// Whether to normalize the CPU percentages.
-	IsNormalizedCpu *bool `pulumi:"isNormalizedCpu"`
-	// The number of hits to return.
-	Limit *int `pulumi:"limit"`
-	// The process metric name.
-	Metric string `pulumi:"metric"`
-	// The name of query for use in formulas.
-	Name string `pulumi:"name"`
-	// The direction of the sort. Valid values are `asc`, `desc`. Defaults to `"desc"`.
-	Sort *string `pulumi:"sort"`
-	// An array of tags to filter by.
-	TagFilters []string `pulumi:"tagFilters"`
-	// The text to use as a filter.
-	TextFilter *string `pulumi:"textFilter"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryArgs and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryArgs struct {
-	// The aggregation methods available for metrics queries. Valid values are `avg`, `min`, `max`, `sum`, `last`, `area`, `l2norm`, `percentile`.
-	Aggregator pulumi.StringPtrInput `pulumi:"aggregator"`
-	// The source organization UUID for cross organization queries. Feature in Private Beta.
-	CrossOrgUuids pulumi.StringPtrInput `pulumi:"crossOrgUuids"`
-	// The data source for process queries. Valid values are `process`, `container`.
-	DataSource pulumi.StringInput `pulumi:"dataSource"`
-	// Whether to normalize the CPU percentages.
-	IsNormalizedCpu pulumi.BoolPtrInput `pulumi:"isNormalizedCpu"`
-	// The number of hits to return.
-	Limit pulumi.IntPtrInput `pulumi:"limit"`
-	// The process metric name.
-	Metric pulumi.StringInput `pulumi:"metric"`
-	// The name of query for use in formulas.
-	Name pulumi.StringInput `pulumi:"name"`
-	// The direction of the sort. Valid values are `asc`, `desc`. Defaults to `"desc"`.
-	Sort pulumi.StringPtrInput `pulumi:"sort"`
-	// An array of tags to filter by.
-	TagFilters pulumi.StringArrayInput `pulumi:"tagFilters"`
-	// The text to use as a filter.
-	TextFilter pulumi.StringPtrInput `pulumi:"textFilter"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryArgs, PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtr and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrType PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryArgs) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery) *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput)
-}
-
-// The aggregation methods available for metrics queries. Valid values are `avg`, `min`, `max`, `sum`, `last`, `area`, `l2norm`, `percentile`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput) Aggregator() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery) *string {
-		return v.Aggregator
-	}).(pulumi.StringPtrOutput)
-}
-
-// The source organization UUID for cross organization queries. Feature in Private Beta.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput) CrossOrgUuids() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery) *string {
-		return v.CrossOrgUuids
-	}).(pulumi.StringPtrOutput)
-}
-
-// The data source for process queries. Valid values are `process`, `container`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput) DataSource() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery) string {
-		return v.DataSource
-	}).(pulumi.StringOutput)
-}
-
-// Whether to normalize the CPU percentages.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput) IsNormalizedCpu() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery) *bool {
-		return v.IsNormalizedCpu
-	}).(pulumi.BoolPtrOutput)
-}
-
-// The number of hits to return.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput) Limit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery) *int {
-		return v.Limit
-	}).(pulumi.IntPtrOutput)
-}
-
-// The process metric name.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput) Metric() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery) string {
-		return v.Metric
-	}).(pulumi.StringOutput)
-}
-
-// The name of query for use in formulas.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery) string {
-		return v.Name
-	}).(pulumi.StringOutput)
-}
-
-// The direction of the sort. Valid values are `asc`, `desc`. Defaults to `"desc"`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput) Sort() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery) *string {
-		return v.Sort
-	}).(pulumi.StringPtrOutput)
-}
-
-// An array of tags to filter by.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput) TagFilters() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery) []string {
-		return v.TagFilters
-	}).(pulumi.StringArrayOutput)
-}
-
-// The text to use as a filter.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput) TextFilter() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery) *string {
-		return v.TextFilter
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput)
-}
-
-// The aggregation methods available for metrics queries. Valid values are `avg`, `min`, `max`, `sum`, `last`, `area`, `l2norm`, `percentile`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput) Aggregator() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Aggregator
-	}).(pulumi.StringPtrOutput)
-}
-
-// The source organization UUID for cross organization queries. Feature in Private Beta.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput) CrossOrgUuids() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return v.CrossOrgUuids
-	}).(pulumi.StringPtrOutput)
-}
-
-// The data source for process queries. Valid values are `process`, `container`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput) DataSource() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.DataSource
-	}).(pulumi.StringPtrOutput)
-}
-
-// Whether to normalize the CPU percentages.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput) IsNormalizedCpu() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.IsNormalizedCpu
-	}).(pulumi.BoolPtrOutput)
-}
-
-// The number of hits to return.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput) Limit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery) *int {
-		if v == nil {
-			return nil
-		}
-		return v.Limit
-	}).(pulumi.IntPtrOutput)
-}
-
-// The process metric name.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput) Metric() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Metric
-	}).(pulumi.StringPtrOutput)
-}
-
-// The name of query for use in formulas.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Name
-	}).(pulumi.StringPtrOutput)
-}
-
-// The direction of the sort. Valid values are `asc`, `desc`. Defaults to `"desc"`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput) Sort() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Sort
-	}).(pulumi.StringPtrOutput)
-}
-
-// An array of tags to filter by.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput) TagFilters() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery) []string {
-		if v == nil {
-			return nil
-		}
-		return v.TagFilters
-	}).(pulumi.StringArrayOutput)
-}
-
-// The text to use as a filter.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput) TextFilter() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return v.TextFilter
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSort struct {
-	// The number of items to limit the widget to.
-	Count *int `pulumi:"count"`
-	// The list of items to sort the widget by.
-	OrderBies []PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderBy `pulumi:"orderBies"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortArgs and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortArgs struct {
-	// The number of items to limit the widget to.
-	Count pulumi.IntPtrInput `pulumi:"count"`
-	// The list of items to sort the widget by.
-	OrderBies PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayInput `pulumi:"orderBies"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSort)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortArgs, PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtr and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrType PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortArgs) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSort)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSort)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSort) *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSort {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutput)
-}
-
-// The number of items to limit the widget to.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutput) Count() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSort) *int { return v.Count }).(pulumi.IntPtrOutput)
-}
-
-// The list of items to sort the widget by.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutput) OrderBies() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSort) []PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderBy {
-		return v.OrderBies
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSort)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSort) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSort {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSort
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutput)
-}
-
-// The number of items to limit the widget to.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutput) Count() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSort) *int {
-		if v == nil {
-			return nil
-		}
-		return v.Count
-	}).(pulumi.IntPtrOutput)
-}
-
-// The list of items to sort the widget by.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutput) OrderBies() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSort) []PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderBy {
-		if v == nil {
-			return nil
-		}
-		return v.OrderBies
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderBy struct {
-	// Sort by a formula value.
-	FormulaSort *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSort `pulumi:"formulaSort"`
-	// Sort by a group (tag) value.
-	GroupSort *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSort `pulumi:"groupSort"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArgs and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArgs struct {
-	// Sort by a formula value.
-	FormulaSort PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrInput `pulumi:"formulaSort"`
-	// Sort by a group (tag) value.
-	GroupSort PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrInput `pulumi:"groupSort"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderBy)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByOutput)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArray and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArray{ PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArgs{...} }
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArray []PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByInput
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderBy)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArray) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArray) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderBy)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByOutput {
-	return o
-}
-
-// Sort by a formula value.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByOutput) FormulaSort() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderBy) *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSort {
-		return v.FormulaSort
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput)
-}
-
-// Sort by a group (tag) value.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByOutput) GroupSort() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderBy) *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSort {
-		return v.GroupSort
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderBy)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderBy {
-		return vs[0].([]PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderBy)[vs[1].(int)]
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSort struct {
-	// The index of the formula to sort by.
-	Index int `pulumi:"index"`
-	// Widget sorting direction. Valid values are `asc`, `desc`.
-	Order string `pulumi:"order"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortArgs and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortArgs struct {
-	// The index of the formula to sort by.
-	Index pulumi.IntInput `pulumi:"index"`
-	// Widget sorting direction. Valid values are `asc`, `desc`.
-	Order pulumi.StringInput `pulumi:"order"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSort)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortArgs, PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtr and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrType PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortArgs) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSort)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSort)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSort) *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSort {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput)
-}
-
-// The index of the formula to sort by.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutput) Index() pulumi.IntOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSort) int {
-		return v.Index
-	}).(pulumi.IntOutput)
-}
-
-// Widget sorting direction. Valid values are `asc`, `desc`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutput) Order() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSort) string {
-		return v.Order
-	}).(pulumi.StringOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSort)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSort) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSort {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSort
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutput)
-}
-
-// The index of the formula to sort by.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput) Index() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSort) *int {
-		if v == nil {
-			return nil
-		}
-		return &v.Index
-	}).(pulumi.IntPtrOutput)
-}
-
-// Widget sorting direction. Valid values are `asc`, `desc`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput) Order() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSort) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Order
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSort struct {
-	// The name of the group tag to sort by.
-	Name string `pulumi:"name"`
-	// Widget sorting direction. Valid values are `asc`, `desc`.
-	Order string `pulumi:"order"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortArgs and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortArgs struct {
-	// The name of the group tag to sort by.
-	Name pulumi.StringInput `pulumi:"name"`
-	// Widget sorting direction. Valid values are `asc`, `desc`.
-	Order pulumi.StringInput `pulumi:"order"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSort)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortArgs, PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtr and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrType PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortArgs) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSort)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSort)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSort) *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSort {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput)
-}
-
-// The name of the group tag to sort by.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSort) string {
-		return v.Name
-	}).(pulumi.StringOutput)
-}
-
-// Widget sorting direction. Valid values are `asc`, `desc`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutput) Order() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSort) string {
-		return v.Order
-	}).(pulumi.StringOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSort)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSort) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSort {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSort
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutput)
-}
-
-// The name of the group tag to sort by.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSort) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Name
-	}).(pulumi.StringPtrOutput)
-}
-
-// Widget sorting direction. Valid values are `asc`, `desc`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput) Order() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSort) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Order
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyle struct {
-	// How to order series. Valid values are `tags`, `values`.
-	OrderBy *string `pulumi:"orderBy"`
-	// A color palette to apply to the widget. The available options are available at: https://docs.datadoghq.com/dashboards/widgets/timeseries/#appearance.
-	Palette *string `pulumi:"palette"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleArgs and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleArgs struct {
-	// How to order series. Valid values are `tags`, `values`.
-	OrderBy pulumi.StringPtrInput `pulumi:"orderBy"`
-	// A color palette to apply to the widget. The available options are available at: https://docs.datadoghq.com/dashboards/widgets/timeseries/#appearance.
-	Palette pulumi.StringPtrInput `pulumi:"palette"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyle)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleArgs, PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtr and PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrType PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtr(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleArgs) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyle)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyle)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyle) *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyle {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutput)
-}
-
-// How to order series. Valid values are `tags`, `values`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutput) OrderBy() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyle) *string { return v.OrderBy }).(pulumi.StringPtrOutput)
-}
-
-// A color palette to apply to the widget. The available options are available at: https://docs.datadoghq.com/dashboards/widgets/timeseries/#appearance.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutput) Palette() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyle) *string { return v.Palette }).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyle)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyle) PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyle {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyle
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutput)
-}
-
-// How to order series. Valid values are `tags`, `values`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutput) OrderBy() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyle) *string {
-		if v == nil {
-			return nil
-		}
-		return v.OrderBy
-	}).(pulumi.StringPtrOutput)
-}
-
-// A color palette to apply to the widget. The available options are available at: https://docs.datadoghq.com/dashboards/widgets/timeseries/#appearance.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutput) Palette() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyle) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Palette
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest struct {
-	// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
-	//
-	// Deprecated: Use queries and formulas instead.
-	ApmQuery *PowerpackV2WidgetApmQuery `pulumi:"apmQuery"`
-	// A list of formulas to use in the widget.
-	Formulas []PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormula `pulumi:"formulas"`
-	// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
-	//
-	// Deprecated: Use queries and formulas instead.
-	LogQuery *PowerpackV2WidgetLogQuery `pulumi:"logQuery"`
-	// The process query to use in the widget. The structure of this block is described below. **Deprecated.** Use queries and formulas instead.
-	//
-	// Deprecated: Use queries and formulas instead.
-	ProcessQuery *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQuery `pulumi:"processQuery"`
-	// The metric query to use for this widget. **Deprecated.** Use queries and formulas instead.
-	//
-	// Deprecated: Use queries and formulas instead.
-	Q *string `pulumi:"q"`
-	// A list of queries to use in the widget.
-	Queries []PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQuery `pulumi:"queries"`
-	// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
-	//
-	// Deprecated: Use queries and formulas instead.
-	RumQuery *PowerpackV2WidgetRumQuery `pulumi:"rumQuery"`
-	// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
-	//
-	// Deprecated: Use queries and formulas instead.
-	SecurityQuery *PowerpackV2WidgetSecurityQuery `pulumi:"securityQuery"`
-	// The controls for sorting the widget.
-	Sort *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSort `pulumi:"sort"`
-	// Define request for the widget's style.
-	Style *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestStyle `pulumi:"style"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestArgs and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestArgs struct {
-	// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
-	//
-	// Deprecated: Use queries and formulas instead.
-	ApmQuery PowerpackV2WidgetApmQueryPtrInput `pulumi:"apmQuery"`
-	// A list of formulas to use in the widget.
-	Formulas PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayInput `pulumi:"formulas"`
-	// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
-	//
-	// Deprecated: Use queries and formulas instead.
-	LogQuery PowerpackV2WidgetLogQueryPtrInput `pulumi:"logQuery"`
-	// The process query to use in the widget. The structure of this block is described below. **Deprecated.** Use queries and formulas instead.
-	//
-	// Deprecated: Use queries and formulas instead.
-	ProcessQuery PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrInput `pulumi:"processQuery"`
-	// The metric query to use for this widget. **Deprecated.** Use queries and formulas instead.
-	//
-	// Deprecated: Use queries and formulas instead.
-	Q pulumi.StringPtrInput `pulumi:"q"`
-	// A list of queries to use in the widget.
-	Queries PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayInput `pulumi:"queries"`
-	// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
-	//
-	// Deprecated: Use queries and formulas instead.
-	RumQuery PowerpackV2WidgetRumQueryPtrInput `pulumi:"rumQuery"`
-	// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
-	//
-	// Deprecated: Use queries and formulas instead.
-	SecurityQuery PowerpackV2WidgetSecurityQueryPtrInput `pulumi:"securityQuery"`
-	// The controls for sorting the widget.
-	Sort PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrInput `pulumi:"sort"`
-	// Define request for the widget's style.
-	Style PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestStylePtrInput `pulumi:"style"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestArgs, PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtr and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrType PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestArgs) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput)
-}
-
-// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
-//
-// Deprecated: Use queries and formulas instead.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput) ApmQuery() PowerpackV2WidgetApmQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest) *PowerpackV2WidgetApmQuery {
-		return v.ApmQuery
-	}).(PowerpackV2WidgetApmQueryPtrOutput)
-}
-
-// A list of formulas to use in the widget.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput) Formulas() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest) []PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormula {
-		return v.Formulas
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayOutput)
-}
-
-// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
-//
-// Deprecated: Use queries and formulas instead.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput) LogQuery() PowerpackV2WidgetLogQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest) *PowerpackV2WidgetLogQuery {
-		return v.LogQuery
-	}).(PowerpackV2WidgetLogQueryPtrOutput)
-}
-
-// The process query to use in the widget. The structure of this block is described below. **Deprecated.** Use queries and formulas instead.
-//
-// Deprecated: Use queries and formulas instead.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput) ProcessQuery() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQuery {
-		return v.ProcessQuery
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput)
-}
-
-// The metric query to use for this widget. **Deprecated.** Use queries and formulas instead.
-//
-// Deprecated: Use queries and formulas instead.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput) Q() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest) *string { return v.Q }).(pulumi.StringPtrOutput)
-}
-
-// A list of queries to use in the widget.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput) Queries() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest) []PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQuery {
-		return v.Queries
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayOutput)
-}
-
-// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
-//
-// Deprecated: Use queries and formulas instead.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput) RumQuery() PowerpackV2WidgetRumQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest) *PowerpackV2WidgetRumQuery {
-		return v.RumQuery
-	}).(PowerpackV2WidgetRumQueryPtrOutput)
-}
-
-// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
-//
-// Deprecated: Use queries and formulas instead.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput) SecurityQuery() PowerpackV2WidgetSecurityQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest) *PowerpackV2WidgetSecurityQuery {
-		return v.SecurityQuery
-	}).(PowerpackV2WidgetSecurityQueryPtrOutput)
-}
-
-// The controls for sorting the widget.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput) Sort() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSort {
-		return v.Sort
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput)
-}
-
-// Define request for the widget's style.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput) Style() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestStylePtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestStyle {
-		return v.Style
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestStylePtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput)
-}
-
-// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
-//
-// Deprecated: Use queries and formulas instead.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput) ApmQuery() PowerpackV2WidgetApmQueryPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest) *PowerpackV2WidgetApmQuery {
-		if v == nil {
-			return nil
-		}
-		return v.ApmQuery
-	}).(PowerpackV2WidgetApmQueryPtrOutput)
-}
-
-// A list of formulas to use in the widget.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput) Formulas() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest) []PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormula {
-		if v == nil {
-			return nil
-		}
-		return v.Formulas
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayOutput)
-}
-
-// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
-//
-// Deprecated: Use queries and formulas instead.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput) LogQuery() PowerpackV2WidgetLogQueryPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest) *PowerpackV2WidgetLogQuery {
-		if v == nil {
-			return nil
-		}
-		return v.LogQuery
-	}).(PowerpackV2WidgetLogQueryPtrOutput)
-}
-
-// The process query to use in the widget. The structure of this block is described below. **Deprecated.** Use queries and formulas instead.
-//
-// Deprecated: Use queries and formulas instead.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput) ProcessQuery() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQuery {
-		if v == nil {
-			return nil
-		}
-		return v.ProcessQuery
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput)
-}
-
-// The metric query to use for this widget. **Deprecated.** Use queries and formulas instead.
-//
-// Deprecated: Use queries and formulas instead.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput) Q() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Q
-	}).(pulumi.StringPtrOutput)
-}
-
-// A list of queries to use in the widget.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput) Queries() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest) []PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQuery {
-		if v == nil {
-			return nil
-		}
-		return v.Queries
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayOutput)
-}
-
-// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
-//
-// Deprecated: Use queries and formulas instead.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput) RumQuery() PowerpackV2WidgetRumQueryPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest) *PowerpackV2WidgetRumQuery {
-		if v == nil {
-			return nil
-		}
-		return v.RumQuery
-	}).(PowerpackV2WidgetRumQueryPtrOutput)
-}
-
-// The query to use for this widget. **Deprecated.** Use queries and formulas instead.
-//
-// Deprecated: Use queries and formulas instead.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput) SecurityQuery() PowerpackV2WidgetSecurityQueryPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest) *PowerpackV2WidgetSecurityQuery {
-		if v == nil {
-			return nil
-		}
-		return v.SecurityQuery
-	}).(PowerpackV2WidgetSecurityQueryPtrOutput)
-}
-
-// The controls for sorting the widget.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput) Sort() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSort {
-		if v == nil {
-			return nil
-		}
-		return v.Sort
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestSortPtrOutput)
-}
-
-// Define request for the widget's style.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput) Style() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestStylePtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequest) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestStyle {
-		if v == nil {
-			return nil
-		}
-		return v.Style
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestStylePtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormula struct {
-	// An expression alias.
-	Alias *string `pulumi:"alias"`
-	// A list of display modes for each table cell. Valid values are `number`, `bar`, and `trend`.
-	CellDisplayMode *string `pulumi:"cellDisplayMode"`
-	// Options for the cell display mode. Only used when `cellDisplayMode` is set to `trend`.
-	CellDisplayModeOptions *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptions `pulumi:"cellDisplayModeOptions"`
-	// Conditional formats allow you to set the color of your widget content or background depending on the rule applied to your data. Multiple `conditionalFormats` blocks are allowed using the structure below.
-	ConditionalFormats []PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormat `pulumi:"conditionalFormats"`
-	// A string expression built from queries, formulas, and functions.
-	FormulaExpression string `pulumi:"formulaExpression"`
-	// The options for limiting results returned.
-	Limit *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimit `pulumi:"limit"`
-	// Number formatting options for the formula.
-	NumberFormat *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormat `pulumi:"numberFormat"`
-	// Styling options for widget formulas.
-	Style *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyle `pulumi:"style"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArgs and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArgs struct {
-	// An expression alias.
-	Alias pulumi.StringPtrInput `pulumi:"alias"`
-	// A list of display modes for each table cell. Valid values are `number`, `bar`, and `trend`.
-	CellDisplayMode pulumi.StringPtrInput `pulumi:"cellDisplayMode"`
-	// Options for the cell display mode. Only used when `cellDisplayMode` is set to `trend`.
-	CellDisplayModeOptions PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrInput `pulumi:"cellDisplayModeOptions"`
-	// Conditional formats allow you to set the color of your widget content or background depending on the rule applied to your data. Multiple `conditionalFormats` blocks are allowed using the structure below.
-	ConditionalFormats PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayInput `pulumi:"conditionalFormats"`
-	// A string expression built from queries, formulas, and functions.
-	FormulaExpression pulumi.StringInput `pulumi:"formulaExpression"`
-	// The options for limiting results returned.
-	Limit PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrInput `pulumi:"limit"`
-	// Number formatting options for the formula.
-	NumberFormat PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrInput `pulumi:"numberFormat"`
-	// Styling options for widget formulas.
-	Style PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrInput `pulumi:"style"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormula)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutput)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArray and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArray{ PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArgs{...} }
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArray []PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaInput
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormula)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArray) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArray) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormula)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutput {
-	return o
-}
-
-// An expression alias.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutput) Alias() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormula) *string { return v.Alias }).(pulumi.StringPtrOutput)
-}
-
-// A list of display modes for each table cell. Valid values are `number`, `bar`, and `trend`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutput) CellDisplayMode() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormula) *string {
-		return v.CellDisplayMode
-	}).(pulumi.StringPtrOutput)
-}
-
-// Options for the cell display mode. Only used when `cellDisplayMode` is set to `trend`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutput) CellDisplayModeOptions() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormula) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptions {
-		return v.CellDisplayModeOptions
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput)
-}
-
-// Conditional formats allow you to set the color of your widget content or background depending on the rule applied to your data. Multiple `conditionalFormats` blocks are allowed using the structure below.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutput) ConditionalFormats() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormula) []PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormat {
-		return v.ConditionalFormats
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayOutput)
-}
-
-// A string expression built from queries, formulas, and functions.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutput) FormulaExpression() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormula) string {
-		return v.FormulaExpression
-	}).(pulumi.StringOutput)
-}
-
-// The options for limiting results returned.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutput) Limit() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormula) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimit {
-		return v.Limit
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput)
-}
-
-// Number formatting options for the formula.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutput) NumberFormat() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormula) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormat {
-		return v.NumberFormat
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput)
-}
-
-// Styling options for widget formulas.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutput) Style() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormula) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyle {
-		return v.Style
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormula)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormula {
-		return vs[0].([]PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormula)[vs[1].(int)]
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptions struct {
-	// The type of trend line to display. Valid values are `area`, `line`, and `bars`.
-	TrendType *string `pulumi:"trendType"`
-	// The scale of the y-axis. Valid values are `shared` and `independent`.
-	YScale *string `pulumi:"yScale"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsArgs and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsArgs struct {
-	// The type of trend line to display. Valid values are `area`, `line`, and `bars`.
-	TrendType pulumi.StringPtrInput `pulumi:"trendType"`
-	// The scale of the y-axis. Valid values are `shared` and `independent`.
-	YScale pulumi.StringPtrInput `pulumi:"yScale"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptions)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsArgs, PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtr and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrType PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsArgs) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptions)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptions)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptions) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptions {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput)
-}
-
-// The type of trend line to display. Valid values are `area`, `line`, and `bars`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutput) TrendType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptions) *string {
-		return v.TrendType
-	}).(pulumi.StringPtrOutput)
-}
-
-// The scale of the y-axis. Valid values are `shared` and `independent`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutput) YScale() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptions) *string {
-		return v.YScale
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptions)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptions) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptions {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptions
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutput)
-}
-
-// The type of trend line to display. Valid values are `area`, `line`, and `bars`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput) TrendType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptions) *string {
-		if v == nil {
-			return nil
-		}
-		return v.TrendType
-	}).(pulumi.StringPtrOutput)
-}
-
-// The scale of the y-axis. Valid values are `shared` and `independent`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput) YScale() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptions) *string {
-		if v == nil {
-			return nil
-		}
-		return v.YScale
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormat struct {
-	// The comparator to use. Valid values are `=`, `>`, `>=`, `<`, `<=`.
-	Comparator string `pulumi:"comparator"`
-	// The color palette to apply to the background, same values available as palette.
-	CustomBgColor *string `pulumi:"customBgColor"`
-	// The color palette to apply to the foreground, same values available as palette.
-	CustomFgColor *string `pulumi:"customFgColor"`
-	// Setting this to True hides values.
-	HideValue *bool `pulumi:"hideValue"`
-	// Displays an image as the background.
-	ImageUrl *string `pulumi:"imageUrl"`
-	// The metric from the request to correlate with this conditional format.
-	Metric *string `pulumi:"metric"`
-	// The color palette to apply. Valid values are `blue`, `customBg`, `customImage`, `customText`, `grayOnWhite`, `grey`, `green`, `orange`, `red`, `redOnWhite`, `whiteOnGray`, `whiteOnGreen`, `greenOnWhite`, `whiteOnRed`, `whiteOnYellow`, `yellowOnWhite`, `blackOnLightYellow`, `blackOnLightGreen`, `blackOnLightRed`.
-	Palette string `pulumi:"palette"`
-	// Defines the displayed timeframe.
-	Timeframe *string `pulumi:"timeframe"`
-	// A value for the comparator.
-	Value float64 `pulumi:"value"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArgs and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArgs struct {
-	// The comparator to use. Valid values are `=`, `>`, `>=`, `<`, `<=`.
-	Comparator pulumi.StringInput `pulumi:"comparator"`
-	// The color palette to apply to the background, same values available as palette.
-	CustomBgColor pulumi.StringPtrInput `pulumi:"customBgColor"`
-	// The color palette to apply to the foreground, same values available as palette.
-	CustomFgColor pulumi.StringPtrInput `pulumi:"customFgColor"`
-	// Setting this to True hides values.
-	HideValue pulumi.BoolPtrInput `pulumi:"hideValue"`
-	// Displays an image as the background.
-	ImageUrl pulumi.StringPtrInput `pulumi:"imageUrl"`
-	// The metric from the request to correlate with this conditional format.
-	Metric pulumi.StringPtrInput `pulumi:"metric"`
-	// The color palette to apply. Valid values are `blue`, `customBg`, `customImage`, `customText`, `grayOnWhite`, `grey`, `green`, `orange`, `red`, `redOnWhite`, `whiteOnGray`, `whiteOnGreen`, `greenOnWhite`, `whiteOnRed`, `whiteOnYellow`, `yellowOnWhite`, `blackOnLightYellow`, `blackOnLightGreen`, `blackOnLightRed`.
-	Palette pulumi.StringInput `pulumi:"palette"`
-	// Defines the displayed timeframe.
-	Timeframe pulumi.StringPtrInput `pulumi:"timeframe"`
-	// A value for the comparator.
-	Value pulumi.Float64Input `pulumi:"value"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormat)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArray and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArray{ PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArgs{...} }
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArray []PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatInput
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormat)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArray) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArray) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormat)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput {
-	return o
-}
-
-// The comparator to use. Valid values are `=`, `>`, `>=`, `<`, `<=`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput) Comparator() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormat) string {
-		return v.Comparator
-	}).(pulumi.StringOutput)
-}
-
-// The color palette to apply to the background, same values available as palette.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput) CustomBgColor() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormat) *string {
-		return v.CustomBgColor
-	}).(pulumi.StringPtrOutput)
-}
-
-// The color palette to apply to the foreground, same values available as palette.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput) CustomFgColor() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormat) *string {
-		return v.CustomFgColor
-	}).(pulumi.StringPtrOutput)
-}
-
-// Setting this to True hides values.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput) HideValue() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormat) *bool {
-		return v.HideValue
-	}).(pulumi.BoolPtrOutput)
-}
-
-// Displays an image as the background.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput) ImageUrl() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormat) *string {
-		return v.ImageUrl
-	}).(pulumi.StringPtrOutput)
-}
-
-// The metric from the request to correlate with this conditional format.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput) Metric() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormat) *string {
-		return v.Metric
-	}).(pulumi.StringPtrOutput)
-}
-
-// The color palette to apply. Valid values are `blue`, `customBg`, `customImage`, `customText`, `grayOnWhite`, `grey`, `green`, `orange`, `red`, `redOnWhite`, `whiteOnGray`, `whiteOnGreen`, `greenOnWhite`, `whiteOnRed`, `whiteOnYellow`, `yellowOnWhite`, `blackOnLightYellow`, `blackOnLightGreen`, `blackOnLightRed`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput) Palette() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormat) string {
-		return v.Palette
-	}).(pulumi.StringOutput)
-}
-
-// Defines the displayed timeframe.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput) Timeframe() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormat) *string {
-		return v.Timeframe
-	}).(pulumi.StringPtrOutput)
-}
-
-// A value for the comparator.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput) Value() pulumi.Float64Output {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormat) float64 {
-		return v.Value
-	}).(pulumi.Float64Output)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormat)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormat {
-		return vs[0].([]PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormat)[vs[1].(int)]
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimit struct {
-	// The number of results to return.
-	Count *int `pulumi:"count"`
-	// The direction of the sort. Valid values are `asc`, `desc`. Defaults to `"desc"`.
-	Order *string `pulumi:"order"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitArgs and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitArgs struct {
-	// The number of results to return.
-	Count pulumi.IntPtrInput `pulumi:"count"`
-	// The direction of the sort. Valid values are `asc`, `desc`. Defaults to `"desc"`.
-	Order pulumi.StringPtrInput `pulumi:"order"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimit)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitArgs, PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtr and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrType PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitArgs) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimit)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimit)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimit) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimit {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput)
-}
-
-// The number of results to return.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutput) Count() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimit) *int { return v.Count }).(pulumi.IntPtrOutput)
-}
-
-// The direction of the sort. Valid values are `asc`, `desc`. Defaults to `"desc"`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutput) Order() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimit) *string { return v.Order }).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimit)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimit) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimit {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimit
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutput)
-}
-
-// The number of results to return.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput) Count() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimit) *int {
-		if v == nil {
-			return nil
-		}
-		return v.Count
-	}).(pulumi.IntPtrOutput)
-}
-
-// The direction of the sort. Valid values are `asc`, `desc`. Defaults to `"desc"`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput) Order() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimit) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Order
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormat struct {
-	// Unit of the number format.
-	Unit PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnit `pulumi:"unit"`
-	// The definition of `NumberFormatUnitScale` object.
-	UnitScale *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScale `pulumi:"unitScale"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatArgs and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatArgs struct {
-	// Unit of the number format.
-	Unit PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitInput `pulumi:"unit"`
-	// The definition of `NumberFormatUnitScale` object.
-	UnitScale PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrInput `pulumi:"unitScale"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormat)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatArgs, PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtr and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrType PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatArgs) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormat)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormat)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormat) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormat {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput)
-}
-
-// Unit of the number format.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutput) Unit() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormat) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnit {
-		return v.Unit
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutput)
-}
-
-// The definition of `NumberFormatUnitScale` object.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutput) UnitScale() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormat) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScale {
-		return v.UnitScale
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormat)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormat) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormat {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormat
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutput)
-}
-
-// Unit of the number format.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput) Unit() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormat) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnit {
-		if v == nil {
-			return nil
-		}
-		return &v.Unit
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput)
-}
-
-// The definition of `NumberFormatUnitScale` object.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput) UnitScale() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormat) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScale {
-		if v == nil {
-			return nil
-		}
-		return v.UnitScale
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnit struct {
-	// Canonical Units
-	Canonical *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonical `pulumi:"canonical"`
-	// Use custom (non canonical metrics)
-	Custom *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustom `pulumi:"custom"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitArgs and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitArgs struct {
-	// Canonical Units
-	Canonical PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrInput `pulumi:"canonical"`
-	// Use custom (non canonical metrics)
-	Custom PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrInput `pulumi:"custom"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnit)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitArgs, PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtr and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrType PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitArgs) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnit)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnit)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnit) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnit {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput)
-}
-
-// Canonical Units
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutput) Canonical() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnit) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonical {
-		return v.Canonical
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput)
-}
-
-// Use custom (non canonical metrics)
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutput) Custom() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnit) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustom {
-		return v.Custom
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnit)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnit) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnit {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnit
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutput)
-}
-
-// Canonical Units
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput) Canonical() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnit) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonical {
-		if v == nil {
-			return nil
-		}
-		return v.Canonical
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput)
-}
-
-// Use custom (non canonical metrics)
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput) Custom() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnit) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustom {
-		if v == nil {
-			return nil
-		}
-		return v.Custom
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonical struct {
-	// per unit name. If you want to represent megabytes/s, you set 'unit*name' = 'megabyte' and 'per*unit_name = 'second'
-	PerUnitName *string `pulumi:"perUnitName"`
-	// Unit name. It should be in singular form ('megabyte' and not 'megabytes')
-	UnitName *string `pulumi:"unitName"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalArgs and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalArgs struct {
-	// per unit name. If you want to represent megabytes/s, you set 'unit*name' = 'megabyte' and 'per*unit_name = 'second'
-	PerUnitName pulumi.StringPtrInput `pulumi:"perUnitName"`
-	// Unit name. It should be in singular form ('megabyte' and not 'megabytes')
-	UnitName pulumi.StringPtrInput `pulumi:"unitName"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonical)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalArgs, PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtr and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrType PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalArgs) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonical)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonical)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonical) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonical {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput)
-}
-
-// per unit name. If you want to represent megabytes/s, you set 'unit*name' = 'megabyte' and 'per*unit_name = 'second'
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutput) PerUnitName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonical) *string {
-		return v.PerUnitName
-	}).(pulumi.StringPtrOutput)
-}
-
-// Unit name. It should be in singular form ('megabyte' and not 'megabytes')
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutput) UnitName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonical) *string {
-		return v.UnitName
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonical)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonical) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonical {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonical
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutput)
-}
-
-// per unit name. If you want to represent megabytes/s, you set 'unit*name' = 'megabyte' and 'per*unit_name = 'second'
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput) PerUnitName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonical) *string {
-		if v == nil {
-			return nil
-		}
-		return v.PerUnitName
-	}).(pulumi.StringPtrOutput)
-}
-
-// Unit name. It should be in singular form ('megabyte' and not 'megabytes')
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput) UnitName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonical) *string {
-		if v == nil {
-			return nil
-		}
-		return v.UnitName
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustom struct {
-	// Unit label
-	Label string `pulumi:"label"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomArgs and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomArgs struct {
-	// Unit label
-	Label pulumi.StringInput `pulumi:"label"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustom)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomArgs, PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtr and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrType PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomArgs) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustom)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustom)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustom) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustom {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput)
-}
-
-// Unit label
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomOutput) Label() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustom) string {
-		return v.Label
-	}).(pulumi.StringOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustom)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustom) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustom {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustom
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomOutput)
-}
-
-// Unit label
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput) Label() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustom) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Label
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScale struct {
-	// The name of the unit.
-	UnitName string `pulumi:"unitName"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleArgs and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleArgs struct {
-	// The name of the unit.
-	UnitName pulumi.StringInput `pulumi:"unitName"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScale)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleArgs, PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtr and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrType PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtr(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleArgs) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScale)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScale)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScale) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScale {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput)
-}
-
-// The name of the unit.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleOutput) UnitName() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScale) string {
-		return v.UnitName
-	}).(pulumi.StringOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScale)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScale) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScale {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScale
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleOutput)
-}
-
-// The name of the unit.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput) UnitName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScale) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.UnitName
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyle struct {
-	// The color palette used to display the formula. A guide to the available color palettes can be found at https://docs.datadoghq.com/dashboards/guide/widget_colors.
-	Palette *string `pulumi:"palette"`
-	// Index specifying which color to use within the palette.
-	PaletteIndex *int `pulumi:"paletteIndex"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleArgs and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleArgs struct {
-	// The color palette used to display the formula. A guide to the available color palettes can be found at https://docs.datadoghq.com/dashboards/guide/widget_colors.
-	Palette pulumi.StringPtrInput `pulumi:"palette"`
-	// Index specifying which color to use within the palette.
-	PaletteIndex pulumi.IntPtrInput `pulumi:"paletteIndex"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyle)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleArgs, PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtr and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrType PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtr(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleArgs) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyle)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyle)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyle) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyle {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput)
-}
-
-// The color palette used to display the formula. A guide to the available color palettes can be found at https://docs.datadoghq.com/dashboards/guide/widget_colors.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutput) Palette() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyle) *string { return v.Palette }).(pulumi.StringPtrOutput)
-}
-
-// Index specifying which color to use within the palette.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutput) PaletteIndex() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyle) *int {
-		return v.PaletteIndex
-	}).(pulumi.IntPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyle)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyle) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyle {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyle
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutput)
-}
-
-// The color palette used to display the formula. A guide to the available color palettes can be found at https://docs.datadoghq.com/dashboards/guide/widget_colors.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput) Palette() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyle) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Palette
-	}).(pulumi.StringPtrOutput)
-}
-
-// Index specifying which color to use within the palette.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput) PaletteIndex() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyle) *int {
-		if v == nil {
-			return nil
-		}
-		return v.PaletteIndex
-	}).(pulumi.IntPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQuery struct {
-	// A list of processes.
-	FilterBies []string `pulumi:"filterBies"`
-	// The max number of items in the filter list.
-	Limit *int `pulumi:"limit"`
-	// Your chosen metric.
-	Metric string `pulumi:"metric"`
-	// Your chosen search term.
-	SearchBy *string `pulumi:"searchBy"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryArgs and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryArgs struct {
-	// A list of processes.
-	FilterBies pulumi.StringArrayInput `pulumi:"filterBies"`
-	// The max number of items in the filter list.
-	Limit pulumi.IntPtrInput `pulumi:"limit"`
-	// Your chosen metric.
-	Metric pulumi.StringInput `pulumi:"metric"`
-	// Your chosen search term.
-	SearchBy pulumi.StringPtrInput `pulumi:"searchBy"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQuery)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryArgs, PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtr and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrType PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryArgs) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQuery)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQuery)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQuery) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQuery {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput)
-}
-
-// A list of processes.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutput) FilterBies() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQuery) []string {
-		return v.FilterBies
-	}).(pulumi.StringArrayOutput)
-}
-
-// The max number of items in the filter list.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutput) Limit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQuery) *int { return v.Limit }).(pulumi.IntPtrOutput)
-}
-
-// Your chosen metric.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutput) Metric() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQuery) string { return v.Metric }).(pulumi.StringOutput)
-}
-
-// Your chosen search term.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutput) SearchBy() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQuery) *string {
-		return v.SearchBy
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQuery)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQuery) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQuery {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQuery
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutput)
-}
-
-// A list of processes.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput) FilterBies() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQuery) []string {
-		if v == nil {
-			return nil
-		}
-		return v.FilterBies
-	}).(pulumi.StringArrayOutput)
-}
-
-// The max number of items in the filter list.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput) Limit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQuery) *int {
-		if v == nil {
-			return nil
-		}
-		return v.Limit
-	}).(pulumi.IntPtrOutput)
-}
-
-// Your chosen metric.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput) Metric() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Metric
-	}).(pulumi.StringPtrOutput)
-}
-
-// Your chosen search term.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput) SearchBy() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return v.SearchBy
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQuery struct {
-	// The APM Dependency Stats query using formulas and functions.
-	ApmDependencyStatsQuery *PowerpackV2WidgetApmDependencyStatsQuery `pulumi:"apmDependencyStatsQuery"`
-	// The APM metrics query using formulas and functions.
-	ApmMetricsQuery *PowerpackV2WidgetApmMetricsQuery `pulumi:"apmMetricsQuery"`
-	// The APM Resource Stats query using formulas and functions.
-	ApmResourceStatsQuery *PowerpackV2WidgetApmResourceStatsQuery `pulumi:"apmResourceStatsQuery"`
-	// The Cloud Cost query using formulas and functions.
-	CloudCostQuery *PowerpackV2WidgetCloudCostQuery `pulumi:"cloudCostQuery"`
-	// A timeseries formula and functions events query.
-	EventQuery *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery `pulumi:"eventQuery"`
-	// A timeseries formula and functions metrics query.
-	MetricQuery *PowerpackV2WidgetMetricQuery `pulumi:"metricQuery"`
-	// The process query using formulas and functions.
-	ProcessQuery *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery `pulumi:"processQuery"`
-	// The Product Analytics Extended query using formulas and functions.
-	ProductAnalyticsExtendedQuery *PowerpackV2WidgetProductAnalyticsExtendedQuery `pulumi:"productAnalyticsExtendedQuery"`
-	// The retention query using formulas and functions.
-	RetentionQuery *PowerpackV2WidgetRetentionQuery `pulumi:"retentionQuery"`
-	// The SLO query using formulas and functions.
-	SloQuery *PowerpackV2WidgetSloQuery `pulumi:"sloQuery"`
-	// The User Journey query using formulas and functions.
-	UserJourneyQuery *PowerpackV2WidgetUserJourneyQuery `pulumi:"userJourneyQuery"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArgs and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArgs struct {
-	// The APM Dependency Stats query using formulas and functions.
-	ApmDependencyStatsQuery PowerpackV2WidgetApmDependencyStatsQueryPtrInput `pulumi:"apmDependencyStatsQuery"`
-	// The APM metrics query using formulas and functions.
-	ApmMetricsQuery PowerpackV2WidgetApmMetricsQueryPtrInput `pulumi:"apmMetricsQuery"`
-	// The APM Resource Stats query using formulas and functions.
-	ApmResourceStatsQuery PowerpackV2WidgetApmResourceStatsQueryPtrInput `pulumi:"apmResourceStatsQuery"`
-	// The Cloud Cost query using formulas and functions.
-	CloudCostQuery PowerpackV2WidgetCloudCostQueryPtrInput `pulumi:"cloudCostQuery"`
-	// A timeseries formula and functions events query.
-	EventQuery PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrInput `pulumi:"eventQuery"`
-	// A timeseries formula and functions metrics query.
-	MetricQuery PowerpackV2WidgetMetricQueryPtrInput `pulumi:"metricQuery"`
-	// The process query using formulas and functions.
-	ProcessQuery PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrInput `pulumi:"processQuery"`
-	// The Product Analytics Extended query using formulas and functions.
-	ProductAnalyticsExtendedQuery PowerpackV2WidgetProductAnalyticsExtendedQueryPtrInput `pulumi:"productAnalyticsExtendedQuery"`
-	// The retention query using formulas and functions.
-	RetentionQuery PowerpackV2WidgetRetentionQueryPtrInput `pulumi:"retentionQuery"`
-	// The SLO query using formulas and functions.
-	SloQuery PowerpackV2WidgetSloQueryPtrInput `pulumi:"sloQuery"`
-	// The User Journey query using formulas and functions.
-	UserJourneyQuery PowerpackV2WidgetUserJourneyQueryPtrInput `pulumi:"userJourneyQuery"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQuery)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArray and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArray{ PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArgs{...} }
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArray []PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryInput
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQuery)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArray) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArray) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQuery)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput {
-	return o
-}
-
-// The APM Dependency Stats query using formulas and functions.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput) ApmDependencyStatsQuery() PowerpackV2WidgetApmDependencyStatsQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQuery) *PowerpackV2WidgetApmDependencyStatsQuery {
-		return v.ApmDependencyStatsQuery
-	}).(PowerpackV2WidgetApmDependencyStatsQueryPtrOutput)
-}
-
-// The APM metrics query using formulas and functions.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput) ApmMetricsQuery() PowerpackV2WidgetApmMetricsQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQuery) *PowerpackV2WidgetApmMetricsQuery {
-		return v.ApmMetricsQuery
-	}).(PowerpackV2WidgetApmMetricsQueryPtrOutput)
-}
-
-// The APM Resource Stats query using formulas and functions.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput) ApmResourceStatsQuery() PowerpackV2WidgetApmResourceStatsQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQuery) *PowerpackV2WidgetApmResourceStatsQuery {
-		return v.ApmResourceStatsQuery
-	}).(PowerpackV2WidgetApmResourceStatsQueryPtrOutput)
-}
-
-// The Cloud Cost query using formulas and functions.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput) CloudCostQuery() PowerpackV2WidgetCloudCostQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQuery) *PowerpackV2WidgetCloudCostQuery {
-		return v.CloudCostQuery
-	}).(PowerpackV2WidgetCloudCostQueryPtrOutput)
-}
-
-// A timeseries formula and functions events query.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput) EventQuery() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQuery) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery {
-		return v.EventQuery
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput)
-}
-
-// A timeseries formula and functions metrics query.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput) MetricQuery() PowerpackV2WidgetMetricQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQuery) *PowerpackV2WidgetMetricQuery {
-		return v.MetricQuery
-	}).(PowerpackV2WidgetMetricQueryPtrOutput)
-}
-
-// The process query using formulas and functions.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput) ProcessQuery() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQuery) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQuery {
-		return v.ProcessQuery
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryProcessQueryPtrOutput)
-}
-
-// The Product Analytics Extended query using formulas and functions.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput) ProductAnalyticsExtendedQuery() PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQuery) *PowerpackV2WidgetProductAnalyticsExtendedQuery {
-		return v.ProductAnalyticsExtendedQuery
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput)
-}
-
-// The retention query using formulas and functions.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput) RetentionQuery() PowerpackV2WidgetRetentionQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQuery) *PowerpackV2WidgetRetentionQuery {
-		return v.RetentionQuery
-	}).(PowerpackV2WidgetRetentionQueryPtrOutput)
-}
-
-// The SLO query using formulas and functions.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput) SloQuery() PowerpackV2WidgetSloQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQuery) *PowerpackV2WidgetSloQuery {
-		return v.SloQuery
-	}).(PowerpackV2WidgetSloQueryPtrOutput)
-}
-
-// The User Journey query using formulas and functions.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput) UserJourneyQuery() PowerpackV2WidgetUserJourneyQueryPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQuery) *PowerpackV2WidgetUserJourneyQuery {
-		return v.UserJourneyQuery
-	}).(PowerpackV2WidgetUserJourneyQueryPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQuery)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQuery {
-		return vs[0].([]PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQuery)[vs[1].(int)]
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery struct {
-	// The compute options.
-	Computes []PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryCompute `pulumi:"computes"`
-	// The source organization UUID for cross organization queries. Feature in Private Beta.
-	CrossOrgUuids *string `pulumi:"crossOrgUuids"`
-	// The data source for event platform-based queries. Valid values are `logs`, `spans`, `network`, `networkDeviceFlows`, `rum`, `securitySignals`, `profiles`, `audit`, `events`, `ciTests`, `ciPipelines`, `incidentAnalytics`, `productAnalytics`, `onCallEvents`, `errors`, `llmObservability`.
-	DataSource string `pulumi:"dataSource"`
-	// Group by options.
-	GroupBies []PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBy `pulumi:"groupBies"`
-	// Alternative group-by configuration that groups by multiple event facet fields. Use this or `groupBy`, not both.
-	GroupByFields *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFields `pulumi:"groupByFields"`
-	// An array of index names to query in the stream. Omit or use `[]` to query all indexes at once.
-	Indexes []string `pulumi:"indexes"`
-	// The name of query for use in formulas.
-	Name string `pulumi:"name"`
-	// The search options.
-	Search *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearch `pulumi:"search"`
-	// Option for storage location. Feature in Private Beta.
-	Storage *string `pulumi:"storage"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryArgs and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryArgs struct {
-	// The compute options.
-	Computes PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayInput `pulumi:"computes"`
-	// The source organization UUID for cross organization queries. Feature in Private Beta.
-	CrossOrgUuids pulumi.StringPtrInput `pulumi:"crossOrgUuids"`
-	// The data source for event platform-based queries. Valid values are `logs`, `spans`, `network`, `networkDeviceFlows`, `rum`, `securitySignals`, `profiles`, `audit`, `events`, `ciTests`, `ciPipelines`, `incidentAnalytics`, `productAnalytics`, `onCallEvents`, `errors`, `llmObservability`.
-	DataSource pulumi.StringInput `pulumi:"dataSource"`
-	// Group by options.
-	GroupBies PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayInput `pulumi:"groupBies"`
-	// Alternative group-by configuration that groups by multiple event facet fields. Use this or `groupBy`, not both.
-	GroupByFields PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrInput `pulumi:"groupByFields"`
-	// An array of index names to query in the stream. Omit or use `[]` to query all indexes at once.
-	Indexes pulumi.StringArrayInput `pulumi:"indexes"`
-	// The name of query for use in formulas.
-	Name pulumi.StringInput `pulumi:"name"`
-	// The search options.
-	Search PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrInput `pulumi:"search"`
-	// Option for storage location. Feature in Private Beta.
-	Storage pulumi.StringPtrInput `pulumi:"storage"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput)
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput).ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryArgs, PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtr and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrInput` via:
-//
-//	        PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput
-}
-
-type powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrType PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryArgs
-
-func PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtr(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryArgs) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrInput {
-	return (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrType)(v)
-}
-
-func (*powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrType) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput {
-	return o.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery {
-		return &v
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput)
-}
-
-// The compute options.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput) Computes() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery) []PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryCompute {
-		return v.Computes
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayOutput)
-}
-
-// The source organization UUID for cross organization queries. Feature in Private Beta.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput) CrossOrgUuids() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery) *string {
-		return v.CrossOrgUuids
-	}).(pulumi.StringPtrOutput)
-}
-
-// The data source for event platform-based queries. Valid values are `logs`, `spans`, `network`, `networkDeviceFlows`, `rum`, `securitySignals`, `profiles`, `audit`, `events`, `ciTests`, `ciPipelines`, `incidentAnalytics`, `productAnalytics`, `onCallEvents`, `errors`, `llmObservability`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput) DataSource() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery) string {
-		return v.DataSource
-	}).(pulumi.StringOutput)
-}
-
-// Group by options.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput) GroupBies() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery) []PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBy {
-		return v.GroupBies
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayOutput)
-}
-
-// Alternative group-by configuration that groups by multiple event facet fields. Use this or `groupBy`, not both.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput) GroupByFields() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFields {
-		return v.GroupByFields
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput)
-}
-
-// An array of index names to query in the stream. Omit or use `[]` to query all indexes at once.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput) Indexes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery) []string {
-		return v.Indexes
-	}).(pulumi.StringArrayOutput)
-}
-
-// The name of query for use in formulas.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery) string { return v.Name }).(pulumi.StringOutput)
-}
-
-// The search options.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput) Search() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearch {
-		return v.Search
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput)
-}
-
-// Option for storage location. Feature in Private Beta.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput) Storage() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery) *string {
-		return v.Storage
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput) Elem() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery
-		return ret
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput)
-}
-
-// The compute options.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput) Computes() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery) []PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryCompute {
-		if v == nil {
-			return nil
-		}
-		return v.Computes
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayOutput)
-}
-
-// The source organization UUID for cross organization queries. Feature in Private Beta.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput) CrossOrgUuids() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return v.CrossOrgUuids
-	}).(pulumi.StringPtrOutput)
-}
-
-// The data source for event platform-based queries. Valid values are `logs`, `spans`, `network`, `networkDeviceFlows`, `rum`, `securitySignals`, `profiles`, `audit`, `events`, `ciTests`, `ciPipelines`, `incidentAnalytics`, `productAnalytics`, `onCallEvents`, `errors`, `llmObservability`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput) DataSource() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.DataSource
-	}).(pulumi.StringPtrOutput)
-}
-
-// Group by options.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput) GroupBies() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery) []PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupBy {
-		if v == nil {
-			return nil
-		}
-		return v.GroupBies
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByArrayOutput)
-}
-
-// Alternative group-by configuration that groups by multiple event facet fields. Use this or `groupBy`, not both.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput) GroupByFields() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFields {
-		if v == nil {
-			return nil
-		}
-		return v.GroupByFields
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryGroupByFieldsPtrOutput)
-}
-
-// An array of index names to query in the stream. Omit or use `[]` to query all indexes at once.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput) Indexes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery) []string {
-		if v == nil {
-			return nil
-		}
-		return v.Indexes
-	}).(pulumi.StringArrayOutput)
-}
-
-// The name of query for use in formulas.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Name
-	}).(pulumi.StringPtrOutput)
-}
-
-// The search options.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput) Search() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery) *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearch {
-		if v == nil {
-			return nil
-		}
-		return v.Search
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuerySearchPtrOutput)
-}
-
-// Option for storage location. Feature in Private Beta.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput) Storage() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Storage
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryCompute struct {
-	// The aggregation methods for event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-	Aggregation string `pulumi:"aggregation"`
-	// A time interval in milliseconds.
-	Interval *int `pulumi:"interval"`
-	// The measurable attribute to compute.
-	Metric *string `pulumi:"metric"`
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArgs and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArgs{...}
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArgs struct {
-	// The aggregation methods for event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-	Aggregation pulumi.StringInput `pulumi:"aggregation"`
-	// A time interval in milliseconds.
-	Interval pulumi.IntPtrInput `pulumi:"interval"`
-	// The measurable attribute to compute.
-	Metric pulumi.StringPtrInput `pulumi:"metric"`
-}
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryCompute)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArgs) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeOutput)
-}
-
-// PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayInput is an input type that accepts PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArray and PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayInput` via:
-//
-//	PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArray{ PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArgs{...} }
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayOutput
-	ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayOutputWithContext(context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayOutput
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArray []PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeInput
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryCompute)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArray) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayOutput {
-	return i.ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArray) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryCompute)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeOutput {
-	return o
-}
-
-// The aggregation methods for event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeOutput) Aggregation() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryCompute) string {
-		return v.Aggregation
-	}).(pulumi.StringOutput)
-}
-
-// A time interval in milliseconds.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeOutput) Interval() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryCompute) *int {
-		return v.Interval
-	}).(pulumi.IntPtrOutput)
-}
-
-// The measurable attribute to compute.
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeOutput) Metric() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryCompute) *string {
-		return v.Metric
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryCompute)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayOutput() PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayOutput) ToPowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryCompute {
-		return vs[0].([]PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryCompute)[vs[1].(int)]
-	}).(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeOutput)
-}
-
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetNoteDefinitionTimeInput)(nil)).Elem(), PowerpackV2WidgetNoteDefinitionTimeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetNoteDefinitionTimePtrInput)(nil)).Elem(), PowerpackV2WidgetNoteDefinitionTimeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetNoteDefinitionTimeFixedInput)(nil)).Elem(), PowerpackV2WidgetNoteDefinitionTimeFixedArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetNoteDefinitionTimeFixedPtrInput)(nil)).Elem(), PowerpackV2WidgetNoteDefinitionTimeFixedArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetNoteDefinitionTimeLiveInput)(nil)).Elem(), PowerpackV2WidgetNoteDefinitionTimeLiveArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetNoteDefinitionTimeLivePtrInput)(nil)).Elem(), PowerpackV2WidgetNoteDefinitionTimeLiveArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionPtrInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionCustomLinkInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionCustomLinkArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionCustomLinkArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionLegendInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionLegendArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionLegendPtrInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionLegendArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionMarkerInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionMarkerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionMarkerArrayInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionMarkerArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequestInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionRequestArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequestArrayInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionRequestArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequestProjectionInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionRequestProjectionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequestQueryInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionRequestQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionTimeInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionTimeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionTimePtrInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionTimeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionTimeFixedInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionTimeLiveInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionTimeLivePtrInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionYaxisInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionYaxisArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionYaxisPtrInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionYaxisArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryPtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryComputeInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryQueryInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetArgs{})
@@ -86718,72 +86035,69 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCanonicalInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCanonicalArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCanonicalPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCanonicalArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArrayInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayInput)(nil)).Elem(), PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArray{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetNoteDefinitionTimeOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetNoteDefinitionTimePtrOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetNoteDefinitionTimeFixedOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetNoteDefinitionTimeLiveOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionLegendOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionMarkerOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionRequestOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionTimeOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionTimePtrOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionYaxisOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput{})
+	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput{})
 	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortOutput{})
 	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput{})
 	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetOutput{})
@@ -87707,70 +87021,4 @@ func init() {
 	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitPtrOutput{})
 	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCanonicalOutput{})
 	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCanonicalPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitCustomPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScaleOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaNumberFormatUnitScalePtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStyleOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestFormulaStylePtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestProcessQueryPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryArrayOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryComputeArrayOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByArrayOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupByFieldsSortPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQueryGroupBySortPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryEventQuerySearchPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestQueryProcessQueryPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByArrayOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByFormulaSortPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestSortOrderByGroupSortPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStyleOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTimeseriesRequestStylePtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaArrayOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaCellDisplayModeOptionsPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaConditionalFormatArrayOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaLimitPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCanonicalPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitCustomPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScaleOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaNumberFormatUnitScalePtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStyleOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestFormulaStylePtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestProcessQueryPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryArrayOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetWildcardDefinitionRequestTreemapRequestQueryEventQueryComputeArrayOutput{})
 }

@@ -17,7 +17,7 @@ import java.lang.String;
 import javax.annotation.Nullable;
 
 /**
- * Provides a Datadog security findings automation severity modifier rule resource. This can be used to create and manage rules that automatically adjust the severity of matching security findings. Use the `datadog.SecurityFindingsSeverityModifierRulesOrder` resource to manage the evaluation order of severity modifier rules.
+ * Provides a Datadog security findings automation severity modifier rule resource. This can be used to create and manage rules that automatically adjust the severity of matching security findings. Use the `datadog.SecurityFindingsSeverityModifierRulesOrder` resource to manage the evaluation order of severity modifier rules. The rule applies immediately to new findings; existing findings can take up to two hours to update. Deleting the resource reverts the severity of unresolved findings to their Datadog severity, unless another severity modifier rule matches them; resolved findings keep their severity. To stop a rule without deleting it, set `enabled` to `false`. An organization can have at most 1,000 severity modifier rules; creating more fails with a `422` error.
  * 
  * ## Example Usage
  * 
@@ -96,28 +96,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="datadog:index/securityFindingsSeverityModifierRule:SecurityFindingsSeverityModifierRule")
 public class SecurityFindingsSeverityModifierRule extends com.pulumi.resources.CustomResource {
     /**
-     * The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A severity modifier rule&#39;s `rule.query` must not filter on `{@literal @}severity` or on the `{@literal @}severity_details.user_adjusted.*` namespace. Use `{@literal @}severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
+     * The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A `shift` rule doesn&#39;t match findings with an unknown severity. A severity modifier rule&#39;s `rule.query` must not filter on `{@literal @}severity` or on the `{@literal @}severity_details.user_adjusted.*` namespace. Use `{@literal @}severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
      * 
      */
     @Export(name="action", refs={SecurityFindingsSeverityModifierRuleAction.class}, tree="[0]")
     private Output<SecurityFindingsSeverityModifierRuleAction> action;
 
     /**
-     * @return The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A severity modifier rule&#39;s `rule.query` must not filter on `{@literal @}severity` or on the `{@literal @}severity_details.user_adjusted.*` namespace. Use `{@literal @}severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
+     * @return The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one severity rank. In this resource the union is expressed as the `set` and `shift` blocks; exactly one must be provided. A `shift` rule doesn&#39;t match findings with an unknown severity. A severity modifier rule&#39;s `rule.query` must not filter on `{@literal @}severity` or on the `{@literal @}severity_details.user_adjusted.*` namespace. Use `{@literal @}severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
      * 
      */
     public Output<SecurityFindingsSeverityModifierRuleAction> action() {
         return this.action;
     }
     /**
-     * Whether the severity modifier rule is enabled. Defaults to `true`.
+     * Whether the severity modifier rule is enabled. Defaults to `true`. Defaults to `true`.
      * 
      */
     @Export(name="enabled", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> enabled;
 
     /**
-     * @return Whether the severity modifier rule is enabled. Defaults to `true`.
+     * @return Whether the severity modifier rule is enabled. Defaults to `true`. Defaults to `true`.
      * 
      */
     public Output<Boolean> enabled() {

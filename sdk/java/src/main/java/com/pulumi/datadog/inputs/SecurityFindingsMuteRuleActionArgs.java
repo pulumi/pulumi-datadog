@@ -18,14 +18,14 @@ public final class SecurityFindingsMuteRuleActionArgs extends com.pulumi.resourc
     public static final SecurityFindingsMuteRuleActionArgs Empty = new SecurityFindingsMuteRuleActionArgs();
 
     /**
-     * The Unix timestamp in milliseconds at which the mute expires. If omitted, the mute does not expire.
+     * The Unix timestamp in milliseconds (UTC) at which the mute expires. It must be in the future. If omitted, the mute does not expire.
      * 
      */
     @Import(name="expireAt")
     private @Nullable Output<Integer> expireAt;
 
     /**
-     * @return The Unix timestamp in milliseconds at which the mute expires. If omitted, the mute does not expire.
+     * @return The Unix timestamp in milliseconds (UTC) at which the mute expires. It must be in the future. If omitted, the mute does not expire.
      * 
      */
     public Optional<Output<Integer>> expireAt() {
@@ -89,7 +89,7 @@ public final class SecurityFindingsMuteRuleActionArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param expireAt The Unix timestamp in milliseconds at which the mute expires. If omitted, the mute does not expire.
+         * @param expireAt The Unix timestamp in milliseconds (UTC) at which the mute expires. It must be in the future. If omitted, the mute does not expire.
          * 
          * @return builder
          * 
@@ -100,7 +100,7 @@ public final class SecurityFindingsMuteRuleActionArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param expireAt The Unix timestamp in milliseconds at which the mute expires. If omitted, the mute does not expire.
+         * @param expireAt The Unix timestamp in milliseconds (UTC) at which the mute expires. It must be in the future. If omitted, the mute does not expire.
          * 
          * @return builder
          * 

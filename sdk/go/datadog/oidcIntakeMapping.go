@@ -20,11 +20,19 @@ type OidcIntakeMapping struct {
 	Capabilities pulumi.StringArrayOutput `pulumi:"capabilities"`
 	// Claim conditions that a token must match. A mapping uses either `claimMatchers` or `identityPattern`.
 	ClaimMatchers OidcIntakeMappingClaimMatcherArrayOutput `pulumi:"claimMatchers"`
+	// Time the configuration was created.
+	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
+	// UUID of the user who created the configuration.
+	CreatedBy pulumi.StringOutput `pulumi:"createdBy"`
 	// Legacy glob pattern matched against the provider identity claim. A mapping uses either
 	// `identityPattern` or `claimMatchers`.
 	IdentityPattern pulumi.StringOutput `pulumi:"identityPattern"`
 	// UUID of the registered Custom OIDC provider.
 	ProviderId pulumi.StringOutput `pulumi:"providerId"`
+	// Time the configuration was last updated.
+	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
+	// UUID of the user who last updated the configuration.
+	UpdatedBy pulumi.StringOutput `pulumi:"updatedBy"`
 }
 
 // NewOidcIntakeMapping registers a new resource with the given unique name, arguments, and options.
@@ -64,11 +72,19 @@ type oidcIntakeMappingState struct {
 	Capabilities []string `pulumi:"capabilities"`
 	// Claim conditions that a token must match. A mapping uses either `claimMatchers` or `identityPattern`.
 	ClaimMatchers []OidcIntakeMappingClaimMatcher `pulumi:"claimMatchers"`
+	// Time the configuration was created.
+	CreatedAt *string `pulumi:"createdAt"`
+	// UUID of the user who created the configuration.
+	CreatedBy *string `pulumi:"createdBy"`
 	// Legacy glob pattern matched against the provider identity claim. A mapping uses either
 	// `identityPattern` or `claimMatchers`.
 	IdentityPattern *string `pulumi:"identityPattern"`
 	// UUID of the registered Custom OIDC provider.
 	ProviderId *string `pulumi:"providerId"`
+	// Time the configuration was last updated.
+	UpdatedAt *string `pulumi:"updatedAt"`
+	// UUID of the user who last updated the configuration.
+	UpdatedBy *string `pulumi:"updatedBy"`
 }
 
 type OidcIntakeMappingState struct {
@@ -76,11 +92,19 @@ type OidcIntakeMappingState struct {
 	Capabilities pulumi.StringArrayInput
 	// Claim conditions that a token must match. A mapping uses either `claimMatchers` or `identityPattern`.
 	ClaimMatchers OidcIntakeMappingClaimMatcherArrayInput
+	// Time the configuration was created.
+	CreatedAt pulumi.StringPtrInput
+	// UUID of the user who created the configuration.
+	CreatedBy pulumi.StringPtrInput
 	// Legacy glob pattern matched against the provider identity claim. A mapping uses either
 	// `identityPattern` or `claimMatchers`.
 	IdentityPattern pulumi.StringPtrInput
 	// UUID of the registered Custom OIDC provider.
 	ProviderId pulumi.StringPtrInput
+	// Time the configuration was last updated.
+	UpdatedAt pulumi.StringPtrInput
+	// UUID of the user who last updated the configuration.
+	UpdatedBy pulumi.StringPtrInput
 }
 
 func (OidcIntakeMappingState) ElementType() reflect.Type {
@@ -215,6 +239,16 @@ func (o OidcIntakeMappingOutput) ClaimMatchers() OidcIntakeMappingClaimMatcherAr
 	return o.ApplyT(func(v *OidcIntakeMapping) OidcIntakeMappingClaimMatcherArrayOutput { return v.ClaimMatchers }).(OidcIntakeMappingClaimMatcherArrayOutput)
 }
 
+// Time the configuration was created.
+func (o OidcIntakeMappingOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v *OidcIntakeMapping) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+// UUID of the user who created the configuration.
+func (o OidcIntakeMappingOutput) CreatedBy() pulumi.StringOutput {
+	return o.ApplyT(func(v *OidcIntakeMapping) pulumi.StringOutput { return v.CreatedBy }).(pulumi.StringOutput)
+}
+
 // Legacy glob pattern matched against the provider identity claim. A mapping uses either
 // `identityPattern` or `claimMatchers`.
 func (o OidcIntakeMappingOutput) IdentityPattern() pulumi.StringOutput {
@@ -224,6 +258,16 @@ func (o OidcIntakeMappingOutput) IdentityPattern() pulumi.StringOutput {
 // UUID of the registered Custom OIDC provider.
 func (o OidcIntakeMappingOutput) ProviderId() pulumi.StringOutput {
 	return o.ApplyT(func(v *OidcIntakeMapping) pulumi.StringOutput { return v.ProviderId }).(pulumi.StringOutput)
+}
+
+// Time the configuration was last updated.
+func (o OidcIntakeMappingOutput) UpdatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v *OidcIntakeMapping) pulumi.StringOutput { return v.UpdatedAt }).(pulumi.StringOutput)
+}
+
+// UUID of the user who last updated the configuration.
+func (o OidcIntakeMappingOutput) UpdatedBy() pulumi.StringOutput {
+	return o.ApplyT(func(v *OidcIntakeMapping) pulumi.StringOutput { return v.UpdatedBy }).(pulumi.StringOutput)
 }
 
 type OidcIntakeMappingArrayOutput struct{ *pulumi.OutputState }

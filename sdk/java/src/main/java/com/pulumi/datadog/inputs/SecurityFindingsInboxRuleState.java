@@ -34,14 +34,14 @@ public final class SecurityFindingsInboxRuleState extends com.pulumi.resources.R
     }
 
     /**
-     * Whether the inbox rule is enabled. Defaults to `true`.
+     * Whether the inbox rule is enabled. Defaults to `true`. Defaults to `true`.
      * 
      */
     @Import(name="enabled")
     private @Nullable Output<Boolean> enabled;
 
     /**
-     * @return Whether the inbox rule is enabled. Defaults to `true`.
+     * @return Whether the inbox rule is enabled. Defaults to `true`. Defaults to `true`.
      * 
      */
     public Optional<Output<Boolean>> enabled() {
@@ -127,7 +127,7 @@ public final class SecurityFindingsInboxRuleState extends com.pulumi.resources.R
         }
 
         /**
-         * @param enabled Whether the inbox rule is enabled. Defaults to `true`.
+         * @param enabled Whether the inbox rule is enabled. Defaults to `true`. Defaults to `true`.
          * 
          * @return builder
          * 
@@ -138,7 +138,7 @@ public final class SecurityFindingsInboxRuleState extends com.pulumi.resources.R
         }
 
         /**
-         * @param enabled Whether the inbox rule is enabled. Defaults to `true`.
+         * @param enabled Whether the inbox rule is enabled. Defaults to `true`. Defaults to `true`.
          * 
          * @return builder
          * 

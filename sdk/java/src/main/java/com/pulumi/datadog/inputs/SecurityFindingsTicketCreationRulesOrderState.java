@@ -32,14 +32,14 @@ public final class SecurityFindingsTicketCreationRulesOrderState extends com.pul
     }
 
     /**
-     * The ordered list of all ticket creation rule IDs. The order of IDs in this attribute defines the evaluation order of the ticket creation rules.
+     * The ordered list of all ticket creation rule IDs. The first ID is evaluated first. Every ticket creation rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn&#39;t change.
      * 
      */
     @Import(name="ruleIds")
     private @Nullable Output<List<String>> ruleIds;
 
     /**
-     * @return The ordered list of all ticket creation rule IDs. The order of IDs in this attribute defines the evaluation order of the ticket creation rules.
+     * @return The ordered list of all ticket creation rule IDs. The first ID is evaluated first. Every ticket creation rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn&#39;t change.
      * 
      */
     public Optional<Output<List<String>>> ruleIds() {
@@ -93,7 +93,7 @@ public final class SecurityFindingsTicketCreationRulesOrderState extends com.pul
         }
 
         /**
-         * @param ruleIds The ordered list of all ticket creation rule IDs. The order of IDs in this attribute defines the evaluation order of the ticket creation rules.
+         * @param ruleIds The ordered list of all ticket creation rule IDs. The first ID is evaluated first. Every ticket creation rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn&#39;t change.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class SecurityFindingsTicketCreationRulesOrderState extends com.pul
         }
 
         /**
-         * @param ruleIds The ordered list of all ticket creation rule IDs. The order of IDs in this attribute defines the evaluation order of the ticket creation rules.
+         * @param ruleIds The ordered list of all ticket creation rule IDs. The first ID is evaluated first. Every ticket creation rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn&#39;t change.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class SecurityFindingsTicketCreationRulesOrderState extends com.pul
         }
 
         /**
-         * @param ruleIds The ordered list of all ticket creation rule IDs. The order of IDs in this attribute defines the evaluation order of the ticket creation rules.
+         * @param ruleIds The ordered list of all ticket creation rule IDs. The first ID is evaluated first. Every ticket creation rule must be listed exactly once; the request fails with a `422` error if a rule is missing, unknown, or duplicated, and the order doesn&#39;t change.
          * 
          * @return builder
          * 

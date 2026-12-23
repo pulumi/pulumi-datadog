@@ -34,6 +34,18 @@ namespace Pulumi.Datadog
         public Output<ImmutableArray<Outputs.OidcIdentityMappingClaimMatcher>> ClaimMatchers { get; private set; } = null!;
 
         /// <summary>
+        /// Time the configuration was created.
+        /// </summary>
+        [Output("createdAt")]
+        public Output<string> CreatedAt { get; private set; } = null!;
+
+        /// <summary>
+        /// UUID of the user who created the configuration.
+        /// </summary>
+        [Output("createdBy")]
+        public Output<string> CreatedBy { get; private set; } = null!;
+
+        /// <summary>
         /// Legacy glob pattern matched against the provider identity claim. Supply this or claim*matchers, but not both. Prefer claim*matchers with exact mode for a single Kubernetes service account.
         /// </summary>
         [Output("identityPattern")]
@@ -152,6 +164,18 @@ namespace Pulumi.Datadog
             get => _claimMatchers ?? (_claimMatchers = new InputList<Inputs.OidcIdentityMappingClaimMatcherGetArgs>());
             set => _claimMatchers = value;
         }
+
+        /// <summary>
+        /// Time the configuration was created.
+        /// </summary>
+        [Input("createdAt")]
+        public Input<string>? CreatedAt { get; set; }
+
+        /// <summary>
+        /// UUID of the user who created the configuration.
+        /// </summary>
+        [Input("createdBy")]
+        public Input<string>? CreatedBy { get; set; }
 
         /// <summary>
         /// Legacy glob pattern matched against the provider identity claim. Supply this or claim*matchers, but not both. Prefer claim*matchers with exact mode for a single Kubernetes service account.

@@ -27,13 +27,19 @@ class GetOidcIntakeMappingResult:
     """
     A collection of values returned by getOidcIntakeMapping.
     """
-    def __init__(__self__, capabilities=None, claim_matchers=None, id=None, identity_pattern=None, provider_id=None):
+    def __init__(__self__, capabilities=None, claim_matchers=None, created_at=None, created_by=None, id=None, identity_pattern=None, provider_id=None, updated_at=None, updated_by=None):
         if capabilities and not isinstance(capabilities, list):
             raise TypeError("Expected argument 'capabilities' to be a list")
         pulumi.set(__self__, "capabilities", capabilities)
         if claim_matchers and not isinstance(claim_matchers, list):
             raise TypeError("Expected argument 'claim_matchers' to be a list")
         pulumi.set(__self__, "claim_matchers", claim_matchers)
+        if created_at and not isinstance(created_at, str):
+            raise TypeError("Expected argument 'created_at' to be a str")
+        pulumi.set(__self__, "created_at", created_at)
+        if created_by and not isinstance(created_by, str):
+            raise TypeError("Expected argument 'created_by' to be a str")
+        pulumi.set(__self__, "created_by", created_by)
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -43,6 +49,12 @@ class GetOidcIntakeMappingResult:
         if provider_id and not isinstance(provider_id, str):
             raise TypeError("Expected argument 'provider_id' to be a str")
         pulumi.set(__self__, "provider_id", provider_id)
+        if updated_at and not isinstance(updated_at, str):
+            raise TypeError("Expected argument 'updated_at' to be a str")
+        pulumi.set(__self__, "updated_at", updated_at)
+        if updated_by and not isinstance(updated_by, str):
+            raise TypeError("Expected argument 'updated_by' to be a str")
+        pulumi.set(__self__, "updated_by", updated_by)
 
     @_builtins.property
     @pulumi.getter
@@ -59,6 +71,22 @@ class GetOidcIntakeMappingResult:
         Claim conditions that a token must match. A mapping uses either `claim_matchers` or `identity_pattern`.
         """
         return pulumi.get(self, "claim_matchers")
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> _builtins.str:
+        """
+        Time the configuration was created.
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter(name="createdBy")
+    def created_by(self) -> _builtins.str:
+        """
+        UUID of the user who created the configuration.
+        """
+        return pulumi.get(self, "created_by")
 
     @_builtins.property
     @pulumi.getter
@@ -85,6 +113,22 @@ class GetOidcIntakeMappingResult:
         """
         return pulumi.get(self, "provider_id")
 
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> _builtins.str:
+        """
+        Time the configuration was last updated.
+        """
+        return pulumi.get(self, "updated_at")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedBy")
+    def updated_by(self) -> _builtins.str:
+        """
+        UUID of the user who last updated the configuration.
+        """
+        return pulumi.get(self, "updated_by")
+
 
 class AwaitableGetOidcIntakeMappingResult(GetOidcIntakeMappingResult):
     # pylint: disable=using-constant-test
@@ -94,9 +138,13 @@ class AwaitableGetOidcIntakeMappingResult(GetOidcIntakeMappingResult):
         return GetOidcIntakeMappingResult(
             capabilities=self.capabilities,
             claim_matchers=self.claim_matchers,
+            created_at=self.created_at,
+            created_by=self.created_by,
             id=self.id,
             identity_pattern=self.identity_pattern,
-            provider_id=self.provider_id)
+            provider_id=self.provider_id,
+            updated_at=self.updated_at,
+            updated_by=self.updated_by)
 
 
 def get_oidc_intake_mapping(id: Optional[_builtins.str] = None,
@@ -124,9 +172,13 @@ def get_oidc_intake_mapping(id: Optional[_builtins.str] = None,
     return AwaitableGetOidcIntakeMappingResult(
         capabilities=pulumi.get(__ret__, 'capabilities'),
         claim_matchers=pulumi.get(__ret__, 'claim_matchers'),
+        created_at=pulumi.get(__ret__, 'created_at'),
+        created_by=pulumi.get(__ret__, 'created_by'),
         id=pulumi.get(__ret__, 'id'),
         identity_pattern=pulumi.get(__ret__, 'identity_pattern'),
-        provider_id=pulumi.get(__ret__, 'provider_id'))
+        provider_id=pulumi.get(__ret__, 'provider_id'),
+        updated_at=pulumi.get(__ret__, 'updated_at'),
+        updated_by=pulumi.get(__ret__, 'updated_by'))
 def get_oidc_intake_mapping_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOidcIntakeMappingResult]:
     """
@@ -151,6 +203,10 @@ def get_oidc_intake_mapping_output(id: pulumi.Input[Optional[_builtins.str]] = N
     return __ret__.apply(lambda __response__: GetOidcIntakeMappingResult(
         capabilities=pulumi.get(__response__, 'capabilities'),
         claim_matchers=pulumi.get(__response__, 'claim_matchers'),
+        created_at=pulumi.get(__response__, 'created_at'),
+        created_by=pulumi.get(__response__, 'created_by'),
         id=pulumi.get(__response__, 'id'),
         identity_pattern=pulumi.get(__response__, 'identity_pattern'),
-        provider_id=pulumi.get(__response__, 'provider_id')))
+        provider_id=pulumi.get(__response__, 'provider_id'),
+        updated_at=pulumi.get(__response__, 'updated_at'),
+        updated_by=pulumi.get(__response__, 'updated_by')))

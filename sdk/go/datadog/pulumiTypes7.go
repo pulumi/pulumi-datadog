@@ -13,6 +13,2800 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTags struct {
+	// A list of rename rules. Up to 15 tags may be defined.
+	Tags []ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTag `pulumi:"tags"`
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs and ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs{...}
+type ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs struct {
+	// A list of rename rules. Up to 15 tags may be defined.
+	Tags ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayInput `pulumi:"tags"`
+}
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTags)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput)
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput).ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutputWithContext(ctx)
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs, ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtr and ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrInput` via:
+//
+//	        ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput
+}
+
+type observabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrType ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs
+
+func ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtr(v *ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrInput {
+	return (*observabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrType)(v)
+}
+
+func (*observabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTags)(nil)).Elem()
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutputWithContext(context.Background())
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTags)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput {
+	return o.ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutputWithContext(context.Background())
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTags) *ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTags {
+		return &v
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput)
+}
+
+// A list of rename rules. Up to 15 tags may be defined.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput) Tags() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTags) []ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTag {
+		return v.Tags
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTags)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTags) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTags {
+		if v != nil {
+			return *v
+		}
+		var ret ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTags
+		return ret
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput)
+}
+
+// A list of rename rules. Up to 15 tags may be defined.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput) Tags() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTags) []ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTag {
+		if v == nil {
+			return nil
+		}
+		return v.Tags
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTag struct {
+	// The new tag key to assign in place of the original.
+	RenameTo string `pulumi:"renameTo"`
+	// The original tag key on the metric event.
+	Tag string `pulumi:"tag"`
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArgs and ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArgs{...}
+type ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArgs struct {
+	// The new tag key to assign in place of the original.
+	RenameTo pulumi.StringInput `pulumi:"renameTo"`
+	// The original tag key on the metric event.
+	Tag pulumi.StringInput `pulumi:"tag"`
+}
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTag)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArgs) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArgs) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput)
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArray and ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArray{ ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArgs{...} }
+type ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArray []ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagInput
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTag)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArray) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArray) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTag)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput {
+	return o
+}
+
+// The new tag key to assign in place of the original.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput) RenameTo() pulumi.StringOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTag) string {
+		return v.RenameTo
+	}).(pulumi.StringOutput)
+}
+
+// The original tag key on the metric event.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput) Tag() pulumi.StringOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTag) string { return v.Tag }).(pulumi.StringOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTag)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput) Index(i pulumi.IntInput) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTag {
+		return vs[0].([]ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTag)[vs[1].(int)]
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSample struct {
+	// Optional list of fields to group events by. Each group is sampled independently.
+	GroupBies []string `pulumi:"groupBies"`
+	// The percentage of logs to sample.
+	Percentage float64 `pulumi:"percentage"`
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSampleInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs and ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSampleInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs{...}
+type ObservabilityPipelineConfigProcessorGroupProcessorSampleInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSampleOutput() ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSampleOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs struct {
+	// Optional list of fields to group events by. Each group is sampled independently.
+	GroupBies pulumi.StringArrayInput `pulumi:"groupBies"`
+	// The percentage of logs to sample.
+	Percentage pulumi.Float64Input `pulumi:"percentage"`
+}
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSample)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSampleOutput() ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSampleOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSampleOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput)
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput).ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutputWithContext(ctx)
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs, ObservabilityPipelineConfigProcessorGroupProcessorSamplePtr and ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrInput` via:
+//
+//	        ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput
+}
+
+type observabilityPipelineConfigProcessorGroupProcessorSamplePtrType ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs
+
+func ObservabilityPipelineConfigProcessorGroupProcessorSamplePtr(v *ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs) ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrInput {
+	return (*observabilityPipelineConfigProcessorGroupProcessorSamplePtrType)(v)
+}
+
+func (*observabilityPipelineConfigProcessorGroupProcessorSamplePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSample)(nil)).Elem()
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorSamplePtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutputWithContext(context.Background())
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorSamplePtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSample)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSampleOutput() ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSampleOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput {
+	return o.ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutputWithContext(context.Background())
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorSample) *ObservabilityPipelineConfigProcessorGroupProcessorSample {
+		return &v
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput)
+}
+
+// Optional list of fields to group events by. Each group is sampled independently.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput) GroupBies() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSample) []string { return v.GroupBies }).(pulumi.StringArrayOutput)
+}
+
+// The percentage of logs to sample.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput) Percentage() pulumi.Float64Output {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSample) float64 { return v.Percentage }).(pulumi.Float64Output)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSample)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSample) ObservabilityPipelineConfigProcessorGroupProcessorSample {
+		if v != nil {
+			return *v
+		}
+		var ret ObservabilityPipelineConfigProcessorGroupProcessorSample
+		return ret
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput)
+}
+
+// Optional list of fields to group events by. Each group is sampled independently.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput) GroupBies() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSample) []string {
+		if v == nil {
+			return nil
+		}
+		return v.GroupBies
+	}).(pulumi.StringArrayOutput)
+}
+
+// The percentage of logs to sample.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput) Percentage() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSample) *float64 {
+		if v == nil {
+			return nil
+		}
+		return &v.Percentage
+	}).(pulumi.Float64PtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScanner struct {
+	// A list of rules for identifying and acting on sensitive data patterns.
+	Rules []ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule `pulumi:"rules"`
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs{...}
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs struct {
+	// A list of rules for identifying and acting on sensitive data patterns.
+	Rules ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayInput `pulumi:"rules"`
+}
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScanner)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput)
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput).ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutputWithContext(ctx)
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs, ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtr and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrInput` via:
+//
+//	        ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput
+}
+
+type observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrType ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs
+
+func ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtr(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrInput {
+	return (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrType)(v)
+}
+
+func (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScanner)(nil)).Elem()
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutputWithContext(context.Background())
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScanner)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput {
+	return o.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutputWithContext(context.Background())
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScanner) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScanner {
+		return &v
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput)
+}
+
+// A list of rules for identifying and acting on sensitive data patterns.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput) Rules() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScanner) []ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule {
+		return v.Rules
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScanner)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScanner) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScanner {
+		if v != nil {
+			return *v
+		}
+		var ret ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScanner
+		return ret
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput)
+}
+
+// A list of rules for identifying and acting on sensitive data patterns.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput) Rules() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScanner) []ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule {
+		if v == nil {
+			return nil
+		}
+		return v.Rules
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule struct {
+	// Keyword-based proximity matching for sensitive data.
+	KeywordOptions *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions `pulumi:"keywordOptions"`
+	// A name identifying the rule.
+	Name string `pulumi:"name"`
+	// The action to take when a sensitive value is found.
+	OnMatch ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatch `pulumi:"onMatch"`
+	// Pattern detection configuration for identifying sensitive data using either a custom regex or a library reference.
+	Pattern ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePattern `pulumi:"pattern"`
+	// Field-level targeting options that determine where the scanner should operate.
+	Scope ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScope `pulumi:"scope"`
+	// Tags assigned to this rule for filtering and classification.
+	Tags []string `pulumi:"tags"`
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArgs and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArgs{...}
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArgs struct {
+	// Keyword-based proximity matching for sensitive data.
+	KeywordOptions ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrInput `pulumi:"keywordOptions"`
+	// A name identifying the rule.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The action to take when a sensitive value is found.
+	OnMatch ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchInput `pulumi:"onMatch"`
+	// Pattern detection configuration for identifying sensitive data using either a custom regex or a library reference.
+	Pattern ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternInput `pulumi:"pattern"`
+	// Field-level targeting options that determine where the scanner should operate.
+	Scope ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInput `pulumi:"scope"`
+	// Tags assigned to this rule for filtering and classification.
+	Tags pulumi.StringArrayInput `pulumi:"tags"`
+}
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput)
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArray and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArray{ ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArgs{...} }
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArray []ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleInput
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArray) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArray) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput {
+	return o
+}
+
+// Keyword-based proximity matching for sensitive data.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput) KeywordOptions() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions {
+		return v.KeywordOptions
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput)
+}
+
+// A name identifying the rule.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule) string {
+		return v.Name
+	}).(pulumi.StringOutput)
+}
+
+// The action to take when a sensitive value is found.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput) OnMatch() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatch {
+		return v.OnMatch
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput)
+}
+
+// Pattern detection configuration for identifying sensitive data using either a custom regex or a library reference.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput) Pattern() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePattern {
+		return v.Pattern
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput)
+}
+
+// Field-level targeting options that determine where the scanner should operate.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput) Scope() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScope {
+		return v.Scope
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput)
+}
+
+// Tags assigned to this rule for filtering and classification.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput) Tags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule) []string {
+		return v.Tags
+	}).(pulumi.StringArrayOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput) Index(i pulumi.IntInput) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule {
+		return vs[0].([]ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRule)[vs[1].(int)]
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions struct {
+	// A list of keywords to match near the sensitive pattern.
+	Keywords []string `pulumi:"keywords"`
+	// Maximum number of tokens between a keyword and a sensitive value match.
+	Proximity *int `pulumi:"proximity"`
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs{...}
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs struct {
+	// A list of keywords to match near the sensitive pattern.
+	Keywords pulumi.StringArrayInput `pulumi:"keywords"`
+	// Maximum number of tokens between a keyword and a sensitive value match.
+	Proximity pulumi.IntPtrInput `pulumi:"proximity"`
+}
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput)
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput).ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutputWithContext(ctx)
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs, ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtr and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrInput` via:
+//
+//	        ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput
+}
+
+type observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrType ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs
+
+func ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtr(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrInput {
+	return (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrType)(v)
+}
+
+func (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions)(nil)).Elem()
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutputWithContext(context.Background())
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput {
+	return o.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutputWithContext(context.Background())
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions {
+		return &v
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput)
+}
+
+// A list of keywords to match near the sensitive pattern.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput) Keywords() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions) []string {
+		return v.Keywords
+	}).(pulumi.StringArrayOutput)
+}
+
+// Maximum number of tokens between a keyword and a sensitive value match.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput) Proximity() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions) *int {
+		return v.Proximity
+	}).(pulumi.IntPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions {
+		if v != nil {
+			return *v
+		}
+		var ret ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions
+		return ret
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput)
+}
+
+// A list of keywords to match near the sensitive pattern.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput) Keywords() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Keywords
+	}).(pulumi.StringArrayOutput)
+}
+
+// Maximum number of tokens between a keyword and a sensitive value match.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput) Proximity() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptions) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Proximity
+	}).(pulumi.IntPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatch struct {
+	// Hashes the matched value.
+	Hash *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHash `pulumi:"hash"`
+	// Redacts part of the matched value (e.g., keep last 4 characters).
+	PartialRedact *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact `pulumi:"partialRedact"`
+	// Redacts the matched value. Exactly one of `redact`, `hash`, or `partialRedact` must be specified.
+	Redact *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact `pulumi:"redact"`
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchArgs and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchArgs{...}
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchArgs struct {
+	// Hashes the matched value.
+	Hash ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrInput `pulumi:"hash"`
+	// Redacts part of the matched value (e.g., keep last 4 characters).
+	PartialRedact ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrInput `pulumi:"partialRedact"`
+	// Redacts the matched value. Exactly one of `redact`, `hash`, or `partialRedact` must be specified.
+	Redact ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrInput `pulumi:"redact"`
+}
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatch)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatch)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput {
+	return o
+}
+
+// Hashes the matched value.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput) Hash() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatch) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHash {
+		return v.Hash
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput)
+}
+
+// Redacts part of the matched value (e.g., keep last 4 characters).
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput) PartialRedact() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatch) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact {
+		return v.PartialRedact
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput)
+}
+
+// Redacts the matched value. Exactly one of `redact`, `hash`, or `partialRedact` must be specified.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput) Redact() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatch) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact {
+		return v.Redact
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHash struct {
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs{...}
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs struct {
+}
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHash)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput)
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput).ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutputWithContext(ctx)
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs, ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtr and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrInput` via:
+//
+//	        ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput
+}
+
+type observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrType ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs
+
+func ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtr(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrInput {
+	return (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrType)(v)
+}
+
+func (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHash)(nil)).Elem()
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutputWithContext(context.Background())
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHash)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput {
+	return o.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutputWithContext(context.Background())
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHash) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHash {
+		return &v
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHash)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHash) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHash {
+		if v != nil {
+			return *v
+		}
+		var ret ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHash
+		return ret
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact struct {
+	// Number of characters to keep.
+	Characters *int `pulumi:"characters"`
+	// Direction from which to keep characters: `first` or `last`.
+	Direction *string `pulumi:"direction"`
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs{...}
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs struct {
+	// Number of characters to keep.
+	Characters pulumi.IntPtrInput `pulumi:"characters"`
+	// Direction from which to keep characters: `first` or `last`.
+	Direction pulumi.StringPtrInput `pulumi:"direction"`
+}
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput)
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput).ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutputWithContext(ctx)
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs, ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtr and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrInput` via:
+//
+//	        ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput
+}
+
+type observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrType ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs
+
+func ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtr(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrInput {
+	return (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrType)(v)
+}
+
+func (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact)(nil)).Elem()
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutputWithContext(context.Background())
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput {
+	return o.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutputWithContext(context.Background())
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact {
+		return &v
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput)
+}
+
+// Number of characters to keep.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput) Characters() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact) *int {
+		return v.Characters
+	}).(pulumi.IntPtrOutput)
+}
+
+// Direction from which to keep characters: `first` or `last`.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput) Direction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact) *string {
+		return v.Direction
+	}).(pulumi.StringPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact {
+		if v != nil {
+			return *v
+		}
+		var ret ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact
+		return ret
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput)
+}
+
+// Number of characters to keep.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput) Characters() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Characters
+	}).(pulumi.IntPtrOutput)
+}
+
+// Direction from which to keep characters: `first` or `last`.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput) Direction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedact) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Direction
+	}).(pulumi.StringPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact struct {
+	// Replacement string for redacted values (e.g., `***`).
+	Replace *string `pulumi:"replace"`
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs{...}
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs struct {
+	// Replacement string for redacted values (e.g., `***`).
+	Replace pulumi.StringPtrInput `pulumi:"replace"`
+}
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput)
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput).ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutputWithContext(ctx)
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs, ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtr and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrInput` via:
+//
+//	        ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput
+}
+
+type observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrType ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs
+
+func ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtr(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrInput {
+	return (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrType)(v)
+}
+
+func (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact)(nil)).Elem()
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutputWithContext(context.Background())
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput {
+	return o.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutputWithContext(context.Background())
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact {
+		return &v
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput)
+}
+
+// Replacement string for redacted values (e.g., `***`).
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput) Replace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact) *string {
+		return v.Replace
+	}).(pulumi.StringPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact {
+		if v != nil {
+			return *v
+		}
+		var ret ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact
+		return ret
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput)
+}
+
+// Replacement string for redacted values (e.g., `***`).
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput) Replace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedact) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Replace
+	}).(pulumi.StringPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePattern struct {
+	// Pattern detection using a custom regular expression. Exactly one of `custom` or `library` must be specified.
+	Custom *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom `pulumi:"custom"`
+	// Pattern detection using a predefined pattern from the Sensitive Data Scanner library. For Terraform setup (standard pattern data source and library rules), see the Sensitive Data Scanner processor documentation.
+	Library *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary `pulumi:"library"`
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternArgs and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternArgs{...}
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternArgs struct {
+	// Pattern detection using a custom regular expression. Exactly one of `custom` or `library` must be specified.
+	Custom ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrInput `pulumi:"custom"`
+	// Pattern detection using a predefined pattern from the Sensitive Data Scanner library. For Terraform setup (standard pattern data source and library rules), see the Sensitive Data Scanner processor documentation.
+	Library ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrInput `pulumi:"library"`
+}
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePattern)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePattern)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput {
+	return o
+}
+
+// Pattern detection using a custom regular expression. Exactly one of `custom` or `library` must be specified.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput) Custom() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePattern) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom {
+		return v.Custom
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput)
+}
+
+// Pattern detection using a predefined pattern from the Sensitive Data Scanner library. For Terraform setup (standard pattern data source and library rules), see the Sensitive Data Scanner processor documentation.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput) Library() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePattern) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary {
+		return v.Library
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom struct {
+	// Human-readable description providing context about a sensitive data scanner rule.
+	Description *string `pulumi:"description"`
+	// A regular expression used to detect sensitive values. Must be a valid regex.
+	Rule *string `pulumi:"rule"`
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs{...}
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs struct {
+	// Human-readable description providing context about a sensitive data scanner rule.
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// A regular expression used to detect sensitive values. Must be a valid regex.
+	Rule pulumi.StringPtrInput `pulumi:"rule"`
+}
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput)
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput).ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutputWithContext(ctx)
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs, ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtr and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrInput` via:
+//
+//	        ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput
+}
+
+type observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrType ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs
+
+func ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtr(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrInput {
+	return (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrType)(v)
+}
+
+func (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom)(nil)).Elem()
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutputWithContext(context.Background())
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput {
+	return o.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutputWithContext(context.Background())
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom {
+		return &v
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput)
+}
+
+// Human-readable description providing context about a sensitive data scanner rule.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom) *string {
+		return v.Description
+	}).(pulumi.StringPtrOutput)
+}
+
+// A regular expression used to detect sensitive values. Must be a valid regex.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput) Rule() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom) *string {
+		return v.Rule
+	}).(pulumi.StringPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom {
+		if v != nil {
+			return *v
+		}
+		var ret ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom
+		return ret
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput)
+}
+
+// Human-readable description providing context about a sensitive data scanner rule.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Description
+	}).(pulumi.StringPtrOutput)
+}
+
+// A regular expression used to detect sensitive values. Must be a valid regex.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput) Rule() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustom) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Rule
+	}).(pulumi.StringPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary struct {
+	// Human-readable description providing context about a sensitive data scanner rule.
+	Description *string `pulumi:"description"`
+	// Identifier for a predefined pattern from the sensitive data scanner pattern library.
+	Id *string `pulumi:"id"`
+	// Whether to augment the pattern with recommended keywords (optional).
+	UseRecommendedKeywords *bool `pulumi:"useRecommendedKeywords"`
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs{...}
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs struct {
+	// Human-readable description providing context about a sensitive data scanner rule.
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// Identifier for a predefined pattern from the sensitive data scanner pattern library.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// Whether to augment the pattern with recommended keywords (optional).
+	UseRecommendedKeywords pulumi.BoolPtrInput `pulumi:"useRecommendedKeywords"`
+}
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput)
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput).ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutputWithContext(ctx)
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs, ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtr and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrInput` via:
+//
+//	        ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput
+}
+
+type observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrType ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs
+
+func ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtr(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrInput {
+	return (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrType)(v)
+}
+
+func (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary)(nil)).Elem()
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutputWithContext(context.Background())
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput {
+	return o.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutputWithContext(context.Background())
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary {
+		return &v
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput)
+}
+
+// Human-readable description providing context about a sensitive data scanner rule.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary) *string {
+		return v.Description
+	}).(pulumi.StringPtrOutput)
+}
+
+// Identifier for a predefined pattern from the sensitive data scanner pattern library.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary) *string {
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to augment the pattern with recommended keywords (optional).
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput) UseRecommendedKeywords() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary) *bool {
+		return v.UseRecommendedKeywords
+	}).(pulumi.BoolPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary {
+		if v != nil {
+			return *v
+		}
+		var ret ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary
+		return ret
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput)
+}
+
+// Human-readable description providing context about a sensitive data scanner rule.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Description
+	}).(pulumi.StringPtrOutput)
+}
+
+// Identifier for a predefined pattern from the sensitive data scanner pattern library.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to augment the pattern with recommended keywords (optional).
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput) UseRecommendedKeywords() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibrary) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.UseRecommendedKeywords
+	}).(pulumi.BoolPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScope struct {
+	// Scan all fields.
+	All *bool `pulumi:"all"`
+	// Explicitly exclude these fields from scanning.
+	Exclude *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude `pulumi:"exclude"`
+	// Explicitly include these fields for scanning. Exactly one of `include`, `exclude`, or `all` must be specified.
+	Include *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude `pulumi:"include"`
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeArgs and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeArgs{...}
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeArgs struct {
+	// Scan all fields.
+	All pulumi.BoolPtrInput `pulumi:"all"`
+	// Explicitly exclude these fields from scanning.
+	Exclude ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrInput `pulumi:"exclude"`
+	// Explicitly include these fields for scanning. Exactly one of `include`, `exclude`, or `all` must be specified.
+	Include ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrInput `pulumi:"include"`
+}
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScope)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScope)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput {
+	return o
+}
+
+// Scan all fields.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput) All() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScope) *bool {
+		return v.All
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Explicitly exclude these fields from scanning.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput) Exclude() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScope) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude {
+		return v.Exclude
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput)
+}
+
+// Explicitly include these fields for scanning. Exactly one of `include`, `exclude`, or `all` must be specified.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput) Include() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScope) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude {
+		return v.Include
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude struct {
+	// The fields to exclude from scanning.
+	Fields []string `pulumi:"fields"`
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs{...}
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs struct {
+	// The fields to exclude from scanning.
+	Fields pulumi.StringArrayInput `pulumi:"fields"`
+}
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput)
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput).ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutputWithContext(ctx)
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs, ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtr and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrInput` via:
+//
+//	        ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput
+}
+
+type observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrType ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs
+
+func ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtr(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrInput {
+	return (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrType)(v)
+}
+
+func (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude)(nil)).Elem()
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutputWithContext(context.Background())
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput {
+	return o.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutputWithContext(context.Background())
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude {
+		return &v
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput)
+}
+
+// The fields to exclude from scanning.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput) Fields() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude) []string {
+		return v.Fields
+	}).(pulumi.StringArrayOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude {
+		if v != nil {
+			return *v
+		}
+		var ret ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude
+		return ret
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput)
+}
+
+// The fields to exclude from scanning.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput) Fields() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExclude) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Fields
+	}).(pulumi.StringArrayOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude struct {
+	// The fields to include in scanning.
+	Fields []string `pulumi:"fields"`
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs{...}
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs struct {
+	// The fields to include in scanning.
+	Fields pulumi.StringArrayInput `pulumi:"fields"`
+}
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput)
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput).ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutputWithContext(ctx)
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs, ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtr and ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrInput` via:
+//
+//	        ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput
+}
+
+type observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrType ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs
+
+func ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtr(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrInput {
+	return (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrType)(v)
+}
+
+func (*observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude)(nil)).Elem()
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutputWithContext(context.Background())
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput {
+	return o.ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutputWithContext(context.Background())
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude) *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude {
+		return &v
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput)
+}
+
+// The fields to include in scanning.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput) Fields() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude) []string {
+		return v.Fields
+	}).(pulumi.StringArrayOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude) ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude {
+		if v != nil {
+			return *v
+		}
+		var ret ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude
+		return ret
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput)
+}
+
+// The fields to include in scanning.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput) Fields() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInclude) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Fields
+	}).(pulumi.StringArrayOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection struct {
+	// The action to take when an event is missing one of the `partitionFields`. One of `ignore`, `defaultBucket`. Valid values are `ignore`, `defaultBucket`. Defaults to `"ignore"`.
+	ActionWhenMissingPartitions *string `pulumi:"actionWhenMissingPartitions"`
+	// The minimum volume, in bytes, that must be observed within 24 hours before spike protection can activate. Defaults to 100 GiB.
+	MinimalThreshold *int `pulumi:"minimalThreshold"`
+	// A list of per-partition overrides for the minimal threshold, identified by matching field values. Requires `partitionFields` to be set.
+	MinimalThresholdOverrides []ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverride `pulumi:"minimalThresholdOverrides"`
+	// Name of the spike protection rule.
+	Name string `pulumi:"name"`
+	// A list of fields used to segment log traffic. Volume is learned and evaluated independently for each unique combination of these field values. A maximum of five fields is supported.
+	PartitionFields []string `pulumi:"partitionFields"`
+	// The action to take when a spike is detected. One of `drop`, `noAction`, `overflowRouting`. When `overflowRouting` is used, there must be a destination whose `inputs` reference this processor with the `<processor-id>.overflow_events` suffix to route the overflowing events. Valid values are `drop`, `noAction`, `overflowRouting`.
+	SpikeAction string `pulumi:"spikeAction"`
+	// The number of standard deviations above the learned mean volume that must be exceeded before a spike is detected. Defaults to `5`.
+	SpikeThreshold *float64 `pulumi:"spikeThreshold"`
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs and ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs{...}
+type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs struct {
+	// The action to take when an event is missing one of the `partitionFields`. One of `ignore`, `defaultBucket`. Valid values are `ignore`, `defaultBucket`. Defaults to `"ignore"`.
+	ActionWhenMissingPartitions pulumi.StringPtrInput `pulumi:"actionWhenMissingPartitions"`
+	// The minimum volume, in bytes, that must be observed within 24 hours before spike protection can activate. Defaults to 100 GiB.
+	MinimalThreshold pulumi.IntPtrInput `pulumi:"minimalThreshold"`
+	// A list of per-partition overrides for the minimal threshold, identified by matching field values. Requires `partitionFields` to be set.
+	MinimalThresholdOverrides ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayInput `pulumi:"minimalThresholdOverrides"`
+	// Name of the spike protection rule.
+	Name pulumi.StringInput `pulumi:"name"`
+	// A list of fields used to segment log traffic. Volume is learned and evaluated independently for each unique combination of these field values. A maximum of five fields is supported.
+	PartitionFields pulumi.StringArrayInput `pulumi:"partitionFields"`
+	// The action to take when a spike is detected. One of `drop`, `noAction`, `overflowRouting`. When `overflowRouting` is used, there must be a destination whose `inputs` reference this processor with the `<processor-id>.overflow_events` suffix to route the overflowing events. Valid values are `drop`, `noAction`, `overflowRouting`.
+	SpikeAction pulumi.StringInput `pulumi:"spikeAction"`
+	// The number of standard deviations above the learned mean volume that must be exceeded before a spike is detected. Defaults to `5`.
+	SpikeThreshold pulumi.Float64PtrInput `pulumi:"spikeThreshold"`
+}
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput)
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput).ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutputWithContext(ctx)
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs, ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtr and ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrInput` via:
+//
+//	        ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput
+}
+
+type observabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrType ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs
+
+func ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtr(v *ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrInput {
+	return (*observabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrType)(v)
+}
+
+func (*observabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection)(nil)).Elem()
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutputWithContext(context.Background())
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput {
+	return o.ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutputWithContext(context.Background())
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) *ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection {
+		return &v
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput)
+}
+
+// The action to take when an event is missing one of the `partitionFields`. One of `ignore`, `defaultBucket`. Valid values are `ignore`, `defaultBucket`. Defaults to `"ignore"`.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput) ActionWhenMissingPartitions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) *string {
+		return v.ActionWhenMissingPartitions
+	}).(pulumi.StringPtrOutput)
+}
+
+// The minimum volume, in bytes, that must be observed within 24 hours before spike protection can activate. Defaults to 100 GiB.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput) MinimalThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) *int {
+		return v.MinimalThreshold
+	}).(pulumi.IntPtrOutput)
+}
+
+// A list of per-partition overrides for the minimal threshold, identified by matching field values. Requires `partitionFields` to be set.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput) MinimalThresholdOverrides() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) []ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverride {
+		return v.MinimalThresholdOverrides
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput)
+}
+
+// Name of the spike protection rule.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// A list of fields used to segment log traffic. Volume is learned and evaluated independently for each unique combination of these field values. A maximum of five fields is supported.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput) PartitionFields() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) []string {
+		return v.PartitionFields
+	}).(pulumi.StringArrayOutput)
+}
+
+// The action to take when a spike is detected. One of `drop`, `noAction`, `overflowRouting`. When `overflowRouting` is used, there must be a destination whose `inputs` reference this processor with the `<processor-id>.overflow_events` suffix to route the overflowing events. Valid values are `drop`, `noAction`, `overflowRouting`.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput) SpikeAction() pulumi.StringOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) string { return v.SpikeAction }).(pulumi.StringOutput)
+}
+
+// The number of standard deviations above the learned mean volume that must be exceeded before a spike is detected. Defaults to `5`.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput) SpikeThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) *float64 {
+		return v.SpikeThreshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection {
+		if v != nil {
+			return *v
+		}
+		var ret ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection
+		return ret
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput)
+}
+
+// The action to take when an event is missing one of the `partitionFields`. One of `ignore`, `defaultBucket`. Valid values are `ignore`, `defaultBucket`. Defaults to `"ignore"`.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput) ActionWhenMissingPartitions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ActionWhenMissingPartitions
+	}).(pulumi.StringPtrOutput)
+}
+
+// The minimum volume, in bytes, that must be observed within 24 hours before spike protection can activate. Defaults to 100 GiB.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput) MinimalThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MinimalThreshold
+	}).(pulumi.IntPtrOutput)
+}
+
+// A list of per-partition overrides for the minimal threshold, identified by matching field values. Requires `partitionFields` to be set.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput) MinimalThresholdOverrides() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) []ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverride {
+		if v == nil {
+			return nil
+		}
+		return v.MinimalThresholdOverrides
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput)
+}
+
+// Name of the spike protection rule.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// A list of fields used to segment log traffic. Volume is learned and evaluated independently for each unique combination of these field values. A maximum of five fields is supported.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput) PartitionFields() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) []string {
+		if v == nil {
+			return nil
+		}
+		return v.PartitionFields
+	}).(pulumi.StringArrayOutput)
+}
+
+// The action to take when a spike is detected. One of `drop`, `noAction`, `overflowRouting`. When `overflowRouting` is used, there must be a destination whose `inputs` reference this processor with the `<processor-id>.overflow_events` suffix to route the overflowing events. Valid values are `drop`, `noAction`, `overflowRouting`.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput) SpikeAction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.SpikeAction
+	}).(pulumi.StringPtrOutput)
+}
+
+// The number of standard deviations above the learned mean volume that must be exceeded before a spike is detected. Defaults to `5`.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput) SpikeThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtection) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.SpikeThreshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverride struct {
+	// The set of field matchers that identifies the partition this override applies to. Every field name listed must also appear in `partitionFields`.
+	Fields []ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideField `pulumi:"fields"`
+	// The minimal threshold to apply to the matching partition.
+	MinimalThreshold ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThreshold `pulumi:"minimalThreshold"`
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArgs and ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArgs{...}
+type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArgs struct {
+	// The set of field matchers that identifies the partition this override applies to. Every field name listed must also appear in `partitionFields`.
+	Fields ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayInput `pulumi:"fields"`
+	// The minimal threshold to apply to the matching partition.
+	MinimalThreshold ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdInput `pulumi:"minimalThreshold"`
+}
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverride)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput)
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArray and ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArray{ ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArgs{...} }
+type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArray []ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideInput
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverride)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArray) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArray) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverride)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput {
+	return o
+}
+
+// The set of field matchers that identifies the partition this override applies to. Every field name listed must also appear in `partitionFields`.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput) Fields() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverride) []ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideField {
+		return v.Fields
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput)
+}
+
+// The minimal threshold to apply to the matching partition.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput) MinimalThreshold() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverride) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThreshold {
+		return v.MinimalThreshold
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverride)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput) Index(i pulumi.IntInput) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverride {
+		return vs[0].([]ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverride)[vs[1].(int)]
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideField struct {
+	// The field name.
+	Name string `pulumi:"name"`
+	// The field value.
+	Value string `pulumi:"value"`
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArgs and ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArgs{...}
+type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArgs struct {
+	// The field name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The field value.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideField)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput)
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArray and ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArray{ ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArgs{...} }
+type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArray []ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldInput
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideField)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArray) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArray) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideField)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput {
+	return o
+}
+
+// The field name.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideField) string {
+		return v.Name
+	}).(pulumi.StringOutput)
+}
+
+// The field value.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideField) string {
+		return v.Value
+	}).(pulumi.StringOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideField)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput) Index(i pulumi.IntInput) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideField {
+		return vs[0].([]ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideField)[vs[1].(int)]
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThreshold struct {
+	// The minimum volume, in bytes, that must be observed within 24 hours before spike protection can activate for the matching partition. Used only when `type` is `threshold`.
+	Bytes *int `pulumi:"bytes"`
+	// The minimal threshold type. One of `threshold`, `alwaysKeep`. `alwaysKeep` exempts the matching partition from spike protection. Valid values are `threshold`, `alwaysKeep`.
+	Type string `pulumi:"type"`
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdArgs and ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdArgs{...}
+type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdArgs struct {
+	// The minimum volume, in bytes, that must be observed within 24 hours before spike protection can activate for the matching partition. Used only when `type` is `threshold`.
+	Bytes pulumi.IntPtrInput `pulumi:"bytes"`
+	// The minimal threshold type. One of `threshold`, `alwaysKeep`. `alwaysKeep` exempts the matching partition from spike protection. Valid values are `threshold`, `alwaysKeep`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThreshold)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThreshold)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput() ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput {
+	return o
+}
+
+// The minimum volume, in bytes, that must be observed within 24 hours before spike protection can activate for the matching partition. Used only when `type` is `threshold`.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput) Bytes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThreshold) *int {
+		return v.Bytes
+	}).(pulumi.IntPtrOutput)
+}
+
+// The minimal threshold type. One of `threshold`, `alwaysKeep`. `alwaysKeep` exempts the matching partition from spike protection. Valid values are `threshold`, `alwaysKeep`.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThreshold) string {
+		return v.Type
+	}).(pulumi.StringOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSplitArray struct {
+	// A list of array split configurations.
+	Arrays []ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray `pulumi:"arrays"`
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSplitArray and ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayInput` via:
+//
+//	ObservabilityPipelineConfigProcessorGroupProcessorSplitArray{ ObservabilityPipelineConfigProcessorGroupProcessorSplitArgs{...} }
+type ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs struct {
+	// A list of array split configurations.
+	Arrays ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayInput `pulumi:"arrays"`
+}
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSplitArray)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput)
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput).ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutputWithContext(ctx)
+}
+
+// ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrInput is an input type that accepts ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs, ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtr and ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrInput` via:
+//
+//	        ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput
+	ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutputWithContext(context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput
+}
+
+type observabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrType ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs
+
+func ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtr(v *ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrInput {
+	return (*observabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrType)(v)
+}
+
+func (*observabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSplitArray)(nil)).Elem()
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput {
+	return i.ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutputWithContext(context.Background())
+}
+
+func (i *observabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrType) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSplitArray)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput {
+	return o.ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutputWithContext(context.Background())
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigProcessorGroupProcessorSplitArray) *ObservabilityPipelineConfigProcessorGroupProcessorSplitArray {
+		return &v
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput)
+}
+
+// A list of array split configurations.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput) Arrays() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigProcessorGroupProcessorSplitArray) []ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray {
+		return v.Arrays
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput)
+}
+
+type ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigProcessorGroupProcessorSplitArray)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput) ToObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput) Elem() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSplitArray) ObservabilityPipelineConfigProcessorGroupProcessorSplitArray {
+		if v != nil {
+			return *v
+		}
+		var ret ObservabilityPipelineConfigProcessorGroupProcessorSplitArray
+		return ret
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput)
+}
+
+// A list of array split configurations.
+func (o ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput) Arrays() ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigProcessorGroupProcessorSplitArray) []ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray {
+		if v == nil {
+			return nil
+		}
+		return v.Arrays
+	}).(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput)
+}
+
 type ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArray struct {
 	// The path to the array field to split.
 	Field string `pulumi:"field"`
@@ -4484,7 +7278,7 @@ type ObservabilityPipelineConfigSourceHttpServer struct {
 	Decoding string `pulumi:"decoding"`
 	// Name of the environment variable or secret that holds the password.
 	PasswordKey *string `pulumi:"passwordKey"`
-	// Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+	// Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verifyCertificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
 	Tls *ObservabilityPipelineConfigSourceHttpServerTls `pulumi:"tls"`
 	// Name of the environment variable or secret that holds the username.
 	UsernameKey *string `pulumi:"usernameKey"`
@@ -4512,7 +7306,7 @@ type ObservabilityPipelineConfigSourceHttpServerArgs struct {
 	Decoding pulumi.StringInput `pulumi:"decoding"`
 	// Name of the environment variable or secret that holds the password.
 	PasswordKey pulumi.StringPtrInput `pulumi:"passwordKey"`
-	// Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+	// Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verifyCertificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
 	Tls ObservabilityPipelineConfigSourceHttpServerTlsPtrInput `pulumi:"tls"`
 	// Name of the environment variable or secret that holds the username.
 	UsernameKey pulumi.StringPtrInput `pulumi:"usernameKey"`
@@ -4591,7 +7385,7 @@ func (o ObservabilityPipelineConfigSourceHttpServerOutput) PasswordKey() pulumi.
 	return o.ApplyT(func(v ObservabilityPipelineConfigSourceHttpServer) *string { return v.PasswordKey }).(pulumi.StringPtrOutput)
 }
 
-// Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+// Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verifyCertificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
 func (o ObservabilityPipelineConfigSourceHttpServerOutput) Tls() ObservabilityPipelineConfigSourceHttpServerTlsPtrOutput {
 	return o.ApplyT(func(v ObservabilityPipelineConfigSourceHttpServer) *ObservabilityPipelineConfigSourceHttpServerTls {
 		return v.Tls
@@ -4633,6 +7427,8 @@ func (o ObservabilityPipelineConfigSourceHttpServerArrayOutput) Index(i pulumi.I
 type ObservabilityPipelineConfigSourceHttpServerTls struct {
 	// Path to the Certificate Authority (CA) file used to validate connecting clients' TLS certificates.
 	CaFile *string `pulumi:"caFile"`
+	// Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `caFile`, and never relax that validation. Requires `verifyCertificate = true` and `caFile`. Set exactly one of `allowlistFile` or `allowlist`. When `clientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunkTcp` sources, `maxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+	ClientIdentity *ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity `pulumi:"clientIdentity"`
 	// Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
 	CrtFile string `pulumi:"crtFile"`
 	// Path to the private key file associated with the TLS server certificate.
@@ -4657,6 +7453,8 @@ type ObservabilityPipelineConfigSourceHttpServerTlsInput interface {
 type ObservabilityPipelineConfigSourceHttpServerTlsArgs struct {
 	// Path to the Certificate Authority (CA) file used to validate connecting clients' TLS certificates.
 	CaFile pulumi.StringPtrInput `pulumi:"caFile"`
+	// Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `caFile`, and never relax that validation. Requires `verifyCertificate = true` and `caFile`. Set exactly one of `allowlistFile` or `allowlist`. When `clientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunkTcp` sources, `maxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+	ClientIdentity ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrInput `pulumi:"clientIdentity"`
 	// Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
 	CrtFile pulumi.StringInput `pulumi:"crtFile"`
 	// Path to the private key file associated with the TLS server certificate.
@@ -4749,6 +7547,13 @@ func (o ObservabilityPipelineConfigSourceHttpServerTlsOutput) CaFile() pulumi.St
 	return o.ApplyT(func(v ObservabilityPipelineConfigSourceHttpServerTls) *string { return v.CaFile }).(pulumi.StringPtrOutput)
 }
 
+// Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `caFile`, and never relax that validation. Requires `verifyCertificate = true` and `caFile`. Set exactly one of `allowlistFile` or `allowlist`. When `clientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunkTcp` sources, `maxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+func (o ObservabilityPipelineConfigSourceHttpServerTlsOutput) ClientIdentity() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceHttpServerTls) *ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity {
+		return v.ClientIdentity
+	}).(ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput)
+}
+
 // Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
 func (o ObservabilityPipelineConfigSourceHttpServerTlsOutput) CrtFile() pulumi.StringOutput {
 	return o.ApplyT(func(v ObservabilityPipelineConfigSourceHttpServerTls) string { return v.CrtFile }).(pulumi.StringOutput)
@@ -4803,6 +7608,16 @@ func (o ObservabilityPipelineConfigSourceHttpServerTlsPtrOutput) CaFile() pulumi
 	}).(pulumi.StringPtrOutput)
 }
 
+// Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `caFile`, and never relax that validation. Requires `verifyCertificate = true` and `caFile`. Set exactly one of `allowlistFile` or `allowlist`. When `clientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunkTcp` sources, `maxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+func (o ObservabilityPipelineConfigSourceHttpServerTlsPtrOutput) ClientIdentity() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceHttpServerTls) *ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity {
+		if v == nil {
+			return nil
+		}
+		return v.ClientIdentity
+	}).(ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput)
+}
+
 // Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
 func (o ObservabilityPipelineConfigSourceHttpServerTlsPtrOutput) CrtFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceHttpServerTls) *string {
@@ -4841,6 +7656,454 @@ func (o ObservabilityPipelineConfigSourceHttpServerTlsPtrOutput) VerifyCertifica
 		}
 		return v.VerifyCertificate
 	}).(pulumi.BoolPtrOutput)
+}
+
+type ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity struct {
+	// An allowlist of client identities. A client is allowed when any rule matches.
+	Allowlist *ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlist `pulumi:"allowlist"`
+	// Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+	AllowlistFile *string `pulumi:"allowlistFile"`
+	// What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+	Mode *string `pulumi:"mode"`
+}
+
+// ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityInput is an input type that accepts ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityArgs and ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityInput` via:
+//
+//	ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityArgs{...}
+type ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutput() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutput
+	ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutputWithContext(context.Context) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutput
+}
+
+type ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityArgs struct {
+	// An allowlist of client identities. A client is allowed when any rule matches.
+	Allowlist ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrInput `pulumi:"allowlist"`
+	// Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+	AllowlistFile pulumi.StringPtrInput `pulumi:"allowlistFile"`
+	// What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+	Mode pulumi.StringPtrInput `pulumi:"mode"`
+}
+
+func (ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityArgs) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutput() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutput {
+	return i.ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityArgs) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutput)
+}
+
+func (i ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityArgs) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput {
+	return i.ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityArgs) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutput).ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutputWithContext(ctx)
+}
+
+// ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrInput is an input type that accepts ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityArgs, ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtr and ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrInput` via:
+//
+//	        ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput
+	ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutputWithContext(context.Context) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput
+}
+
+type observabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrType ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityArgs
+
+func ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtr(v *ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityArgs) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrInput {
+	return (*observabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrType)(v)
+}
+
+func (*observabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity)(nil)).Elem()
+}
+
+func (i *observabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrType) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput {
+	return i.ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutputWithContext(context.Background())
+}
+
+func (i *observabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrType) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput)
+}
+
+type ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutput) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutput() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutput) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutput) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput {
+	return o.ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutputWithContext(context.Background())
+}
+
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutput) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity) *ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity {
+		return &v
+	}).(ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput)
+}
+
+// An allowlist of client identities. A client is allowed when any rule matches.
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutput) Allowlist() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity) *ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlist {
+		return v.Allowlist
+	}).(ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput)
+}
+
+// Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutput) AllowlistFile() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity) *string { return v.AllowlistFile }).(pulumi.StringPtrOutput)
+}
+
+// What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutput) Mode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity) *string { return v.Mode }).(pulumi.StringPtrOutput)
+}
+
+type ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput) Elem() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity {
+		if v != nil {
+			return *v
+		}
+		var ret ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity
+		return ret
+	}).(ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutput)
+}
+
+// An allowlist of client identities. A client is allowed when any rule matches.
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput) Allowlist() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity) *ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlist {
+		if v == nil {
+			return nil
+		}
+		return v.Allowlist
+	}).(ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput)
+}
+
+// Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput) AllowlistFile() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowlistFile
+	}).(pulumi.StringPtrOutput)
+}
+
+// What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput) Mode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceHttpServerTlsClientIdentity) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Mode
+	}).(pulumi.StringPtrOutput)
+}
+
+type ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlist struct {
+	// A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `commonNames`, `dnsSans`, or `uriSans`.
+	Rules []ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRule `pulumi:"rules"`
+}
+
+// ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistInput is an input type that accepts ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistArgs and ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistInput` via:
+//
+//	ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistArgs{...}
+type ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistOutput() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistOutput
+	ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistOutputWithContext(context.Context) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistOutput
+}
+
+type ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistArgs struct {
+	// A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `commonNames`, `dnsSans`, or `uriSans`.
+	Rules ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayInput `pulumi:"rules"`
+}
+
+func (ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlist)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistArgs) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistOutput() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistOutput {
+	return i.ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistArgs) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistOutput)
+}
+
+func (i ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistArgs) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput {
+	return i.ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistArgs) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistOutput).ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutputWithContext(ctx)
+}
+
+// ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrInput is an input type that accepts ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistArgs, ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtr and ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrInput` via:
+//
+//	        ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput
+	ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutputWithContext(context.Context) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput
+}
+
+type observabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrType ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistArgs
+
+func ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtr(v *ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistArgs) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrInput {
+	return (*observabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrType)(v)
+}
+
+func (*observabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlist)(nil)).Elem()
+}
+
+func (i *observabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrType) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput {
+	return i.ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutputWithContext(context.Background())
+}
+
+func (i *observabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrType) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput)
+}
+
+type ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlist)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistOutput) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistOutput() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistOutput) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistOutput) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput {
+	return o.ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutputWithContext(context.Background())
+}
+
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistOutput) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlist) *ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlist {
+		return &v
+	}).(ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput)
+}
+
+// A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `commonNames`, `dnsSans`, or `uriSans`.
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistOutput) Rules() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlist) []ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRule {
+		return v.Rules
+	}).(ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayOutput)
+}
+
+type ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlist)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput) Elem() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlist) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlist {
+		if v != nil {
+			return *v
+		}
+		var ret ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlist
+		return ret
+	}).(ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistOutput)
+}
+
+// A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `commonNames`, `dnsSans`, or `uriSans`.
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput) Rules() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlist) []ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRule {
+		if v == nil {
+			return nil
+		}
+		return v.Rules
+	}).(ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayOutput)
+}
+
+type ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRule struct {
+	// Patterns for the certificate subject common name. Matching is case-sensitive, and `*` matches any characters, including dots.
+	CommonNames []string `pulumi:"commonNames"`
+	// Patterns for DNS subject alternative names. Matching is case-insensitive, and `*` matches any characters within one DNS label.
+	DnsSans []string `pulumi:"dnsSans"`
+	// Unique rule name, reported in metrics. Must contain only letters, digits, `.`, `_`, or `-`.
+	Name string `pulumi:"name"`
+	// Patterns for URI subject alternative names. Matching is case-sensitive. `*` matches any characters within one path segment, and a trailing `/**` matches the path and everything below it. Wildcards are only supported in the path.
+	UriSans []string `pulumi:"uriSans"`
+}
+
+// ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleInput is an input type that accepts ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArgs and ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleInput` via:
+//
+//	ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArgs{...}
+type ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleOutput() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleOutput
+	ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleOutputWithContext(context.Context) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleOutput
+}
+
+type ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArgs struct {
+	// Patterns for the certificate subject common name. Matching is case-sensitive, and `*` matches any characters, including dots.
+	CommonNames pulumi.StringArrayInput `pulumi:"commonNames"`
+	// Patterns for DNS subject alternative names. Matching is case-insensitive, and `*` matches any characters within one DNS label.
+	DnsSans pulumi.StringArrayInput `pulumi:"dnsSans"`
+	// Unique rule name, reported in metrics. Must contain only letters, digits, `.`, `_`, or `-`.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Patterns for URI subject alternative names. Matching is case-sensitive. `*` matches any characters within one path segment, and a trailing `/**` matches the path and everything below it. Wildcards are only supported in the path.
+	UriSans pulumi.StringArrayInput `pulumi:"uriSans"`
+}
+
+func (ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRule)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArgs) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleOutput() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleOutput {
+	return i.ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArgs) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleOutput)
+}
+
+// ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayInput is an input type that accepts ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArray and ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayInput` via:
+//
+//	ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArray{ ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArgs{...} }
+type ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayOutput() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayOutput
+	ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayOutputWithContext(context.Context) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayOutput
+}
+
+type ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArray []ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleInput
+
+func (ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRule)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArray) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayOutput() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayOutput {
+	return i.ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArray) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayOutput)
+}
+
+type ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRule)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleOutput) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleOutput() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleOutput) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleOutput {
+	return o
+}
+
+// Patterns for the certificate subject common name. Matching is case-sensitive, and `*` matches any characters, including dots.
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleOutput) CommonNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRule) []string {
+		return v.CommonNames
+	}).(pulumi.StringArrayOutput)
+}
+
+// Patterns for DNS subject alternative names. Matching is case-insensitive, and `*` matches any characters within one DNS label.
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleOutput) DnsSans() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRule) []string {
+		return v.DnsSans
+	}).(pulumi.StringArrayOutput)
+}
+
+// Unique rule name, reported in metrics. Must contain only letters, digits, `.`, `_`, or `-`.
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRule) string {
+		return v.Name
+	}).(pulumi.StringOutput)
+}
+
+// Patterns for URI subject alternative names. Matching is case-sensitive. `*` matches any characters within one path segment, and a trailing `/**` matches the path and everything below it. Wildcards are only supported in the path.
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleOutput) UriSans() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRule) []string {
+		return v.UriSans
+	}).(pulumi.StringArrayOutput)
+}
+
+type ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRule)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayOutput) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayOutput() ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayOutput) ToObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayOutput) Index(i pulumi.IntInput) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRule {
+		return vs[0].([]ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRule)[vs[1].(int)]
+	}).(ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleOutput)
 }
 
 type ObservabilityPipelineConfigSourceHttpServerValidToken struct {
@@ -6232,7 +9495,7 @@ type ObservabilityPipelineConfigSourceOpentelemetry struct {
 	GrpcAddressKey *string `pulumi:"grpcAddressKey"`
 	// Environment variable name containing the HTTP server address for receiving OTLP data.
 	HttpAddressKey *string `pulumi:"httpAddressKey"`
-	// Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+	// Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verifyCertificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
 	Tls *ObservabilityPipelineConfigSourceOpentelemetryTls `pulumi:"tls"`
 }
 
@@ -6252,7 +9515,7 @@ type ObservabilityPipelineConfigSourceOpentelemetryArgs struct {
 	GrpcAddressKey pulumi.StringPtrInput `pulumi:"grpcAddressKey"`
 	// Environment variable name containing the HTTP server address for receiving OTLP data.
 	HttpAddressKey pulumi.StringPtrInput `pulumi:"httpAddressKey"`
-	// Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+	// Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verifyCertificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
 	Tls ObservabilityPipelineConfigSourceOpentelemetryTlsPtrInput `pulumi:"tls"`
 }
 
@@ -6343,7 +9606,7 @@ func (o ObservabilityPipelineConfigSourceOpentelemetryOutput) HttpAddressKey() p
 	return o.ApplyT(func(v ObservabilityPipelineConfigSourceOpentelemetry) *string { return v.HttpAddressKey }).(pulumi.StringPtrOutput)
 }
 
-// Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+// Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verifyCertificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
 func (o ObservabilityPipelineConfigSourceOpentelemetryOutput) Tls() ObservabilityPipelineConfigSourceOpentelemetryTlsPtrOutput {
 	return o.ApplyT(func(v ObservabilityPipelineConfigSourceOpentelemetry) *ObservabilityPipelineConfigSourceOpentelemetryTls {
 		return v.Tls
@@ -6394,7 +9657,7 @@ func (o ObservabilityPipelineConfigSourceOpentelemetryPtrOutput) HttpAddressKey(
 	}).(pulumi.StringPtrOutput)
 }
 
-// Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+// Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verifyCertificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
 func (o ObservabilityPipelineConfigSourceOpentelemetryPtrOutput) Tls() ObservabilityPipelineConfigSourceOpentelemetryTlsPtrOutput {
 	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceOpentelemetry) *ObservabilityPipelineConfigSourceOpentelemetryTls {
 		if v == nil {
@@ -6407,6 +9670,8 @@ func (o ObservabilityPipelineConfigSourceOpentelemetryPtrOutput) Tls() Observabi
 type ObservabilityPipelineConfigSourceOpentelemetryTls struct {
 	// Path to the Certificate Authority (CA) file used to validate connecting clients' TLS certificates.
 	CaFile *string `pulumi:"caFile"`
+	// Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `caFile`, and never relax that validation. Requires `verifyCertificate = true` and `caFile`. Set exactly one of `allowlistFile` or `allowlist`. When `clientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunkTcp` sources, `maxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+	ClientIdentity *ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity `pulumi:"clientIdentity"`
 	// Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
 	CrtFile string `pulumi:"crtFile"`
 	// Path to the private key file associated with the TLS server certificate.
@@ -6431,6 +9696,8 @@ type ObservabilityPipelineConfigSourceOpentelemetryTlsInput interface {
 type ObservabilityPipelineConfigSourceOpentelemetryTlsArgs struct {
 	// Path to the Certificate Authority (CA) file used to validate connecting clients' TLS certificates.
 	CaFile pulumi.StringPtrInput `pulumi:"caFile"`
+	// Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `caFile`, and never relax that validation. Requires `verifyCertificate = true` and `caFile`. Set exactly one of `allowlistFile` or `allowlist`. When `clientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunkTcp` sources, `maxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+	ClientIdentity ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrInput `pulumi:"clientIdentity"`
 	// Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
 	CrtFile pulumi.StringInput `pulumi:"crtFile"`
 	// Path to the private key file associated with the TLS server certificate.
@@ -6523,6 +9790,13 @@ func (o ObservabilityPipelineConfigSourceOpentelemetryTlsOutput) CaFile() pulumi
 	return o.ApplyT(func(v ObservabilityPipelineConfigSourceOpentelemetryTls) *string { return v.CaFile }).(pulumi.StringPtrOutput)
 }
 
+// Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `caFile`, and never relax that validation. Requires `verifyCertificate = true` and `caFile`. Set exactly one of `allowlistFile` or `allowlist`. When `clientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunkTcp` sources, `maxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsOutput) ClientIdentity() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceOpentelemetryTls) *ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity {
+		return v.ClientIdentity
+	}).(ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput)
+}
+
 // Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
 func (o ObservabilityPipelineConfigSourceOpentelemetryTlsOutput) CrtFile() pulumi.StringOutput {
 	return o.ApplyT(func(v ObservabilityPipelineConfigSourceOpentelemetryTls) string { return v.CrtFile }).(pulumi.StringOutput)
@@ -6577,6 +9851,16 @@ func (o ObservabilityPipelineConfigSourceOpentelemetryTlsPtrOutput) CaFile() pul
 	}).(pulumi.StringPtrOutput)
 }
 
+// Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `caFile`, and never relax that validation. Requires `verifyCertificate = true` and `caFile`. Set exactly one of `allowlistFile` or `allowlist`. When `clientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunkTcp` sources, `maxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsPtrOutput) ClientIdentity() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceOpentelemetryTls) *ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity {
+		if v == nil {
+			return nil
+		}
+		return v.ClientIdentity
+	}).(ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput)
+}
+
 // Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
 func (o ObservabilityPipelineConfigSourceOpentelemetryTlsPtrOutput) CrtFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceOpentelemetryTls) *string {
@@ -6615,6 +9899,456 @@ func (o ObservabilityPipelineConfigSourceOpentelemetryTlsPtrOutput) VerifyCertif
 		}
 		return v.VerifyCertificate
 	}).(pulumi.BoolPtrOutput)
+}
+
+type ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity struct {
+	// An allowlist of client identities. A client is allowed when any rule matches.
+	Allowlist *ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlist `pulumi:"allowlist"`
+	// Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+	AllowlistFile *string `pulumi:"allowlistFile"`
+	// What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+	Mode *string `pulumi:"mode"`
+}
+
+// ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityInput is an input type that accepts ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityArgs and ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityInput` via:
+//
+//	ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityArgs{...}
+type ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutput() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutput
+	ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutputWithContext(context.Context) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutput
+}
+
+type ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityArgs struct {
+	// An allowlist of client identities. A client is allowed when any rule matches.
+	Allowlist ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrInput `pulumi:"allowlist"`
+	// Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+	AllowlistFile pulumi.StringPtrInput `pulumi:"allowlistFile"`
+	// What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+	Mode pulumi.StringPtrInput `pulumi:"mode"`
+}
+
+func (ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityArgs) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutput() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutput {
+	return i.ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityArgs) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutput)
+}
+
+func (i ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityArgs) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput {
+	return i.ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityArgs) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutput).ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutputWithContext(ctx)
+}
+
+// ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrInput is an input type that accepts ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityArgs, ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtr and ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrInput` via:
+//
+//	        ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput
+	ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutputWithContext(context.Context) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput
+}
+
+type observabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrType ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityArgs
+
+func ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtr(v *ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityArgs) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrInput {
+	return (*observabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrType)(v)
+}
+
+func (*observabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity)(nil)).Elem()
+}
+
+func (i *observabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrType) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput {
+	return i.ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutputWithContext(context.Background())
+}
+
+func (i *observabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrType) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput)
+}
+
+type ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutput) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutput() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutput) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutput) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput {
+	return o.ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutputWithContext(context.Background())
+}
+
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutput) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity) *ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity {
+		return &v
+	}).(ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput)
+}
+
+// An allowlist of client identities. A client is allowed when any rule matches.
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutput) Allowlist() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity) *ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlist {
+		return v.Allowlist
+	}).(ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput)
+}
+
+// Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutput) AllowlistFile() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity) *string {
+		return v.AllowlistFile
+	}).(pulumi.StringPtrOutput)
+}
+
+// What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutput) Mode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity) *string { return v.Mode }).(pulumi.StringPtrOutput)
+}
+
+type ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput) Elem() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity {
+		if v != nil {
+			return *v
+		}
+		var ret ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity
+		return ret
+	}).(ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutput)
+}
+
+// An allowlist of client identities. A client is allowed when any rule matches.
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput) Allowlist() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity) *ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlist {
+		if v == nil {
+			return nil
+		}
+		return v.Allowlist
+	}).(ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput)
+}
+
+// Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput) AllowlistFile() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowlistFile
+	}).(pulumi.StringPtrOutput)
+}
+
+// What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput) Mode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentity) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Mode
+	}).(pulumi.StringPtrOutput)
+}
+
+type ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlist struct {
+	// A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `commonNames`, `dnsSans`, or `uriSans`.
+	Rules []ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRule `pulumi:"rules"`
+}
+
+// ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistInput is an input type that accepts ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistArgs and ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistInput` via:
+//
+//	ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistArgs{...}
+type ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistOutput() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistOutput
+	ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistOutputWithContext(context.Context) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistOutput
+}
+
+type ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistArgs struct {
+	// A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `commonNames`, `dnsSans`, or `uriSans`.
+	Rules ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayInput `pulumi:"rules"`
+}
+
+func (ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlist)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistArgs) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistOutput() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistOutput {
+	return i.ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistArgs) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistOutput)
+}
+
+func (i ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistArgs) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput {
+	return i.ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistArgs) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistOutput).ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutputWithContext(ctx)
+}
+
+// ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrInput is an input type that accepts ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistArgs, ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtr and ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrInput` via:
+//
+//	        ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput
+	ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutputWithContext(context.Context) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput
+}
+
+type observabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrType ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistArgs
+
+func ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtr(v *ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistArgs) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrInput {
+	return (*observabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrType)(v)
+}
+
+func (*observabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlist)(nil)).Elem()
+}
+
+func (i *observabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrType) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput {
+	return i.ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutputWithContext(context.Background())
+}
+
+func (i *observabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrType) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput)
+}
+
+type ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlist)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistOutput) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistOutput() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistOutput) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistOutput) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput {
+	return o.ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutputWithContext(context.Background())
+}
+
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistOutput) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlist) *ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlist {
+		return &v
+	}).(ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput)
+}
+
+// A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `commonNames`, `dnsSans`, or `uriSans`.
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistOutput) Rules() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlist) []ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRule {
+		return v.Rules
+	}).(ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayOutput)
+}
+
+type ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlist)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput) Elem() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlist) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlist {
+		if v != nil {
+			return *v
+		}
+		var ret ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlist
+		return ret
+	}).(ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistOutput)
+}
+
+// A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `commonNames`, `dnsSans`, or `uriSans`.
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput) Rules() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlist) []ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRule {
+		if v == nil {
+			return nil
+		}
+		return v.Rules
+	}).(ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayOutput)
+}
+
+type ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRule struct {
+	// Patterns for the certificate subject common name. Matching is case-sensitive, and `*` matches any characters, including dots.
+	CommonNames []string `pulumi:"commonNames"`
+	// Patterns for DNS subject alternative names. Matching is case-insensitive, and `*` matches any characters within one DNS label.
+	DnsSans []string `pulumi:"dnsSans"`
+	// Unique rule name, reported in metrics. Must contain only letters, digits, `.`, `_`, or `-`.
+	Name string `pulumi:"name"`
+	// Patterns for URI subject alternative names. Matching is case-sensitive. `*` matches any characters within one path segment, and a trailing `/**` matches the path and everything below it. Wildcards are only supported in the path.
+	UriSans []string `pulumi:"uriSans"`
+}
+
+// ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleInput is an input type that accepts ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArgs and ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleInput` via:
+//
+//	ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArgs{...}
+type ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleOutput() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleOutput
+	ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleOutputWithContext(context.Context) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleOutput
+}
+
+type ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArgs struct {
+	// Patterns for the certificate subject common name. Matching is case-sensitive, and `*` matches any characters, including dots.
+	CommonNames pulumi.StringArrayInput `pulumi:"commonNames"`
+	// Patterns for DNS subject alternative names. Matching is case-insensitive, and `*` matches any characters within one DNS label.
+	DnsSans pulumi.StringArrayInput `pulumi:"dnsSans"`
+	// Unique rule name, reported in metrics. Must contain only letters, digits, `.`, `_`, or `-`.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Patterns for URI subject alternative names. Matching is case-sensitive. `*` matches any characters within one path segment, and a trailing `/**` matches the path and everything below it. Wildcards are only supported in the path.
+	UriSans pulumi.StringArrayInput `pulumi:"uriSans"`
+}
+
+func (ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRule)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArgs) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleOutput() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleOutput {
+	return i.ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArgs) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleOutput)
+}
+
+// ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayInput is an input type that accepts ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArray and ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayInput` via:
+//
+//	ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArray{ ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArgs{...} }
+type ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayOutput() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayOutput
+	ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayOutputWithContext(context.Context) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayOutput
+}
+
+type ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArray []ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleInput
+
+func (ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRule)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArray) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayOutput() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayOutput {
+	return i.ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArray) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayOutput)
+}
+
+type ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRule)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleOutput) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleOutput() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleOutput) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleOutput {
+	return o
+}
+
+// Patterns for the certificate subject common name. Matching is case-sensitive, and `*` matches any characters, including dots.
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleOutput) CommonNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRule) []string {
+		return v.CommonNames
+	}).(pulumi.StringArrayOutput)
+}
+
+// Patterns for DNS subject alternative names. Matching is case-insensitive, and `*` matches any characters within one DNS label.
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleOutput) DnsSans() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRule) []string {
+		return v.DnsSans
+	}).(pulumi.StringArrayOutput)
+}
+
+// Unique rule name, reported in metrics. Must contain only letters, digits, `.`, `_`, or `-`.
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRule) string {
+		return v.Name
+	}).(pulumi.StringOutput)
+}
+
+// Patterns for URI subject alternative names. Matching is case-sensitive. `*` matches any characters within one path segment, and a trailing `/**` matches the path and everything below it. Wildcards are only supported in the path.
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleOutput) UriSans() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRule) []string {
+		return v.UriSans
+	}).(pulumi.StringArrayOutput)
+}
+
+type ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRule)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayOutput) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayOutput() ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayOutput) ToObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayOutput) Index(i pulumi.IntInput) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRule {
+		return vs[0].([]ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRule)[vs[1].(int)]
+	}).(ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleOutput)
 }
 
 type ObservabilityPipelineConfigSourcePrometheusRemoteWrite struct {
@@ -8238,7 +11972,7 @@ type ObservabilityPipelineConfigSourceSplunkHec struct {
 	AddressKey *string `pulumi:"addressKey"`
 	// When `true`, the Splunk HEC token from the incoming request is stored in the event, allowing downstream components to forward it to other Splunk HEC destinations.
 	StoreHecToken *bool `pulumi:"storeHecToken"`
-	// Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+	// Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verifyCertificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
 	Tls *ObservabilityPipelineConfigSourceSplunkHecTls `pulumi:"tls"`
 	// A HEC token accepted for authenticating incoming Splunk HEC requests.
 	ValidTokens []ObservabilityPipelineConfigSourceSplunkHecValidToken `pulumi:"validTokens"`
@@ -8260,7 +11994,7 @@ type ObservabilityPipelineConfigSourceSplunkHecArgs struct {
 	AddressKey pulumi.StringPtrInput `pulumi:"addressKey"`
 	// When `true`, the Splunk HEC token from the incoming request is stored in the event, allowing downstream components to forward it to other Splunk HEC destinations.
 	StoreHecToken pulumi.BoolPtrInput `pulumi:"storeHecToken"`
-	// Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+	// Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verifyCertificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
 	Tls ObservabilityPipelineConfigSourceSplunkHecTlsPtrInput `pulumi:"tls"`
 	// A HEC token accepted for authenticating incoming Splunk HEC requests.
 	ValidTokens ObservabilityPipelineConfigSourceSplunkHecValidTokenArrayInput `pulumi:"validTokens"`
@@ -8327,7 +12061,7 @@ func (o ObservabilityPipelineConfigSourceSplunkHecOutput) StoreHecToken() pulumi
 	return o.ApplyT(func(v ObservabilityPipelineConfigSourceSplunkHec) *bool { return v.StoreHecToken }).(pulumi.BoolPtrOutput)
 }
 
-// Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+// Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verifyCertificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
 func (o ObservabilityPipelineConfigSourceSplunkHecOutput) Tls() ObservabilityPipelineConfigSourceSplunkHecTlsPtrOutput {
 	return o.ApplyT(func(v ObservabilityPipelineConfigSourceSplunkHec) *ObservabilityPipelineConfigSourceSplunkHecTls {
 		return v.Tls
@@ -8364,6 +12098,8 @@ func (o ObservabilityPipelineConfigSourceSplunkHecArrayOutput) Index(i pulumi.In
 type ObservabilityPipelineConfigSourceSplunkHecTls struct {
 	// Path to the Certificate Authority (CA) file used to validate connecting clients' TLS certificates.
 	CaFile *string `pulumi:"caFile"`
+	// Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `caFile`, and never relax that validation. Requires `verifyCertificate = true` and `caFile`. Set exactly one of `allowlistFile` or `allowlist`. When `clientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunkTcp` sources, `maxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+	ClientIdentity *ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity `pulumi:"clientIdentity"`
 	// Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
 	CrtFile string `pulumi:"crtFile"`
 	// Path to the private key file associated with the TLS server certificate.
@@ -8388,6 +12124,8 @@ type ObservabilityPipelineConfigSourceSplunkHecTlsInput interface {
 type ObservabilityPipelineConfigSourceSplunkHecTlsArgs struct {
 	// Path to the Certificate Authority (CA) file used to validate connecting clients' TLS certificates.
 	CaFile pulumi.StringPtrInput `pulumi:"caFile"`
+	// Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `caFile`, and never relax that validation. Requires `verifyCertificate = true` and `caFile`. Set exactly one of `allowlistFile` or `allowlist`. When `clientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunkTcp` sources, `maxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+	ClientIdentity ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrInput `pulumi:"clientIdentity"`
 	// Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
 	CrtFile pulumi.StringInput `pulumi:"crtFile"`
 	// Path to the private key file associated with the TLS server certificate.
@@ -8480,6 +12218,13 @@ func (o ObservabilityPipelineConfigSourceSplunkHecTlsOutput) CaFile() pulumi.Str
 	return o.ApplyT(func(v ObservabilityPipelineConfigSourceSplunkHecTls) *string { return v.CaFile }).(pulumi.StringPtrOutput)
 }
 
+// Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `caFile`, and never relax that validation. Requires `verifyCertificate = true` and `caFile`. Set exactly one of `allowlistFile` or `allowlist`. When `clientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunkTcp` sources, `maxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsOutput) ClientIdentity() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceSplunkHecTls) *ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity {
+		return v.ClientIdentity
+	}).(ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput)
+}
+
 // Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
 func (o ObservabilityPipelineConfigSourceSplunkHecTlsOutput) CrtFile() pulumi.StringOutput {
 	return o.ApplyT(func(v ObservabilityPipelineConfigSourceSplunkHecTls) string { return v.CrtFile }).(pulumi.StringOutput)
@@ -8534,6 +12279,16 @@ func (o ObservabilityPipelineConfigSourceSplunkHecTlsPtrOutput) CaFile() pulumi.
 	}).(pulumi.StringPtrOutput)
 }
 
+// Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `caFile`, and never relax that validation. Requires `verifyCertificate = true` and `caFile`. Set exactly one of `allowlistFile` or `allowlist`. When `clientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunkTcp` sources, `maxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsPtrOutput) ClientIdentity() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceSplunkHecTls) *ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity {
+		if v == nil {
+			return nil
+		}
+		return v.ClientIdentity
+	}).(ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput)
+}
+
 // Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
 func (o ObservabilityPipelineConfigSourceSplunkHecTlsPtrOutput) CrtFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceSplunkHecTls) *string {
@@ -8572,6 +12327,452 @@ func (o ObservabilityPipelineConfigSourceSplunkHecTlsPtrOutput) VerifyCertificat
 		}
 		return v.VerifyCertificate
 	}).(pulumi.BoolPtrOutput)
+}
+
+type ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity struct {
+	// An allowlist of client identities. A client is allowed when any rule matches.
+	Allowlist *ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlist `pulumi:"allowlist"`
+	// Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+	AllowlistFile *string `pulumi:"allowlistFile"`
+	// What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+	Mode *string `pulumi:"mode"`
+}
+
+// ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityInput is an input type that accepts ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityArgs and ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityInput` via:
+//
+//	ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityArgs{...}
+type ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutput() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutput
+	ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutputWithContext(context.Context) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutput
+}
+
+type ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityArgs struct {
+	// An allowlist of client identities. A client is allowed when any rule matches.
+	Allowlist ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrInput `pulumi:"allowlist"`
+	// Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+	AllowlistFile pulumi.StringPtrInput `pulumi:"allowlistFile"`
+	// What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+	Mode pulumi.StringPtrInput `pulumi:"mode"`
+}
+
+func (ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityArgs) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutput() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutput {
+	return i.ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityArgs) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutput)
+}
+
+func (i ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityArgs) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput {
+	return i.ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityArgs) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutput).ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutputWithContext(ctx)
+}
+
+// ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrInput is an input type that accepts ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityArgs, ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtr and ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrInput` via:
+//
+//	        ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput
+	ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutputWithContext(context.Context) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput
+}
+
+type observabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrType ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityArgs
+
+func ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtr(v *ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityArgs) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrInput {
+	return (*observabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrType)(v)
+}
+
+func (*observabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity)(nil)).Elem()
+}
+
+func (i *observabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrType) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput {
+	return i.ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutputWithContext(context.Background())
+}
+
+func (i *observabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrType) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput)
+}
+
+type ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutput) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutput() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutput) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutput) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput {
+	return o.ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutputWithContext(context.Background())
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutput) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity) *ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity {
+		return &v
+	}).(ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput)
+}
+
+// An allowlist of client identities. A client is allowed when any rule matches.
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutput) Allowlist() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity) *ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlist {
+		return v.Allowlist
+	}).(ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput)
+}
+
+// Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutput) AllowlistFile() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity) *string { return v.AllowlistFile }).(pulumi.StringPtrOutput)
+}
+
+// What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutput) Mode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity) *string { return v.Mode }).(pulumi.StringPtrOutput)
+}
+
+type ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput) Elem() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity {
+		if v != nil {
+			return *v
+		}
+		var ret ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity
+		return ret
+	}).(ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutput)
+}
+
+// An allowlist of client identities. A client is allowed when any rule matches.
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput) Allowlist() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity) *ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlist {
+		if v == nil {
+			return nil
+		}
+		return v.Allowlist
+	}).(ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput)
+}
+
+// Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput) AllowlistFile() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowlistFile
+	}).(pulumi.StringPtrOutput)
+}
+
+// What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput) Mode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentity) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Mode
+	}).(pulumi.StringPtrOutput)
+}
+
+type ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlist struct {
+	// A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `commonNames`, `dnsSans`, or `uriSans`.
+	Rules []ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRule `pulumi:"rules"`
+}
+
+// ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistInput is an input type that accepts ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistArgs and ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistInput` via:
+//
+//	ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistArgs{...}
+type ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistOutput() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistOutput
+	ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistOutputWithContext(context.Context) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistOutput
+}
+
+type ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistArgs struct {
+	// A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `commonNames`, `dnsSans`, or `uriSans`.
+	Rules ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayInput `pulumi:"rules"`
+}
+
+func (ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlist)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistArgs) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistOutput() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistOutput {
+	return i.ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistArgs) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistOutput)
+}
+
+func (i ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistArgs) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput {
+	return i.ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistArgs) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistOutput).ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutputWithContext(ctx)
+}
+
+// ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrInput is an input type that accepts ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistArgs, ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtr and ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrInput` via:
+//
+//	        ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput
+	ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutputWithContext(context.Context) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput
+}
+
+type observabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrType ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistArgs
+
+func ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtr(v *ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistArgs) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrInput {
+	return (*observabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrType)(v)
+}
+
+func (*observabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlist)(nil)).Elem()
+}
+
+func (i *observabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrType) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput {
+	return i.ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutputWithContext(context.Background())
+}
+
+func (i *observabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrType) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput)
+}
+
+type ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlist)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistOutput) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistOutput() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistOutput) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistOutput) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput {
+	return o.ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutputWithContext(context.Background())
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistOutput) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlist) *ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlist {
+		return &v
+	}).(ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput)
+}
+
+// A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `commonNames`, `dnsSans`, or `uriSans`.
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistOutput) Rules() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlist) []ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRule {
+		return v.Rules
+	}).(ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayOutput)
+}
+
+type ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlist)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput) Elem() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlist) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlist {
+		if v != nil {
+			return *v
+		}
+		var ret ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlist
+		return ret
+	}).(ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistOutput)
+}
+
+// A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `commonNames`, `dnsSans`, or `uriSans`.
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput) Rules() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlist) []ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRule {
+		if v == nil {
+			return nil
+		}
+		return v.Rules
+	}).(ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayOutput)
+}
+
+type ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRule struct {
+	// Patterns for the certificate subject common name. Matching is case-sensitive, and `*` matches any characters, including dots.
+	CommonNames []string `pulumi:"commonNames"`
+	// Patterns for DNS subject alternative names. Matching is case-insensitive, and `*` matches any characters within one DNS label.
+	DnsSans []string `pulumi:"dnsSans"`
+	// Unique rule name, reported in metrics. Must contain only letters, digits, `.`, `_`, or `-`.
+	Name string `pulumi:"name"`
+	// Patterns for URI subject alternative names. Matching is case-sensitive. `*` matches any characters within one path segment, and a trailing `/**` matches the path and everything below it. Wildcards are only supported in the path.
+	UriSans []string `pulumi:"uriSans"`
+}
+
+// ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleInput is an input type that accepts ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArgs and ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleInput` via:
+//
+//	ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArgs{...}
+type ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleOutput() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleOutput
+	ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleOutputWithContext(context.Context) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleOutput
+}
+
+type ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArgs struct {
+	// Patterns for the certificate subject common name. Matching is case-sensitive, and `*` matches any characters, including dots.
+	CommonNames pulumi.StringArrayInput `pulumi:"commonNames"`
+	// Patterns for DNS subject alternative names. Matching is case-insensitive, and `*` matches any characters within one DNS label.
+	DnsSans pulumi.StringArrayInput `pulumi:"dnsSans"`
+	// Unique rule name, reported in metrics. Must contain only letters, digits, `.`, `_`, or `-`.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Patterns for URI subject alternative names. Matching is case-sensitive. `*` matches any characters within one path segment, and a trailing `/**` matches the path and everything below it. Wildcards are only supported in the path.
+	UriSans pulumi.StringArrayInput `pulumi:"uriSans"`
+}
+
+func (ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRule)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArgs) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleOutput() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleOutput {
+	return i.ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArgs) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleOutput)
+}
+
+// ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayInput is an input type that accepts ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArray and ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayInput` via:
+//
+//	ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArray{ ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArgs{...} }
+type ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayOutput() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayOutput
+	ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayOutputWithContext(context.Context) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayOutput
+}
+
+type ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArray []ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleInput
+
+func (ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRule)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArray) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayOutput() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayOutput {
+	return i.ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArray) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayOutput)
+}
+
+type ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRule)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleOutput) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleOutput() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleOutput) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleOutput {
+	return o
+}
+
+// Patterns for the certificate subject common name. Matching is case-sensitive, and `*` matches any characters, including dots.
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleOutput) CommonNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRule) []string {
+		return v.CommonNames
+	}).(pulumi.StringArrayOutput)
+}
+
+// Patterns for DNS subject alternative names. Matching is case-insensitive, and `*` matches any characters within one DNS label.
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleOutput) DnsSans() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRule) []string {
+		return v.DnsSans
+	}).(pulumi.StringArrayOutput)
+}
+
+// Unique rule name, reported in metrics. Must contain only letters, digits, `.`, `_`, or `-`.
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRule) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Patterns for URI subject alternative names. Matching is case-sensitive. `*` matches any characters within one path segment, and a trailing `/**` matches the path and everything below it. Wildcards are only supported in the path.
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleOutput) UriSans() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRule) []string {
+		return v.UriSans
+	}).(pulumi.StringArrayOutput)
+}
+
+type ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRule)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayOutput) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayOutput() ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayOutput) ToObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayOutput) Index(i pulumi.IntInput) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRule {
+		return vs[0].([]ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRule)[vs[1].(int)]
+	}).(ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleOutput)
 }
 
 type ObservabilityPipelineConfigSourceSplunkHecValidToken struct {
@@ -8852,7 +13053,7 @@ type ObservabilityPipelineConfigSourceSplunkTcp struct {
 	AddressKey *string `pulumi:"addressKey"`
 	// Maximum duration, in seconds, that a connection can remain open before it is closed. When unset, connections can remain open indefinitely.
 	MaxConnectionDurationSecs *int `pulumi:"maxConnectionDurationSecs"`
-	// Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+	// Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verifyCertificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
 	Tls *ObservabilityPipelineConfigSourceSplunkTcpTls `pulumi:"tls"`
 }
 
@@ -8872,7 +13073,7 @@ type ObservabilityPipelineConfigSourceSplunkTcpArgs struct {
 	AddressKey pulumi.StringPtrInput `pulumi:"addressKey"`
 	// Maximum duration, in seconds, that a connection can remain open before it is closed. When unset, connections can remain open indefinitely.
 	MaxConnectionDurationSecs pulumi.IntPtrInput `pulumi:"maxConnectionDurationSecs"`
-	// Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+	// Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verifyCertificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
 	Tls ObservabilityPipelineConfigSourceSplunkTcpTlsPtrInput `pulumi:"tls"`
 }
 
@@ -8937,7 +13138,7 @@ func (o ObservabilityPipelineConfigSourceSplunkTcpOutput) MaxConnectionDurationS
 	return o.ApplyT(func(v ObservabilityPipelineConfigSourceSplunkTcp) *int { return v.MaxConnectionDurationSecs }).(pulumi.IntPtrOutput)
 }
 
-// Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+// Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verifyCertificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
 func (o ObservabilityPipelineConfigSourceSplunkTcpOutput) Tls() ObservabilityPipelineConfigSourceSplunkTcpTlsPtrOutput {
 	return o.ApplyT(func(v ObservabilityPipelineConfigSourceSplunkTcp) *ObservabilityPipelineConfigSourceSplunkTcpTls {
 		return v.Tls
@@ -8967,6 +13168,8 @@ func (o ObservabilityPipelineConfigSourceSplunkTcpArrayOutput) Index(i pulumi.In
 type ObservabilityPipelineConfigSourceSplunkTcpTls struct {
 	// Path to the Certificate Authority (CA) file used to validate connecting clients' TLS certificates.
 	CaFile *string `pulumi:"caFile"`
+	// Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `caFile`, and never relax that validation. Requires `verifyCertificate = true` and `caFile`. Set exactly one of `allowlistFile` or `allowlist`. When `clientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunkTcp` sources, `maxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+	ClientIdentity *ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity `pulumi:"clientIdentity"`
 	// Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
 	CrtFile string `pulumi:"crtFile"`
 	// Path to the private key file associated with the TLS server certificate.
@@ -8991,6 +13194,8 @@ type ObservabilityPipelineConfigSourceSplunkTcpTlsInput interface {
 type ObservabilityPipelineConfigSourceSplunkTcpTlsArgs struct {
 	// Path to the Certificate Authority (CA) file used to validate connecting clients' TLS certificates.
 	CaFile pulumi.StringPtrInput `pulumi:"caFile"`
+	// Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `caFile`, and never relax that validation. Requires `verifyCertificate = true` and `caFile`. Set exactly one of `allowlistFile` or `allowlist`. When `clientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunkTcp` sources, `maxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+	ClientIdentity ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrInput `pulumi:"clientIdentity"`
 	// Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
 	CrtFile pulumi.StringInput `pulumi:"crtFile"`
 	// Path to the private key file associated with the TLS server certificate.
@@ -9083,6 +13288,13 @@ func (o ObservabilityPipelineConfigSourceSplunkTcpTlsOutput) CaFile() pulumi.Str
 	return o.ApplyT(func(v ObservabilityPipelineConfigSourceSplunkTcpTls) *string { return v.CaFile }).(pulumi.StringPtrOutput)
 }
 
+// Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `caFile`, and never relax that validation. Requires `verifyCertificate = true` and `caFile`. Set exactly one of `allowlistFile` or `allowlist`. When `clientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunkTcp` sources, `maxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsOutput) ClientIdentity() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceSplunkTcpTls) *ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity {
+		return v.ClientIdentity
+	}).(ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput)
+}
+
 // Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
 func (o ObservabilityPipelineConfigSourceSplunkTcpTlsOutput) CrtFile() pulumi.StringOutput {
 	return o.ApplyT(func(v ObservabilityPipelineConfigSourceSplunkTcpTls) string { return v.CrtFile }).(pulumi.StringOutput)
@@ -9137,6 +13349,16 @@ func (o ObservabilityPipelineConfigSourceSplunkTcpTlsPtrOutput) CaFile() pulumi.
 	}).(pulumi.StringPtrOutput)
 }
 
+// Restricts which clients may connect, based on the identities in their TLS certificate. Checks run during the TLS handshake, after the client certificate chain is validated against `caFile`, and never relax that validation. Requires `verifyCertificate = true` and `caFile`. Set exactly one of `allowlistFile` or `allowlist`. When `clientIdentity` is set, the Worker closes each connection after 300 seconds by default, so that clients removed from the allowlist are disconnected. On `splunkTcp` sources, `maxConnectionDurationSecs` overrides this default. Requires Observability Pipelines Worker 2.27 or later.
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsPtrOutput) ClientIdentity() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceSplunkTcpTls) *ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity {
+		if v == nil {
+			return nil
+		}
+		return v.ClientIdentity
+	}).(ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput)
+}
+
 // Path to the TLS server certificate file used to identify the pipeline component to connecting clients.
 func (o ObservabilityPipelineConfigSourceSplunkTcpTlsPtrOutput) CrtFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceSplunkTcpTls) *string {
@@ -9175,6 +13397,452 @@ func (o ObservabilityPipelineConfigSourceSplunkTcpTlsPtrOutput) VerifyCertificat
 		}
 		return v.VerifyCertificate
 	}).(pulumi.BoolPtrOutput)
+}
+
+type ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity struct {
+	// An allowlist of client identities. A client is allowed when any rule matches.
+	Allowlist *ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlist `pulumi:"allowlist"`
+	// Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+	AllowlistFile *string `pulumi:"allowlistFile"`
+	// What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+	Mode *string `pulumi:"mode"`
+}
+
+// ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityInput is an input type that accepts ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityArgs and ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityInput` via:
+//
+//	ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityArgs{...}
+type ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutput() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutput
+	ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutputWithContext(context.Context) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutput
+}
+
+type ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityArgs struct {
+	// An allowlist of client identities. A client is allowed when any rule matches.
+	Allowlist ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrInput `pulumi:"allowlist"`
+	// Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+	AllowlistFile pulumi.StringPtrInput `pulumi:"allowlistFile"`
+	// What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+	Mode pulumi.StringPtrInput `pulumi:"mode"`
+}
+
+func (ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityArgs) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutput() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutput {
+	return i.ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityArgs) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutput)
+}
+
+func (i ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityArgs) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput {
+	return i.ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityArgs) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutput).ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutputWithContext(ctx)
+}
+
+// ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrInput is an input type that accepts ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityArgs, ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtr and ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrInput` via:
+//
+//	        ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput
+	ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutputWithContext(context.Context) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput
+}
+
+type observabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrType ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityArgs
+
+func ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtr(v *ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityArgs) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrInput {
+	return (*observabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrType)(v)
+}
+
+func (*observabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity)(nil)).Elem()
+}
+
+func (i *observabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrType) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput {
+	return i.ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutputWithContext(context.Background())
+}
+
+func (i *observabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrType) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput)
+}
+
+type ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutput) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutput() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutput) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutput) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput {
+	return o.ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutputWithContext(context.Background())
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutput) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity) *ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity {
+		return &v
+	}).(ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput)
+}
+
+// An allowlist of client identities. A client is allowed when any rule matches.
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutput) Allowlist() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity) *ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlist {
+		return v.Allowlist
+	}).(ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput)
+}
+
+// Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutput) AllowlistFile() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity) *string { return v.AllowlistFile }).(pulumi.StringPtrOutput)
+}
+
+// What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutput) Mode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity) *string { return v.Mode }).(pulumi.StringPtrOutput)
+}
+
+type ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput) Elem() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity {
+		if v != nil {
+			return *v
+		}
+		var ret ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity
+		return ret
+	}).(ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutput)
+}
+
+// An allowlist of client identities. A client is allowed when any rule matches.
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput) Allowlist() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity) *ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlist {
+		if v == nil {
+			return nil
+		}
+		return v.Allowlist
+	}).(ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput)
+}
+
+// Path to an allowlist file, relative to the `config` subdirectory of the Worker's data directory. The Worker reloads the file when it changes. Must not contain parent directory (`..`) references. String length must be at least 1.
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput) AllowlistFile() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowlistFile
+	}).(pulumi.StringPtrOutput)
+}
+
+// What happens to a client that no rule allows. `enforce` rejects the TLS handshake. `audit` accepts the client and reports that it would have been rejected. Valid values are `enforce`, `audit`. Defaults to `"enforce"`.
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput) Mode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentity) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Mode
+	}).(pulumi.StringPtrOutput)
+}
+
+type ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlist struct {
+	// A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `commonNames`, `dnsSans`, or `uriSans`.
+	Rules []ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRule `pulumi:"rules"`
+}
+
+// ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistInput is an input type that accepts ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistArgs and ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistInput` via:
+//
+//	ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistArgs{...}
+type ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistOutput() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistOutput
+	ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistOutputWithContext(context.Context) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistOutput
+}
+
+type ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistArgs struct {
+	// A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `commonNames`, `dnsSans`, or `uriSans`.
+	Rules ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayInput `pulumi:"rules"`
+}
+
+func (ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlist)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistArgs) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistOutput() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistOutput {
+	return i.ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistArgs) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistOutput)
+}
+
+func (i ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistArgs) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput {
+	return i.ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistArgs) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistOutput).ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutputWithContext(ctx)
+}
+
+// ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrInput is an input type that accepts ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistArgs, ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtr and ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrInput` via:
+//
+//	        ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput
+	ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutputWithContext(context.Context) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput
+}
+
+type observabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrType ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistArgs
+
+func ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtr(v *ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistArgs) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrInput {
+	return (*observabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrType)(v)
+}
+
+func (*observabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlist)(nil)).Elem()
+}
+
+func (i *observabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrType) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput {
+	return i.ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutputWithContext(context.Background())
+}
+
+func (i *observabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrType) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput)
+}
+
+type ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlist)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistOutput) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistOutput() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistOutput) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistOutput) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput {
+	return o.ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutputWithContext(context.Background())
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistOutput) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlist) *ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlist {
+		return &v
+	}).(ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput)
+}
+
+// A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `commonNames`, `dnsSans`, or `uriSans`.
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistOutput) Rules() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlist) []ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRule {
+		return v.Rules
+	}).(ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayOutput)
+}
+
+type ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlist)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput) Elem() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlist) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlist {
+		if v != nil {
+			return *v
+		}
+		var ret ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlist
+		return ret
+	}).(ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistOutput)
+}
+
+// A named rule, evaluated in order. The first matching rule is the one reported in metrics. It matches when every constraint it defines matches at least one identity in the client's certificate. It must define at least one of `commonNames`, `dnsSans`, or `uriSans`.
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput) Rules() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayOutput {
+	return o.ApplyT(func(v *ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlist) []ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRule {
+		if v == nil {
+			return nil
+		}
+		return v.Rules
+	}).(ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayOutput)
+}
+
+type ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRule struct {
+	// Patterns for the certificate subject common name. Matching is case-sensitive, and `*` matches any characters, including dots.
+	CommonNames []string `pulumi:"commonNames"`
+	// Patterns for DNS subject alternative names. Matching is case-insensitive, and `*` matches any characters within one DNS label.
+	DnsSans []string `pulumi:"dnsSans"`
+	// Unique rule name, reported in metrics. Must contain only letters, digits, `.`, `_`, or `-`.
+	Name string `pulumi:"name"`
+	// Patterns for URI subject alternative names. Matching is case-sensitive. `*` matches any characters within one path segment, and a trailing `/**` matches the path and everything below it. Wildcards are only supported in the path.
+	UriSans []string `pulumi:"uriSans"`
+}
+
+// ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleInput is an input type that accepts ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArgs and ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleInput` via:
+//
+//	ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArgs{...}
+type ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleOutput() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleOutput
+	ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleOutputWithContext(context.Context) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleOutput
+}
+
+type ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArgs struct {
+	// Patterns for the certificate subject common name. Matching is case-sensitive, and `*` matches any characters, including dots.
+	CommonNames pulumi.StringArrayInput `pulumi:"commonNames"`
+	// Patterns for DNS subject alternative names. Matching is case-insensitive, and `*` matches any characters within one DNS label.
+	DnsSans pulumi.StringArrayInput `pulumi:"dnsSans"`
+	// Unique rule name, reported in metrics. Must contain only letters, digits, `.`, `_`, or `-`.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Patterns for URI subject alternative names. Matching is case-sensitive. `*` matches any characters within one path segment, and a trailing `/**` matches the path and everything below it. Wildcards are only supported in the path.
+	UriSans pulumi.StringArrayInput `pulumi:"uriSans"`
+}
+
+func (ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRule)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArgs) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleOutput() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleOutput {
+	return i.ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArgs) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleOutput)
+}
+
+// ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayInput is an input type that accepts ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArray and ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayOutput values.
+// You can construct a concrete instance of `ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayInput` via:
+//
+//	ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArray{ ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArgs{...} }
+type ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayInput interface {
+	pulumi.Input
+
+	ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayOutput() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayOutput
+	ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayOutputWithContext(context.Context) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayOutput
+}
+
+type ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArray []ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleInput
+
+func (ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRule)(nil)).Elem()
+}
+
+func (i ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArray) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayOutput() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayOutput {
+	return i.ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayOutputWithContext(context.Background())
+}
+
+func (i ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArray) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayOutput)
+}
+
+type ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRule)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleOutput) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleOutput() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleOutput) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleOutput {
+	return o
+}
+
+// Patterns for the certificate subject common name. Matching is case-sensitive, and `*` matches any characters, including dots.
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleOutput) CommonNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRule) []string {
+		return v.CommonNames
+	}).(pulumi.StringArrayOutput)
+}
+
+// Patterns for DNS subject alternative names. Matching is case-insensitive, and `*` matches any characters within one DNS label.
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleOutput) DnsSans() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRule) []string {
+		return v.DnsSans
+	}).(pulumi.StringArrayOutput)
+}
+
+// Unique rule name, reported in metrics. Must contain only letters, digits, `.`, `_`, or `-`.
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRule) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Patterns for URI subject alternative names. Matching is case-sensitive. `*` matches any characters within one path segment, and a trailing `/**` matches the path and everything below it. Wildcards are only supported in the path.
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleOutput) UriSans() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRule) []string {
+		return v.UriSans
+	}).(pulumi.StringArrayOutput)
+}
+
+type ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRule)(nil)).Elem()
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayOutput) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayOutput() ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayOutput) ToObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayOutputWithContext(ctx context.Context) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayOutput {
+	return o
+}
+
+func (o ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayOutput) Index(i pulumi.IntInput) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRule {
+		return vs[0].([]ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRule)[vs[1].(int)]
+	}).(ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleOutput)
 }
 
 type ObservabilityPipelineConfigSourceSumoLogic struct {
@@ -82226,5211 +86894,45 @@ func (o PowerpackV2WidgetNoteDefinitionPtrOutput) VerticalAlign() pulumi.StringP
 	}).(pulumi.StringPtrOutput)
 }
 
-type PowerpackV2WidgetNoteDefinitionTime struct {
-	// A fixed time range with explicit start and end times.
-	Fixed *PowerpackV2WidgetNoteDefinitionTimeFixed `pulumi:"fixed"`
-	// An arbitrary live time span, such as 17 minutes or 6 hours.
-	Live *PowerpackV2WidgetNoteDefinitionTimeLive `pulumi:"live"`
-}
-
-// PowerpackV2WidgetNoteDefinitionTimeInput is an input type that accepts PowerpackV2WidgetNoteDefinitionTimeArgs and PowerpackV2WidgetNoteDefinitionTimeOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetNoteDefinitionTimeInput` via:
-//
-//	PowerpackV2WidgetNoteDefinitionTimeArgs{...}
-type PowerpackV2WidgetNoteDefinitionTimeInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetNoteDefinitionTimeOutput() PowerpackV2WidgetNoteDefinitionTimeOutput
-	ToPowerpackV2WidgetNoteDefinitionTimeOutputWithContext(context.Context) PowerpackV2WidgetNoteDefinitionTimeOutput
-}
-
-type PowerpackV2WidgetNoteDefinitionTimeArgs struct {
-	// A fixed time range with explicit start and end times.
-	Fixed PowerpackV2WidgetNoteDefinitionTimeFixedPtrInput `pulumi:"fixed"`
-	// An arbitrary live time span, such as 17 minutes or 6 hours.
-	Live PowerpackV2WidgetNoteDefinitionTimeLivePtrInput `pulumi:"live"`
-}
-
-func (PowerpackV2WidgetNoteDefinitionTimeArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetNoteDefinitionTime)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetNoteDefinitionTimeArgs) ToPowerpackV2WidgetNoteDefinitionTimeOutput() PowerpackV2WidgetNoteDefinitionTimeOutput {
-	return i.ToPowerpackV2WidgetNoteDefinitionTimeOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetNoteDefinitionTimeArgs) ToPowerpackV2WidgetNoteDefinitionTimeOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetNoteDefinitionTimeOutput)
-}
-
-func (i PowerpackV2WidgetNoteDefinitionTimeArgs) ToPowerpackV2WidgetNoteDefinitionTimePtrOutput() PowerpackV2WidgetNoteDefinitionTimePtrOutput {
-	return i.ToPowerpackV2WidgetNoteDefinitionTimePtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetNoteDefinitionTimeArgs) ToPowerpackV2WidgetNoteDefinitionTimePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetNoteDefinitionTimeOutput).ToPowerpackV2WidgetNoteDefinitionTimePtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetNoteDefinitionTimePtrInput is an input type that accepts PowerpackV2WidgetNoteDefinitionTimeArgs, PowerpackV2WidgetNoteDefinitionTimePtr and PowerpackV2WidgetNoteDefinitionTimePtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetNoteDefinitionTimePtrInput` via:
-//
-//	        PowerpackV2WidgetNoteDefinitionTimeArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetNoteDefinitionTimePtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetNoteDefinitionTimePtrOutput() PowerpackV2WidgetNoteDefinitionTimePtrOutput
-	ToPowerpackV2WidgetNoteDefinitionTimePtrOutputWithContext(context.Context) PowerpackV2WidgetNoteDefinitionTimePtrOutput
-}
-
-type powerpackV2WidgetNoteDefinitionTimePtrType PowerpackV2WidgetNoteDefinitionTimeArgs
-
-func PowerpackV2WidgetNoteDefinitionTimePtr(v *PowerpackV2WidgetNoteDefinitionTimeArgs) PowerpackV2WidgetNoteDefinitionTimePtrInput {
-	return (*powerpackV2WidgetNoteDefinitionTimePtrType)(v)
-}
-
-func (*powerpackV2WidgetNoteDefinitionTimePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetNoteDefinitionTime)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetNoteDefinitionTimePtrType) ToPowerpackV2WidgetNoteDefinitionTimePtrOutput() PowerpackV2WidgetNoteDefinitionTimePtrOutput {
-	return i.ToPowerpackV2WidgetNoteDefinitionTimePtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetNoteDefinitionTimePtrType) ToPowerpackV2WidgetNoteDefinitionTimePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetNoteDefinitionTimePtrOutput)
-}
-
-type PowerpackV2WidgetNoteDefinitionTimeOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetNoteDefinitionTimeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetNoteDefinitionTime)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetNoteDefinitionTimeOutput) ToPowerpackV2WidgetNoteDefinitionTimeOutput() PowerpackV2WidgetNoteDefinitionTimeOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetNoteDefinitionTimeOutput) ToPowerpackV2WidgetNoteDefinitionTimeOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetNoteDefinitionTimeOutput) ToPowerpackV2WidgetNoteDefinitionTimePtrOutput() PowerpackV2WidgetNoteDefinitionTimePtrOutput {
-	return o.ToPowerpackV2WidgetNoteDefinitionTimePtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetNoteDefinitionTimeOutput) ToPowerpackV2WidgetNoteDefinitionTimePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetNoteDefinitionTime) *PowerpackV2WidgetNoteDefinitionTime {
-		return &v
-	}).(PowerpackV2WidgetNoteDefinitionTimePtrOutput)
-}
-
-// A fixed time range with explicit start and end times.
-func (o PowerpackV2WidgetNoteDefinitionTimeOutput) Fixed() PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetNoteDefinitionTime) *PowerpackV2WidgetNoteDefinitionTimeFixed { return v.Fixed }).(PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput)
-}
-
-// An arbitrary live time span, such as 17 minutes or 6 hours.
-func (o PowerpackV2WidgetNoteDefinitionTimeOutput) Live() PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetNoteDefinitionTime) *PowerpackV2WidgetNoteDefinitionTimeLive { return v.Live }).(PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput)
-}
-
-type PowerpackV2WidgetNoteDefinitionTimePtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetNoteDefinitionTimePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetNoteDefinitionTime)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetNoteDefinitionTimePtrOutput) ToPowerpackV2WidgetNoteDefinitionTimePtrOutput() PowerpackV2WidgetNoteDefinitionTimePtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetNoteDefinitionTimePtrOutput) ToPowerpackV2WidgetNoteDefinitionTimePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimePtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetNoteDefinitionTimePtrOutput) Elem() PowerpackV2WidgetNoteDefinitionTimeOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetNoteDefinitionTime) PowerpackV2WidgetNoteDefinitionTime {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetNoteDefinitionTime
-		return ret
-	}).(PowerpackV2WidgetNoteDefinitionTimeOutput)
-}
-
-// A fixed time range with explicit start and end times.
-func (o PowerpackV2WidgetNoteDefinitionTimePtrOutput) Fixed() PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetNoteDefinitionTime) *PowerpackV2WidgetNoteDefinitionTimeFixed {
-		if v == nil {
-			return nil
-		}
-		return v.Fixed
-	}).(PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput)
-}
-
-// An arbitrary live time span, such as 17 minutes or 6 hours.
-func (o PowerpackV2WidgetNoteDefinitionTimePtrOutput) Live() PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetNoteDefinitionTime) *PowerpackV2WidgetNoteDefinitionTimeLive {
-		if v == nil {
-			return nil
-		}
-		return v.Live
-	}).(PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput)
-}
-
-type PowerpackV2WidgetNoteDefinitionTimeFixed struct {
-	// Start time in seconds since epoch.
-	From int `pulumi:"from"`
-	// End time in seconds since epoch.
-	To int `pulumi:"to"`
-}
-
-// PowerpackV2WidgetNoteDefinitionTimeFixedInput is an input type that accepts PowerpackV2WidgetNoteDefinitionTimeFixedArgs and PowerpackV2WidgetNoteDefinitionTimeFixedOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetNoteDefinitionTimeFixedInput` via:
-//
-//	PowerpackV2WidgetNoteDefinitionTimeFixedArgs{...}
-type PowerpackV2WidgetNoteDefinitionTimeFixedInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetNoteDefinitionTimeFixedOutput() PowerpackV2WidgetNoteDefinitionTimeFixedOutput
-	ToPowerpackV2WidgetNoteDefinitionTimeFixedOutputWithContext(context.Context) PowerpackV2WidgetNoteDefinitionTimeFixedOutput
-}
-
-type PowerpackV2WidgetNoteDefinitionTimeFixedArgs struct {
-	// Start time in seconds since epoch.
-	From pulumi.IntInput `pulumi:"from"`
-	// End time in seconds since epoch.
-	To pulumi.IntInput `pulumi:"to"`
-}
-
-func (PowerpackV2WidgetNoteDefinitionTimeFixedArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetNoteDefinitionTimeFixed)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetNoteDefinitionTimeFixedArgs) ToPowerpackV2WidgetNoteDefinitionTimeFixedOutput() PowerpackV2WidgetNoteDefinitionTimeFixedOutput {
-	return i.ToPowerpackV2WidgetNoteDefinitionTimeFixedOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetNoteDefinitionTimeFixedArgs) ToPowerpackV2WidgetNoteDefinitionTimeFixedOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeFixedOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetNoteDefinitionTimeFixedOutput)
-}
-
-func (i PowerpackV2WidgetNoteDefinitionTimeFixedArgs) ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput() PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput {
-	return i.ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetNoteDefinitionTimeFixedArgs) ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetNoteDefinitionTimeFixedOutput).ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetNoteDefinitionTimeFixedPtrInput is an input type that accepts PowerpackV2WidgetNoteDefinitionTimeFixedArgs, PowerpackV2WidgetNoteDefinitionTimeFixedPtr and PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetNoteDefinitionTimeFixedPtrInput` via:
-//
-//	        PowerpackV2WidgetNoteDefinitionTimeFixedArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetNoteDefinitionTimeFixedPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput() PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput
-	ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutputWithContext(context.Context) PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput
-}
-
-type powerpackV2WidgetNoteDefinitionTimeFixedPtrType PowerpackV2WidgetNoteDefinitionTimeFixedArgs
-
-func PowerpackV2WidgetNoteDefinitionTimeFixedPtr(v *PowerpackV2WidgetNoteDefinitionTimeFixedArgs) PowerpackV2WidgetNoteDefinitionTimeFixedPtrInput {
-	return (*powerpackV2WidgetNoteDefinitionTimeFixedPtrType)(v)
-}
-
-func (*powerpackV2WidgetNoteDefinitionTimeFixedPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetNoteDefinitionTimeFixed)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetNoteDefinitionTimeFixedPtrType) ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput() PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput {
-	return i.ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetNoteDefinitionTimeFixedPtrType) ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput)
-}
-
-type PowerpackV2WidgetNoteDefinitionTimeFixedOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetNoteDefinitionTimeFixedOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetNoteDefinitionTimeFixed)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetNoteDefinitionTimeFixedOutput) ToPowerpackV2WidgetNoteDefinitionTimeFixedOutput() PowerpackV2WidgetNoteDefinitionTimeFixedOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetNoteDefinitionTimeFixedOutput) ToPowerpackV2WidgetNoteDefinitionTimeFixedOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeFixedOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetNoteDefinitionTimeFixedOutput) ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput() PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput {
-	return o.ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetNoteDefinitionTimeFixedOutput) ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetNoteDefinitionTimeFixed) *PowerpackV2WidgetNoteDefinitionTimeFixed {
-		return &v
-	}).(PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput)
-}
-
-// Start time in seconds since epoch.
-func (o PowerpackV2WidgetNoteDefinitionTimeFixedOutput) From() pulumi.IntOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetNoteDefinitionTimeFixed) int { return v.From }).(pulumi.IntOutput)
-}
-
-// End time in seconds since epoch.
-func (o PowerpackV2WidgetNoteDefinitionTimeFixedOutput) To() pulumi.IntOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetNoteDefinitionTimeFixed) int { return v.To }).(pulumi.IntOutput)
-}
-
-type PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetNoteDefinitionTimeFixed)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput) ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput() PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput) ToPowerpackV2WidgetNoteDefinitionTimeFixedPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput) Elem() PowerpackV2WidgetNoteDefinitionTimeFixedOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetNoteDefinitionTimeFixed) PowerpackV2WidgetNoteDefinitionTimeFixed {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetNoteDefinitionTimeFixed
-		return ret
-	}).(PowerpackV2WidgetNoteDefinitionTimeFixedOutput)
-}
-
-// Start time in seconds since epoch.
-func (o PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput) From() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetNoteDefinitionTimeFixed) *int {
-		if v == nil {
-			return nil
-		}
-		return &v.From
-	}).(pulumi.IntPtrOutput)
-}
-
-// End time in seconds since epoch.
-func (o PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput) To() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetNoteDefinitionTimeFixed) *int {
-		if v == nil {
-			return nil
-		}
-		return &v.To
-	}).(pulumi.IntPtrOutput)
-}
-
-type PowerpackV2WidgetNoteDefinitionTimeLive struct {
-	// Unit of the time span. Valid values are `minute`, `hour`, `day`, `week`, `month`, `year`.
-	Unit string `pulumi:"unit"`
-	// Value of the time span.
-	Value int `pulumi:"value"`
-}
-
-// PowerpackV2WidgetNoteDefinitionTimeLiveInput is an input type that accepts PowerpackV2WidgetNoteDefinitionTimeLiveArgs and PowerpackV2WidgetNoteDefinitionTimeLiveOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetNoteDefinitionTimeLiveInput` via:
-//
-//	PowerpackV2WidgetNoteDefinitionTimeLiveArgs{...}
-type PowerpackV2WidgetNoteDefinitionTimeLiveInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetNoteDefinitionTimeLiveOutput() PowerpackV2WidgetNoteDefinitionTimeLiveOutput
-	ToPowerpackV2WidgetNoteDefinitionTimeLiveOutputWithContext(context.Context) PowerpackV2WidgetNoteDefinitionTimeLiveOutput
-}
-
-type PowerpackV2WidgetNoteDefinitionTimeLiveArgs struct {
-	// Unit of the time span. Valid values are `minute`, `hour`, `day`, `week`, `month`, `year`.
-	Unit pulumi.StringInput `pulumi:"unit"`
-	// Value of the time span.
-	Value pulumi.IntInput `pulumi:"value"`
-}
-
-func (PowerpackV2WidgetNoteDefinitionTimeLiveArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetNoteDefinitionTimeLive)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetNoteDefinitionTimeLiveArgs) ToPowerpackV2WidgetNoteDefinitionTimeLiveOutput() PowerpackV2WidgetNoteDefinitionTimeLiveOutput {
-	return i.ToPowerpackV2WidgetNoteDefinitionTimeLiveOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetNoteDefinitionTimeLiveArgs) ToPowerpackV2WidgetNoteDefinitionTimeLiveOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeLiveOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetNoteDefinitionTimeLiveOutput)
-}
-
-func (i PowerpackV2WidgetNoteDefinitionTimeLiveArgs) ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutput() PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput {
-	return i.ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetNoteDefinitionTimeLiveArgs) ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetNoteDefinitionTimeLiveOutput).ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetNoteDefinitionTimeLivePtrInput is an input type that accepts PowerpackV2WidgetNoteDefinitionTimeLiveArgs, PowerpackV2WidgetNoteDefinitionTimeLivePtr and PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetNoteDefinitionTimeLivePtrInput` via:
-//
-//	        PowerpackV2WidgetNoteDefinitionTimeLiveArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetNoteDefinitionTimeLivePtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutput() PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput
-	ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutputWithContext(context.Context) PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput
-}
-
-type powerpackV2WidgetNoteDefinitionTimeLivePtrType PowerpackV2WidgetNoteDefinitionTimeLiveArgs
-
-func PowerpackV2WidgetNoteDefinitionTimeLivePtr(v *PowerpackV2WidgetNoteDefinitionTimeLiveArgs) PowerpackV2WidgetNoteDefinitionTimeLivePtrInput {
-	return (*powerpackV2WidgetNoteDefinitionTimeLivePtrType)(v)
-}
-
-func (*powerpackV2WidgetNoteDefinitionTimeLivePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetNoteDefinitionTimeLive)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetNoteDefinitionTimeLivePtrType) ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutput() PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput {
-	return i.ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetNoteDefinitionTimeLivePtrType) ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput)
-}
-
-type PowerpackV2WidgetNoteDefinitionTimeLiveOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetNoteDefinitionTimeLiveOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetNoteDefinitionTimeLive)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetNoteDefinitionTimeLiveOutput) ToPowerpackV2WidgetNoteDefinitionTimeLiveOutput() PowerpackV2WidgetNoteDefinitionTimeLiveOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetNoteDefinitionTimeLiveOutput) ToPowerpackV2WidgetNoteDefinitionTimeLiveOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeLiveOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetNoteDefinitionTimeLiveOutput) ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutput() PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput {
-	return o.ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetNoteDefinitionTimeLiveOutput) ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetNoteDefinitionTimeLive) *PowerpackV2WidgetNoteDefinitionTimeLive {
-		return &v
-	}).(PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput)
-}
-
-// Unit of the time span. Valid values are `minute`, `hour`, `day`, `week`, `month`, `year`.
-func (o PowerpackV2WidgetNoteDefinitionTimeLiveOutput) Unit() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetNoteDefinitionTimeLive) string { return v.Unit }).(pulumi.StringOutput)
-}
-
-// Value of the time span.
-func (o PowerpackV2WidgetNoteDefinitionTimeLiveOutput) Value() pulumi.IntOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetNoteDefinitionTimeLive) int { return v.Value }).(pulumi.IntOutput)
-}
-
-type PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetNoteDefinitionTimeLive)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput) ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutput() PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput) ToPowerpackV2WidgetNoteDefinitionTimeLivePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput) Elem() PowerpackV2WidgetNoteDefinitionTimeLiveOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetNoteDefinitionTimeLive) PowerpackV2WidgetNoteDefinitionTimeLive {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetNoteDefinitionTimeLive
-		return ret
-	}).(PowerpackV2WidgetNoteDefinitionTimeLiveOutput)
-}
-
-// Unit of the time span. Valid values are `minute`, `hour`, `day`, `week`, `month`, `year`.
-func (o PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput) Unit() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetNoteDefinitionTimeLive) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Unit
-	}).(pulumi.StringPtrOutput)
-}
-
-// Value of the time span.
-func (o PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput) Value() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetNoteDefinitionTimeLive) *int {
-		if v == nil {
-			return nil
-		}
-		return &v.Value
-	}).(pulumi.IntPtrOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinition struct {
-	// A nested block describing a custom link. Multiple `customLink` blocks are allowed using the structure below.
-	CustomLinks []PowerpackV2WidgetPointPlotDefinitionCustomLink `pulumi:"customLinks"`
-	// The description of the widget.
-	Description *string `pulumi:"description"`
-	// Hide any portion of the widget's timeframe that is incomplete due to cost data not being available.
-	HideIncompleteCostData *bool `pulumi:"hideIncompleteCostData"`
-	// Legend configuration for the widget.
-	Legend *PowerpackV2WidgetPointPlotDefinitionLegend `pulumi:"legend"`
-	// The timeframe to use when displaying the widget. Valid values are `1m`, `5m`, `10m`, `15m`, `30m`, `1h`, `4h`, `1d`, `2d`, `1w`, `1mo`, `3mo`, `6mo`, `weekToDate`, `monthToDate`, `1y`, `alert`.
-	LiveSpan *string `pulumi:"liveSpan"`
-	// A nested block describing a marker to use when displaying the widget. Multiple `marker` blocks are allowed.
-	Markers []PowerpackV2WidgetPointPlotDefinitionMarker `pulumi:"markers"`
-	// A nested block describing the request to use when displaying the widget.
-	Requests []PowerpackV2WidgetPointPlotDefinitionRequest `pulumi:"requests"`
-	// A nested block used to specify a time span for the widget. Use this or `liveSpan`, not both.
-	Time *PowerpackV2WidgetPointPlotDefinitionTime `pulumi:"time"`
-	// The title of the widget.
-	Title *string `pulumi:"title"`
-	// The alignment of the widget's title. Valid values are `center`, `left`, `right`.
-	TitleAlign *string `pulumi:"titleAlign"`
-	// The size of the widget's title (defaults to 16).
-	TitleSize *string `pulumi:"titleSize"`
-	// A nested block describing the Y-Axis Controls. The structure of this block is described below.
-	Yaxis *PowerpackV2WidgetPointPlotDefinitionYaxis `pulumi:"yaxis"`
-}
-
-// PowerpackV2WidgetPointPlotDefinitionInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionArgs and PowerpackV2WidgetPointPlotDefinitionOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionInput` via:
-//
-//	PowerpackV2WidgetPointPlotDefinitionArgs{...}
-type PowerpackV2WidgetPointPlotDefinitionInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetPointPlotDefinitionOutput() PowerpackV2WidgetPointPlotDefinitionOutput
-	ToPowerpackV2WidgetPointPlotDefinitionOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionOutput
-}
-
-type PowerpackV2WidgetPointPlotDefinitionArgs struct {
-	// A nested block describing a custom link. Multiple `customLink` blocks are allowed using the structure below.
-	CustomLinks PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayInput `pulumi:"customLinks"`
-	// The description of the widget.
-	Description pulumi.StringPtrInput `pulumi:"description"`
-	// Hide any portion of the widget's timeframe that is incomplete due to cost data not being available.
-	HideIncompleteCostData pulumi.BoolPtrInput `pulumi:"hideIncompleteCostData"`
-	// Legend configuration for the widget.
-	Legend PowerpackV2WidgetPointPlotDefinitionLegendPtrInput `pulumi:"legend"`
-	// The timeframe to use when displaying the widget. Valid values are `1m`, `5m`, `10m`, `15m`, `30m`, `1h`, `4h`, `1d`, `2d`, `1w`, `1mo`, `3mo`, `6mo`, `weekToDate`, `monthToDate`, `1y`, `alert`.
-	LiveSpan pulumi.StringPtrInput `pulumi:"liveSpan"`
-	// A nested block describing a marker to use when displaying the widget. Multiple `marker` blocks are allowed.
-	Markers PowerpackV2WidgetPointPlotDefinitionMarkerArrayInput `pulumi:"markers"`
-	// A nested block describing the request to use when displaying the widget.
-	Requests PowerpackV2WidgetPointPlotDefinitionRequestArrayInput `pulumi:"requests"`
-	// A nested block used to specify a time span for the widget. Use this or `liveSpan`, not both.
-	Time PowerpackV2WidgetPointPlotDefinitionTimePtrInput `pulumi:"time"`
-	// The title of the widget.
-	Title pulumi.StringPtrInput `pulumi:"title"`
-	// The alignment of the widget's title. Valid values are `center`, `left`, `right`.
-	TitleAlign pulumi.StringPtrInput `pulumi:"titleAlign"`
-	// The size of the widget's title (defaults to 16).
-	TitleSize pulumi.StringPtrInput `pulumi:"titleSize"`
-	// A nested block describing the Y-Axis Controls. The structure of this block is described below.
-	Yaxis PowerpackV2WidgetPointPlotDefinitionYaxisPtrInput `pulumi:"yaxis"`
-}
-
-func (PowerpackV2WidgetPointPlotDefinitionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinition)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionArgs) ToPowerpackV2WidgetPointPlotDefinitionOutput() PowerpackV2WidgetPointPlotDefinitionOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionArgs) ToPowerpackV2WidgetPointPlotDefinitionOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionOutput)
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionArgs) ToPowerpackV2WidgetPointPlotDefinitionPtrOutput() PowerpackV2WidgetPointPlotDefinitionPtrOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionArgs) ToPowerpackV2WidgetPointPlotDefinitionPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionOutput).ToPowerpackV2WidgetPointPlotDefinitionPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetPointPlotDefinitionPtrInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionArgs, PowerpackV2WidgetPointPlotDefinitionPtr and PowerpackV2WidgetPointPlotDefinitionPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionPtrInput` via:
-//
-//	        PowerpackV2WidgetPointPlotDefinitionArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetPointPlotDefinitionPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetPointPlotDefinitionPtrOutput() PowerpackV2WidgetPointPlotDefinitionPtrOutput
-	ToPowerpackV2WidgetPointPlotDefinitionPtrOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionPtrOutput
-}
-
-type powerpackV2WidgetPointPlotDefinitionPtrType PowerpackV2WidgetPointPlotDefinitionArgs
-
-func PowerpackV2WidgetPointPlotDefinitionPtr(v *PowerpackV2WidgetPointPlotDefinitionArgs) PowerpackV2WidgetPointPlotDefinitionPtrInput {
-	return (*powerpackV2WidgetPointPlotDefinitionPtrType)(v)
-}
-
-func (*powerpackV2WidgetPointPlotDefinitionPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetPointPlotDefinition)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetPointPlotDefinitionPtrType) ToPowerpackV2WidgetPointPlotDefinitionPtrOutput() PowerpackV2WidgetPointPlotDefinitionPtrOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetPointPlotDefinitionPtrType) ToPowerpackV2WidgetPointPlotDefinitionPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionPtrOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetPointPlotDefinitionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinition)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionOutput) ToPowerpackV2WidgetPointPlotDefinitionOutput() PowerpackV2WidgetPointPlotDefinitionOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionOutput) ToPowerpackV2WidgetPointPlotDefinitionOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionOutput) ToPowerpackV2WidgetPointPlotDefinitionPtrOutput() PowerpackV2WidgetPointPlotDefinitionPtrOutput {
-	return o.ToPowerpackV2WidgetPointPlotDefinitionPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionOutput) ToPowerpackV2WidgetPointPlotDefinitionPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetPointPlotDefinition) *PowerpackV2WidgetPointPlotDefinition {
-		return &v
-	}).(PowerpackV2WidgetPointPlotDefinitionPtrOutput)
-}
-
-// A nested block describing a custom link. Multiple `customLink` blocks are allowed using the structure below.
-func (o PowerpackV2WidgetPointPlotDefinitionOutput) CustomLinks() PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinition) []PowerpackV2WidgetPointPlotDefinitionCustomLink {
-		return v.CustomLinks
-	}).(PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput)
-}
-
-// The description of the widget.
-func (o PowerpackV2WidgetPointPlotDefinitionOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinition) *string { return v.Description }).(pulumi.StringPtrOutput)
-}
-
-// Hide any portion of the widget's timeframe that is incomplete due to cost data not being available.
-func (o PowerpackV2WidgetPointPlotDefinitionOutput) HideIncompleteCostData() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinition) *bool { return v.HideIncompleteCostData }).(pulumi.BoolPtrOutput)
-}
-
-// Legend configuration for the widget.
-func (o PowerpackV2WidgetPointPlotDefinitionOutput) Legend() PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinition) *PowerpackV2WidgetPointPlotDefinitionLegend {
-		return v.Legend
-	}).(PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput)
-}
-
-// The timeframe to use when displaying the widget. Valid values are `1m`, `5m`, `10m`, `15m`, `30m`, `1h`, `4h`, `1d`, `2d`, `1w`, `1mo`, `3mo`, `6mo`, `weekToDate`, `monthToDate`, `1y`, `alert`.
-func (o PowerpackV2WidgetPointPlotDefinitionOutput) LiveSpan() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinition) *string { return v.LiveSpan }).(pulumi.StringPtrOutput)
-}
-
-// A nested block describing a marker to use when displaying the widget. Multiple `marker` blocks are allowed.
-func (o PowerpackV2WidgetPointPlotDefinitionOutput) Markers() PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinition) []PowerpackV2WidgetPointPlotDefinitionMarker {
-		return v.Markers
-	}).(PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput)
-}
-
-// A nested block describing the request to use when displaying the widget.
-func (o PowerpackV2WidgetPointPlotDefinitionOutput) Requests() PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinition) []PowerpackV2WidgetPointPlotDefinitionRequest {
-		return v.Requests
-	}).(PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput)
-}
-
-// A nested block used to specify a time span for the widget. Use this or `liveSpan`, not both.
-func (o PowerpackV2WidgetPointPlotDefinitionOutput) Time() PowerpackV2WidgetPointPlotDefinitionTimePtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinition) *PowerpackV2WidgetPointPlotDefinitionTime { return v.Time }).(PowerpackV2WidgetPointPlotDefinitionTimePtrOutput)
-}
-
-// The title of the widget.
-func (o PowerpackV2WidgetPointPlotDefinitionOutput) Title() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinition) *string { return v.Title }).(pulumi.StringPtrOutput)
-}
-
-// The alignment of the widget's title. Valid values are `center`, `left`, `right`.
-func (o PowerpackV2WidgetPointPlotDefinitionOutput) TitleAlign() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinition) *string { return v.TitleAlign }).(pulumi.StringPtrOutput)
-}
-
-// The size of the widget's title (defaults to 16).
-func (o PowerpackV2WidgetPointPlotDefinitionOutput) TitleSize() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinition) *string { return v.TitleSize }).(pulumi.StringPtrOutput)
-}
-
-// A nested block describing the Y-Axis Controls. The structure of this block is described below.
-func (o PowerpackV2WidgetPointPlotDefinitionOutput) Yaxis() PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinition) *PowerpackV2WidgetPointPlotDefinitionYaxis {
-		return v.Yaxis
-	}).(PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetPointPlotDefinitionPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetPointPlotDefinition)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) ToPowerpackV2WidgetPointPlotDefinitionPtrOutput() PowerpackV2WidgetPointPlotDefinitionPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) ToPowerpackV2WidgetPointPlotDefinitionPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) Elem() PowerpackV2WidgetPointPlotDefinitionOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinition) PowerpackV2WidgetPointPlotDefinition {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetPointPlotDefinition
-		return ret
-	}).(PowerpackV2WidgetPointPlotDefinitionOutput)
-}
-
-// A nested block describing a custom link. Multiple `customLink` blocks are allowed using the structure below.
-func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) CustomLinks() PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinition) []PowerpackV2WidgetPointPlotDefinitionCustomLink {
-		if v == nil {
-			return nil
-		}
-		return v.CustomLinks
-	}).(PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput)
-}
-
-// The description of the widget.
-func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinition) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Description
-	}).(pulumi.StringPtrOutput)
-}
-
-// Hide any portion of the widget's timeframe that is incomplete due to cost data not being available.
-func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) HideIncompleteCostData() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinition) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.HideIncompleteCostData
-	}).(pulumi.BoolPtrOutput)
-}
-
-// Legend configuration for the widget.
-func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) Legend() PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinition) *PowerpackV2WidgetPointPlotDefinitionLegend {
-		if v == nil {
-			return nil
-		}
-		return v.Legend
-	}).(PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput)
-}
-
-// The timeframe to use when displaying the widget. Valid values are `1m`, `5m`, `10m`, `15m`, `30m`, `1h`, `4h`, `1d`, `2d`, `1w`, `1mo`, `3mo`, `6mo`, `weekToDate`, `monthToDate`, `1y`, `alert`.
-func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) LiveSpan() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinition) *string {
-		if v == nil {
-			return nil
-		}
-		return v.LiveSpan
-	}).(pulumi.StringPtrOutput)
-}
-
-// A nested block describing a marker to use when displaying the widget. Multiple `marker` blocks are allowed.
-func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) Markers() PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinition) []PowerpackV2WidgetPointPlotDefinitionMarker {
-		if v == nil {
-			return nil
-		}
-		return v.Markers
-	}).(PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput)
-}
-
-// A nested block describing the request to use when displaying the widget.
-func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) Requests() PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinition) []PowerpackV2WidgetPointPlotDefinitionRequest {
-		if v == nil {
-			return nil
-		}
-		return v.Requests
-	}).(PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput)
-}
-
-// A nested block used to specify a time span for the widget. Use this or `liveSpan`, not both.
-func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) Time() PowerpackV2WidgetPointPlotDefinitionTimePtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinition) *PowerpackV2WidgetPointPlotDefinitionTime {
-		if v == nil {
-			return nil
-		}
-		return v.Time
-	}).(PowerpackV2WidgetPointPlotDefinitionTimePtrOutput)
-}
-
-// The title of the widget.
-func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) Title() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinition) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Title
-	}).(pulumi.StringPtrOutput)
-}
-
-// The alignment of the widget's title. Valid values are `center`, `left`, `right`.
-func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) TitleAlign() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinition) *string {
-		if v == nil {
-			return nil
-		}
-		return v.TitleAlign
-	}).(pulumi.StringPtrOutput)
-}
-
-// The size of the widget's title (defaults to 16).
-func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) TitleSize() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinition) *string {
-		if v == nil {
-			return nil
-		}
-		return v.TitleSize
-	}).(pulumi.StringPtrOutput)
-}
-
-// A nested block describing the Y-Axis Controls. The structure of this block is described below.
-func (o PowerpackV2WidgetPointPlotDefinitionPtrOutput) Yaxis() PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinition) *PowerpackV2WidgetPointPlotDefinitionYaxis {
-		if v == nil {
-			return nil
-		}
-		return v.Yaxis
-	}).(PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionCustomLink struct {
-	// The flag for toggling context menu link visibility.
-	IsHidden *bool `pulumi:"isHidden"`
-	// The label for the custom link URL. Keep the label short and descriptive. Use metrics and tags as variables.
-	Label *string `pulumi:"label"`
-	// The URL of the custom link. URL must include `http` or `https`. A relative URL must start with `/`.
-	Link *string `pulumi:"link"`
-	// The label ID that refers to a context menu link. Can be `logs`, `hosts`, `traces`, `profiles`, `processes`, `containers`, or `rum`.
-	OverrideLabel *string `pulumi:"overrideLabel"`
-}
-
-// PowerpackV2WidgetPointPlotDefinitionCustomLinkInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionCustomLinkArgs and PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionCustomLinkInput` via:
-//
-//	PowerpackV2WidgetPointPlotDefinitionCustomLinkArgs{...}
-type PowerpackV2WidgetPointPlotDefinitionCustomLinkInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetPointPlotDefinitionCustomLinkOutput() PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput
-	ToPowerpackV2WidgetPointPlotDefinitionCustomLinkOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput
-}
-
-type PowerpackV2WidgetPointPlotDefinitionCustomLinkArgs struct {
-	// The flag for toggling context menu link visibility.
-	IsHidden pulumi.BoolPtrInput `pulumi:"isHidden"`
-	// The label for the custom link URL. Keep the label short and descriptive. Use metrics and tags as variables.
-	Label pulumi.StringPtrInput `pulumi:"label"`
-	// The URL of the custom link. URL must include `http` or `https`. A relative URL must start with `/`.
-	Link pulumi.StringPtrInput `pulumi:"link"`
-	// The label ID that refers to a context menu link. Can be `logs`, `hosts`, `traces`, `profiles`, `processes`, `containers`, or `rum`.
-	OverrideLabel pulumi.StringPtrInput `pulumi:"overrideLabel"`
-}
-
-func (PowerpackV2WidgetPointPlotDefinitionCustomLinkArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionCustomLink)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionCustomLinkArgs) ToPowerpackV2WidgetPointPlotDefinitionCustomLinkOutput() PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionCustomLinkOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionCustomLinkArgs) ToPowerpackV2WidgetPointPlotDefinitionCustomLinkOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput)
-}
-
-// PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionCustomLinkArray and PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayInput` via:
-//
-//	PowerpackV2WidgetPointPlotDefinitionCustomLinkArray{ PowerpackV2WidgetPointPlotDefinitionCustomLinkArgs{...} }
-type PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput() PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput
-	ToPowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput
-}
-
-type PowerpackV2WidgetPointPlotDefinitionCustomLinkArray []PowerpackV2WidgetPointPlotDefinitionCustomLinkInput
-
-func (PowerpackV2WidgetPointPlotDefinitionCustomLinkArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetPointPlotDefinitionCustomLink)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionCustomLinkArray) ToPowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput() PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionCustomLinkArray) ToPowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionCustomLink)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput) ToPowerpackV2WidgetPointPlotDefinitionCustomLinkOutput() PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput) ToPowerpackV2WidgetPointPlotDefinitionCustomLinkOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput {
-	return o
-}
-
-// The flag for toggling context menu link visibility.
-func (o PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput) IsHidden() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionCustomLink) *bool { return v.IsHidden }).(pulumi.BoolPtrOutput)
-}
-
-// The label for the custom link URL. Keep the label short and descriptive. Use metrics and tags as variables.
-func (o PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput) Label() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionCustomLink) *string { return v.Label }).(pulumi.StringPtrOutput)
-}
-
-// The URL of the custom link. URL must include `http` or `https`. A relative URL must start with `/`.
-func (o PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput) Link() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionCustomLink) *string { return v.Link }).(pulumi.StringPtrOutput)
-}
-
-// The label ID that refers to a context menu link. Can be `logs`, `hosts`, `traces`, `profiles`, `processes`, `containers`, or `rum`.
-func (o PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput) OverrideLabel() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionCustomLink) *string { return v.OverrideLabel }).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetPointPlotDefinitionCustomLink)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput) ToPowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput() PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput) ToPowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetPointPlotDefinitionCustomLink {
-		return vs[0].([]PowerpackV2WidgetPointPlotDefinitionCustomLink)[vs[1].(int)]
-	}).(PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionLegend struct {
-	// Type of legend to show for the point plot widget. Valid values are `automatic`, `none`.
-	Type string `pulumi:"type"`
-}
-
-// PowerpackV2WidgetPointPlotDefinitionLegendInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionLegendArgs and PowerpackV2WidgetPointPlotDefinitionLegendOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionLegendInput` via:
-//
-//	PowerpackV2WidgetPointPlotDefinitionLegendArgs{...}
-type PowerpackV2WidgetPointPlotDefinitionLegendInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetPointPlotDefinitionLegendOutput() PowerpackV2WidgetPointPlotDefinitionLegendOutput
-	ToPowerpackV2WidgetPointPlotDefinitionLegendOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionLegendOutput
-}
-
-type PowerpackV2WidgetPointPlotDefinitionLegendArgs struct {
-	// Type of legend to show for the point plot widget. Valid values are `automatic`, `none`.
-	Type pulumi.StringInput `pulumi:"type"`
-}
-
-func (PowerpackV2WidgetPointPlotDefinitionLegendArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionLegend)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionLegendArgs) ToPowerpackV2WidgetPointPlotDefinitionLegendOutput() PowerpackV2WidgetPointPlotDefinitionLegendOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionLegendOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionLegendArgs) ToPowerpackV2WidgetPointPlotDefinitionLegendOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionLegendOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionLegendOutput)
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionLegendArgs) ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutput() PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionLegendArgs) ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionLegendOutput).ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetPointPlotDefinitionLegendPtrInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionLegendArgs, PowerpackV2WidgetPointPlotDefinitionLegendPtr and PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionLegendPtrInput` via:
-//
-//	        PowerpackV2WidgetPointPlotDefinitionLegendArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetPointPlotDefinitionLegendPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutput() PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput
-	ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput
-}
-
-type powerpackV2WidgetPointPlotDefinitionLegendPtrType PowerpackV2WidgetPointPlotDefinitionLegendArgs
-
-func PowerpackV2WidgetPointPlotDefinitionLegendPtr(v *PowerpackV2WidgetPointPlotDefinitionLegendArgs) PowerpackV2WidgetPointPlotDefinitionLegendPtrInput {
-	return (*powerpackV2WidgetPointPlotDefinitionLegendPtrType)(v)
-}
-
-func (*powerpackV2WidgetPointPlotDefinitionLegendPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetPointPlotDefinitionLegend)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetPointPlotDefinitionLegendPtrType) ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutput() PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetPointPlotDefinitionLegendPtrType) ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionLegendOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetPointPlotDefinitionLegendOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionLegend)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionLegendOutput) ToPowerpackV2WidgetPointPlotDefinitionLegendOutput() PowerpackV2WidgetPointPlotDefinitionLegendOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionLegendOutput) ToPowerpackV2WidgetPointPlotDefinitionLegendOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionLegendOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionLegendOutput) ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutput() PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput {
-	return o.ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionLegendOutput) ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetPointPlotDefinitionLegend) *PowerpackV2WidgetPointPlotDefinitionLegend {
-		return &v
-	}).(PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput)
-}
-
-// Type of legend to show for the point plot widget. Valid values are `automatic`, `none`.
-func (o PowerpackV2WidgetPointPlotDefinitionLegendOutput) Type() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionLegend) string { return v.Type }).(pulumi.StringOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetPointPlotDefinitionLegend)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput) ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutput() PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput) ToPowerpackV2WidgetPointPlotDefinitionLegendPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput) Elem() PowerpackV2WidgetPointPlotDefinitionLegendOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionLegend) PowerpackV2WidgetPointPlotDefinitionLegend {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetPointPlotDefinitionLegend
-		return ret
-	}).(PowerpackV2WidgetPointPlotDefinitionLegendOutput)
-}
-
-// Type of legend to show for the point plot widget. Valid values are `automatic`, `none`.
-func (o PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput) Type() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionLegend) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Type
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionMarker struct {
-	// Combination of a severity (`error`, `warning`, `ok`, or `info`) and a line type (`dashed`, `solid`, or `bold`). For Distribution widgets, this can be set to `percentile`. Example: `error dashed`.
-	DisplayType *string `pulumi:"displayType"`
-	// Label to display over the marker.
-	Label *string `pulumi:"label"`
-	// Timestamp for the marker position.
-	Time *string `pulumi:"time"`
-	// Value to apply. Can be a single value `y = 15` or a range of values `0 < y < 10`. For Distribution widgets with `displayType` set to `percentile`, this should be a numeric percentile value (for example, `90` for P90).
-	Value string `pulumi:"value"`
-}
-
-// PowerpackV2WidgetPointPlotDefinitionMarkerInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionMarkerArgs and PowerpackV2WidgetPointPlotDefinitionMarkerOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionMarkerInput` via:
-//
-//	PowerpackV2WidgetPointPlotDefinitionMarkerArgs{...}
-type PowerpackV2WidgetPointPlotDefinitionMarkerInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetPointPlotDefinitionMarkerOutput() PowerpackV2WidgetPointPlotDefinitionMarkerOutput
-	ToPowerpackV2WidgetPointPlotDefinitionMarkerOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionMarkerOutput
-}
-
-type PowerpackV2WidgetPointPlotDefinitionMarkerArgs struct {
-	// Combination of a severity (`error`, `warning`, `ok`, or `info`) and a line type (`dashed`, `solid`, or `bold`). For Distribution widgets, this can be set to `percentile`. Example: `error dashed`.
-	DisplayType pulumi.StringPtrInput `pulumi:"displayType"`
-	// Label to display over the marker.
-	Label pulumi.StringPtrInput `pulumi:"label"`
-	// Timestamp for the marker position.
-	Time pulumi.StringPtrInput `pulumi:"time"`
-	// Value to apply. Can be a single value `y = 15` or a range of values `0 < y < 10`. For Distribution widgets with `displayType` set to `percentile`, this should be a numeric percentile value (for example, `90` for P90).
-	Value pulumi.StringInput `pulumi:"value"`
-}
-
-func (PowerpackV2WidgetPointPlotDefinitionMarkerArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionMarker)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionMarkerArgs) ToPowerpackV2WidgetPointPlotDefinitionMarkerOutput() PowerpackV2WidgetPointPlotDefinitionMarkerOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionMarkerOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionMarkerArgs) ToPowerpackV2WidgetPointPlotDefinitionMarkerOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionMarkerOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionMarkerOutput)
-}
-
-// PowerpackV2WidgetPointPlotDefinitionMarkerArrayInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionMarkerArray and PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionMarkerArrayInput` via:
-//
-//	PowerpackV2WidgetPointPlotDefinitionMarkerArray{ PowerpackV2WidgetPointPlotDefinitionMarkerArgs{...} }
-type PowerpackV2WidgetPointPlotDefinitionMarkerArrayInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput() PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput
-	ToPowerpackV2WidgetPointPlotDefinitionMarkerArrayOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput
-}
-
-type PowerpackV2WidgetPointPlotDefinitionMarkerArray []PowerpackV2WidgetPointPlotDefinitionMarkerInput
-
-func (PowerpackV2WidgetPointPlotDefinitionMarkerArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetPointPlotDefinitionMarker)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionMarkerArray) ToPowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput() PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionMarkerArrayOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionMarkerArray) ToPowerpackV2WidgetPointPlotDefinitionMarkerArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionMarkerOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetPointPlotDefinitionMarkerOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionMarker)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionMarkerOutput) ToPowerpackV2WidgetPointPlotDefinitionMarkerOutput() PowerpackV2WidgetPointPlotDefinitionMarkerOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionMarkerOutput) ToPowerpackV2WidgetPointPlotDefinitionMarkerOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionMarkerOutput {
-	return o
-}
-
-// Combination of a severity (`error`, `warning`, `ok`, or `info`) and a line type (`dashed`, `solid`, or `bold`). For Distribution widgets, this can be set to `percentile`. Example: `error dashed`.
-func (o PowerpackV2WidgetPointPlotDefinitionMarkerOutput) DisplayType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionMarker) *string { return v.DisplayType }).(pulumi.StringPtrOutput)
-}
-
-// Label to display over the marker.
-func (o PowerpackV2WidgetPointPlotDefinitionMarkerOutput) Label() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionMarker) *string { return v.Label }).(pulumi.StringPtrOutput)
-}
-
-// Timestamp for the marker position.
-func (o PowerpackV2WidgetPointPlotDefinitionMarkerOutput) Time() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionMarker) *string { return v.Time }).(pulumi.StringPtrOutput)
-}
-
-// Value to apply. Can be a single value `y = 15` or a range of values `0 < y < 10`. For Distribution widgets with `displayType` set to `percentile`, this should be a numeric percentile value (for example, `90` for P90).
-func (o PowerpackV2WidgetPointPlotDefinitionMarkerOutput) Value() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionMarker) string { return v.Value }).(pulumi.StringOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetPointPlotDefinitionMarker)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput) ToPowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput() PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput) ToPowerpackV2WidgetPointPlotDefinitionMarkerArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetPointPlotDefinitionMarkerOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetPointPlotDefinitionMarker {
-		return vs[0].([]PowerpackV2WidgetPointPlotDefinitionMarker)[vs[1].(int)]
-	}).(PowerpackV2WidgetPointPlotDefinitionMarkerOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionRequest struct {
-	// Maximum number of data points to return.
-	Limit *int `pulumi:"limit"`
-	// Projection configuration for the point plot request.
-	Projection PowerpackV2WidgetPointPlotDefinitionRequestProjection `pulumi:"projection"`
-	// Query configuration for the point plot request.
-	Query PowerpackV2WidgetPointPlotDefinitionRequestQuery `pulumi:"query"`
-	// The type of data request. Must be `dataProjection`. Valid values are `dataProjection`.
-	RequestType string `pulumi:"requestType"`
-}
-
-// PowerpackV2WidgetPointPlotDefinitionRequestInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionRequestArgs and PowerpackV2WidgetPointPlotDefinitionRequestOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionRequestInput` via:
-//
-//	PowerpackV2WidgetPointPlotDefinitionRequestArgs{...}
-type PowerpackV2WidgetPointPlotDefinitionRequestInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetPointPlotDefinitionRequestOutput() PowerpackV2WidgetPointPlotDefinitionRequestOutput
-	ToPowerpackV2WidgetPointPlotDefinitionRequestOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionRequestOutput
-}
-
-type PowerpackV2WidgetPointPlotDefinitionRequestArgs struct {
-	// Maximum number of data points to return.
-	Limit pulumi.IntPtrInput `pulumi:"limit"`
-	// Projection configuration for the point plot request.
-	Projection PowerpackV2WidgetPointPlotDefinitionRequestProjectionInput `pulumi:"projection"`
-	// Query configuration for the point plot request.
-	Query PowerpackV2WidgetPointPlotDefinitionRequestQueryInput `pulumi:"query"`
-	// The type of data request. Must be `dataProjection`. Valid values are `dataProjection`.
-	RequestType pulumi.StringInput `pulumi:"requestType"`
-}
-
-func (PowerpackV2WidgetPointPlotDefinitionRequestArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequest)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionRequestArgs) ToPowerpackV2WidgetPointPlotDefinitionRequestOutput() PowerpackV2WidgetPointPlotDefinitionRequestOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionRequestOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionRequestArgs) ToPowerpackV2WidgetPointPlotDefinitionRequestOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionRequestOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionRequestOutput)
-}
-
-// PowerpackV2WidgetPointPlotDefinitionRequestArrayInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionRequestArray and PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionRequestArrayInput` via:
-//
-//	PowerpackV2WidgetPointPlotDefinitionRequestArray{ PowerpackV2WidgetPointPlotDefinitionRequestArgs{...} }
-type PowerpackV2WidgetPointPlotDefinitionRequestArrayInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetPointPlotDefinitionRequestArrayOutput() PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput
-	ToPowerpackV2WidgetPointPlotDefinitionRequestArrayOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput
-}
-
-type PowerpackV2WidgetPointPlotDefinitionRequestArray []PowerpackV2WidgetPointPlotDefinitionRequestInput
-
-func (PowerpackV2WidgetPointPlotDefinitionRequestArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetPointPlotDefinitionRequest)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionRequestArray) ToPowerpackV2WidgetPointPlotDefinitionRequestArrayOutput() PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionRequestArrayOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionRequestArray) ToPowerpackV2WidgetPointPlotDefinitionRequestArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionRequestOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetPointPlotDefinitionRequestOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequest)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionRequestOutput) ToPowerpackV2WidgetPointPlotDefinitionRequestOutput() PowerpackV2WidgetPointPlotDefinitionRequestOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionRequestOutput) ToPowerpackV2WidgetPointPlotDefinitionRequestOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionRequestOutput {
-	return o
-}
-
-// Maximum number of data points to return.
-func (o PowerpackV2WidgetPointPlotDefinitionRequestOutput) Limit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequest) *int { return v.Limit }).(pulumi.IntPtrOutput)
-}
-
-// Projection configuration for the point plot request.
-func (o PowerpackV2WidgetPointPlotDefinitionRequestOutput) Projection() PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequest) PowerpackV2WidgetPointPlotDefinitionRequestProjection {
-		return v.Projection
-	}).(PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput)
-}
-
-// Query configuration for the point plot request.
-func (o PowerpackV2WidgetPointPlotDefinitionRequestOutput) Query() PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequest) PowerpackV2WidgetPointPlotDefinitionRequestQuery {
-		return v.Query
-	}).(PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput)
-}
-
-// The type of data request. Must be `dataProjection`. Valid values are `dataProjection`.
-func (o PowerpackV2WidgetPointPlotDefinitionRequestOutput) RequestType() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequest) string { return v.RequestType }).(pulumi.StringOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetPointPlotDefinitionRequest)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput) ToPowerpackV2WidgetPointPlotDefinitionRequestArrayOutput() PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput) ToPowerpackV2WidgetPointPlotDefinitionRequestArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetPointPlotDefinitionRequestOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetPointPlotDefinitionRequest {
-		return vs[0].([]PowerpackV2WidgetPointPlotDefinitionRequest)[vs[1].(int)]
-	}).(PowerpackV2WidgetPointPlotDefinitionRequestOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionRequestProjection struct {
-	// List of dimension mappings for the projection.
-	Dimensions []PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimension `pulumi:"dimensions"`
-	// Additional columns to include in the projection.
-	ExtraColumns []string `pulumi:"extraColumns"`
-	// Type of the projection. Must be `pointPlot`. Valid values are `pointPlot`.
-	Type string `pulumi:"type"`
-}
-
-// PowerpackV2WidgetPointPlotDefinitionRequestProjectionInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionRequestProjectionArgs and PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionRequestProjectionInput` via:
-//
-//	PowerpackV2WidgetPointPlotDefinitionRequestProjectionArgs{...}
-type PowerpackV2WidgetPointPlotDefinitionRequestProjectionInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput() PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput
-	ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput
-}
-
-type PowerpackV2WidgetPointPlotDefinitionRequestProjectionArgs struct {
-	// List of dimension mappings for the projection.
-	Dimensions PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayInput `pulumi:"dimensions"`
-	// Additional columns to include in the projection.
-	ExtraColumns pulumi.StringArrayInput `pulumi:"extraColumns"`
-	// Type of the projection. Must be `pointPlot`. Valid values are `pointPlot`.
-	Type pulumi.StringInput `pulumi:"type"`
-}
-
-func (PowerpackV2WidgetPointPlotDefinitionRequestProjectionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequestProjection)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionRequestProjectionArgs) ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput() PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionRequestProjectionArgs) ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequestProjection)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput) ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput() PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput) ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput {
-	return o
-}
-
-// List of dimension mappings for the projection.
-func (o PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput) Dimensions() PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequestProjection) []PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimension {
-		return v.Dimensions
-	}).(PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput)
-}
-
-// Additional columns to include in the projection.
-func (o PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput) ExtraColumns() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequestProjection) []string { return v.ExtraColumns }).(pulumi.StringArrayOutput)
-}
-
-// Type of the projection. Must be `pointPlot`. Valid values are `pointPlot`.
-func (o PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput) Type() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequestProjection) string { return v.Type }).(pulumi.StringOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimension struct {
-	// Alias for the column.
-	Alias *string `pulumi:"alias"`
-	// Source column name from the dataset.
-	Column string `pulumi:"column"`
-	// Dimension of the point plot. Valid values are `group`, `time`, `y`, `radius`.
-	Dimension string `pulumi:"dimension"`
-}
-
-// PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArgs and PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionInput` via:
-//
-//	PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArgs{...}
-type PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput() PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput
-	ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput
-}
-
-type PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArgs struct {
-	// Alias for the column.
-	Alias pulumi.StringPtrInput `pulumi:"alias"`
-	// Source column name from the dataset.
-	Column pulumi.StringInput `pulumi:"column"`
-	// Dimension of the point plot. Valid values are `group`, `time`, `y`, `radius`.
-	Dimension pulumi.StringInput `pulumi:"dimension"`
-}
-
-func (PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimension)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArgs) ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput() PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArgs) ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput)
-}
-
-// PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArray and PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayInput` via:
-//
-//	PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArray{ PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArgs{...} }
-type PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput() PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput
-	ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput
-}
-
-type PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArray []PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionInput
-
-func (PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimension)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArray) ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput() PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArray) ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimension)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput) ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput() PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput) ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput {
-	return o
-}
-
-// Alias for the column.
-func (o PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput) Alias() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimension) *string { return v.Alias }).(pulumi.StringPtrOutput)
-}
-
-// Source column name from the dataset.
-func (o PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput) Column() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimension) string { return v.Column }).(pulumi.StringOutput)
-}
-
-// Dimension of the point plot. Valid values are `group`, `time`, `y`, `radius`.
-func (o PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput) Dimension() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimension) string { return v.Dimension }).(pulumi.StringOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimension)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput) ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput() PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput) ToPowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimension {
-		return vs[0].([]PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimension)[vs[1].(int)]
-	}).(PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionRequestQuery struct {
-	// Data source for the query (for example, `logs`).
-	DataSource string `pulumi:"dataSource"`
-	// List of indexes to query.
-	Indexes []string `pulumi:"indexes"`
-	// The query string to filter events.
-	QueryString string `pulumi:"queryString"`
-	// Storage location for the query.
-	Storage *string `pulumi:"storage"`
-}
-
-// PowerpackV2WidgetPointPlotDefinitionRequestQueryInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionRequestQueryArgs and PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionRequestQueryInput` via:
-//
-//	PowerpackV2WidgetPointPlotDefinitionRequestQueryArgs{...}
-type PowerpackV2WidgetPointPlotDefinitionRequestQueryInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetPointPlotDefinitionRequestQueryOutput() PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput
-	ToPowerpackV2WidgetPointPlotDefinitionRequestQueryOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput
-}
-
-type PowerpackV2WidgetPointPlotDefinitionRequestQueryArgs struct {
-	// Data source for the query (for example, `logs`).
-	DataSource pulumi.StringInput `pulumi:"dataSource"`
-	// List of indexes to query.
-	Indexes pulumi.StringArrayInput `pulumi:"indexes"`
-	// The query string to filter events.
-	QueryString pulumi.StringInput `pulumi:"queryString"`
-	// Storage location for the query.
-	Storage pulumi.StringPtrInput `pulumi:"storage"`
-}
-
-func (PowerpackV2WidgetPointPlotDefinitionRequestQueryArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequestQuery)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionRequestQueryArgs) ToPowerpackV2WidgetPointPlotDefinitionRequestQueryOutput() PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionRequestQueryOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionRequestQueryArgs) ToPowerpackV2WidgetPointPlotDefinitionRequestQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequestQuery)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput) ToPowerpackV2WidgetPointPlotDefinitionRequestQueryOutput() PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput) ToPowerpackV2WidgetPointPlotDefinitionRequestQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput {
-	return o
-}
-
-// Data source for the query (for example, `logs`).
-func (o PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput) DataSource() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequestQuery) string { return v.DataSource }).(pulumi.StringOutput)
-}
-
-// List of indexes to query.
-func (o PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput) Indexes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequestQuery) []string { return v.Indexes }).(pulumi.StringArrayOutput)
-}
-
-// The query string to filter events.
-func (o PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput) QueryString() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequestQuery) string { return v.QueryString }).(pulumi.StringOutput)
-}
-
-// Storage location for the query.
-func (o PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput) Storage() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionRequestQuery) *string { return v.Storage }).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionTime struct {
-	// A fixed time range with explicit start and end times.
-	Fixed *PowerpackV2WidgetPointPlotDefinitionTimeFixed `pulumi:"fixed"`
-	// An arbitrary live time span, such as 17 minutes or 6 hours.
-	Live *PowerpackV2WidgetPointPlotDefinitionTimeLive `pulumi:"live"`
-}
-
-// PowerpackV2WidgetPointPlotDefinitionTimeInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionTimeArgs and PowerpackV2WidgetPointPlotDefinitionTimeOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionTimeInput` via:
-//
-//	PowerpackV2WidgetPointPlotDefinitionTimeArgs{...}
-type PowerpackV2WidgetPointPlotDefinitionTimeInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetPointPlotDefinitionTimeOutput() PowerpackV2WidgetPointPlotDefinitionTimeOutput
-	ToPowerpackV2WidgetPointPlotDefinitionTimeOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionTimeOutput
-}
-
-type PowerpackV2WidgetPointPlotDefinitionTimeArgs struct {
-	// A fixed time range with explicit start and end times.
-	Fixed PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrInput `pulumi:"fixed"`
-	// An arbitrary live time span, such as 17 minutes or 6 hours.
-	Live PowerpackV2WidgetPointPlotDefinitionTimeLivePtrInput `pulumi:"live"`
-}
-
-func (PowerpackV2WidgetPointPlotDefinitionTimeArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionTime)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionTimeArgs) ToPowerpackV2WidgetPointPlotDefinitionTimeOutput() PowerpackV2WidgetPointPlotDefinitionTimeOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionTimeOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionTimeArgs) ToPowerpackV2WidgetPointPlotDefinitionTimeOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionTimeOutput)
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionTimeArgs) ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutput() PowerpackV2WidgetPointPlotDefinitionTimePtrOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionTimeArgs) ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionTimeOutput).ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetPointPlotDefinitionTimePtrInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionTimeArgs, PowerpackV2WidgetPointPlotDefinitionTimePtr and PowerpackV2WidgetPointPlotDefinitionTimePtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionTimePtrInput` via:
-//
-//	        PowerpackV2WidgetPointPlotDefinitionTimeArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetPointPlotDefinitionTimePtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutput() PowerpackV2WidgetPointPlotDefinitionTimePtrOutput
-	ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionTimePtrOutput
-}
-
-type powerpackV2WidgetPointPlotDefinitionTimePtrType PowerpackV2WidgetPointPlotDefinitionTimeArgs
-
-func PowerpackV2WidgetPointPlotDefinitionTimePtr(v *PowerpackV2WidgetPointPlotDefinitionTimeArgs) PowerpackV2WidgetPointPlotDefinitionTimePtrInput {
-	return (*powerpackV2WidgetPointPlotDefinitionTimePtrType)(v)
-}
-
-func (*powerpackV2WidgetPointPlotDefinitionTimePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetPointPlotDefinitionTime)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetPointPlotDefinitionTimePtrType) ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutput() PowerpackV2WidgetPointPlotDefinitionTimePtrOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetPointPlotDefinitionTimePtrType) ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionTimePtrOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionTimeOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetPointPlotDefinitionTimeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionTime)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionTimeOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeOutput() PowerpackV2WidgetPointPlotDefinitionTimeOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionTimeOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionTimeOutput) ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutput() PowerpackV2WidgetPointPlotDefinitionTimePtrOutput {
-	return o.ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionTimeOutput) ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetPointPlotDefinitionTime) *PowerpackV2WidgetPointPlotDefinitionTime {
-		return &v
-	}).(PowerpackV2WidgetPointPlotDefinitionTimePtrOutput)
-}
-
-// A fixed time range with explicit start and end times.
-func (o PowerpackV2WidgetPointPlotDefinitionTimeOutput) Fixed() PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionTime) *PowerpackV2WidgetPointPlotDefinitionTimeFixed {
-		return v.Fixed
-	}).(PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput)
-}
-
-// An arbitrary live time span, such as 17 minutes or 6 hours.
-func (o PowerpackV2WidgetPointPlotDefinitionTimeOutput) Live() PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionTime) *PowerpackV2WidgetPointPlotDefinitionTimeLive {
-		return v.Live
-	}).(PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionTimePtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetPointPlotDefinitionTimePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetPointPlotDefinitionTime)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionTimePtrOutput) ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutput() PowerpackV2WidgetPointPlotDefinitionTimePtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionTimePtrOutput) ToPowerpackV2WidgetPointPlotDefinitionTimePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimePtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionTimePtrOutput) Elem() PowerpackV2WidgetPointPlotDefinitionTimeOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionTime) PowerpackV2WidgetPointPlotDefinitionTime {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetPointPlotDefinitionTime
-		return ret
-	}).(PowerpackV2WidgetPointPlotDefinitionTimeOutput)
-}
-
-// A fixed time range with explicit start and end times.
-func (o PowerpackV2WidgetPointPlotDefinitionTimePtrOutput) Fixed() PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionTime) *PowerpackV2WidgetPointPlotDefinitionTimeFixed {
-		if v == nil {
-			return nil
-		}
-		return v.Fixed
-	}).(PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput)
-}
-
-// An arbitrary live time span, such as 17 minutes or 6 hours.
-func (o PowerpackV2WidgetPointPlotDefinitionTimePtrOutput) Live() PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionTime) *PowerpackV2WidgetPointPlotDefinitionTimeLive {
-		if v == nil {
-			return nil
-		}
-		return v.Live
-	}).(PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionTimeFixed struct {
-	// Start time in seconds since epoch.
-	From int `pulumi:"from"`
-	// End time in seconds since epoch.
-	To int `pulumi:"to"`
-}
-
-// PowerpackV2WidgetPointPlotDefinitionTimeFixedInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs and PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionTimeFixedInput` via:
-//
-//	PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs{...}
-type PowerpackV2WidgetPointPlotDefinitionTimeFixedInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetPointPlotDefinitionTimeFixedOutput() PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput
-	ToPowerpackV2WidgetPointPlotDefinitionTimeFixedOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput
-}
-
-type PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs struct {
-	// Start time in seconds since epoch.
-	From pulumi.IntInput `pulumi:"from"`
-	// End time in seconds since epoch.
-	To pulumi.IntInput `pulumi:"to"`
-}
-
-func (PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionTimeFixed)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs) ToPowerpackV2WidgetPointPlotDefinitionTimeFixedOutput() PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionTimeFixedOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs) ToPowerpackV2WidgetPointPlotDefinitionTimeFixedOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput)
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs) ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput() PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs) ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput).ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs, PowerpackV2WidgetPointPlotDefinitionTimeFixedPtr and PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrInput` via:
-//
-//	        PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput() PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput
-	ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput
-}
-
-type powerpackV2WidgetPointPlotDefinitionTimeFixedPtrType PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs
-
-func PowerpackV2WidgetPointPlotDefinitionTimeFixedPtr(v *PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs) PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrInput {
-	return (*powerpackV2WidgetPointPlotDefinitionTimeFixedPtrType)(v)
-}
-
-func (*powerpackV2WidgetPointPlotDefinitionTimeFixedPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetPointPlotDefinitionTimeFixed)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetPointPlotDefinitionTimeFixedPtrType) ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput() PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetPointPlotDefinitionTimeFixedPtrType) ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionTimeFixed)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeFixedOutput() PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeFixedOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput() PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput {
-	return o.ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetPointPlotDefinitionTimeFixed) *PowerpackV2WidgetPointPlotDefinitionTimeFixed {
-		return &v
-	}).(PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput)
-}
-
-// Start time in seconds since epoch.
-func (o PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput) From() pulumi.IntOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionTimeFixed) int { return v.From }).(pulumi.IntOutput)
-}
-
-// End time in seconds since epoch.
-func (o PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput) To() pulumi.IntOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionTimeFixed) int { return v.To }).(pulumi.IntOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetPointPlotDefinitionTimeFixed)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput() PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput) Elem() PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionTimeFixed) PowerpackV2WidgetPointPlotDefinitionTimeFixed {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetPointPlotDefinitionTimeFixed
-		return ret
-	}).(PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput)
-}
-
-// Start time in seconds since epoch.
-func (o PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput) From() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionTimeFixed) *int {
-		if v == nil {
-			return nil
-		}
-		return &v.From
-	}).(pulumi.IntPtrOutput)
-}
-
-// End time in seconds since epoch.
-func (o PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput) To() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionTimeFixed) *int {
-		if v == nil {
-			return nil
-		}
-		return &v.To
-	}).(pulumi.IntPtrOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionTimeLive struct {
-	// Unit of the time span. Valid values are `minute`, `hour`, `day`, `week`, `month`, `year`.
-	Unit string `pulumi:"unit"`
-	// Value of the time span.
-	Value int `pulumi:"value"`
-}
-
-// PowerpackV2WidgetPointPlotDefinitionTimeLiveInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs and PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionTimeLiveInput` via:
-//
-//	PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs{...}
-type PowerpackV2WidgetPointPlotDefinitionTimeLiveInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetPointPlotDefinitionTimeLiveOutput() PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput
-	ToPowerpackV2WidgetPointPlotDefinitionTimeLiveOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput
-}
-
-type PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs struct {
-	// Unit of the time span. Valid values are `minute`, `hour`, `day`, `week`, `month`, `year`.
-	Unit pulumi.StringInput `pulumi:"unit"`
-	// Value of the time span.
-	Value pulumi.IntInput `pulumi:"value"`
-}
-
-func (PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionTimeLive)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs) ToPowerpackV2WidgetPointPlotDefinitionTimeLiveOutput() PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionTimeLiveOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs) ToPowerpackV2WidgetPointPlotDefinitionTimeLiveOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput)
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs) ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput() PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs) ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput).ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetPointPlotDefinitionTimeLivePtrInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs, PowerpackV2WidgetPointPlotDefinitionTimeLivePtr and PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionTimeLivePtrInput` via:
-//
-//	        PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetPointPlotDefinitionTimeLivePtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput() PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput
-	ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput
-}
-
-type powerpackV2WidgetPointPlotDefinitionTimeLivePtrType PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs
-
-func PowerpackV2WidgetPointPlotDefinitionTimeLivePtr(v *PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs) PowerpackV2WidgetPointPlotDefinitionTimeLivePtrInput {
-	return (*powerpackV2WidgetPointPlotDefinitionTimeLivePtrType)(v)
-}
-
-func (*powerpackV2WidgetPointPlotDefinitionTimeLivePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetPointPlotDefinitionTimeLive)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetPointPlotDefinitionTimeLivePtrType) ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput() PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetPointPlotDefinitionTimeLivePtrType) ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionTimeLive)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeLiveOutput() PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeLiveOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput() PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput {
-	return o.ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetPointPlotDefinitionTimeLive) *PowerpackV2WidgetPointPlotDefinitionTimeLive {
-		return &v
-	}).(PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput)
-}
-
-// Unit of the time span. Valid values are `minute`, `hour`, `day`, `week`, `month`, `year`.
-func (o PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput) Unit() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionTimeLive) string { return v.Unit }).(pulumi.StringOutput)
-}
-
-// Value of the time span.
-func (o PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput) Value() pulumi.IntOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionTimeLive) int { return v.Value }).(pulumi.IntOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetPointPlotDefinitionTimeLive)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput() PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput) ToPowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput) Elem() PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionTimeLive) PowerpackV2WidgetPointPlotDefinitionTimeLive {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetPointPlotDefinitionTimeLive
-		return ret
-	}).(PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput)
-}
-
-// Unit of the time span. Valid values are `minute`, `hour`, `day`, `week`, `month`, `year`.
-func (o PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput) Unit() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionTimeLive) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Unit
-	}).(pulumi.StringPtrOutput)
-}
-
-// Value of the time span.
-func (o PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput) Value() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionTimeLive) *int {
-		if v == nil {
-			return nil
-		}
-		return &v.Value
-	}).(pulumi.IntPtrOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionYaxis struct {
-	// Set to `true` to include zero.
-	IncludeZero *bool `pulumi:"includeZero"`
-	// The label of the axis to display on the graph. Only usable on Scatterplot Widgets.
-	Label *string `pulumi:"label"`
-	// Specifies the maximum numeric value to show on the axis. Defaults to `auto`.
-	Max *string `pulumi:"max"`
-	// Specifies the minimum numeric value to show on the axis. Defaults to `auto`.
-	Min *string `pulumi:"min"`
-	// Specifies the scale type. Possible values are `linear`, `log`, `sqrt`, and `pow##` (for example `pow2` or `pow0.5`).
-	Scale *string `pulumi:"scale"`
-}
-
-// PowerpackV2WidgetPointPlotDefinitionYaxisInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionYaxisArgs and PowerpackV2WidgetPointPlotDefinitionYaxisOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionYaxisInput` via:
-//
-//	PowerpackV2WidgetPointPlotDefinitionYaxisArgs{...}
-type PowerpackV2WidgetPointPlotDefinitionYaxisInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetPointPlotDefinitionYaxisOutput() PowerpackV2WidgetPointPlotDefinitionYaxisOutput
-	ToPowerpackV2WidgetPointPlotDefinitionYaxisOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionYaxisOutput
-}
-
-type PowerpackV2WidgetPointPlotDefinitionYaxisArgs struct {
-	// Set to `true` to include zero.
-	IncludeZero pulumi.BoolPtrInput `pulumi:"includeZero"`
-	// The label of the axis to display on the graph. Only usable on Scatterplot Widgets.
-	Label pulumi.StringPtrInput `pulumi:"label"`
-	// Specifies the maximum numeric value to show on the axis. Defaults to `auto`.
-	Max pulumi.StringPtrInput `pulumi:"max"`
-	// Specifies the minimum numeric value to show on the axis. Defaults to `auto`.
-	Min pulumi.StringPtrInput `pulumi:"min"`
-	// Specifies the scale type. Possible values are `linear`, `log`, `sqrt`, and `pow##` (for example `pow2` or `pow0.5`).
-	Scale pulumi.StringPtrInput `pulumi:"scale"`
-}
-
-func (PowerpackV2WidgetPointPlotDefinitionYaxisArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionYaxis)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionYaxisArgs) ToPowerpackV2WidgetPointPlotDefinitionYaxisOutput() PowerpackV2WidgetPointPlotDefinitionYaxisOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionYaxisOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionYaxisArgs) ToPowerpackV2WidgetPointPlotDefinitionYaxisOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionYaxisOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionYaxisOutput)
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionYaxisArgs) ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput() PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetPointPlotDefinitionYaxisArgs) ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionYaxisOutput).ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetPointPlotDefinitionYaxisPtrInput is an input type that accepts PowerpackV2WidgetPointPlotDefinitionYaxisArgs, PowerpackV2WidgetPointPlotDefinitionYaxisPtr and PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetPointPlotDefinitionYaxisPtrInput` via:
-//
-//	        PowerpackV2WidgetPointPlotDefinitionYaxisArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetPointPlotDefinitionYaxisPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput() PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput
-	ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutputWithContext(context.Context) PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput
-}
-
-type powerpackV2WidgetPointPlotDefinitionYaxisPtrType PowerpackV2WidgetPointPlotDefinitionYaxisArgs
-
-func PowerpackV2WidgetPointPlotDefinitionYaxisPtr(v *PowerpackV2WidgetPointPlotDefinitionYaxisArgs) PowerpackV2WidgetPointPlotDefinitionYaxisPtrInput {
-	return (*powerpackV2WidgetPointPlotDefinitionYaxisPtrType)(v)
-}
-
-func (*powerpackV2WidgetPointPlotDefinitionYaxisPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetPointPlotDefinitionYaxis)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetPointPlotDefinitionYaxisPtrType) ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput() PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput {
-	return i.ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetPointPlotDefinitionYaxisPtrType) ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionYaxisOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetPointPlotDefinitionYaxisOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionYaxis)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionYaxisOutput) ToPowerpackV2WidgetPointPlotDefinitionYaxisOutput() PowerpackV2WidgetPointPlotDefinitionYaxisOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionYaxisOutput) ToPowerpackV2WidgetPointPlotDefinitionYaxisOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionYaxisOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionYaxisOutput) ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput() PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput {
-	return o.ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionYaxisOutput) ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetPointPlotDefinitionYaxis) *PowerpackV2WidgetPointPlotDefinitionYaxis {
-		return &v
-	}).(PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput)
-}
-
-// Set to `true` to include zero.
-func (o PowerpackV2WidgetPointPlotDefinitionYaxisOutput) IncludeZero() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionYaxis) *bool { return v.IncludeZero }).(pulumi.BoolPtrOutput)
-}
-
-// The label of the axis to display on the graph. Only usable on Scatterplot Widgets.
-func (o PowerpackV2WidgetPointPlotDefinitionYaxisOutput) Label() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionYaxis) *string { return v.Label }).(pulumi.StringPtrOutput)
-}
-
-// Specifies the maximum numeric value to show on the axis. Defaults to `auto`.
-func (o PowerpackV2WidgetPointPlotDefinitionYaxisOutput) Max() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionYaxis) *string { return v.Max }).(pulumi.StringPtrOutput)
-}
-
-// Specifies the minimum numeric value to show on the axis. Defaults to `auto`.
-func (o PowerpackV2WidgetPointPlotDefinitionYaxisOutput) Min() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionYaxis) *string { return v.Min }).(pulumi.StringPtrOutput)
-}
-
-// Specifies the scale type. Possible values are `linear`, `log`, `sqrt`, and `pow##` (for example `pow2` or `pow0.5`).
-func (o PowerpackV2WidgetPointPlotDefinitionYaxisOutput) Scale() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetPointPlotDefinitionYaxis) *string { return v.Scale }).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetPointPlotDefinitionYaxis)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput) ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput() PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput) ToPowerpackV2WidgetPointPlotDefinitionYaxisPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput) Elem() PowerpackV2WidgetPointPlotDefinitionYaxisOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionYaxis) PowerpackV2WidgetPointPlotDefinitionYaxis {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetPointPlotDefinitionYaxis
-		return ret
-	}).(PowerpackV2WidgetPointPlotDefinitionYaxisOutput)
-}
-
-// Set to `true` to include zero.
-func (o PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput) IncludeZero() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionYaxis) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.IncludeZero
-	}).(pulumi.BoolPtrOutput)
-}
-
-// The label of the axis to display on the graph. Only usable on Scatterplot Widgets.
-func (o PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput) Label() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionYaxis) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Label
-	}).(pulumi.StringPtrOutput)
-}
-
-// Specifies the maximum numeric value to show on the axis. Defaults to `auto`.
-func (o PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput) Max() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionYaxis) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Max
-	}).(pulumi.StringPtrOutput)
-}
-
-// Specifies the minimum numeric value to show on the axis. Defaults to `auto`.
-func (o PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput) Min() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionYaxis) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Min
-	}).(pulumi.StringPtrOutput)
-}
-
-// Specifies the scale type. Possible values are `linear`, `log`, `sqrt`, and `pow##` (for example `pow2` or `pow0.5`).
-func (o PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput) Scale() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetPointPlotDefinitionYaxis) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Scale
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQuery struct {
-	// Product Analytics audience filters.
-	AudienceFilters *PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters `pulumi:"audienceFilters"`
-	// Compute configuration for the Product Analytics Extended query.
-	Compute PowerpackV2WidgetProductAnalyticsExtendedQueryCompute `pulumi:"compute"`
-	// Data source for Product Analytics Extended queries. Valid values are `productAnalyticsExtended`.
-	DataSource string `pulumi:"dataSource"`
-	// Group by configuration for the Product Analytics Extended query.
-	GroupBies []PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy `pulumi:"groupBies"`
-	// Event indexes to query. Use `*` to query all indexes.
-	Indexes []string `pulumi:"indexes"`
-	// Name of the query for use in formulas.
-	Name string `pulumi:"name"`
-	// Base Product Analytics event query.
-	Query PowerpackV2WidgetProductAnalyticsExtendedQueryQuery `pulumi:"query"`
-}
-
-// PowerpackV2WidgetProductAnalyticsExtendedQueryInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryArgs and PowerpackV2WidgetProductAnalyticsExtendedQueryOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsExtendedQueryArgs{...}
-type PowerpackV2WidgetProductAnalyticsExtendedQueryInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryOutput
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryArgs struct {
-	// Product Analytics audience filters.
-	AudienceFilters PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrInput `pulumi:"audienceFilters"`
-	// Compute configuration for the Product Analytics Extended query.
-	Compute PowerpackV2WidgetProductAnalyticsExtendedQueryComputeInput `pulumi:"compute"`
-	// Data source for Product Analytics Extended queries. Valid values are `productAnalyticsExtended`.
-	DataSource pulumi.StringInput `pulumi:"dataSource"`
-	// Group by configuration for the Product Analytics Extended query.
-	GroupBies PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayInput `pulumi:"groupBies"`
-	// Event indexes to query. Use `*` to query all indexes.
-	Indexes pulumi.StringArrayInput `pulumi:"indexes"`
-	// Name of the query for use in formulas.
-	Name pulumi.StringInput `pulumi:"name"`
-	// Base Product Analytics event query.
-	Query PowerpackV2WidgetProductAnalyticsExtendedQueryQueryInput `pulumi:"query"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQuery)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryOutput)
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryOutput).ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetProductAnalyticsExtendedQueryPtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryArgs, PowerpackV2WidgetProductAnalyticsExtendedQueryPtr and PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryPtrInput` via:
-//
-//	        PowerpackV2WidgetProductAnalyticsExtendedQueryArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetProductAnalyticsExtendedQueryPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput
-}
-
-type powerpackV2WidgetProductAnalyticsExtendedQueryPtrType PowerpackV2WidgetProductAnalyticsExtendedQueryArgs
-
-func PowerpackV2WidgetProductAnalyticsExtendedQueryPtr(v *PowerpackV2WidgetProductAnalyticsExtendedQueryArgs) PowerpackV2WidgetProductAnalyticsExtendedQueryPtrInput {
-	return (*powerpackV2WidgetProductAnalyticsExtendedQueryPtrType)(v)
-}
-
-func (*powerpackV2WidgetProductAnalyticsExtendedQueryPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQuery)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetProductAnalyticsExtendedQueryPtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetProductAnalyticsExtendedQueryPtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQuery)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput {
-	return o.ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsExtendedQuery) *PowerpackV2WidgetProductAnalyticsExtendedQuery {
-		return &v
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput)
-}
-
-// Product Analytics audience filters.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryOutput) AudienceFilters() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQuery) *PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters {
-		return v.AudienceFilters
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput)
-}
-
-// Compute configuration for the Product Analytics Extended query.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryOutput) Compute() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQuery) PowerpackV2WidgetProductAnalyticsExtendedQueryCompute {
-		return v.Compute
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput)
-}
-
-// Data source for Product Analytics Extended queries. Valid values are `productAnalyticsExtended`.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryOutput) DataSource() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQuery) string { return v.DataSource }).(pulumi.StringOutput)
-}
-
-// Group by configuration for the Product Analytics Extended query.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryOutput) GroupBies() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQuery) []PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy {
-		return v.GroupBies
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput)
-}
-
-// Event indexes to query. Use `*` to query all indexes.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryOutput) Indexes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQuery) []string { return v.Indexes }).(pulumi.StringArrayOutput)
-}
-
-// Name of the query for use in formulas.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQuery) string { return v.Name }).(pulumi.StringOutput)
-}
-
-// Base Product Analytics event query.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryOutput) Query() PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQuery) PowerpackV2WidgetProductAnalyticsExtendedQueryQuery {
-		return v.Query
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQuery)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput) Elem() PowerpackV2WidgetProductAnalyticsExtendedQueryOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQuery) PowerpackV2WidgetProductAnalyticsExtendedQuery {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetProductAnalyticsExtendedQuery
-		return ret
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryOutput)
-}
-
-// Product Analytics audience filters.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput) AudienceFilters() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQuery) *PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters {
-		if v == nil {
-			return nil
-		}
-		return v.AudienceFilters
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput)
-}
-
-// Compute configuration for the Product Analytics Extended query.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput) Compute() PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQuery) *PowerpackV2WidgetProductAnalyticsExtendedQueryCompute {
-		if v == nil {
-			return nil
-		}
-		return &v.Compute
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput)
-}
-
-// Data source for Product Analytics Extended queries. Valid values are `productAnalyticsExtended`.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput) DataSource() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.DataSource
-	}).(pulumi.StringPtrOutput)
-}
-
-// Group by configuration for the Product Analytics Extended query.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput) GroupBies() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQuery) []PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy {
-		if v == nil {
-			return nil
-		}
-		return v.GroupBies
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput)
-}
-
-// Event indexes to query. Use `*` to query all indexes.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput) Indexes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQuery) []string {
-		if v == nil {
-			return nil
-		}
-		return v.Indexes
-	}).(pulumi.StringArrayOutput)
-}
-
-// Name of the query for use in formulas.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Name
-	}).(pulumi.StringPtrOutput)
-}
-
-// Base Product Analytics event query.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput) Query() PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQuery) *PowerpackV2WidgetProductAnalyticsExtendedQueryQuery {
-		if v == nil {
-			return nil
-		}
-		return &v.Query
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters struct {
-	// Product Analytics audience account subqueries.
-	Accounts []PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccount `pulumi:"accounts"`
-	// An optional filter condition applied to the audience subquery.
-	FilterCondition *string `pulumi:"filterCondition"`
-	// Product Analytics audience segment subqueries.
-	Segments []PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegment `pulumi:"segments"`
-	// Product Analytics audience user subqueries.
-	Users []PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUser `pulumi:"users"`
-}
-
-// PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs and PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs{...}
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs struct {
-	// Product Analytics audience account subqueries.
-	Accounts PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayInput `pulumi:"accounts"`
-	// An optional filter condition applied to the audience subquery.
-	FilterCondition pulumi.StringPtrInput `pulumi:"filterCondition"`
-	// Product Analytics audience segment subqueries.
-	Segments PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayInput `pulumi:"segments"`
-	// Product Analytics audience user subqueries.
-	Users PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayInput `pulumi:"users"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput)
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput).ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs, PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtr and PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrInput` via:
-//
-//	        PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput
-}
-
-type powerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrType PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs
-
-func PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtr(v *PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrInput {
-	return (*powerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrType)(v)
-}
-
-func (*powerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput {
-	return o.ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters) *PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters {
-		return &v
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput)
-}
-
-// Product Analytics audience account subqueries.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput) Accounts() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters) []PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccount {
-		return v.Accounts
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput)
-}
-
-// An optional filter condition applied to the audience subquery.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput) FilterCondition() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters) *string {
-		return v.FilterCondition
-	}).(pulumi.StringPtrOutput)
-}
-
-// Product Analytics audience segment subqueries.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput) Segments() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters) []PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegment {
-		return v.Segments
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput)
-}
-
-// Product Analytics audience user subqueries.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput) Users() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters) []PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUser {
-		return v.Users
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput) Elem() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters
-		return ret
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput)
-}
-
-// Product Analytics audience account subqueries.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput) Accounts() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters) []PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccount {
-		if v == nil {
-			return nil
-		}
-		return v.Accounts
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput)
-}
-
-// An optional filter condition applied to the audience subquery.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput) FilterCondition() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters) *string {
-		if v == nil {
-			return nil
-		}
-		return v.FilterCondition
-	}).(pulumi.StringPtrOutput)
-}
-
-// Product Analytics audience segment subqueries.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput) Segments() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters) []PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegment {
-		if v == nil {
-			return nil
-		}
-		return v.Segments
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput)
-}
-
-// Product Analytics audience user subqueries.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput) Users() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFilters) []PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUser {
-		if v == nil {
-			return nil
-		}
-		return v.Users
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccount struct {
-	// The name of the account subquery.
-	Name *string `pulumi:"name"`
-	// The query string for the account subquery.
-	Query *string `pulumi:"query"`
-}
-
-// PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArgs and PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArgs{...}
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArgs struct {
-	// The name of the account subquery.
-	Name pulumi.StringPtrInput `pulumi:"name"`
-	// The query string for the account subquery.
-	Query pulumi.StringPtrInput `pulumi:"query"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccount)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput)
-}
-
-// PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArray and PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArray{ PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArgs{...} }
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArray []PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountInput
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccount)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArray) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArray) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccount)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput {
-	return o
-}
-
-// The name of the account subquery.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccount) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-// The query string for the account subquery.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput) Query() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccount) *string { return v.Query }).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccount)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccount {
-		return vs[0].([]PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccount)[vs[1].(int)]
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegment struct {
-	// The name of the segment subquery.
-	Name *string `pulumi:"name"`
-	// The unique identifier of the segment.
-	SegmentId *string `pulumi:"segmentId"`
-}
-
-// PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArgs and PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArgs{...}
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArgs struct {
-	// The name of the segment subquery.
-	Name pulumi.StringPtrInput `pulumi:"name"`
-	// The unique identifier of the segment.
-	SegmentId pulumi.StringPtrInput `pulumi:"segmentId"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegment)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput)
-}
-
-// PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArray and PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArray{ PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArgs{...} }
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArray []PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentInput
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegment)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArray) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArray) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegment)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput {
-	return o
-}
-
-// The name of the segment subquery.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegment) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-// The unique identifier of the segment.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput) SegmentId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegment) *string {
-		return v.SegmentId
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegment)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegment {
-		return vs[0].([]PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegment)[vs[1].(int)]
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUser struct {
-	// The name of the user subquery.
-	Name *string `pulumi:"name"`
-	// The query string for the user subquery.
-	Query *string `pulumi:"query"`
-}
-
-// PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArgs and PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArgs{...}
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArgs struct {
-	// The name of the user subquery.
-	Name pulumi.StringPtrInput `pulumi:"name"`
-	// The query string for the user subquery.
-	Query pulumi.StringPtrInput `pulumi:"query"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUser)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput)
-}
-
-// PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArray and PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArray{ PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArgs{...} }
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArray []PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserInput
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUser)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArray) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArray) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUser)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput {
-	return o
-}
-
-// The name of the user subquery.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUser) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-// The query string for the user subquery.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput) Query() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUser) *string { return v.Query }).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUser)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUser {
-		return vs[0].([]PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUser)[vs[1].(int)]
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryCompute struct {
-	// Aggregation method for the Product Analytics Extended query. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-	Aggregation string `pulumi:"aggregation"`
-	// Fixed-width time bucket interval in milliseconds. Mutually exclusive with `rollup`.
-	Interval *int `pulumi:"interval"`
-	// Measurable attribute to compute.
-	Metric *string `pulumi:"metric"`
-	// Name of the compute for use in formulas.
-	Name *string `pulumi:"name"`
-	// Calendar-aligned time bucket. Mutually exclusive with `interval`.
-	Rollup *PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup `pulumi:"rollup"`
-}
-
-// PowerpackV2WidgetProductAnalyticsExtendedQueryComputeInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs and PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryComputeInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs{...}
-type PowerpackV2WidgetProductAnalyticsExtendedQueryComputeInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs struct {
-	// Aggregation method for the Product Analytics Extended query. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-	Aggregation pulumi.StringInput `pulumi:"aggregation"`
-	// Fixed-width time bucket interval in milliseconds. Mutually exclusive with `rollup`.
-	Interval pulumi.IntPtrInput `pulumi:"interval"`
-	// Measurable attribute to compute.
-	Metric pulumi.StringPtrInput `pulumi:"metric"`
-	// Name of the compute for use in formulas.
-	Name pulumi.StringPtrInput `pulumi:"name"`
-	// Calendar-aligned time bucket. Mutually exclusive with `interval`.
-	Rollup PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrInput `pulumi:"rollup"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryCompute)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput)
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput).ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs, PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtr and PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrInput` via:
-//
-//	        PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput
-}
-
-type powerpackV2WidgetProductAnalyticsExtendedQueryComputePtrType PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs
-
-func PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtr(v *PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs) PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrInput {
-	return (*powerpackV2WidgetProductAnalyticsExtendedQueryComputePtrType)(v)
-}
-
-func (*powerpackV2WidgetProductAnalyticsExtendedQueryComputePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQueryCompute)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetProductAnalyticsExtendedQueryComputePtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetProductAnalyticsExtendedQueryComputePtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryCompute)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput {
-	return o.ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsExtendedQueryCompute) *PowerpackV2WidgetProductAnalyticsExtendedQueryCompute {
-		return &v
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput)
-}
-
-// Aggregation method for the Product Analytics Extended query. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput) Aggregation() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryCompute) string { return v.Aggregation }).(pulumi.StringOutput)
-}
-
-// Fixed-width time bucket interval in milliseconds. Mutually exclusive with `rollup`.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput) Interval() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryCompute) *int { return v.Interval }).(pulumi.IntPtrOutput)
-}
-
-// Measurable attribute to compute.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput) Metric() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryCompute) *string { return v.Metric }).(pulumi.StringPtrOutput)
-}
-
-// Name of the compute for use in formulas.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryCompute) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-// Calendar-aligned time bucket. Mutually exclusive with `interval`.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput) Rollup() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryCompute) *PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup {
-		return v.Rollup
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQueryCompute)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput) Elem() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryCompute) PowerpackV2WidgetProductAnalyticsExtendedQueryCompute {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetProductAnalyticsExtendedQueryCompute
-		return ret
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput)
-}
-
-// Aggregation method for the Product Analytics Extended query. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput) Aggregation() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryCompute) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Aggregation
-	}).(pulumi.StringPtrOutput)
-}
-
-// Fixed-width time bucket interval in milliseconds. Mutually exclusive with `rollup`.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput) Interval() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryCompute) *int {
-		if v == nil {
-			return nil
-		}
-		return v.Interval
-	}).(pulumi.IntPtrOutput)
-}
-
-// Measurable attribute to compute.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput) Metric() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryCompute) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Metric
-	}).(pulumi.StringPtrOutput)
-}
-
-// Name of the compute for use in formulas.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryCompute) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Name
-	}).(pulumi.StringPtrOutput)
-}
-
-// Calendar-aligned time bucket. Mutually exclusive with `interval`.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput) Rollup() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryCompute) *PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup {
-		if v == nil {
-			return nil
-		}
-		return v.Rollup
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup struct {
-	// Alignment of the calendar interval.
-	Alignment *string `pulumi:"alignment"`
-	// Quantity of the calendar interval.
-	Quantity *int `pulumi:"quantity"`
-	// Timezone for the calendar interval.
-	Timezone *string `pulumi:"timezone"`
-	// Type of calendar interval. Valid values are `day`, `week`, `month`, `year`, `quarter`, `minute`, `hour`.
-	Type string `pulumi:"type"`
-}
-
-// PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs and PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs{...}
-type PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs struct {
-	// Alignment of the calendar interval.
-	Alignment pulumi.StringPtrInput `pulumi:"alignment"`
-	// Quantity of the calendar interval.
-	Quantity pulumi.IntPtrInput `pulumi:"quantity"`
-	// Timezone for the calendar interval.
-	Timezone pulumi.StringPtrInput `pulumi:"timezone"`
-	// Type of calendar interval. Valid values are `day`, `week`, `month`, `year`, `quarter`, `minute`, `hour`.
-	Type pulumi.StringInput `pulumi:"type"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput)
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput).ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs, PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtr and PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrInput` via:
-//
-//	        PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput
-}
-
-type powerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrType PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs
-
-func PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtr(v *PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs) PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrInput {
-	return (*powerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrType)(v)
-}
-
-func (*powerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput {
-	return o.ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup) *PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup {
-		return &v
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput)
-}
-
-// Alignment of the calendar interval.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput) Alignment() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup) *string { return v.Alignment }).(pulumi.StringPtrOutput)
-}
-
-// Quantity of the calendar interval.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput) Quantity() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup) *int { return v.Quantity }).(pulumi.IntPtrOutput)
-}
-
-// Timezone for the calendar interval.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput) Timezone() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup) *string { return v.Timezone }).(pulumi.StringPtrOutput)
-}
-
-// Type of calendar interval. Valid values are `day`, `week`, `month`, `year`, `quarter`, `minute`, `hour`.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput) Type() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup) string { return v.Type }).(pulumi.StringOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput) Elem() PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup) PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup
-		return ret
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput)
-}
-
-// Alignment of the calendar interval.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput) Alignment() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Alignment
-	}).(pulumi.StringPtrOutput)
-}
-
-// Quantity of the calendar interval.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput) Quantity() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup) *int {
-		if v == nil {
-			return nil
-		}
-		return v.Quantity
-	}).(pulumi.IntPtrOutput)
-}
-
-// Timezone for the calendar interval.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput) Timezone() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Timezone
-	}).(pulumi.StringPtrOutput)
-}
-
-// Type of calendar interval. Valid values are `day`, `week`, `month`, `year`, `quarter`, `minute`, `hour`.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput) Type() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollup) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Type
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy struct {
-	// Facet name to group by.
-	Facet string `pulumi:"facet"`
-	// Maximum number of groups to return.
-	Limit *int `pulumi:"limit"`
-	// Whether to exclude events missing the group-by facet.
-	ShouldExcludeMissing *bool `pulumi:"shouldExcludeMissing"`
-	// Options for sorting group by results.
-	Sort *PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort `pulumi:"sort"`
-}
-
-// PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArgs and PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArgs{...}
-type PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArgs struct {
-	// Facet name to group by.
-	Facet pulumi.StringInput `pulumi:"facet"`
-	// Maximum number of groups to return.
-	Limit pulumi.IntPtrInput `pulumi:"limit"`
-	// Whether to exclude events missing the group-by facet.
-	ShouldExcludeMissing pulumi.BoolPtrInput `pulumi:"shouldExcludeMissing"`
-	// Options for sorting group by results.
-	Sort PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrInput `pulumi:"sort"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput)
-}
-
-// PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArray and PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArray{ PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArgs{...} }
-type PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArray []PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByInput
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArray) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArray) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput {
-	return o
-}
-
-// Facet name to group by.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput) Facet() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy) string { return v.Facet }).(pulumi.StringOutput)
-}
-
-// Maximum number of groups to return.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput) Limit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy) *int { return v.Limit }).(pulumi.IntPtrOutput)
-}
-
-// Whether to exclude events missing the group-by facet.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput) ShouldExcludeMissing() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy) *bool { return v.ShouldExcludeMissing }).(pulumi.BoolPtrOutput)
-}
-
-// Options for sorting group by results.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput) Sort() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy) *PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort {
-		return v.Sort
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy {
-		return vs[0].([]PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBy)[vs[1].(int)]
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort struct {
-	// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-	Aggregation string `pulumi:"aggregation"`
-	// The metric used for sorting group by results.
-	Metric *string `pulumi:"metric"`
-	// Direction of sort. Valid values are `asc`, `desc`.
-	Order *string `pulumi:"order"`
-}
-
-// PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs and PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs{...}
-type PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs struct {
-	// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-	Aggregation pulumi.StringInput `pulumi:"aggregation"`
-	// The metric used for sorting group by results.
-	Metric pulumi.StringPtrInput `pulumi:"metric"`
-	// Direction of sort. Valid values are `asc`, `desc`.
-	Order pulumi.StringPtrInput `pulumi:"order"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput)
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput).ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs, PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtr and PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrInput` via:
-//
-//	        PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput
-}
-
-type powerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrType PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs
-
-func PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtr(v *PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrInput {
-	return (*powerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrType)(v)
-}
-
-func (*powerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput {
-	return o.ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort) *PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort {
-		return &v
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput)
-}
-
-// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput) Aggregation() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort) string { return v.Aggregation }).(pulumi.StringOutput)
-}
-
-// The metric used for sorting group by results.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput) Metric() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort) *string { return v.Metric }).(pulumi.StringPtrOutput)
-}
-
-// Direction of sort. Valid values are `asc`, `desc`.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput) Order() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort) *string { return v.Order }).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput) Elem() PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort) PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort
-		return ret
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput)
-}
-
-// The aggregation methods for the event platform queries. Valid values are `count`, `cardinality`, `median`, `pc75`, `pc90`, `pc95`, `pc98`, `pc99`, `sum`, `min`, `max`, `avg`.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput) Aggregation() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Aggregation
-	}).(pulumi.StringPtrOutput)
-}
-
-// The metric used for sorting group by results.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput) Metric() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Metric
-	}).(pulumi.StringPtrOutput)
-}
-
-// Direction of sort. Valid values are `asc`, `desc`.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput) Order() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySort) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Order
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryQuery struct {
-	// Data source for the Product Analytics event query. Valid values are `productAnalytics`.
-	DataSource string `pulumi:"dataSource"`
-	// Search configuration for the Product Analytics event query.
-	Search PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch `pulumi:"search"`
-}
-
-// PowerpackV2WidgetProductAnalyticsExtendedQueryQueryInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs and PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryQueryInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs{...}
-type PowerpackV2WidgetProductAnalyticsExtendedQueryQueryInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs struct {
-	// Data source for the Product Analytics event query. Valid values are `productAnalytics`.
-	DataSource pulumi.StringInput `pulumi:"dataSource"`
-	// Search configuration for the Product Analytics event query.
-	Search PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchInput `pulumi:"search"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryQuery)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput)
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput).ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs, PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtr and PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrInput` via:
-//
-//	        PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput
-}
-
-type powerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrType PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs
-
-func PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtr(v *PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs) PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrInput {
-	return (*powerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrType)(v)
-}
-
-func (*powerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQueryQuery)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryQuery)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput {
-	return o.ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsExtendedQueryQuery) *PowerpackV2WidgetProductAnalyticsExtendedQueryQuery {
-		return &v
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput)
-}
-
-// Data source for the Product Analytics event query. Valid values are `productAnalytics`.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput) DataSource() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryQuery) string { return v.DataSource }).(pulumi.StringOutput)
-}
-
-// Search configuration for the Product Analytics event query.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput) Search() PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryQuery) PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch {
-		return v.Search
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQueryQuery)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput) Elem() PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryQuery) PowerpackV2WidgetProductAnalyticsExtendedQueryQuery {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetProductAnalyticsExtendedQueryQuery
-		return ret
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput)
-}
-
-// Data source for the Product Analytics event query. Valid values are `productAnalytics`.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput) DataSource() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryQuery) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.DataSource
-	}).(pulumi.StringPtrOutput)
-}
-
-// Search configuration for the Product Analytics event query.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput) Search() PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryQuery) *PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch {
-		if v == nil {
-			return nil
-		}
-		return &v.Search
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch struct {
-	// Product Analytics event search query used to filter views or actions.
-	Query string `pulumi:"query"`
-}
-
-// PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs and PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs{...}
-type PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs struct {
-	// Product Analytics event search query used to filter views or actions.
-	Query pulumi.StringInput `pulumi:"query"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput)
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput).ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs, PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtr and PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrInput` via:
-//
-//	        PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput
-	ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput
-}
-
-type powerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrType PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs
-
-func PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtr(v *PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs) PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrInput {
-	return (*powerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrType)(v)
-}
-
-func (*powerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrType) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput {
-	return o.ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch) *PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch {
-		return &v
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput)
-}
-
-// Product Analytics event search query used to filter views or actions.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput) Query() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch) string { return v.Query }).(pulumi.StringOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput() PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput) ToPowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput) Elem() PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch) PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch
-		return ret
-	}).(PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput)
-}
-
-// Product Analytics event search query used to filter views or actions.
-func (o PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput) Query() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearch) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Query
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinition struct {
-	// The description of the widget.
-	Description *string `pulumi:"description"`
-	// Display mode for grouped funnel results. Valid values are `stacked`, `sideBySide`.
-	GroupedDisplay *string `pulumi:"groupedDisplay"`
-	// Hide any portion of the widget's timeframe that is incomplete due to cost data not being available.
-	HideIncompleteCostData *bool `pulumi:"hideIncompleteCostData"`
-	// The timeframe to use when displaying the widget. Valid values are `1m`, `5m`, `10m`, `15m`, `30m`, `1h`, `4h`, `1d`, `2d`, `1w`, `1mo`, `3mo`, `6mo`, `weekToDate`, `monthToDate`, `1y`, `alert`.
-	LiveSpan *string `pulumi:"liveSpan"`
-	// User journey funnel requests.
-	Requests []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest `pulumi:"requests"`
-	// A nested block used to specify a time span for the widget. Use this or `liveSpan`, not both.
-	Time *PowerpackV2WidgetProductAnalyticsFunnelDefinitionTime `pulumi:"time"`
-	// The title of the widget.
-	Title *string `pulumi:"title"`
-	// The alignment of the widget's title. Valid values are `center`, `left`, `right`.
-	TitleAlign *string `pulumi:"titleAlign"`
-	// The size of the widget's title (defaults to 16).
-	TitleSize *string `pulumi:"titleSize"`
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs{...}
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs struct {
-	// The description of the widget.
-	Description pulumi.StringPtrInput `pulumi:"description"`
-	// Display mode for grouped funnel results. Valid values are `stacked`, `sideBySide`.
-	GroupedDisplay pulumi.StringPtrInput `pulumi:"groupedDisplay"`
-	// Hide any portion of the widget's timeframe that is incomplete due to cost data not being available.
-	HideIncompleteCostData pulumi.BoolPtrInput `pulumi:"hideIncompleteCostData"`
-	// The timeframe to use when displaying the widget. Valid values are `1m`, `5m`, `10m`, `15m`, `30m`, `1h`, `4h`, `1d`, `2d`, `1w`, `1mo`, `3mo`, `6mo`, `weekToDate`, `monthToDate`, `1y`, `alert`.
-	LiveSpan pulumi.StringPtrInput `pulumi:"liveSpan"`
-	// User journey funnel requests.
-	Requests PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayInput `pulumi:"requests"`
-	// A nested block used to specify a time span for the widget. Use this or `liveSpan`, not both.
-	Time PowerpackV2WidgetProductAnalyticsFunnelDefinitionTimePtrInput `pulumi:"time"`
-	// The title of the widget.
-	Title pulumi.StringPtrInput `pulumi:"title"`
-	// The alignment of the widget's title. Valid values are `center`, `left`, `right`.
-	TitleAlign pulumi.StringPtrInput `pulumi:"titleAlign"`
-	// The size of the widget's title (defaults to 16).
-	TitleSize pulumi.StringPtrInput `pulumi:"titleSize"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinition)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput)
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput).ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs, PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtr and PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrInput` via:
-//
-//	        PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput
-}
-
-type powerpackV2WidgetProductAnalyticsFunnelDefinitionPtrType PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs
-
-func PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtr(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs) PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrInput {
-	return (*powerpackV2WidgetProductAnalyticsFunnelDefinitionPtrType)(v)
-}
-
-func (*powerpackV2WidgetProductAnalyticsFunnelDefinitionPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinition)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionPtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionPtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinition)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput {
-	return o.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsFunnelDefinition) *PowerpackV2WidgetProductAnalyticsFunnelDefinition {
-		return &v
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput)
-}
-
-// The description of the widget.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinition) *string { return v.Description }).(pulumi.StringPtrOutput)
-}
-
-// Display mode for grouped funnel results. Valid values are `stacked`, `sideBySide`.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) GroupedDisplay() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinition) *string { return v.GroupedDisplay }).(pulumi.StringPtrOutput)
-}
-
-// Hide any portion of the widget's timeframe that is incomplete due to cost data not being available.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) HideIncompleteCostData() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinition) *bool { return v.HideIncompleteCostData }).(pulumi.BoolPtrOutput)
-}
-
-// The timeframe to use when displaying the widget. Valid values are `1m`, `5m`, `10m`, `15m`, `30m`, `1h`, `4h`, `1d`, `2d`, `1w`, `1mo`, `3mo`, `6mo`, `weekToDate`, `monthToDate`, `1y`, `alert`.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) LiveSpan() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinition) *string { return v.LiveSpan }).(pulumi.StringPtrOutput)
-}
-
-// User journey funnel requests.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) Requests() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinition) []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest {
-		return v.Requests
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput)
-}
-
-// A nested block used to specify a time span for the widget. Use this or `liveSpan`, not both.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) Time() PowerpackV2WidgetProductAnalyticsFunnelDefinitionTimePtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinition) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionTime {
-		return v.Time
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionTimePtrOutput)
-}
-
-// The title of the widget.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) Title() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinition) *string { return v.Title }).(pulumi.StringPtrOutput)
-}
-
-// The alignment of the widget's title. Valid values are `center`, `left`, `right`.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) TitleAlign() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinition) *string { return v.TitleAlign }).(pulumi.StringPtrOutput)
-}
-
-// The size of the widget's title (defaults to 16).
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput) TitleSize() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinition) *string { return v.TitleSize }).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinition)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput) Elem() PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinition) PowerpackV2WidgetProductAnalyticsFunnelDefinition {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetProductAnalyticsFunnelDefinition
-		return ret
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput)
-}
-
-// The description of the widget.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinition) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Description
-	}).(pulumi.StringPtrOutput)
-}
-
-// Display mode for grouped funnel results. Valid values are `stacked`, `sideBySide`.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput) GroupedDisplay() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinition) *string {
-		if v == nil {
-			return nil
-		}
-		return v.GroupedDisplay
-	}).(pulumi.StringPtrOutput)
-}
-
-// Hide any portion of the widget's timeframe that is incomplete due to cost data not being available.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput) HideIncompleteCostData() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinition) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.HideIncompleteCostData
-	}).(pulumi.BoolPtrOutput)
-}
-
-// The timeframe to use when displaying the widget. Valid values are `1m`, `5m`, `10m`, `15m`, `30m`, `1h`, `4h`, `1d`, `2d`, `1w`, `1mo`, `3mo`, `6mo`, `weekToDate`, `monthToDate`, `1y`, `alert`.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput) LiveSpan() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinition) *string {
-		if v == nil {
-			return nil
-		}
-		return v.LiveSpan
-	}).(pulumi.StringPtrOutput)
-}
-
-// User journey funnel requests.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput) Requests() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinition) []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest {
-		if v == nil {
-			return nil
-		}
-		return v.Requests
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput)
-}
-
-// A nested block used to specify a time span for the widget. Use this or `liveSpan`, not both.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput) Time() PowerpackV2WidgetProductAnalyticsFunnelDefinitionTimePtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinition) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionTime {
-		if v == nil {
-			return nil
-		}
-		return v.Time
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionTimePtrOutput)
-}
-
-// The title of the widget.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput) Title() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinition) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Title
-	}).(pulumi.StringPtrOutput)
-}
-
-// The alignment of the widget's title. Valid values are `center`, `left`, `right`.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput) TitleAlign() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinition) *string {
-		if v == nil {
-			return nil
-		}
-		return v.TitleAlign
-	}).(pulumi.StringPtrOutput)
-}
-
-// The size of the widget's title (defaults to 16).
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput) TitleSize() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinition) *string {
-		if v == nil {
-			return nil
-		}
-		return v.TitleSize
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest struct {
-	// Segments to compare in the funnel.
-	ComparisonSegments []string `pulumi:"comparisonSegments"`
-	// Comparison time configuration for the funnel.
-	ComparisonTime *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime `pulumi:"comparisonTime"`
-	// User journey query displayed by the funnel.
-	Query PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuery `pulumi:"query"`
-	// Request type for the Product Analytics funnel. Valid values are `userJourneyFunnel`.
-	RequestType string `pulumi:"requestType"`
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArgs{...}
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArgs struct {
-	// Segments to compare in the funnel.
-	ComparisonSegments pulumi.StringArrayInput `pulumi:"comparisonSegments"`
-	// Comparison time configuration for the funnel.
-	ComparisonTime PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrInput `pulumi:"comparisonTime"`
-	// User journey query displayed by the funnel.
-	Query PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryInput `pulumi:"query"`
-	// Request type for the Product Analytics funnel. Valid values are `userJourneyFunnel`.
-	RequestType pulumi.StringInput `pulumi:"requestType"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput)
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArray and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArray{ PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArgs{...} }
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArray []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestInput
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArray) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArray) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput {
-	return o
-}
-
-// Segments to compare in the funnel.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput) ComparisonSegments() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest) []string { return v.ComparisonSegments }).(pulumi.StringArrayOutput)
-}
-
-// Comparison time configuration for the funnel.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput) ComparisonTime() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime {
-		return v.ComparisonTime
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput)
-}
-
-// User journey query displayed by the funnel.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput) Query() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuery {
-		return v.Query
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput)
-}
-
-// Request type for the Product Analytics funnel. Valid values are `userJourneyFunnel`.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput) RequestType() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest) string { return v.RequestType }).(pulumi.StringOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest {
-		return vs[0].([]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequest)[vs[1].(int)]
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime struct {
-	// Custom comparison timeframe.
-	CustomTimeframe *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe `pulumi:"customTimeframe"`
-	// Type of comparison duration. Valid values are `previousTimeframe`, `customTimeframe`, `previousDay`, `previousWeek`, `previousMonth`.
-	Type string `pulumi:"type"`
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs{...}
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs struct {
-	// Custom comparison timeframe.
-	CustomTimeframe PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrInput `pulumi:"customTimeframe"`
-	// Type of comparison duration. Valid values are `previousTimeframe`, `customTimeframe`, `previousDay`, `previousWeek`, `previousMonth`.
-	Type pulumi.StringInput `pulumi:"type"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput)
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput).ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs, PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtr and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrInput` via:
-//
-//	        PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput
-}
-
-type powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrType PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs
-
-func PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtr(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrInput {
-	return (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrType)(v)
-}
-
-func (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput {
-	return o.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime {
-		return &v
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput)
-}
-
-// Custom comparison timeframe.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput) CustomTimeframe() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe {
-		return v.CustomTimeframe
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput)
-}
-
-// Type of comparison duration. Valid values are `previousTimeframe`, `customTimeframe`, `previousDay`, `previousWeek`, `previousMonth`.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput) Type() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime) string { return v.Type }).(pulumi.StringOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput) Elem() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime
-		return ret
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput)
-}
-
-// Custom comparison timeframe.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput) CustomTimeframe() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe {
-		if v == nil {
-			return nil
-		}
-		return v.CustomTimeframe
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput)
-}
-
-// Type of comparison duration. Valid values are `previousTimeframe`, `customTimeframe`, `previousDay`, `previousWeek`, `previousMonth`.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput) Type() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTime) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Type
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe struct {
-	// Start of the custom comparison timeframe.
-	From float64 `pulumi:"from"`
-	// End of the custom comparison timeframe.
-	To float64 `pulumi:"to"`
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs{...}
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs struct {
-	// Start of the custom comparison timeframe.
-	From pulumi.Float64Input `pulumi:"from"`
-	// End of the custom comparison timeframe.
-	To pulumi.Float64Input `pulumi:"to"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput)
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput).ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs, PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtr and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrInput` via:
-//
-//	        PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput
-}
-
-type powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrType PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs
-
-func PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtr(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrInput {
-	return (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrType)(v)
-}
-
-func (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput {
-	return o.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe {
-		return &v
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput)
-}
-
-// Start of the custom comparison timeframe.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput) From() pulumi.Float64Output {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe) float64 {
-		return v.From
-	}).(pulumi.Float64Output)
-}
-
-// End of the custom comparison timeframe.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput) To() pulumi.Float64Output {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe) float64 {
-		return v.To
-	}).(pulumi.Float64Output)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput) Elem() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe
-		return ret
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput)
-}
-
-// Start of the custom comparison timeframe.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput) From() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe) *float64 {
-		if v == nil {
-			return nil
-		}
-		return &v.From
-	}).(pulumi.Float64PtrOutput)
-}
-
-// End of the custom comparison timeframe.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput) To() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframe) *float64 {
-		if v == nil {
-			return nil
-		}
-		return &v.To
-	}).(pulumi.Float64PtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuery struct {
-	// Compute configuration for the user journey funnel.
-	Compute *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute `pulumi:"compute"`
-	// Data source for Product Analytics funnel queries. Valid values are `productAnalyticsJourney`.
-	DataSource string `pulumi:"dataSource"`
-	// Group by configuration for the user journey funnel.
-	GroupBies []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy `pulumi:"groupBies"`
-	// User journey search configuration.
-	Search PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearch `pulumi:"search"`
-	// Subquery identifier.
-	SubqueryId *string `pulumi:"subqueryId"`
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryArgs{...}
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryArgs struct {
-	// Compute configuration for the user journey funnel.
-	Compute PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrInput `pulumi:"compute"`
-	// Data source for Product Analytics funnel queries. Valid values are `productAnalyticsJourney`.
-	DataSource pulumi.StringInput `pulumi:"dataSource"`
-	// Group by configuration for the user journey funnel.
-	GroupBies PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayInput `pulumi:"groupBies"`
-	// User journey search configuration.
-	Search PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchInput `pulumi:"search"`
-	// Subquery identifier.
-	SubqueryId pulumi.StringPtrInput `pulumi:"subqueryId"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuery)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuery)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput {
-	return o
-}
-
-// Compute configuration for the user journey funnel.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput) Compute() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuery) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute {
-		return v.Compute
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput)
-}
-
-// Data source for Product Analytics funnel queries. Valid values are `productAnalyticsJourney`.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput) DataSource() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuery) string { return v.DataSource }).(pulumi.StringOutput)
-}
-
-// Group by configuration for the user journey funnel.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput) GroupBies() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuery) []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy {
-		return v.GroupBies
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput)
-}
-
-// User journey search configuration.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput) Search() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuery) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearch {
-		return v.Search
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuerySearchOutput)
-}
-
-// Subquery identifier.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput) SubqueryId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQuery) *string { return v.SubqueryId }).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute struct {
-	// Aggregation type for the user journey funnel computation. Valid values are `cardinality`, `count`.
-	Aggregation string `pulumi:"aggregation"`
-	// Metric for the user journey funnel computation. Valid values are `__dd.conversion`, `__dd.conversion_rate`.
-	Metric string `pulumi:"metric"`
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs{...}
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs struct {
-	// Aggregation type for the user journey funnel computation. Valid values are `cardinality`, `count`.
-	Aggregation pulumi.StringInput `pulumi:"aggregation"`
-	// Metric for the user journey funnel computation. Valid values are `__dd.conversion`, `__dd.conversion_rate`.
-	Metric pulumi.StringInput `pulumi:"metric"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput)
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput).ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutputWithContext(ctx)
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs, PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtr and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrInput` via:
-//
-//	        PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs{...}
-//
-//	or:
-//
-//	        nil
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput
-}
-
-type powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrType PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs
-
-func PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtr(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrInput {
-	return (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrType)(v)
-}
-
-func (*powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute)(nil)).Elem()
-}
-
-func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutputWithContext(context.Background())
-}
-
-func (i *powerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrType) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput {
-	return o.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutputWithContext(context.Background())
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute {
-		return &v
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput)
-}
-
-// Aggregation type for the user journey funnel computation. Valid values are `cardinality`, `count`.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput) Aggregation() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute) string {
-		return v.Aggregation
-	}).(pulumi.StringOutput)
-}
-
-// Metric for the user journey funnel computation. Valid values are `__dd.conversion`, `__dd.conversion_rate`.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput) Metric() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute) string { return v.Metric }).(pulumi.StringOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput) Elem() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute {
-		if v != nil {
-			return *v
-		}
-		var ret PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute
-		return ret
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput)
-}
-
-// Aggregation type for the user journey funnel computation. Valid values are `cardinality`, `count`.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput) Aggregation() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Aggregation
-	}).(pulumi.StringPtrOutput)
-}
-
-// Metric for the user journey funnel computation. Valid values are `__dd.conversion`, `__dd.conversion_rate`.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput) Metric() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryCompute) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Metric
-	}).(pulumi.StringPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy struct {
-	// Facet to group the user journey funnel by.
-	Facet string `pulumi:"facet"`
-	// Maximum number of groups.
-	Limit *int `pulumi:"limit"`
-	// Whether to exclude missing values.
-	ShouldExcludeMissing *bool `pulumi:"shouldExcludeMissing"`
-	// Sort configuration for the funnel groups.
-	Sort *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySort `pulumi:"sort"`
-	// Journey target to group.
-	Target *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget `pulumi:"target"`
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArgs and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArgs{...}
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArgs struct {
-	// Facet to group the user journey funnel by.
-	Facet pulumi.StringInput `pulumi:"facet"`
-	// Maximum number of groups.
-	Limit pulumi.IntPtrInput `pulumi:"limit"`
-	// Whether to exclude missing values.
-	ShouldExcludeMissing pulumi.BoolPtrInput `pulumi:"shouldExcludeMissing"`
-	// Sort configuration for the funnel groups.
-	Sort PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrInput `pulumi:"sort"`
-	// Journey target to group.
-	Target PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrInput `pulumi:"target"`
-}
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArgs) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput)
-}
-
-// PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayInput is an input type that accepts PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArray and PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput values.
-// You can construct a concrete instance of `PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayInput` via:
-//
-//	PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArray{ PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArgs{...} }
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayInput interface {
-	pulumi.Input
-
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput
-	ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutputWithContext(context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArray []PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByInput
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy)(nil)).Elem()
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArray) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput {
-	return i.ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutputWithContext(context.Background())
-}
-
-func (i PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArray) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput {
-	return o
-}
-
-// Facet to group the user journey funnel by.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput) Facet() pulumi.StringOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy) string { return v.Facet }).(pulumi.StringOutput)
-}
-
-// Maximum number of groups.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput) Limit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy) *int { return v.Limit }).(pulumi.IntPtrOutput)
-}
-
-// Whether to exclude missing values.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput) ShouldExcludeMissing() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy) *bool {
-		return v.ShouldExcludeMissing
-	}).(pulumi.BoolPtrOutput)
-}
-
-// Sort configuration for the funnel groups.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput) Sort() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySort {
-		return v.Sort
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBySortPtrOutput)
-}
-
-// Journey target to group.
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput) Target() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput {
-	return o.ApplyT(func(v PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy) *PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTarget {
-		return v.Target
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByTargetPtrOutput)
-}
-
-type PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput struct{ *pulumi.OutputState }
-
-func (PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy)(nil)).Elem()
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput() PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput) ToPowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutputWithContext(ctx context.Context) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput {
-	return o
-}
-
-func (o PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput) Index(i pulumi.IntInput) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy {
-		return vs[0].([]PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupBy)[vs[1].(int)]
-	}).(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput)
-}
-
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSampleInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSampleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitInput)(nil)).Elem(), ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitArgs{})
@@ -87487,6 +86989,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceHttpServerArrayInput)(nil)).Elem(), ObservabilityPipelineConfigSourceHttpServerArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceHttpServerTlsInput)(nil)).Elem(), ObservabilityPipelineConfigSourceHttpServerTlsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceHttpServerTlsPtrInput)(nil)).Elem(), ObservabilityPipelineConfigSourceHttpServerTlsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityInput)(nil)).Elem(), ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrInput)(nil)).Elem(), ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistInput)(nil)).Elem(), ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrInput)(nil)).Elem(), ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleInput)(nil)).Elem(), ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayInput)(nil)).Elem(), ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceHttpServerValidTokenInput)(nil)).Elem(), ObservabilityPipelineConfigSourceHttpServerValidTokenArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceHttpServerValidTokenArrayInput)(nil)).Elem(), ObservabilityPipelineConfigSourceHttpServerValidTokenArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceHttpServerValidTokenFieldToAddInput)(nil)).Elem(), ObservabilityPipelineConfigSourceHttpServerValidTokenFieldToAddArgs{})
@@ -87509,6 +87017,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceOpentelemetryPtrInput)(nil)).Elem(), ObservabilityPipelineConfigSourceOpentelemetryArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceOpentelemetryTlsInput)(nil)).Elem(), ObservabilityPipelineConfigSourceOpentelemetryTlsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceOpentelemetryTlsPtrInput)(nil)).Elem(), ObservabilityPipelineConfigSourceOpentelemetryTlsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityInput)(nil)).Elem(), ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrInput)(nil)).Elem(), ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistInput)(nil)).Elem(), ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrInput)(nil)).Elem(), ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleInput)(nil)).Elem(), ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayInput)(nil)).Elem(), ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourcePrometheusRemoteWriteInput)(nil)).Elem(), ObservabilityPipelineConfigSourcePrometheusRemoteWriteArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourcePrometheusRemoteWritePtrInput)(nil)).Elem(), ObservabilityPipelineConfigSourcePrometheusRemoteWriteArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourcePrometheusRemoteWriteTlsInput)(nil)).Elem(), ObservabilityPipelineConfigSourcePrometheusRemoteWriteTlsArgs{})
@@ -87532,6 +87046,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkHecArrayInput)(nil)).Elem(), ObservabilityPipelineConfigSourceSplunkHecArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkHecTlsInput)(nil)).Elem(), ObservabilityPipelineConfigSourceSplunkHecTlsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkHecTlsPtrInput)(nil)).Elem(), ObservabilityPipelineConfigSourceSplunkHecTlsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityInput)(nil)).Elem(), ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrInput)(nil)).Elem(), ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistInput)(nil)).Elem(), ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrInput)(nil)).Elem(), ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleInput)(nil)).Elem(), ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayInput)(nil)).Elem(), ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkHecValidTokenInput)(nil)).Elem(), ObservabilityPipelineConfigSourceSplunkHecValidTokenArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkHecValidTokenArrayInput)(nil)).Elem(), ObservabilityPipelineConfigSourceSplunkHecValidTokenArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkHecValidTokenFieldToAddInput)(nil)).Elem(), ObservabilityPipelineConfigSourceSplunkHecValidTokenFieldToAddArgs{})
@@ -87540,6 +87060,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkTcpArrayInput)(nil)).Elem(), ObservabilityPipelineConfigSourceSplunkTcpArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkTcpTlsInput)(nil)).Elem(), ObservabilityPipelineConfigSourceSplunkTcpTlsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkTcpTlsPtrInput)(nil)).Elem(), ObservabilityPipelineConfigSourceSplunkTcpTlsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityInput)(nil)).Elem(), ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrInput)(nil)).Elem(), ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistInput)(nil)).Elem(), ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrInput)(nil)).Elem(), ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleInput)(nil)).Elem(), ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayInput)(nil)).Elem(), ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceSumoLogicInput)(nil)).Elem(), ObservabilityPipelineConfigSourceSumoLogicArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceSumoLogicArrayInput)(nil)).Elem(), ObservabilityPipelineConfigSourceSumoLogicArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityPipelineConfigSourceSyslogNgInput)(nil)).Elem(), ObservabilityPipelineConfigSourceSyslogNgArgs{})
@@ -88355,69 +87881,44 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetMetricQueryPtrInput)(nil)).Elem(), PowerpackV2WidgetMetricQueryArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetNoteDefinitionInput)(nil)).Elem(), PowerpackV2WidgetNoteDefinitionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetNoteDefinitionPtrInput)(nil)).Elem(), PowerpackV2WidgetNoteDefinitionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetNoteDefinitionTimeInput)(nil)).Elem(), PowerpackV2WidgetNoteDefinitionTimeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetNoteDefinitionTimePtrInput)(nil)).Elem(), PowerpackV2WidgetNoteDefinitionTimeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetNoteDefinitionTimeFixedInput)(nil)).Elem(), PowerpackV2WidgetNoteDefinitionTimeFixedArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetNoteDefinitionTimeFixedPtrInput)(nil)).Elem(), PowerpackV2WidgetNoteDefinitionTimeFixedArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetNoteDefinitionTimeLiveInput)(nil)).Elem(), PowerpackV2WidgetNoteDefinitionTimeLiveArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetNoteDefinitionTimeLivePtrInput)(nil)).Elem(), PowerpackV2WidgetNoteDefinitionTimeLiveArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionPtrInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionCustomLinkInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionCustomLinkArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionCustomLinkArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionLegendInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionLegendArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionLegendPtrInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionLegendArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionMarkerInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionMarkerArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionMarkerArrayInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionMarkerArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequestInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionRequestArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequestArrayInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionRequestArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequestProjectionInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionRequestProjectionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionRequestQueryInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionRequestQueryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionTimeInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionTimeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionTimePtrInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionTimeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionTimeFixedInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionTimeFixedArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionTimeLiveInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionTimeLivePtrInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionTimeLiveArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionYaxisInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionYaxisArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetPointPlotDefinitionYaxisPtrInput)(nil)).Elem(), PowerpackV2WidgetPointPlotDefinitionYaxisArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryPtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryComputeInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryComputeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryQueryInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryQueryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayInput)(nil)).Elem(), PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArray{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsPtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorRenameMetricTagsTagArrayOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSampleOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSamplePtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerPtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleArrayOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleKeywordOptionsPtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchHashPtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchPartialRedactPtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleOnMatchRedactPtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternCustomPtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRulePatternLibraryPtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludeOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeExcludePtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludeOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSensitiveDataScannerRuleScopeIncludePtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionPtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideArrayOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideFieldArrayOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSpikeProtectionMinimalThresholdOverrideMinimalThresholdOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayPtrOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorSplitArrayArrayArrayOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigProcessorGroupProcessorTagCardinalityLimitOutput{})
@@ -88474,6 +87975,12 @@ func init() {
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceHttpServerArrayOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceHttpServerTlsOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceHttpServerTlsPtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityPtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistPtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceHttpServerTlsClientIdentityAllowlistRuleArrayOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceHttpServerValidTokenOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceHttpServerValidTokenArrayOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceHttpServerValidTokenFieldToAddOutput{})
@@ -88496,6 +88003,12 @@ func init() {
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceOpentelemetryPtrOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceOpentelemetryTlsOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceOpentelemetryTlsPtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityPtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistPtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceOpentelemetryTlsClientIdentityAllowlistRuleArrayOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourcePrometheusRemoteWriteOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourcePrometheusRemoteWritePtrOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourcePrometheusRemoteWriteTlsOutput{})
@@ -88519,6 +88032,12 @@ func init() {
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceSplunkHecArrayOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceSplunkHecTlsOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceSplunkHecTlsPtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityPtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistPtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceSplunkHecTlsClientIdentityAllowlistRuleArrayOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceSplunkHecValidTokenOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceSplunkHecValidTokenArrayOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceSplunkHecValidTokenFieldToAddOutput{})
@@ -88527,6 +88046,12 @@ func init() {
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceSplunkTcpArrayOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceSplunkTcpTlsOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceSplunkTcpTlsPtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityPtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistPtrOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleOutput{})
+	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceSplunkTcpTlsClientIdentityAllowlistRuleArrayOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceSumoLogicOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceSumoLogicArrayOutput{})
 	pulumi.RegisterOutputType(ObservabilityPipelineConfigSourceSyslogNgOutput{})
@@ -89342,67 +88867,4 @@ func init() {
 	pulumi.RegisterOutputType(PowerpackV2WidgetMetricQueryPtrOutput{})
 	pulumi.RegisterOutputType(PowerpackV2WidgetNoteDefinitionOutput{})
 	pulumi.RegisterOutputType(PowerpackV2WidgetNoteDefinitionPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetNoteDefinitionTimeOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetNoteDefinitionTimePtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetNoteDefinitionTimeFixedOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetNoteDefinitionTimeFixedPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetNoteDefinitionTimeLiveOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetNoteDefinitionTimeLivePtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionCustomLinkOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionCustomLinkArrayOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionLegendOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionLegendPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionMarkerOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionMarkerArrayOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionRequestOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionRequestArrayOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionRequestProjectionOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionRequestProjectionDimensionArrayOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionRequestQueryOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionTimeOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionTimePtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionTimeFixedOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionTimeFixedPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionTimeLiveOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionTimeLivePtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionYaxisOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetPointPlotDefinitionYaxisPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersAccountArrayOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersSegmentArrayOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryAudienceFiltersUserArrayOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryComputePtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryComputeRollupPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupByArrayOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryGroupBySortPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryQueryOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryQueryPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsExtendedQueryQuerySearchPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionPtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestArrayOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimePtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframeOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestComparisonTimeCustomTimeframePtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputeOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryComputePtrOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByOutput{})
-	pulumi.RegisterOutputType(PowerpackV2WidgetProductAnalyticsFunnelDefinitionRequestQueryGroupByArrayOutput{})
 }
