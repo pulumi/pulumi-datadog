@@ -132,9 +132,9 @@ def get_status_page_components(name: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         page_id=pulumi.get(__ret__, 'page_id'),
         type=pulumi.get(__ret__, 'type'))
-def get_status_page_components_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_status_page_components_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                                       page_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                      type: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetStatusPageComponentsResult]:
     """
     Use this data source to list the components and groups of a Datadog status page, for discovery or import. An empty result is not an error.

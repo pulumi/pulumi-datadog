@@ -140,8 +140,8 @@ def get_org_group_policy_overrides(org_group_id: Optional[_builtins.str] = None,
         overrides=pulumi.get(__ret__, 'overrides'),
         policy_id=pulumi.get(__ret__, 'policy_id'))
 def get_org_group_policy_overrides_output(org_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                          org_uuid: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          policy_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                          org_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                                          policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrgGroupPolicyOverridesResult]:
     """
     Use this data source to retrieve org group policy overrides. Supports filtering by policy ID (server-side) and organization UUID (client-side).

@@ -100,7 +100,7 @@ def get_status_pages(name: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
         status_pages=pulumi.get(__ret__, 'status_pages'))
-def get_status_pages_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_status_pages_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetStatusPagesResult]:
     """
     Use this data source to list existing Datadog status pages, for discovery or import. An empty result is not an error.

@@ -164,8 +164,8 @@ def get_cost_budget(budget_lines: Optional[Sequence[Union['GetCostBudgetBudgetLi
         name=pulumi.get(__ret__, 'name'),
         start_month=pulumi.get(__ret__, 'start_month'),
         total_amount=pulumi.get(__ret__, 'total_amount'))
-def get_cost_budget_output(budget_lines: pulumi.Input[Optional[Optional[Sequence[Union['GetCostBudgetBudgetLineArgs', 'GetCostBudgetBudgetLineArgsDict', 'outputs.GetCostBudgetBudgetLineResult']]]]] = None,
-                           entries: pulumi.Input[Optional[Optional[Sequence[Union['GetCostBudgetEntryArgs', 'GetCostBudgetEntryArgsDict', 'outputs.GetCostBudgetEntryResult']]]]] = None,
+def get_cost_budget_output(budget_lines: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCostBudgetBudgetLineArgs', 'GetCostBudgetBudgetLineArgsDict', 'outputs.GetCostBudgetBudgetLineResult']]]]] = None,
+                           entries: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCostBudgetEntryArgs', 'GetCostBudgetEntryArgsDict', 'outputs.GetCostBudgetEntryResult']]]]] = None,
                            id: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCostBudgetResult]:
     """

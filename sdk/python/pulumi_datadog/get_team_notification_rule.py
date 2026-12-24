@@ -186,12 +186,12 @@ def get_team_notification_rule(email: Optional[Union['GetTeamNotificationRuleEma
         servicenow=pulumi.get(__ret__, 'servicenow'),
         slack=pulumi.get(__ret__, 'slack'),
         team_id=pulumi.get(__ret__, 'team_id'))
-def get_team_notification_rule_output(email: pulumi.Input[Optional[Optional[Union['GetTeamNotificationRuleEmailArgs', 'GetTeamNotificationRuleEmailArgsDict', 'outputs.GetTeamNotificationRuleEmailResult']]]] = None,
-                                      ms_teams: pulumi.Input[Optional[Optional[Union['GetTeamNotificationRuleMsTeamsArgs', 'GetTeamNotificationRuleMsTeamsArgsDict', 'outputs.GetTeamNotificationRuleMsTeamsResult']]]] = None,
-                                      pagerduty: pulumi.Input[Optional[Optional[Union['GetTeamNotificationRulePagerdutyArgs', 'GetTeamNotificationRulePagerdutyArgsDict', 'outputs.GetTeamNotificationRulePagerdutyResult']]]] = None,
+def get_team_notification_rule_output(email: pulumi.Input[Optional[Union['GetTeamNotificationRuleEmailArgs', 'GetTeamNotificationRuleEmailArgsDict', 'outputs.GetTeamNotificationRuleEmailResult']]] = None,
+                                      ms_teams: pulumi.Input[Optional[Union['GetTeamNotificationRuleMsTeamsArgs', 'GetTeamNotificationRuleMsTeamsArgsDict', 'outputs.GetTeamNotificationRuleMsTeamsResult']]] = None,
+                                      pagerduty: pulumi.Input[Optional[Union['GetTeamNotificationRulePagerdutyArgs', 'GetTeamNotificationRulePagerdutyArgsDict', 'outputs.GetTeamNotificationRulePagerdutyResult']]] = None,
                                       rule_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      servicenow: pulumi.Input[Optional[Optional[Union['GetTeamNotificationRuleServicenowArgs', 'GetTeamNotificationRuleServicenowArgsDict', 'outputs.GetTeamNotificationRuleServicenowResult']]]] = None,
-                                      slack: pulumi.Input[Optional[Optional[Union['GetTeamNotificationRuleSlackArgs', 'GetTeamNotificationRuleSlackArgsDict', 'outputs.GetTeamNotificationRuleSlackResult']]]] = None,
+                                      servicenow: pulumi.Input[Optional[Union['GetTeamNotificationRuleServicenowArgs', 'GetTeamNotificationRuleServicenowArgsDict', 'outputs.GetTeamNotificationRuleServicenowResult']]] = None,
+                                      slack: pulumi.Input[Optional[Union['GetTeamNotificationRuleSlackArgs', 'GetTeamNotificationRuleSlackArgsDict', 'outputs.GetTeamNotificationRuleSlackResult']]] = None,
                                       team_id: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTeamNotificationRuleResult]:
     """

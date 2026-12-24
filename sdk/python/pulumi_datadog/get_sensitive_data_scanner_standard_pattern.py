@@ -168,8 +168,8 @@ def get_sensitive_data_scanner_standard_pattern(filter: Optional[_builtins.str] 
         pattern=pulumi.get(__ret__, 'pattern'),
         standard_pattern_id=pulumi.get(__ret__, 'standard_pattern_id'),
         tags=pulumi.get(__ret__, 'tags'))
-def get_sensitive_data_scanner_standard_pattern_output(filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                       standard_pattern_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_sensitive_data_scanner_standard_pattern_output(filter: pulumi.Input[Optional[_builtins.str]] = None,
+                                                       standard_pattern_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSensitiveDataScannerStandardPatternResult]:
     """
     Use this data source to retrieve information about an existing sensitive data scanner standard pattern. You can look up a pattern by its stable standard pattern ID or by name.

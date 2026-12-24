@@ -90,7 +90,7 @@ def get_feature_flags(key: Optional[_builtins.str] = None,
     return AwaitableGetFeatureFlagsResult(
         flags=pulumi.get(__ret__, 'flags'),
         key=pulumi.get(__ret__, 'key'))
-def get_feature_flags_output(key: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_feature_flags_output(key: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFeatureFlagsResult]:
     """
     Lists non-archived feature flags, optionally filtered by exact key. Reads all pages and returns flags sorted by UUID. An empty result is successful. Requires feature flag read permission.

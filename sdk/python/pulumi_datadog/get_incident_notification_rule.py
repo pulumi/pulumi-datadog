@@ -208,7 +208,7 @@ def get_incident_notification_rule(conditions: Optional[Sequence[Union['GetIncid
         renotify_ons=pulumi.get(__ret__, 'renotify_ons'),
         trigger=pulumi.get(__ret__, 'trigger'),
         visibility=pulumi.get(__ret__, 'visibility'))
-def get_incident_notification_rule_output(conditions: pulumi.Input[Optional[Optional[Sequence[Union['GetIncidentNotificationRuleConditionArgs', 'GetIncidentNotificationRuleConditionArgsDict', 'outputs.GetIncidentNotificationRuleConditionResult']]]]] = None,
+def get_incident_notification_rule_output(conditions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetIncidentNotificationRuleConditionArgs', 'GetIncidentNotificationRuleConditionArgsDict', 'outputs.GetIncidentNotificationRuleConditionResult']]]]] = None,
                                           id: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIncidentNotificationRuleResult]:
     """
