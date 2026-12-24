@@ -194,8 +194,8 @@ def get_security_findings_notification_rule(id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         routing=pulumi.get(__ret__, 'routing'),
         rule=pulumi.get(__ret__, 'rule'))
-def get_security_findings_notification_rule_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                   name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_security_findings_notification_rule_output(id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                   name: pulumi.Input[Optional[_builtins.str]] = None,
                                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecurityFindingsNotificationRuleResult]:
     """
     Use this data source to retrieve information about an existing security findings notification rule.

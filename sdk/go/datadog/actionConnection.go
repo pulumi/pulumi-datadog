@@ -127,11 +127,11 @@ import (
 //					map[string][]map[string]map[string]string{
 //						"serviceAccount": []map[string]map[string]string{
 //							{
-//								"privateKeyAwsSecretsManager": {
+//								"privateKeyAwsSecretsManager": map[string]string{
 //									"secret_id": "example/gcp/service-account",
 //									"key":       "private_key",
 //								},
-//								"serviceAccountEmailAwsSecretsManager": {
+//								"serviceAccountEmailAwsSecretsManager": map[string]string{
 //									"secret_id": "example/gcp/service-account",
 //									"key":       "client_email",
 //								},

@@ -274,8 +274,8 @@ def get_user(exact_match: Optional[_builtins.bool] = None,
         status=pulumi.get(__ret__, 'status'),
         title=pulumi.get(__ret__, 'title'),
         verified=pulumi.get(__ret__, 'verified'))
-def get_user_output(exact_match: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                    exclude_service_accounts: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_user_output(exact_match: pulumi.Input[Optional[_builtins.bool]] = None,
+                    exclude_service_accounts: pulumi.Input[Optional[_builtins.bool]] = None,
                     filter: pulumi.Input[Optional[_builtins.str]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetUserResult]:
     """

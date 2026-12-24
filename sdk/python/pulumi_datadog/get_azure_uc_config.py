@@ -215,8 +215,8 @@ def get_azure_uc_config(actual_bill_config: Optional[Union['GetAzureUcConfigActu
         status=pulumi.get(__ret__, 'status'),
         status_updated_at=pulumi.get(__ret__, 'status_updated_at'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
-def get_azure_uc_config_output(actual_bill_config: pulumi.Input[Optional[Optional[Union['GetAzureUcConfigActualBillConfigArgs', 'GetAzureUcConfigActualBillConfigArgsDict', 'outputs.GetAzureUcConfigActualBillConfigResult']]]] = None,
-                               amortized_bill_config: pulumi.Input[Optional[Optional[Union['GetAzureUcConfigAmortizedBillConfigArgs', 'GetAzureUcConfigAmortizedBillConfigArgsDict', 'outputs.GetAzureUcConfigAmortizedBillConfigResult']]]] = None,
+def get_azure_uc_config_output(actual_bill_config: pulumi.Input[Optional[Union['GetAzureUcConfigActualBillConfigArgs', 'GetAzureUcConfigActualBillConfigArgsDict', 'outputs.GetAzureUcConfigActualBillConfigResult']]] = None,
+                               amortized_bill_config: pulumi.Input[Optional[Union['GetAzureUcConfigAmortizedBillConfigArgs', 'GetAzureUcConfigAmortizedBillConfigArgsDict', 'outputs.GetAzureUcConfigAmortizedBillConfigResult']]] = None,
                                cloud_account_id: pulumi.Input[Optional[_builtins.int]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAzureUcConfigResult]:
     """

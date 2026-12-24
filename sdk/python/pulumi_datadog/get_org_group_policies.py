@@ -121,7 +121,7 @@ def get_org_group_policies(org_group_id: Optional[_builtins.str] = None,
         policies=pulumi.get(__ret__, 'policies'),
         policy_name=pulumi.get(__ret__, 'policy_name'))
 def get_org_group_policies_output(org_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  policy_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  policy_name: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrgGroupPoliciesResult]:
     """
     Use this data source to retrieve the policies attached to an org group, optionally filtered by policy name.

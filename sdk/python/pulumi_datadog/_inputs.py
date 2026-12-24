@@ -474050,7 +474050,7 @@ class WorkflowAutomationRunAsArgs:
 
 
 class GetActionConnectionAnthropicArgsDict(TypedDict):
-    api_key: NotRequired['GetActionConnectionAnthropicApiKeyArgsDict']
+    api_key: NotRequired[pulumi.Input[Optional['GetActionConnectionAnthropicApiKeyArgsDict']]]
     """
     Configuration for Anthropic API key authentication
     """
@@ -474058,32 +474058,32 @@ class GetActionConnectionAnthropicArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionAnthropicArgs:
     def __init__(__self__, *,
-                 api_key: Optional['GetActionConnectionAnthropicApiKeyArgs'] = None):
+                 api_key: pulumi.Input[Optional['GetActionConnectionAnthropicApiKeyArgs']] = None):
         """
-        :param 'GetActionConnectionAnthropicApiKeyArgs' api_key: Configuration for Anthropic API key authentication
+        :param pulumi.Input['GetActionConnectionAnthropicApiKeyArgs'] api_key: Configuration for Anthropic API key authentication
         """
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> Optional['GetActionConnectionAnthropicApiKeyArgs']:
+    def api_key(self) -> pulumi.Input[Optional['GetActionConnectionAnthropicApiKeyArgs']]:
         """
         Configuration for Anthropic API key authentication
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: Optional['GetActionConnectionAnthropicApiKeyArgs']):
+    def api_key(self, value: pulumi.Input[Optional['GetActionConnectionAnthropicApiKeyArgs']]):
         pulumi.set(self, "api_key", value)
 
 
 class GetActionConnectionAnthropicApiKeyArgsDict(TypedDict):
-    api_token: _builtins.str
+    api_token: pulumi.Input[_builtins.str]
     """
     Anthropic API token
     """
-    api_token_aws_secrets_manager: NotRequired['GetActionConnectionAnthropicApiKeyApiTokenAwsSecretsManagerArgsDict']
+    api_token_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionAnthropicApiKeyApiTokenAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
@@ -474091,11 +474091,11 @@ class GetActionConnectionAnthropicApiKeyArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionAnthropicApiKeyArgs:
     def __init__(__self__, *,
-                 api_token: _builtins.str,
-                 api_token_aws_secrets_manager: Optional['GetActionConnectionAnthropicApiKeyApiTokenAwsSecretsManagerArgs'] = None):
+                 api_token: pulumi.Input[_builtins.str],
+                 api_token_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionAnthropicApiKeyApiTokenAwsSecretsManagerArgs']] = None):
         """
-        :param _builtins.str api_token: Anthropic API token
-        :param 'GetActionConnectionAnthropicApiKeyApiTokenAwsSecretsManagerArgs' api_token_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input[_builtins.str] api_token: Anthropic API token
+        :param pulumi.Input['GetActionConnectionAnthropicApiKeyApiTokenAwsSecretsManagerArgs'] api_token_aws_secrets_manager: AWS Secrets Manager reference for this field.
         """
         pulumi.set(__self__, "api_token", api_token)
         if api_token_aws_secrets_manager is not None:
@@ -474103,43 +474103,43 @@ class GetActionConnectionAnthropicApiKeyArgs:
 
     @_builtins.property
     @pulumi.getter(name="apiToken")
-    def api_token(self) -> _builtins.str:
+    def api_token(self) -> pulumi.Input[_builtins.str]:
         """
         Anthropic API token
         """
         return pulumi.get(self, "api_token")
 
     @api_token.setter
-    def api_token(self, value: _builtins.str):
+    def api_token(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "api_token", value)
 
     @_builtins.property
     @pulumi.getter(name="apiTokenAwsSecretsManager")
-    def api_token_aws_secrets_manager(self) -> Optional['GetActionConnectionAnthropicApiKeyApiTokenAwsSecretsManagerArgs']:
+    def api_token_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionAnthropicApiKeyApiTokenAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "api_token_aws_secrets_manager")
 
     @api_token_aws_secrets_manager.setter
-    def api_token_aws_secrets_manager(self, value: Optional['GetActionConnectionAnthropicApiKeyApiTokenAwsSecretsManagerArgs']):
+    def api_token_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionAnthropicApiKeyApiTokenAwsSecretsManagerArgs']]):
         pulumi.set(self, "api_token_aws_secrets_manager", value)
 
 
 class GetActionConnectionAnthropicApiKeyApiTokenAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -474147,15 +474147,15 @@ class GetActionConnectionAnthropicApiKeyApiTokenAwsSecretsManagerArgsDict(TypedD
 @pulumi.input_type
 class GetActionConnectionAnthropicApiKeyApiTokenAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -474164,55 +474164,55 @@ class GetActionConnectionAnthropicApiKeyApiTokenAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionAsanaArgsDict(TypedDict):
-    access_token: NotRequired['GetActionConnectionAsanaAccessTokenArgsDict']
+    access_token: NotRequired[pulumi.Input[Optional['GetActionConnectionAsanaAccessTokenArgsDict']]]
     """
     Configuration for Asana access token authentication
     """
@@ -474220,32 +474220,32 @@ class GetActionConnectionAsanaArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionAsanaArgs:
     def __init__(__self__, *,
-                 access_token: Optional['GetActionConnectionAsanaAccessTokenArgs'] = None):
+                 access_token: pulumi.Input[Optional['GetActionConnectionAsanaAccessTokenArgs']] = None):
         """
-        :param 'GetActionConnectionAsanaAccessTokenArgs' access_token: Configuration for Asana access token authentication
+        :param pulumi.Input['GetActionConnectionAsanaAccessTokenArgs'] access_token: Configuration for Asana access token authentication
         """
         if access_token is not None:
             pulumi.set(__self__, "access_token", access_token)
 
     @_builtins.property
     @pulumi.getter(name="accessToken")
-    def access_token(self) -> Optional['GetActionConnectionAsanaAccessTokenArgs']:
+    def access_token(self) -> pulumi.Input[Optional['GetActionConnectionAsanaAccessTokenArgs']]:
         """
         Configuration for Asana access token authentication
         """
         return pulumi.get(self, "access_token")
 
     @access_token.setter
-    def access_token(self, value: Optional['GetActionConnectionAsanaAccessTokenArgs']):
+    def access_token(self, value: pulumi.Input[Optional['GetActionConnectionAsanaAccessTokenArgs']]):
         pulumi.set(self, "access_token", value)
 
 
 class GetActionConnectionAsanaAccessTokenArgsDict(TypedDict):
-    access_token: _builtins.str
+    access_token: pulumi.Input[_builtins.str]
     """
     Asana access token
     """
-    access_token_aws_secrets_manager: NotRequired['GetActionConnectionAsanaAccessTokenAccessTokenAwsSecretsManagerArgsDict']
+    access_token_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionAsanaAccessTokenAccessTokenAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
@@ -474253,11 +474253,11 @@ class GetActionConnectionAsanaAccessTokenArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionAsanaAccessTokenArgs:
     def __init__(__self__, *,
-                 access_token: _builtins.str,
-                 access_token_aws_secrets_manager: Optional['GetActionConnectionAsanaAccessTokenAccessTokenAwsSecretsManagerArgs'] = None):
+                 access_token: pulumi.Input[_builtins.str],
+                 access_token_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionAsanaAccessTokenAccessTokenAwsSecretsManagerArgs']] = None):
         """
-        :param _builtins.str access_token: Asana access token
-        :param 'GetActionConnectionAsanaAccessTokenAccessTokenAwsSecretsManagerArgs' access_token_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input[_builtins.str] access_token: Asana access token
+        :param pulumi.Input['GetActionConnectionAsanaAccessTokenAccessTokenAwsSecretsManagerArgs'] access_token_aws_secrets_manager: AWS Secrets Manager reference for this field.
         """
         pulumi.set(__self__, "access_token", access_token)
         if access_token_aws_secrets_manager is not None:
@@ -474265,43 +474265,43 @@ class GetActionConnectionAsanaAccessTokenArgs:
 
     @_builtins.property
     @pulumi.getter(name="accessToken")
-    def access_token(self) -> _builtins.str:
+    def access_token(self) -> pulumi.Input[_builtins.str]:
         """
         Asana access token
         """
         return pulumi.get(self, "access_token")
 
     @access_token.setter
-    def access_token(self, value: _builtins.str):
+    def access_token(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "access_token", value)
 
     @_builtins.property
     @pulumi.getter(name="accessTokenAwsSecretsManager")
-    def access_token_aws_secrets_manager(self) -> Optional['GetActionConnectionAsanaAccessTokenAccessTokenAwsSecretsManagerArgs']:
+    def access_token_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionAsanaAccessTokenAccessTokenAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "access_token_aws_secrets_manager")
 
     @access_token_aws_secrets_manager.setter
-    def access_token_aws_secrets_manager(self, value: Optional['GetActionConnectionAsanaAccessTokenAccessTokenAwsSecretsManagerArgs']):
+    def access_token_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionAsanaAccessTokenAccessTokenAwsSecretsManagerArgs']]):
         pulumi.set(self, "access_token_aws_secrets_manager", value)
 
 
 class GetActionConnectionAsanaAccessTokenAccessTokenAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -474309,15 +474309,15 @@ class GetActionConnectionAsanaAccessTokenAccessTokenAwsSecretsManagerArgsDict(Ty
 @pulumi.input_type
 class GetActionConnectionAsanaAccessTokenAccessTokenAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -474326,55 +474326,55 @@ class GetActionConnectionAsanaAccessTokenAccessTokenAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionAwsArgsDict(TypedDict):
-    assume_role: NotRequired['GetActionConnectionAwsAssumeRoleArgsDict']
+    assume_role: NotRequired[pulumi.Input[Optional['GetActionConnectionAwsAssumeRoleArgsDict']]]
     """
     Configuration for an assume role AWS connection
     """
@@ -474382,40 +474382,40 @@ class GetActionConnectionAwsArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionAwsArgs:
     def __init__(__self__, *,
-                 assume_role: Optional['GetActionConnectionAwsAssumeRoleArgs'] = None):
+                 assume_role: pulumi.Input[Optional['GetActionConnectionAwsAssumeRoleArgs']] = None):
         """
-        :param 'GetActionConnectionAwsAssumeRoleArgs' assume_role: Configuration for an assume role AWS connection
+        :param pulumi.Input['GetActionConnectionAwsAssumeRoleArgs'] assume_role: Configuration for an assume role AWS connection
         """
         if assume_role is not None:
             pulumi.set(__self__, "assume_role", assume_role)
 
     @_builtins.property
     @pulumi.getter(name="assumeRole")
-    def assume_role(self) -> Optional['GetActionConnectionAwsAssumeRoleArgs']:
+    def assume_role(self) -> pulumi.Input[Optional['GetActionConnectionAwsAssumeRoleArgs']]:
         """
         Configuration for an assume role AWS connection
         """
         return pulumi.get(self, "assume_role")
 
     @assume_role.setter
-    def assume_role(self, value: Optional['GetActionConnectionAwsAssumeRoleArgs']):
+    def assume_role(self, value: pulumi.Input[Optional['GetActionConnectionAwsAssumeRoleArgs']]):
         pulumi.set(self, "assume_role", value)
 
 
 class GetActionConnectionAwsAssumeRoleArgsDict(TypedDict):
-    account_id: _builtins.str
+    account_id: pulumi.Input[_builtins.str]
     """
     AWS account that the connection is created for
     """
-    external_id: _builtins.str
+    external_id: pulumi.Input[_builtins.str]
     """
     External ID that specifies which connection can be used to assume the role
     """
-    principal_id: _builtins.str
+    principal_id: pulumi.Input[_builtins.str]
     """
     AWS account that will assume the role
     """
-    role: _builtins.str
+    role: pulumi.Input[_builtins.str]
     """
     Role to assume
     """
@@ -474423,15 +474423,15 @@ class GetActionConnectionAwsAssumeRoleArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionAwsAssumeRoleArgs:
     def __init__(__self__, *,
-                 account_id: _builtins.str,
-                 external_id: _builtins.str,
-                 principal_id: _builtins.str,
-                 role: _builtins.str):
+                 account_id: pulumi.Input[_builtins.str],
+                 external_id: pulumi.Input[_builtins.str],
+                 principal_id: pulumi.Input[_builtins.str],
+                 role: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str account_id: AWS account that the connection is created for
-        :param _builtins.str external_id: External ID that specifies which connection can be used to assume the role
-        :param _builtins.str principal_id: AWS account that will assume the role
-        :param _builtins.str role: Role to assume
+        :param pulumi.Input[_builtins.str] account_id: AWS account that the connection is created for
+        :param pulumi.Input[_builtins.str] external_id: External ID that specifies which connection can be used to assume the role
+        :param pulumi.Input[_builtins.str] principal_id: AWS account that will assume the role
+        :param pulumi.Input[_builtins.str] role: Role to assume
         """
         pulumi.set(__self__, "account_id", account_id)
         pulumi.set(__self__, "external_id", external_id)
@@ -474440,55 +474440,55 @@ class GetActionConnectionAwsAssumeRoleArgs:
 
     @_builtins.property
     @pulumi.getter(name="accountId")
-    def account_id(self) -> _builtins.str:
+    def account_id(self) -> pulumi.Input[_builtins.str]:
         """
         AWS account that the connection is created for
         """
         return pulumi.get(self, "account_id")
 
     @account_id.setter
-    def account_id(self, value: _builtins.str):
+    def account_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "account_id", value)
 
     @_builtins.property
     @pulumi.getter(name="externalId")
-    def external_id(self) -> _builtins.str:
+    def external_id(self) -> pulumi.Input[_builtins.str]:
         """
         External ID that specifies which connection can be used to assume the role
         """
         return pulumi.get(self, "external_id")
 
     @external_id.setter
-    def external_id(self, value: _builtins.str):
+    def external_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "external_id", value)
 
     @_builtins.property
     @pulumi.getter(name="principalId")
-    def principal_id(self) -> _builtins.str:
+    def principal_id(self) -> pulumi.Input[_builtins.str]:
         """
         AWS account that will assume the role
         """
         return pulumi.get(self, "principal_id")
 
     @principal_id.setter
-    def principal_id(self, value: _builtins.str):
+    def principal_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "principal_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def role(self) -> _builtins.str:
+    def role(self) -> pulumi.Input[_builtins.str]:
         """
         Role to assume
         """
         return pulumi.get(self, "role")
 
     @role.setter
-    def role(self, value: _builtins.str):
+    def role(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "role", value)
 
 
 class GetActionConnectionAzureArgsDict(TypedDict):
-    tenant: NotRequired['GetActionConnectionAzureTenantArgsDict']
+    tenant: NotRequired[pulumi.Input[Optional['GetActionConnectionAzureTenantArgsDict']]]
     """
     Configuration for Azure tenant authentication
     """
@@ -474496,40 +474496,40 @@ class GetActionConnectionAzureArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionAzureArgs:
     def __init__(__self__, *,
-                 tenant: Optional['GetActionConnectionAzureTenantArgs'] = None):
+                 tenant: pulumi.Input[Optional['GetActionConnectionAzureTenantArgs']] = None):
         """
-        :param 'GetActionConnectionAzureTenantArgs' tenant: Configuration for Azure tenant authentication
+        :param pulumi.Input['GetActionConnectionAzureTenantArgs'] tenant: Configuration for Azure tenant authentication
         """
         if tenant is not None:
             pulumi.set(__self__, "tenant", tenant)
 
     @_builtins.property
     @pulumi.getter
-    def tenant(self) -> Optional['GetActionConnectionAzureTenantArgs']:
+    def tenant(self) -> pulumi.Input[Optional['GetActionConnectionAzureTenantArgs']]:
         """
         Configuration for Azure tenant authentication
         """
         return pulumi.get(self, "tenant")
 
     @tenant.setter
-    def tenant(self, value: Optional['GetActionConnectionAzureTenantArgs']):
+    def tenant(self, value: pulumi.Input[Optional['GetActionConnectionAzureTenantArgs']]):
         pulumi.set(self, "tenant", value)
 
 
 class GetActionConnectionAzureTenantArgsDict(TypedDict):
-    app_client_id: _builtins.str
+    app_client_id: pulumi.Input[_builtins.str]
     """
     Azure application client ID
     """
-    client_secret: _builtins.str
+    client_secret: pulumi.Input[_builtins.str]
     """
     Azure application client secret
     """
-    custom_scopes: _builtins.str
+    custom_scopes: pulumi.Input[_builtins.str]
     """
     Custom scope requested when acquiring an OAuth 2 access token
     """
-    tenant_id: _builtins.str
+    tenant_id: pulumi.Input[_builtins.str]
     """
     Azure Active Directory tenant ID
     """
@@ -474537,15 +474537,15 @@ class GetActionConnectionAzureTenantArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionAzureTenantArgs:
     def __init__(__self__, *,
-                 app_client_id: _builtins.str,
-                 client_secret: _builtins.str,
-                 custom_scopes: _builtins.str,
-                 tenant_id: _builtins.str):
+                 app_client_id: pulumi.Input[_builtins.str],
+                 client_secret: pulumi.Input[_builtins.str],
+                 custom_scopes: pulumi.Input[_builtins.str],
+                 tenant_id: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str app_client_id: Azure application client ID
-        :param _builtins.str client_secret: Azure application client secret
-        :param _builtins.str custom_scopes: Custom scope requested when acquiring an OAuth 2 access token
-        :param _builtins.str tenant_id: Azure Active Directory tenant ID
+        :param pulumi.Input[_builtins.str] app_client_id: Azure application client ID
+        :param pulumi.Input[_builtins.str] client_secret: Azure application client secret
+        :param pulumi.Input[_builtins.str] custom_scopes: Custom scope requested when acquiring an OAuth 2 access token
+        :param pulumi.Input[_builtins.str] tenant_id: Azure Active Directory tenant ID
         """
         pulumi.set(__self__, "app_client_id", app_client_id)
         pulumi.set(__self__, "client_secret", client_secret)
@@ -474554,55 +474554,55 @@ class GetActionConnectionAzureTenantArgs:
 
     @_builtins.property
     @pulumi.getter(name="appClientId")
-    def app_client_id(self) -> _builtins.str:
+    def app_client_id(self) -> pulumi.Input[_builtins.str]:
         """
         Azure application client ID
         """
         return pulumi.get(self, "app_client_id")
 
     @app_client_id.setter
-    def app_client_id(self, value: _builtins.str):
+    def app_client_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "app_client_id", value)
 
     @_builtins.property
     @pulumi.getter(name="clientSecret")
-    def client_secret(self) -> _builtins.str:
+    def client_secret(self) -> pulumi.Input[_builtins.str]:
         """
         Azure application client secret
         """
         return pulumi.get(self, "client_secret")
 
     @client_secret.setter
-    def client_secret(self, value: _builtins.str):
+    def client_secret(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "client_secret", value)
 
     @_builtins.property
     @pulumi.getter(name="customScopes")
-    def custom_scopes(self) -> _builtins.str:
+    def custom_scopes(self) -> pulumi.Input[_builtins.str]:
         """
         Custom scope requested when acquiring an OAuth 2 access token
         """
         return pulumi.get(self, "custom_scopes")
 
     @custom_scopes.setter
-    def custom_scopes(self, value: _builtins.str):
+    def custom_scopes(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "custom_scopes", value)
 
     @_builtins.property
     @pulumi.getter(name="tenantId")
-    def tenant_id(self) -> _builtins.str:
+    def tenant_id(self) -> pulumi.Input[_builtins.str]:
         """
         Azure Active Directory tenant ID
         """
         return pulumi.get(self, "tenant_id")
 
     @tenant_id.setter
-    def tenant_id(self, value: _builtins.str):
+    def tenant_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "tenant_id", value)
 
 
 class GetActionConnectionCircleCiArgsDict(TypedDict):
-    api_key: NotRequired['GetActionConnectionCircleCiApiKeyArgsDict']
+    api_key: NotRequired[pulumi.Input[Optional['GetActionConnectionCircleCiApiKeyArgsDict']]]
     """
     Configuration for CircleCI API key authentication
     """
@@ -474610,32 +474610,32 @@ class GetActionConnectionCircleCiArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionCircleCiArgs:
     def __init__(__self__, *,
-                 api_key: Optional['GetActionConnectionCircleCiApiKeyArgs'] = None):
+                 api_key: pulumi.Input[Optional['GetActionConnectionCircleCiApiKeyArgs']] = None):
         """
-        :param 'GetActionConnectionCircleCiApiKeyArgs' api_key: Configuration for CircleCI API key authentication
+        :param pulumi.Input['GetActionConnectionCircleCiApiKeyArgs'] api_key: Configuration for CircleCI API key authentication
         """
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> Optional['GetActionConnectionCircleCiApiKeyArgs']:
+    def api_key(self) -> pulumi.Input[Optional['GetActionConnectionCircleCiApiKeyArgs']]:
         """
         Configuration for CircleCI API key authentication
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: Optional['GetActionConnectionCircleCiApiKeyArgs']):
+    def api_key(self, value: pulumi.Input[Optional['GetActionConnectionCircleCiApiKeyArgs']]):
         pulumi.set(self, "api_key", value)
 
 
 class GetActionConnectionCircleCiApiKeyArgsDict(TypedDict):
-    api_token: _builtins.str
+    api_token: pulumi.Input[_builtins.str]
     """
     CircleCI API token
     """
-    api_token_aws_secrets_manager: NotRequired['GetActionConnectionCircleCiApiKeyApiTokenAwsSecretsManagerArgsDict']
+    api_token_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionCircleCiApiKeyApiTokenAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
@@ -474643,11 +474643,11 @@ class GetActionConnectionCircleCiApiKeyArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionCircleCiApiKeyArgs:
     def __init__(__self__, *,
-                 api_token: _builtins.str,
-                 api_token_aws_secrets_manager: Optional['GetActionConnectionCircleCiApiKeyApiTokenAwsSecretsManagerArgs'] = None):
+                 api_token: pulumi.Input[_builtins.str],
+                 api_token_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionCircleCiApiKeyApiTokenAwsSecretsManagerArgs']] = None):
         """
-        :param _builtins.str api_token: CircleCI API token
-        :param 'GetActionConnectionCircleCiApiKeyApiTokenAwsSecretsManagerArgs' api_token_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input[_builtins.str] api_token: CircleCI API token
+        :param pulumi.Input['GetActionConnectionCircleCiApiKeyApiTokenAwsSecretsManagerArgs'] api_token_aws_secrets_manager: AWS Secrets Manager reference for this field.
         """
         pulumi.set(__self__, "api_token", api_token)
         if api_token_aws_secrets_manager is not None:
@@ -474655,43 +474655,43 @@ class GetActionConnectionCircleCiApiKeyArgs:
 
     @_builtins.property
     @pulumi.getter(name="apiToken")
-    def api_token(self) -> _builtins.str:
+    def api_token(self) -> pulumi.Input[_builtins.str]:
         """
         CircleCI API token
         """
         return pulumi.get(self, "api_token")
 
     @api_token.setter
-    def api_token(self, value: _builtins.str):
+    def api_token(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "api_token", value)
 
     @_builtins.property
     @pulumi.getter(name="apiTokenAwsSecretsManager")
-    def api_token_aws_secrets_manager(self) -> Optional['GetActionConnectionCircleCiApiKeyApiTokenAwsSecretsManagerArgs']:
+    def api_token_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionCircleCiApiKeyApiTokenAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "api_token_aws_secrets_manager")
 
     @api_token_aws_secrets_manager.setter
-    def api_token_aws_secrets_manager(self, value: Optional['GetActionConnectionCircleCiApiKeyApiTokenAwsSecretsManagerArgs']):
+    def api_token_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionCircleCiApiKeyApiTokenAwsSecretsManagerArgs']]):
         pulumi.set(self, "api_token_aws_secrets_manager", value)
 
 
 class GetActionConnectionCircleCiApiKeyApiTokenAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -474699,15 +474699,15 @@ class GetActionConnectionCircleCiApiKeyApiTokenAwsSecretsManagerArgsDict(TypedDi
 @pulumi.input_type
 class GetActionConnectionCircleCiApiKeyApiTokenAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -474716,55 +474716,55 @@ class GetActionConnectionCircleCiApiKeyApiTokenAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionClickupArgsDict(TypedDict):
-    api_key: NotRequired['GetActionConnectionClickupApiKeyArgsDict']
+    api_key: NotRequired[pulumi.Input[Optional['GetActionConnectionClickupApiKeyArgsDict']]]
     """
     Configuration for ClickUp API key authentication
     """
@@ -474772,32 +474772,32 @@ class GetActionConnectionClickupArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionClickupArgs:
     def __init__(__self__, *,
-                 api_key: Optional['GetActionConnectionClickupApiKeyArgs'] = None):
+                 api_key: pulumi.Input[Optional['GetActionConnectionClickupApiKeyArgs']] = None):
         """
-        :param 'GetActionConnectionClickupApiKeyArgs' api_key: Configuration for ClickUp API key authentication
+        :param pulumi.Input['GetActionConnectionClickupApiKeyArgs'] api_key: Configuration for ClickUp API key authentication
         """
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> Optional['GetActionConnectionClickupApiKeyArgs']:
+    def api_key(self) -> pulumi.Input[Optional['GetActionConnectionClickupApiKeyArgs']]:
         """
         Configuration for ClickUp API key authentication
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: Optional['GetActionConnectionClickupApiKeyArgs']):
+    def api_key(self, value: pulumi.Input[Optional['GetActionConnectionClickupApiKeyArgs']]):
         pulumi.set(self, "api_key", value)
 
 
 class GetActionConnectionClickupApiKeyArgsDict(TypedDict):
-    api_token: _builtins.str
+    api_token: pulumi.Input[_builtins.str]
     """
     ClickUp API token
     """
-    api_token_aws_secrets_manager: NotRequired['GetActionConnectionClickupApiKeyApiTokenAwsSecretsManagerArgsDict']
+    api_token_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionClickupApiKeyApiTokenAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
@@ -474805,11 +474805,11 @@ class GetActionConnectionClickupApiKeyArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionClickupApiKeyArgs:
     def __init__(__self__, *,
-                 api_token: _builtins.str,
-                 api_token_aws_secrets_manager: Optional['GetActionConnectionClickupApiKeyApiTokenAwsSecretsManagerArgs'] = None):
+                 api_token: pulumi.Input[_builtins.str],
+                 api_token_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionClickupApiKeyApiTokenAwsSecretsManagerArgs']] = None):
         """
-        :param _builtins.str api_token: ClickUp API token
-        :param 'GetActionConnectionClickupApiKeyApiTokenAwsSecretsManagerArgs' api_token_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input[_builtins.str] api_token: ClickUp API token
+        :param pulumi.Input['GetActionConnectionClickupApiKeyApiTokenAwsSecretsManagerArgs'] api_token_aws_secrets_manager: AWS Secrets Manager reference for this field.
         """
         pulumi.set(__self__, "api_token", api_token)
         if api_token_aws_secrets_manager is not None:
@@ -474817,43 +474817,43 @@ class GetActionConnectionClickupApiKeyArgs:
 
     @_builtins.property
     @pulumi.getter(name="apiToken")
-    def api_token(self) -> _builtins.str:
+    def api_token(self) -> pulumi.Input[_builtins.str]:
         """
         ClickUp API token
         """
         return pulumi.get(self, "api_token")
 
     @api_token.setter
-    def api_token(self, value: _builtins.str):
+    def api_token(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "api_token", value)
 
     @_builtins.property
     @pulumi.getter(name="apiTokenAwsSecretsManager")
-    def api_token_aws_secrets_manager(self) -> Optional['GetActionConnectionClickupApiKeyApiTokenAwsSecretsManagerArgs']:
+    def api_token_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionClickupApiKeyApiTokenAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "api_token_aws_secrets_manager")
 
     @api_token_aws_secrets_manager.setter
-    def api_token_aws_secrets_manager(self, value: Optional['GetActionConnectionClickupApiKeyApiTokenAwsSecretsManagerArgs']):
+    def api_token_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionClickupApiKeyApiTokenAwsSecretsManagerArgs']]):
         pulumi.set(self, "api_token_aws_secrets_manager", value)
 
 
 class GetActionConnectionClickupApiKeyApiTokenAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -474861,15 +474861,15 @@ class GetActionConnectionClickupApiKeyApiTokenAwsSecretsManagerArgsDict(TypedDic
 @pulumi.input_type
 class GetActionConnectionClickupApiKeyApiTokenAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -474878,59 +474878,59 @@ class GetActionConnectionClickupApiKeyApiTokenAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionCloudflareArgsDict(TypedDict):
-    api_token: NotRequired['GetActionConnectionCloudflareApiTokenArgsDict']
+    api_token: NotRequired[pulumi.Input[Optional['GetActionConnectionCloudflareApiTokenArgsDict']]]
     """
     Configuration for Cloudflare API token authentication
     """
-    global_api_token: NotRequired['GetActionConnectionCloudflareGlobalApiTokenArgsDict']
+    global_api_token: NotRequired[pulumi.Input[Optional['GetActionConnectionCloudflareGlobalApiTokenArgsDict']]]
     """
     Configuration for Cloudflare global API token authentication
     """
@@ -474938,11 +474938,11 @@ class GetActionConnectionCloudflareArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionCloudflareArgs:
     def __init__(__self__, *,
-                 api_token: Optional['GetActionConnectionCloudflareApiTokenArgs'] = None,
-                 global_api_token: Optional['GetActionConnectionCloudflareGlobalApiTokenArgs'] = None):
+                 api_token: pulumi.Input[Optional['GetActionConnectionCloudflareApiTokenArgs']] = None,
+                 global_api_token: pulumi.Input[Optional['GetActionConnectionCloudflareGlobalApiTokenArgs']] = None):
         """
-        :param 'GetActionConnectionCloudflareApiTokenArgs' api_token: Configuration for Cloudflare API token authentication
-        :param 'GetActionConnectionCloudflareGlobalApiTokenArgs' global_api_token: Configuration for Cloudflare global API token authentication
+        :param pulumi.Input['GetActionConnectionCloudflareApiTokenArgs'] api_token: Configuration for Cloudflare API token authentication
+        :param pulumi.Input['GetActionConnectionCloudflareGlobalApiTokenArgs'] global_api_token: Configuration for Cloudflare global API token authentication
         """
         if api_token is not None:
             pulumi.set(__self__, "api_token", api_token)
@@ -474951,35 +474951,35 @@ class GetActionConnectionCloudflareArgs:
 
     @_builtins.property
     @pulumi.getter(name="apiToken")
-    def api_token(self) -> Optional['GetActionConnectionCloudflareApiTokenArgs']:
+    def api_token(self) -> pulumi.Input[Optional['GetActionConnectionCloudflareApiTokenArgs']]:
         """
         Configuration for Cloudflare API token authentication
         """
         return pulumi.get(self, "api_token")
 
     @api_token.setter
-    def api_token(self, value: Optional['GetActionConnectionCloudflareApiTokenArgs']):
+    def api_token(self, value: pulumi.Input[Optional['GetActionConnectionCloudflareApiTokenArgs']]):
         pulumi.set(self, "api_token", value)
 
     @_builtins.property
     @pulumi.getter(name="globalApiToken")
-    def global_api_token(self) -> Optional['GetActionConnectionCloudflareGlobalApiTokenArgs']:
+    def global_api_token(self) -> pulumi.Input[Optional['GetActionConnectionCloudflareGlobalApiTokenArgs']]:
         """
         Configuration for Cloudflare global API token authentication
         """
         return pulumi.get(self, "global_api_token")
 
     @global_api_token.setter
-    def global_api_token(self, value: Optional['GetActionConnectionCloudflareGlobalApiTokenArgs']):
+    def global_api_token(self, value: pulumi.Input[Optional['GetActionConnectionCloudflareGlobalApiTokenArgs']]):
         pulumi.set(self, "global_api_token", value)
 
 
 class GetActionConnectionCloudflareApiTokenArgsDict(TypedDict):
-    api_token: _builtins.str
+    api_token: pulumi.Input[_builtins.str]
     """
     Cloudflare API token
     """
-    api_token_aws_secrets_manager: NotRequired['GetActionConnectionCloudflareApiTokenApiTokenAwsSecretsManagerArgsDict']
+    api_token_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionCloudflareApiTokenApiTokenAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
@@ -474987,11 +474987,11 @@ class GetActionConnectionCloudflareApiTokenArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionCloudflareApiTokenArgs:
     def __init__(__self__, *,
-                 api_token: _builtins.str,
-                 api_token_aws_secrets_manager: Optional['GetActionConnectionCloudflareApiTokenApiTokenAwsSecretsManagerArgs'] = None):
+                 api_token: pulumi.Input[_builtins.str],
+                 api_token_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionCloudflareApiTokenApiTokenAwsSecretsManagerArgs']] = None):
         """
-        :param _builtins.str api_token: Cloudflare API token
-        :param 'GetActionConnectionCloudflareApiTokenApiTokenAwsSecretsManagerArgs' api_token_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input[_builtins.str] api_token: Cloudflare API token
+        :param pulumi.Input['GetActionConnectionCloudflareApiTokenApiTokenAwsSecretsManagerArgs'] api_token_aws_secrets_manager: AWS Secrets Manager reference for this field.
         """
         pulumi.set(__self__, "api_token", api_token)
         if api_token_aws_secrets_manager is not None:
@@ -474999,43 +474999,43 @@ class GetActionConnectionCloudflareApiTokenArgs:
 
     @_builtins.property
     @pulumi.getter(name="apiToken")
-    def api_token(self) -> _builtins.str:
+    def api_token(self) -> pulumi.Input[_builtins.str]:
         """
         Cloudflare API token
         """
         return pulumi.get(self, "api_token")
 
     @api_token.setter
-    def api_token(self, value: _builtins.str):
+    def api_token(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "api_token", value)
 
     @_builtins.property
     @pulumi.getter(name="apiTokenAwsSecretsManager")
-    def api_token_aws_secrets_manager(self) -> Optional['GetActionConnectionCloudflareApiTokenApiTokenAwsSecretsManagerArgs']:
+    def api_token_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionCloudflareApiTokenApiTokenAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "api_token_aws_secrets_manager")
 
     @api_token_aws_secrets_manager.setter
-    def api_token_aws_secrets_manager(self, value: Optional['GetActionConnectionCloudflareApiTokenApiTokenAwsSecretsManagerArgs']):
+    def api_token_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionCloudflareApiTokenApiTokenAwsSecretsManagerArgs']]):
         pulumi.set(self, "api_token_aws_secrets_manager", value)
 
 
 class GetActionConnectionCloudflareApiTokenApiTokenAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -475043,15 +475043,15 @@ class GetActionConnectionCloudflareApiTokenApiTokenAwsSecretsManagerArgsDict(Typ
 @pulumi.input_type
 class GetActionConnectionCloudflareApiTokenApiTokenAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -475060,67 +475060,67 @@ class GetActionConnectionCloudflareApiTokenApiTokenAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionCloudflareGlobalApiTokenArgsDict(TypedDict):
-    auth_email: _builtins.str
+    auth_email: pulumi.Input[_builtins.str]
     """
     Email address associated with the Cloudflare account
     """
-    global_api_key: _builtins.str
+    global_api_key: pulumi.Input[_builtins.str]
     """
     Cloudflare global API key
     """
-    auth_email_aws_secrets_manager: NotRequired['GetActionConnectionCloudflareGlobalApiTokenAuthEmailAwsSecretsManagerArgsDict']
+    auth_email_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionCloudflareGlobalApiTokenAuthEmailAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
-    global_api_key_aws_secrets_manager: NotRequired['GetActionConnectionCloudflareGlobalApiTokenGlobalApiKeyAwsSecretsManagerArgsDict']
+    global_api_key_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionCloudflareGlobalApiTokenGlobalApiKeyAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
@@ -475128,15 +475128,15 @@ class GetActionConnectionCloudflareGlobalApiTokenArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionCloudflareGlobalApiTokenArgs:
     def __init__(__self__, *,
-                 auth_email: _builtins.str,
-                 global_api_key: _builtins.str,
-                 auth_email_aws_secrets_manager: Optional['GetActionConnectionCloudflareGlobalApiTokenAuthEmailAwsSecretsManagerArgs'] = None,
-                 global_api_key_aws_secrets_manager: Optional['GetActionConnectionCloudflareGlobalApiTokenGlobalApiKeyAwsSecretsManagerArgs'] = None):
+                 auth_email: pulumi.Input[_builtins.str],
+                 global_api_key: pulumi.Input[_builtins.str],
+                 auth_email_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionCloudflareGlobalApiTokenAuthEmailAwsSecretsManagerArgs']] = None,
+                 global_api_key_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionCloudflareGlobalApiTokenGlobalApiKeyAwsSecretsManagerArgs']] = None):
         """
-        :param _builtins.str auth_email: Email address associated with the Cloudflare account
-        :param _builtins.str global_api_key: Cloudflare global API key
-        :param 'GetActionConnectionCloudflareGlobalApiTokenAuthEmailAwsSecretsManagerArgs' auth_email_aws_secrets_manager: AWS Secrets Manager reference for this field.
-        :param 'GetActionConnectionCloudflareGlobalApiTokenGlobalApiKeyAwsSecretsManagerArgs' global_api_key_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input[_builtins.str] auth_email: Email address associated with the Cloudflare account
+        :param pulumi.Input[_builtins.str] global_api_key: Cloudflare global API key
+        :param pulumi.Input['GetActionConnectionCloudflareGlobalApiTokenAuthEmailAwsSecretsManagerArgs'] auth_email_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input['GetActionConnectionCloudflareGlobalApiTokenGlobalApiKeyAwsSecretsManagerArgs'] global_api_key_aws_secrets_manager: AWS Secrets Manager reference for this field.
         """
         pulumi.set(__self__, "auth_email", auth_email)
         pulumi.set(__self__, "global_api_key", global_api_key)
@@ -475147,67 +475147,67 @@ class GetActionConnectionCloudflareGlobalApiTokenArgs:
 
     @_builtins.property
     @pulumi.getter(name="authEmail")
-    def auth_email(self) -> _builtins.str:
+    def auth_email(self) -> pulumi.Input[_builtins.str]:
         """
         Email address associated with the Cloudflare account
         """
         return pulumi.get(self, "auth_email")
 
     @auth_email.setter
-    def auth_email(self, value: _builtins.str):
+    def auth_email(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "auth_email", value)
 
     @_builtins.property
     @pulumi.getter(name="globalApiKey")
-    def global_api_key(self) -> _builtins.str:
+    def global_api_key(self) -> pulumi.Input[_builtins.str]:
         """
         Cloudflare global API key
         """
         return pulumi.get(self, "global_api_key")
 
     @global_api_key.setter
-    def global_api_key(self, value: _builtins.str):
+    def global_api_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "global_api_key", value)
 
     @_builtins.property
     @pulumi.getter(name="authEmailAwsSecretsManager")
-    def auth_email_aws_secrets_manager(self) -> Optional['GetActionConnectionCloudflareGlobalApiTokenAuthEmailAwsSecretsManagerArgs']:
+    def auth_email_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionCloudflareGlobalApiTokenAuthEmailAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "auth_email_aws_secrets_manager")
 
     @auth_email_aws_secrets_manager.setter
-    def auth_email_aws_secrets_manager(self, value: Optional['GetActionConnectionCloudflareGlobalApiTokenAuthEmailAwsSecretsManagerArgs']):
+    def auth_email_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionCloudflareGlobalApiTokenAuthEmailAwsSecretsManagerArgs']]):
         pulumi.set(self, "auth_email_aws_secrets_manager", value)
 
     @_builtins.property
     @pulumi.getter(name="globalApiKeyAwsSecretsManager")
-    def global_api_key_aws_secrets_manager(self) -> Optional['GetActionConnectionCloudflareGlobalApiTokenGlobalApiKeyAwsSecretsManagerArgs']:
+    def global_api_key_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionCloudflareGlobalApiTokenGlobalApiKeyAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "global_api_key_aws_secrets_manager")
 
     @global_api_key_aws_secrets_manager.setter
-    def global_api_key_aws_secrets_manager(self, value: Optional['GetActionConnectionCloudflareGlobalApiTokenGlobalApiKeyAwsSecretsManagerArgs']):
+    def global_api_key_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionCloudflareGlobalApiTokenGlobalApiKeyAwsSecretsManagerArgs']]):
         pulumi.set(self, "global_api_key_aws_secrets_manager", value)
 
 
 class GetActionConnectionCloudflareGlobalApiTokenAuthEmailAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -475215,15 +475215,15 @@ class GetActionConnectionCloudflareGlobalApiTokenAuthEmailAwsSecretsManagerArgsD
 @pulumi.input_type
 class GetActionConnectionCloudflareGlobalApiTokenAuthEmailAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -475232,67 +475232,67 @@ class GetActionConnectionCloudflareGlobalApiTokenAuthEmailAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionCloudflareGlobalApiTokenGlobalApiKeyAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -475300,15 +475300,15 @@ class GetActionConnectionCloudflareGlobalApiTokenGlobalApiKeyAwsSecretsManagerAr
 @pulumi.input_type
 class GetActionConnectionCloudflareGlobalApiTokenGlobalApiKeyAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -475317,55 +475317,55 @@ class GetActionConnectionCloudflareGlobalApiTokenGlobalApiKeyAwsSecretsManagerAr
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionConfigCatArgsDict(TypedDict):
-    sdk_key: NotRequired['GetActionConnectionConfigCatSdkKeyArgsDict']
+    sdk_key: NotRequired[pulumi.Input[Optional['GetActionConnectionConfigCatSdkKeyArgsDict']]]
     """
     Configuration for ConfigCat SDK key authentication
     """
@@ -475373,48 +475373,48 @@ class GetActionConnectionConfigCatArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionConfigCatArgs:
     def __init__(__self__, *,
-                 sdk_key: Optional['GetActionConnectionConfigCatSdkKeyArgs'] = None):
+                 sdk_key: pulumi.Input[Optional['GetActionConnectionConfigCatSdkKeyArgs']] = None):
         """
-        :param 'GetActionConnectionConfigCatSdkKeyArgs' sdk_key: Configuration for ConfigCat SDK key authentication
+        :param pulumi.Input['GetActionConnectionConfigCatSdkKeyArgs'] sdk_key: Configuration for ConfigCat SDK key authentication
         """
         if sdk_key is not None:
             pulumi.set(__self__, "sdk_key", sdk_key)
 
     @_builtins.property
     @pulumi.getter(name="sdkKey")
-    def sdk_key(self) -> Optional['GetActionConnectionConfigCatSdkKeyArgs']:
+    def sdk_key(self) -> pulumi.Input[Optional['GetActionConnectionConfigCatSdkKeyArgs']]:
         """
         Configuration for ConfigCat SDK key authentication
         """
         return pulumi.get(self, "sdk_key")
 
     @sdk_key.setter
-    def sdk_key(self, value: Optional['GetActionConnectionConfigCatSdkKeyArgs']):
+    def sdk_key(self, value: pulumi.Input[Optional['GetActionConnectionConfigCatSdkKeyArgs']]):
         pulumi.set(self, "sdk_key", value)
 
 
 class GetActionConnectionConfigCatSdkKeyArgsDict(TypedDict):
-    api_password: _builtins.str
+    api_password: pulumi.Input[_builtins.str]
     """
     ConfigCat Public Management API password
     """
-    api_username: _builtins.str
+    api_username: pulumi.Input[_builtins.str]
     """
     ConfigCat Public Management API username
     """
-    sdk_key: _builtins.str
+    sdk_key: pulumi.Input[_builtins.str]
     """
     ConfigCat SDK key
     """
-    api_password_aws_secrets_manager: NotRequired['GetActionConnectionConfigCatSdkKeyApiPasswordAwsSecretsManagerArgsDict']
+    api_password_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionConfigCatSdkKeyApiPasswordAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
-    api_username_aws_secrets_manager: NotRequired['GetActionConnectionConfigCatSdkKeyApiUsernameAwsSecretsManagerArgsDict']
+    api_username_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionConfigCatSdkKeyApiUsernameAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
-    sdk_key_aws_secrets_manager: NotRequired['GetActionConnectionConfigCatSdkKeySdkKeyAwsSecretsManagerArgsDict']
+    sdk_key_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionConfigCatSdkKeySdkKeyAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
@@ -475422,19 +475422,19 @@ class GetActionConnectionConfigCatSdkKeyArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionConfigCatSdkKeyArgs:
     def __init__(__self__, *,
-                 api_password: _builtins.str,
-                 api_username: _builtins.str,
-                 sdk_key: _builtins.str,
-                 api_password_aws_secrets_manager: Optional['GetActionConnectionConfigCatSdkKeyApiPasswordAwsSecretsManagerArgs'] = None,
-                 api_username_aws_secrets_manager: Optional['GetActionConnectionConfigCatSdkKeyApiUsernameAwsSecretsManagerArgs'] = None,
-                 sdk_key_aws_secrets_manager: Optional['GetActionConnectionConfigCatSdkKeySdkKeyAwsSecretsManagerArgs'] = None):
+                 api_password: pulumi.Input[_builtins.str],
+                 api_username: pulumi.Input[_builtins.str],
+                 sdk_key: pulumi.Input[_builtins.str],
+                 api_password_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionConfigCatSdkKeyApiPasswordAwsSecretsManagerArgs']] = None,
+                 api_username_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionConfigCatSdkKeyApiUsernameAwsSecretsManagerArgs']] = None,
+                 sdk_key_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionConfigCatSdkKeySdkKeyAwsSecretsManagerArgs']] = None):
         """
-        :param _builtins.str api_password: ConfigCat Public Management API password
-        :param _builtins.str api_username: ConfigCat Public Management API username
-        :param _builtins.str sdk_key: ConfigCat SDK key
-        :param 'GetActionConnectionConfigCatSdkKeyApiPasswordAwsSecretsManagerArgs' api_password_aws_secrets_manager: AWS Secrets Manager reference for this field.
-        :param 'GetActionConnectionConfigCatSdkKeyApiUsernameAwsSecretsManagerArgs' api_username_aws_secrets_manager: AWS Secrets Manager reference for this field.
-        :param 'GetActionConnectionConfigCatSdkKeySdkKeyAwsSecretsManagerArgs' sdk_key_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input[_builtins.str] api_password: ConfigCat Public Management API password
+        :param pulumi.Input[_builtins.str] api_username: ConfigCat Public Management API username
+        :param pulumi.Input[_builtins.str] sdk_key: ConfigCat SDK key
+        :param pulumi.Input['GetActionConnectionConfigCatSdkKeyApiPasswordAwsSecretsManagerArgs'] api_password_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input['GetActionConnectionConfigCatSdkKeyApiUsernameAwsSecretsManagerArgs'] api_username_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input['GetActionConnectionConfigCatSdkKeySdkKeyAwsSecretsManagerArgs'] sdk_key_aws_secrets_manager: AWS Secrets Manager reference for this field.
         """
         pulumi.set(__self__, "api_password", api_password)
         pulumi.set(__self__, "api_username", api_username)
@@ -475448,91 +475448,91 @@ class GetActionConnectionConfigCatSdkKeyArgs:
 
     @_builtins.property
     @pulumi.getter(name="apiPassword")
-    def api_password(self) -> _builtins.str:
+    def api_password(self) -> pulumi.Input[_builtins.str]:
         """
         ConfigCat Public Management API password
         """
         return pulumi.get(self, "api_password")
 
     @api_password.setter
-    def api_password(self, value: _builtins.str):
+    def api_password(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "api_password", value)
 
     @_builtins.property
     @pulumi.getter(name="apiUsername")
-    def api_username(self) -> _builtins.str:
+    def api_username(self) -> pulumi.Input[_builtins.str]:
         """
         ConfigCat Public Management API username
         """
         return pulumi.get(self, "api_username")
 
     @api_username.setter
-    def api_username(self, value: _builtins.str):
+    def api_username(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "api_username", value)
 
     @_builtins.property
     @pulumi.getter(name="sdkKey")
-    def sdk_key(self) -> _builtins.str:
+    def sdk_key(self) -> pulumi.Input[_builtins.str]:
         """
         ConfigCat SDK key
         """
         return pulumi.get(self, "sdk_key")
 
     @sdk_key.setter
-    def sdk_key(self, value: _builtins.str):
+    def sdk_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "sdk_key", value)
 
     @_builtins.property
     @pulumi.getter(name="apiPasswordAwsSecretsManager")
-    def api_password_aws_secrets_manager(self) -> Optional['GetActionConnectionConfigCatSdkKeyApiPasswordAwsSecretsManagerArgs']:
+    def api_password_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionConfigCatSdkKeyApiPasswordAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "api_password_aws_secrets_manager")
 
     @api_password_aws_secrets_manager.setter
-    def api_password_aws_secrets_manager(self, value: Optional['GetActionConnectionConfigCatSdkKeyApiPasswordAwsSecretsManagerArgs']):
+    def api_password_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionConfigCatSdkKeyApiPasswordAwsSecretsManagerArgs']]):
         pulumi.set(self, "api_password_aws_secrets_manager", value)
 
     @_builtins.property
     @pulumi.getter(name="apiUsernameAwsSecretsManager")
-    def api_username_aws_secrets_manager(self) -> Optional['GetActionConnectionConfigCatSdkKeyApiUsernameAwsSecretsManagerArgs']:
+    def api_username_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionConfigCatSdkKeyApiUsernameAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "api_username_aws_secrets_manager")
 
     @api_username_aws_secrets_manager.setter
-    def api_username_aws_secrets_manager(self, value: Optional['GetActionConnectionConfigCatSdkKeyApiUsernameAwsSecretsManagerArgs']):
+    def api_username_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionConfigCatSdkKeyApiUsernameAwsSecretsManagerArgs']]):
         pulumi.set(self, "api_username_aws_secrets_manager", value)
 
     @_builtins.property
     @pulumi.getter(name="sdkKeyAwsSecretsManager")
-    def sdk_key_aws_secrets_manager(self) -> Optional['GetActionConnectionConfigCatSdkKeySdkKeyAwsSecretsManagerArgs']:
+    def sdk_key_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionConfigCatSdkKeySdkKeyAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "sdk_key_aws_secrets_manager")
 
     @sdk_key_aws_secrets_manager.setter
-    def sdk_key_aws_secrets_manager(self, value: Optional['GetActionConnectionConfigCatSdkKeySdkKeyAwsSecretsManagerArgs']):
+    def sdk_key_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionConfigCatSdkKeySdkKeyAwsSecretsManagerArgs']]):
         pulumi.set(self, "sdk_key_aws_secrets_manager", value)
 
 
 class GetActionConnectionConfigCatSdkKeyApiPasswordAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -475540,15 +475540,15 @@ class GetActionConnectionConfigCatSdkKeyApiPasswordAwsSecretsManagerArgsDict(Typ
 @pulumi.input_type
 class GetActionConnectionConfigCatSdkKeyApiPasswordAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -475557,67 +475557,67 @@ class GetActionConnectionConfigCatSdkKeyApiPasswordAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionConfigCatSdkKeyApiUsernameAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -475625,15 +475625,15 @@ class GetActionConnectionConfigCatSdkKeyApiUsernameAwsSecretsManagerArgsDict(Typ
 @pulumi.input_type
 class GetActionConnectionConfigCatSdkKeyApiUsernameAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -475642,67 +475642,67 @@ class GetActionConnectionConfigCatSdkKeyApiUsernameAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionConfigCatSdkKeySdkKeyAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -475710,15 +475710,15 @@ class GetActionConnectionConfigCatSdkKeySdkKeyAwsSecretsManagerArgsDict(TypedDic
 @pulumi.input_type
 class GetActionConnectionConfigCatSdkKeySdkKeyAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -475727,55 +475727,55 @@ class GetActionConnectionConfigCatSdkKeySdkKeyAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionDatadogArgsDict(TypedDict):
-    api_key: NotRequired['GetActionConnectionDatadogApiKeyArgsDict']
+    api_key: NotRequired[pulumi.Input[Optional['GetActionConnectionDatadogApiKeyArgsDict']]]
     """
     Configuration for Datadog API and application key authentication
     """
@@ -475783,56 +475783,56 @@ class GetActionConnectionDatadogArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionDatadogArgs:
     def __init__(__self__, *,
-                 api_key: Optional['GetActionConnectionDatadogApiKeyArgs'] = None):
+                 api_key: pulumi.Input[Optional['GetActionConnectionDatadogApiKeyArgs']] = None):
         """
-        :param 'GetActionConnectionDatadogApiKeyArgs' api_key: Configuration for Datadog API and application key authentication
+        :param pulumi.Input['GetActionConnectionDatadogApiKeyArgs'] api_key: Configuration for Datadog API and application key authentication
         """
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> Optional['GetActionConnectionDatadogApiKeyArgs']:
+    def api_key(self) -> pulumi.Input[Optional['GetActionConnectionDatadogApiKeyArgs']]:
         """
         Configuration for Datadog API and application key authentication
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: Optional['GetActionConnectionDatadogApiKeyArgs']):
+    def api_key(self, value: pulumi.Input[Optional['GetActionConnectionDatadogApiKeyArgs']]):
         pulumi.set(self, "api_key", value)
 
 
 class GetActionConnectionDatadogApiKeyArgsDict(TypedDict):
-    api_key: _builtins.str
+    api_key: pulumi.Input[_builtins.str]
     """
     Datadog API key
     """
-    app_key: _builtins.str
+    app_key: pulumi.Input[_builtins.str]
     """
     Datadog application key
     """
-    datacenter: _builtins.str
+    datacenter: pulumi.Input[_builtins.str]
     """
     Datadog site data center
     """
-    subdomain: _builtins.str
+    subdomain: pulumi.Input[_builtins.str]
     """
     Custom subdomain used for URLs generated with this connection
     """
-    api_key_aws_secrets_manager: NotRequired['GetActionConnectionDatadogApiKeyApiKeyAwsSecretsManagerArgsDict']
+    api_key_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionDatadogApiKeyApiKeyAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
-    app_key_aws_secrets_manager: NotRequired['GetActionConnectionDatadogApiKeyAppKeyAwsSecretsManagerArgsDict']
+    app_key_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionDatadogApiKeyAppKeyAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
-    datacenter_aws_secrets_manager: NotRequired['GetActionConnectionDatadogApiKeyDatacenterAwsSecretsManagerArgsDict']
+    datacenter_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionDatadogApiKeyDatacenterAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
-    subdomain_aws_secrets_manager: NotRequired['GetActionConnectionDatadogApiKeySubdomainAwsSecretsManagerArgsDict']
+    subdomain_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionDatadogApiKeySubdomainAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
@@ -475840,23 +475840,23 @@ class GetActionConnectionDatadogApiKeyArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionDatadogApiKeyArgs:
     def __init__(__self__, *,
-                 api_key: _builtins.str,
-                 app_key: _builtins.str,
-                 datacenter: _builtins.str,
-                 subdomain: _builtins.str,
-                 api_key_aws_secrets_manager: Optional['GetActionConnectionDatadogApiKeyApiKeyAwsSecretsManagerArgs'] = None,
-                 app_key_aws_secrets_manager: Optional['GetActionConnectionDatadogApiKeyAppKeyAwsSecretsManagerArgs'] = None,
-                 datacenter_aws_secrets_manager: Optional['GetActionConnectionDatadogApiKeyDatacenterAwsSecretsManagerArgs'] = None,
-                 subdomain_aws_secrets_manager: Optional['GetActionConnectionDatadogApiKeySubdomainAwsSecretsManagerArgs'] = None):
+                 api_key: pulumi.Input[_builtins.str],
+                 app_key: pulumi.Input[_builtins.str],
+                 datacenter: pulumi.Input[_builtins.str],
+                 subdomain: pulumi.Input[_builtins.str],
+                 api_key_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionDatadogApiKeyApiKeyAwsSecretsManagerArgs']] = None,
+                 app_key_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionDatadogApiKeyAppKeyAwsSecretsManagerArgs']] = None,
+                 datacenter_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionDatadogApiKeyDatacenterAwsSecretsManagerArgs']] = None,
+                 subdomain_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionDatadogApiKeySubdomainAwsSecretsManagerArgs']] = None):
         """
-        :param _builtins.str api_key: Datadog API key
-        :param _builtins.str app_key: Datadog application key
-        :param _builtins.str datacenter: Datadog site data center
-        :param _builtins.str subdomain: Custom subdomain used for URLs generated with this connection
-        :param 'GetActionConnectionDatadogApiKeyApiKeyAwsSecretsManagerArgs' api_key_aws_secrets_manager: AWS Secrets Manager reference for this field.
-        :param 'GetActionConnectionDatadogApiKeyAppKeyAwsSecretsManagerArgs' app_key_aws_secrets_manager: AWS Secrets Manager reference for this field.
-        :param 'GetActionConnectionDatadogApiKeyDatacenterAwsSecretsManagerArgs' datacenter_aws_secrets_manager: AWS Secrets Manager reference for this field.
-        :param 'GetActionConnectionDatadogApiKeySubdomainAwsSecretsManagerArgs' subdomain_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input[_builtins.str] api_key: Datadog API key
+        :param pulumi.Input[_builtins.str] app_key: Datadog application key
+        :param pulumi.Input[_builtins.str] datacenter: Datadog site data center
+        :param pulumi.Input[_builtins.str] subdomain: Custom subdomain used for URLs generated with this connection
+        :param pulumi.Input['GetActionConnectionDatadogApiKeyApiKeyAwsSecretsManagerArgs'] api_key_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input['GetActionConnectionDatadogApiKeyAppKeyAwsSecretsManagerArgs'] app_key_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input['GetActionConnectionDatadogApiKeyDatacenterAwsSecretsManagerArgs'] datacenter_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input['GetActionConnectionDatadogApiKeySubdomainAwsSecretsManagerArgs'] subdomain_aws_secrets_manager: AWS Secrets Manager reference for this field.
         """
         pulumi.set(__self__, "api_key", api_key)
         pulumi.set(__self__, "app_key", app_key)
@@ -475873,115 +475873,115 @@ class GetActionConnectionDatadogApiKeyArgs:
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> _builtins.str:
+    def api_key(self) -> pulumi.Input[_builtins.str]:
         """
         Datadog API key
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: _builtins.str):
+    def api_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "api_key", value)
 
     @_builtins.property
     @pulumi.getter(name="appKey")
-    def app_key(self) -> _builtins.str:
+    def app_key(self) -> pulumi.Input[_builtins.str]:
         """
         Datadog application key
         """
         return pulumi.get(self, "app_key")
 
     @app_key.setter
-    def app_key(self, value: _builtins.str):
+    def app_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "app_key", value)
 
     @_builtins.property
     @pulumi.getter
-    def datacenter(self) -> _builtins.str:
+    def datacenter(self) -> pulumi.Input[_builtins.str]:
         """
         Datadog site data center
         """
         return pulumi.get(self, "datacenter")
 
     @datacenter.setter
-    def datacenter(self, value: _builtins.str):
+    def datacenter(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "datacenter", value)
 
     @_builtins.property
     @pulumi.getter
-    def subdomain(self) -> _builtins.str:
+    def subdomain(self) -> pulumi.Input[_builtins.str]:
         """
         Custom subdomain used for URLs generated with this connection
         """
         return pulumi.get(self, "subdomain")
 
     @subdomain.setter
-    def subdomain(self, value: _builtins.str):
+    def subdomain(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "subdomain", value)
 
     @_builtins.property
     @pulumi.getter(name="apiKeyAwsSecretsManager")
-    def api_key_aws_secrets_manager(self) -> Optional['GetActionConnectionDatadogApiKeyApiKeyAwsSecretsManagerArgs']:
+    def api_key_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionDatadogApiKeyApiKeyAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "api_key_aws_secrets_manager")
 
     @api_key_aws_secrets_manager.setter
-    def api_key_aws_secrets_manager(self, value: Optional['GetActionConnectionDatadogApiKeyApiKeyAwsSecretsManagerArgs']):
+    def api_key_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionDatadogApiKeyApiKeyAwsSecretsManagerArgs']]):
         pulumi.set(self, "api_key_aws_secrets_manager", value)
 
     @_builtins.property
     @pulumi.getter(name="appKeyAwsSecretsManager")
-    def app_key_aws_secrets_manager(self) -> Optional['GetActionConnectionDatadogApiKeyAppKeyAwsSecretsManagerArgs']:
+    def app_key_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionDatadogApiKeyAppKeyAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "app_key_aws_secrets_manager")
 
     @app_key_aws_secrets_manager.setter
-    def app_key_aws_secrets_manager(self, value: Optional['GetActionConnectionDatadogApiKeyAppKeyAwsSecretsManagerArgs']):
+    def app_key_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionDatadogApiKeyAppKeyAwsSecretsManagerArgs']]):
         pulumi.set(self, "app_key_aws_secrets_manager", value)
 
     @_builtins.property
     @pulumi.getter(name="datacenterAwsSecretsManager")
-    def datacenter_aws_secrets_manager(self) -> Optional['GetActionConnectionDatadogApiKeyDatacenterAwsSecretsManagerArgs']:
+    def datacenter_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionDatadogApiKeyDatacenterAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "datacenter_aws_secrets_manager")
 
     @datacenter_aws_secrets_manager.setter
-    def datacenter_aws_secrets_manager(self, value: Optional['GetActionConnectionDatadogApiKeyDatacenterAwsSecretsManagerArgs']):
+    def datacenter_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionDatadogApiKeyDatacenterAwsSecretsManagerArgs']]):
         pulumi.set(self, "datacenter_aws_secrets_manager", value)
 
     @_builtins.property
     @pulumi.getter(name="subdomainAwsSecretsManager")
-    def subdomain_aws_secrets_manager(self) -> Optional['GetActionConnectionDatadogApiKeySubdomainAwsSecretsManagerArgs']:
+    def subdomain_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionDatadogApiKeySubdomainAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "subdomain_aws_secrets_manager")
 
     @subdomain_aws_secrets_manager.setter
-    def subdomain_aws_secrets_manager(self, value: Optional['GetActionConnectionDatadogApiKeySubdomainAwsSecretsManagerArgs']):
+    def subdomain_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionDatadogApiKeySubdomainAwsSecretsManagerArgs']]):
         pulumi.set(self, "subdomain_aws_secrets_manager", value)
 
 
 class GetActionConnectionDatadogApiKeyApiKeyAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -475989,15 +475989,15 @@ class GetActionConnectionDatadogApiKeyApiKeyAwsSecretsManagerArgsDict(TypedDict)
 @pulumi.input_type
 class GetActionConnectionDatadogApiKeyApiKeyAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -476006,67 +476006,67 @@ class GetActionConnectionDatadogApiKeyApiKeyAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionDatadogApiKeyAppKeyAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -476074,15 +476074,15 @@ class GetActionConnectionDatadogApiKeyAppKeyAwsSecretsManagerArgsDict(TypedDict)
 @pulumi.input_type
 class GetActionConnectionDatadogApiKeyAppKeyAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -476091,67 +476091,67 @@ class GetActionConnectionDatadogApiKeyAppKeyAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionDatadogApiKeyDatacenterAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -476159,15 +476159,15 @@ class GetActionConnectionDatadogApiKeyDatacenterAwsSecretsManagerArgsDict(TypedD
 @pulumi.input_type
 class GetActionConnectionDatadogApiKeyDatacenterAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -476176,67 +476176,67 @@ class GetActionConnectionDatadogApiKeyDatacenterAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionDatadogApiKeySubdomainAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -476244,15 +476244,15 @@ class GetActionConnectionDatadogApiKeySubdomainAwsSecretsManagerArgsDict(TypedDi
 @pulumi.input_type
 class GetActionConnectionDatadogApiKeySubdomainAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -476261,55 +476261,55 @@ class GetActionConnectionDatadogApiKeySubdomainAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionFastlyArgsDict(TypedDict):
-    api_key: NotRequired['GetActionConnectionFastlyApiKeyArgsDict']
+    api_key: NotRequired[pulumi.Input[Optional['GetActionConnectionFastlyApiKeyArgsDict']]]
     """
     Configuration for Fastly API key authentication
     """
@@ -476317,32 +476317,32 @@ class GetActionConnectionFastlyArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionFastlyArgs:
     def __init__(__self__, *,
-                 api_key: Optional['GetActionConnectionFastlyApiKeyArgs'] = None):
+                 api_key: pulumi.Input[Optional['GetActionConnectionFastlyApiKeyArgs']] = None):
         """
-        :param 'GetActionConnectionFastlyApiKeyArgs' api_key: Configuration for Fastly API key authentication
+        :param pulumi.Input['GetActionConnectionFastlyApiKeyArgs'] api_key: Configuration for Fastly API key authentication
         """
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> Optional['GetActionConnectionFastlyApiKeyArgs']:
+    def api_key(self) -> pulumi.Input[Optional['GetActionConnectionFastlyApiKeyArgs']]:
         """
         Configuration for Fastly API key authentication
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: Optional['GetActionConnectionFastlyApiKeyArgs']):
+    def api_key(self, value: pulumi.Input[Optional['GetActionConnectionFastlyApiKeyArgs']]):
         pulumi.set(self, "api_key", value)
 
 
 class GetActionConnectionFastlyApiKeyArgsDict(TypedDict):
-    api_key: _builtins.str
+    api_key: pulumi.Input[_builtins.str]
     """
     Fastly API key
     """
-    api_key_aws_secrets_manager: NotRequired['GetActionConnectionFastlyApiKeyApiKeyAwsSecretsManagerArgsDict']
+    api_key_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionFastlyApiKeyApiKeyAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
@@ -476350,11 +476350,11 @@ class GetActionConnectionFastlyApiKeyArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionFastlyApiKeyArgs:
     def __init__(__self__, *,
-                 api_key: _builtins.str,
-                 api_key_aws_secrets_manager: Optional['GetActionConnectionFastlyApiKeyApiKeyAwsSecretsManagerArgs'] = None):
+                 api_key: pulumi.Input[_builtins.str],
+                 api_key_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionFastlyApiKeyApiKeyAwsSecretsManagerArgs']] = None):
         """
-        :param _builtins.str api_key: Fastly API key
-        :param 'GetActionConnectionFastlyApiKeyApiKeyAwsSecretsManagerArgs' api_key_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input[_builtins.str] api_key: Fastly API key
+        :param pulumi.Input['GetActionConnectionFastlyApiKeyApiKeyAwsSecretsManagerArgs'] api_key_aws_secrets_manager: AWS Secrets Manager reference for this field.
         """
         pulumi.set(__self__, "api_key", api_key)
         if api_key_aws_secrets_manager is not None:
@@ -476362,43 +476362,43 @@ class GetActionConnectionFastlyApiKeyArgs:
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> _builtins.str:
+    def api_key(self) -> pulumi.Input[_builtins.str]:
         """
         Fastly API key
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: _builtins.str):
+    def api_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "api_key", value)
 
     @_builtins.property
     @pulumi.getter(name="apiKeyAwsSecretsManager")
-    def api_key_aws_secrets_manager(self) -> Optional['GetActionConnectionFastlyApiKeyApiKeyAwsSecretsManagerArgs']:
+    def api_key_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionFastlyApiKeyApiKeyAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "api_key_aws_secrets_manager")
 
     @api_key_aws_secrets_manager.setter
-    def api_key_aws_secrets_manager(self, value: Optional['GetActionConnectionFastlyApiKeyApiKeyAwsSecretsManagerArgs']):
+    def api_key_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionFastlyApiKeyApiKeyAwsSecretsManagerArgs']]):
         pulumi.set(self, "api_key_aws_secrets_manager", value)
 
 
 class GetActionConnectionFastlyApiKeyApiKeyAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -476406,15 +476406,15 @@ class GetActionConnectionFastlyApiKeyApiKeyAwsSecretsManagerArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionFastlyApiKeyApiKeyAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -476423,55 +476423,55 @@ class GetActionConnectionFastlyApiKeyApiKeyAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionFreshserviceArgsDict(TypedDict):
-    api_key: NotRequired['GetActionConnectionFreshserviceApiKeyArgsDict']
+    api_key: NotRequired[pulumi.Input[Optional['GetActionConnectionFreshserviceApiKeyArgsDict']]]
     """
     Configuration for Freshservice API key authentication
     """
@@ -476479,40 +476479,40 @@ class GetActionConnectionFreshserviceArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionFreshserviceArgs:
     def __init__(__self__, *,
-                 api_key: Optional['GetActionConnectionFreshserviceApiKeyArgs'] = None):
+                 api_key: pulumi.Input[Optional['GetActionConnectionFreshserviceApiKeyArgs']] = None):
         """
-        :param 'GetActionConnectionFreshserviceApiKeyArgs' api_key: Configuration for Freshservice API key authentication
+        :param pulumi.Input['GetActionConnectionFreshserviceApiKeyArgs'] api_key: Configuration for Freshservice API key authentication
         """
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> Optional['GetActionConnectionFreshserviceApiKeyArgs']:
+    def api_key(self) -> pulumi.Input[Optional['GetActionConnectionFreshserviceApiKeyArgs']]:
         """
         Configuration for Freshservice API key authentication
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: Optional['GetActionConnectionFreshserviceApiKeyArgs']):
+    def api_key(self, value: pulumi.Input[Optional['GetActionConnectionFreshserviceApiKeyArgs']]):
         pulumi.set(self, "api_key", value)
 
 
 class GetActionConnectionFreshserviceApiKeyArgsDict(TypedDict):
-    api_key: _builtins.str
+    api_key: pulumi.Input[_builtins.str]
     """
     Freshservice API key
     """
-    domain: _builtins.str
+    domain: pulumi.Input[_builtins.str]
     """
     Freshservice domain
     """
-    api_key_aws_secrets_manager: NotRequired['GetActionConnectionFreshserviceApiKeyApiKeyAwsSecretsManagerArgsDict']
+    api_key_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionFreshserviceApiKeyApiKeyAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
-    domain_aws_secrets_manager: NotRequired['GetActionConnectionFreshserviceApiKeyDomainAwsSecretsManagerArgsDict']
+    domain_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionFreshserviceApiKeyDomainAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
@@ -476520,15 +476520,15 @@ class GetActionConnectionFreshserviceApiKeyArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionFreshserviceApiKeyArgs:
     def __init__(__self__, *,
-                 api_key: _builtins.str,
-                 domain: _builtins.str,
-                 api_key_aws_secrets_manager: Optional['GetActionConnectionFreshserviceApiKeyApiKeyAwsSecretsManagerArgs'] = None,
-                 domain_aws_secrets_manager: Optional['GetActionConnectionFreshserviceApiKeyDomainAwsSecretsManagerArgs'] = None):
+                 api_key: pulumi.Input[_builtins.str],
+                 domain: pulumi.Input[_builtins.str],
+                 api_key_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionFreshserviceApiKeyApiKeyAwsSecretsManagerArgs']] = None,
+                 domain_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionFreshserviceApiKeyDomainAwsSecretsManagerArgs']] = None):
         """
-        :param _builtins.str api_key: Freshservice API key
-        :param _builtins.str domain: Freshservice domain
-        :param 'GetActionConnectionFreshserviceApiKeyApiKeyAwsSecretsManagerArgs' api_key_aws_secrets_manager: AWS Secrets Manager reference for this field.
-        :param 'GetActionConnectionFreshserviceApiKeyDomainAwsSecretsManagerArgs' domain_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input[_builtins.str] api_key: Freshservice API key
+        :param pulumi.Input[_builtins.str] domain: Freshservice domain
+        :param pulumi.Input['GetActionConnectionFreshserviceApiKeyApiKeyAwsSecretsManagerArgs'] api_key_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input['GetActionConnectionFreshserviceApiKeyDomainAwsSecretsManagerArgs'] domain_aws_secrets_manager: AWS Secrets Manager reference for this field.
         """
         pulumi.set(__self__, "api_key", api_key)
         pulumi.set(__self__, "domain", domain)
@@ -476539,67 +476539,67 @@ class GetActionConnectionFreshserviceApiKeyArgs:
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> _builtins.str:
+    def api_key(self) -> pulumi.Input[_builtins.str]:
         """
         Freshservice API key
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: _builtins.str):
+    def api_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "api_key", value)
 
     @_builtins.property
     @pulumi.getter
-    def domain(self) -> _builtins.str:
+    def domain(self) -> pulumi.Input[_builtins.str]:
         """
         Freshservice domain
         """
         return pulumi.get(self, "domain")
 
     @domain.setter
-    def domain(self, value: _builtins.str):
+    def domain(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "domain", value)
 
     @_builtins.property
     @pulumi.getter(name="apiKeyAwsSecretsManager")
-    def api_key_aws_secrets_manager(self) -> Optional['GetActionConnectionFreshserviceApiKeyApiKeyAwsSecretsManagerArgs']:
+    def api_key_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionFreshserviceApiKeyApiKeyAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "api_key_aws_secrets_manager")
 
     @api_key_aws_secrets_manager.setter
-    def api_key_aws_secrets_manager(self, value: Optional['GetActionConnectionFreshserviceApiKeyApiKeyAwsSecretsManagerArgs']):
+    def api_key_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionFreshserviceApiKeyApiKeyAwsSecretsManagerArgs']]):
         pulumi.set(self, "api_key_aws_secrets_manager", value)
 
     @_builtins.property
     @pulumi.getter(name="domainAwsSecretsManager")
-    def domain_aws_secrets_manager(self) -> Optional['GetActionConnectionFreshserviceApiKeyDomainAwsSecretsManagerArgs']:
+    def domain_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionFreshserviceApiKeyDomainAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "domain_aws_secrets_manager")
 
     @domain_aws_secrets_manager.setter
-    def domain_aws_secrets_manager(self, value: Optional['GetActionConnectionFreshserviceApiKeyDomainAwsSecretsManagerArgs']):
+    def domain_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionFreshserviceApiKeyDomainAwsSecretsManagerArgs']]):
         pulumi.set(self, "domain_aws_secrets_manager", value)
 
 
 class GetActionConnectionFreshserviceApiKeyApiKeyAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -476607,15 +476607,15 @@ class GetActionConnectionFreshserviceApiKeyApiKeyAwsSecretsManagerArgsDict(Typed
 @pulumi.input_type
 class GetActionConnectionFreshserviceApiKeyApiKeyAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -476624,67 +476624,67 @@ class GetActionConnectionFreshserviceApiKeyApiKeyAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionFreshserviceApiKeyDomainAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -476692,15 +476692,15 @@ class GetActionConnectionFreshserviceApiKeyDomainAwsSecretsManagerArgsDict(Typed
 @pulumi.input_type
 class GetActionConnectionFreshserviceApiKeyDomainAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -476709,55 +476709,55 @@ class GetActionConnectionFreshserviceApiKeyDomainAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionGcpArgsDict(TypedDict):
-    service_account: NotRequired['GetActionConnectionGcpServiceAccountArgsDict']
+    service_account: NotRequired[pulumi.Input[Optional['GetActionConnectionGcpServiceAccountArgsDict']]]
     """
     Configuration for Google Cloud service account authentication
     """
@@ -476765,40 +476765,40 @@ class GetActionConnectionGcpArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionGcpArgs:
     def __init__(__self__, *,
-                 service_account: Optional['GetActionConnectionGcpServiceAccountArgs'] = None):
+                 service_account: pulumi.Input[Optional['GetActionConnectionGcpServiceAccountArgs']] = None):
         """
-        :param 'GetActionConnectionGcpServiceAccountArgs' service_account: Configuration for Google Cloud service account authentication
+        :param pulumi.Input['GetActionConnectionGcpServiceAccountArgs'] service_account: Configuration for Google Cloud service account authentication
         """
         if service_account is not None:
             pulumi.set(__self__, "service_account", service_account)
 
     @_builtins.property
     @pulumi.getter(name="serviceAccount")
-    def service_account(self) -> Optional['GetActionConnectionGcpServiceAccountArgs']:
+    def service_account(self) -> pulumi.Input[Optional['GetActionConnectionGcpServiceAccountArgs']]:
         """
         Configuration for Google Cloud service account authentication
         """
         return pulumi.get(self, "service_account")
 
     @service_account.setter
-    def service_account(self, value: Optional['GetActionConnectionGcpServiceAccountArgs']):
+    def service_account(self, value: pulumi.Input[Optional['GetActionConnectionGcpServiceAccountArgs']]):
         pulumi.set(self, "service_account", value)
 
 
 class GetActionConnectionGcpServiceAccountArgsDict(TypedDict):
-    private_key: _builtins.str
+    private_key: pulumi.Input[_builtins.str]
     """
     Google Cloud service account private key
     """
-    service_account_email: _builtins.str
+    service_account_email: pulumi.Input[_builtins.str]
     """
     Google Cloud service account email
     """
-    private_key_aws_secrets_manager: NotRequired['GetActionConnectionGcpServiceAccountPrivateKeyAwsSecretsManagerArgsDict']
+    private_key_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionGcpServiceAccountPrivateKeyAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
-    service_account_email_aws_secrets_manager: NotRequired['GetActionConnectionGcpServiceAccountServiceAccountEmailAwsSecretsManagerArgsDict']
+    service_account_email_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionGcpServiceAccountServiceAccountEmailAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
@@ -476806,15 +476806,15 @@ class GetActionConnectionGcpServiceAccountArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionGcpServiceAccountArgs:
     def __init__(__self__, *,
-                 private_key: _builtins.str,
-                 service_account_email: _builtins.str,
-                 private_key_aws_secrets_manager: Optional['GetActionConnectionGcpServiceAccountPrivateKeyAwsSecretsManagerArgs'] = None,
-                 service_account_email_aws_secrets_manager: Optional['GetActionConnectionGcpServiceAccountServiceAccountEmailAwsSecretsManagerArgs'] = None):
+                 private_key: pulumi.Input[_builtins.str],
+                 service_account_email: pulumi.Input[_builtins.str],
+                 private_key_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionGcpServiceAccountPrivateKeyAwsSecretsManagerArgs']] = None,
+                 service_account_email_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionGcpServiceAccountServiceAccountEmailAwsSecretsManagerArgs']] = None):
         """
-        :param _builtins.str private_key: Google Cloud service account private key
-        :param _builtins.str service_account_email: Google Cloud service account email
-        :param 'GetActionConnectionGcpServiceAccountPrivateKeyAwsSecretsManagerArgs' private_key_aws_secrets_manager: AWS Secrets Manager reference for this field.
-        :param 'GetActionConnectionGcpServiceAccountServiceAccountEmailAwsSecretsManagerArgs' service_account_email_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input[_builtins.str] private_key: Google Cloud service account private key
+        :param pulumi.Input[_builtins.str] service_account_email: Google Cloud service account email
+        :param pulumi.Input['GetActionConnectionGcpServiceAccountPrivateKeyAwsSecretsManagerArgs'] private_key_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input['GetActionConnectionGcpServiceAccountServiceAccountEmailAwsSecretsManagerArgs'] service_account_email_aws_secrets_manager: AWS Secrets Manager reference for this field.
         """
         pulumi.set(__self__, "private_key", private_key)
         pulumi.set(__self__, "service_account_email", service_account_email)
@@ -476825,67 +476825,67 @@ class GetActionConnectionGcpServiceAccountArgs:
 
     @_builtins.property
     @pulumi.getter(name="privateKey")
-    def private_key(self) -> _builtins.str:
+    def private_key(self) -> pulumi.Input[_builtins.str]:
         """
         Google Cloud service account private key
         """
         return pulumi.get(self, "private_key")
 
     @private_key.setter
-    def private_key(self, value: _builtins.str):
+    def private_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "private_key", value)
 
     @_builtins.property
     @pulumi.getter(name="serviceAccountEmail")
-    def service_account_email(self) -> _builtins.str:
+    def service_account_email(self) -> pulumi.Input[_builtins.str]:
         """
         Google Cloud service account email
         """
         return pulumi.get(self, "service_account_email")
 
     @service_account_email.setter
-    def service_account_email(self, value: _builtins.str):
+    def service_account_email(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "service_account_email", value)
 
     @_builtins.property
     @pulumi.getter(name="privateKeyAwsSecretsManager")
-    def private_key_aws_secrets_manager(self) -> Optional['GetActionConnectionGcpServiceAccountPrivateKeyAwsSecretsManagerArgs']:
+    def private_key_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionGcpServiceAccountPrivateKeyAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "private_key_aws_secrets_manager")
 
     @private_key_aws_secrets_manager.setter
-    def private_key_aws_secrets_manager(self, value: Optional['GetActionConnectionGcpServiceAccountPrivateKeyAwsSecretsManagerArgs']):
+    def private_key_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionGcpServiceAccountPrivateKeyAwsSecretsManagerArgs']]):
         pulumi.set(self, "private_key_aws_secrets_manager", value)
 
     @_builtins.property
     @pulumi.getter(name="serviceAccountEmailAwsSecretsManager")
-    def service_account_email_aws_secrets_manager(self) -> Optional['GetActionConnectionGcpServiceAccountServiceAccountEmailAwsSecretsManagerArgs']:
+    def service_account_email_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionGcpServiceAccountServiceAccountEmailAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "service_account_email_aws_secrets_manager")
 
     @service_account_email_aws_secrets_manager.setter
-    def service_account_email_aws_secrets_manager(self, value: Optional['GetActionConnectionGcpServiceAccountServiceAccountEmailAwsSecretsManagerArgs']):
+    def service_account_email_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionGcpServiceAccountServiceAccountEmailAwsSecretsManagerArgs']]):
         pulumi.set(self, "service_account_email_aws_secrets_manager", value)
 
 
 class GetActionConnectionGcpServiceAccountPrivateKeyAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -476893,15 +476893,15 @@ class GetActionConnectionGcpServiceAccountPrivateKeyAwsSecretsManagerArgsDict(Ty
 @pulumi.input_type
 class GetActionConnectionGcpServiceAccountPrivateKeyAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -476910,67 +476910,67 @@ class GetActionConnectionGcpServiceAccountPrivateKeyAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionGcpServiceAccountServiceAccountEmailAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -476978,15 +476978,15 @@ class GetActionConnectionGcpServiceAccountServiceAccountEmailAwsSecretsManagerAr
 @pulumi.input_type
 class GetActionConnectionGcpServiceAccountServiceAccountEmailAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -476995,55 +476995,55 @@ class GetActionConnectionGcpServiceAccountServiceAccountEmailAwsSecretsManagerAr
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionGeminiArgsDict(TypedDict):
-    api_key: NotRequired['GetActionConnectionGeminiApiKeyArgsDict']
+    api_key: NotRequired[pulumi.Input[Optional['GetActionConnectionGeminiApiKeyArgsDict']]]
     """
     Configuration for Gemini API key authentication
     """
@@ -477051,32 +477051,32 @@ class GetActionConnectionGeminiArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionGeminiArgs:
     def __init__(__self__, *,
-                 api_key: Optional['GetActionConnectionGeminiApiKeyArgs'] = None):
+                 api_key: pulumi.Input[Optional['GetActionConnectionGeminiApiKeyArgs']] = None):
         """
-        :param 'GetActionConnectionGeminiApiKeyArgs' api_key: Configuration for Gemini API key authentication
+        :param pulumi.Input['GetActionConnectionGeminiApiKeyArgs'] api_key: Configuration for Gemini API key authentication
         """
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> Optional['GetActionConnectionGeminiApiKeyArgs']:
+    def api_key(self) -> pulumi.Input[Optional['GetActionConnectionGeminiApiKeyArgs']]:
         """
         Configuration for Gemini API key authentication
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: Optional['GetActionConnectionGeminiApiKeyArgs']):
+    def api_key(self, value: pulumi.Input[Optional['GetActionConnectionGeminiApiKeyArgs']]):
         pulumi.set(self, "api_key", value)
 
 
 class GetActionConnectionGeminiApiKeyArgsDict(TypedDict):
-    api_key: _builtins.str
+    api_key: pulumi.Input[_builtins.str]
     """
     Gemini API key
     """
-    api_key_aws_secrets_manager: NotRequired['GetActionConnectionGeminiApiKeyApiKeyAwsSecretsManagerArgsDict']
+    api_key_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionGeminiApiKeyApiKeyAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
@@ -477084,11 +477084,11 @@ class GetActionConnectionGeminiApiKeyArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionGeminiApiKeyArgs:
     def __init__(__self__, *,
-                 api_key: _builtins.str,
-                 api_key_aws_secrets_manager: Optional['GetActionConnectionGeminiApiKeyApiKeyAwsSecretsManagerArgs'] = None):
+                 api_key: pulumi.Input[_builtins.str],
+                 api_key_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionGeminiApiKeyApiKeyAwsSecretsManagerArgs']] = None):
         """
-        :param _builtins.str api_key: Gemini API key
-        :param 'GetActionConnectionGeminiApiKeyApiKeyAwsSecretsManagerArgs' api_key_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input[_builtins.str] api_key: Gemini API key
+        :param pulumi.Input['GetActionConnectionGeminiApiKeyApiKeyAwsSecretsManagerArgs'] api_key_aws_secrets_manager: AWS Secrets Manager reference for this field.
         """
         pulumi.set(__self__, "api_key", api_key)
         if api_key_aws_secrets_manager is not None:
@@ -477096,43 +477096,43 @@ class GetActionConnectionGeminiApiKeyArgs:
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> _builtins.str:
+    def api_key(self) -> pulumi.Input[_builtins.str]:
         """
         Gemini API key
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: _builtins.str):
+    def api_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "api_key", value)
 
     @_builtins.property
     @pulumi.getter(name="apiKeyAwsSecretsManager")
-    def api_key_aws_secrets_manager(self) -> Optional['GetActionConnectionGeminiApiKeyApiKeyAwsSecretsManagerArgs']:
+    def api_key_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionGeminiApiKeyApiKeyAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "api_key_aws_secrets_manager")
 
     @api_key_aws_secrets_manager.setter
-    def api_key_aws_secrets_manager(self, value: Optional['GetActionConnectionGeminiApiKeyApiKeyAwsSecretsManagerArgs']):
+    def api_key_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionGeminiApiKeyApiKeyAwsSecretsManagerArgs']]):
         pulumi.set(self, "api_key_aws_secrets_manager", value)
 
 
 class GetActionConnectionGeminiApiKeyApiKeyAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -477140,15 +477140,15 @@ class GetActionConnectionGeminiApiKeyApiKeyAwsSecretsManagerArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionGeminiApiKeyApiKeyAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -477157,55 +477157,55 @@ class GetActionConnectionGeminiApiKeyApiKeyAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionGitlabArgsDict(TypedDict):
-    api_key: NotRequired['GetActionConnectionGitlabApiKeyArgsDict']
+    api_key: NotRequired[pulumi.Input[Optional['GetActionConnectionGitlabApiKeyArgsDict']]]
     """
     Configuration for GitLab API key authentication
     """
@@ -477213,32 +477213,32 @@ class GetActionConnectionGitlabArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionGitlabArgs:
     def __init__(__self__, *,
-                 api_key: Optional['GetActionConnectionGitlabApiKeyArgs'] = None):
+                 api_key: pulumi.Input[Optional['GetActionConnectionGitlabApiKeyArgs']] = None):
         """
-        :param 'GetActionConnectionGitlabApiKeyArgs' api_key: Configuration for GitLab API key authentication
+        :param pulumi.Input['GetActionConnectionGitlabApiKeyArgs'] api_key: Configuration for GitLab API key authentication
         """
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> Optional['GetActionConnectionGitlabApiKeyArgs']:
+    def api_key(self) -> pulumi.Input[Optional['GetActionConnectionGitlabApiKeyArgs']]:
         """
         Configuration for GitLab API key authentication
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: Optional['GetActionConnectionGitlabApiKeyArgs']):
+    def api_key(self, value: pulumi.Input[Optional['GetActionConnectionGitlabApiKeyArgs']]):
         pulumi.set(self, "api_key", value)
 
 
 class GetActionConnectionGitlabApiKeyArgsDict(TypedDict):
-    api_token: _builtins.str
+    api_token: pulumi.Input[_builtins.str]
     """
     GitLab API token
     """
-    api_token_aws_secrets_manager: NotRequired['GetActionConnectionGitlabApiKeyApiTokenAwsSecretsManagerArgsDict']
+    api_token_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionGitlabApiKeyApiTokenAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
@@ -477246,11 +477246,11 @@ class GetActionConnectionGitlabApiKeyArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionGitlabApiKeyArgs:
     def __init__(__self__, *,
-                 api_token: _builtins.str,
-                 api_token_aws_secrets_manager: Optional['GetActionConnectionGitlabApiKeyApiTokenAwsSecretsManagerArgs'] = None):
+                 api_token: pulumi.Input[_builtins.str],
+                 api_token_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionGitlabApiKeyApiTokenAwsSecretsManagerArgs']] = None):
         """
-        :param _builtins.str api_token: GitLab API token
-        :param 'GetActionConnectionGitlabApiKeyApiTokenAwsSecretsManagerArgs' api_token_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input[_builtins.str] api_token: GitLab API token
+        :param pulumi.Input['GetActionConnectionGitlabApiKeyApiTokenAwsSecretsManagerArgs'] api_token_aws_secrets_manager: AWS Secrets Manager reference for this field.
         """
         pulumi.set(__self__, "api_token", api_token)
         if api_token_aws_secrets_manager is not None:
@@ -477258,43 +477258,43 @@ class GetActionConnectionGitlabApiKeyArgs:
 
     @_builtins.property
     @pulumi.getter(name="apiToken")
-    def api_token(self) -> _builtins.str:
+    def api_token(self) -> pulumi.Input[_builtins.str]:
         """
         GitLab API token
         """
         return pulumi.get(self, "api_token")
 
     @api_token.setter
-    def api_token(self, value: _builtins.str):
+    def api_token(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "api_token", value)
 
     @_builtins.property
     @pulumi.getter(name="apiTokenAwsSecretsManager")
-    def api_token_aws_secrets_manager(self) -> Optional['GetActionConnectionGitlabApiKeyApiTokenAwsSecretsManagerArgs']:
+    def api_token_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionGitlabApiKeyApiTokenAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "api_token_aws_secrets_manager")
 
     @api_token_aws_secrets_manager.setter
-    def api_token_aws_secrets_manager(self, value: Optional['GetActionConnectionGitlabApiKeyApiTokenAwsSecretsManagerArgs']):
+    def api_token_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionGitlabApiKeyApiTokenAwsSecretsManagerArgs']]):
         pulumi.set(self, "api_token_aws_secrets_manager", value)
 
 
 class GetActionConnectionGitlabApiKeyApiTokenAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -477302,15 +477302,15 @@ class GetActionConnectionGitlabApiKeyApiTokenAwsSecretsManagerArgsDict(TypedDict
 @pulumi.input_type
 class GetActionConnectionGitlabApiKeyApiTokenAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -477319,55 +477319,55 @@ class GetActionConnectionGitlabApiKeyApiTokenAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionGreyNoiseArgsDict(TypedDict):
-    api_key: NotRequired['GetActionConnectionGreyNoiseApiKeyArgsDict']
+    api_key: NotRequired[pulumi.Input[Optional['GetActionConnectionGreyNoiseApiKeyArgsDict']]]
     """
     Configuration for GreyNoise API key authentication
     """
@@ -477375,32 +477375,32 @@ class GetActionConnectionGreyNoiseArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionGreyNoiseArgs:
     def __init__(__self__, *,
-                 api_key: Optional['GetActionConnectionGreyNoiseApiKeyArgs'] = None):
+                 api_key: pulumi.Input[Optional['GetActionConnectionGreyNoiseApiKeyArgs']] = None):
         """
-        :param 'GetActionConnectionGreyNoiseApiKeyArgs' api_key: Configuration for GreyNoise API key authentication
+        :param pulumi.Input['GetActionConnectionGreyNoiseApiKeyArgs'] api_key: Configuration for GreyNoise API key authentication
         """
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> Optional['GetActionConnectionGreyNoiseApiKeyArgs']:
+    def api_key(self) -> pulumi.Input[Optional['GetActionConnectionGreyNoiseApiKeyArgs']]:
         """
         Configuration for GreyNoise API key authentication
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: Optional['GetActionConnectionGreyNoiseApiKeyArgs']):
+    def api_key(self, value: pulumi.Input[Optional['GetActionConnectionGreyNoiseApiKeyArgs']]):
         pulumi.set(self, "api_key", value)
 
 
 class GetActionConnectionGreyNoiseApiKeyArgsDict(TypedDict):
-    api_key: _builtins.str
+    api_key: pulumi.Input[_builtins.str]
     """
     GreyNoise API key
     """
-    api_key_aws_secrets_manager: NotRequired['GetActionConnectionGreyNoiseApiKeyApiKeyAwsSecretsManagerArgsDict']
+    api_key_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionGreyNoiseApiKeyApiKeyAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
@@ -477408,11 +477408,11 @@ class GetActionConnectionGreyNoiseApiKeyArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionGreyNoiseApiKeyArgs:
     def __init__(__self__, *,
-                 api_key: _builtins.str,
-                 api_key_aws_secrets_manager: Optional['GetActionConnectionGreyNoiseApiKeyApiKeyAwsSecretsManagerArgs'] = None):
+                 api_key: pulumi.Input[_builtins.str],
+                 api_key_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionGreyNoiseApiKeyApiKeyAwsSecretsManagerArgs']] = None):
         """
-        :param _builtins.str api_key: GreyNoise API key
-        :param 'GetActionConnectionGreyNoiseApiKeyApiKeyAwsSecretsManagerArgs' api_key_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input[_builtins.str] api_key: GreyNoise API key
+        :param pulumi.Input['GetActionConnectionGreyNoiseApiKeyApiKeyAwsSecretsManagerArgs'] api_key_aws_secrets_manager: AWS Secrets Manager reference for this field.
         """
         pulumi.set(__self__, "api_key", api_key)
         if api_key_aws_secrets_manager is not None:
@@ -477420,43 +477420,43 @@ class GetActionConnectionGreyNoiseApiKeyArgs:
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> _builtins.str:
+    def api_key(self) -> pulumi.Input[_builtins.str]:
         """
         GreyNoise API key
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: _builtins.str):
+    def api_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "api_key", value)
 
     @_builtins.property
     @pulumi.getter(name="apiKeyAwsSecretsManager")
-    def api_key_aws_secrets_manager(self) -> Optional['GetActionConnectionGreyNoiseApiKeyApiKeyAwsSecretsManagerArgs']:
+    def api_key_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionGreyNoiseApiKeyApiKeyAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "api_key_aws_secrets_manager")
 
     @api_key_aws_secrets_manager.setter
-    def api_key_aws_secrets_manager(self, value: Optional['GetActionConnectionGreyNoiseApiKeyApiKeyAwsSecretsManagerArgs']):
+    def api_key_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionGreyNoiseApiKeyApiKeyAwsSecretsManagerArgs']]):
         pulumi.set(self, "api_key_aws_secrets_manager", value)
 
 
 class GetActionConnectionGreyNoiseApiKeyApiKeyAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -477464,15 +477464,15 @@ class GetActionConnectionGreyNoiseApiKeyApiKeyAwsSecretsManagerArgsDict(TypedDic
 @pulumi.input_type
 class GetActionConnectionGreyNoiseApiKeyApiKeyAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -477481,59 +477481,59 @@ class GetActionConnectionGreyNoiseApiKeyApiKeyAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionHttpArgsDict(TypedDict):
-    base_url: _builtins.str
+    base_url: pulumi.Input[_builtins.str]
     """
     Base HTTP url for the integration
     """
-    token_auth: NotRequired['GetActionConnectionHttpTokenAuthArgsDict']
+    token_auth: NotRequired[pulumi.Input[Optional['GetActionConnectionHttpTokenAuthArgsDict']]]
     """
     Configuration for an HTTP connection that uses token auth
     """
@@ -477541,11 +477541,11 @@ class GetActionConnectionHttpArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionHttpArgs:
     def __init__(__self__, *,
-                 base_url: _builtins.str,
-                 token_auth: Optional['GetActionConnectionHttpTokenAuthArgs'] = None):
+                 base_url: pulumi.Input[_builtins.str],
+                 token_auth: pulumi.Input[Optional['GetActionConnectionHttpTokenAuthArgs']] = None):
         """
-        :param _builtins.str base_url: Base HTTP url for the integration
-        :param 'GetActionConnectionHttpTokenAuthArgs' token_auth: Configuration for an HTTP connection that uses token auth
+        :param pulumi.Input[_builtins.str] base_url: Base HTTP url for the integration
+        :param pulumi.Input['GetActionConnectionHttpTokenAuthArgs'] token_auth: Configuration for an HTTP connection that uses token auth
         """
         pulumi.set(__self__, "base_url", base_url)
         if token_auth is not None:
@@ -477553,43 +477553,43 @@ class GetActionConnectionHttpArgs:
 
     @_builtins.property
     @pulumi.getter(name="baseUrl")
-    def base_url(self) -> _builtins.str:
+    def base_url(self) -> pulumi.Input[_builtins.str]:
         """
         Base HTTP url for the integration
         """
         return pulumi.get(self, "base_url")
 
     @base_url.setter
-    def base_url(self, value: _builtins.str):
+    def base_url(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "base_url", value)
 
     @_builtins.property
     @pulumi.getter(name="tokenAuth")
-    def token_auth(self) -> Optional['GetActionConnectionHttpTokenAuthArgs']:
+    def token_auth(self) -> pulumi.Input[Optional['GetActionConnectionHttpTokenAuthArgs']]:
         """
         Configuration for an HTTP connection that uses token auth
         """
         return pulumi.get(self, "token_auth")
 
     @token_auth.setter
-    def token_auth(self, value: Optional['GetActionConnectionHttpTokenAuthArgs']):
+    def token_auth(self, value: pulumi.Input[Optional['GetActionConnectionHttpTokenAuthArgs']]):
         pulumi.set(self, "token_auth", value)
 
 
 class GetActionConnectionHttpTokenAuthArgsDict(TypedDict):
-    body: NotRequired['GetActionConnectionHttpTokenAuthBodyArgsDict']
+    body: NotRequired[pulumi.Input[Optional['GetActionConnectionHttpTokenAuthBodyArgsDict']]]
     """
     Body for HTTP authentication
     """
-    headers: NotRequired[Sequence['GetActionConnectionHttpTokenAuthHeaderArgsDict']]
+    headers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetActionConnectionHttpTokenAuthHeaderArgsDict']]]]]
     """
     Header for HTTP authentication
     """
-    tokens: NotRequired[Sequence['GetActionConnectionHttpTokenAuthTokenArgsDict']]
+    tokens: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetActionConnectionHttpTokenAuthTokenArgsDict']]]]]
     """
     Token for HTTP authentication
     """
-    url_parameters: NotRequired[Sequence['GetActionConnectionHttpTokenAuthUrlParameterArgsDict']]
+    url_parameters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetActionConnectionHttpTokenAuthUrlParameterArgsDict']]]]]
     """
     URL parameter for HTTP authentication
     """
@@ -477597,15 +477597,15 @@ class GetActionConnectionHttpTokenAuthArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionHttpTokenAuthArgs:
     def __init__(__self__, *,
-                 body: Optional['GetActionConnectionHttpTokenAuthBodyArgs'] = None,
-                 headers: Optional[Sequence['GetActionConnectionHttpTokenAuthHeaderArgs']] = None,
-                 tokens: Optional[Sequence['GetActionConnectionHttpTokenAuthTokenArgs']] = None,
-                 url_parameters: Optional[Sequence['GetActionConnectionHttpTokenAuthUrlParameterArgs']] = None):
+                 body: pulumi.Input[Optional['GetActionConnectionHttpTokenAuthBodyArgs']] = None,
+                 headers: pulumi.Input[Optional[Sequence[pulumi.Input['GetActionConnectionHttpTokenAuthHeaderArgs']]]] = None,
+                 tokens: pulumi.Input[Optional[Sequence[pulumi.Input['GetActionConnectionHttpTokenAuthTokenArgs']]]] = None,
+                 url_parameters: pulumi.Input[Optional[Sequence[pulumi.Input['GetActionConnectionHttpTokenAuthUrlParameterArgs']]]] = None):
         """
-        :param 'GetActionConnectionHttpTokenAuthBodyArgs' body: Body for HTTP authentication
-        :param Sequence['GetActionConnectionHttpTokenAuthHeaderArgs'] headers: Header for HTTP authentication
-        :param Sequence['GetActionConnectionHttpTokenAuthTokenArgs'] tokens: Token for HTTP authentication
-        :param Sequence['GetActionConnectionHttpTokenAuthUrlParameterArgs'] url_parameters: URL parameter for HTTP authentication
+        :param pulumi.Input['GetActionConnectionHttpTokenAuthBodyArgs'] body: Body for HTTP authentication
+        :param pulumi.Input[Sequence[pulumi.Input['GetActionConnectionHttpTokenAuthHeaderArgs']]] headers: Header for HTTP authentication
+        :param pulumi.Input[Sequence[pulumi.Input['GetActionConnectionHttpTokenAuthTokenArgs']]] tokens: Token for HTTP authentication
+        :param pulumi.Input[Sequence[pulumi.Input['GetActionConnectionHttpTokenAuthUrlParameterArgs']]] url_parameters: URL parameter for HTTP authentication
         """
         if body is not None:
             pulumi.set(__self__, "body", body)
@@ -477618,59 +477618,59 @@ class GetActionConnectionHttpTokenAuthArgs:
 
     @_builtins.property
     @pulumi.getter
-    def body(self) -> Optional['GetActionConnectionHttpTokenAuthBodyArgs']:
+    def body(self) -> pulumi.Input[Optional['GetActionConnectionHttpTokenAuthBodyArgs']]:
         """
         Body for HTTP authentication
         """
         return pulumi.get(self, "body")
 
     @body.setter
-    def body(self, value: Optional['GetActionConnectionHttpTokenAuthBodyArgs']):
+    def body(self, value: pulumi.Input[Optional['GetActionConnectionHttpTokenAuthBodyArgs']]):
         pulumi.set(self, "body", value)
 
     @_builtins.property
     @pulumi.getter
-    def headers(self) -> Optional[Sequence['GetActionConnectionHttpTokenAuthHeaderArgs']]:
+    def headers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetActionConnectionHttpTokenAuthHeaderArgs']]]]:
         """
         Header for HTTP authentication
         """
         return pulumi.get(self, "headers")
 
     @headers.setter
-    def headers(self, value: Optional[Sequence['GetActionConnectionHttpTokenAuthHeaderArgs']]):
+    def headers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetActionConnectionHttpTokenAuthHeaderArgs']]]]):
         pulumi.set(self, "headers", value)
 
     @_builtins.property
     @pulumi.getter
-    def tokens(self) -> Optional[Sequence['GetActionConnectionHttpTokenAuthTokenArgs']]:
+    def tokens(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetActionConnectionHttpTokenAuthTokenArgs']]]]:
         """
         Token for HTTP authentication
         """
         return pulumi.get(self, "tokens")
 
     @tokens.setter
-    def tokens(self, value: Optional[Sequence['GetActionConnectionHttpTokenAuthTokenArgs']]):
+    def tokens(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetActionConnectionHttpTokenAuthTokenArgs']]]]):
         pulumi.set(self, "tokens", value)
 
     @_builtins.property
     @pulumi.getter(name="urlParameters")
-    def url_parameters(self) -> Optional[Sequence['GetActionConnectionHttpTokenAuthUrlParameterArgs']]:
+    def url_parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetActionConnectionHttpTokenAuthUrlParameterArgs']]]]:
         """
         URL parameter for HTTP authentication
         """
         return pulumi.get(self, "url_parameters")
 
     @url_parameters.setter
-    def url_parameters(self, value: Optional[Sequence['GetActionConnectionHttpTokenAuthUrlParameterArgs']]):
+    def url_parameters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetActionConnectionHttpTokenAuthUrlParameterArgs']]]]):
         pulumi.set(self, "url_parameters", value)
 
 
 class GetActionConnectionHttpTokenAuthBodyArgsDict(TypedDict):
-    content: _builtins.str
+    content: pulumi.Input[_builtins.str]
     """
     Serialized body content
     """
-    content_type: _builtins.str
+    content_type: pulumi.Input[_builtins.str]
     """
     Content type of the body
     """
@@ -477678,94 +477678,94 @@ class GetActionConnectionHttpTokenAuthBodyArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionHttpTokenAuthBodyArgs:
     def __init__(__self__, *,
-                 content: _builtins.str,
-                 content_type: _builtins.str):
+                 content: pulumi.Input[_builtins.str],
+                 content_type: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str content: Serialized body content
-        :param _builtins.str content_type: Content type of the body
+        :param pulumi.Input[_builtins.str] content: Serialized body content
+        :param pulumi.Input[_builtins.str] content_type: Content type of the body
         """
         pulumi.set(__self__, "content", content)
         pulumi.set(__self__, "content_type", content_type)
 
     @_builtins.property
     @pulumi.getter
-    def content(self) -> _builtins.str:
+    def content(self) -> pulumi.Input[_builtins.str]:
         """
         Serialized body content
         """
         return pulumi.get(self, "content")
 
     @content.setter
-    def content(self, value: _builtins.str):
+    def content(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "content", value)
 
     @_builtins.property
     @pulumi.getter(name="contentType")
-    def content_type(self) -> _builtins.str:
+    def content_type(self) -> pulumi.Input[_builtins.str]:
         """
         Content type of the body
         """
         return pulumi.get(self, "content_type")
 
     @content_type.setter
-    def content_type(self, value: _builtins.str):
+    def content_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "content_type", value)
 
 
 class GetActionConnectionHttpTokenAuthHeaderArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Header name
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
 
 @pulumi.input_type
 class GetActionConnectionHttpTokenAuthHeaderArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 value: _builtins.str):
+                 name: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str name: Header name
+        :param pulumi.Input[_builtins.str] name: Header name
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Header name
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
 
 class GetActionConnectionHttpTokenAuthTokenArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Token name
     """
-    type: _builtins.str
+    type: pulumi.Input[_builtins.str]
     """
     Token type
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     Token value
     """
-    value_aws_secrets_manager: NotRequired['GetActionConnectionHttpTokenAuthTokenValueAwsSecretsManagerArgsDict']
+    value_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionHttpTokenAuthTokenValueAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
@@ -477773,15 +477773,15 @@ class GetActionConnectionHttpTokenAuthTokenArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionHttpTokenAuthTokenArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 type: _builtins.str,
-                 value: _builtins.str,
-                 value_aws_secrets_manager: Optional['GetActionConnectionHttpTokenAuthTokenValueAwsSecretsManagerArgs'] = None):
+                 name: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str],
+                 value_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionHttpTokenAuthTokenValueAwsSecretsManagerArgs']] = None):
         """
-        :param _builtins.str name: Token name
-        :param _builtins.str type: Token type
-        :param _builtins.str value: Token value
-        :param 'GetActionConnectionHttpTokenAuthTokenValueAwsSecretsManagerArgs' value_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input[_builtins.str] name: Token name
+        :param pulumi.Input[_builtins.str] type: Token type
+        :param pulumi.Input[_builtins.str] value: Token value
+        :param pulumi.Input['GetActionConnectionHttpTokenAuthTokenValueAwsSecretsManagerArgs'] value_aws_secrets_manager: AWS Secrets Manager reference for this field.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
@@ -477791,67 +477791,67 @@ class GetActionConnectionHttpTokenAuthTokenArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Token name
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
         Token type
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         Token value
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
     @_builtins.property
     @pulumi.getter(name="valueAwsSecretsManager")
-    def value_aws_secrets_manager(self) -> Optional['GetActionConnectionHttpTokenAuthTokenValueAwsSecretsManagerArgs']:
+    def value_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionHttpTokenAuthTokenValueAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "value_aws_secrets_manager")
 
     @value_aws_secrets_manager.setter
-    def value_aws_secrets_manager(self, value: Optional['GetActionConnectionHttpTokenAuthTokenValueAwsSecretsManagerArgs']):
+    def value_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionHttpTokenAuthTokenValueAwsSecretsManagerArgs']]):
         pulumi.set(self, "value_aws_secrets_manager", value)
 
 
 class GetActionConnectionHttpTokenAuthTokenValueAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -477859,15 +477859,15 @@ class GetActionConnectionHttpTokenAuthTokenValueAwsSecretsManagerArgsDict(TypedD
 @pulumi.input_type
 class GetActionConnectionHttpTokenAuthTokenValueAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -477876,59 +477876,59 @@ class GetActionConnectionHttpTokenAuthTokenValueAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionHttpTokenAuthUrlParameterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     URL parameter name
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     URL parameter value
     """
@@ -477936,42 +477936,42 @@ class GetActionConnectionHttpTokenAuthUrlParameterArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionHttpTokenAuthUrlParameterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 value: _builtins.str):
+                 name: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str name: URL parameter name
-        :param _builtins.str value: URL parameter value
+        :param pulumi.Input[_builtins.str] name: URL parameter name
+        :param pulumi.Input[_builtins.str] value: URL parameter value
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         URL parameter name
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         URL parameter value
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
 
 class GetActionConnectionLaunchDarklyArgsDict(TypedDict):
-    api_key: NotRequired['GetActionConnectionLaunchDarklyApiKeyArgsDict']
+    api_key: NotRequired[pulumi.Input[Optional['GetActionConnectionLaunchDarklyApiKeyArgsDict']]]
     """
     Configuration for LaunchDarkly API key authentication
     """
@@ -477979,32 +477979,32 @@ class GetActionConnectionLaunchDarklyArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionLaunchDarklyArgs:
     def __init__(__self__, *,
-                 api_key: Optional['GetActionConnectionLaunchDarklyApiKeyArgs'] = None):
+                 api_key: pulumi.Input[Optional['GetActionConnectionLaunchDarklyApiKeyArgs']] = None):
         """
-        :param 'GetActionConnectionLaunchDarklyApiKeyArgs' api_key: Configuration for LaunchDarkly API key authentication
+        :param pulumi.Input['GetActionConnectionLaunchDarklyApiKeyArgs'] api_key: Configuration for LaunchDarkly API key authentication
         """
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> Optional['GetActionConnectionLaunchDarklyApiKeyArgs']:
+    def api_key(self) -> pulumi.Input[Optional['GetActionConnectionLaunchDarklyApiKeyArgs']]:
         """
         Configuration for LaunchDarkly API key authentication
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: Optional['GetActionConnectionLaunchDarklyApiKeyArgs']):
+    def api_key(self, value: pulumi.Input[Optional['GetActionConnectionLaunchDarklyApiKeyArgs']]):
         pulumi.set(self, "api_key", value)
 
 
 class GetActionConnectionLaunchDarklyApiKeyArgsDict(TypedDict):
-    api_token: _builtins.str
+    api_token: pulumi.Input[_builtins.str]
     """
     LaunchDarkly API token
     """
-    api_token_aws_secrets_manager: NotRequired['GetActionConnectionLaunchDarklyApiKeyApiTokenAwsSecretsManagerArgsDict']
+    api_token_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionLaunchDarklyApiKeyApiTokenAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
@@ -478012,11 +478012,11 @@ class GetActionConnectionLaunchDarklyApiKeyArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionLaunchDarklyApiKeyArgs:
     def __init__(__self__, *,
-                 api_token: _builtins.str,
-                 api_token_aws_secrets_manager: Optional['GetActionConnectionLaunchDarklyApiKeyApiTokenAwsSecretsManagerArgs'] = None):
+                 api_token: pulumi.Input[_builtins.str],
+                 api_token_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionLaunchDarklyApiKeyApiTokenAwsSecretsManagerArgs']] = None):
         """
-        :param _builtins.str api_token: LaunchDarkly API token
-        :param 'GetActionConnectionLaunchDarklyApiKeyApiTokenAwsSecretsManagerArgs' api_token_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input[_builtins.str] api_token: LaunchDarkly API token
+        :param pulumi.Input['GetActionConnectionLaunchDarklyApiKeyApiTokenAwsSecretsManagerArgs'] api_token_aws_secrets_manager: AWS Secrets Manager reference for this field.
         """
         pulumi.set(__self__, "api_token", api_token)
         if api_token_aws_secrets_manager is not None:
@@ -478024,43 +478024,43 @@ class GetActionConnectionLaunchDarklyApiKeyArgs:
 
     @_builtins.property
     @pulumi.getter(name="apiToken")
-    def api_token(self) -> _builtins.str:
+    def api_token(self) -> pulumi.Input[_builtins.str]:
         """
         LaunchDarkly API token
         """
         return pulumi.get(self, "api_token")
 
     @api_token.setter
-    def api_token(self, value: _builtins.str):
+    def api_token(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "api_token", value)
 
     @_builtins.property
     @pulumi.getter(name="apiTokenAwsSecretsManager")
-    def api_token_aws_secrets_manager(self) -> Optional['GetActionConnectionLaunchDarklyApiKeyApiTokenAwsSecretsManagerArgs']:
+    def api_token_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionLaunchDarklyApiKeyApiTokenAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "api_token_aws_secrets_manager")
 
     @api_token_aws_secrets_manager.setter
-    def api_token_aws_secrets_manager(self, value: Optional['GetActionConnectionLaunchDarklyApiKeyApiTokenAwsSecretsManagerArgs']):
+    def api_token_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionLaunchDarklyApiKeyApiTokenAwsSecretsManagerArgs']]):
         pulumi.set(self, "api_token_aws_secrets_manager", value)
 
 
 class GetActionConnectionLaunchDarklyApiKeyApiTokenAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -478068,15 +478068,15 @@ class GetActionConnectionLaunchDarklyApiKeyApiTokenAwsSecretsManagerArgsDict(Typ
 @pulumi.input_type
 class GetActionConnectionLaunchDarklyApiKeyApiTokenAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -478085,55 +478085,55 @@ class GetActionConnectionLaunchDarklyApiKeyApiTokenAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionNotionArgsDict(TypedDict):
-    api_key: NotRequired['GetActionConnectionNotionApiKeyArgsDict']
+    api_key: NotRequired[pulumi.Input[Optional['GetActionConnectionNotionApiKeyArgsDict']]]
     """
     Configuration for Notion API key authentication
     """
@@ -478141,32 +478141,32 @@ class GetActionConnectionNotionArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionNotionArgs:
     def __init__(__self__, *,
-                 api_key: Optional['GetActionConnectionNotionApiKeyArgs'] = None):
+                 api_key: pulumi.Input[Optional['GetActionConnectionNotionApiKeyArgs']] = None):
         """
-        :param 'GetActionConnectionNotionApiKeyArgs' api_key: Configuration for Notion API key authentication
+        :param pulumi.Input['GetActionConnectionNotionApiKeyArgs'] api_key: Configuration for Notion API key authentication
         """
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> Optional['GetActionConnectionNotionApiKeyArgs']:
+    def api_key(self) -> pulumi.Input[Optional['GetActionConnectionNotionApiKeyArgs']]:
         """
         Configuration for Notion API key authentication
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: Optional['GetActionConnectionNotionApiKeyArgs']):
+    def api_key(self, value: pulumi.Input[Optional['GetActionConnectionNotionApiKeyArgs']]):
         pulumi.set(self, "api_key", value)
 
 
 class GetActionConnectionNotionApiKeyArgsDict(TypedDict):
-    api_token: _builtins.str
+    api_token: pulumi.Input[_builtins.str]
     """
     Notion API token
     """
-    api_token_aws_secrets_manager: NotRequired['GetActionConnectionNotionApiKeyApiTokenAwsSecretsManagerArgsDict']
+    api_token_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionNotionApiKeyApiTokenAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
@@ -478174,11 +478174,11 @@ class GetActionConnectionNotionApiKeyArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionNotionApiKeyArgs:
     def __init__(__self__, *,
-                 api_token: _builtins.str,
-                 api_token_aws_secrets_manager: Optional['GetActionConnectionNotionApiKeyApiTokenAwsSecretsManagerArgs'] = None):
+                 api_token: pulumi.Input[_builtins.str],
+                 api_token_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionNotionApiKeyApiTokenAwsSecretsManagerArgs']] = None):
         """
-        :param _builtins.str api_token: Notion API token
-        :param 'GetActionConnectionNotionApiKeyApiTokenAwsSecretsManagerArgs' api_token_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input[_builtins.str] api_token: Notion API token
+        :param pulumi.Input['GetActionConnectionNotionApiKeyApiTokenAwsSecretsManagerArgs'] api_token_aws_secrets_manager: AWS Secrets Manager reference for this field.
         """
         pulumi.set(__self__, "api_token", api_token)
         if api_token_aws_secrets_manager is not None:
@@ -478186,43 +478186,43 @@ class GetActionConnectionNotionApiKeyArgs:
 
     @_builtins.property
     @pulumi.getter(name="apiToken")
-    def api_token(self) -> _builtins.str:
+    def api_token(self) -> pulumi.Input[_builtins.str]:
         """
         Notion API token
         """
         return pulumi.get(self, "api_token")
 
     @api_token.setter
-    def api_token(self, value: _builtins.str):
+    def api_token(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "api_token", value)
 
     @_builtins.property
     @pulumi.getter(name="apiTokenAwsSecretsManager")
-    def api_token_aws_secrets_manager(self) -> Optional['GetActionConnectionNotionApiKeyApiTokenAwsSecretsManagerArgs']:
+    def api_token_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionNotionApiKeyApiTokenAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "api_token_aws_secrets_manager")
 
     @api_token_aws_secrets_manager.setter
-    def api_token_aws_secrets_manager(self, value: Optional['GetActionConnectionNotionApiKeyApiTokenAwsSecretsManagerArgs']):
+    def api_token_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionNotionApiKeyApiTokenAwsSecretsManagerArgs']]):
         pulumi.set(self, "api_token_aws_secrets_manager", value)
 
 
 class GetActionConnectionNotionApiKeyApiTokenAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -478230,15 +478230,15 @@ class GetActionConnectionNotionApiKeyApiTokenAwsSecretsManagerArgsDict(TypedDict
 @pulumi.input_type
 class GetActionConnectionNotionApiKeyApiTokenAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -478247,55 +478247,55 @@ class GetActionConnectionNotionApiKeyApiTokenAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionOktaArgsDict(TypedDict):
-    api_token: NotRequired['GetActionConnectionOktaApiTokenArgsDict']
+    api_token: NotRequired[pulumi.Input[Optional['GetActionConnectionOktaApiTokenArgsDict']]]
     """
     Configuration for Okta API token authentication
     """
@@ -478303,40 +478303,40 @@ class GetActionConnectionOktaArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionOktaArgs:
     def __init__(__self__, *,
-                 api_token: Optional['GetActionConnectionOktaApiTokenArgs'] = None):
+                 api_token: pulumi.Input[Optional['GetActionConnectionOktaApiTokenArgs']] = None):
         """
-        :param 'GetActionConnectionOktaApiTokenArgs' api_token: Configuration for Okta API token authentication
+        :param pulumi.Input['GetActionConnectionOktaApiTokenArgs'] api_token: Configuration for Okta API token authentication
         """
         if api_token is not None:
             pulumi.set(__self__, "api_token", api_token)
 
     @_builtins.property
     @pulumi.getter(name="apiToken")
-    def api_token(self) -> Optional['GetActionConnectionOktaApiTokenArgs']:
+    def api_token(self) -> pulumi.Input[Optional['GetActionConnectionOktaApiTokenArgs']]:
         """
         Configuration for Okta API token authentication
         """
         return pulumi.get(self, "api_token")
 
     @api_token.setter
-    def api_token(self, value: Optional['GetActionConnectionOktaApiTokenArgs']):
+    def api_token(self, value: pulumi.Input[Optional['GetActionConnectionOktaApiTokenArgs']]):
         pulumi.set(self, "api_token", value)
 
 
 class GetActionConnectionOktaApiTokenArgsDict(TypedDict):
-    api_token: _builtins.str
+    api_token: pulumi.Input[_builtins.str]
     """
     Okta API token
     """
-    domain: _builtins.str
+    domain: pulumi.Input[_builtins.str]
     """
     Okta domain
     """
-    api_token_aws_secrets_manager: NotRequired['GetActionConnectionOktaApiTokenApiTokenAwsSecretsManagerArgsDict']
+    api_token_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionOktaApiTokenApiTokenAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
-    domain_aws_secrets_manager: NotRequired['GetActionConnectionOktaApiTokenDomainAwsSecretsManagerArgsDict']
+    domain_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionOktaApiTokenDomainAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
@@ -478344,15 +478344,15 @@ class GetActionConnectionOktaApiTokenArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionOktaApiTokenArgs:
     def __init__(__self__, *,
-                 api_token: _builtins.str,
-                 domain: _builtins.str,
-                 api_token_aws_secrets_manager: Optional['GetActionConnectionOktaApiTokenApiTokenAwsSecretsManagerArgs'] = None,
-                 domain_aws_secrets_manager: Optional['GetActionConnectionOktaApiTokenDomainAwsSecretsManagerArgs'] = None):
+                 api_token: pulumi.Input[_builtins.str],
+                 domain: pulumi.Input[_builtins.str],
+                 api_token_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionOktaApiTokenApiTokenAwsSecretsManagerArgs']] = None,
+                 domain_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionOktaApiTokenDomainAwsSecretsManagerArgs']] = None):
         """
-        :param _builtins.str api_token: Okta API token
-        :param _builtins.str domain: Okta domain
-        :param 'GetActionConnectionOktaApiTokenApiTokenAwsSecretsManagerArgs' api_token_aws_secrets_manager: AWS Secrets Manager reference for this field.
-        :param 'GetActionConnectionOktaApiTokenDomainAwsSecretsManagerArgs' domain_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input[_builtins.str] api_token: Okta API token
+        :param pulumi.Input[_builtins.str] domain: Okta domain
+        :param pulumi.Input['GetActionConnectionOktaApiTokenApiTokenAwsSecretsManagerArgs'] api_token_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input['GetActionConnectionOktaApiTokenDomainAwsSecretsManagerArgs'] domain_aws_secrets_manager: AWS Secrets Manager reference for this field.
         """
         pulumi.set(__self__, "api_token", api_token)
         pulumi.set(__self__, "domain", domain)
@@ -478363,67 +478363,67 @@ class GetActionConnectionOktaApiTokenArgs:
 
     @_builtins.property
     @pulumi.getter(name="apiToken")
-    def api_token(self) -> _builtins.str:
+    def api_token(self) -> pulumi.Input[_builtins.str]:
         """
         Okta API token
         """
         return pulumi.get(self, "api_token")
 
     @api_token.setter
-    def api_token(self, value: _builtins.str):
+    def api_token(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "api_token", value)
 
     @_builtins.property
     @pulumi.getter
-    def domain(self) -> _builtins.str:
+    def domain(self) -> pulumi.Input[_builtins.str]:
         """
         Okta domain
         """
         return pulumi.get(self, "domain")
 
     @domain.setter
-    def domain(self, value: _builtins.str):
+    def domain(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "domain", value)
 
     @_builtins.property
     @pulumi.getter(name="apiTokenAwsSecretsManager")
-    def api_token_aws_secrets_manager(self) -> Optional['GetActionConnectionOktaApiTokenApiTokenAwsSecretsManagerArgs']:
+    def api_token_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionOktaApiTokenApiTokenAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "api_token_aws_secrets_manager")
 
     @api_token_aws_secrets_manager.setter
-    def api_token_aws_secrets_manager(self, value: Optional['GetActionConnectionOktaApiTokenApiTokenAwsSecretsManagerArgs']):
+    def api_token_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionOktaApiTokenApiTokenAwsSecretsManagerArgs']]):
         pulumi.set(self, "api_token_aws_secrets_manager", value)
 
     @_builtins.property
     @pulumi.getter(name="domainAwsSecretsManager")
-    def domain_aws_secrets_manager(self) -> Optional['GetActionConnectionOktaApiTokenDomainAwsSecretsManagerArgs']:
+    def domain_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionOktaApiTokenDomainAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "domain_aws_secrets_manager")
 
     @domain_aws_secrets_manager.setter
-    def domain_aws_secrets_manager(self, value: Optional['GetActionConnectionOktaApiTokenDomainAwsSecretsManagerArgs']):
+    def domain_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionOktaApiTokenDomainAwsSecretsManagerArgs']]):
         pulumi.set(self, "domain_aws_secrets_manager", value)
 
 
 class GetActionConnectionOktaApiTokenApiTokenAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -478431,15 +478431,15 @@ class GetActionConnectionOktaApiTokenApiTokenAwsSecretsManagerArgsDict(TypedDict
 @pulumi.input_type
 class GetActionConnectionOktaApiTokenApiTokenAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -478448,67 +478448,67 @@ class GetActionConnectionOktaApiTokenApiTokenAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionOktaApiTokenDomainAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -478516,15 +478516,15 @@ class GetActionConnectionOktaApiTokenDomainAwsSecretsManagerArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionOktaApiTokenDomainAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -478533,55 +478533,55 @@ class GetActionConnectionOktaApiTokenDomainAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionOpenaiArgsDict(TypedDict):
-    api_key: NotRequired['GetActionConnectionOpenaiApiKeyArgsDict']
+    api_key: NotRequired[pulumi.Input[Optional['GetActionConnectionOpenaiApiKeyArgsDict']]]
     """
     Configuration for OpenAI API key authentication
     """
@@ -478589,32 +478589,32 @@ class GetActionConnectionOpenaiArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionOpenaiArgs:
     def __init__(__self__, *,
-                 api_key: Optional['GetActionConnectionOpenaiApiKeyArgs'] = None):
+                 api_key: pulumi.Input[Optional['GetActionConnectionOpenaiApiKeyArgs']] = None):
         """
-        :param 'GetActionConnectionOpenaiApiKeyArgs' api_key: Configuration for OpenAI API key authentication
+        :param pulumi.Input['GetActionConnectionOpenaiApiKeyArgs'] api_key: Configuration for OpenAI API key authentication
         """
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> Optional['GetActionConnectionOpenaiApiKeyArgs']:
+    def api_key(self) -> pulumi.Input[Optional['GetActionConnectionOpenaiApiKeyArgs']]:
         """
         Configuration for OpenAI API key authentication
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: Optional['GetActionConnectionOpenaiApiKeyArgs']):
+    def api_key(self, value: pulumi.Input[Optional['GetActionConnectionOpenaiApiKeyArgs']]):
         pulumi.set(self, "api_key", value)
 
 
 class GetActionConnectionOpenaiApiKeyArgsDict(TypedDict):
-    api_token: _builtins.str
+    api_token: pulumi.Input[_builtins.str]
     """
     OpenAI API token
     """
-    api_token_aws_secrets_manager: NotRequired['GetActionConnectionOpenaiApiKeyApiTokenAwsSecretsManagerArgsDict']
+    api_token_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionOpenaiApiKeyApiTokenAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
@@ -478622,11 +478622,11 @@ class GetActionConnectionOpenaiApiKeyArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionOpenaiApiKeyArgs:
     def __init__(__self__, *,
-                 api_token: _builtins.str,
-                 api_token_aws_secrets_manager: Optional['GetActionConnectionOpenaiApiKeyApiTokenAwsSecretsManagerArgs'] = None):
+                 api_token: pulumi.Input[_builtins.str],
+                 api_token_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionOpenaiApiKeyApiTokenAwsSecretsManagerArgs']] = None):
         """
-        :param _builtins.str api_token: OpenAI API token
-        :param 'GetActionConnectionOpenaiApiKeyApiTokenAwsSecretsManagerArgs' api_token_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input[_builtins.str] api_token: OpenAI API token
+        :param pulumi.Input['GetActionConnectionOpenaiApiKeyApiTokenAwsSecretsManagerArgs'] api_token_aws_secrets_manager: AWS Secrets Manager reference for this field.
         """
         pulumi.set(__self__, "api_token", api_token)
         if api_token_aws_secrets_manager is not None:
@@ -478634,43 +478634,43 @@ class GetActionConnectionOpenaiApiKeyArgs:
 
     @_builtins.property
     @pulumi.getter(name="apiToken")
-    def api_token(self) -> _builtins.str:
+    def api_token(self) -> pulumi.Input[_builtins.str]:
         """
         OpenAI API token
         """
         return pulumi.get(self, "api_token")
 
     @api_token.setter
-    def api_token(self, value: _builtins.str):
+    def api_token(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "api_token", value)
 
     @_builtins.property
     @pulumi.getter(name="apiTokenAwsSecretsManager")
-    def api_token_aws_secrets_manager(self) -> Optional['GetActionConnectionOpenaiApiKeyApiTokenAwsSecretsManagerArgs']:
+    def api_token_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionOpenaiApiKeyApiTokenAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "api_token_aws_secrets_manager")
 
     @api_token_aws_secrets_manager.setter
-    def api_token_aws_secrets_manager(self, value: Optional['GetActionConnectionOpenaiApiKeyApiTokenAwsSecretsManagerArgs']):
+    def api_token_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionOpenaiApiKeyApiTokenAwsSecretsManagerArgs']]):
         pulumi.set(self, "api_token_aws_secrets_manager", value)
 
 
 class GetActionConnectionOpenaiApiKeyApiTokenAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -478678,15 +478678,15 @@ class GetActionConnectionOpenaiApiKeyApiTokenAwsSecretsManagerArgsDict(TypedDict
 @pulumi.input_type
 class GetActionConnectionOpenaiApiKeyApiTokenAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -478695,55 +478695,55 @@ class GetActionConnectionOpenaiApiKeyApiTokenAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionServiceNowArgsDict(TypedDict):
-    basic_auth: NotRequired['GetActionConnectionServiceNowBasicAuthArgsDict']
+    basic_auth: NotRequired[pulumi.Input[Optional['GetActionConnectionServiceNowBasicAuthArgsDict']]]
     """
     Configuration for ServiceNow basic authentication
     """
@@ -478751,48 +478751,48 @@ class GetActionConnectionServiceNowArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionServiceNowArgs:
     def __init__(__self__, *,
-                 basic_auth: Optional['GetActionConnectionServiceNowBasicAuthArgs'] = None):
+                 basic_auth: pulumi.Input[Optional['GetActionConnectionServiceNowBasicAuthArgs']] = None):
         """
-        :param 'GetActionConnectionServiceNowBasicAuthArgs' basic_auth: Configuration for ServiceNow basic authentication
+        :param pulumi.Input['GetActionConnectionServiceNowBasicAuthArgs'] basic_auth: Configuration for ServiceNow basic authentication
         """
         if basic_auth is not None:
             pulumi.set(__self__, "basic_auth", basic_auth)
 
     @_builtins.property
     @pulumi.getter(name="basicAuth")
-    def basic_auth(self) -> Optional['GetActionConnectionServiceNowBasicAuthArgs']:
+    def basic_auth(self) -> pulumi.Input[Optional['GetActionConnectionServiceNowBasicAuthArgs']]:
         """
         Configuration for ServiceNow basic authentication
         """
         return pulumi.get(self, "basic_auth")
 
     @basic_auth.setter
-    def basic_auth(self, value: Optional['GetActionConnectionServiceNowBasicAuthArgs']):
+    def basic_auth(self, value: pulumi.Input[Optional['GetActionConnectionServiceNowBasicAuthArgs']]):
         pulumi.set(self, "basic_auth", value)
 
 
 class GetActionConnectionServiceNowBasicAuthArgsDict(TypedDict):
-    instance: _builtins.str
+    instance: pulumi.Input[_builtins.str]
     """
     ServiceNow instance
     """
-    password: _builtins.str
+    password: pulumi.Input[_builtins.str]
     """
     ServiceNow password
     """
-    username: _builtins.str
+    username: pulumi.Input[_builtins.str]
     """
     ServiceNow username
     """
-    instance_aws_secrets_manager: NotRequired['GetActionConnectionServiceNowBasicAuthInstanceAwsSecretsManagerArgsDict']
+    instance_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionServiceNowBasicAuthInstanceAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
-    password_aws_secrets_manager: NotRequired['GetActionConnectionServiceNowBasicAuthPasswordAwsSecretsManagerArgsDict']
+    password_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionServiceNowBasicAuthPasswordAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
-    username_aws_secrets_manager: NotRequired['GetActionConnectionServiceNowBasicAuthUsernameAwsSecretsManagerArgsDict']
+    username_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionServiceNowBasicAuthUsernameAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
@@ -478800,19 +478800,19 @@ class GetActionConnectionServiceNowBasicAuthArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionServiceNowBasicAuthArgs:
     def __init__(__self__, *,
-                 instance: _builtins.str,
-                 password: _builtins.str,
-                 username: _builtins.str,
-                 instance_aws_secrets_manager: Optional['GetActionConnectionServiceNowBasicAuthInstanceAwsSecretsManagerArgs'] = None,
-                 password_aws_secrets_manager: Optional['GetActionConnectionServiceNowBasicAuthPasswordAwsSecretsManagerArgs'] = None,
-                 username_aws_secrets_manager: Optional['GetActionConnectionServiceNowBasicAuthUsernameAwsSecretsManagerArgs'] = None):
+                 instance: pulumi.Input[_builtins.str],
+                 password: pulumi.Input[_builtins.str],
+                 username: pulumi.Input[_builtins.str],
+                 instance_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionServiceNowBasicAuthInstanceAwsSecretsManagerArgs']] = None,
+                 password_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionServiceNowBasicAuthPasswordAwsSecretsManagerArgs']] = None,
+                 username_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionServiceNowBasicAuthUsernameAwsSecretsManagerArgs']] = None):
         """
-        :param _builtins.str instance: ServiceNow instance
-        :param _builtins.str password: ServiceNow password
-        :param _builtins.str username: ServiceNow username
-        :param 'GetActionConnectionServiceNowBasicAuthInstanceAwsSecretsManagerArgs' instance_aws_secrets_manager: AWS Secrets Manager reference for this field.
-        :param 'GetActionConnectionServiceNowBasicAuthPasswordAwsSecretsManagerArgs' password_aws_secrets_manager: AWS Secrets Manager reference for this field.
-        :param 'GetActionConnectionServiceNowBasicAuthUsernameAwsSecretsManagerArgs' username_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input[_builtins.str] instance: ServiceNow instance
+        :param pulumi.Input[_builtins.str] password: ServiceNow password
+        :param pulumi.Input[_builtins.str] username: ServiceNow username
+        :param pulumi.Input['GetActionConnectionServiceNowBasicAuthInstanceAwsSecretsManagerArgs'] instance_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input['GetActionConnectionServiceNowBasicAuthPasswordAwsSecretsManagerArgs'] password_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input['GetActionConnectionServiceNowBasicAuthUsernameAwsSecretsManagerArgs'] username_aws_secrets_manager: AWS Secrets Manager reference for this field.
         """
         pulumi.set(__self__, "instance", instance)
         pulumi.set(__self__, "password", password)
@@ -478826,91 +478826,91 @@ class GetActionConnectionServiceNowBasicAuthArgs:
 
     @_builtins.property
     @pulumi.getter
-    def instance(self) -> _builtins.str:
+    def instance(self) -> pulumi.Input[_builtins.str]:
         """
         ServiceNow instance
         """
         return pulumi.get(self, "instance")
 
     @instance.setter
-    def instance(self, value: _builtins.str):
+    def instance(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "instance", value)
 
     @_builtins.property
     @pulumi.getter
-    def password(self) -> _builtins.str:
+    def password(self) -> pulumi.Input[_builtins.str]:
         """
         ServiceNow password
         """
         return pulumi.get(self, "password")
 
     @password.setter
-    def password(self, value: _builtins.str):
+    def password(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "password", value)
 
     @_builtins.property
     @pulumi.getter
-    def username(self) -> _builtins.str:
+    def username(self) -> pulumi.Input[_builtins.str]:
         """
         ServiceNow username
         """
         return pulumi.get(self, "username")
 
     @username.setter
-    def username(self, value: _builtins.str):
+    def username(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "username", value)
 
     @_builtins.property
     @pulumi.getter(name="instanceAwsSecretsManager")
-    def instance_aws_secrets_manager(self) -> Optional['GetActionConnectionServiceNowBasicAuthInstanceAwsSecretsManagerArgs']:
+    def instance_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionServiceNowBasicAuthInstanceAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "instance_aws_secrets_manager")
 
     @instance_aws_secrets_manager.setter
-    def instance_aws_secrets_manager(self, value: Optional['GetActionConnectionServiceNowBasicAuthInstanceAwsSecretsManagerArgs']):
+    def instance_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionServiceNowBasicAuthInstanceAwsSecretsManagerArgs']]):
         pulumi.set(self, "instance_aws_secrets_manager", value)
 
     @_builtins.property
     @pulumi.getter(name="passwordAwsSecretsManager")
-    def password_aws_secrets_manager(self) -> Optional['GetActionConnectionServiceNowBasicAuthPasswordAwsSecretsManagerArgs']:
+    def password_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionServiceNowBasicAuthPasswordAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "password_aws_secrets_manager")
 
     @password_aws_secrets_manager.setter
-    def password_aws_secrets_manager(self, value: Optional['GetActionConnectionServiceNowBasicAuthPasswordAwsSecretsManagerArgs']):
+    def password_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionServiceNowBasicAuthPasswordAwsSecretsManagerArgs']]):
         pulumi.set(self, "password_aws_secrets_manager", value)
 
     @_builtins.property
     @pulumi.getter(name="usernameAwsSecretsManager")
-    def username_aws_secrets_manager(self) -> Optional['GetActionConnectionServiceNowBasicAuthUsernameAwsSecretsManagerArgs']:
+    def username_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionServiceNowBasicAuthUsernameAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "username_aws_secrets_manager")
 
     @username_aws_secrets_manager.setter
-    def username_aws_secrets_manager(self, value: Optional['GetActionConnectionServiceNowBasicAuthUsernameAwsSecretsManagerArgs']):
+    def username_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionServiceNowBasicAuthUsernameAwsSecretsManagerArgs']]):
         pulumi.set(self, "username_aws_secrets_manager", value)
 
 
 class GetActionConnectionServiceNowBasicAuthInstanceAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -478918,15 +478918,15 @@ class GetActionConnectionServiceNowBasicAuthInstanceAwsSecretsManagerArgsDict(Ty
 @pulumi.input_type
 class GetActionConnectionServiceNowBasicAuthInstanceAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -478935,67 +478935,67 @@ class GetActionConnectionServiceNowBasicAuthInstanceAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionServiceNowBasicAuthPasswordAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -479003,15 +479003,15 @@ class GetActionConnectionServiceNowBasicAuthPasswordAwsSecretsManagerArgsDict(Ty
 @pulumi.input_type
 class GetActionConnectionServiceNowBasicAuthPasswordAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -479020,67 +479020,67 @@ class GetActionConnectionServiceNowBasicAuthPasswordAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionServiceNowBasicAuthUsernameAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -479088,15 +479088,15 @@ class GetActionConnectionServiceNowBasicAuthUsernameAwsSecretsManagerArgsDict(Ty
 @pulumi.input_type
 class GetActionConnectionServiceNowBasicAuthUsernameAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -479105,55 +479105,55 @@ class GetActionConnectionServiceNowBasicAuthUsernameAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionSplitArgsDict(TypedDict):
-    api_key: NotRequired['GetActionConnectionSplitApiKeyArgsDict']
+    api_key: NotRequired[pulumi.Input[Optional['GetActionConnectionSplitApiKeyArgsDict']]]
     """
     Configuration for Split API key authentication
     """
@@ -479161,32 +479161,32 @@ class GetActionConnectionSplitArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionSplitArgs:
     def __init__(__self__, *,
-                 api_key: Optional['GetActionConnectionSplitApiKeyArgs'] = None):
+                 api_key: pulumi.Input[Optional['GetActionConnectionSplitApiKeyArgs']] = None):
         """
-        :param 'GetActionConnectionSplitApiKeyArgs' api_key: Configuration for Split API key authentication
+        :param pulumi.Input['GetActionConnectionSplitApiKeyArgs'] api_key: Configuration for Split API key authentication
         """
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> Optional['GetActionConnectionSplitApiKeyArgs']:
+    def api_key(self) -> pulumi.Input[Optional['GetActionConnectionSplitApiKeyArgs']]:
         """
         Configuration for Split API key authentication
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: Optional['GetActionConnectionSplitApiKeyArgs']):
+    def api_key(self, value: pulumi.Input[Optional['GetActionConnectionSplitApiKeyArgs']]):
         pulumi.set(self, "api_key", value)
 
 
 class GetActionConnectionSplitApiKeyArgsDict(TypedDict):
-    api_key: _builtins.str
+    api_key: pulumi.Input[_builtins.str]
     """
     Split API key
     """
-    api_key_aws_secrets_manager: NotRequired['GetActionConnectionSplitApiKeyApiKeyAwsSecretsManagerArgsDict']
+    api_key_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionSplitApiKeyApiKeyAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
@@ -479194,11 +479194,11 @@ class GetActionConnectionSplitApiKeyArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionSplitApiKeyArgs:
     def __init__(__self__, *,
-                 api_key: _builtins.str,
-                 api_key_aws_secrets_manager: Optional['GetActionConnectionSplitApiKeyApiKeyAwsSecretsManagerArgs'] = None):
+                 api_key: pulumi.Input[_builtins.str],
+                 api_key_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionSplitApiKeyApiKeyAwsSecretsManagerArgs']] = None):
         """
-        :param _builtins.str api_key: Split API key
-        :param 'GetActionConnectionSplitApiKeyApiKeyAwsSecretsManagerArgs' api_key_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input[_builtins.str] api_key: Split API key
+        :param pulumi.Input['GetActionConnectionSplitApiKeyApiKeyAwsSecretsManagerArgs'] api_key_aws_secrets_manager: AWS Secrets Manager reference for this field.
         """
         pulumi.set(__self__, "api_key", api_key)
         if api_key_aws_secrets_manager is not None:
@@ -479206,43 +479206,43 @@ class GetActionConnectionSplitApiKeyArgs:
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> _builtins.str:
+    def api_key(self) -> pulumi.Input[_builtins.str]:
         """
         Split API key
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: _builtins.str):
+    def api_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "api_key", value)
 
     @_builtins.property
     @pulumi.getter(name="apiKeyAwsSecretsManager")
-    def api_key_aws_secrets_manager(self) -> Optional['GetActionConnectionSplitApiKeyApiKeyAwsSecretsManagerArgs']:
+    def api_key_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionSplitApiKeyApiKeyAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "api_key_aws_secrets_manager")
 
     @api_key_aws_secrets_manager.setter
-    def api_key_aws_secrets_manager(self, value: Optional['GetActionConnectionSplitApiKeyApiKeyAwsSecretsManagerArgs']):
+    def api_key_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionSplitApiKeyApiKeyAwsSecretsManagerArgs']]):
         pulumi.set(self, "api_key_aws_secrets_manager", value)
 
 
 class GetActionConnectionSplitApiKeyApiKeyAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -479250,15 +479250,15 @@ class GetActionConnectionSplitApiKeyApiKeyAwsSecretsManagerArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionSplitApiKeyApiKeyAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -479267,55 +479267,55 @@ class GetActionConnectionSplitApiKeyApiKeyAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionStatsigArgsDict(TypedDict):
-    api_key: NotRequired['GetActionConnectionStatsigApiKeyArgsDict']
+    api_key: NotRequired[pulumi.Input[Optional['GetActionConnectionStatsigApiKeyArgsDict']]]
     """
     Configuration for Statsig API key authentication
     """
@@ -479323,32 +479323,32 @@ class GetActionConnectionStatsigArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionStatsigArgs:
     def __init__(__self__, *,
-                 api_key: Optional['GetActionConnectionStatsigApiKeyArgs'] = None):
+                 api_key: pulumi.Input[Optional['GetActionConnectionStatsigApiKeyArgs']] = None):
         """
-        :param 'GetActionConnectionStatsigApiKeyArgs' api_key: Configuration for Statsig API key authentication
+        :param pulumi.Input['GetActionConnectionStatsigApiKeyArgs'] api_key: Configuration for Statsig API key authentication
         """
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> Optional['GetActionConnectionStatsigApiKeyArgs']:
+    def api_key(self) -> pulumi.Input[Optional['GetActionConnectionStatsigApiKeyArgs']]:
         """
         Configuration for Statsig API key authentication
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: Optional['GetActionConnectionStatsigApiKeyArgs']):
+    def api_key(self, value: pulumi.Input[Optional['GetActionConnectionStatsigApiKeyArgs']]):
         pulumi.set(self, "api_key", value)
 
 
 class GetActionConnectionStatsigApiKeyArgsDict(TypedDict):
-    api_key: _builtins.str
+    api_key: pulumi.Input[_builtins.str]
     """
     Statsig API key
     """
-    api_key_aws_secrets_manager: NotRequired['GetActionConnectionStatsigApiKeyApiKeyAwsSecretsManagerArgsDict']
+    api_key_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionStatsigApiKeyApiKeyAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
@@ -479356,11 +479356,11 @@ class GetActionConnectionStatsigApiKeyArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionStatsigApiKeyArgs:
     def __init__(__self__, *,
-                 api_key: _builtins.str,
-                 api_key_aws_secrets_manager: Optional['GetActionConnectionStatsigApiKeyApiKeyAwsSecretsManagerArgs'] = None):
+                 api_key: pulumi.Input[_builtins.str],
+                 api_key_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionStatsigApiKeyApiKeyAwsSecretsManagerArgs']] = None):
         """
-        :param _builtins.str api_key: Statsig API key
-        :param 'GetActionConnectionStatsigApiKeyApiKeyAwsSecretsManagerArgs' api_key_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input[_builtins.str] api_key: Statsig API key
+        :param pulumi.Input['GetActionConnectionStatsigApiKeyApiKeyAwsSecretsManagerArgs'] api_key_aws_secrets_manager: AWS Secrets Manager reference for this field.
         """
         pulumi.set(__self__, "api_key", api_key)
         if api_key_aws_secrets_manager is not None:
@@ -479368,43 +479368,43 @@ class GetActionConnectionStatsigApiKeyArgs:
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> _builtins.str:
+    def api_key(self) -> pulumi.Input[_builtins.str]:
         """
         Statsig API key
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: _builtins.str):
+    def api_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "api_key", value)
 
     @_builtins.property
     @pulumi.getter(name="apiKeyAwsSecretsManager")
-    def api_key_aws_secrets_manager(self) -> Optional['GetActionConnectionStatsigApiKeyApiKeyAwsSecretsManagerArgs']:
+    def api_key_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionStatsigApiKeyApiKeyAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "api_key_aws_secrets_manager")
 
     @api_key_aws_secrets_manager.setter
-    def api_key_aws_secrets_manager(self, value: Optional['GetActionConnectionStatsigApiKeyApiKeyAwsSecretsManagerArgs']):
+    def api_key_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionStatsigApiKeyApiKeyAwsSecretsManagerArgs']]):
         pulumi.set(self, "api_key_aws_secrets_manager", value)
 
 
 class GetActionConnectionStatsigApiKeyApiKeyAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -479412,15 +479412,15 @@ class GetActionConnectionStatsigApiKeyApiKeyAwsSecretsManagerArgsDict(TypedDict)
 @pulumi.input_type
 class GetActionConnectionStatsigApiKeyApiKeyAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -479429,55 +479429,55 @@ class GetActionConnectionStatsigApiKeyApiKeyAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetActionConnectionVirusTotalArgsDict(TypedDict):
-    api_key: NotRequired['GetActionConnectionVirusTotalApiKeyArgsDict']
+    api_key: NotRequired[pulumi.Input[Optional['GetActionConnectionVirusTotalApiKeyArgsDict']]]
     """
     Configuration for VirusTotal API key authentication
     """
@@ -479485,32 +479485,32 @@ class GetActionConnectionVirusTotalArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionVirusTotalArgs:
     def __init__(__self__, *,
-                 api_key: Optional['GetActionConnectionVirusTotalApiKeyArgs'] = None):
+                 api_key: pulumi.Input[Optional['GetActionConnectionVirusTotalApiKeyArgs']] = None):
         """
-        :param 'GetActionConnectionVirusTotalApiKeyArgs' api_key: Configuration for VirusTotal API key authentication
+        :param pulumi.Input['GetActionConnectionVirusTotalApiKeyArgs'] api_key: Configuration for VirusTotal API key authentication
         """
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> Optional['GetActionConnectionVirusTotalApiKeyArgs']:
+    def api_key(self) -> pulumi.Input[Optional['GetActionConnectionVirusTotalApiKeyArgs']]:
         """
         Configuration for VirusTotal API key authentication
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: Optional['GetActionConnectionVirusTotalApiKeyArgs']):
+    def api_key(self, value: pulumi.Input[Optional['GetActionConnectionVirusTotalApiKeyArgs']]):
         pulumi.set(self, "api_key", value)
 
 
 class GetActionConnectionVirusTotalApiKeyArgsDict(TypedDict):
-    api_key: _builtins.str
+    api_key: pulumi.Input[_builtins.str]
     """
     VirusTotal API key
     """
-    api_key_aws_secrets_manager: NotRequired['GetActionConnectionVirusTotalApiKeyApiKeyAwsSecretsManagerArgsDict']
+    api_key_aws_secrets_manager: NotRequired[pulumi.Input[Optional['GetActionConnectionVirusTotalApiKeyApiKeyAwsSecretsManagerArgsDict']]]
     """
     AWS Secrets Manager reference for this field.
     """
@@ -479518,11 +479518,11 @@ class GetActionConnectionVirusTotalApiKeyArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionConnectionVirusTotalApiKeyArgs:
     def __init__(__self__, *,
-                 api_key: _builtins.str,
-                 api_key_aws_secrets_manager: Optional['GetActionConnectionVirusTotalApiKeyApiKeyAwsSecretsManagerArgs'] = None):
+                 api_key: pulumi.Input[_builtins.str],
+                 api_key_aws_secrets_manager: pulumi.Input[Optional['GetActionConnectionVirusTotalApiKeyApiKeyAwsSecretsManagerArgs']] = None):
         """
-        :param _builtins.str api_key: VirusTotal API key
-        :param 'GetActionConnectionVirusTotalApiKeyApiKeyAwsSecretsManagerArgs' api_key_aws_secrets_manager: AWS Secrets Manager reference for this field.
+        :param pulumi.Input[_builtins.str] api_key: VirusTotal API key
+        :param pulumi.Input['GetActionConnectionVirusTotalApiKeyApiKeyAwsSecretsManagerArgs'] api_key_aws_secrets_manager: AWS Secrets Manager reference for this field.
         """
         pulumi.set(__self__, "api_key", api_key)
         if api_key_aws_secrets_manager is not None:
@@ -479530,43 +479530,43 @@ class GetActionConnectionVirusTotalApiKeyArgs:
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> _builtins.str:
+    def api_key(self) -> pulumi.Input[_builtins.str]:
         """
         VirusTotal API key
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: _builtins.str):
+    def api_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "api_key", value)
 
     @_builtins.property
     @pulumi.getter(name="apiKeyAwsSecretsManager")
-    def api_key_aws_secrets_manager(self) -> Optional['GetActionConnectionVirusTotalApiKeyApiKeyAwsSecretsManagerArgs']:
+    def api_key_aws_secrets_manager(self) -> pulumi.Input[Optional['GetActionConnectionVirusTotalApiKeyApiKeyAwsSecretsManagerArgs']]:
         """
         AWS Secrets Manager reference for this field.
         """
         return pulumi.get(self, "api_key_aws_secrets_manager")
 
     @api_key_aws_secrets_manager.setter
-    def api_key_aws_secrets_manager(self, value: Optional['GetActionConnectionVirusTotalApiKeyApiKeyAwsSecretsManagerArgs']):
+    def api_key_aws_secrets_manager(self, value: pulumi.Input[Optional['GetActionConnectionVirusTotalApiKeyApiKeyAwsSecretsManagerArgs']]):
         pulumi.set(self, "api_key_aws_secrets_manager", value)
 
 
 class GetActionConnectionVirusTotalApiKeyApiKeyAwsSecretsManagerArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Top-level JSON key to extract. Omit to use the entire secret string.
     """
-    secret_id: _builtins.str
+    secret_id: pulumi.Input[_builtins.str]
     """
     Name or ARN of the secret.
     """
-    version_id: _builtins.str
+    version_id: pulumi.Input[_builtins.str]
     """
     Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
     """
-    version_stage: _builtins.str
+    version_stage: pulumi.Input[_builtins.str]
     """
     Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
     """
@@ -479574,15 +479574,15 @@ class GetActionConnectionVirusTotalApiKeyApiKeyAwsSecretsManagerArgsDict(TypedDi
 @pulumi.input_type
 class GetActionConnectionVirusTotalApiKeyApiKeyAwsSecretsManagerArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 secret_id: _builtins.str,
-                 version_id: _builtins.str,
-                 version_stage: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 secret_id: pulumi.Input[_builtins.str],
+                 version_id: pulumi.Input[_builtins.str],
+                 version_stage: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Top-level JSON key to extract. Omit to use the entire secret string.
-        :param _builtins.str secret_id: Name or ARN of the secret.
-        :param _builtins.str version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
-        :param _builtins.str version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] key: Top-level JSON key to extract. Omit to use the entire secret string.
+        :param pulumi.Input[_builtins.str] secret_id: Name or ARN of the secret.
+        :param pulumi.Input[_builtins.str] version_id: Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
+        :param pulumi.Input[_builtins.str] version_stage: Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -479591,63 +479591,63 @@ class GetActionConnectionVirusTotalApiKeyApiKeyAwsSecretsManagerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Top-level JSON key to extract. Omit to use the entire secret string.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="secretId")
-    def secret_id(self) -> _builtins.str:
+    def secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Name or ARN of the secret.
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
-    def secret_id(self, value: _builtins.str):
+    def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionId")
-    def version_id(self) -> _builtins.str:
+    def version_id(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version ID. Can't be used with `version_stage`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_id")
 
     @version_id.setter
-    def version_id(self, value: _builtins.str):
+    def version_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_id", value)
 
     @_builtins.property
     @pulumi.getter(name="versionStage")
-    def version_stage(self) -> _builtins.str:
+    def version_stage(self) -> pulumi.Input[_builtins.str]:
         """
         Secret version staging label. Can't be used with `version_id`. If neither is set, the current version is used.
         """
         return pulumi.get(self, "version_stage")
 
     @version_stage.setter
-    def version_stage(self, value: _builtins.str):
+    def version_stage(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_stage", value)
 
 
 class GetAwsCurConfigAccountFiltersArgsDict(TypedDict):
-    excluded_accounts: Sequence[_builtins.str]
+    excluded_accounts: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     List of AWS account IDs excluded from cost analysis.
     """
-    include_new_accounts: _builtins.bool
+    include_new_accounts: pulumi.Input[_builtins.bool]
     """
     Whether new member accounts are automatically included in cost analysis.
     """
-    included_accounts: Sequence[_builtins.str]
+    included_accounts: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     List of AWS account IDs included in cost analysis.
     """
@@ -479655,13 +479655,13 @@ class GetAwsCurConfigAccountFiltersArgsDict(TypedDict):
 @pulumi.input_type
 class GetAwsCurConfigAccountFiltersArgs:
     def __init__(__self__, *,
-                 excluded_accounts: Sequence[_builtins.str],
-                 include_new_accounts: _builtins.bool,
-                 included_accounts: Sequence[_builtins.str]):
+                 excluded_accounts: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 include_new_accounts: pulumi.Input[_builtins.bool],
+                 included_accounts: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param Sequence[_builtins.str] excluded_accounts: List of AWS account IDs excluded from cost analysis.
-        :param _builtins.bool include_new_accounts: Whether new member accounts are automatically included in cost analysis.
-        :param Sequence[_builtins.str] included_accounts: List of AWS account IDs included in cost analysis.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] excluded_accounts: List of AWS account IDs excluded from cost analysis.
+        :param pulumi.Input[_builtins.bool] include_new_accounts: Whether new member accounts are automatically included in cost analysis.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] included_accounts: List of AWS account IDs included in cost analysis.
         """
         pulumi.set(__self__, "excluded_accounts", excluded_accounts)
         pulumi.set(__self__, "include_new_accounts", include_new_accounts)
@@ -479669,55 +479669,55 @@ class GetAwsCurConfigAccountFiltersArgs:
 
     @_builtins.property
     @pulumi.getter(name="excludedAccounts")
-    def excluded_accounts(self) -> Sequence[_builtins.str]:
+    def excluded_accounts(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         List of AWS account IDs excluded from cost analysis.
         """
         return pulumi.get(self, "excluded_accounts")
 
     @excluded_accounts.setter
-    def excluded_accounts(self, value: Sequence[_builtins.str]):
+    def excluded_accounts(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "excluded_accounts", value)
 
     @_builtins.property
     @pulumi.getter(name="includeNewAccounts")
-    def include_new_accounts(self) -> _builtins.bool:
+    def include_new_accounts(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether new member accounts are automatically included in cost analysis.
         """
         return pulumi.get(self, "include_new_accounts")
 
     @include_new_accounts.setter
-    def include_new_accounts(self, value: _builtins.bool):
+    def include_new_accounts(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "include_new_accounts", value)
 
     @_builtins.property
     @pulumi.getter(name="includedAccounts")
-    def included_accounts(self) -> Sequence[_builtins.str]:
+    def included_accounts(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         List of AWS account IDs included in cost analysis.
         """
         return pulumi.get(self, "included_accounts")
 
     @included_accounts.setter
-    def included_accounts(self, value: Sequence[_builtins.str]):
+    def included_accounts(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "included_accounts", value)
 
 
 class GetAzureUcConfigActualBillConfigArgsDict(TypedDict):
-    export_name: _builtins.str
+    export_name: pulumi.Input[_builtins.str]
     """
     The name of the configured Azure Export.
     """
-    export_path: _builtins.str
+    export_path: pulumi.Input[_builtins.str]
     """
     The path where the Azure Export is saved.
     """
-    storage_account: _builtins.str
+    storage_account: pulumi.Input[_builtins.str]
     """
     The name of the storage account where the Azure Export is saved.
     """
-    storage_container: _builtins.str
+    storage_container: pulumi.Input[_builtins.str]
     """
     The name of the storage container where the Azure Export is saved.
     """
@@ -479725,15 +479725,15 @@ class GetAzureUcConfigActualBillConfigArgsDict(TypedDict):
 @pulumi.input_type
 class GetAzureUcConfigActualBillConfigArgs:
     def __init__(__self__, *,
-                 export_name: _builtins.str,
-                 export_path: _builtins.str,
-                 storage_account: _builtins.str,
-                 storage_container: _builtins.str):
+                 export_name: pulumi.Input[_builtins.str],
+                 export_path: pulumi.Input[_builtins.str],
+                 storage_account: pulumi.Input[_builtins.str],
+                 storage_container: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str export_name: The name of the configured Azure Export.
-        :param _builtins.str export_path: The path where the Azure Export is saved.
-        :param _builtins.str storage_account: The name of the storage account where the Azure Export is saved.
-        :param _builtins.str storage_container: The name of the storage container where the Azure Export is saved.
+        :param pulumi.Input[_builtins.str] export_name: The name of the configured Azure Export.
+        :param pulumi.Input[_builtins.str] export_path: The path where the Azure Export is saved.
+        :param pulumi.Input[_builtins.str] storage_account: The name of the storage account where the Azure Export is saved.
+        :param pulumi.Input[_builtins.str] storage_container: The name of the storage container where the Azure Export is saved.
         """
         pulumi.set(__self__, "export_name", export_name)
         pulumi.set(__self__, "export_path", export_path)
@@ -479742,67 +479742,67 @@ class GetAzureUcConfigActualBillConfigArgs:
 
     @_builtins.property
     @pulumi.getter(name="exportName")
-    def export_name(self) -> _builtins.str:
+    def export_name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the configured Azure Export.
         """
         return pulumi.get(self, "export_name")
 
     @export_name.setter
-    def export_name(self, value: _builtins.str):
+    def export_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "export_name", value)
 
     @_builtins.property
     @pulumi.getter(name="exportPath")
-    def export_path(self) -> _builtins.str:
+    def export_path(self) -> pulumi.Input[_builtins.str]:
         """
         The path where the Azure Export is saved.
         """
         return pulumi.get(self, "export_path")
 
     @export_path.setter
-    def export_path(self, value: _builtins.str):
+    def export_path(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "export_path", value)
 
     @_builtins.property
     @pulumi.getter(name="storageAccount")
-    def storage_account(self) -> _builtins.str:
+    def storage_account(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the storage account where the Azure Export is saved.
         """
         return pulumi.get(self, "storage_account")
 
     @storage_account.setter
-    def storage_account(self, value: _builtins.str):
+    def storage_account(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "storage_account", value)
 
     @_builtins.property
     @pulumi.getter(name="storageContainer")
-    def storage_container(self) -> _builtins.str:
+    def storage_container(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the storage container where the Azure Export is saved.
         """
         return pulumi.get(self, "storage_container")
 
     @storage_container.setter
-    def storage_container(self, value: _builtins.str):
+    def storage_container(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "storage_container", value)
 
 
 class GetAzureUcConfigAmortizedBillConfigArgsDict(TypedDict):
-    export_name: _builtins.str
+    export_name: pulumi.Input[_builtins.str]
     """
     The name of the configured Azure Export.
     """
-    export_path: _builtins.str
+    export_path: pulumi.Input[_builtins.str]
     """
     The path where the Azure Export is saved.
     """
-    storage_account: _builtins.str
+    storage_account: pulumi.Input[_builtins.str]
     """
     The name of the storage account where the Azure Export is saved.
     """
-    storage_container: _builtins.str
+    storage_container: pulumi.Input[_builtins.str]
     """
     The name of the storage container where the Azure Export is saved.
     """
@@ -479810,15 +479810,15 @@ class GetAzureUcConfigAmortizedBillConfigArgsDict(TypedDict):
 @pulumi.input_type
 class GetAzureUcConfigAmortizedBillConfigArgs:
     def __init__(__self__, *,
-                 export_name: _builtins.str,
-                 export_path: _builtins.str,
-                 storage_account: _builtins.str,
-                 storage_container: _builtins.str):
+                 export_name: pulumi.Input[_builtins.str],
+                 export_path: pulumi.Input[_builtins.str],
+                 storage_account: pulumi.Input[_builtins.str],
+                 storage_container: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str export_name: The name of the configured Azure Export.
-        :param _builtins.str export_path: The path where the Azure Export is saved.
-        :param _builtins.str storage_account: The name of the storage account where the Azure Export is saved.
-        :param _builtins.str storage_container: The name of the storage container where the Azure Export is saved.
+        :param pulumi.Input[_builtins.str] export_name: The name of the configured Azure Export.
+        :param pulumi.Input[_builtins.str] export_path: The path where the Azure Export is saved.
+        :param pulumi.Input[_builtins.str] storage_account: The name of the storage account where the Azure Export is saved.
+        :param pulumi.Input[_builtins.str] storage_container: The name of the storage container where the Azure Export is saved.
         """
         pulumi.set(__self__, "export_name", export_name)
         pulumi.set(__self__, "export_path", export_path)
@@ -479827,67 +479827,67 @@ class GetAzureUcConfigAmortizedBillConfigArgs:
 
     @_builtins.property
     @pulumi.getter(name="exportName")
-    def export_name(self) -> _builtins.str:
+    def export_name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the configured Azure Export.
         """
         return pulumi.get(self, "export_name")
 
     @export_name.setter
-    def export_name(self, value: _builtins.str):
+    def export_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "export_name", value)
 
     @_builtins.property
     @pulumi.getter(name="exportPath")
-    def export_path(self) -> _builtins.str:
+    def export_path(self) -> pulumi.Input[_builtins.str]:
         """
         The path where the Azure Export is saved.
         """
         return pulumi.get(self, "export_path")
 
     @export_path.setter
-    def export_path(self, value: _builtins.str):
+    def export_path(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "export_path", value)
 
     @_builtins.property
     @pulumi.getter(name="storageAccount")
-    def storage_account(self) -> _builtins.str:
+    def storage_account(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the storage account where the Azure Export is saved.
         """
         return pulumi.get(self, "storage_account")
 
     @storage_account.setter
-    def storage_account(self, value: _builtins.str):
+    def storage_account(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "storage_account", value)
 
     @_builtins.property
     @pulumi.getter(name="storageContainer")
-    def storage_container(self) -> _builtins.str:
+    def storage_container(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the storage container where the Azure Export is saved.
         """
         return pulumi.get(self, "storage_container")
 
     @storage_container.setter
-    def storage_container(self, value: _builtins.str):
+    def storage_container(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "storage_container", value)
 
 
 class GetCostBudgetBudgetLineArgsDict(TypedDict):
-    amounts: Mapping[str, _builtins.float]
+    amounts: pulumi.Input[Mapping[str, pulumi.Input[_builtins.float]]]
     """
     Map of month (YYYYMM as string) to budget amount.
     """
-    child_tag_filters: NotRequired[Sequence['GetCostBudgetBudgetLineChildTagFilterArgsDict']]
+    child_tag_filters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetCostBudgetBudgetLineChildTagFilterArgsDict']]]]]
     """
     Child tag filters for hierarchical budgets (second tag in 'by' clause).
     """
-    parent_tag_filters: NotRequired[Sequence['GetCostBudgetBudgetLineParentTagFilterArgsDict']]
+    parent_tag_filters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetCostBudgetBudgetLineParentTagFilterArgsDict']]]]]
     """
     Parent tag filters for hierarchical budgets (first tag in 'by' clause).
     """
-    tag_filters: NotRequired[Sequence['GetCostBudgetBudgetLineTagFilterArgsDict']]
+    tag_filters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetCostBudgetBudgetLineTagFilterArgsDict']]]]]
     """
     Tag filters for non-hierarchical budgets (single tag or no tags).
     """
@@ -479895,15 +479895,15 @@ class GetCostBudgetBudgetLineArgsDict(TypedDict):
 @pulumi.input_type
 class GetCostBudgetBudgetLineArgs:
     def __init__(__self__, *,
-                 amounts: Mapping[str, _builtins.float],
-                 child_tag_filters: Optional[Sequence['GetCostBudgetBudgetLineChildTagFilterArgs']] = None,
-                 parent_tag_filters: Optional[Sequence['GetCostBudgetBudgetLineParentTagFilterArgs']] = None,
-                 tag_filters: Optional[Sequence['GetCostBudgetBudgetLineTagFilterArgs']] = None):
+                 amounts: pulumi.Input[Mapping[str, pulumi.Input[_builtins.float]]],
+                 child_tag_filters: pulumi.Input[Optional[Sequence[pulumi.Input['GetCostBudgetBudgetLineChildTagFilterArgs']]]] = None,
+                 parent_tag_filters: pulumi.Input[Optional[Sequence[pulumi.Input['GetCostBudgetBudgetLineParentTagFilterArgs']]]] = None,
+                 tag_filters: pulumi.Input[Optional[Sequence[pulumi.Input['GetCostBudgetBudgetLineTagFilterArgs']]]] = None):
         """
-        :param Mapping[str, _builtins.float] amounts: Map of month (YYYYMM as string) to budget amount.
-        :param Sequence['GetCostBudgetBudgetLineChildTagFilterArgs'] child_tag_filters: Child tag filters for hierarchical budgets (second tag in 'by' clause).
-        :param Sequence['GetCostBudgetBudgetLineParentTagFilterArgs'] parent_tag_filters: Parent tag filters for hierarchical budgets (first tag in 'by' clause).
-        :param Sequence['GetCostBudgetBudgetLineTagFilterArgs'] tag_filters: Tag filters for non-hierarchical budgets (single tag or no tags).
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.float]]] amounts: Map of month (YYYYMM as string) to budget amount.
+        :param pulumi.Input[Sequence[pulumi.Input['GetCostBudgetBudgetLineChildTagFilterArgs']]] child_tag_filters: Child tag filters for hierarchical budgets (second tag in 'by' clause).
+        :param pulumi.Input[Sequence[pulumi.Input['GetCostBudgetBudgetLineParentTagFilterArgs']]] parent_tag_filters: Parent tag filters for hierarchical budgets (first tag in 'by' clause).
+        :param pulumi.Input[Sequence[pulumi.Input['GetCostBudgetBudgetLineTagFilterArgs']]] tag_filters: Tag filters for non-hierarchical budgets (single tag or no tags).
         """
         pulumi.set(__self__, "amounts", amounts)
         if child_tag_filters is not None:
@@ -479915,157 +479915,157 @@ class GetCostBudgetBudgetLineArgs:
 
     @_builtins.property
     @pulumi.getter
-    def amounts(self) -> Mapping[str, _builtins.float]:
+    def amounts(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.float]]]:
         """
         Map of month (YYYYMM as string) to budget amount.
         """
         return pulumi.get(self, "amounts")
 
     @amounts.setter
-    def amounts(self, value: Mapping[str, _builtins.float]):
+    def amounts(self, value: pulumi.Input[Mapping[str, pulumi.Input[_builtins.float]]]):
         pulumi.set(self, "amounts", value)
 
     @_builtins.property
     @pulumi.getter(name="childTagFilters")
-    def child_tag_filters(self) -> Optional[Sequence['GetCostBudgetBudgetLineChildTagFilterArgs']]:
+    def child_tag_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetCostBudgetBudgetLineChildTagFilterArgs']]]]:
         """
         Child tag filters for hierarchical budgets (second tag in 'by' clause).
         """
         return pulumi.get(self, "child_tag_filters")
 
     @child_tag_filters.setter
-    def child_tag_filters(self, value: Optional[Sequence['GetCostBudgetBudgetLineChildTagFilterArgs']]):
+    def child_tag_filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetCostBudgetBudgetLineChildTagFilterArgs']]]]):
         pulumi.set(self, "child_tag_filters", value)
 
     @_builtins.property
     @pulumi.getter(name="parentTagFilters")
-    def parent_tag_filters(self) -> Optional[Sequence['GetCostBudgetBudgetLineParentTagFilterArgs']]:
+    def parent_tag_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetCostBudgetBudgetLineParentTagFilterArgs']]]]:
         """
         Parent tag filters for hierarchical budgets (first tag in 'by' clause).
         """
         return pulumi.get(self, "parent_tag_filters")
 
     @parent_tag_filters.setter
-    def parent_tag_filters(self, value: Optional[Sequence['GetCostBudgetBudgetLineParentTagFilterArgs']]):
+    def parent_tag_filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetCostBudgetBudgetLineParentTagFilterArgs']]]]):
         pulumi.set(self, "parent_tag_filters", value)
 
     @_builtins.property
     @pulumi.getter(name="tagFilters")
-    def tag_filters(self) -> Optional[Sequence['GetCostBudgetBudgetLineTagFilterArgs']]:
+    def tag_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetCostBudgetBudgetLineTagFilterArgs']]]]:
         """
         Tag filters for non-hierarchical budgets (single tag or no tags).
         """
         return pulumi.get(self, "tag_filters")
 
     @tag_filters.setter
-    def tag_filters(self, value: Optional[Sequence['GetCostBudgetBudgetLineTagFilterArgs']]):
+    def tag_filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetCostBudgetBudgetLineTagFilterArgs']]]]):
         pulumi.set(self, "tag_filters", value)
 
 
 class GetCostBudgetBudgetLineChildTagFilterArgsDict(TypedDict):
-    tag_key: _builtins.str
-    tag_value: _builtins.str
+    tag_key: pulumi.Input[_builtins.str]
+    tag_value: pulumi.Input[_builtins.str]
 
 @pulumi.input_type
 class GetCostBudgetBudgetLineChildTagFilterArgs:
     def __init__(__self__, *,
-                 tag_key: _builtins.str,
-                 tag_value: _builtins.str):
+                 tag_key: pulumi.Input[_builtins.str],
+                 tag_value: pulumi.Input[_builtins.str]):
         pulumi.set(__self__, "tag_key", tag_key)
         pulumi.set(__self__, "tag_value", tag_value)
 
     @_builtins.property
     @pulumi.getter(name="tagKey")
-    def tag_key(self) -> _builtins.str:
+    def tag_key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "tag_key")
 
     @tag_key.setter
-    def tag_key(self, value: _builtins.str):
+    def tag_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "tag_key", value)
 
     @_builtins.property
     @pulumi.getter(name="tagValue")
-    def tag_value(self) -> _builtins.str:
+    def tag_value(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "tag_value")
 
     @tag_value.setter
-    def tag_value(self, value: _builtins.str):
+    def tag_value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "tag_value", value)
 
 
 class GetCostBudgetBudgetLineParentTagFilterArgsDict(TypedDict):
-    tag_key: _builtins.str
-    tag_value: _builtins.str
+    tag_key: pulumi.Input[_builtins.str]
+    tag_value: pulumi.Input[_builtins.str]
 
 @pulumi.input_type
 class GetCostBudgetBudgetLineParentTagFilterArgs:
     def __init__(__self__, *,
-                 tag_key: _builtins.str,
-                 tag_value: _builtins.str):
+                 tag_key: pulumi.Input[_builtins.str],
+                 tag_value: pulumi.Input[_builtins.str]):
         pulumi.set(__self__, "tag_key", tag_key)
         pulumi.set(__self__, "tag_value", tag_value)
 
     @_builtins.property
     @pulumi.getter(name="tagKey")
-    def tag_key(self) -> _builtins.str:
+    def tag_key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "tag_key")
 
     @tag_key.setter
-    def tag_key(self, value: _builtins.str):
+    def tag_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "tag_key", value)
 
     @_builtins.property
     @pulumi.getter(name="tagValue")
-    def tag_value(self) -> _builtins.str:
+    def tag_value(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "tag_value")
 
     @tag_value.setter
-    def tag_value(self, value: _builtins.str):
+    def tag_value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "tag_value", value)
 
 
 class GetCostBudgetBudgetLineTagFilterArgsDict(TypedDict):
-    tag_key: _builtins.str
-    tag_value: _builtins.str
+    tag_key: pulumi.Input[_builtins.str]
+    tag_value: pulumi.Input[_builtins.str]
 
 @pulumi.input_type
 class GetCostBudgetBudgetLineTagFilterArgs:
     def __init__(__self__, *,
-                 tag_key: _builtins.str,
-                 tag_value: _builtins.str):
+                 tag_key: pulumi.Input[_builtins.str],
+                 tag_value: pulumi.Input[_builtins.str]):
         pulumi.set(__self__, "tag_key", tag_key)
         pulumi.set(__self__, "tag_value", tag_value)
 
     @_builtins.property
     @pulumi.getter(name="tagKey")
-    def tag_key(self) -> _builtins.str:
+    def tag_key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "tag_key")
 
     @tag_key.setter
-    def tag_key(self, value: _builtins.str):
+    def tag_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "tag_key", value)
 
     @_builtins.property
     @pulumi.getter(name="tagValue")
-    def tag_value(self) -> _builtins.str:
+    def tag_value(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "tag_value")
 
     @tag_value.setter
-    def tag_value(self, value: _builtins.str):
+    def tag_value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "tag_value", value)
 
 
 class GetCostBudgetEntryArgsDict(TypedDict):
-    amount: _builtins.float
-    month: _builtins.int
-    tag_filters: NotRequired[Sequence['GetCostBudgetEntryTagFilterArgsDict']]
+    amount: pulumi.Input[_builtins.float]
+    month: pulumi.Input[_builtins.int]
+    tag_filters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetCostBudgetEntryTagFilterArgsDict']]]]]
 
 @pulumi.input_type
 class GetCostBudgetEntryArgs:
     def __init__(__self__, *,
-                 amount: _builtins.float,
-                 month: _builtins.int,
-                 tag_filters: Optional[Sequence['GetCostBudgetEntryTagFilterArgs']] = None):
+                 amount: pulumi.Input[_builtins.float],
+                 month: pulumi.Input[_builtins.int],
+                 tag_filters: pulumi.Input[Optional[Sequence[pulumi.Input['GetCostBudgetEntryTagFilterArgs']]]] = None):
         pulumi.set(__self__, "amount", amount)
         pulumi.set(__self__, "month", month)
         if tag_filters is not None:
@@ -480073,73 +480073,73 @@ class GetCostBudgetEntryArgs:
 
     @_builtins.property
     @pulumi.getter
-    def amount(self) -> _builtins.float:
+    def amount(self) -> pulumi.Input[_builtins.float]:
         return pulumi.get(self, "amount")
 
     @amount.setter
-    def amount(self, value: _builtins.float):
+    def amount(self, value: pulumi.Input[_builtins.float]):
         pulumi.set(self, "amount", value)
 
     @_builtins.property
     @pulumi.getter
-    def month(self) -> _builtins.int:
+    def month(self) -> pulumi.Input[_builtins.int]:
         return pulumi.get(self, "month")
 
     @month.setter
-    def month(self, value: _builtins.int):
+    def month(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "month", value)
 
     @_builtins.property
     @pulumi.getter(name="tagFilters")
-    def tag_filters(self) -> Optional[Sequence['GetCostBudgetEntryTagFilterArgs']]:
+    def tag_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetCostBudgetEntryTagFilterArgs']]]]:
         return pulumi.get(self, "tag_filters")
 
     @tag_filters.setter
-    def tag_filters(self, value: Optional[Sequence['GetCostBudgetEntryTagFilterArgs']]):
+    def tag_filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetCostBudgetEntryTagFilterArgs']]]]):
         pulumi.set(self, "tag_filters", value)
 
 
 class GetCostBudgetEntryTagFilterArgsDict(TypedDict):
-    tag_key: _builtins.str
-    tag_value: _builtins.str
+    tag_key: pulumi.Input[_builtins.str]
+    tag_value: pulumi.Input[_builtins.str]
 
 @pulumi.input_type
 class GetCostBudgetEntryTagFilterArgs:
     def __init__(__self__, *,
-                 tag_key: _builtins.str,
-                 tag_value: _builtins.str):
+                 tag_key: pulumi.Input[_builtins.str],
+                 tag_value: pulumi.Input[_builtins.str]):
         pulumi.set(__self__, "tag_key", tag_key)
         pulumi.set(__self__, "tag_value", tag_value)
 
     @_builtins.property
     @pulumi.getter(name="tagKey")
-    def tag_key(self) -> _builtins.str:
+    def tag_key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "tag_key")
 
     @tag_key.setter
-    def tag_key(self, value: _builtins.str):
+    def tag_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "tag_key", value)
 
     @_builtins.property
     @pulumi.getter(name="tagValue")
-    def tag_value(self) -> _builtins.str:
+    def tag_value(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "tag_value")
 
     @tag_value.setter
-    def tag_value(self, value: _builtins.str):
+    def tag_value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "tag_value", value)
 
 
 class GetCostCustomForecastEntryArgsDict(TypedDict):
-    amount: _builtins.float
+    amount: pulumi.Input[_builtins.float]
     """
     The forecast override amount for the month.
     """
-    month: _builtins.int
+    month: pulumi.Input[_builtins.int]
     """
     The month the entry applies to, in `YYYYMM` format.
     """
-    tag_filters: NotRequired[Sequence['GetCostCustomForecastEntryTagFilterArgsDict']]
+    tag_filters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetCostCustomForecastEntryTagFilterArgsDict']]]]]
     """
     Tag filters that scope this entry to a specific budget entry tag combination.
     """
@@ -480147,13 +480147,13 @@ class GetCostCustomForecastEntryArgsDict(TypedDict):
 @pulumi.input_type
 class GetCostCustomForecastEntryArgs:
     def __init__(__self__, *,
-                 amount: _builtins.float,
-                 month: _builtins.int,
-                 tag_filters: Optional[Sequence['GetCostCustomForecastEntryTagFilterArgs']] = None):
+                 amount: pulumi.Input[_builtins.float],
+                 month: pulumi.Input[_builtins.int],
+                 tag_filters: pulumi.Input[Optional[Sequence[pulumi.Input['GetCostCustomForecastEntryTagFilterArgs']]]] = None):
         """
-        :param _builtins.float amount: The forecast override amount for the month.
-        :param _builtins.int month: The month the entry applies to, in `YYYYMM` format.
-        :param Sequence['GetCostCustomForecastEntryTagFilterArgs'] tag_filters: Tag filters that scope this entry to a specific budget entry tag combination.
+        :param pulumi.Input[_builtins.float] amount: The forecast override amount for the month.
+        :param pulumi.Input[_builtins.int] month: The month the entry applies to, in `YYYYMM` format.
+        :param pulumi.Input[Sequence[pulumi.Input['GetCostCustomForecastEntryTagFilterArgs']]] tag_filters: Tag filters that scope this entry to a specific budget entry tag combination.
         """
         pulumi.set(__self__, "amount", amount)
         pulumi.set(__self__, "month", month)
@@ -480162,86 +480162,86 @@ class GetCostCustomForecastEntryArgs:
 
     @_builtins.property
     @pulumi.getter
-    def amount(self) -> _builtins.float:
+    def amount(self) -> pulumi.Input[_builtins.float]:
         """
         The forecast override amount for the month.
         """
         return pulumi.get(self, "amount")
 
     @amount.setter
-    def amount(self, value: _builtins.float):
+    def amount(self, value: pulumi.Input[_builtins.float]):
         pulumi.set(self, "amount", value)
 
     @_builtins.property
     @pulumi.getter
-    def month(self) -> _builtins.int:
+    def month(self) -> pulumi.Input[_builtins.int]:
         """
         The month the entry applies to, in `YYYYMM` format.
         """
         return pulumi.get(self, "month")
 
     @month.setter
-    def month(self, value: _builtins.int):
+    def month(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "month", value)
 
     @_builtins.property
     @pulumi.getter(name="tagFilters")
-    def tag_filters(self) -> Optional[Sequence['GetCostCustomForecastEntryTagFilterArgs']]:
+    def tag_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetCostCustomForecastEntryTagFilterArgs']]]]:
         """
         Tag filters that scope this entry to a specific budget entry tag combination.
         """
         return pulumi.get(self, "tag_filters")
 
     @tag_filters.setter
-    def tag_filters(self, value: Optional[Sequence['GetCostCustomForecastEntryTagFilterArgs']]):
+    def tag_filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetCostCustomForecastEntryTagFilterArgs']]]]):
         pulumi.set(self, "tag_filters", value)
 
 
 class GetCostCustomForecastEntryTagFilterArgsDict(TypedDict):
-    tag_key: _builtins.str
-    tag_value: _builtins.str
+    tag_key: pulumi.Input[_builtins.str]
+    tag_value: pulumi.Input[_builtins.str]
 
 @pulumi.input_type
 class GetCostCustomForecastEntryTagFilterArgs:
     def __init__(__self__, *,
-                 tag_key: _builtins.str,
-                 tag_value: _builtins.str):
+                 tag_key: pulumi.Input[_builtins.str],
+                 tag_value: pulumi.Input[_builtins.str]):
         pulumi.set(__self__, "tag_key", tag_key)
         pulumi.set(__self__, "tag_value", tag_value)
 
     @_builtins.property
     @pulumi.getter(name="tagKey")
-    def tag_key(self) -> _builtins.str:
+    def tag_key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "tag_key")
 
     @tag_key.setter
-    def tag_key(self, value: _builtins.str):
+    def tag_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "tag_key", value)
 
     @_builtins.property
     @pulumi.getter(name="tagValue")
-    def tag_value(self) -> _builtins.str:
+    def tag_value(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "tag_value")
 
     @tag_value.setter
-    def tag_value(self, value: _builtins.str):
+    def tag_value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "tag_value", value)
 
 
 class GetCustomAllocationRuleCostsToAllocateArgsDict(TypedDict):
-    condition: _builtins.str
+    condition: pulumi.Input[_builtins.str]
     """
     The condition used to match tags. Valid values are `=`, `!=`, `is`, `is not`, `like`, `in`, `not in`.
     """
-    tag: _builtins.str
+    tag: pulumi.Input[_builtins.str]
     """
     The tag key used in the filter.
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     The tag value used in the filter (for single-value conditions).
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     The list of tag values used in the filter (for multi-value conditions like `in` or `not_in`).
     """
@@ -480249,15 +480249,15 @@ class GetCustomAllocationRuleCostsToAllocateArgsDict(TypedDict):
 @pulumi.input_type
 class GetCustomAllocationRuleCostsToAllocateArgs:
     def __init__(__self__, *,
-                 condition: _builtins.str,
-                 tag: _builtins.str,
-                 value: _builtins.str,
-                 values: Sequence[_builtins.str]):
+                 condition: pulumi.Input[_builtins.str],
+                 tag: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str condition: The condition used to match tags. Valid values are `=`, `!=`, `is`, `is not`, `like`, `in`, `not in`.
-        :param _builtins.str tag: The tag key used in the filter.
-        :param _builtins.str value: The tag value used in the filter (for single-value conditions).
-        :param Sequence[_builtins.str] values: The list of tag values used in the filter (for multi-value conditions like `in` or `not_in`).
+        :param pulumi.Input[_builtins.str] condition: The condition used to match tags. Valid values are `=`, `!=`, `is`, `is not`, `like`, `in`, `not in`.
+        :param pulumi.Input[_builtins.str] tag: The tag key used in the filter.
+        :param pulumi.Input[_builtins.str] value: The tag value used in the filter (for single-value conditions).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: The list of tag values used in the filter (for multi-value conditions like `in` or `not_in`).
         """
         pulumi.set(__self__, "condition", condition)
         pulumi.set(__self__, "tag", tag)
@@ -480266,93 +480266,93 @@ class GetCustomAllocationRuleCostsToAllocateArgs:
 
     @_builtins.property
     @pulumi.getter
-    def condition(self) -> _builtins.str:
+    def condition(self) -> pulumi.Input[_builtins.str]:
         """
         The condition used to match tags. Valid values are `=`, `!=`, `is`, `is not`, `like`, `in`, `not in`.
         """
         return pulumi.get(self, "condition")
 
     @condition.setter
-    def condition(self, value: _builtins.str):
+    def condition(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "condition", value)
 
     @_builtins.property
     @pulumi.getter
-    def tag(self) -> _builtins.str:
+    def tag(self) -> pulumi.Input[_builtins.str]:
         """
         The tag key used in the filter.
         """
         return pulumi.get(self, "tag")
 
     @tag.setter
-    def tag(self, value: _builtins.str):
+    def tag(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "tag", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         The tag value used in the filter (for single-value conditions).
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         The list of tag values used in the filter (for multi-value conditions like `in` or `not_in`).
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetCustomAllocationRuleStrategyArgsDict(TypedDict):
-    allocated_by_tag_keys: Sequence[_builtins.str]
+    allocated_by_tag_keys: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     List of tag keys used to allocate costs.
     """
-    evaluate_grouped_by_tag_keys: Sequence[_builtins.str]
+    evaluate_grouped_by_tag_keys: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     List of tag keys used to group costs before allocation.
     """
-    granularity: _builtins.str
+    granularity: pulumi.Input[_builtins.str]
     """
     The granularity level for cost allocation (`daily` or `monthly`).
     """
-    method: _builtins.str
+    method: pulumi.Input[_builtins.str]
     """
     The allocation method. Valid values are `even`, `proportional`, `proportional_timeseries`, or `percent`.
     """
-    allocated_bies: NotRequired[Sequence['GetCustomAllocationRuleStrategyAllocatedByArgsDict']]
-    allocated_by_filters: NotRequired[Sequence['GetCustomAllocationRuleStrategyAllocatedByFilterArgsDict']]
-    based_on_costs: NotRequired[Sequence['GetCustomAllocationRuleStrategyBasedOnCostArgsDict']]
-    based_on_timeseries: NotRequired['GetCustomAllocationRuleStrategyBasedOnTimeseriesArgsDict']
-    evaluate_grouped_by_filters: NotRequired[Sequence['GetCustomAllocationRuleStrategyEvaluateGroupedByFilterArgsDict']]
+    allocated_bies: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetCustomAllocationRuleStrategyAllocatedByArgsDict']]]]]
+    allocated_by_filters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetCustomAllocationRuleStrategyAllocatedByFilterArgsDict']]]]]
+    based_on_costs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetCustomAllocationRuleStrategyBasedOnCostArgsDict']]]]]
+    based_on_timeseries: NotRequired[pulumi.Input[Optional['GetCustomAllocationRuleStrategyBasedOnTimeseriesArgsDict']]]
+    evaluate_grouped_by_filters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetCustomAllocationRuleStrategyEvaluateGroupedByFilterArgsDict']]]]]
 
 @pulumi.input_type
 class GetCustomAllocationRuleStrategyArgs:
     def __init__(__self__, *,
-                 allocated_by_tag_keys: Sequence[_builtins.str],
-                 evaluate_grouped_by_tag_keys: Sequence[_builtins.str],
-                 granularity: _builtins.str,
-                 method: _builtins.str,
-                 allocated_bies: Optional[Sequence['GetCustomAllocationRuleStrategyAllocatedByArgs']] = None,
-                 allocated_by_filters: Optional[Sequence['GetCustomAllocationRuleStrategyAllocatedByFilterArgs']] = None,
-                 based_on_costs: Optional[Sequence['GetCustomAllocationRuleStrategyBasedOnCostArgs']] = None,
-                 based_on_timeseries: Optional['GetCustomAllocationRuleStrategyBasedOnTimeseriesArgs'] = None,
-                 evaluate_grouped_by_filters: Optional[Sequence['GetCustomAllocationRuleStrategyEvaluateGroupedByFilterArgs']] = None):
+                 allocated_by_tag_keys: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 evaluate_grouped_by_tag_keys: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 granularity: pulumi.Input[_builtins.str],
+                 method: pulumi.Input[_builtins.str],
+                 allocated_bies: pulumi.Input[Optional[Sequence[pulumi.Input['GetCustomAllocationRuleStrategyAllocatedByArgs']]]] = None,
+                 allocated_by_filters: pulumi.Input[Optional[Sequence[pulumi.Input['GetCustomAllocationRuleStrategyAllocatedByFilterArgs']]]] = None,
+                 based_on_costs: pulumi.Input[Optional[Sequence[pulumi.Input['GetCustomAllocationRuleStrategyBasedOnCostArgs']]]] = None,
+                 based_on_timeseries: pulumi.Input[Optional['GetCustomAllocationRuleStrategyBasedOnTimeseriesArgs']] = None,
+                 evaluate_grouped_by_filters: pulumi.Input[Optional[Sequence[pulumi.Input['GetCustomAllocationRuleStrategyEvaluateGroupedByFilterArgs']]]] = None):
         """
-        :param Sequence[_builtins.str] allocated_by_tag_keys: List of tag keys used to allocate costs.
-        :param Sequence[_builtins.str] evaluate_grouped_by_tag_keys: List of tag keys used to group costs before allocation.
-        :param _builtins.str granularity: The granularity level for cost allocation (`daily` or `monthly`).
-        :param _builtins.str method: The allocation method. Valid values are `even`, `proportional`, `proportional_timeseries`, or `percent`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allocated_by_tag_keys: List of tag keys used to allocate costs.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] evaluate_grouped_by_tag_keys: List of tag keys used to group costs before allocation.
+        :param pulumi.Input[_builtins.str] granularity: The granularity level for cost allocation (`daily` or `monthly`).
+        :param pulumi.Input[_builtins.str] method: The allocation method. Valid values are `even`, `proportional`, `proportional_timeseries`, or `percent`.
         """
         pulumi.set(__self__, "allocated_by_tag_keys", allocated_by_tag_keys)
         pulumi.set(__self__, "evaluate_grouped_by_tag_keys", evaluate_grouped_by_tag_keys)
@@ -480371,112 +480371,112 @@ class GetCustomAllocationRuleStrategyArgs:
 
     @_builtins.property
     @pulumi.getter(name="allocatedByTagKeys")
-    def allocated_by_tag_keys(self) -> Sequence[_builtins.str]:
+    def allocated_by_tag_keys(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         List of tag keys used to allocate costs.
         """
         return pulumi.get(self, "allocated_by_tag_keys")
 
     @allocated_by_tag_keys.setter
-    def allocated_by_tag_keys(self, value: Sequence[_builtins.str]):
+    def allocated_by_tag_keys(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "allocated_by_tag_keys", value)
 
     @_builtins.property
     @pulumi.getter(name="evaluateGroupedByTagKeys")
-    def evaluate_grouped_by_tag_keys(self) -> Sequence[_builtins.str]:
+    def evaluate_grouped_by_tag_keys(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         List of tag keys used to group costs before allocation.
         """
         return pulumi.get(self, "evaluate_grouped_by_tag_keys")
 
     @evaluate_grouped_by_tag_keys.setter
-    def evaluate_grouped_by_tag_keys(self, value: Sequence[_builtins.str]):
+    def evaluate_grouped_by_tag_keys(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "evaluate_grouped_by_tag_keys", value)
 
     @_builtins.property
     @pulumi.getter
-    def granularity(self) -> _builtins.str:
+    def granularity(self) -> pulumi.Input[_builtins.str]:
         """
         The granularity level for cost allocation (`daily` or `monthly`).
         """
         return pulumi.get(self, "granularity")
 
     @granularity.setter
-    def granularity(self, value: _builtins.str):
+    def granularity(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "granularity", value)
 
     @_builtins.property
     @pulumi.getter
-    def method(self) -> _builtins.str:
+    def method(self) -> pulumi.Input[_builtins.str]:
         """
         The allocation method. Valid values are `even`, `proportional`, `proportional_timeseries`, or `percent`.
         """
         return pulumi.get(self, "method")
 
     @method.setter
-    def method(self, value: _builtins.str):
+    def method(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "method", value)
 
     @_builtins.property
     @pulumi.getter(name="allocatedBies")
-    def allocated_bies(self) -> Optional[Sequence['GetCustomAllocationRuleStrategyAllocatedByArgs']]:
+    def allocated_bies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetCustomAllocationRuleStrategyAllocatedByArgs']]]]:
         return pulumi.get(self, "allocated_bies")
 
     @allocated_bies.setter
-    def allocated_bies(self, value: Optional[Sequence['GetCustomAllocationRuleStrategyAllocatedByArgs']]):
+    def allocated_bies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetCustomAllocationRuleStrategyAllocatedByArgs']]]]):
         pulumi.set(self, "allocated_bies", value)
 
     @_builtins.property
     @pulumi.getter(name="allocatedByFilters")
-    def allocated_by_filters(self) -> Optional[Sequence['GetCustomAllocationRuleStrategyAllocatedByFilterArgs']]:
+    def allocated_by_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetCustomAllocationRuleStrategyAllocatedByFilterArgs']]]]:
         return pulumi.get(self, "allocated_by_filters")
 
     @allocated_by_filters.setter
-    def allocated_by_filters(self, value: Optional[Sequence['GetCustomAllocationRuleStrategyAllocatedByFilterArgs']]):
+    def allocated_by_filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetCustomAllocationRuleStrategyAllocatedByFilterArgs']]]]):
         pulumi.set(self, "allocated_by_filters", value)
 
     @_builtins.property
     @pulumi.getter(name="basedOnCosts")
-    def based_on_costs(self) -> Optional[Sequence['GetCustomAllocationRuleStrategyBasedOnCostArgs']]:
+    def based_on_costs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetCustomAllocationRuleStrategyBasedOnCostArgs']]]]:
         return pulumi.get(self, "based_on_costs")
 
     @based_on_costs.setter
-    def based_on_costs(self, value: Optional[Sequence['GetCustomAllocationRuleStrategyBasedOnCostArgs']]):
+    def based_on_costs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetCustomAllocationRuleStrategyBasedOnCostArgs']]]]):
         pulumi.set(self, "based_on_costs", value)
 
     @_builtins.property
     @pulumi.getter(name="basedOnTimeseries")
-    def based_on_timeseries(self) -> Optional['GetCustomAllocationRuleStrategyBasedOnTimeseriesArgs']:
+    def based_on_timeseries(self) -> pulumi.Input[Optional['GetCustomAllocationRuleStrategyBasedOnTimeseriesArgs']]:
         return pulumi.get(self, "based_on_timeseries")
 
     @based_on_timeseries.setter
-    def based_on_timeseries(self, value: Optional['GetCustomAllocationRuleStrategyBasedOnTimeseriesArgs']):
+    def based_on_timeseries(self, value: pulumi.Input[Optional['GetCustomAllocationRuleStrategyBasedOnTimeseriesArgs']]):
         pulumi.set(self, "based_on_timeseries", value)
 
     @_builtins.property
     @pulumi.getter(name="evaluateGroupedByFilters")
-    def evaluate_grouped_by_filters(self) -> Optional[Sequence['GetCustomAllocationRuleStrategyEvaluateGroupedByFilterArgs']]:
+    def evaluate_grouped_by_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetCustomAllocationRuleStrategyEvaluateGroupedByFilterArgs']]]]:
         return pulumi.get(self, "evaluate_grouped_by_filters")
 
     @evaluate_grouped_by_filters.setter
-    def evaluate_grouped_by_filters(self, value: Optional[Sequence['GetCustomAllocationRuleStrategyEvaluateGroupedByFilterArgs']]):
+    def evaluate_grouped_by_filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetCustomAllocationRuleStrategyEvaluateGroupedByFilterArgs']]]]):
         pulumi.set(self, "evaluate_grouped_by_filters", value)
 
 
 class GetCustomAllocationRuleStrategyAllocatedByArgsDict(TypedDict):
-    percentage: _builtins.float
+    percentage: pulumi.Input[_builtins.float]
     """
     The percentage of costs allocated to this target as a decimal (e.g., 0.33 for 33%).
     """
-    allocated_tags: NotRequired[Sequence['GetCustomAllocationRuleStrategyAllocatedByAllocatedTagArgsDict']]
+    allocated_tags: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetCustomAllocationRuleStrategyAllocatedByAllocatedTagArgsDict']]]]]
 
 @pulumi.input_type
 class GetCustomAllocationRuleStrategyAllocatedByArgs:
     def __init__(__self__, *,
-                 percentage: _builtins.float,
-                 allocated_tags: Optional[Sequence['GetCustomAllocationRuleStrategyAllocatedByAllocatedTagArgs']] = None):
+                 percentage: pulumi.Input[_builtins.float],
+                 allocated_tags: pulumi.Input[Optional[Sequence[pulumi.Input['GetCustomAllocationRuleStrategyAllocatedByAllocatedTagArgs']]]] = None):
         """
-        :param _builtins.float percentage: The percentage of costs allocated to this target as a decimal (e.g., 0.33 for 33%).
+        :param pulumi.Input[_builtins.float] percentage: The percentage of costs allocated to this target as a decimal (e.g., 0.33 for 33%).
         """
         pulumi.set(__self__, "percentage", percentage)
         if allocated_tags is not None:
@@ -480484,32 +480484,32 @@ class GetCustomAllocationRuleStrategyAllocatedByArgs:
 
     @_builtins.property
     @pulumi.getter
-    def percentage(self) -> _builtins.float:
+    def percentage(self) -> pulumi.Input[_builtins.float]:
         """
         The percentage of costs allocated to this target as a decimal (e.g., 0.33 for 33%).
         """
         return pulumi.get(self, "percentage")
 
     @percentage.setter
-    def percentage(self, value: _builtins.float):
+    def percentage(self, value: pulumi.Input[_builtins.float]):
         pulumi.set(self, "percentage", value)
 
     @_builtins.property
     @pulumi.getter(name="allocatedTags")
-    def allocated_tags(self) -> Optional[Sequence['GetCustomAllocationRuleStrategyAllocatedByAllocatedTagArgs']]:
+    def allocated_tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetCustomAllocationRuleStrategyAllocatedByAllocatedTagArgs']]]]:
         return pulumi.get(self, "allocated_tags")
 
     @allocated_tags.setter
-    def allocated_tags(self, value: Optional[Sequence['GetCustomAllocationRuleStrategyAllocatedByAllocatedTagArgs']]):
+    def allocated_tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetCustomAllocationRuleStrategyAllocatedByAllocatedTagArgs']]]]):
         pulumi.set(self, "allocated_tags", value)
 
 
 class GetCustomAllocationRuleStrategyAllocatedByAllocatedTagArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     The tag key for cost allocation.
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     The tag value used in the filter (for single-value conditions).
     """
@@ -480517,54 +480517,54 @@ class GetCustomAllocationRuleStrategyAllocatedByAllocatedTagArgsDict(TypedDict):
 @pulumi.input_type
 class GetCustomAllocationRuleStrategyAllocatedByAllocatedTagArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 value: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: The tag key for cost allocation.
-        :param _builtins.str value: The tag value used in the filter (for single-value conditions).
+        :param pulumi.Input[_builtins.str] key: The tag key for cost allocation.
+        :param pulumi.Input[_builtins.str] value: The tag value used in the filter (for single-value conditions).
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         The tag key for cost allocation.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         The tag value used in the filter (for single-value conditions).
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
 
 class GetCustomAllocationRuleStrategyAllocatedByFilterArgsDict(TypedDict):
-    condition: _builtins.str
+    condition: pulumi.Input[_builtins.str]
     """
     The condition used to match tags. Valid values are `=`, `!=`, `is`, `is not`, `like`, `in`, `not in`.
     """
-    tag: _builtins.str
+    tag: pulumi.Input[_builtins.str]
     """
     The tag key used in the filter.
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     The tag value used in the filter (for single-value conditions).
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     The list of tag values used in the filter (for multi-value conditions like `in` or `not_in`).
     """
@@ -480572,15 +480572,15 @@ class GetCustomAllocationRuleStrategyAllocatedByFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetCustomAllocationRuleStrategyAllocatedByFilterArgs:
     def __init__(__self__, *,
-                 condition: _builtins.str,
-                 tag: _builtins.str,
-                 value: _builtins.str,
-                 values: Sequence[_builtins.str]):
+                 condition: pulumi.Input[_builtins.str],
+                 tag: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str condition: The condition used to match tags. Valid values are `=`, `!=`, `is`, `is not`, `like`, `in`, `not in`.
-        :param _builtins.str tag: The tag key used in the filter.
-        :param _builtins.str value: The tag value used in the filter (for single-value conditions).
-        :param Sequence[_builtins.str] values: The list of tag values used in the filter (for multi-value conditions like `in` or `not_in`).
+        :param pulumi.Input[_builtins.str] condition: The condition used to match tags. Valid values are `=`, `!=`, `is`, `is not`, `like`, `in`, `not in`.
+        :param pulumi.Input[_builtins.str] tag: The tag key used in the filter.
+        :param pulumi.Input[_builtins.str] value: The tag value used in the filter (for single-value conditions).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: The list of tag values used in the filter (for multi-value conditions like `in` or `not_in`).
         """
         pulumi.set(__self__, "condition", condition)
         pulumi.set(__self__, "tag", tag)
@@ -480589,67 +480589,67 @@ class GetCustomAllocationRuleStrategyAllocatedByFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def condition(self) -> _builtins.str:
+    def condition(self) -> pulumi.Input[_builtins.str]:
         """
         The condition used to match tags. Valid values are `=`, `!=`, `is`, `is not`, `like`, `in`, `not in`.
         """
         return pulumi.get(self, "condition")
 
     @condition.setter
-    def condition(self, value: _builtins.str):
+    def condition(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "condition", value)
 
     @_builtins.property
     @pulumi.getter
-    def tag(self) -> _builtins.str:
+    def tag(self) -> pulumi.Input[_builtins.str]:
         """
         The tag key used in the filter.
         """
         return pulumi.get(self, "tag")
 
     @tag.setter
-    def tag(self, value: _builtins.str):
+    def tag(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "tag", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         The tag value used in the filter (for single-value conditions).
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         The list of tag values used in the filter (for multi-value conditions like `in` or `not_in`).
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetCustomAllocationRuleStrategyBasedOnCostArgsDict(TypedDict):
-    condition: _builtins.str
+    condition: pulumi.Input[_builtins.str]
     """
     The condition used to match tags. Valid values are `=`, `!=`, `is`, `is not`, `like`, `in`, `not in`.
     """
-    tag: _builtins.str
+    tag: pulumi.Input[_builtins.str]
     """
     The tag key used in the filter.
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     The tag value used in the filter (for single-value conditions).
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     The list of tag values used in the filter (for multi-value conditions like `in` or `not_in`).
     """
@@ -480657,15 +480657,15 @@ class GetCustomAllocationRuleStrategyBasedOnCostArgsDict(TypedDict):
 @pulumi.input_type
 class GetCustomAllocationRuleStrategyBasedOnCostArgs:
     def __init__(__self__, *,
-                 condition: _builtins.str,
-                 tag: _builtins.str,
-                 value: _builtins.str,
-                 values: Sequence[_builtins.str]):
+                 condition: pulumi.Input[_builtins.str],
+                 tag: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str condition: The condition used to match tags. Valid values are `=`, `!=`, `is`, `is not`, `like`, `in`, `not in`.
-        :param _builtins.str tag: The tag key used in the filter.
-        :param _builtins.str value: The tag value used in the filter (for single-value conditions).
-        :param Sequence[_builtins.str] values: The list of tag values used in the filter (for multi-value conditions like `in` or `not_in`).
+        :param pulumi.Input[_builtins.str] condition: The condition used to match tags. Valid values are `=`, `!=`, `is`, `is not`, `like`, `in`, `not in`.
+        :param pulumi.Input[_builtins.str] tag: The tag key used in the filter.
+        :param pulumi.Input[_builtins.str] value: The tag value used in the filter (for single-value conditions).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: The list of tag values used in the filter (for multi-value conditions like `in` or `not_in`).
         """
         pulumi.set(__self__, "condition", condition)
         pulumi.set(__self__, "tag", tag)
@@ -480674,55 +480674,55 @@ class GetCustomAllocationRuleStrategyBasedOnCostArgs:
 
     @_builtins.property
     @pulumi.getter
-    def condition(self) -> _builtins.str:
+    def condition(self) -> pulumi.Input[_builtins.str]:
         """
         The condition used to match tags. Valid values are `=`, `!=`, `is`, `is not`, `like`, `in`, `not in`.
         """
         return pulumi.get(self, "condition")
 
     @condition.setter
-    def condition(self, value: _builtins.str):
+    def condition(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "condition", value)
 
     @_builtins.property
     @pulumi.getter
-    def tag(self) -> _builtins.str:
+    def tag(self) -> pulumi.Input[_builtins.str]:
         """
         The tag key used in the filter.
         """
         return pulumi.get(self, "tag")
 
     @tag.setter
-    def tag(self, value: _builtins.str):
+    def tag(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "tag", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         The tag value used in the filter (for single-value conditions).
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         The list of tag values used in the filter (for multi-value conditions like `in` or `not_in`).
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetCustomAllocationRuleStrategyBasedOnTimeseriesArgsDict(TypedDict):
-    json: _builtins.str
+    json: pulumi.Input[_builtins.str]
     """
     The timeseries query that determines the allocation proportions, encoded as a JSON object. Set when `method` is `proportional_timeseries`.
     """
@@ -480730,39 +480730,39 @@ class GetCustomAllocationRuleStrategyBasedOnTimeseriesArgsDict(TypedDict):
 @pulumi.input_type
 class GetCustomAllocationRuleStrategyBasedOnTimeseriesArgs:
     def __init__(__self__, *,
-                 json: _builtins.str):
+                 json: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str json: The timeseries query that determines the allocation proportions, encoded as a JSON object. Set when `method` is `proportional_timeseries`.
+        :param pulumi.Input[_builtins.str] json: The timeseries query that determines the allocation proportions, encoded as a JSON object. Set when `method` is `proportional_timeseries`.
         """
         pulumi.set(__self__, "json", json)
 
     @_builtins.property
     @pulumi.getter
-    def json(self) -> _builtins.str:
+    def json(self) -> pulumi.Input[_builtins.str]:
         """
         The timeseries query that determines the allocation proportions, encoded as a JSON object. Set when `method` is `proportional_timeseries`.
         """
         return pulumi.get(self, "json")
 
     @json.setter
-    def json(self, value: _builtins.str):
+    def json(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "json", value)
 
 
 class GetCustomAllocationRuleStrategyEvaluateGroupedByFilterArgsDict(TypedDict):
-    condition: _builtins.str
+    condition: pulumi.Input[_builtins.str]
     """
     The condition used to match tags. Valid values are `=`, `!=`, `is`, `is not`, `like`, `in`, `not in`.
     """
-    tag: _builtins.str
+    tag: pulumi.Input[_builtins.str]
     """
     The tag key used in the filter.
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     The tag value used in the filter (for single-value conditions).
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     The list of tag values used in the filter (for multi-value conditions like `in` or `not_in`).
     """
@@ -480770,15 +480770,15 @@ class GetCustomAllocationRuleStrategyEvaluateGroupedByFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetCustomAllocationRuleStrategyEvaluateGroupedByFilterArgs:
     def __init__(__self__, *,
-                 condition: _builtins.str,
-                 tag: _builtins.str,
-                 value: _builtins.str,
-                 values: Sequence[_builtins.str]):
+                 condition: pulumi.Input[_builtins.str],
+                 tag: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str condition: The condition used to match tags. Valid values are `=`, `!=`, `is`, `is not`, `like`, `in`, `not in`.
-        :param _builtins.str tag: The tag key used in the filter.
-        :param _builtins.str value: The tag value used in the filter (for single-value conditions).
-        :param Sequence[_builtins.str] values: The list of tag values used in the filter (for multi-value conditions like `in` or `not_in`).
+        :param pulumi.Input[_builtins.str] condition: The condition used to match tags. Valid values are `=`, `!=`, `is`, `is not`, `like`, `in`, `not in`.
+        :param pulumi.Input[_builtins.str] tag: The tag key used in the filter.
+        :param pulumi.Input[_builtins.str] value: The tag value used in the filter (for single-value conditions).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: The list of tag values used in the filter (for multi-value conditions like `in` or `not_in`).
         """
         pulumi.set(__self__, "condition", condition)
         pulumi.set(__self__, "tag", tag)
@@ -480787,59 +480787,59 @@ class GetCustomAllocationRuleStrategyEvaluateGroupedByFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def condition(self) -> _builtins.str:
+    def condition(self) -> pulumi.Input[_builtins.str]:
         """
         The condition used to match tags. Valid values are `=`, `!=`, `is`, `is not`, `like`, `in`, `not in`.
         """
         return pulumi.get(self, "condition")
 
     @condition.setter
-    def condition(self, value: _builtins.str):
+    def condition(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "condition", value)
 
     @_builtins.property
     @pulumi.getter
-    def tag(self) -> _builtins.str:
+    def tag(self) -> pulumi.Input[_builtins.str]:
         """
         The tag key used in the filter.
         """
         return pulumi.get(self, "tag")
 
     @tag.setter
-    def tag(self, value: _builtins.str):
+    def tag(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "tag", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         The tag value used in the filter (for single-value conditions).
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         The list of tag values used in the filter (for multi-value conditions like `in` or `not_in`).
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetIncidentNotificationRuleConditionArgsDict(TypedDict):
-    field: _builtins.str
+    field: pulumi.Input[_builtins.str]
     """
     The incident field to evaluate. Common values include: state, severity, services, teams. Custom fields are also supported.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     The value(s) to compare against.
     """
@@ -480847,78 +480847,78 @@ class GetIncidentNotificationRuleConditionArgsDict(TypedDict):
 @pulumi.input_type
 class GetIncidentNotificationRuleConditionArgs:
     def __init__(__self__, *,
-                 field: _builtins.str,
-                 values: Sequence[_builtins.str]):
+                 field: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str field: The incident field to evaluate. Common values include: state, severity, services, teams. Custom fields are also supported.
-        :param Sequence[_builtins.str] values: The value(s) to compare against.
+        :param pulumi.Input[_builtins.str] field: The incident field to evaluate. Common values include: state, severity, services, teams. Custom fields are also supported.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: The value(s) to compare against.
         """
         pulumi.set(__self__, "field", field)
         pulumi.set(__self__, "values", values)
 
     @_builtins.property
     @pulumi.getter
-    def field(self) -> _builtins.str:
+    def field(self) -> pulumi.Input[_builtins.str]:
         """
         The incident field to evaluate. Common values include: state, severity, services, teams. Custom fields are also supported.
         """
         return pulumi.get(self, "field")
 
     @field.setter
-    def field(self, value: _builtins.str):
+    def field(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "field", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         The value(s) to compare against.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetOrganizationSettingsSettingArgsDict(TypedDict):
-    private_widget_share: _builtins.bool
+    private_widget_share: pulumi.Input[_builtins.bool]
     """
     Whether or not the organization users can share widgets outside of Datadog.
     """
-    saml_autocreate_access_role: _builtins.str
+    saml_autocreate_access_role: pulumi.Input[_builtins.str]
     """
     The access role of the user. Options are `st` (standard user), `adm` (admin user), or `ro` (read-only user). Allowed enum values: `st`, `adm`, `ro`, `ERROR`.
     """
-    saml_can_be_enabled: _builtins.bool
+    saml_can_be_enabled: pulumi.Input[_builtins.bool]
     """
     Whether or not SAML can be enabled for this organization.
     """
-    saml_idp_endpoint: _builtins.str
+    saml_idp_endpoint: pulumi.Input[_builtins.str]
     """
     Identity provider endpoint for SAML authentication.
     """
-    saml_idp_metadata_uploaded: _builtins.bool
+    saml_idp_metadata_uploaded: pulumi.Input[_builtins.bool]
     """
     Whether or not a SAML identity provider metadata file was provided to the Datadog organization.
     """
-    saml_login_url: _builtins.str
+    saml_login_url: pulumi.Input[_builtins.str]
     """
     URL for SAML logging.
     """
-    saml_autocreate_users_domains: NotRequired[Sequence['GetOrganizationSettingsSettingSamlAutocreateUsersDomainArgsDict']]
+    saml_autocreate_users_domains: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationSettingsSettingSamlAutocreateUsersDomainArgsDict']]]]]
     """
     List of domains where the SAML automated user creation is enabled.
     """
-    saml_idp_initiated_logins: NotRequired[Sequence['GetOrganizationSettingsSettingSamlIdpInitiatedLoginArgsDict']]
+    saml_idp_initiated_logins: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationSettingsSettingSamlIdpInitiatedLoginArgsDict']]]]]
     """
     Whether or not a SAML identity provider metadata file was provided to the Datadog organization.
     """
-    saml_strict_modes: NotRequired[Sequence['GetOrganizationSettingsSettingSamlStrictModeArgsDict']]
+    saml_strict_modes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationSettingsSettingSamlStrictModeArgsDict']]]]]
     """
     Whether or not the SAML strict mode is enabled. If true, all users must log in with SAML.
     """
-    samls: NotRequired[Sequence['GetOrganizationSettingsSettingSamlArgsDict']]
+    samls: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationSettingsSettingSamlArgsDict']]]]]
     """
     SAML properties.
     """
@@ -480926,27 +480926,27 @@ class GetOrganizationSettingsSettingArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationSettingsSettingArgs:
     def __init__(__self__, *,
-                 private_widget_share: _builtins.bool,
-                 saml_autocreate_access_role: _builtins.str,
-                 saml_can_be_enabled: _builtins.bool,
-                 saml_idp_endpoint: _builtins.str,
-                 saml_idp_metadata_uploaded: _builtins.bool,
-                 saml_login_url: _builtins.str,
-                 saml_autocreate_users_domains: Optional[Sequence['GetOrganizationSettingsSettingSamlAutocreateUsersDomainArgs']] = None,
-                 saml_idp_initiated_logins: Optional[Sequence['GetOrganizationSettingsSettingSamlIdpInitiatedLoginArgs']] = None,
-                 saml_strict_modes: Optional[Sequence['GetOrganizationSettingsSettingSamlStrictModeArgs']] = None,
-                 samls: Optional[Sequence['GetOrganizationSettingsSettingSamlArgs']] = None):
+                 private_widget_share: pulumi.Input[_builtins.bool],
+                 saml_autocreate_access_role: pulumi.Input[_builtins.str],
+                 saml_can_be_enabled: pulumi.Input[_builtins.bool],
+                 saml_idp_endpoint: pulumi.Input[_builtins.str],
+                 saml_idp_metadata_uploaded: pulumi.Input[_builtins.bool],
+                 saml_login_url: pulumi.Input[_builtins.str],
+                 saml_autocreate_users_domains: pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationSettingsSettingSamlAutocreateUsersDomainArgs']]]] = None,
+                 saml_idp_initiated_logins: pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationSettingsSettingSamlIdpInitiatedLoginArgs']]]] = None,
+                 saml_strict_modes: pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationSettingsSettingSamlStrictModeArgs']]]] = None,
+                 samls: pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationSettingsSettingSamlArgs']]]] = None):
         """
-        :param _builtins.bool private_widget_share: Whether or not the organization users can share widgets outside of Datadog.
-        :param _builtins.str saml_autocreate_access_role: The access role of the user. Options are `st` (standard user), `adm` (admin user), or `ro` (read-only user). Allowed enum values: `st`, `adm`, `ro`, `ERROR`.
-        :param _builtins.bool saml_can_be_enabled: Whether or not SAML can be enabled for this organization.
-        :param _builtins.str saml_idp_endpoint: Identity provider endpoint for SAML authentication.
-        :param _builtins.bool saml_idp_metadata_uploaded: Whether or not a SAML identity provider metadata file was provided to the Datadog organization.
-        :param _builtins.str saml_login_url: URL for SAML logging.
-        :param Sequence['GetOrganizationSettingsSettingSamlAutocreateUsersDomainArgs'] saml_autocreate_users_domains: List of domains where the SAML automated user creation is enabled.
-        :param Sequence['GetOrganizationSettingsSettingSamlIdpInitiatedLoginArgs'] saml_idp_initiated_logins: Whether or not a SAML identity provider metadata file was provided to the Datadog organization.
-        :param Sequence['GetOrganizationSettingsSettingSamlStrictModeArgs'] saml_strict_modes: Whether or not the SAML strict mode is enabled. If true, all users must log in with SAML.
-        :param Sequence['GetOrganizationSettingsSettingSamlArgs'] samls: SAML properties.
+        :param pulumi.Input[_builtins.bool] private_widget_share: Whether or not the organization users can share widgets outside of Datadog.
+        :param pulumi.Input[_builtins.str] saml_autocreate_access_role: The access role of the user. Options are `st` (standard user), `adm` (admin user), or `ro` (read-only user). Allowed enum values: `st`, `adm`, `ro`, `ERROR`.
+        :param pulumi.Input[_builtins.bool] saml_can_be_enabled: Whether or not SAML can be enabled for this organization.
+        :param pulumi.Input[_builtins.str] saml_idp_endpoint: Identity provider endpoint for SAML authentication.
+        :param pulumi.Input[_builtins.bool] saml_idp_metadata_uploaded: Whether or not a SAML identity provider metadata file was provided to the Datadog organization.
+        :param pulumi.Input[_builtins.str] saml_login_url: URL for SAML logging.
+        :param pulumi.Input[Sequence[pulumi.Input['GetOrganizationSettingsSettingSamlAutocreateUsersDomainArgs']]] saml_autocreate_users_domains: List of domains where the SAML automated user creation is enabled.
+        :param pulumi.Input[Sequence[pulumi.Input['GetOrganizationSettingsSettingSamlIdpInitiatedLoginArgs']]] saml_idp_initiated_logins: Whether or not a SAML identity provider metadata file was provided to the Datadog organization.
+        :param pulumi.Input[Sequence[pulumi.Input['GetOrganizationSettingsSettingSamlStrictModeArgs']]] saml_strict_modes: Whether or not the SAML strict mode is enabled. If true, all users must log in with SAML.
+        :param pulumi.Input[Sequence[pulumi.Input['GetOrganizationSettingsSettingSamlArgs']]] samls: SAML properties.
         """
         pulumi.set(__self__, "private_widget_share", private_widget_share)
         pulumi.set(__self__, "saml_autocreate_access_role", saml_autocreate_access_role)
@@ -480965,127 +480965,127 @@ class GetOrganizationSettingsSettingArgs:
 
     @_builtins.property
     @pulumi.getter(name="privateWidgetShare")
-    def private_widget_share(self) -> _builtins.bool:
+    def private_widget_share(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether or not the organization users can share widgets outside of Datadog.
         """
         return pulumi.get(self, "private_widget_share")
 
     @private_widget_share.setter
-    def private_widget_share(self, value: _builtins.bool):
+    def private_widget_share(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "private_widget_share", value)
 
     @_builtins.property
     @pulumi.getter(name="samlAutocreateAccessRole")
-    def saml_autocreate_access_role(self) -> _builtins.str:
+    def saml_autocreate_access_role(self) -> pulumi.Input[_builtins.str]:
         """
         The access role of the user. Options are `st` (standard user), `adm` (admin user), or `ro` (read-only user). Allowed enum values: `st`, `adm`, `ro`, `ERROR`.
         """
         return pulumi.get(self, "saml_autocreate_access_role")
 
     @saml_autocreate_access_role.setter
-    def saml_autocreate_access_role(self, value: _builtins.str):
+    def saml_autocreate_access_role(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "saml_autocreate_access_role", value)
 
     @_builtins.property
     @pulumi.getter(name="samlCanBeEnabled")
-    def saml_can_be_enabled(self) -> _builtins.bool:
+    def saml_can_be_enabled(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether or not SAML can be enabled for this organization.
         """
         return pulumi.get(self, "saml_can_be_enabled")
 
     @saml_can_be_enabled.setter
-    def saml_can_be_enabled(self, value: _builtins.bool):
+    def saml_can_be_enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "saml_can_be_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="samlIdpEndpoint")
-    def saml_idp_endpoint(self) -> _builtins.str:
+    def saml_idp_endpoint(self) -> pulumi.Input[_builtins.str]:
         """
         Identity provider endpoint for SAML authentication.
         """
         return pulumi.get(self, "saml_idp_endpoint")
 
     @saml_idp_endpoint.setter
-    def saml_idp_endpoint(self, value: _builtins.str):
+    def saml_idp_endpoint(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "saml_idp_endpoint", value)
 
     @_builtins.property
     @pulumi.getter(name="samlIdpMetadataUploaded")
-    def saml_idp_metadata_uploaded(self) -> _builtins.bool:
+    def saml_idp_metadata_uploaded(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether or not a SAML identity provider metadata file was provided to the Datadog organization.
         """
         return pulumi.get(self, "saml_idp_metadata_uploaded")
 
     @saml_idp_metadata_uploaded.setter
-    def saml_idp_metadata_uploaded(self, value: _builtins.bool):
+    def saml_idp_metadata_uploaded(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "saml_idp_metadata_uploaded", value)
 
     @_builtins.property
     @pulumi.getter(name="samlLoginUrl")
-    def saml_login_url(self) -> _builtins.str:
+    def saml_login_url(self) -> pulumi.Input[_builtins.str]:
         """
         URL for SAML logging.
         """
         return pulumi.get(self, "saml_login_url")
 
     @saml_login_url.setter
-    def saml_login_url(self, value: _builtins.str):
+    def saml_login_url(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "saml_login_url", value)
 
     @_builtins.property
     @pulumi.getter(name="samlAutocreateUsersDomains")
-    def saml_autocreate_users_domains(self) -> Optional[Sequence['GetOrganizationSettingsSettingSamlAutocreateUsersDomainArgs']]:
+    def saml_autocreate_users_domains(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationSettingsSettingSamlAutocreateUsersDomainArgs']]]]:
         """
         List of domains where the SAML automated user creation is enabled.
         """
         return pulumi.get(self, "saml_autocreate_users_domains")
 
     @saml_autocreate_users_domains.setter
-    def saml_autocreate_users_domains(self, value: Optional[Sequence['GetOrganizationSettingsSettingSamlAutocreateUsersDomainArgs']]):
+    def saml_autocreate_users_domains(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationSettingsSettingSamlAutocreateUsersDomainArgs']]]]):
         pulumi.set(self, "saml_autocreate_users_domains", value)
 
     @_builtins.property
     @pulumi.getter(name="samlIdpInitiatedLogins")
-    def saml_idp_initiated_logins(self) -> Optional[Sequence['GetOrganizationSettingsSettingSamlIdpInitiatedLoginArgs']]:
+    def saml_idp_initiated_logins(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationSettingsSettingSamlIdpInitiatedLoginArgs']]]]:
         """
         Whether or not a SAML identity provider metadata file was provided to the Datadog organization.
         """
         return pulumi.get(self, "saml_idp_initiated_logins")
 
     @saml_idp_initiated_logins.setter
-    def saml_idp_initiated_logins(self, value: Optional[Sequence['GetOrganizationSettingsSettingSamlIdpInitiatedLoginArgs']]):
+    def saml_idp_initiated_logins(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationSettingsSettingSamlIdpInitiatedLoginArgs']]]]):
         pulumi.set(self, "saml_idp_initiated_logins", value)
 
     @_builtins.property
     @pulumi.getter(name="samlStrictModes")
-    def saml_strict_modes(self) -> Optional[Sequence['GetOrganizationSettingsSettingSamlStrictModeArgs']]:
+    def saml_strict_modes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationSettingsSettingSamlStrictModeArgs']]]]:
         """
         Whether or not the SAML strict mode is enabled. If true, all users must log in with SAML.
         """
         return pulumi.get(self, "saml_strict_modes")
 
     @saml_strict_modes.setter
-    def saml_strict_modes(self, value: Optional[Sequence['GetOrganizationSettingsSettingSamlStrictModeArgs']]):
+    def saml_strict_modes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationSettingsSettingSamlStrictModeArgs']]]]):
         pulumi.set(self, "saml_strict_modes", value)
 
     @_builtins.property
     @pulumi.getter
-    def samls(self) -> Optional[Sequence['GetOrganizationSettingsSettingSamlArgs']]:
+    def samls(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationSettingsSettingSamlArgs']]]]:
         """
         SAML properties.
         """
         return pulumi.get(self, "samls")
 
     @samls.setter
-    def samls(self, value: Optional[Sequence['GetOrganizationSettingsSettingSamlArgs']]):
+    def samls(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationSettingsSettingSamlArgs']]]]):
         pulumi.set(self, "samls", value)
 
 
 class GetOrganizationSettingsSettingSamlArgsDict(TypedDict):
-    enabled: _builtins.bool
+    enabled: pulumi.Input[_builtins.bool]
     """
     Whether or not SAML is enabled for this organization.
     """
@@ -481093,31 +481093,31 @@ class GetOrganizationSettingsSettingSamlArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationSettingsSettingSamlArgs:
     def __init__(__self__, *,
-                 enabled: _builtins.bool):
+                 enabled: pulumi.Input[_builtins.bool]):
         """
-        :param _builtins.bool enabled: Whether or not SAML is enabled for this organization.
+        :param pulumi.Input[_builtins.bool] enabled: Whether or not SAML is enabled for this organization.
         """
         pulumi.set(__self__, "enabled", enabled)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> _builtins.bool:
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether or not SAML is enabled for this organization.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: _builtins.bool):
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "enabled", value)
 
 
 class GetOrganizationSettingsSettingSamlAutocreateUsersDomainArgsDict(TypedDict):
-    domains: Sequence[_builtins.str]
+    domains: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     List of domains where the SAML automated user creation is enabled.
     """
-    enabled: _builtins.bool
+    enabled: pulumi.Input[_builtins.bool]
     """
     Whether or not the automated user creation based on SAML domain is enabled.
     """
@@ -481125,42 +481125,42 @@ class GetOrganizationSettingsSettingSamlAutocreateUsersDomainArgsDict(TypedDict)
 @pulumi.input_type
 class GetOrganizationSettingsSettingSamlAutocreateUsersDomainArgs:
     def __init__(__self__, *,
-                 domains: Sequence[_builtins.str],
-                 enabled: _builtins.bool):
+                 domains: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 enabled: pulumi.Input[_builtins.bool]):
         """
-        :param Sequence[_builtins.str] domains: List of domains where the SAML automated user creation is enabled.
-        :param _builtins.bool enabled: Whether or not the automated user creation based on SAML domain is enabled.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domains: List of domains where the SAML automated user creation is enabled.
+        :param pulumi.Input[_builtins.bool] enabled: Whether or not the automated user creation based on SAML domain is enabled.
         """
         pulumi.set(__self__, "domains", domains)
         pulumi.set(__self__, "enabled", enabled)
 
     @_builtins.property
     @pulumi.getter
-    def domains(self) -> Sequence[_builtins.str]:
+    def domains(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         List of domains where the SAML automated user creation is enabled.
         """
         return pulumi.get(self, "domains")
 
     @domains.setter
-    def domains(self, value: Sequence[_builtins.str]):
+    def domains(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "domains", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> _builtins.bool:
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether or not the automated user creation based on SAML domain is enabled.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: _builtins.bool):
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "enabled", value)
 
 
 class GetOrganizationSettingsSettingSamlIdpInitiatedLoginArgsDict(TypedDict):
-    enabled: _builtins.bool
+    enabled: pulumi.Input[_builtins.bool]
     """
     Whether or not a SAML identity provider metadata file was provided to the Datadog organization.
     """
@@ -481168,27 +481168,27 @@ class GetOrganizationSettingsSettingSamlIdpInitiatedLoginArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationSettingsSettingSamlIdpInitiatedLoginArgs:
     def __init__(__self__, *,
-                 enabled: _builtins.bool):
+                 enabled: pulumi.Input[_builtins.bool]):
         """
-        :param _builtins.bool enabled: Whether or not a SAML identity provider metadata file was provided to the Datadog organization.
+        :param pulumi.Input[_builtins.bool] enabled: Whether or not a SAML identity provider metadata file was provided to the Datadog organization.
         """
         pulumi.set(__self__, "enabled", enabled)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> _builtins.bool:
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether or not a SAML identity provider metadata file was provided to the Datadog organization.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: _builtins.bool):
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "enabled", value)
 
 
 class GetOrganizationSettingsSettingSamlStrictModeArgsDict(TypedDict):
-    enabled: _builtins.bool
+    enabled: pulumi.Input[_builtins.bool]
     """
     Whether or not the SAML strict mode is enabled. If true, all users must log in with SAML.
     """
@@ -481196,43 +481196,43 @@ class GetOrganizationSettingsSettingSamlStrictModeArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationSettingsSettingSamlStrictModeArgs:
     def __init__(__self__, *,
-                 enabled: _builtins.bool):
+                 enabled: pulumi.Input[_builtins.bool]):
         """
-        :param _builtins.bool enabled: Whether or not the SAML strict mode is enabled. If true, all users must log in with SAML.
+        :param pulumi.Input[_builtins.bool] enabled: Whether or not the SAML strict mode is enabled. If true, all users must log in with SAML.
         """
         pulumi.set(__self__, "enabled", enabled)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> _builtins.bool:
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether or not the SAML strict mode is enabled. If true, all users must log in with SAML.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: _builtins.bool):
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "enabled", value)
 
 
 class GetReferenceTableFileMetadataArgsDict(TypedDict):
-    error_message: _builtins.str
+    error_message: pulumi.Input[_builtins.str]
     """
     Error message from the last sync attempt, if any.
     """
-    error_row_count: _builtins.int
+    error_row_count: pulumi.Input[_builtins.int]
     """
     The number of rows that failed to sync.
     """
-    error_type: _builtins.str
+    error_type: pulumi.Input[_builtins.str]
     """
     The type of error that occurred during file processing. Only present for cloud storage sources.
     """
-    sync_enabled: _builtins.bool
+    sync_enabled: pulumi.Input[_builtins.bool]
     """
     Whether automatic sync is enabled for this table. Only present for cloud storage sources (S3, GCS, Azure).
     """
-    access_details: NotRequired['GetReferenceTableFileMetadataAccessDetailsArgsDict']
+    access_details: NotRequired[pulumi.Input[Optional['GetReferenceTableFileMetadataAccessDetailsArgsDict']]]
     """
     Cloud storage access configuration. Only present for cloud storage sources (S3, GCS, Azure).
     """
@@ -481240,17 +481240,17 @@ class GetReferenceTableFileMetadataArgsDict(TypedDict):
 @pulumi.input_type
 class GetReferenceTableFileMetadataArgs:
     def __init__(__self__, *,
-                 error_message: _builtins.str,
-                 error_row_count: _builtins.int,
-                 error_type: _builtins.str,
-                 sync_enabled: _builtins.bool,
-                 access_details: Optional['GetReferenceTableFileMetadataAccessDetailsArgs'] = None):
+                 error_message: pulumi.Input[_builtins.str],
+                 error_row_count: pulumi.Input[_builtins.int],
+                 error_type: pulumi.Input[_builtins.str],
+                 sync_enabled: pulumi.Input[_builtins.bool],
+                 access_details: pulumi.Input[Optional['GetReferenceTableFileMetadataAccessDetailsArgs']] = None):
         """
-        :param _builtins.str error_message: Error message from the last sync attempt, if any.
-        :param _builtins.int error_row_count: The number of rows that failed to sync.
-        :param _builtins.str error_type: The type of error that occurred during file processing. Only present for cloud storage sources.
-        :param _builtins.bool sync_enabled: Whether automatic sync is enabled for this table. Only present for cloud storage sources (S3, GCS, Azure).
-        :param 'GetReferenceTableFileMetadataAccessDetailsArgs' access_details: Cloud storage access configuration. Only present for cloud storage sources (S3, GCS, Azure).
+        :param pulumi.Input[_builtins.str] error_message: Error message from the last sync attempt, if any.
+        :param pulumi.Input[_builtins.int] error_row_count: The number of rows that failed to sync.
+        :param pulumi.Input[_builtins.str] error_type: The type of error that occurred during file processing. Only present for cloud storage sources.
+        :param pulumi.Input[_builtins.bool] sync_enabled: Whether automatic sync is enabled for this table. Only present for cloud storage sources (S3, GCS, Azure).
+        :param pulumi.Input['GetReferenceTableFileMetadataAccessDetailsArgs'] access_details: Cloud storage access configuration. Only present for cloud storage sources (S3, GCS, Azure).
         """
         pulumi.set(__self__, "error_message", error_message)
         pulumi.set(__self__, "error_row_count", error_row_count)
@@ -481261,75 +481261,75 @@ class GetReferenceTableFileMetadataArgs:
 
     @_builtins.property
     @pulumi.getter(name="errorMessage")
-    def error_message(self) -> _builtins.str:
+    def error_message(self) -> pulumi.Input[_builtins.str]:
         """
         Error message from the last sync attempt, if any.
         """
         return pulumi.get(self, "error_message")
 
     @error_message.setter
-    def error_message(self, value: _builtins.str):
+    def error_message(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "error_message", value)
 
     @_builtins.property
     @pulumi.getter(name="errorRowCount")
-    def error_row_count(self) -> _builtins.int:
+    def error_row_count(self) -> pulumi.Input[_builtins.int]:
         """
         The number of rows that failed to sync.
         """
         return pulumi.get(self, "error_row_count")
 
     @error_row_count.setter
-    def error_row_count(self, value: _builtins.int):
+    def error_row_count(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "error_row_count", value)
 
     @_builtins.property
     @pulumi.getter(name="errorType")
-    def error_type(self) -> _builtins.str:
+    def error_type(self) -> pulumi.Input[_builtins.str]:
         """
         The type of error that occurred during file processing. Only present for cloud storage sources.
         """
         return pulumi.get(self, "error_type")
 
     @error_type.setter
-    def error_type(self, value: _builtins.str):
+    def error_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "error_type", value)
 
     @_builtins.property
     @pulumi.getter(name="syncEnabled")
-    def sync_enabled(self) -> _builtins.bool:
+    def sync_enabled(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether automatic sync is enabled for this table. Only present for cloud storage sources (S3, GCS, Azure).
         """
         return pulumi.get(self, "sync_enabled")
 
     @sync_enabled.setter
-    def sync_enabled(self, value: _builtins.bool):
+    def sync_enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "sync_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="accessDetails")
-    def access_details(self) -> Optional['GetReferenceTableFileMetadataAccessDetailsArgs']:
+    def access_details(self) -> pulumi.Input[Optional['GetReferenceTableFileMetadataAccessDetailsArgs']]:
         """
         Cloud storage access configuration. Only present for cloud storage sources (S3, GCS, Azure).
         """
         return pulumi.get(self, "access_details")
 
     @access_details.setter
-    def access_details(self, value: Optional['GetReferenceTableFileMetadataAccessDetailsArgs']):
+    def access_details(self, value: pulumi.Input[Optional['GetReferenceTableFileMetadataAccessDetailsArgs']]):
         pulumi.set(self, "access_details", value)
 
 
 class GetReferenceTableFileMetadataAccessDetailsArgsDict(TypedDict):
-    aws_detail: NotRequired['GetReferenceTableFileMetadataAccessDetailsAwsDetailArgsDict']
+    aws_detail: NotRequired[pulumi.Input[Optional['GetReferenceTableFileMetadataAccessDetailsAwsDetailArgsDict']]]
     """
     AWS S3 access configuration.
     """
-    azure_detail: NotRequired['GetReferenceTableFileMetadataAccessDetailsAzureDetailArgsDict']
+    azure_detail: NotRequired[pulumi.Input[Optional['GetReferenceTableFileMetadataAccessDetailsAzureDetailArgsDict']]]
     """
     Azure Blob Storage access configuration.
     """
-    gcp_detail: NotRequired['GetReferenceTableFileMetadataAccessDetailsGcpDetailArgsDict']
+    gcp_detail: NotRequired[pulumi.Input[Optional['GetReferenceTableFileMetadataAccessDetailsGcpDetailArgsDict']]]
     """
     Google Cloud Storage access configuration.
     """
@@ -481337,13 +481337,13 @@ class GetReferenceTableFileMetadataAccessDetailsArgsDict(TypedDict):
 @pulumi.input_type
 class GetReferenceTableFileMetadataAccessDetailsArgs:
     def __init__(__self__, *,
-                 aws_detail: Optional['GetReferenceTableFileMetadataAccessDetailsAwsDetailArgs'] = None,
-                 azure_detail: Optional['GetReferenceTableFileMetadataAccessDetailsAzureDetailArgs'] = None,
-                 gcp_detail: Optional['GetReferenceTableFileMetadataAccessDetailsGcpDetailArgs'] = None):
+                 aws_detail: pulumi.Input[Optional['GetReferenceTableFileMetadataAccessDetailsAwsDetailArgs']] = None,
+                 azure_detail: pulumi.Input[Optional['GetReferenceTableFileMetadataAccessDetailsAzureDetailArgs']] = None,
+                 gcp_detail: pulumi.Input[Optional['GetReferenceTableFileMetadataAccessDetailsGcpDetailArgs']] = None):
         """
-        :param 'GetReferenceTableFileMetadataAccessDetailsAwsDetailArgs' aws_detail: AWS S3 access configuration.
-        :param 'GetReferenceTableFileMetadataAccessDetailsAzureDetailArgs' azure_detail: Azure Blob Storage access configuration.
-        :param 'GetReferenceTableFileMetadataAccessDetailsGcpDetailArgs' gcp_detail: Google Cloud Storage access configuration.
+        :param pulumi.Input['GetReferenceTableFileMetadataAccessDetailsAwsDetailArgs'] aws_detail: AWS S3 access configuration.
+        :param pulumi.Input['GetReferenceTableFileMetadataAccessDetailsAzureDetailArgs'] azure_detail: Azure Blob Storage access configuration.
+        :param pulumi.Input['GetReferenceTableFileMetadataAccessDetailsGcpDetailArgs'] gcp_detail: Google Cloud Storage access configuration.
         """
         if aws_detail is not None:
             pulumi.set(__self__, "aws_detail", aws_detail)
@@ -481354,51 +481354,51 @@ class GetReferenceTableFileMetadataAccessDetailsArgs:
 
     @_builtins.property
     @pulumi.getter(name="awsDetail")
-    def aws_detail(self) -> Optional['GetReferenceTableFileMetadataAccessDetailsAwsDetailArgs']:
+    def aws_detail(self) -> pulumi.Input[Optional['GetReferenceTableFileMetadataAccessDetailsAwsDetailArgs']]:
         """
         AWS S3 access configuration.
         """
         return pulumi.get(self, "aws_detail")
 
     @aws_detail.setter
-    def aws_detail(self, value: Optional['GetReferenceTableFileMetadataAccessDetailsAwsDetailArgs']):
+    def aws_detail(self, value: pulumi.Input[Optional['GetReferenceTableFileMetadataAccessDetailsAwsDetailArgs']]):
         pulumi.set(self, "aws_detail", value)
 
     @_builtins.property
     @pulumi.getter(name="azureDetail")
-    def azure_detail(self) -> Optional['GetReferenceTableFileMetadataAccessDetailsAzureDetailArgs']:
+    def azure_detail(self) -> pulumi.Input[Optional['GetReferenceTableFileMetadataAccessDetailsAzureDetailArgs']]:
         """
         Azure Blob Storage access configuration.
         """
         return pulumi.get(self, "azure_detail")
 
     @azure_detail.setter
-    def azure_detail(self, value: Optional['GetReferenceTableFileMetadataAccessDetailsAzureDetailArgs']):
+    def azure_detail(self, value: pulumi.Input[Optional['GetReferenceTableFileMetadataAccessDetailsAzureDetailArgs']]):
         pulumi.set(self, "azure_detail", value)
 
     @_builtins.property
     @pulumi.getter(name="gcpDetail")
-    def gcp_detail(self) -> Optional['GetReferenceTableFileMetadataAccessDetailsGcpDetailArgs']:
+    def gcp_detail(self) -> pulumi.Input[Optional['GetReferenceTableFileMetadataAccessDetailsGcpDetailArgs']]:
         """
         Google Cloud Storage access configuration.
         """
         return pulumi.get(self, "gcp_detail")
 
     @gcp_detail.setter
-    def gcp_detail(self, value: Optional['GetReferenceTableFileMetadataAccessDetailsGcpDetailArgs']):
+    def gcp_detail(self, value: pulumi.Input[Optional['GetReferenceTableFileMetadataAccessDetailsGcpDetailArgs']]):
         pulumi.set(self, "gcp_detail", value)
 
 
 class GetReferenceTableFileMetadataAccessDetailsAwsDetailArgsDict(TypedDict):
-    aws_account_id: _builtins.str
+    aws_account_id: pulumi.Input[_builtins.str]
     """
     The ID of the AWS account.
     """
-    aws_bucket_name: _builtins.str
+    aws_bucket_name: pulumi.Input[_builtins.str]
     """
     The name of the AWS S3 bucket.
     """
-    file_path: _builtins.str
+    file_path: pulumi.Input[_builtins.str]
     """
     The relative file path from the AWS S3 bucket root to the CSV file.
     """
@@ -481406,13 +481406,13 @@ class GetReferenceTableFileMetadataAccessDetailsAwsDetailArgsDict(TypedDict):
 @pulumi.input_type
 class GetReferenceTableFileMetadataAccessDetailsAwsDetailArgs:
     def __init__(__self__, *,
-                 aws_account_id: _builtins.str,
-                 aws_bucket_name: _builtins.str,
-                 file_path: _builtins.str):
+                 aws_account_id: pulumi.Input[_builtins.str],
+                 aws_bucket_name: pulumi.Input[_builtins.str],
+                 file_path: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str aws_account_id: The ID of the AWS account.
-        :param _builtins.str aws_bucket_name: The name of the AWS S3 bucket.
-        :param _builtins.str file_path: The relative file path from the AWS S3 bucket root to the CSV file.
+        :param pulumi.Input[_builtins.str] aws_account_id: The ID of the AWS account.
+        :param pulumi.Input[_builtins.str] aws_bucket_name: The name of the AWS S3 bucket.
+        :param pulumi.Input[_builtins.str] file_path: The relative file path from the AWS S3 bucket root to the CSV file.
         """
         pulumi.set(__self__, "aws_account_id", aws_account_id)
         pulumi.set(__self__, "aws_bucket_name", aws_bucket_name)
@@ -481420,59 +481420,59 @@ class GetReferenceTableFileMetadataAccessDetailsAwsDetailArgs:
 
     @_builtins.property
     @pulumi.getter(name="awsAccountId")
-    def aws_account_id(self) -> _builtins.str:
+    def aws_account_id(self) -> pulumi.Input[_builtins.str]:
         """
         The ID of the AWS account.
         """
         return pulumi.get(self, "aws_account_id")
 
     @aws_account_id.setter
-    def aws_account_id(self, value: _builtins.str):
+    def aws_account_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "aws_account_id", value)
 
     @_builtins.property
     @pulumi.getter(name="awsBucketName")
-    def aws_bucket_name(self) -> _builtins.str:
+    def aws_bucket_name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the AWS S3 bucket.
         """
         return pulumi.get(self, "aws_bucket_name")
 
     @aws_bucket_name.setter
-    def aws_bucket_name(self, value: _builtins.str):
+    def aws_bucket_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "aws_bucket_name", value)
 
     @_builtins.property
     @pulumi.getter(name="filePath")
-    def file_path(self) -> _builtins.str:
+    def file_path(self) -> pulumi.Input[_builtins.str]:
         """
         The relative file path from the AWS S3 bucket root to the CSV file.
         """
         return pulumi.get(self, "file_path")
 
     @file_path.setter
-    def file_path(self, value: _builtins.str):
+    def file_path(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "file_path", value)
 
 
 class GetReferenceTableFileMetadataAccessDetailsAzureDetailArgsDict(TypedDict):
-    azure_client_id: _builtins.str
+    azure_client_id: pulumi.Input[_builtins.str]
     """
     The Azure client ID (application ID).
     """
-    azure_container_name: _builtins.str
+    azure_container_name: pulumi.Input[_builtins.str]
     """
     The name of the Azure container.
     """
-    azure_storage_account_name: _builtins.str
+    azure_storage_account_name: pulumi.Input[_builtins.str]
     """
     The name of the Azure storage account.
     """
-    azure_tenant_id: _builtins.str
+    azure_tenant_id: pulumi.Input[_builtins.str]
     """
     The ID of the Azure tenant.
     """
-    file_path: _builtins.str
+    file_path: pulumi.Input[_builtins.str]
     """
     The relative file path from the Azure container root to the CSV file.
     """
@@ -481480,17 +481480,17 @@ class GetReferenceTableFileMetadataAccessDetailsAzureDetailArgsDict(TypedDict):
 @pulumi.input_type
 class GetReferenceTableFileMetadataAccessDetailsAzureDetailArgs:
     def __init__(__self__, *,
-                 azure_client_id: _builtins.str,
-                 azure_container_name: _builtins.str,
-                 azure_storage_account_name: _builtins.str,
-                 azure_tenant_id: _builtins.str,
-                 file_path: _builtins.str):
+                 azure_client_id: pulumi.Input[_builtins.str],
+                 azure_container_name: pulumi.Input[_builtins.str],
+                 azure_storage_account_name: pulumi.Input[_builtins.str],
+                 azure_tenant_id: pulumi.Input[_builtins.str],
+                 file_path: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str azure_client_id: The Azure client ID (application ID).
-        :param _builtins.str azure_container_name: The name of the Azure container.
-        :param _builtins.str azure_storage_account_name: The name of the Azure storage account.
-        :param _builtins.str azure_tenant_id: The ID of the Azure tenant.
-        :param _builtins.str file_path: The relative file path from the Azure container root to the CSV file.
+        :param pulumi.Input[_builtins.str] azure_client_id: The Azure client ID (application ID).
+        :param pulumi.Input[_builtins.str] azure_container_name: The name of the Azure container.
+        :param pulumi.Input[_builtins.str] azure_storage_account_name: The name of the Azure storage account.
+        :param pulumi.Input[_builtins.str] azure_tenant_id: The ID of the Azure tenant.
+        :param pulumi.Input[_builtins.str] file_path: The relative file path from the Azure container root to the CSV file.
         """
         pulumi.set(__self__, "azure_client_id", azure_client_id)
         pulumi.set(__self__, "azure_container_name", azure_container_name)
@@ -481500,79 +481500,79 @@ class GetReferenceTableFileMetadataAccessDetailsAzureDetailArgs:
 
     @_builtins.property
     @pulumi.getter(name="azureClientId")
-    def azure_client_id(self) -> _builtins.str:
+    def azure_client_id(self) -> pulumi.Input[_builtins.str]:
         """
         The Azure client ID (application ID).
         """
         return pulumi.get(self, "azure_client_id")
 
     @azure_client_id.setter
-    def azure_client_id(self, value: _builtins.str):
+    def azure_client_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "azure_client_id", value)
 
     @_builtins.property
     @pulumi.getter(name="azureContainerName")
-    def azure_container_name(self) -> _builtins.str:
+    def azure_container_name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the Azure container.
         """
         return pulumi.get(self, "azure_container_name")
 
     @azure_container_name.setter
-    def azure_container_name(self, value: _builtins.str):
+    def azure_container_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "azure_container_name", value)
 
     @_builtins.property
     @pulumi.getter(name="azureStorageAccountName")
-    def azure_storage_account_name(self) -> _builtins.str:
+    def azure_storage_account_name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the Azure storage account.
         """
         return pulumi.get(self, "azure_storage_account_name")
 
     @azure_storage_account_name.setter
-    def azure_storage_account_name(self, value: _builtins.str):
+    def azure_storage_account_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "azure_storage_account_name", value)
 
     @_builtins.property
     @pulumi.getter(name="azureTenantId")
-    def azure_tenant_id(self) -> _builtins.str:
+    def azure_tenant_id(self) -> pulumi.Input[_builtins.str]:
         """
         The ID of the Azure tenant.
         """
         return pulumi.get(self, "azure_tenant_id")
 
     @azure_tenant_id.setter
-    def azure_tenant_id(self, value: _builtins.str):
+    def azure_tenant_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "azure_tenant_id", value)
 
     @_builtins.property
     @pulumi.getter(name="filePath")
-    def file_path(self) -> _builtins.str:
+    def file_path(self) -> pulumi.Input[_builtins.str]:
         """
         The relative file path from the Azure container root to the CSV file.
         """
         return pulumi.get(self, "file_path")
 
     @file_path.setter
-    def file_path(self, value: _builtins.str):
+    def file_path(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "file_path", value)
 
 
 class GetReferenceTableFileMetadataAccessDetailsGcpDetailArgsDict(TypedDict):
-    file_path: _builtins.str
+    file_path: pulumi.Input[_builtins.str]
     """
     The relative file path from the GCS bucket root to the CSV file.
     """
-    gcp_bucket_name: _builtins.str
+    gcp_bucket_name: pulumi.Input[_builtins.str]
     """
     The name of the GCP bucket.
     """
-    gcp_project_id: _builtins.str
+    gcp_project_id: pulumi.Input[_builtins.str]
     """
     The ID of the GCP project.
     """
-    gcp_service_account_email: _builtins.str
+    gcp_service_account_email: pulumi.Input[_builtins.str]
     """
     The email of the GCP service account used to access the bucket.
     """
@@ -481580,15 +481580,15 @@ class GetReferenceTableFileMetadataAccessDetailsGcpDetailArgsDict(TypedDict):
 @pulumi.input_type
 class GetReferenceTableFileMetadataAccessDetailsGcpDetailArgs:
     def __init__(__self__, *,
-                 file_path: _builtins.str,
-                 gcp_bucket_name: _builtins.str,
-                 gcp_project_id: _builtins.str,
-                 gcp_service_account_email: _builtins.str):
+                 file_path: pulumi.Input[_builtins.str],
+                 gcp_bucket_name: pulumi.Input[_builtins.str],
+                 gcp_project_id: pulumi.Input[_builtins.str],
+                 gcp_service_account_email: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str file_path: The relative file path from the GCS bucket root to the CSV file.
-        :param _builtins.str gcp_bucket_name: The name of the GCP bucket.
-        :param _builtins.str gcp_project_id: The ID of the GCP project.
-        :param _builtins.str gcp_service_account_email: The email of the GCP service account used to access the bucket.
+        :param pulumi.Input[_builtins.str] file_path: The relative file path from the GCS bucket root to the CSV file.
+        :param pulumi.Input[_builtins.str] gcp_bucket_name: The name of the GCP bucket.
+        :param pulumi.Input[_builtins.str] gcp_project_id: The ID of the GCP project.
+        :param pulumi.Input[_builtins.str] gcp_service_account_email: The email of the GCP service account used to access the bucket.
         """
         pulumi.set(__self__, "file_path", file_path)
         pulumi.set(__self__, "gcp_bucket_name", gcp_bucket_name)
@@ -481597,59 +481597,59 @@ class GetReferenceTableFileMetadataAccessDetailsGcpDetailArgs:
 
     @_builtins.property
     @pulumi.getter(name="filePath")
-    def file_path(self) -> _builtins.str:
+    def file_path(self) -> pulumi.Input[_builtins.str]:
         """
         The relative file path from the GCS bucket root to the CSV file.
         """
         return pulumi.get(self, "file_path")
 
     @file_path.setter
-    def file_path(self, value: _builtins.str):
+    def file_path(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "file_path", value)
 
     @_builtins.property
     @pulumi.getter(name="gcpBucketName")
-    def gcp_bucket_name(self) -> _builtins.str:
+    def gcp_bucket_name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the GCP bucket.
         """
         return pulumi.get(self, "gcp_bucket_name")
 
     @gcp_bucket_name.setter
-    def gcp_bucket_name(self, value: _builtins.str):
+    def gcp_bucket_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "gcp_bucket_name", value)
 
     @_builtins.property
     @pulumi.getter(name="gcpProjectId")
-    def gcp_project_id(self) -> _builtins.str:
+    def gcp_project_id(self) -> pulumi.Input[_builtins.str]:
         """
         The ID of the GCP project.
         """
         return pulumi.get(self, "gcp_project_id")
 
     @gcp_project_id.setter
-    def gcp_project_id(self, value: _builtins.str):
+    def gcp_project_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "gcp_project_id", value)
 
     @_builtins.property
     @pulumi.getter(name="gcpServiceAccountEmail")
-    def gcp_service_account_email(self) -> _builtins.str:
+    def gcp_service_account_email(self) -> pulumi.Input[_builtins.str]:
         """
         The email of the GCP service account used to access the bucket.
         """
         return pulumi.get(self, "gcp_service_account_email")
 
     @gcp_service_account_email.setter
-    def gcp_service_account_email(self, value: _builtins.str):
+    def gcp_service_account_email(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "gcp_service_account_email", value)
 
 
 class GetReferenceTableRowsRowArgsDict(TypedDict):
-    id: _builtins.str
+    id: pulumi.Input[_builtins.str]
     """
     The primary key value of the row.
     """
-    values: Mapping[str, _builtins.str]
+    values: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]
     """
     Map of field names to row values. Non-null values are returned as strings. API `null` values are represented as Terraform `null`. Empty strings are returned as `""`.
     """
@@ -481657,46 +481657,46 @@ class GetReferenceTableRowsRowArgsDict(TypedDict):
 @pulumi.input_type
 class GetReferenceTableRowsRowArgs:
     def __init__(__self__, *,
-                 id: _builtins.str,
-                 values: Mapping[str, _builtins.str]):
+                 id: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str id: The primary key value of the row.
-        :param Mapping[str, _builtins.str] values: Map of field names to row values. Non-null values are returned as strings. API `null` values are represented as Terraform `null`. Empty strings are returned as `""`.
+        :param pulumi.Input[_builtins.str] id: The primary key value of the row.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] values: Map of field names to row values. Non-null values are returned as strings. API `null` values are represented as Terraform `null`. Empty strings are returned as `""`.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "values", values)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.str:
+    def id(self) -> pulumi.Input[_builtins.str]:
         """
         The primary key value of the row.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.str):
+    def id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Mapping[str, _builtins.str]:
+    def values(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
         """
         Map of field names to row values. Non-null values are returned as strings. API `null` values are represented as Terraform `null`. Empty strings are returned as `""`.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Mapping[str, _builtins.str]):
+    def values(self, value: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetReferenceTableSchemaArgsDict(TypedDict):
-    primary_keys: Sequence[_builtins.str]
+    primary_keys: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     List of field names that serve as primary keys for the table.
     """
-    fields: NotRequired[Sequence['GetReferenceTableSchemaFieldArgsDict']]
+    fields: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetReferenceTableSchemaFieldArgsDict']]]]]
     """
     List of fields in the table schema.
     """
@@ -481704,11 +481704,11 @@ class GetReferenceTableSchemaArgsDict(TypedDict):
 @pulumi.input_type
 class GetReferenceTableSchemaArgs:
     def __init__(__self__, *,
-                 primary_keys: Sequence[_builtins.str],
-                 fields: Optional[Sequence['GetReferenceTableSchemaFieldArgs']] = None):
+                 primary_keys: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 fields: pulumi.Input[Optional[Sequence[pulumi.Input['GetReferenceTableSchemaFieldArgs']]]] = None):
         """
-        :param Sequence[_builtins.str] primary_keys: List of field names that serve as primary keys for the table.
-        :param Sequence['GetReferenceTableSchemaFieldArgs'] fields: List of fields in the table schema.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] primary_keys: List of field names that serve as primary keys for the table.
+        :param pulumi.Input[Sequence[pulumi.Input['GetReferenceTableSchemaFieldArgs']]] fields: List of fields in the table schema.
         """
         pulumi.set(__self__, "primary_keys", primary_keys)
         if fields is not None:
@@ -481716,35 +481716,35 @@ class GetReferenceTableSchemaArgs:
 
     @_builtins.property
     @pulumi.getter(name="primaryKeys")
-    def primary_keys(self) -> Sequence[_builtins.str]:
+    def primary_keys(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         List of field names that serve as primary keys for the table.
         """
         return pulumi.get(self, "primary_keys")
 
     @primary_keys.setter
-    def primary_keys(self, value: Sequence[_builtins.str]):
+    def primary_keys(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "primary_keys", value)
 
     @_builtins.property
     @pulumi.getter
-    def fields(self) -> Optional[Sequence['GetReferenceTableSchemaFieldArgs']]:
+    def fields(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetReferenceTableSchemaFieldArgs']]]]:
         """
         List of fields in the table schema.
         """
         return pulumi.get(self, "fields")
 
     @fields.setter
-    def fields(self, value: Optional[Sequence['GetReferenceTableSchemaFieldArgs']]):
+    def fields(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetReferenceTableSchemaFieldArgs']]]]):
         pulumi.set(self, "fields", value)
 
 
 class GetReferenceTableSchemaFieldArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field.
     """
-    type: _builtins.str
+    type: pulumi.Input[_builtins.str]
     """
     The data type of the field (e.g., STRING, INT32).
     """
@@ -481752,62 +481752,62 @@ class GetReferenceTableSchemaFieldArgsDict(TypedDict):
 @pulumi.input_type
 class GetReferenceTableSchemaFieldArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 type: _builtins.str):
+                 name: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str name: The name of the field.
-        :param _builtins.str type: The data type of the field (e.g., STRING, INT32).
+        :param pulumi.Input[_builtins.str] name: The name of the field.
+        :param pulumi.Input[_builtins.str] type: The data type of the field (e.g., STRING, INT32).
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
         The data type of the field (e.g., STRING, INT32).
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
 
 class GetTagPipelineRulesetRuleArgsDict(TypedDict):
-    enabled: _builtins.bool
+    enabled: pulumi.Input[_builtins.bool]
     """
     Whether the rule is enabled.
     """
-    metadata: Mapping[str, _builtins.str]
+    metadata: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]
     """
     Rule metadata key-value pairs.
     """
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the rule.
     """
-    mapping: NotRequired['GetTagPipelineRulesetRuleMappingArgsDict']
+    mapping: NotRequired[pulumi.Input[Optional['GetTagPipelineRulesetRuleMappingArgsDict']]]
     """
     The mapping configuration for the rule.
     """
-    query: NotRequired['GetTagPipelineRulesetRuleQueryArgsDict']
+    query: NotRequired[pulumi.Input[Optional['GetTagPipelineRulesetRuleQueryArgsDict']]]
     """
     The query configuration for the rule.
     """
-    reference_table: NotRequired['GetTagPipelineRulesetRuleReferenceTableArgsDict']
+    reference_table: NotRequired[pulumi.Input[Optional['GetTagPipelineRulesetRuleReferenceTableArgsDict']]]
     """
     The reference table configuration for the rule.
     """
@@ -481815,19 +481815,19 @@ class GetTagPipelineRulesetRuleArgsDict(TypedDict):
 @pulumi.input_type
 class GetTagPipelineRulesetRuleArgs:
     def __init__(__self__, *,
-                 enabled: _builtins.bool,
-                 metadata: Mapping[str, _builtins.str],
-                 name: _builtins.str,
-                 mapping: Optional['GetTagPipelineRulesetRuleMappingArgs'] = None,
-                 query: Optional['GetTagPipelineRulesetRuleQueryArgs'] = None,
-                 reference_table: Optional['GetTagPipelineRulesetRuleReferenceTableArgs'] = None):
+                 enabled: pulumi.Input[_builtins.bool],
+                 metadata: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
+                 name: pulumi.Input[_builtins.str],
+                 mapping: pulumi.Input[Optional['GetTagPipelineRulesetRuleMappingArgs']] = None,
+                 query: pulumi.Input[Optional['GetTagPipelineRulesetRuleQueryArgs']] = None,
+                 reference_table: pulumi.Input[Optional['GetTagPipelineRulesetRuleReferenceTableArgs']] = None):
         """
-        :param _builtins.bool enabled: Whether the rule is enabled.
-        :param Mapping[str, _builtins.str] metadata: Rule metadata key-value pairs.
-        :param _builtins.str name: The name of the rule.
-        :param 'GetTagPipelineRulesetRuleMappingArgs' mapping: The mapping configuration for the rule.
-        :param 'GetTagPipelineRulesetRuleQueryArgs' query: The query configuration for the rule.
-        :param 'GetTagPipelineRulesetRuleReferenceTableArgs' reference_table: The reference table configuration for the rule.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the rule is enabled.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Rule metadata key-value pairs.
+        :param pulumi.Input[_builtins.str] name: The name of the rule.
+        :param pulumi.Input['GetTagPipelineRulesetRuleMappingArgs'] mapping: The mapping configuration for the rule.
+        :param pulumi.Input['GetTagPipelineRulesetRuleQueryArgs'] query: The query configuration for the rule.
+        :param pulumi.Input['GetTagPipelineRulesetRuleReferenceTableArgs'] reference_table: The reference table configuration for the rule.
         """
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "metadata", metadata)
@@ -481841,91 +481841,91 @@ class GetTagPipelineRulesetRuleArgs:
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> _builtins.bool:
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether the rule is enabled.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: _builtins.bool):
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Mapping[str, _builtins.str]:
+    def metadata(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
         """
         Rule metadata key-value pairs.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Mapping[str, _builtins.str]):
+    def metadata(self, value: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the rule.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def mapping(self) -> Optional['GetTagPipelineRulesetRuleMappingArgs']:
+    def mapping(self) -> pulumi.Input[Optional['GetTagPipelineRulesetRuleMappingArgs']]:
         """
         The mapping configuration for the rule.
         """
         return pulumi.get(self, "mapping")
 
     @mapping.setter
-    def mapping(self, value: Optional['GetTagPipelineRulesetRuleMappingArgs']):
+    def mapping(self, value: pulumi.Input[Optional['GetTagPipelineRulesetRuleMappingArgs']]):
         pulumi.set(self, "mapping", value)
 
     @_builtins.property
     @pulumi.getter
-    def query(self) -> Optional['GetTagPipelineRulesetRuleQueryArgs']:
+    def query(self) -> pulumi.Input[Optional['GetTagPipelineRulesetRuleQueryArgs']]:
         """
         The query configuration for the rule.
         """
         return pulumi.get(self, "query")
 
     @query.setter
-    def query(self, value: Optional['GetTagPipelineRulesetRuleQueryArgs']):
+    def query(self, value: pulumi.Input[Optional['GetTagPipelineRulesetRuleQueryArgs']]):
         pulumi.set(self, "query", value)
 
     @_builtins.property
     @pulumi.getter(name="referenceTable")
-    def reference_table(self) -> Optional['GetTagPipelineRulesetRuleReferenceTableArgs']:
+    def reference_table(self) -> pulumi.Input[Optional['GetTagPipelineRulesetRuleReferenceTableArgs']]:
         """
         The reference table configuration for the rule.
         """
         return pulumi.get(self, "reference_table")
 
     @reference_table.setter
-    def reference_table(self, value: Optional['GetTagPipelineRulesetRuleReferenceTableArgs']):
+    def reference_table(self, value: pulumi.Input[Optional['GetTagPipelineRulesetRuleReferenceTableArgs']]):
         pulumi.set(self, "reference_table", value)
 
 
 class GetTagPipelineRulesetRuleMappingArgsDict(TypedDict):
-    destination_key: _builtins.str
+    destination_key: pulumi.Input[_builtins.str]
     """
     The destination key for the mapping.
     """
-    if_not_exists: _builtins.bool
+    if_not_exists: pulumi.Input[_builtins.bool]
     """
     Whether to apply the mapping only if the destination key doesn't exist.
     """
-    if_tag_exists: _builtins.str
+    if_tag_exists: pulumi.Input[_builtins.str]
     """
     Behavior when the tag already exists. Valid values: `append` (append to the existing tag value), `replace` (replace existing tag value), `do_not_apply` (never apply if tag already exists). Valid values are `append`, `replace`, `do_not_apply`.
     """
-    source_keys: Sequence[_builtins.str]
+    source_keys: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     The source keys for the mapping.
     """
@@ -481933,15 +481933,15 @@ class GetTagPipelineRulesetRuleMappingArgsDict(TypedDict):
 @pulumi.input_type
 class GetTagPipelineRulesetRuleMappingArgs:
     def __init__(__self__, *,
-                 destination_key: _builtins.str,
-                 if_not_exists: _builtins.bool,
-                 if_tag_exists: _builtins.str,
-                 source_keys: Sequence[_builtins.str]):
+                 destination_key: pulumi.Input[_builtins.str],
+                 if_not_exists: pulumi.Input[_builtins.bool],
+                 if_tag_exists: pulumi.Input[_builtins.str],
+                 source_keys: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str destination_key: The destination key for the mapping.
-        :param _builtins.bool if_not_exists: Whether to apply the mapping only if the destination key doesn't exist.
-        :param _builtins.str if_tag_exists: Behavior when the tag already exists. Valid values: `append` (append to the existing tag value), `replace` (replace existing tag value), `do_not_apply` (never apply if tag already exists). Valid values are `append`, `replace`, `do_not_apply`.
-        :param Sequence[_builtins.str] source_keys: The source keys for the mapping.
+        :param pulumi.Input[_builtins.str] destination_key: The destination key for the mapping.
+        :param pulumi.Input[_builtins.bool] if_not_exists: Whether to apply the mapping only if the destination key doesn't exist.
+        :param pulumi.Input[_builtins.str] if_tag_exists: Behavior when the tag already exists. Valid values: `append` (append to the existing tag value), `replace` (replace existing tag value), `do_not_apply` (never apply if tag already exists). Valid values are `append`, `replace`, `do_not_apply`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_keys: The source keys for the mapping.
         """
         pulumi.set(__self__, "destination_key", destination_key)
         if if_not_exists is not None:
@@ -481953,72 +481953,72 @@ class GetTagPipelineRulesetRuleMappingArgs:
 
     @_builtins.property
     @pulumi.getter(name="destinationKey")
-    def destination_key(self) -> _builtins.str:
+    def destination_key(self) -> pulumi.Input[_builtins.str]:
         """
         The destination key for the mapping.
         """
         return pulumi.get(self, "destination_key")
 
     @destination_key.setter
-    def destination_key(self, value: _builtins.str):
+    def destination_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "destination_key", value)
 
     @_builtins.property
     @pulumi.getter(name="ifNotExists")
     @_utilities.deprecated("""Use `if_tag_exists` instead. This field will be removed in a future release.""")
-    def if_not_exists(self) -> _builtins.bool:
+    def if_not_exists(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether to apply the mapping only if the destination key doesn't exist.
         """
         return pulumi.get(self, "if_not_exists")
 
     @if_not_exists.setter
-    def if_not_exists(self, value: _builtins.bool):
+    def if_not_exists(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "if_not_exists", value)
 
     @_builtins.property
     @pulumi.getter(name="ifTagExists")
-    def if_tag_exists(self) -> _builtins.str:
+    def if_tag_exists(self) -> pulumi.Input[_builtins.str]:
         """
         Behavior when the tag already exists. Valid values: `append` (append to the existing tag value), `replace` (replace existing tag value), `do_not_apply` (never apply if tag already exists). Valid values are `append`, `replace`, `do_not_apply`.
         """
         return pulumi.get(self, "if_tag_exists")
 
     @if_tag_exists.setter
-    def if_tag_exists(self, value: _builtins.str):
+    def if_tag_exists(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "if_tag_exists", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceKeys")
-    def source_keys(self) -> Sequence[_builtins.str]:
+    def source_keys(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         The source keys for the mapping.
         """
         return pulumi.get(self, "source_keys")
 
     @source_keys.setter
-    def source_keys(self, value: Sequence[_builtins.str]):
+    def source_keys(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "source_keys", value)
 
 
 class GetTagPipelineRulesetRuleQueryArgsDict(TypedDict):
-    case_insensitivity: _builtins.bool
+    case_insensitivity: pulumi.Input[_builtins.bool]
     """
     Whether the query matching is case insensitive.
     """
-    if_not_exists: _builtins.bool
+    if_not_exists: pulumi.Input[_builtins.bool]
     """
     Whether to apply the query only if the key doesn't exist.
     """
-    if_tag_exists: _builtins.str
+    if_tag_exists: pulumi.Input[_builtins.str]
     """
     Behavior when the tag already exists. Valid values: `append` (append to the existing tag value), `replace` (replace existing tag value), `do_not_apply` (never apply if tag already exists). Valid values are `append`, `replace`, `do_not_apply`.
     """
-    query: _builtins.str
+    query: pulumi.Input[_builtins.str]
     """
     The query string.
     """
-    addition: NotRequired['GetTagPipelineRulesetRuleQueryAdditionArgsDict']
+    addition: NotRequired[pulumi.Input[Optional['GetTagPipelineRulesetRuleQueryAdditionArgsDict']]]
     """
     The addition configuration for the query.
     """
@@ -482026,17 +482026,17 @@ class GetTagPipelineRulesetRuleQueryArgsDict(TypedDict):
 @pulumi.input_type
 class GetTagPipelineRulesetRuleQueryArgs:
     def __init__(__self__, *,
-                 case_insensitivity: _builtins.bool,
-                 if_not_exists: _builtins.bool,
-                 if_tag_exists: _builtins.str,
-                 query: _builtins.str,
-                 addition: Optional['GetTagPipelineRulesetRuleQueryAdditionArgs'] = None):
+                 case_insensitivity: pulumi.Input[_builtins.bool],
+                 if_not_exists: pulumi.Input[_builtins.bool],
+                 if_tag_exists: pulumi.Input[_builtins.str],
+                 query: pulumi.Input[_builtins.str],
+                 addition: pulumi.Input[Optional['GetTagPipelineRulesetRuleQueryAdditionArgs']] = None):
         """
-        :param _builtins.bool case_insensitivity: Whether the query matching is case insensitive.
-        :param _builtins.bool if_not_exists: Whether to apply the query only if the key doesn't exist.
-        :param _builtins.str if_tag_exists: Behavior when the tag already exists. Valid values: `append` (append to the existing tag value), `replace` (replace existing tag value), `do_not_apply` (never apply if tag already exists). Valid values are `append`, `replace`, `do_not_apply`.
-        :param _builtins.str query: The query string.
-        :param 'GetTagPipelineRulesetRuleQueryAdditionArgs' addition: The addition configuration for the query.
+        :param pulumi.Input[_builtins.bool] case_insensitivity: Whether the query matching is case insensitive.
+        :param pulumi.Input[_builtins.bool] if_not_exists: Whether to apply the query only if the key doesn't exist.
+        :param pulumi.Input[_builtins.str] if_tag_exists: Behavior when the tag already exists. Valid values: `append` (append to the existing tag value), `replace` (replace existing tag value), `do_not_apply` (never apply if tag already exists). Valid values are `append`, `replace`, `do_not_apply`.
+        :param pulumi.Input[_builtins.str] query: The query string.
+        :param pulumi.Input['GetTagPipelineRulesetRuleQueryAdditionArgs'] addition: The addition configuration for the query.
         """
         pulumi.set(__self__, "case_insensitivity", case_insensitivity)
         if if_not_exists is not None:
@@ -482050,72 +482050,72 @@ class GetTagPipelineRulesetRuleQueryArgs:
 
     @_builtins.property
     @pulumi.getter(name="caseInsensitivity")
-    def case_insensitivity(self) -> _builtins.bool:
+    def case_insensitivity(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether the query matching is case insensitive.
         """
         return pulumi.get(self, "case_insensitivity")
 
     @case_insensitivity.setter
-    def case_insensitivity(self, value: _builtins.bool):
+    def case_insensitivity(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "case_insensitivity", value)
 
     @_builtins.property
     @pulumi.getter(name="ifNotExists")
     @_utilities.deprecated("""Use `if_tag_exists` instead. This field will be removed in a future release.""")
-    def if_not_exists(self) -> _builtins.bool:
+    def if_not_exists(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether to apply the query only if the key doesn't exist.
         """
         return pulumi.get(self, "if_not_exists")
 
     @if_not_exists.setter
-    def if_not_exists(self, value: _builtins.bool):
+    def if_not_exists(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "if_not_exists", value)
 
     @_builtins.property
     @pulumi.getter(name="ifTagExists")
-    def if_tag_exists(self) -> _builtins.str:
+    def if_tag_exists(self) -> pulumi.Input[_builtins.str]:
         """
         Behavior when the tag already exists. Valid values: `append` (append to the existing tag value), `replace` (replace existing tag value), `do_not_apply` (never apply if tag already exists). Valid values are `append`, `replace`, `do_not_apply`.
         """
         return pulumi.get(self, "if_tag_exists")
 
     @if_tag_exists.setter
-    def if_tag_exists(self, value: _builtins.str):
+    def if_tag_exists(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "if_tag_exists", value)
 
     @_builtins.property
     @pulumi.getter
-    def query(self) -> _builtins.str:
+    def query(self) -> pulumi.Input[_builtins.str]:
         """
         The query string.
         """
         return pulumi.get(self, "query")
 
     @query.setter
-    def query(self, value: _builtins.str):
+    def query(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "query", value)
 
     @_builtins.property
     @pulumi.getter
-    def addition(self) -> Optional['GetTagPipelineRulesetRuleQueryAdditionArgs']:
+    def addition(self) -> pulumi.Input[Optional['GetTagPipelineRulesetRuleQueryAdditionArgs']]:
         """
         The addition configuration for the query.
         """
         return pulumi.get(self, "addition")
 
     @addition.setter
-    def addition(self, value: Optional['GetTagPipelineRulesetRuleQueryAdditionArgs']):
+    def addition(self, value: pulumi.Input[Optional['GetTagPipelineRulesetRuleQueryAdditionArgs']]):
         pulumi.set(self, "addition", value)
 
 
 class GetTagPipelineRulesetRuleQueryAdditionArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     The key to add.
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     The value to add.
     """
@@ -482123,62 +482123,62 @@ class GetTagPipelineRulesetRuleQueryAdditionArgsDict(TypedDict):
 @pulumi.input_type
 class GetTagPipelineRulesetRuleQueryAdditionArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 value: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: The key to add.
-        :param _builtins.str value: The value to add.
+        :param pulumi.Input[_builtins.str] key: The key to add.
+        :param pulumi.Input[_builtins.str] value: The value to add.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         The key to add.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         The value to add.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
 
 class GetTagPipelineRulesetRuleReferenceTableArgsDict(TypedDict):
-    case_insensitivity: _builtins.bool
+    case_insensitivity: pulumi.Input[_builtins.bool]
     """
     Whether the reference table lookup is case insensitive.
     """
-    if_not_exists: _builtins.bool
+    if_not_exists: pulumi.Input[_builtins.bool]
     """
     Whether to apply the reference table only if the key doesn't exist.
     """
-    if_tag_exists: _builtins.str
+    if_tag_exists: pulumi.Input[_builtins.str]
     """
     Behavior when the tag already exists. Valid values: `append` (append to the existing tag value), `replace` (replace existing tag value), `do_not_apply` (never apply if tag already exists). Valid values are `append`, `replace`, `do_not_apply`.
     """
-    source_keys: Sequence[_builtins.str]
+    source_keys: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     The source keys for the reference table lookup.
     """
-    table_name: _builtins.str
+    table_name: pulumi.Input[_builtins.str]
     """
     The name of the reference table.
     """
-    field_pairs: NotRequired[Sequence['GetTagPipelineRulesetRuleReferenceTableFieldPairArgsDict']]
+    field_pairs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetTagPipelineRulesetRuleReferenceTableFieldPairArgsDict']]]]]
     """
     The field pairs for the reference table.
     """
@@ -482186,19 +482186,19 @@ class GetTagPipelineRulesetRuleReferenceTableArgsDict(TypedDict):
 @pulumi.input_type
 class GetTagPipelineRulesetRuleReferenceTableArgs:
     def __init__(__self__, *,
-                 case_insensitivity: _builtins.bool,
-                 if_not_exists: _builtins.bool,
-                 if_tag_exists: _builtins.str,
-                 source_keys: Sequence[_builtins.str],
-                 table_name: _builtins.str,
-                 field_pairs: Optional[Sequence['GetTagPipelineRulesetRuleReferenceTableFieldPairArgs']] = None):
+                 case_insensitivity: pulumi.Input[_builtins.bool],
+                 if_not_exists: pulumi.Input[_builtins.bool],
+                 if_tag_exists: pulumi.Input[_builtins.str],
+                 source_keys: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 table_name: pulumi.Input[_builtins.str],
+                 field_pairs: pulumi.Input[Optional[Sequence[pulumi.Input['GetTagPipelineRulesetRuleReferenceTableFieldPairArgs']]]] = None):
         """
-        :param _builtins.bool case_insensitivity: Whether the reference table lookup is case insensitive.
-        :param _builtins.bool if_not_exists: Whether to apply the reference table only if the key doesn't exist.
-        :param _builtins.str if_tag_exists: Behavior when the tag already exists. Valid values: `append` (append to the existing tag value), `replace` (replace existing tag value), `do_not_apply` (never apply if tag already exists). Valid values are `append`, `replace`, `do_not_apply`.
-        :param Sequence[_builtins.str] source_keys: The source keys for the reference table lookup.
-        :param _builtins.str table_name: The name of the reference table.
-        :param Sequence['GetTagPipelineRulesetRuleReferenceTableFieldPairArgs'] field_pairs: The field pairs for the reference table.
+        :param pulumi.Input[_builtins.bool] case_insensitivity: Whether the reference table lookup is case insensitive.
+        :param pulumi.Input[_builtins.bool] if_not_exists: Whether to apply the reference table only if the key doesn't exist.
+        :param pulumi.Input[_builtins.str] if_tag_exists: Behavior when the tag already exists. Valid values: `append` (append to the existing tag value), `replace` (replace existing tag value), `do_not_apply` (never apply if tag already exists). Valid values are `append`, `replace`, `do_not_apply`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_keys: The source keys for the reference table lookup.
+        :param pulumi.Input[_builtins.str] table_name: The name of the reference table.
+        :param pulumi.Input[Sequence[pulumi.Input['GetTagPipelineRulesetRuleReferenceTableFieldPairArgs']]] field_pairs: The field pairs for the reference table.
         """
         pulumi.set(__self__, "case_insensitivity", case_insensitivity)
         if if_not_exists is not None:
@@ -482213,84 +482213,84 @@ class GetTagPipelineRulesetRuleReferenceTableArgs:
 
     @_builtins.property
     @pulumi.getter(name="caseInsensitivity")
-    def case_insensitivity(self) -> _builtins.bool:
+    def case_insensitivity(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether the reference table lookup is case insensitive.
         """
         return pulumi.get(self, "case_insensitivity")
 
     @case_insensitivity.setter
-    def case_insensitivity(self, value: _builtins.bool):
+    def case_insensitivity(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "case_insensitivity", value)
 
     @_builtins.property
     @pulumi.getter(name="ifNotExists")
     @_utilities.deprecated("""Use `if_tag_exists` instead. This field will be removed in a future release.""")
-    def if_not_exists(self) -> _builtins.bool:
+    def if_not_exists(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether to apply the reference table only if the key doesn't exist.
         """
         return pulumi.get(self, "if_not_exists")
 
     @if_not_exists.setter
-    def if_not_exists(self, value: _builtins.bool):
+    def if_not_exists(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "if_not_exists", value)
 
     @_builtins.property
     @pulumi.getter(name="ifTagExists")
-    def if_tag_exists(self) -> _builtins.str:
+    def if_tag_exists(self) -> pulumi.Input[_builtins.str]:
         """
         Behavior when the tag already exists. Valid values: `append` (append to the existing tag value), `replace` (replace existing tag value), `do_not_apply` (never apply if tag already exists). Valid values are `append`, `replace`, `do_not_apply`.
         """
         return pulumi.get(self, "if_tag_exists")
 
     @if_tag_exists.setter
-    def if_tag_exists(self, value: _builtins.str):
+    def if_tag_exists(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "if_tag_exists", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceKeys")
-    def source_keys(self) -> Sequence[_builtins.str]:
+    def source_keys(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         The source keys for the reference table lookup.
         """
         return pulumi.get(self, "source_keys")
 
     @source_keys.setter
-    def source_keys(self, value: Sequence[_builtins.str]):
+    def source_keys(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "source_keys", value)
 
     @_builtins.property
     @pulumi.getter(name="tableName")
-    def table_name(self) -> _builtins.str:
+    def table_name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the reference table.
         """
         return pulumi.get(self, "table_name")
 
     @table_name.setter
-    def table_name(self, value: _builtins.str):
+    def table_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "table_name", value)
 
     @_builtins.property
     @pulumi.getter(name="fieldPairs")
-    def field_pairs(self) -> Optional[Sequence['GetTagPipelineRulesetRuleReferenceTableFieldPairArgs']]:
+    def field_pairs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetTagPipelineRulesetRuleReferenceTableFieldPairArgs']]]]:
         """
         The field pairs for the reference table.
         """
         return pulumi.get(self, "field_pairs")
 
     @field_pairs.setter
-    def field_pairs(self, value: Optional[Sequence['GetTagPipelineRulesetRuleReferenceTableFieldPairArgs']]):
+    def field_pairs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetTagPipelineRulesetRuleReferenceTableFieldPairArgs']]]]):
         pulumi.set(self, "field_pairs", value)
 
 
 class GetTagPipelineRulesetRuleReferenceTableFieldPairArgsDict(TypedDict):
-    input_column: _builtins.str
+    input_column: pulumi.Input[_builtins.str]
     """
     The input column name.
     """
-    output_key: _builtins.str
+    output_key: pulumi.Input[_builtins.str]
     """
     The output key name.
     """
@@ -482298,46 +482298,46 @@ class GetTagPipelineRulesetRuleReferenceTableFieldPairArgsDict(TypedDict):
 @pulumi.input_type
 class GetTagPipelineRulesetRuleReferenceTableFieldPairArgs:
     def __init__(__self__, *,
-                 input_column: _builtins.str,
-                 output_key: _builtins.str):
+                 input_column: pulumi.Input[_builtins.str],
+                 output_key: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str input_column: The input column name.
-        :param _builtins.str output_key: The output key name.
+        :param pulumi.Input[_builtins.str] input_column: The input column name.
+        :param pulumi.Input[_builtins.str] output_key: The output key name.
         """
         pulumi.set(__self__, "input_column", input_column)
         pulumi.set(__self__, "output_key", output_key)
 
     @_builtins.property
     @pulumi.getter(name="inputColumn")
-    def input_column(self) -> _builtins.str:
+    def input_column(self) -> pulumi.Input[_builtins.str]:
         """
         The input column name.
         """
         return pulumi.get(self, "input_column")
 
     @input_column.setter
-    def input_column(self, value: _builtins.str):
+    def input_column(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "input_column", value)
 
     @_builtins.property
     @pulumi.getter(name="outputKey")
-    def output_key(self) -> _builtins.str:
+    def output_key(self) -> pulumi.Input[_builtins.str]:
         """
         The output key name.
         """
         return pulumi.get(self, "output_key")
 
     @output_key.setter
-    def output_key(self, value: _builtins.str):
+    def output_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "output_key", value)
 
 
 class GetTeamNotificationRuleEmailArgsDict(TypedDict):
-    enabled: _builtins.bool
+    enabled: pulumi.Input[_builtins.bool]
     """
     Flag indicating whether email notifications should be sent
     """
-    recipient_email: _builtins.str
+    recipient_email: pulumi.Input[_builtins.str]
     """
     Email address notifications are sent to instead of all team members
     """
@@ -482345,42 +482345,42 @@ class GetTeamNotificationRuleEmailArgsDict(TypedDict):
 @pulumi.input_type
 class GetTeamNotificationRuleEmailArgs:
     def __init__(__self__, *,
-                 enabled: _builtins.bool,
-                 recipient_email: _builtins.str):
+                 enabled: pulumi.Input[_builtins.bool],
+                 recipient_email: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.bool enabled: Flag indicating whether email notifications should be sent
-        :param _builtins.str recipient_email: Email address notifications are sent to instead of all team members
+        :param pulumi.Input[_builtins.bool] enabled: Flag indicating whether email notifications should be sent
+        :param pulumi.Input[_builtins.str] recipient_email: Email address notifications are sent to instead of all team members
         """
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "recipient_email", recipient_email)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> _builtins.bool:
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
         """
         Flag indicating whether email notifications should be sent
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: _builtins.bool):
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="recipientEmail")
-    def recipient_email(self) -> _builtins.str:
+    def recipient_email(self) -> pulumi.Input[_builtins.str]:
         """
         Email address notifications are sent to instead of all team members
         """
         return pulumi.get(self, "recipient_email")
 
     @recipient_email.setter
-    def recipient_email(self, value: _builtins.str):
+    def recipient_email(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "recipient_email", value)
 
 
 class GetTeamNotificationRuleMsTeamsArgsDict(TypedDict):
-    connector_name: _builtins.str
+    connector_name: pulumi.Input[_builtins.str]
     """
     MS Teams connector name
     """
@@ -482388,27 +482388,27 @@ class GetTeamNotificationRuleMsTeamsArgsDict(TypedDict):
 @pulumi.input_type
 class GetTeamNotificationRuleMsTeamsArgs:
     def __init__(__self__, *,
-                 connector_name: _builtins.str):
+                 connector_name: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str connector_name: MS Teams connector name
+        :param pulumi.Input[_builtins.str] connector_name: MS Teams connector name
         """
         pulumi.set(__self__, "connector_name", connector_name)
 
     @_builtins.property
     @pulumi.getter(name="connectorName")
-    def connector_name(self) -> _builtins.str:
+    def connector_name(self) -> pulumi.Input[_builtins.str]:
         """
         MS Teams connector name
         """
         return pulumi.get(self, "connector_name")
 
     @connector_name.setter
-    def connector_name(self, value: _builtins.str):
+    def connector_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "connector_name", value)
 
 
 class GetTeamNotificationRulePagerdutyArgsDict(TypedDict):
-    service_name: _builtins.str
+    service_name: pulumi.Input[_builtins.str]
     """
     PagerDuty service name
     """
@@ -482416,27 +482416,27 @@ class GetTeamNotificationRulePagerdutyArgsDict(TypedDict):
 @pulumi.input_type
 class GetTeamNotificationRulePagerdutyArgs:
     def __init__(__self__, *,
-                 service_name: _builtins.str):
+                 service_name: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str service_name: PagerDuty service name
+        :param pulumi.Input[_builtins.str] service_name: PagerDuty service name
         """
         pulumi.set(__self__, "service_name", service_name)
 
     @_builtins.property
     @pulumi.getter(name="serviceName")
-    def service_name(self) -> _builtins.str:
+    def service_name(self) -> pulumi.Input[_builtins.str]:
         """
         PagerDuty service name
         """
         return pulumi.get(self, "service_name")
 
     @service_name.setter
-    def service_name(self, value: _builtins.str):
+    def service_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "service_name", value)
 
 
 class GetTeamNotificationRuleServicenowArgsDict(TypedDict):
-    templates: Sequence[_builtins.str]
+    templates: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     ServiceNow template handle names
     """
@@ -482444,31 +482444,31 @@ class GetTeamNotificationRuleServicenowArgsDict(TypedDict):
 @pulumi.input_type
 class GetTeamNotificationRuleServicenowArgs:
     def __init__(__self__, *,
-                 templates: Sequence[_builtins.str]):
+                 templates: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param Sequence[_builtins.str] templates: ServiceNow template handle names
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] templates: ServiceNow template handle names
         """
         pulumi.set(__self__, "templates", templates)
 
     @_builtins.property
     @pulumi.getter
-    def templates(self) -> Sequence[_builtins.str]:
+    def templates(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         ServiceNow template handle names
         """
         return pulumi.get(self, "templates")
 
     @templates.setter
-    def templates(self, value: Sequence[_builtins.str]):
+    def templates(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "templates", value)
 
 
 class GetTeamNotificationRuleSlackArgsDict(TypedDict):
-    channel: _builtins.str
+    channel: pulumi.Input[_builtins.str]
     """
     Slack channel for notifications
     """
-    workspace: _builtins.str
+    workspace: pulumi.Input[_builtins.str]
     """
     Slack workspace for notifications
     """
@@ -482476,62 +482476,62 @@ class GetTeamNotificationRuleSlackArgsDict(TypedDict):
 @pulumi.input_type
 class GetTeamNotificationRuleSlackArgs:
     def __init__(__self__, *,
-                 channel: _builtins.str,
-                 workspace: _builtins.str):
+                 channel: pulumi.Input[_builtins.str],
+                 workspace: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str channel: Slack channel for notifications
-        :param _builtins.str workspace: Slack workspace for notifications
+        :param pulumi.Input[_builtins.str] channel: Slack channel for notifications
+        :param pulumi.Input[_builtins.str] workspace: Slack workspace for notifications
         """
         pulumi.set(__self__, "channel", channel)
         pulumi.set(__self__, "workspace", workspace)
 
     @_builtins.property
     @pulumi.getter
-    def channel(self) -> _builtins.str:
+    def channel(self) -> pulumi.Input[_builtins.str]:
         """
         Slack channel for notifications
         """
         return pulumi.get(self, "channel")
 
     @channel.setter
-    def channel(self, value: _builtins.str):
+    def channel(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "channel", value)
 
     @_builtins.property
     @pulumi.getter
-    def workspace(self) -> _builtins.str:
+    def workspace(self) -> pulumi.Input[_builtins.str]:
         """
         Slack workspace for notifications
         """
         return pulumi.get(self, "workspace")
 
     @workspace.setter
-    def workspace(self, value: _builtins.str):
+    def workspace(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "workspace", value)
 
 
 class GetTeamNotificationRulesNotificationRuleArgsDict(TypedDict):
-    id: _builtins.str
+    id: pulumi.Input[_builtins.str]
     """
     The ID of the notification rule.
     """
-    email: NotRequired['GetTeamNotificationRulesNotificationRuleEmailArgsDict']
+    email: NotRequired[pulumi.Input[Optional['GetTeamNotificationRulesNotificationRuleEmailArgsDict']]]
     """
     The email notification settings.
     """
-    ms_teams: NotRequired['GetTeamNotificationRulesNotificationRuleMsTeamsArgsDict']
+    ms_teams: NotRequired[pulumi.Input[Optional['GetTeamNotificationRulesNotificationRuleMsTeamsArgsDict']]]
     """
     The MS Teams notification settings.
     """
-    pagerduty: NotRequired['GetTeamNotificationRulesNotificationRulePagerdutyArgsDict']
+    pagerduty: NotRequired[pulumi.Input[Optional['GetTeamNotificationRulesNotificationRulePagerdutyArgsDict']]]
     """
     The PagerDuty notification settings.
     """
-    servicenow: NotRequired['GetTeamNotificationRulesNotificationRuleServicenowArgsDict']
+    servicenow: NotRequired[pulumi.Input[Optional['GetTeamNotificationRulesNotificationRuleServicenowArgsDict']]]
     """
     The ServiceNow notification settings.
     """
-    slack: NotRequired['GetTeamNotificationRulesNotificationRuleSlackArgsDict']
+    slack: NotRequired[pulumi.Input[Optional['GetTeamNotificationRulesNotificationRuleSlackArgsDict']]]
     """
     The Slack notification settings.
     """
@@ -482539,19 +482539,19 @@ class GetTeamNotificationRulesNotificationRuleArgsDict(TypedDict):
 @pulumi.input_type
 class GetTeamNotificationRulesNotificationRuleArgs:
     def __init__(__self__, *,
-                 id: _builtins.str,
-                 email: Optional['GetTeamNotificationRulesNotificationRuleEmailArgs'] = None,
-                 ms_teams: Optional['GetTeamNotificationRulesNotificationRuleMsTeamsArgs'] = None,
-                 pagerduty: Optional['GetTeamNotificationRulesNotificationRulePagerdutyArgs'] = None,
-                 servicenow: Optional['GetTeamNotificationRulesNotificationRuleServicenowArgs'] = None,
-                 slack: Optional['GetTeamNotificationRulesNotificationRuleSlackArgs'] = None):
+                 id: pulumi.Input[_builtins.str],
+                 email: pulumi.Input[Optional['GetTeamNotificationRulesNotificationRuleEmailArgs']] = None,
+                 ms_teams: pulumi.Input[Optional['GetTeamNotificationRulesNotificationRuleMsTeamsArgs']] = None,
+                 pagerduty: pulumi.Input[Optional['GetTeamNotificationRulesNotificationRulePagerdutyArgs']] = None,
+                 servicenow: pulumi.Input[Optional['GetTeamNotificationRulesNotificationRuleServicenowArgs']] = None,
+                 slack: pulumi.Input[Optional['GetTeamNotificationRulesNotificationRuleSlackArgs']] = None):
         """
-        :param _builtins.str id: The ID of the notification rule.
-        :param 'GetTeamNotificationRulesNotificationRuleEmailArgs' email: The email notification settings.
-        :param 'GetTeamNotificationRulesNotificationRuleMsTeamsArgs' ms_teams: The MS Teams notification settings.
-        :param 'GetTeamNotificationRulesNotificationRulePagerdutyArgs' pagerduty: The PagerDuty notification settings.
-        :param 'GetTeamNotificationRulesNotificationRuleServicenowArgs' servicenow: The ServiceNow notification settings.
-        :param 'GetTeamNotificationRulesNotificationRuleSlackArgs' slack: The Slack notification settings.
+        :param pulumi.Input[_builtins.str] id: The ID of the notification rule.
+        :param pulumi.Input['GetTeamNotificationRulesNotificationRuleEmailArgs'] email: The email notification settings.
+        :param pulumi.Input['GetTeamNotificationRulesNotificationRuleMsTeamsArgs'] ms_teams: The MS Teams notification settings.
+        :param pulumi.Input['GetTeamNotificationRulesNotificationRulePagerdutyArgs'] pagerduty: The PagerDuty notification settings.
+        :param pulumi.Input['GetTeamNotificationRulesNotificationRuleServicenowArgs'] servicenow: The ServiceNow notification settings.
+        :param pulumi.Input['GetTeamNotificationRulesNotificationRuleSlackArgs'] slack: The Slack notification settings.
         """
         pulumi.set(__self__, "id", id)
         if email is not None:
@@ -482567,83 +482567,83 @@ class GetTeamNotificationRulesNotificationRuleArgs:
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.str:
+    def id(self) -> pulumi.Input[_builtins.str]:
         """
         The ID of the notification rule.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.str):
+    def id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def email(self) -> Optional['GetTeamNotificationRulesNotificationRuleEmailArgs']:
+    def email(self) -> pulumi.Input[Optional['GetTeamNotificationRulesNotificationRuleEmailArgs']]:
         """
         The email notification settings.
         """
         return pulumi.get(self, "email")
 
     @email.setter
-    def email(self, value: Optional['GetTeamNotificationRulesNotificationRuleEmailArgs']):
+    def email(self, value: pulumi.Input[Optional['GetTeamNotificationRulesNotificationRuleEmailArgs']]):
         pulumi.set(self, "email", value)
 
     @_builtins.property
     @pulumi.getter(name="msTeams")
-    def ms_teams(self) -> Optional['GetTeamNotificationRulesNotificationRuleMsTeamsArgs']:
+    def ms_teams(self) -> pulumi.Input[Optional['GetTeamNotificationRulesNotificationRuleMsTeamsArgs']]:
         """
         The MS Teams notification settings.
         """
         return pulumi.get(self, "ms_teams")
 
     @ms_teams.setter
-    def ms_teams(self, value: Optional['GetTeamNotificationRulesNotificationRuleMsTeamsArgs']):
+    def ms_teams(self, value: pulumi.Input[Optional['GetTeamNotificationRulesNotificationRuleMsTeamsArgs']]):
         pulumi.set(self, "ms_teams", value)
 
     @_builtins.property
     @pulumi.getter
-    def pagerduty(self) -> Optional['GetTeamNotificationRulesNotificationRulePagerdutyArgs']:
+    def pagerduty(self) -> pulumi.Input[Optional['GetTeamNotificationRulesNotificationRulePagerdutyArgs']]:
         """
         The PagerDuty notification settings.
         """
         return pulumi.get(self, "pagerduty")
 
     @pagerduty.setter
-    def pagerduty(self, value: Optional['GetTeamNotificationRulesNotificationRulePagerdutyArgs']):
+    def pagerduty(self, value: pulumi.Input[Optional['GetTeamNotificationRulesNotificationRulePagerdutyArgs']]):
         pulumi.set(self, "pagerduty", value)
 
     @_builtins.property
     @pulumi.getter
-    def servicenow(self) -> Optional['GetTeamNotificationRulesNotificationRuleServicenowArgs']:
+    def servicenow(self) -> pulumi.Input[Optional['GetTeamNotificationRulesNotificationRuleServicenowArgs']]:
         """
         The ServiceNow notification settings.
         """
         return pulumi.get(self, "servicenow")
 
     @servicenow.setter
-    def servicenow(self, value: Optional['GetTeamNotificationRulesNotificationRuleServicenowArgs']):
+    def servicenow(self, value: pulumi.Input[Optional['GetTeamNotificationRulesNotificationRuleServicenowArgs']]):
         pulumi.set(self, "servicenow", value)
 
     @_builtins.property
     @pulumi.getter
-    def slack(self) -> Optional['GetTeamNotificationRulesNotificationRuleSlackArgs']:
+    def slack(self) -> pulumi.Input[Optional['GetTeamNotificationRulesNotificationRuleSlackArgs']]:
         """
         The Slack notification settings.
         """
         return pulumi.get(self, "slack")
 
     @slack.setter
-    def slack(self, value: Optional['GetTeamNotificationRulesNotificationRuleSlackArgs']):
+    def slack(self, value: pulumi.Input[Optional['GetTeamNotificationRulesNotificationRuleSlackArgs']]):
         pulumi.set(self, "slack", value)
 
 
 class GetTeamNotificationRulesNotificationRuleEmailArgsDict(TypedDict):
-    enabled: _builtins.bool
+    enabled: pulumi.Input[_builtins.bool]
     """
     Flag indicating whether email notifications should be sent.
     """
-    recipient_email: _builtins.str
+    recipient_email: pulumi.Input[_builtins.str]
     """
     Email address notifications are sent to instead of all team members.
     """
@@ -482651,42 +482651,42 @@ class GetTeamNotificationRulesNotificationRuleEmailArgsDict(TypedDict):
 @pulumi.input_type
 class GetTeamNotificationRulesNotificationRuleEmailArgs:
     def __init__(__self__, *,
-                 enabled: _builtins.bool,
-                 recipient_email: _builtins.str):
+                 enabled: pulumi.Input[_builtins.bool],
+                 recipient_email: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.bool enabled: Flag indicating whether email notifications should be sent.
-        :param _builtins.str recipient_email: Email address notifications are sent to instead of all team members.
+        :param pulumi.Input[_builtins.bool] enabled: Flag indicating whether email notifications should be sent.
+        :param pulumi.Input[_builtins.str] recipient_email: Email address notifications are sent to instead of all team members.
         """
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "recipient_email", recipient_email)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> _builtins.bool:
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
         """
         Flag indicating whether email notifications should be sent.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: _builtins.bool):
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="recipientEmail")
-    def recipient_email(self) -> _builtins.str:
+    def recipient_email(self) -> pulumi.Input[_builtins.str]:
         """
         Email address notifications are sent to instead of all team members.
         """
         return pulumi.get(self, "recipient_email")
 
     @recipient_email.setter
-    def recipient_email(self, value: _builtins.str):
+    def recipient_email(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "recipient_email", value)
 
 
 class GetTeamNotificationRulesNotificationRuleMsTeamsArgsDict(TypedDict):
-    connector_name: _builtins.str
+    connector_name: pulumi.Input[_builtins.str]
     """
     MS Teams connector name.
     """
@@ -482694,27 +482694,27 @@ class GetTeamNotificationRulesNotificationRuleMsTeamsArgsDict(TypedDict):
 @pulumi.input_type
 class GetTeamNotificationRulesNotificationRuleMsTeamsArgs:
     def __init__(__self__, *,
-                 connector_name: _builtins.str):
+                 connector_name: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str connector_name: MS Teams connector name.
+        :param pulumi.Input[_builtins.str] connector_name: MS Teams connector name.
         """
         pulumi.set(__self__, "connector_name", connector_name)
 
     @_builtins.property
     @pulumi.getter(name="connectorName")
-    def connector_name(self) -> _builtins.str:
+    def connector_name(self) -> pulumi.Input[_builtins.str]:
         """
         MS Teams connector name.
         """
         return pulumi.get(self, "connector_name")
 
     @connector_name.setter
-    def connector_name(self, value: _builtins.str):
+    def connector_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "connector_name", value)
 
 
 class GetTeamNotificationRulesNotificationRulePagerdutyArgsDict(TypedDict):
-    service_name: _builtins.str
+    service_name: pulumi.Input[_builtins.str]
     """
     PagerDuty service name.
     """
@@ -482722,27 +482722,27 @@ class GetTeamNotificationRulesNotificationRulePagerdutyArgsDict(TypedDict):
 @pulumi.input_type
 class GetTeamNotificationRulesNotificationRulePagerdutyArgs:
     def __init__(__self__, *,
-                 service_name: _builtins.str):
+                 service_name: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str service_name: PagerDuty service name.
+        :param pulumi.Input[_builtins.str] service_name: PagerDuty service name.
         """
         pulumi.set(__self__, "service_name", service_name)
 
     @_builtins.property
     @pulumi.getter(name="serviceName")
-    def service_name(self) -> _builtins.str:
+    def service_name(self) -> pulumi.Input[_builtins.str]:
         """
         PagerDuty service name.
         """
         return pulumi.get(self, "service_name")
 
     @service_name.setter
-    def service_name(self, value: _builtins.str):
+    def service_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "service_name", value)
 
 
 class GetTeamNotificationRulesNotificationRuleServicenowArgsDict(TypedDict):
-    templates: Sequence[_builtins.str]
+    templates: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     ServiceNow template handle names.
     """
@@ -482750,31 +482750,31 @@ class GetTeamNotificationRulesNotificationRuleServicenowArgsDict(TypedDict):
 @pulumi.input_type
 class GetTeamNotificationRulesNotificationRuleServicenowArgs:
     def __init__(__self__, *,
-                 templates: Sequence[_builtins.str]):
+                 templates: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param Sequence[_builtins.str] templates: ServiceNow template handle names.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] templates: ServiceNow template handle names.
         """
         pulumi.set(__self__, "templates", templates)
 
     @_builtins.property
     @pulumi.getter
-    def templates(self) -> Sequence[_builtins.str]:
+    def templates(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         ServiceNow template handle names.
         """
         return pulumi.get(self, "templates")
 
     @templates.setter
-    def templates(self, value: Sequence[_builtins.str]):
+    def templates(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "templates", value)
 
 
 class GetTeamNotificationRulesNotificationRuleSlackArgsDict(TypedDict):
-    channel: _builtins.str
+    channel: pulumi.Input[_builtins.str]
     """
     Slack channel for notifications.
     """
-    workspace: _builtins.str
+    workspace: pulumi.Input[_builtins.str]
     """
     Slack workspace for notifications.
     """
@@ -482782,66 +482782,66 @@ class GetTeamNotificationRulesNotificationRuleSlackArgsDict(TypedDict):
 @pulumi.input_type
 class GetTeamNotificationRulesNotificationRuleSlackArgs:
     def __init__(__self__, *,
-                 channel: _builtins.str,
-                 workspace: _builtins.str):
+                 channel: pulumi.Input[_builtins.str],
+                 workspace: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str channel: Slack channel for notifications.
-        :param _builtins.str workspace: Slack workspace for notifications.
+        :param pulumi.Input[_builtins.str] channel: Slack channel for notifications.
+        :param pulumi.Input[_builtins.str] workspace: Slack workspace for notifications.
         """
         pulumi.set(__self__, "channel", channel)
         pulumi.set(__self__, "workspace", workspace)
 
     @_builtins.property
     @pulumi.getter
-    def channel(self) -> _builtins.str:
+    def channel(self) -> pulumi.Input[_builtins.str]:
         """
         Slack channel for notifications.
         """
         return pulumi.get(self, "channel")
 
     @channel.setter
-    def channel(self, value: _builtins.str):
+    def channel(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "channel", value)
 
     @_builtins.property
     @pulumi.getter
-    def workspace(self) -> _builtins.str:
+    def workspace(self) -> pulumi.Input[_builtins.str]:
         """
         Slack workspace for notifications.
         """
         return pulumi.get(self, "workspace")
 
     @workspace.setter
-    def workspace(self, value: _builtins.str):
+    def workspace(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "workspace", value)
 
 
 class GetTeamsTeamArgsDict(TypedDict):
-    description: _builtins.str
+    description: pulumi.Input[_builtins.str]
     """
     Free-form markdown description/content for the team's homepage.
     """
-    handle: _builtins.str
+    handle: pulumi.Input[_builtins.str]
     """
     The team's handle.
     """
-    id: _builtins.str
+    id: pulumi.Input[_builtins.str]
     """
     The team's identifier.
     """
-    link_count: _builtins.int
+    link_count: pulumi.Input[_builtins.int]
     """
     The number of links belonging to the team.
     """
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the team.
     """
-    summary: _builtins.str
+    summary: pulumi.Input[_builtins.str]
     """
     A brief summary of the team, derived from the `description`.
     """
-    user_count: _builtins.int
+    user_count: pulumi.Input[_builtins.int]
     """
     The number of users belonging to the team.
     """
@@ -482849,21 +482849,21 @@ class GetTeamsTeamArgsDict(TypedDict):
 @pulumi.input_type
 class GetTeamsTeamArgs:
     def __init__(__self__, *,
-                 description: _builtins.str,
-                 handle: _builtins.str,
-                 id: _builtins.str,
-                 link_count: _builtins.int,
-                 name: _builtins.str,
-                 summary: _builtins.str,
-                 user_count: _builtins.int):
+                 description: pulumi.Input[_builtins.str],
+                 handle: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 link_count: pulumi.Input[_builtins.int],
+                 name: pulumi.Input[_builtins.str],
+                 summary: pulumi.Input[_builtins.str],
+                 user_count: pulumi.Input[_builtins.int]):
         """
-        :param _builtins.str description: Free-form markdown description/content for the team's homepage.
-        :param _builtins.str handle: The team's handle.
-        :param _builtins.str id: The team's identifier.
-        :param _builtins.int link_count: The number of links belonging to the team.
-        :param _builtins.str name: The name of the team.
-        :param _builtins.str summary: A brief summary of the team, derived from the `description`.
-        :param _builtins.int user_count: The number of users belonging to the team.
+        :param pulumi.Input[_builtins.str] description: Free-form markdown description/content for the team's homepage.
+        :param pulumi.Input[_builtins.str] handle: The team's handle.
+        :param pulumi.Input[_builtins.str] id: The team's identifier.
+        :param pulumi.Input[_builtins.int] link_count: The number of links belonging to the team.
+        :param pulumi.Input[_builtins.str] name: The name of the team.
+        :param pulumi.Input[_builtins.str] summary: A brief summary of the team, derived from the `description`.
+        :param pulumi.Input[_builtins.int] user_count: The number of users belonging to the team.
         """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "handle", handle)
@@ -482875,86 +482875,86 @@ class GetTeamsTeamArgs:
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> _builtins.str:
+    def description(self) -> pulumi.Input[_builtins.str]:
         """
         Free-form markdown description/content for the team's homepage.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: _builtins.str):
+    def description(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def handle(self) -> _builtins.str:
+    def handle(self) -> pulumi.Input[_builtins.str]:
         """
         The team's handle.
         """
         return pulumi.get(self, "handle")
 
     @handle.setter
-    def handle(self, value: _builtins.str):
+    def handle(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "handle", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.str:
+    def id(self) -> pulumi.Input[_builtins.str]:
         """
         The team's identifier.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.str):
+    def id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter(name="linkCount")
-    def link_count(self) -> _builtins.int:
+    def link_count(self) -> pulumi.Input[_builtins.int]:
         """
         The number of links belonging to the team.
         """
         return pulumi.get(self, "link_count")
 
     @link_count.setter
-    def link_count(self, value: _builtins.int):
+    def link_count(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "link_count", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the team.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def summary(self) -> _builtins.str:
+    def summary(self) -> pulumi.Input[_builtins.str]:
         """
         A brief summary of the team, derived from the `description`.
         """
         return pulumi.get(self, "summary")
 
     @summary.setter
-    def summary(self, value: _builtins.str):
+    def summary(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "summary", value)
 
     @_builtins.property
     @pulumi.getter(name="userCount")
-    def user_count(self) -> _builtins.int:
+    def user_count(self) -> pulumi.Input[_builtins.int]:
         """
         The number of users belonging to the team.
         """
         return pulumi.get(self, "user_count")
 
     @user_count.setter
-    def user_count(self, value: _builtins.int):
+    def user_count(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "user_count", value)
 
 

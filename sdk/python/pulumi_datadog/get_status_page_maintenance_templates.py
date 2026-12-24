@@ -116,7 +116,7 @@ def get_status_page_maintenance_templates(name: Optional[_builtins.str] = None,
         maintenance_templates=pulumi.get(__ret__, 'maintenance_templates'),
         name=pulumi.get(__ret__, 'name'),
         page_id=pulumi.get(__ret__, 'page_id'))
-def get_status_page_maintenance_templates_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_status_page_maintenance_templates_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                                                  page_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetStatusPageMaintenanceTemplatesResult]:
     """

@@ -157,7 +157,7 @@ def get_cost_custom_forecast(budget_uid: Optional[_builtins.str] = None,
         updated_at=pulumi.get(__ret__, 'updated_at'),
         updated_by=pulumi.get(__ret__, 'updated_by'))
 def get_cost_custom_forecast_output(budget_uid: pulumi.Input[Optional[_builtins.str]] = None,
-                                    entries: pulumi.Input[Optional[Optional[Sequence[Union['GetCostCustomForecastEntryArgs', 'GetCostCustomForecastEntryArgsDict', 'outputs.GetCostCustomForecastEntryResult']]]]] = None,
+                                    entries: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCostCustomForecastEntryArgs', 'GetCostCustomForecastEntryArgsDict', 'outputs.GetCostCustomForecastEntryResult']]]]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCostCustomForecastResult]:
     """
     Use this data source to retrieve the custom forecast for an existing Datadog cost budget.

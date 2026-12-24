@@ -98,8 +98,8 @@ def get_reference_table_rows(row_ids: Optional[Sequence[_builtins.str]] = None,
         row_ids=pulumi.get(__ret__, 'row_ids'),
         rows=pulumi.get(__ret__, 'rows'),
         table_id=pulumi.get(__ret__, 'table_id'))
-def get_reference_table_rows_output(row_ids: pulumi.Input[Optional[Sequence[_builtins.str]]] = None,
-                                    rows: pulumi.Input[Optional[Optional[Sequence[Union['GetReferenceTableRowsRowArgs', 'GetReferenceTableRowsRowArgsDict', 'outputs.GetReferenceTableRowsRowResult']]]]] = None,
+def get_reference_table_rows_output(row_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                    rows: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetReferenceTableRowsRowArgs', 'GetReferenceTableRowsRowArgsDict', 'outputs.GetReferenceTableRowsRowResult']]]]] = None,
                                     table_id: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetReferenceTableRowsResult]:
     """

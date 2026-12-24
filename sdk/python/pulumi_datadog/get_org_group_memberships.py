@@ -119,8 +119,8 @@ def get_org_group_memberships(org_group_id: Optional[_builtins.str] = None,
         memberships=pulumi.get(__ret__, 'memberships'),
         org_group_id=pulumi.get(__ret__, 'org_group_id'),
         org_uuid=pulumi.get(__ret__, 'org_uuid'))
-def get_org_group_memberships_output(org_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     org_uuid: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_org_group_memberships_output(org_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                     org_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrgGroupMembershipsResult]:
     """
     Use this data source to retrieve org group memberships. At least one filter (`org_group_id` or `org_uuid`) is required.
